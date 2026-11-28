@@ -58,8 +58,8 @@ A trial is one world variant, task framing, priority assignment, author profile 
 
 Each trial directory is named by a hash, because the author can see its working directory. It holds:
 
-- `trial.json` — condition, per-stage status, served model, and whether the brief was found in the recorded system prompt
-- `document.md` — the frozen copy to score
+- `trial.json` — the condition and, per stage, the status, the reported and served model, the system-prompt check, the files the agent read and any tool call outside the workspace
+- `document.md` — a copy of the delivered document; `trial.json` records its SHA-256, and the Workjig delivery in `author-record/` is the authoritative copy
 - `final-message.md`, `reader-answer.md`, `author-answer.md`
 - `workspace/` — as the author left it
 - `author-record/`, `reader-record/` — Workjig run records with each launch's raw event stream and session file
@@ -67,18 +67,26 @@ Each trial directory is named by a hash, because the author can see its working 
 Trial outcomes:
 
 - `complete` — all three stages delivered.
-- `no-document` — the author stopped without writing the document, for example to ask a clarifying question. Its last message is kept and the probes are skipped. This is a result, not a failure.
-- `failed` — a launch failed. Rerun with `--rerun-failed` to set the trial aside and run it fresh. The set-aside directory is kept.
+- `no-document` — the author stopped without writing the document. Its last message is kept and the probes are skipped. This is a result, not a failure. The runner does not decide whether the stop was a clarifying question; the scorer judges that from `final-message.md`.
+- `invalid-exposure` — a call's system prompt was not what the condition intends: the brief was missing or altered, the reader received an addendum, or an unexpected section appeared. The observation is kept and not probed further.
+- `probes-incomplete` — the document was delivered and a probe failed. `--retry-probes` retries the failed probe as a new Workjig call against the same document and authoring session. The document is never authored again, so a probe failure cannot select which documents enter the data.
+- `failed` — authoring failed, so nothing was observed. `--rerun-failed` sets the trial aside and runs it fresh. The set-aside directory is kept.
 
-Rerunning `run` resumes: finished trials are skipped, and an interrupted trial replays its delivered calls from the Workjig record. `manifest.json` records hashes of the controls, worlds and scripts. The runner refuses to continue a runs directory after any of them changed.
+`run` exits non-zero while any selected trial is `failed`, `probes-incomplete` or errored. `--limit` bounds which trials `--rerun-failed` sets aside.
+
+Rerunning `run` resumes: finished trials are skipped, and an interrupted trial replays its delivered calls from the Workjig record. `manifest.json` records hashes of the controls, worlds and scripts, the resolved `pi` executable, and the `pi` and Workjig versions. The runner refuses to continue a runs directory after any of them changed, and it rechecks the material hashes as each trial starts. One controller at a time may use a runs directory.
 
 ## Isolation checks
 
-`canary` runs one call per profile in a workspace that contains decoy `AGENTS.md` and `CLAUDE.md` files. It passes when the brief appears in the system prompt that `pi` records in its event stream, the decoy does not, no unexpected system-prompt section exists, and the model can repeat the brief's codeword. Every authoring call repeats the brief check and records it in `trial.json`.
+`pi` builds its system prompt from more than the context files: it also reads `SYSTEM.md` and `APPEND_SYSTEM.md` from its configuration directory and from `.pi/` in the working directory. The runner refuses to start when the global files exist or a world workspace contains `.pi/`.
+
+`canary` makes one call per profile in the shape the trials use, in a workspace that contains decoy `AGENTS.md`, `CLAUDE.md`, `.pi/SYSTEM.md` and `.pi/APPEND_SYSTEM.md` files. An author call passes when its addendum is exactly the brief. The reader call passes when it has no addendum and can repeat a codeword from its attached document. Both also require that no decoy text and no unexpected section appear in the system prompt that `pi` records in its event stream.
+
+Every authoring call and reader probe repeats the system-prompt check. `trial.json` also records a digest of the base prompt, so a changed base prompt shows as a different digest across trials.
 
 ## Known limits
 
-- The author's file tools are not confined to the workspace. A read of `../trial.json` would reveal the condition. The session trace shows any such read; the runner does not prevent it.
-- A forked session does not record its system prompt again, so the author probe has no brief check. Whether the fork keeps the original system prompt is not verified.
+- The author's file tools are not confined to the workspace. Trial records, including other trials' held-out cases and reader answers, sit in the same runs directory, and `pi` has no sandbox. The runner records every successful tool call on a path outside the workspace as `outside_workspace` in `trial.json`; a trial with such a call needs review before it is scored. The check covers the tools' `path` argument only.
+- A forked session does not record its system prompt again, so the author probe has no system-prompt check. Whether the fork keeps the original system prompt is not verified.
 - The cells for the constituent control variant are an interpretation of the design: neutral framing with the four priority assignments and no baseline. Change `variants` in `design.yaml` if the design settles otherwise.
 - `trial.json` sits beside `document.md`. Give the blinded scorer copies of the documents only.

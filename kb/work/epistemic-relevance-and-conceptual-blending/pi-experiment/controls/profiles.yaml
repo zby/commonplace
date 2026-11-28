@@ -2,7 +2,7 @@
 # read kb/instructions/worker-profiles.yaml.
 #
 # model: the pi model pattern, "provider/id" (see `pi --list-models`).
-# thinking: off, minimal, low, medium, high, xhigh or max.
+# thinking: "off", minimal, low, medium, high, xhigh or max. Quote "off": bare off is a YAML boolean.
 #
 # PLACEHOLDERS: model choice is an operator decision the design leaves open.
 

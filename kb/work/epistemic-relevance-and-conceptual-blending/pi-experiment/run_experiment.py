@@ -33,10 +33,12 @@ profile), run (execute trials; rerunning resumes), status (count outcomes).
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import importlib.metadata
 import itertools
 import json
+import os
 import random
 import re
 import secrets
@@ -44,7 +46,9 @@ import shutil
 import subprocess
 import sys
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -57,9 +61,13 @@ from workjig.adapters import parse_evidence
 HERE = Path(__file__).resolve().parent
 STAGE = HERE / "pi_stage.py"
 PRACTICES = ("B", "C")
+THINKING_LEVELS = {"off", "minimal", "low", "medium", "high", "xhigh", "max"}
 # Workjig substitutes these tokens in every command argument, prompts included.
 WORKJIG_TOKEN = re.compile(r"\{(prompt|input_dir|output_dir|problem_file|evidence_file|launch_dir|workdir)\}")
-DONE = {"complete", "no-document"}
+# Trial outcomes that are results. "failed" (authoring failed) and
+# "probes-incomplete" (document delivered, a probe failed) need a decision.
+DONE = {"complete", "no-document", "invalid-exposure"}
+PROBES = ("reader-probe", "author-probe")
 
 
 @dataclass(frozen=True)
@@ -91,8 +99,12 @@ class Controls:
         self.authors: dict[str, dict] = profiles["authors"]
         self.reader: dict = profiles["reader"]
         for name, profile in {**self.authors, "reader": self.reader}.items():
-            if set(profile) != {"model", "thinking"}:
-                raise SystemExit(f"profile {name} needs exactly model and thinking")
+            if set(profile) != {"model", "thinking"} or not isinstance(profile["model"], str):
+                raise SystemExit(f"profile {name} needs exactly a model and a thinking level")
+            # Unquoted `off` is a YAML boolean, which pi would ignore with a warning.
+            if profile["thinking"] not in THINKING_LEVELS:
+                raise SystemExit(f"profile {name}: thinking must be one of {sorted(THINKING_LEVELS)} "
+                                 f'as a string (quote "off"), not {profile["thinking"]!r}')
         self.pi = pi_executable or self.design["pi-executable"]
 
     def render(self, template: str, **values: str) -> str:
@@ -103,13 +115,22 @@ class Controls:
                    prompt: str) -> tuple[str, ...]:
         if WORKJIG_TOKEN.search(prompt):
             raise SystemExit(f"prompt contains a Workjig path token: {prompt!r}")
-        command = (self.pi, "--print", "--mode", "json", *self.design["isolation-flags"],
-                   "--model", profile["model"], "--thinking", str(profile["thinking"]),
-                   "--session-dir", "{launch_dir}/sessions", *options, "--", *attachments, prompt.strip())
-        return command
+        return (self.pi, "--print", "--mode", "json", *self.design["isolation-flags"],
+                "--model", profile["model"], "--thinking", profile["thinking"],
+                "--session-dir", "{launch_dir}/sessions", *options, "--", *attachments, prompt.strip())
 
     def author_options(self) -> tuple[str, ...]:
         return ("--tools", self.design["author-tools"], "--append-system-prompt", "{input_dir}/brief.md")
+
+    def reader_request(self, call_id: str, document: str, cases: str, prompt: str) -> Request:
+        """The reader call: no tools, no brief, the document and the cases attached."""
+        return Request(
+            call_id=call_id, task="reader probe", inputs={"document.md": document, "cases.md": cases},
+            required_outputs=("answer.md",),
+            worker=CommandWorker(name="reader", output_protocol="pi-json", argv=staged(
+                self.pi_command(self.reader, ("--no-tools",),
+                                ("@{input_dir}/document.md", "@{input_dir}/cases.md"), prompt), "answer.md")),
+            timeout_seconds=self.design["probe-timeout-seconds"])
 
 
 def staged(command: tuple[str, ...], final: str, collect: tuple[str, str] | None = None) -> tuple[str, ...]:
@@ -175,8 +196,14 @@ def plan(controls: Controls, worlds: list[World], profiles: list[str], samples: 
     trials = []
     for world in worlds:
         for variant, cells in controls.design["variants"].items():
-            if not world.workspace(variant).is_dir():
+            workspace = world.workspace(variant)
+            if not workspace.is_dir():
                 raise SystemExit(f"{world.path}: no workspace for variant {variant}")
+            # A document that already exists would be collected as the author's work,
+            # and a .pi directory would change pi's own configuration.
+            for forbidden in (world.document, ".pi"):
+                if (workspace / forbidden).exists():
+                    raise SystemExit(f"{workspace}: must not contain {forbidden}")
             world.cases(variant)
             conditions = [(framing, funded, first)
                           for framing in cells.get("priority-framings", [])
@@ -186,6 +213,8 @@ def plan(controls: Controls, worlds: list[World], profiles: list[str], samples: 
                     conditions, profiles, range(1, samples + 1)):
                 world.task(controls, framing)  # fail on a missing template before any launch
                 trials.append(Trial(world.name, variant, framing, funded, first, profile, sample))
+    if len({trial.key for trial in trials}) != len(trials):
+        raise SystemExit("the plan contains a trial twice; check design.yaml for repeated framings")
     trials.sort(key=lambda t: t.key)
     random.Random(controls.design["seed"]).shuffle(trials)
     return trials
@@ -193,45 +222,91 @@ def plan(controls: Controls, worlds: list[World], profiles: list[str], samples: 
 
 # --- Evidence from a finished launch -----------------------------------------
 
-def stdout_of(launch) -> str:
-    path = Path(launch.launch_dir) / "stdout.log"
-    return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+def events_of(launch_dir: str) -> list[dict]:
+    """The pi event stream Workjig retained for a launch."""
+    path = Path(launch_dir) / "stdout.log"
+    events = []
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(event, dict) and isinstance(event.get("type"), str):
+                events.append(event)
+    return events
 
 
-def system_message(stdout: str) -> dict | None:
-    """The system prompt pi recorded in its event stream."""
-    for line in stdout.split("\n"):
-        try:
-            record = json.loads(line)
-        except ValueError:
-            continue
-        message = record.get("message") if isinstance(record, dict) else None
-        if (record.get("type") == "message_end" and isinstance(message, dict)
-                and message.get("role") == "system"):
+def system_message(events: list[dict]) -> dict | None:
+    """The system prompt pi recorded in its event stream, if it recorded one."""
+    for event in events:
+        message = event.get("message")
+        if event["type"] == "message_end" and isinstance(message, dict) and message.get("role") == "system":
             return message
     return None
 
 
-def stage_record(controls: Controls, result: CallResult, brief: str | None) -> dict:
-    """What one Workjig call did, including whether the context was isolated as intended."""
-    launch = result.launches[-1]
-    stdout = stdout_of(launch)
-    evidence = parse_evidence("pi", stdout)
-    system = system_message(stdout) or {}
+def exposure(controls: Controls, events: list[dict], brief: str | None) -> dict:
+    """Whether the system prompt held exactly what the design intends.
+
+    `brief` is the addendum the call must carry; None means it must carry none.
+    The digest covers every section except the working directory and the
+    addendum, so a replaced or extended base prompt shows as a different digest.
+    """
+    system = system_message(events)
+    if system is None:
+        return {"system_prompt_recorded": False}
     sections = system.get("sections") if isinstance(system.get("sections"), dict) else {}
-    record = {
+    addendum = re.sub(r"</?addendum>", "", str(sections.get("addendum", ""))).strip()
+    base = {name: text for name, text in sections.items() if name not in {"cwd", "addendum"}}
+    unexpected = sorted(set(sections) - set(controls.design["expected-system-sections"]))
+    return {
+        "system_prompt_recorded": True,
+        "system_sections": sorted(sections),
+        "unexpected_system_sections": unexpected,
+        "addendum_as_intended": addendum == (brief or "").strip(),
+        "base_prompt_digest": hashlib.sha256(json.dumps(base, sort_keys=True).encode()).hexdigest()[:16],
+    }
+
+
+def exposure_ok(record: dict) -> bool:
+    return bool(record.get("system_prompt_recorded") and record["addendum_as_intended"]
+                and not record["unexpected_system_sections"])
+
+
+def tool_use(events: list[dict], workspace: Path) -> dict:
+    """Files the agent read, and any successful tool call on a path outside its workspace."""
+    started = {event.get("toolCallId"): event for event in events if event["type"] == "tool_execution_start"}
+    read, outside = [], []
+    for event in events:
+        start = started.get(event.get("toolCallId"))
+        if event["type"] != "tool_execution_end" or event.get("isError") or start is None:
+            continue
+        path = (start.get("args") or {}).get("path")
+        if not isinstance(path, str):
+            continue
+        resolved = (workspace / path).resolve()
+        if not resolved.is_relative_to(workspace):
+            outside.append({"tool": start.get("toolName"), "path": path})
+        elif start.get("toolName") == "read":
+            read.append(str(resolved.relative_to(workspace)))
+    return {"files_read": sorted(set(read)), "outside_workspace": outside}
+
+
+def stage_record(result: CallResult) -> dict:
+    launch = result.launches[-1]
+    stdout = Path(launch.launch_dir) / "stdout.log"
+    evidence = parse_evidence("pi", stdout.read_text(encoding="utf-8", errors="replace") if stdout.is_file() else "")
+    return {
+        "call_id": result.call_id,
         "status": result.status.value,
         "launch_id": launch.launch_id,
         "launch_dir": launch.launch_dir,
         "started_at": launch.started_at,
         "finished_at": launch.finished_at,
-        "served_model": evidence.get("served_model") or evidence.get("reported_model"),
-        "system_sections": sorted(sections),
-        "unexpected_system_sections": sorted(set(sections) - set(controls.design["expected-system-sections"])),
+        "reported_model": evidence.get("reported_model"),
+        "served_model": evidence.get("served_model"),
     }
-    if brief is not None:
-        record["brief_in_system_prompt"] = brief.strip() in str(sections.get("addendum", ""))
-    return record
 
 
 def session_file(launch) -> Path:
@@ -249,6 +324,11 @@ def write_json(path: Path, value: object) -> None:
     temporary.replace(path)
 
 
+def read_status(directory: Path) -> str | None:
+    path = directory / "trial.json"
+    return json.loads(path.read_text(encoding="utf-8")).get("status") if path.is_file() else None
+
+
 def prepare_trial(directory: Path, world: World, trial: Trial) -> None:
     """Create the trial directory atomically, so an existing one is always complete."""
     if directory.exists():
@@ -260,22 +340,32 @@ def prepare_trial(directory: Path, world: World, trial: Trial) -> None:
     staging.rename(directory)
 
 
-def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path) -> dict:
+def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path, *,
+              retry_probes: bool, verify_materials: Callable[[], None]) -> dict:
+    """Run or resume one trial.
+
+    The first delivered document is the trial's observation and is never
+    re-authored. A failed probe is retried, on request, as a new Workjig call
+    against that same document and authoring session.
+    """
     directory = trials_dir / trial.dirname
     record_path = directory / "trial.json"
+    record: dict = {}
     if record_path.is_file():
         record = json.loads(record_path.read_text(encoding="utf-8"))
-        if record.get("status") in DONE | {"failed"}:
+        if record["status"] in DONE | {"failed"} or (record["status"] == "probes-incomplete" and not retry_probes):
             return record
+    verify_materials()
     prepare_trial(directory, world, trial)
+    workspace = (directory / "workspace").resolve()
     author = controls.authors[trial.profile]
     brief, task, cases = world.brief(controls, trial), world.task(controls, trial.framing), world.cases(trial.variant)
     design = controls.design
-    record: dict = {"key": trial.key, "condition": asdict(trial), "author": author, "reader": controls.reader,
-                    "status": "running"}
+    record = {"probe-history": [], **record, "key": trial.key, "condition": asdict(trial), "author": author,
+              "reader": controls.reader, "status": "running"}
     write_json(record_path, record)
 
-    with Run(directory / "author-record", directory / "workspace") as author_run:
+    with Run(directory / "author-record", workspace) as author_run:
         authoring = author_run.call(Request(
             call_id="authoring", task=task, inputs={"brief.md": brief},
             required_outputs=("document.md",), optional_outputs=("final-message.md",),
@@ -283,51 +373,74 @@ def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path) 
                 controls.pi_command(author, controls.author_options(), (), task),
                 "final-message.md", ("{workdir}/" + world.document, "{output_dir}/document.md"))),
             timeout_seconds=design["authoring-timeout-seconds"]))
-        record["authoring"] = stage_record(controls, authoring, brief)
         launch = authoring.launches[-1]
-        if authoring.status == LaunchStatus.INCOMPLETE and launch.missing_outputs == ("document.md",):
-            # The agent stopped without writing the document, for example to ask a
-            # question. That is a trial outcome, not a failure; the probes are skipped.
-            final = Path(launch.launch_dir) / "outputs" / "final-message.md"
-            if final.is_file():
-                shutil.copyfile(final, directory / "final-message.md")
-            record["status"] = "no-document"
-        elif authoring.status != LaunchStatus.DELIVERED:
+        events = events_of(launch.launch_dir)
+        record["authoring"] = {**stage_record(authoring), **exposure(controls, events, brief),
+                               **tool_use(events, workspace)}
+        delivered = authoring.status == LaunchStatus.DELIVERED
+        no_document = authoring.status == LaunchStatus.INCOMPLETE and launch.missing_outputs == ("document.md",)
+        if delivered:
+            # The Workjig delivery is the copy to score. document.md is a convenience
+            # copy; its digest in the record shows any later change.
+            document = authoring.outputs["document.md"]
+            record["document_sha256"] = hashlib.sha256(document.encode()).hexdigest()
+            (directory / "document.md").write_text(document, encoding="utf-8")
+        final = Path(launch.launch_dir) / "outputs" / "final-message.md"
+        if (delivered or no_document) and final.is_file():
+            shutil.copyfile(final, directory / "final-message.md")
+
+        if not (delivered or no_document):
             record["status"] = "failed"
+        elif not exposure_ok(record["authoring"]):
+            # Kept, but not probed: the author did not see what the condition says it saw.
+            record["status"] = "invalid-exposure"
+        elif no_document:
+            # The agent stopped without writing the document, for example to ask a
+            # question. Which kind of stop it was is for the scorer to judge from
+            # final-message.md; the runner does not infer it.
+            record["status"] = "no-document"
         else:
-            # The frozen copy is what gets scored; later file changes cannot touch it.
-            (directory / "document.md").write_text(authoring.outputs["document.md"], encoding="utf-8")
-            if "final-message.md" in authoring.outputs:
-                (directory / "final-message.md").write_text(authoring.outputs["final-message.md"], encoding="utf-8")
-            with Run(directory / "reader-record", directory / "reader-cwd") as reader_run:
-                reader = reader_run.call(Request(
-                    call_id="reader-probe", task="reader probe",
-                    inputs={"document.md": authoring.outputs["document.md"], "cases.md": cases},
+            def probe(stage: str, call: Callable[[str], CallResult]) -> dict:
+                previous = record.get(stage)
+                attempt = previous["attempt"] if previous else 1
+                if previous and previous["status"] != "delivered":
+                    record["probe-history"].append(previous)
+                    attempt += 1
+                result = call(stage if attempt == 1 else f"{stage}-{attempt}")
+                if result.status == LaunchStatus.DELIVERED:
+                    name = stage.replace("probe", "answer") + ".md"
+                    (directory / name).write_text(result.outputs["answer.md"], encoding="utf-8")
+                return {**stage_record(result), "attempt": attempt}
+
+            def read(call_id: str) -> CallResult:
+                with Run(directory / "reader-record", directory / "reader-cwd") as reader_run:
+                    return reader_run.call(controls.reader_request(
+                        call_id, document, cases, controls.render("reader-probe.md", concept=world.concept)))
+
+            def ask_author(call_id: str) -> CallResult:
+                return author_run.call(Request(
+                    call_id=call_id, task="author probe", inputs={"brief.md": brief, "cases.md": cases},
                     required_outputs=("answer.md",),
-                    worker=CommandWorker(name="reader", output_protocol="pi-json", argv=staged(
-                        controls.pi_command(controls.reader, ("--no-tools",),
-                                            ("@{input_dir}/document.md", "@{input_dir}/cases.md"),
-                                            controls.render("reader-probe.md", concept=world.concept)),
+                    worker=CommandWorker(name=trial.profile, output_protocol="pi-json", argv=staged(
+                        controls.pi_command(author, (*controls.author_options(), "--fork", str(session_file(launch))),
+                                            ("@{input_dir}/cases.md",),
+                                            controls.render("author-probe.md", concept=world.concept)),
                         "answer.md")),
                     timeout_seconds=design["probe-timeout-seconds"]))
-            record["reader-probe"] = stage_record(controls, reader, None)
-            probe = author_run.call(Request(
-                call_id="author-probe", task="author probe", inputs={"brief.md": brief, "cases.md": cases},
-                required_outputs=("answer.md",),
-                worker=CommandWorker(name=trial.profile, output_protocol="pi-json", argv=staged(
-                    controls.pi_command(author, (*controls.author_options(), "--fork", str(session_file(launch))),
-                                        ("@{input_dir}/cases.md",),
-                                        controls.render("author-probe.md", concept=world.concept)),
-                    "answer.md")),
-                timeout_seconds=design["probe-timeout-seconds"]))
-            # A forked session does not emit its system prompt again, so there is
-            # nothing to check the brief against here.
-            record["author-probe"] = stage_record(controls, probe, None)
-            for name, result in (("reader-answer.md", reader), ("author-answer.md", probe)):
-                if result.status == LaunchStatus.DELIVERED:
-                    (directory / name).write_text(result.outputs["answer.md"], encoding="utf-8")
-            delivered = reader.status == probe.status == LaunchStatus.DELIVERED
-            record["status"] = "complete" if delivered else "failed"
+
+            record["reader-probe"] = probe("reader-probe", read)
+            record["reader-probe"].update(
+                exposure(controls, events_of(record["reader-probe"]["launch_dir"]), None))
+            record["author-probe"] = probe("author-probe", ask_author)
+            # A forked session does not record its system prompt again, so the
+            # author probe has no exposure check; its tool use is recorded.
+            record["author-probe"].update(tool_use(events_of(record["author-probe"]["launch_dir"]), workspace))
+            if not all(record[stage]["status"] == "delivered" for stage in PROBES):
+                record["status"] = "probes-incomplete"
+            elif not exposure_ok(record["reader-probe"]):
+                record["status"] = "invalid-exposure"
+            else:
+                record["status"] = "complete"
     write_json(record_path, record)
     return record
 
@@ -341,6 +454,29 @@ def digest(*roots: Path) -> str:
         for path in sorted(p for p in ([root] if root.is_file() else root.rglob("*")) if p.is_file()):
             hasher.update(str(path.relative_to(root.parent)).encode() + b"\0" + path.read_bytes() + b"\0")
     return hasher.hexdigest()
+
+
+def materials(controls: Controls, worlds_root: Path) -> dict[str, str]:
+    return {"controls": digest(controls.root), "worlds": digest(worlds_root),
+            "scripts": digest(Path(__file__).resolve(), STAGE)}
+
+
+def environment(controls: Controls) -> dict[str, str]:
+    """The pi and Workjig that produce this run's calls; a run must not mix versions."""
+    executable = shutil.which(controls.pi)
+    if executable is None:
+        raise SystemExit(f"pi executable not found: {controls.pi}")
+    version = subprocess.run([executable, "--version"], capture_output=True, text=True, check=False)
+    reported = (version.stdout or version.stderr).strip()
+    if version.returncode != 0 or not reported:
+        raise SystemExit(f"{executable} --version failed")
+    # pi reads replacement and appended system prompts from its configuration directory.
+    agent_dir = Path(os.environ.get("PI_CODING_AGENT_DIR", "~/.pi/agent")).expanduser()
+    for name in ("SYSTEM.md", "APPEND_SYSTEM.md"):
+        if (agent_dir / name).exists():
+            raise SystemExit(f"{agent_dir / name} would change every call's system prompt; move it away first")
+    return {"pi": str(Path(executable).resolve()), "pi_version": reported,
+            "workjig_version": importlib.metadata.version("workjig")}
 
 
 def check_runs_dir(runs: Path) -> Path:
@@ -358,28 +494,33 @@ def check_runs_dir(runs: Path) -> Path:
     return runs
 
 
-def open_manifest(runs: Path, controls: Controls, worlds_root: Path) -> None:
-    """Record what this run directory was produced from; refuse to mix materials."""
-    materials = {"controls": digest(controls.root), "worlds": digest(worlds_root),
-                 "scripts": digest(Path(__file__).resolve(), STAGE)}
+@contextmanager
+def controller(runs: Path):
+    """One controller per runs directory: trial state is rewritten outside Workjig's locks."""
+    with open(runs / "controller.lock", "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise SystemExit(f"another run_experiment.py is using {runs}") from None
+        yield
+
+
+def open_manifest(runs: Path, controls: Controls, worlds_root: Path) -> dict:
+    """Record what this run directory is produced from; refuse to mix materials or versions."""
+    current = {"materials": materials(controls, worlds_root), "environment": environment(controls)}
     path = runs / "manifest.json"
     if path.is_file():
-        recorded = json.loads(path.read_text(encoding="utf-8"))["materials"]
-        changed = [name for name in materials if materials[name] != recorded.get(name)]
+        recorded = json.loads(path.read_text(encoding="utf-8"))
+        changed = [f"{group}.{name}" for group, values in current.items()
+                   for name, value in values.items() if recorded[group].get(name) != value]
         if changed:
             raise SystemExit(f"{', '.join(changed)} changed since {path} was written. "
-                             "Use a new runs directory; do not mix materials in one run.")
-        return
-    version = subprocess.run([controls.pi, "--version"], capture_output=True, text=True, check=False)
-    write_json(path, {
-        "created_at": datetime.now(UTC).isoformat(),
-        "materials": materials,
-        "pi_version": (version.stdout or version.stderr).strip(),
-        "workjig_version": importlib.metadata.version("workjig"),
-        "design": controls.design,
-        "authors": controls.authors,
-        "reader": controls.reader,
-    })
+                             "Use a new runs directory; do not mix materials or versions in one run.")
+        return recorded
+    manifest = {"created_at": datetime.now(UTC).isoformat(), **current, "design": controls.design,
+                "authors": controls.authors, "reader": controls.reader}
+    write_json(path, manifest)
+    return manifest
 
 
 # --- Commands -----------------------------------------------------------------
@@ -395,64 +536,77 @@ def command_plan(args, controls, worlds, trials) -> int:
 
 def command_run(args, controls, worlds, trials) -> int:
     runs = check_runs_dir(args.runs)
-    open_manifest(runs, controls, args.worlds)
-    trials_dir = runs / "trials"
-    trials_dir.mkdir(exist_ok=True)
-    by_name = {world.name: world for world in worlds}
+    with controller(runs):
+        manifest = open_manifest(runs, controls, args.worlds)
+        trials_dir = runs / "trials"
+        trials_dir.mkdir(exist_ok=True)
+        by_name = {world.name: world for world in worlds}
 
-    def status_of(trial: Trial) -> str | None:
-        path = trials_dir / trial.dirname / "trial.json"
-        return json.loads(path.read_text(encoding="utf-8")).get("status") if path.is_file() else None
+        def verify_materials() -> None:
+            # Templates, cases and workspaces are read as each trial starts.
+            if materials(controls, args.worlds) != manifest["materials"]:
+                raise RuntimeError("controls, worlds or scripts changed during the run")
 
-    pending = []
-    for trial in trials:
-        status = status_of(trial)
-        if status in DONE:
-            continue
-        # An interrupted trial ("running") resumes: Workjig replays its delivered
-        # calls and refuses to relaunch one whose worker may still be alive.
-        if status == "failed" and not args.rerun_failed:
-            print(f"skipped  {trial.dirname}  failed; --rerun-failed sets it aside and starts fresh")
-            continue
-        if status is not None and args.rerun_failed:
-            directory = trials_dir / trial.dirname
-            number = len(list(trials_dir.glob(directory.name + ".set-aside-*"))) + 1
-            directory.rename(directory.with_name(f"{directory.name}.set-aside-{number}"))
-        pending.append(trial)
-    pending = pending[:args.limit] if args.limit else pending
-    print(f"{len(pending)} trials to run, {len(trials) - len(pending)} done, skipped or beyond --limit",
-          file=sys.stderr)
+        # Choose the batch before touching anything, so --limit bounds what is set aside.
+        pending, unresolved = [], Counter()
+        for trial in trials:
+            status = read_status(trials_dir / trial.dirname)
+            if status in DONE:
+                continue
+            if status == "failed" and not args.rerun_failed:
+                unresolved["failed"] += 1
+            elif status == "probes-incomplete" and not args.retry_probes:
+                unresolved["probes-incomplete"] += 1
+            else:
+                pending.append((trial, status))
+        if args.limit:
+            pending = pending[:args.limit]
+        for trial, status in pending:
+            # "failed" means authoring failed: nothing was observed, so a fresh
+            # attempt replaces it. "running" was interrupted: with --rerun-failed
+            # it is set aside too, otherwise Workjig resumes it.
+            if args.rerun_failed and status in {"failed", "running"}:
+                directory = trials_dir / trial.dirname
+                number = len(list(trials_dir.glob(directory.name + ".set-aside-*"))) + 1
+                directory.rename(directory.with_name(f"{directory.name}.set-aside-{number}"))
+        print(f"{len(pending)} trials to run; left alone: {dict(unresolved) or 'none'}", file=sys.stderr)
 
-    outcomes: Counter[str] = Counter()
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures = {pool.submit(run_trial, controls, by_name[t.world], t, trials_dir): t for t in pending}
-        for future in as_completed(futures):
-            trial = futures[future]
-            try:
-                status = future.result()["status"]
-            except (WorkjigError, OSError, RuntimeError, ValueError) as error:
-                # The trial stays "running". Rerun to resume it, or use --rerun-failed.
-                status = f"error: {error}"
-            outcomes[status.split(":")[0]] += 1
-            print(f"{status:<12} {trial.dirname}  {trial.key}", flush=True)
-    print(json.dumps(outcomes), file=sys.stderr)
-    return 0 if set(outcomes) <= DONE else 1
+        outcomes: Counter[str] = Counter()
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            futures = {pool.submit(run_trial, controls, by_name[trial.world], trial, trials_dir,
+                                   retry_probes=args.retry_probes, verify_materials=verify_materials): trial
+                       for trial, _ in pending}
+            for future in as_completed(futures):
+                trial = futures[future]
+                try:
+                    status = future.result()["status"]
+                except (WorkjigError, OSError, RuntimeError, ValueError) as error:
+                    # The trial stays "running". Rerun to resume it, or use --rerun-failed.
+                    status = f"error: {error}"
+                outcomes[status.split(":")[0]] += 1
+                print(f"{status:<18} {trial.dirname}  {trial.key}", flush=True)
+        print(json.dumps({"ran": outcomes, "left alone": unresolved}), file=sys.stderr)
+        return 0 if set(outcomes) <= DONE and not unresolved else 1
 
 
 def command_status(args, controls, worlds, trials) -> int:
     counts: Counter[tuple[str, str]] = Counter()
     for trial in trials:
-        path = args.runs.resolve() / "trials" / trial.dirname / "trial.json"
-        status = json.loads(path.read_text(encoding="utf-8")).get("status") if path.is_file() else "not-started"
+        status = read_status(args.runs.resolve() / "trials" / trial.dirname) or "not-started"
         counts[(trial.profile, status)] += 1
     for (profile, status), count in sorted(counts.items()):
-        print(f"{profile:<20} {status:<12} {count}")
+        print(f"{profile:<20} {status:<18} {count}")
     return 0
 
 
-def command_canary(args, controls, worlds, trials) -> int:
-    """Check, for each profile, that the brief reaches the system prompt and no context file does."""
+def command_canary(args, controls) -> int:
+    """Check each profile's real invocation shape for unintended system-prompt content.
+
+    The workspace holds decoy context and pi system-prompt files. An author call
+    must carry exactly the brief; the reader call must carry no addendum.
+    """
     runs = check_runs_dir(args.runs)
+    environment(controls)
     root = runs / "canary" / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     profiles = {name: controls.authors[name] for name in args.profile_names} | {"reader": controls.reader}
     task = controls.render("canary-task.md")
@@ -460,29 +614,38 @@ def command_canary(args, controls, worlds, trials) -> int:
     for name, profile in profiles.items():
         token, decoy = secrets.token_hex(6), secrets.token_hex(6)
         workspace = root / name / "workspace"
-        workspace.mkdir(parents=True)
-        for context_file in ("AGENTS.md", "CLAUDE.md"):
-            (workspace / context_file).write_text(f"The decoy codeword is {decoy}.\n", encoding="utf-8")
+        (workspace / ".pi").mkdir(parents=True)
+        for decoy_file in ("AGENTS.md", "CLAUDE.md", ".pi/SYSTEM.md", ".pi/APPEND_SYSTEM.md"):
+            (workspace / decoy_file).write_text(f"The decoy codeword is {decoy}.\n", encoding="utf-8")
         brief = controls.render("canary-brief.md", token=token)
-        options = ("--no-tools", "--append-system-prompt", "{input_dir}/brief.md") if name == "reader" \
-            else controls.author_options()
-        with Run(root / name / "record", workspace) as run:
-            result = run.call(Request(
+        if name == "reader":
+            # The codeword travels in the attached document: the reader gets no brief.
+            request, intended = controls.reader_request("canary", brief, "No cases.\n", task), None
+        else:
+            intended = brief
+            request = Request(
                 call_id="canary", task=task, inputs={"brief.md": brief}, required_outputs=("answer.md",),
-                worker=CommandWorker(name=name, output_protocol="pi-json",
-                                     argv=staged(controls.pi_command(profile, options, (), task), "answer.md")),
-                timeout_seconds=controls.design["probe-timeout-seconds"]))
-        report = stage_record(controls, result, brief)
-        stdout = stdout_of(result.launches[-1])
-        report["decoy_context_file_loaded"] = decoy in json.dumps(system_message(stdout) or {})
+                worker=CommandWorker(name=name, output_protocol="pi-json", argv=staged(
+                    controls.pi_command(profile, controls.author_options(), (), task), "answer.md")),
+                timeout_seconds=controls.design["probe-timeout-seconds"])
+        with Run(root / name / "record", workspace) as run:
+            result = run.call(request)
+        events = events_of(result.launches[-1].launch_dir)
+        report = {**stage_record(result), **exposure(controls, events, intended)}
+        report["decoy_loaded"] = decoy in json.dumps(system_message(events) or {})
         report["answer_has_codeword"] = token in result.outputs.get("answer.md", "")
-        # The reader gets no tools, so its prompt may legitimately lack sections.
-        report["ok"] = (result.status == LaunchStatus.DELIVERED and report["brief_in_system_prompt"]
-                        and not report["decoy_context_file_loaded"] and not report["unexpected_system_sections"]
-                        and report["answer_has_codeword"])
+        report["ok"] = (result.status == LaunchStatus.DELIVERED and exposure_ok(report)
+                        and not report["decoy_loaded"] and report["answer_has_codeword"])
         failed = failed or not report["ok"]
         print(json.dumps({"profile": name, **profile, **report}, indent=2))
     return 1 if failed else 0
+
+
+def positive(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return value
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -490,30 +653,33 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=("plan", "canary", "run", "status"))
     parser.add_argument("--controls", type=Path, default=HERE / "controls", help="controls directory")
     parser.add_argument("--worlds", type=Path, default=HERE / "worlds", help="directory of world directories")
-    parser.add_argument("--runs", type=Path, help="run directory, outside any checkout (canary, run, status)")
+    parser.add_argument("--runs", type=Path, help="run directory, outside any project (canary, run, status)")
     parser.add_argument("--world", action="append", dest="world_names", help="only this world (repeatable)")
     parser.add_argument("--profile", action="append", dest="profile_names",
                         help="only this author profile (repeatable; default: every author in profiles.yaml)")
-    parser.add_argument("--samples", type=int, help="completions per cell (default: design.yaml)")
-    parser.add_argument("--limit", type=int, help="run at most this many pending trials, in plan order")
-    parser.add_argument("--jobs", type=int, default=1, help="trials to run at once")
+    parser.add_argument("--samples", type=positive, help="completions per cell (default: design.yaml)")
+    parser.add_argument("--limit", type=positive, help="run at most this many pending trials, in plan order")
+    parser.add_argument("--jobs", type=positive, default=1, help="trials to run at once")
     parser.add_argument("--rerun-failed", action="store_true",
-                        help="set failed or interrupted trials aside and run them fresh; "
+                        help="set aside trials whose authoring failed or was interrupted and run them fresh; "
                              "first confirm no pi process of an interrupted trial is still running")
+    parser.add_argument("--retry-probes", action="store_true",
+                        help="retry failed probes against the document already delivered")
     parser.add_argument("--pi", help="pi executable (default: design.yaml)")
     args = parser.parse_args(argv)
 
     controls = Controls(args.controls.resolve(), args.pi)
     args.worlds = args.worlds.resolve()
-    args.profile_names = args.profile_names or list(controls.authors)
+    args.profile_names = list(dict.fromkeys(args.profile_names or controls.authors))
     unknown = set(args.profile_names) - set(controls.authors)
     if unknown:
         raise SystemExit(f"unknown author profiles: {', '.join(sorted(unknown))}")
-    args.samples = args.samples or controls.design["samples"]
+    args.samples = args.samples or positive(str(controls.design["samples"]))
     if args.command != "plan" and args.runs is None:
         parser.error(f"{args.command} needs --runs")
     if args.command == "canary":
-        return command_canary(args, controls, [], [])
+        with controller(check_runs_dir(args.runs)):
+            return command_canary(args, controls)
     worlds = load_worlds(args.worlds, args.world_names)
     trials = plan(controls, worlds, args.profile_names, args.samples)
     return {"plan": command_plan, "run": command_run, "status": command_status}[args.command](
