@@ -1,0 +1,32 @@
+type: agentic-system-analyses/types/agentic-system-analysis-set.md
+members:
+  boundary.md:
+    sha256: adfa11e711be6179a5623e98d1bd109856bf78bb3330f171beea7a64e98c04c4
+  runtime.md:
+    sha256: 604cb0a368b5958b34b30620b4604f15625411c6ab106c80c2d095d7580296b5
+  memory.md:
+    sha256: 0ea914bf2e872947ae0c137b66538d5cab1a781687c36a45aa5a6e92a52e8852
+  epistemic.md:
+    sha256: 3ba32ff3b8aab8a89962540a3b0f0692020c8ed651d4b460364b63b77ec8ceff
+  workflow.md:
+    sha256: 560f5dc2c704888396273e9cce7095a25232b511a565e239288f934771a2d0d4
+  reconciliation.md:
+    sha256: b8797a4441c18c8fdb5bc26c10c73f50d47e8bae1b3a899124a47b1a73b95e47
+  memory-profile.md:
+    sha256: 790f73b1e042098d996f59ee0a6c78f7a706730e372af7c308f411049a849914
+  synthesis.md:
+    sha256: 2c051e17f1813302a69f960e0aaa73d6b0d6db92f0b186aa3523779a0a4df17b
+  report-verification.md:
+    sha256: 6ed855eb61bef0eb806361fe23e55dc8e99a4c21f00f24da0c9c3fac2e36e006
+  profile-verification.md:
+    sha256: 76372356e56e915b8beedaa12b5ef116b6ff283f13bf33830a27b7e6f2497fe6
+  synthesis-verification.md:
+    sha256: f7446095273d4aa93216550260b86a686c1f41c828cba36dfcf72070f2de2d5c
+  overview.md:
+    sha256: 16beb9478dcdda4473255d863bec485bed4409897fce9664a16a8c29a2704c92
+worker:
+  profile: pi-sol
+  harness: pi
+  launch-model: gpt-6.2-sol
+  effort: medium
+  model: gpt-6.2-sol
