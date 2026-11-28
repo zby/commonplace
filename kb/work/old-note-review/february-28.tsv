@@ -16,7 +16,7 @@ kb/notes/claw-design.md	traced-and-triaged	kb/tags/README.md
 kb/notes/claw-learning-is-broader-than-retrieval.md	retired-after-triage	kb/theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md
 kb/notes/commonplace-architecture.md	traced-and-triaged	kb/reference/architecture.md
 kb/notes/commonplace-installation-architecture.md	traced-and-triaged	kb/reference/adr/006-two-tree-installation-layout.md
-kb/notes/context-loading-strategy.md	untraced	—
+kb/notes/context-loading-strategy.md	traced-and-triaged	kb/theory/always-loaded-context-mechanisms-in-agent-harnesses.md;kb/theory/instruction-specificity-should-match-loading-frequency.md
 kb/notes/continuous-learning-is-stabilisation-during-deployment.md	untraced	—
 kb/notes/convert-still-requires-semantic-description.md	pilot-reviewed	kb/theory/convert-still-requires-semantic-description.md
 kb/notes/crystallisation.md	untraced	—
