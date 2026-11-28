@@ -6,6 +6,7 @@ profiles:
   haiku: {harness: claude-code, launch-model: haiku, effort: medium}
   codex-sol: {harness: codex, launch-model: gpt-6.2-sol, effort: medium}
   codex-luna: {harness: codex, launch-model: gpt-6-luna, effort: medium}
+  codex-astra: {harness: codex, launch-model: gpt-6.2-astra, effort: medium}
   pi-sol: {harness: pi, launch-model: gpt-6.2-sol, effort: medium}
   pi-ultramarine: {harness: pi, launch-model: paperinstruments/ultramarine-1-flash, effort: "off"}
   pi-luna: {harness: pi, launch-model: gpt-6-luna, effort: medium}
