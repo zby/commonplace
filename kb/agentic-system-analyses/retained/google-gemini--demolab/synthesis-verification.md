@@ -1,0 +1,28 @@
+---
+type: agentic-system-analyses/types/agentic-system-verification.md
+description: "Verification of Gemini DemoLab’s public synthesis of shipped skill guidance and external-host limits at the pinned commit."
+run-id: AAS-2026-11-28-demolab-36e18f16e5b5-01
+reviewed-boundary: "6a5e364114af46a31afd64f833a41e3d83271da6"
+---
+
+# Gemini DemoLab synthesis verification
+
+## Verification
+
+The [public synthesis](synthesis.md#bounded-synthesis) supports its central conclusion: DemoLab ships advisory instructions for two workflows, not the runtime that executes them. It gives the revision and cutoff and distinguishes design evidence and reported evaluations from inspectable runs. Installation makes guidance available in principle; neither a manifest locator nor task-fit prose establishes actual delivery. The negative about dispatch and executable gates applies only to the shipped tree. The synthesis does not turn that negative into a claim about host enforcement, route reachability or bypass. SRC-1: `README.md`, `CONTRIBUTING.md`, `.codex-plugin/plugin.json`; [Source register](boundary.md#source-register), [RT-RTE-skill-installation](runtime.md#rt-rte-skill-installation), [MEM-OBJ-skill-description](memory.md#mem-obj-skill-description), [RT-ABS-local-dispatch](runtime.md#rt-abs-local-dispatch).
+
+The research account preserves the conditions on each control: activated broad work with delegation tools, a direct fallback without those tools, and a separate narrow-request option that does not imply host activation. A browser role does not grant access, and the work budget does not determine context size or guarantee termination. The prose distinguishes checks against primary sources from partial returns, conditional straggler cancellation, important-gap follow-up and fresh verification for high-stakes or data-heavy reports. The lead retains the inclusion decision; no independent veto or warranted synthesis follows. The artifact path pairs the full report with a short pointer and key decisions; the headless branch returns the answer itself. Neither is agent read-back, and the account leaves other missing-path and write-failure cases open. SRC-1: `skills/deep-research/SKILL.md`; [workflow account](workflow.md#workflow-account), [RT-RTE-direct-research](runtime.md#rt-rte-direct-research), [EPI-RTE-check-primary](epistemic.md#epi-rte-check-primary), [EPI-RTE-select-partials](epistemic.md#epi-rte-select-partials), [WF-RTE-escalated-verification](workflow.md#wf-rte-escalated-verification), [EPI-RTE-synthesize-report](epistemic.md#epi-rte-synthesize-report), [MEM-OBJ-final-report](memory.md#mem-obj-final-report).
+
+The design account keeps the imagery choice conditional and separates the code and copy checks from the browser or screenshot procedure. A copy audit is not a factual check. Sampled views can guide a focused correction of the work product; the public account claims neither equivalent visual review without tools nor an enforcing stop, comprehensive compliance, mandatory retest or deployment. SRC-1: `skills/gemini-frontend-design/SKILL.md`; [RT-RTE-frontend-delivery](runtime.md#rt-rte-frontend-delivery), [EPI-RTE-audit-copy](epistemic.md#epi-rte-audit-copy), [EPI-RTE-capture-views](epistemic.md#epi-rte-capture-views), [EPI-RTE-apply-fixes](epistemic.md#epi-rte-apply-fixes).
+
+The carry-forward account distinguishes afforded consultation of an existing project from observed reuse or known lineage. Fresh token authorship without prescribed per-change human admission does not establish admission for inherited settings; none of the records links a render-informed fix to a convention used later. The local absence of an automatic trace-to-skill route is not a general negative about trace-fed updates or host memory. The synthesis does not infer theory revision, reflection on skill operation, autonomous revision, learning benefit or exercised self-improvement from task-local fixes or ordinary maintenance. Its preference figures remain attributed whole-skill comparisons, not factual accuracy, accessibility or component effects. The proposed host traces and controlled contrasts address distinct questions about operation and benefit. SRC-1: `skills/gemini-frontend-design/SKILL.md`, `CONTRIBUTING.md`, `README.md`; [MEM-OBJ-project-code](memory.md#mem-obj-project-code), [EPI-RTE-apply-fixes](epistemic.md#epi-rte-apply-fixes), [MEM-ABS-local-trace-admission](memory.md#mem-abs-local-trace-admission), [RT-RTE-skill-contribution](runtime.md#rt-rte-skill-contribution), [RT-CLM-reported-preferences](runtime.md#rt-clm-reported-preferences).
+
+The synthesis respects all three supersessions: returned findings are not search histories, the delivered report is not its locator, and the captured images are not the coding agent’s judgment. No unresolved reconciliation conflict needs carriage. The [Limitations table](synthesis.md#limitations) carries the report verification’s eligibility and enforcement limit, including the separate contributor agreement and the distinction between declared approving review and actual platform enforcement. Profile verification declared no additional limit; the table still preserves unknown project lineage, curation and trace provenance. I used the handed records and made no frozen-source reads. SRC-1: `skills/deep-research/SKILL.md`, `skills/gemini-frontend-design/SKILL.md`, `CONTRIBUTING.md`; [MEM-OBJ-track-findings](memory.md#mem-obj-track-findings), [MEM-OBJ-final-report](memory.md#mem-obj-final-report), [MEM-OBJ-rendered-screenshots](memory.md#mem-obj-rendered-screenshots), [RT-RTE-skill-contribution](runtime.md#rt-rte-skill-contribution), [EPI-RTE-review-submission](epistemic.md#epi-rte-review-submission).
+
+## Blockers
+
+none
+
+## Limits
+
+none
