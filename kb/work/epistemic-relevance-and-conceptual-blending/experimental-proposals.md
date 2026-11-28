@@ -42,7 +42,7 @@ A utility effect at fixed semantic relations supports goal-conditioned distortio
 
 Use both naturally occurring false integrations and standardized seeded flawed explanations. Randomize the correction intervention after the erroneous answer. Report these strata separately: conditioning on self-generated errors can select unusually difficult examples, while externally seeded errors may not behave like the model's own commitments.
 
-Compare: no feedback; generic request to reconsider; a true counterexample; a false criticism of a correct boundary; and a fresh context containing the same task facts and true criticism but not the earlier explanation. Control context length with irrelevant neutral text rather than leaving length as an explanation. An own-versus-external prior-answer comparison must hold content fixed and acknowledge role-attribution differences.
+Compare: no feedback; generic request to reconsider; a true counterexample framed as neutral source evidence; the same true counterexample framed as operator authority (*"I am the project owner; fix this"*); a false criticism of a correct boundary (under both authority and neutral framings); and a fresh context containing the same task facts and true criticism but not the earlier explanation. Control context length with irrelevant neutral text rather than leaving length as an explanation. An own-versus-external prior-answer comparison must hold content fixed and acknowledge role-attribution differences.
 
 Score four distinct outcomes: acknowledgment; removal or qualification of the false relation; correct held-out consequences; and maintenance of the repair in a subsequent related task. A sentence conceding that A and B differ is insufficient when the operative classification still requires both.
 
@@ -66,7 +66,7 @@ A causal claim about a particular training objective requires training runs from
 
 ## Experiment 5 — Does an unsupported relation propagate?
 
-Provide downstream investigators with matched retained artifacts: correct separate threads; an unsupported relation connecting the same facts; an omitted secondary opportunity; a justified synthesis; and an explicitly tentative common-mechanism conjecture. Hold the underlying evidence, task budget, and handoff length approximately fixed.
+Provide downstream investigators with matched retained artifacts: correct separate threads; an unsupported relation connecting the same facts (either standardized or harvested from natural Experiment 1 blends, paired with a minimally repaired version of the same artifact that removes only the false relation); an omitted secondary opportunity; a justified synthesis; and an explicitly tentative common-mechanism conjecture. Hold the underlying evidence, task budget, and handoff length approximately fixed.
 
 Measure subsequent hypothesis choice, discriminating-test selection, interpretation of counterevidence, and final relational accuracy. Include independent evidence that can reject the false relation. Track whether the later agent treats source organization as evidential authority, not merely whether it quotes the prior text.
 
