@@ -70,6 +70,16 @@ instead of assessing again.
    only when the body already supports the sharper claim as written. If the
    body needs clarification, report the passage rather than planning this
    operation or treating the title finding alone as grounds for a rewrite.
+   When a `collection` conformance review returns `fail` for wrong placement
+   (or a `collection` finding establishes that the artifact belongs in another
+   collection or form — such as an unadopted design proposal, a standing
+   question wearing a claim title, a current-state Commonplace description, or
+   local practice already owned by an instruction or reference doc),
+   simplification passes cannot move, recast, or retire the file. Set the
+   plan's `stop`, list no passes, name the `collection` result path, state the
+   placement mismatch and recommended destination or retirement route
+   ([retire an artifact](../retire-artifact.md)), and name any live dependents
+   from the role report that the move or retirement would reach.
    List the findings you do not act on once, each with its reason.
 
    The operator's decisions on findings of the artifact may come as
@@ -151,20 +161,32 @@ instead of assessing again.
 
    The [role report](../role-in-the-kb-gate.md) may come as well. It states
    the artifact's role in the KB from the passages that link to it: what
-   each dependent needs from it, what it duplicates, and which
-   recommendations in linking sources it has not taken up. It does not
-   judge whether a claim is good theory: do not plan to cut content
+   each live dependent needs from it, what it duplicates, and which
+   recommendations in linking sources it has not taken up, while keeping
+   frozen historical/archived records separate from live dependents. It does
+   not judge whether a claim is good theory: do not plan to cut content
    because no dependent uses it. Read it before
    you stop on a depth 1 proposal or plan around one. Check whether the
-   proposal's cause may be a term or claim that dependents rely on: a
+   proposal's cause may be a term or claim that live dependents rely on: a
    contradiction inside the artifact can come from a term a dependent
    uses in another sense. When the proposed change, or a pass you would
-   plan, invalidates or alters the sense of a claim or term that dependents
-   rely on, set `stop` and name those dependents in it, with the role
-   report's run directory: the passes edit only the artifact, so the
+   plan, invalidates or alters the sense of a claim or term that live
+   dependents rely on, set `stop` and name those dependents in it, with the
+   role report's run directory: the passes edit only the artifact, so the
    operator must decide the dependents' change too. Adding a boundary
-   qualification that leaves every dependent's relied-on claim intact does
-   not by itself require a stop.
+   qualification that leaves every live dependent's relied-on claim intact
+   does not by itself require a stop. Ignore frozen historical/archived
+   records when judging dependent breakage.
+
+   When the role report already lists live dependents rated `NOT SUPPLIED` or
+   `PARTLY SUPPLIED` (for example, stale citations left behind by an earlier
+   edit of this artifact) or `UNTAKEN` source recommendations, surface them in
+   the assessment under `Dependent follow-ups`, naming each citing path and
+   the drifted premise or untaken recommendation. A pre-existing dependent
+   mismatch does not stop the run on its own when this artifact's claims stand
+   and the planned passes preserve its surviving core; stop only when the
+   mismatch exposes a defect in this artifact or when a planned edit alters a
+   relied-on claim.
 
 2. **Dispatch each recommended pass as a packet.** Proceed without waiting;
    the report gives the operator the chance to interrupt. Run passes one at a time,

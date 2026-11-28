@@ -33,6 +33,15 @@ ORIGIN = "controller: inbound links collected from kb/"
 """The origin recorded for the collected text, which is no file."""
 EXCLUDED = ("reports", "workflow-state", "work")
 """Directories directly under kb/ whose files are not inbound contexts: operational outputs and workshops."""
+HISTORICAL_COLLECTIONS = ("agent-memory-systems",)
+"""Frozen historical collections directly under kb/ whose files are not live dependents."""
+KIND_ORDER = {"live": 0, "source": 1, "historical": 2}
+"""Cap priority: live dependents first, then dated source records, then frozen historical/archived records."""
+KIND_LABELS = {
+    "live": "live dependent",
+    "source": "dated source record (check for untaken recommendations; narrative is dated)",
+    "historical": "historical/archived record (frozen; not a live dependent)",
+}
 MAX_LINKING_FILES = 30
 MAX_PASSAGES_PER_FILE = 5
 MAX_PASSAGE_CHARS = 1200
@@ -46,6 +55,17 @@ class Linking:
     title: str
     description: str
     passages: tuple[str, ...]         # each passage that holds a link to the note, in file order
+    kind: str = "live"                # one of KIND_ORDER: live, source, or historical
+
+
+def _kind(kb_rel: Path) -> str:
+    """Classify a kb-relative path as a live dependent, dated source record, or frozen historical/archived record."""
+    parts = kb_rel.parts
+    if parts[0] in HISTORICAL_COLLECTIONS or "archive" in parts[:-1]:
+        return "historical"
+    if parts[0] == "sources":
+        return "source"
+    return "live"
 
 
 def _passage(body: str, offset: int) -> str:
@@ -83,8 +103,15 @@ def _candidates(root: Path, note: Path) -> list[Path]:
 
 
 def linking(root: Path, note: str) -> list[Linking]:
-    """Every file under kb/, outside the exclusions, that links to the repository-relative `note`."""
+    """Every file under kb/, outside the exclusions, that links to the repository-relative `note`.
+
+    Ordered live dependents first, then dated source records, then frozen
+    historical/archived records (alphabetically by path within each kind),
+    so `MAX_LINKING_FILES` never crowds out live dependents behind frozen
+    records.
+    """
     root = root.resolve()
+    kb = kb_root(root)
     target = (root / note).resolve()
     found = []
     for path in _candidates(root, target):
@@ -99,7 +126,9 @@ def linking(root: Path, note: str) -> list[Linking]:
             parsed = frontmatter.parse(text)
             description = parsed.data.get("description") if parsed.ok else None
             found.append(Linking(path.relative_to(root).as_posix(), extract_title(body),
-                                 description if isinstance(description, str) else "", passages))
+                                 description if isinstance(description, str) else "", passages,
+                                 _kind(path.relative_to(kb))))
+    found.sort(key=lambda entry: (KIND_ORDER[entry.kind], entry.path))
     return found
 
 
@@ -117,10 +146,10 @@ def render(note: str, found: list[Linking]) -> str:
         return head + f"No file links to this note. Searched: {scope}.\n"
     text = head + f"{len(found)} file(s) link to this note. Searched: {scope}.\n"
     if len(found) > MAX_LINKING_FILES:
-        text += (f"\nOnly the first {MAX_LINKING_FILES} files by path are shown; "
-                 f"{len(found) - MAX_LINKING_FILES} more were cut.\n")
+        text += (f"\nOnly the first {MAX_LINKING_FILES} files (live dependents first, then dated source records, "
+                 f"then historical/archived records) are shown; {len(found) - MAX_LINKING_FILES} more were cut.\n")
     for entry in found[:MAX_LINKING_FILES]:
-        text += (f"\n## `{entry.path}`\n\n- Title: {entry.title}\n"
+        text += (f"\n## `{entry.path}`\n\n- Kind: {KIND_LABELS[entry.kind]}\n- Title: {entry.title}\n"
                  f"- Description: {entry.description or '(none)'}\n")
         for passage in entry.passages[:MAX_PASSAGES_PER_FILE]:
             text += "\n" + _quoted(passage) + "\n"

@@ -83,12 +83,16 @@ order. The procedures differ only in how the plan is made.
   results are reused and new ones go to the shared store. The assessor
   then reads the `warn` and `fail` results, the depth 1 reports, the
   compression synthesis report and the role report. If a depth 1 report
-  proposes changing what the artifact is, the plan stops and nothing is
-  edited. The role report shows which dependents rely on the artifact's
-  terms and claims; the stop names those a change would reach. Each pass
-  receives the report's `## Role` section as its `kb-role` input and leaves
-  the terms and claims it lists as relied on. The edited text is not
-  reviewed again.
+  proposes changing what the artifact is, or a `collection` conformance
+  review fails on wrong placement, the plan stops and nothing is
+  edited. The role report shows which live dependents rely on the
+  artifact's terms and claims (keeping frozen historical/archived records
+  separate); the stop names those a change would reach, and the assessment
+  surfaces any pre-existing `NOT SUPPLIED`/`PARTLY SUPPLIED` live
+  dependents or `UNTAKEN` source recommendations for operator follow-up.
+  Each pass receives the report's `## Role` section as its `kb-role` input
+  and leaves the terms and claims it lists as relied on. The edited text is
+  not reviewed again.
 
 ## Fixed-plan execution: the simple baseline
 

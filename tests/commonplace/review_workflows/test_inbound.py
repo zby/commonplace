@@ -53,3 +53,31 @@ def test_caps_cut_files_passages_and_long_passages_and_say_so(root, monkeypatch)
     assert "kb/theory/b.md" in text and "kb/theory/c.md" not in text
     assert text.count("[cut at 40 characters]") == 2 and "Second" not in text
     assert text.count("Only the first 1 passages are shown; 1 more were cut.") == 2
+
+
+def test_prioritizes_live_dependents_and_labels_source_and_historical_records(root, monkeypatch):
+    write(root, "kb/agent-memory-systems/legacy.md", "# Legacy\n\nOld link to [alpha](../theory/alpha.md).\n")
+    write(root, "kb/reference/proposals/archive/retired.md",
+          "# Retired\n\nArchived link to [alpha](../../../theory/alpha.md).\n")
+    write(root, "kb/sources/paper.ingest.md", "# Paper\n\nRecommends updating [alpha](../theory/alpha.md).\n")
+    write(root, "kb/theory/beta.md", "# Beta\n\nRests on [alpha](./alpha.md).\n")
+
+    found = inbound.linking(root, NOTE)
+    assert [(item.path, item.kind) for item in found] == [
+        ("kb/theory/beta.md", "live"),
+        ("kb/sources/paper.ingest.md", "source"),
+        ("kb/agent-memory-systems/legacy.md", "historical"),
+        ("kb/reference/proposals/archive/retired.md", "historical"),
+    ]
+
+    full = inbound.collect(root, NOTE)
+    assert "live dependent" in full
+    assert "dated source record" in full
+    assert "historical/archived record (frozen; not a live dependent)" in full
+
+    monkeypatch.setattr(inbound, "MAX_LINKING_FILES", 2)
+    capped = inbound.collect(root, NOTE)
+    assert "kb/theory/beta.md" in capped and "kb/sources/paper.ingest.md" in capped
+    assert "kb/agent-memory-systems/legacy.md" not in capped
+    assert "kb/reference/proposals/archive/retired.md" not in capped
+    assert "2 more were cut" in capped
