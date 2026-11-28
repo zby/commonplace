@@ -14,8 +14,8 @@ kb/notes/bitter-lesson-boundary.md	traced-and-triaged	kb/theory/exact-implementa
 kb/notes/claim-notes-should-use-toulmin-derived-sections-for-structured-argument.md	traced-and-triaged	kb/theory/an-assumption-worth-disputing-is-worth-stating.md
 kb/notes/claw-design.md	traced-and-triaged	kb/tags/README.md
 kb/notes/claw-learning-is-broader-than-retrieval.md	retired-after-triage	kb/theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md
-kb/notes/commonplace-architecture.md	untraced	—
-kb/notes/commonplace-installation-architecture.md	untraced	—
+kb/notes/commonplace-architecture.md	traced-and-triaged	kb/reference/architecture.md
+kb/notes/commonplace-installation-architecture.md	traced-and-triaged	kb/reference/adr/006-two-tree-installation-layout.md
 kb/notes/context-loading-strategy.md	untraced	—
 kb/notes/continuous-learning-is-stabilisation-during-deployment.md	untraced	—
 kb/notes/convert-still-requires-semantic-description.md	pilot-reviewed	kb/theory/convert-still-requires-semantic-description.md

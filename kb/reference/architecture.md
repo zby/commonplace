@@ -27,7 +27,7 @@ project/
   AGENTS.md CLAUDE.md                committed control plane, from init's templates
   kb/
     notes/ reference/ instructions/ tags/  user-owned collections
-    sources/ reports/                      user-owned collections, with their local types
+    sources/ reports/                      user-owned collections; types/ is for project-defined types
     tasks/ work/                     user-owned operating surfaces
     log.md                           user-owned operational log
   .claude/skills/ .agents/skills/    skill stubs pointing into the library (uncommitted)
@@ -53,6 +53,10 @@ The structural boundary is the project root:
 - Everything under the project's `kb/` belongs to the project: the notes,
   reference, instructions, sources, and reports collections with their
   collection-local types, and the tasks, workshop, and log surfaces.
+  Init creates `kb/sources/types/` and `kb/reports/types/` for types the
+  project defines. The standard [snapshot](../types/snapshot.md) and
+  [connect-report](../types/connect-report.md) specs are read from the
+  installed library, not copied into those directories.
 - The library lives in the tool installation, outside every project. The
   project never holds a copy, so the library cannot diverge from the commands
   that read it, and project searches and `git status` show only project files.
