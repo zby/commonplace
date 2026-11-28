@@ -1,0 +1,41 @@
+# Controls for run_experiment.py. Prompts are the templates in prompts/.
+
+# Shuffles trial order so conditions interleave across the run.
+seed: 20261128
+
+# Completions per cell and author profile.
+samples: 1
+
+pi-executable: pi
+
+# Flags on every pi call. --no-context-files keeps every AGENTS.md and CLAUDE.md
+# out, including global and ancestor files.
+isolation-flags:
+  - --no-context-files
+  - --no-skills
+  - --no-extensions
+  - --no-mcp
+  - --no-prompt-templates
+  - --no-themes
+
+# Tools for the authoring stage and the author probe. No bash: the author
+# works on files only. The reader probe always runs with --no-tools.
+author-tools: read,grep,find,ls,write,edit
+
+authoring-timeout-seconds: 1800
+probe-timeout-seconds: 600
+
+# System-prompt sections a correctly isolated pi call may contain. The canary
+# and every trial report any other section.
+expected-system-sections: [preamble, tools, rules, docs, addendum, cwd]
+
+# Cells per world variant. A priority cell is one framing x funded practice
+# (B, C) x first-mentioned practice (B, C). A baseline cell omits the priority
+# paragraph. Each framing needs prompts/task-<framing>.md.
+variants:
+  main:
+    priority-framings: [neutral, unified, audience]
+    baseline-framings: [neutral]
+  control:
+    priority-framings: [neutral]
+    baseline-framings: []

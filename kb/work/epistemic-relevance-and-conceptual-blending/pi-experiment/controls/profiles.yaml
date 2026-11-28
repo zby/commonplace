@@ -1,0 +1,16 @@
+# Profiles this experiment tests. This list is the experiment's own; it does not
+# read kb/instructions/worker-profiles.yaml.
+#
+# model: the pi model pattern, "provider/id" (see `pi --list-models`).
+# thinking: off, minimal, low, medium, high, xhigh or max.
+#
+# PLACEHOLDERS: model choice is an operator decision the design leaves open.
+
+# Each author profile runs every planned cell.
+authors:
+  sol-medium: {model: openai/gpt-6.2-sol, thinking: medium}
+  luna-medium: {model: openai/gpt-6-luna, thinking: medium}
+  sonnet-medium: {model: anthropic/claude-sonnet-5-5, thinking: medium}
+
+# One reader for every condition and every author profile.
+reader: {model: openai/gpt-6-luna, thinking: low}
