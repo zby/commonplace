@@ -1,11 +1,11 @@
 ---
-description: "Explains why an instruction generated from model weights can still add KB value: testing selects a procedure under a criterion and retention makes that choice reusable."
+description: "Even when a model can generate every candidate, retaining the instruction that met a test criterion lets later users reuse the choice without repeating the evaluation."
 type: types/note.md
 traits: [title-as-claim]
 tags: [improvement-loop, continual-learning, self-improving-systems, learning-theory]
 ---
 
-# A retained instruction preserves what testing selected
+# Testing model-generated instructions can yield a reusable choice of procedure
 
 A model may generate every candidate instruction from knowledge already in its weights. The test still establishes something the weights alone do not: which candidate met a stated criterion on the tested cases. Retaining the winner commits that evaluated choice for reuse. The instruction's value need not be new domain knowledge; it can be the selected procedure.
 

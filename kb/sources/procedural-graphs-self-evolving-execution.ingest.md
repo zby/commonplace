@@ -33,7 +33,7 @@ The paper supplies empirical evidence for [an action model mattering through its
 
 The selector is a concrete instance of [rule-based context selection needing a pre-existing signal](../theory/rule-based-context-selection-needs-a-pre-existing-signal.md): the last procedure's identifier supplies the matching signal, full-graph fallback supplies a bounded superset, and the guidance model performs the remaining situational interpretation. This separates cheap localization from inference about which transition applies.
 
-The retained checkpoint is also evidence for [a retained instruction preserving what testing selected](../theory/testing-model-generated-instructions-can-yield-a-reusable-choice.md). Candidate procedures come from a frozen model, but validation chooses which graph later tasks consume. The construction results support the usefulness of that retained choice within the tested architecture; they neither validate the refiner's explanations nor establish transfer beyond the measured tasks.
+The retained checkpoint is also evidence for [testing model-generated instructions yielding a reusable choice of procedure](../theory/testing-model-generated-instructions-can-yield-a-reusable-choice.md). Candidate procedures come from a frozen model, but validation chooses which graph later tasks consume. The construction results support the usefulness of that retained choice within the tested architecture; they neither validate the refiner's explanations nor establish transfer beyond the measured tasks.
 
 ## Learning Claims (our opinion)
 
