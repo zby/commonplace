@@ -39,5 +39,4 @@ The pattern generalises: when an architecture bundles a simple common case with 
 Relevant Notes:
 
 - [canonical files may defer a shared schema while database authority remains a separate commitment](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md) — grounds: separates schema timing from database authority; this note imports only the requirement-driven comparison for tool-runtime state
-- [A system can learn across runs even when it discards the generated program](./rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) — contrasts: stateless tool invocation discards execution state by design; MCP's persistent server pushes toward accumulating state whether or not the tools need it
 - [context efficiency is the central design concern](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — unnecessary intermediate layers add latency and failure modes without improving the agent's context
