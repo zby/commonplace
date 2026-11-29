@@ -34,7 +34,7 @@ Key relationships:
 - **Extends** [rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents](../theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md) — Addresses RLM's two weaknesses (over-decomposition risk, lack of intermediate feedback) and adds a fourth point to the design space: LLM-dispatches-bounded-workers-with-episode-compression.
 - **Grounds** [context-efficiency-is-the-central-design-concern](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) — Slate's core claim is direct practitioner convergence evidence for the KB's thesis.
 - **Extends** [conversation-vs-prompt-refinement](../theory/conversation-vs-prompt-refinement-in-agent-to-agent-coordination.md) — Episodes introduce a new coordination primitive beyond conversation/refinement/forking.
-- **Partially contradicts** [ephemeral-computation-prevents-accumulation](../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — Episodes occupy a middle ground (per-session persistence, not cross-session) that the note's binary ephemeral/accumulating distinction doesn't capture.
+- **Partially contradicts** [ephemeral-computation-prevents-accumulation](../theory/rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) — Episodes occupy a middle ground (per-session persistence, not cross-session) that the note's binary ephemeral/accumulating distinction doesn't capture.
 - **Parallels** [Spacebot](../agentic-system-analyses/retained/spacedriveapp--spacebot/runtime.md) — Independent convergence on bounded typed execution units with compressed returns.
 
 ## Extractable Value

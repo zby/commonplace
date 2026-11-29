@@ -63,7 +63,7 @@ by other durable state.
 ## Retain knowledge without retaining every computation
 
 [Discarding an artifact is not the loss of all
-learning](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md). A house can keep
+learning](./rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md). A house can keep
 records and theory, generate temporary code, test it, and retain the evidence
 that should affect the next attempt. It can also install reusable code where
 reconstruction is costly or inconsistent.
@@ -103,7 +103,7 @@ or project category is automatically safe or unsafe to regenerate.
 
 Relevant Notes:
 
-- [A system can learn across runs even when it discards the generated program](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — grounds: separates one artifact's lifetime from system-level retention
+- [A system can learn across runs even when it discards the generated program](./rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) — grounds: separates one artifact's lifetime from system-level retention
 - [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: distinguishes explanatory transfer from repeated use
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — extends: describes retained carriers that can change later production
 - [Codification](./definitions/codification.md) — contrasts: assigned execution and durable storage are separate choices
