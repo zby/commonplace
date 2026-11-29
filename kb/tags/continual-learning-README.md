@@ -17,7 +17,7 @@ Assign the tag when learning across experiences, or a mechanism or limit of that
 - [The deployed system, not the model alone, is the unit of learning](../theory/the-deployed-system-not-the-model-is-the-unit-of-learning.md) — prompts, retrieval, tools, and runtime policy jointly set behavior, so model-only learning leaves them fixed
 - [Constraining during deployment can produce learning outside weights](../theory/constraining-during-deployment-can-produce-learning-outside-weights.md) — narrowing interpretations through prompts, schemas, and tests is one form the accumulation takes
 - [Instantiation alone cannot model agent learning across sessions](../theory/instantiation-alone-cannot-model-agent-learning-across-sessions.md) — the class/instance picture misses the update relation across sessions
-- [Discarding all experience-dependent state prevents cross-run accumulation](../theory/ephemeral-computation-prevents-accumulation.md) — the failure condition: nothing learned survives when no experience-dependent state carries over
+- [Discarding all experience-dependent state prevents cross-run accumulation](../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — the failure condition: nothing learned survives when no experience-dependent state carries over
 - [Factory learning is experience-responsive retention that improves the factory](../theory/factory-learning-is-experience-responsive-retention-that-improves.md) — the same mechanism applied to reusable production machinery
 
 ## Loops across representational forms

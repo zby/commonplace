@@ -90,7 +90,7 @@ Natural-language instructions are a workable carrier for a procedure. They
 persist even when a model interprets them afresh at each use. Repeated
 interpretation has a cost and may vary, but it is not the loss of all learning:
 the instructions and other experience-dependent state remain. The
-[ephemerality distinction](./ephemeral-computation-prevents-accumulation.md)
+[ephemerality distinction](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md)
 concerns what is discarded and what still affects later work.
 
 [Code complements model-mediated operations](./code-complements-weight-prompt-with-symbolic-operations.md)

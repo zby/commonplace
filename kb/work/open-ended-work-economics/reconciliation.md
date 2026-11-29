@@ -241,7 +241,7 @@ that workshop.
 
 **Held.** This is the most complete direction.
 - Why retention is what makes accumulation possible:
-  [ephemeral computation prevents accumulation](../../theory/ephemeral-computation-prevents-accumulation.md);
+  [ephemeral computation prevents accumulation](../../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md);
   [only explicit retention is durable, writable and addressable](../../theory/only-explicit-retention-is-durable-writable-and-addressable.md).
 - Backtracking as the retraction path for provisional choices:
   [backtracking keeps lightweight search control provisional](../../theory/backtracking-keeps-lightweight-search-control-provisional.md).

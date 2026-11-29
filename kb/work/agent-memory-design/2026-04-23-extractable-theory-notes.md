@@ -225,14 +225,14 @@ Not every failed attempt deserves promotion. The note needs a promotion standard
 Existing overlaps:
 
 - Decision-record practices sometimes include "alternatives considered," but many durable artifacts do not.
-- [Ephemeral computation prevents accumulation](../../theory/ephemeral-computation-prevents-accumulation.md) gives the broader anti-ephemerality premise.
+- [Ephemeral computation prevents accumulation](../../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md) gives the broader anti-ephemerality premise.
 - [Automating KB learning is an open problem](../../theory/questions/what-gaps-remain-in-our-learning-loop.md) supplies the promotion difficulty.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) grounds the split between knowledge record and system-definition companion cue.
 - [Oracle strength spectrum](../../theory/oracle-strength-spectrum.md) grounds why failed attempts need a promotion standard rather than automatic graduation.
 
 Suggested links:
 
-- `grounds`: [Ephemeral computation prevents accumulation](../../theory/ephemeral-computation-prevents-accumulation.md)
+- `grounds`: [Ephemeral computation prevents accumulation](../../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md)
 - `extends`: [Automating KB learning is an open problem](../../theory/questions/what-gaps-remain-in-our-learning-loop.md)
 - `grounds`: [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md)
 - `grounds`: [Oracle strength spectrum](../../theory/oracle-strength-spectrum.md)
@@ -343,7 +343,7 @@ This is valuable, but it may overlap with existing maintenance and entropy notes
 
 - [Maintenance capacity must match harmful-artifact inflow](../../theory/maintenance-capacity-must-match-harmful-artifact-inflow.md)
 - [Notes need quality scores to scale curation](../../theory/notes-need-quality-scores-to-scale-curation.md)
-- [Ephemeral computation prevents accumulation](../../theory/ephemeral-computation-prevents-accumulation.md)
+- [Ephemeral computation prevents accumulation](../../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md)
 
 It may be better as a revision to one of those notes or as a short companion only if the "retrieval cost versus maintenance cost" formulation becomes reusable.
 

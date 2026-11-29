@@ -74,7 +74,7 @@ Another may remain cheaper to interpret even after many cases because its
 premises change frequently. Compare construction, invocation, checking,
 retrieval, and maintenance costs under the same outcome requirements.
 
-[Artifact lifetime](./ephemeral-computation-prevents-accumulation.md) is a
+[Artifact lifetime](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md) is a
 separate choice. Temporary code is symbolic while it runs. A persistent
 natural-language procedure can retain learning despite repeated model
 interpretation. Leaving an operation model-mediated does not mean the system
@@ -173,7 +173,7 @@ Relevant Notes:
 - [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — grounds: distinguishes conformance from objective fit
 - [Oracle strength spectrum](./oracle-strength-spectrum.md) — grounds: compares available checking evidence
 - [Codification](./definitions/codification.md) — defined-in: names the crossing to symbolic consumption
-- [Discarding all experience-dependent state prevents cross-run accumulation](./ephemeral-computation-prevents-accumulation.md) — contrasts: execution form does not decide whether learning persists
+- [Discarding all experience-dependent state prevents cross-run accumulation](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — contrasts: execution form does not decide whether learning persists
 - [A fixed-model house must retain missing procedures for theory use](./a-fixed-model-house-must-retain-missing-procedures-for-theory-use.md) — extends: connects the allocation decision to learning new theory-use capacity
 - [Current-task fit alone does not warrant costly entrenchment](./current-task-fit-alone-does-not-warrant-costly-entrenchment.md) — grounds: supplies the carrying-cost side of the stake, where adoption raises later removal cost
 - [Progressive constraining commits only after patterns stabilize](./progressive-constraining-commits-only-after-patterns-stabilize.md) — extends: observation across runs as the way the stability forecast is improved before construction
