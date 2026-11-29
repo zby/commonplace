@@ -22,7 +22,7 @@ This tag gathers work on getting the right knowledge into a bounded LLM context 
 ## Methodology Activation
 
 - [Capable agents need methodology selection](../theory/capable-agents-need-methodology-selection.md) - relevant but incompatible approaches force choosing a governing methodology, not just supplying knowledge
-- [Weight-resident methodologies compress behavior in context](../theory/weight-resident-methodologies-compress-behavior-in-context.md) - a compact cue can activate a methodology already in the weights, at the cost of exact specification
+- [Weight-resident methodologies compress behavior in context](../theory/a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) - a compact cue can activate a methodology already in the weights, at the cost of exact specification
 
 ## Write-Context Assembly
 

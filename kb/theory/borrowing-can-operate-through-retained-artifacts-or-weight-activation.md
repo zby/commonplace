@@ -58,6 +58,6 @@ Relevant Notes:
 
 - [Source-adoption policy](../reference/source-adoption-policy.md) — contrasts: governs which borrowed ideas become retained Commonplace commitments; weight activation can use external intellectual machinery without adopting it into retained theory
 - [A borrowed pattern transfers only as far as source and target share a mechanism](./borrowed-patterns-transfer-only-over-shared-mechanism.md) — constrains: explicit adoption still requires a target-side transfer argument; pretrained familiarity does not establish valid transfer
-- [Weight-resident methodologies provide context-efficient behavioral compression](./weight-resident-methodologies-compress-behavior-in-context.md) — mechanism: explains why the weight-mediated route can be much cheaper in context
+- [Weight-resident methodologies provide context-efficient behavioral compression](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — mechanism: explains why the weight-mediated route can be much cheaper in context
 - [Only explicit retention is currently durable, writable, and addressable at once](./only-explicit-retention-is-durable-writable-and-addressable.md) — distinguishes: model competence can govern behavior without becoming retained, writable project theory
 - [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — mechanism: both retained and parametric knowledge still require activation before they affect behavior

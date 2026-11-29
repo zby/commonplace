@@ -50,7 +50,7 @@ learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md).
 A fixed model can behave differently when retrieval, instructions, tools, or
 scheduling change.
 
-[Weight-resident methodologies](./weight-resident-methodologies-compress-behavior-in-context.md)
+[Weight-resident methodologies](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md)
 may already supply useful operations. A fixed interpreter can also apply many
 new theories through the same retrieval, graph traversal, and checking tools.
 Their reuse can make a new theory sufficient as the only retained change.
