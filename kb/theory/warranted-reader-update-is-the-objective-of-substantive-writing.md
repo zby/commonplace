@@ -41,6 +41,6 @@ The claim concerns substantive knowledge-writing. A logistical message, authorit
 
 Relevant Notes:
 
-- [A retained instruction preserves what testing selected](./a-retained-instruction-preserves-what-testing-selected.md) — exemplifies: evaluation and retention can add value even when every candidate ingredient was available from model weights
+- [A retained instruction preserves what testing selected](./testing-model-generated-instructions-can-yield-a-reusable-choice.md) — exemplifies: evaluation and retention can add value even when every candidate ingredient was available from model weights
 - [Mixed epistemic status must be preserved below the document level](./mixed-epistemic-status-must-be-preserved-below-the-document-level.md) — enables: preserving the warrant of individual claims prevents a surprising synthesis from borrowing authority from better-supported material around it
 - [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — mechanism: available knowledge contributes to an update only when the workflow brings it to bear on the governing angle

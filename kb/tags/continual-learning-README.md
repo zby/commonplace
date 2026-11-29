@@ -12,7 +12,7 @@ Assign the tag when learning across experiences, or a mechanism or limit of that
 ## Where learning lives in a deployed system
 
 - [Retain reusable orchestration strategies](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — selected control logic persists as tested library code, while task-specific state stays temporary
-- [A retained instruction preserves what testing selected](../theory/a-retained-instruction-preserves-what-testing-selected.md) — an instruction retains an empirically selected procedure outside model weights
+- [A retained instruction preserves what testing selected](../theory/testing-model-generated-instructions-can-yield-a-reusable-choice.md) — an instruction retains an empirically selected procedure outside model weights
 - [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — the framework claim: evaluated artifact changes persist outside weights
 - [The deployed system, not the model alone, is the unit of learning](../theory/the-deployed-system-not-the-model-is-the-unit-of-learning.md) — prompts, retrieval, tools, and runtime policy jointly set behavior, so model-only learning leaves them fixed
 - [Constraining during deployment can produce learning outside weights](../theory/constraining-during-deployment-can-produce-learning-outside-weights.md) — narrowing interpretations through prompts, schemas, and tests is one form the accumulation takes

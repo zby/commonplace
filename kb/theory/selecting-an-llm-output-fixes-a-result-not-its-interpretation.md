@@ -40,4 +40,4 @@ Relevant Notes:
 - [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — grounds: separates persistence from the read-back and activation needed for a selected result to affect later action
 - [Commitment, not derivation, creates new ground truth](./commitment-not-derivation-creates-new-ground-truth.md) — extends: explains why the accepted result, rather than its prompt, becomes the maintained record for choices the prompt did not determine
 - [Automated tests for text](./automated-tests-for-text.md) — extends: supplies a concrete deterministic, rubric, and corpus testing pyramid for selected text artifacts
-- [A retained instruction preserves what testing selected](./a-retained-instruction-preserves-what-testing-selected.md) — extends: develops the claim for a procedure selected under a criterion and retained for reuse
+- [A retained instruction preserves what testing selected](./testing-model-generated-instructions-can-yield-a-reusable-choice.md) — extends: develops the claim for a procedure selected under a criterion and retained for reuse

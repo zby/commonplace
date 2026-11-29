@@ -12,7 +12,7 @@ The distinction from [continual-learning](./continual-learning-README.md) is **h
 ## Loop structure
 
 - [Test-gated reuse of orchestration strategies](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — candidate strategies pass separate fit and promotion checks before later reuse
-- [A retained instruction preserves what testing selected](../theory/a-retained-instruction-preserves-what-testing-selected.md) — testing chooses a candidate procedure and retention preserves that evaluated choice for reuse
+- [A retained instruction preserves what testing selected](../theory/testing-model-generated-instructions-can-yield-a-reusable-choice.md) — testing chooses a candidate procedure and retention preserves that evaluated choice for reuse
 
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — the three required functions
 - [An omitted improvement-loop function and a frozen one need different repairs](../theory/an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md) — five systems with frozen functions, and why a direct update lacks a gate without omitting one
