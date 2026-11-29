@@ -51,7 +51,7 @@ A review target with three or more inputs remains the fallback for a judgment th
 
 Relevant Notes:
 
-- [link graph plus timestamps enables make-like staleness detection](../../theory/outbound-links-over-approximate-note-dependencies.md) — rests-on: the build-product/prerequisite model; factored two-input pairs are its cheapest review-side realization
+- [a note's outbound links are a cheap over-approximation of its dependencies](../../theory/outbound-links-over-approximate-note-dependencies.md) — rests-on: the build-product/prerequisite model; factored two-input pairs are its cheapest review-side realization
 - [038-type-conformance reviews use the type spec as the gate](../adr/038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) — evidenced-by: the shipped first instance of the factoring pattern this proposal generalizes
 - [Checking retained results trades cost against reliance risk](../../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — rests-on: frames the choice to use dependency documents directly where pairs fit, avoiding restatement drift without widening the freshness input set
 - [review system](../README-REVIEW-SYSTEM.md) — part-of: the result-file freshness every factored pair reuses unchanged

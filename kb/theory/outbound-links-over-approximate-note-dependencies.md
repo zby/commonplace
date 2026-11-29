@@ -1,11 +1,11 @@
 ---
-description: Existing links already encode dependency information; comparing note and target timestamps flags notes that may be stale without any new annotation, analogous to make's file-based rebuild logic.
+description: Treating every outbound link as a dependency and comparing git timestamps gives make-like staleness flags without new annotation; navigation-only links cause cheap false positives, and staleness with no link to trace it is the false-negative risk.
 type: types/note.md
 traits: [title-as-claim]
 tags: [kb-maintenance, observability, curation]
 ---
 
-# Link graph plus timestamps enables make-like staleness detection
+# A note's outbound links are a cheap over-approximation of its dependencies
 
 Notes that reference current design state go stale when that state changes. A note proposing changes to WRITING.md becomes misleading once WRITING.md adopts those changes. Currently there is no mechanism to detect this — staleness is discovered only when someone happens to re-read the note.
 
@@ -13,7 +13,7 @@ Notes that reference current design state go stale when that state changes. A no
 
 `make` solves a structurally similar problem: source files change, and downstream targets need rebuilding. It tracks dependencies between files and compares timestamps. If a source is newer than its target, the target is rebuilt.
 
-A KB note that links to another file is making a claim about that file's state. If the target changes, the claim may be stale. The link graph already encodes the dependency; git provides the timestamps. No new annotation is needed.
+A KB note that links to another file is making a claim about that file's state. If the target changes, the claim may be stale. Not every link is such a claim, so treating every outbound link as a dependency over-approximates the note's real dependencies. The over-approximation is cheap: the links already exist, git provides the timestamps, and no new annotation is needed.
 
 ## Mechanism
 

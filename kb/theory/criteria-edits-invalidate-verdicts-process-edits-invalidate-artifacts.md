@@ -28,5 +28,5 @@ Unlike cached verdicts, which can always be recomputed by re-review, records of 
 Relevant Notes:
 
 - [History has one chance to become checkable](./history-has-one-chance-to-become-checkable.md) — grounds: the state/history asymmetry this corollary rides on — why process deficiencies are invisible to review-time criteria
-- [Link graph plus timestamps enables make-like staleness detection](./outbound-links-over-approximate-note-dependencies.md) — extends: the make-like staleness model, refined by distinguishing which kind of edit invalidates which kind of product
+- [A note's outbound links are a cheap over-approximation of its dependencies](./outbound-links-over-approximate-note-dependencies.md) — extends: the make-like staleness model, refined by distinguishing which kind of edit invalidates which kind of product
 - [Build Systems à la Carte](../sources/build-systems-a-la-carte.ingest.md) — evidenced-by: separates rebuild decisions from scheduling, classifies Shake by dependency-and-hash verifying traces, and distinguishes input tracking from self-tracking task changes; the verdict mapping is local
