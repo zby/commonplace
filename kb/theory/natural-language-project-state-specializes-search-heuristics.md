@@ -48,7 +48,7 @@ conjecture.
 Relevant Notes:
 
 - [Lightweight search control allocates further search without licensing adoption](./lightweight-search-control-does-not-license-adoption.md) — grounds: identifies the limited authority of the specialized heuristics
-- [Weight-resident methodologies provide context-efficient behavioral compression](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — grounds: shows how compact language can select a larger behavioral pattern already represented in weights
+- [A compact cue can activate a methodology already in model weights](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — grounds: shows how compact language can select a larger behavioral pattern already represented in weights
 - [A capable agent needs methodology selection, not just relevant knowledge](./capable-agents-need-methodology-selection.md) — extends: distinguishes selecting a governing method from merely supplying relevant facts
 - [Holding a program theory means sustaining coherent search under delayed feedback](./program-theory-sustains-search-under-delayed-feedback.md) — extends: develops working theory into program-specific control over proposal, failure interpretation, backtracking, and revision
 - [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — grounds: separates supplying retained state to the prompt from showing that it changes search behavior

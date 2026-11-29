@@ -15,7 +15,7 @@ A theory–method relationship qualifies when it explains how decisions move bet
 
 - [A capable agent needs methodology selection, not just relevant knowledge](../theory/capable-agents-need-methodology-selection.md) — a capable agent knows many individually relevant but mutually incompatible approaches, so task control requires choosing one
 - [Borrowing can operate through retained artifacts or weight activation](../theory/borrowing-can-operate-through-retained-artifacts-or-weight-activation.md) — an external methodology becomes operative either by being retained in the system or by being activated in the model
-- [Weight-resident methodologies provide context-efficient behavioral compression](../theory/a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — a compact cue activates a much larger methodology the weights already hold, at low context cost and with less inspectability
+- [A compact cue can activate a methodology already in model weights](../theory/a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — a compact cue activates a much larger methodology the weights already hold, at low context cost and with less inspectability
 - [Specification strategy should follow where understanding lives](../theory/specification-strategy-should-follow-where-understanding-lives.md) — choose among specification strategies according to when reliable understanding becomes available
 
 ## Borrowing and transfer

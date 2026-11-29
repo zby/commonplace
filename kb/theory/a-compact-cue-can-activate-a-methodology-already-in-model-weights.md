@@ -5,7 +5,7 @@ traits: [title-as-claim]
 tags: [context-engineering, method-guided-action]
 ---
 
-# Weight-resident methodologies provide context-efficient behavioral compression
+# A compact cue can activate a methodology already in model weights
 
 When a coherent methodology is already represented in a model's weights, a small prompt cue can activate a much larger pattern of behavior. The prompt need not restate every principle and decision rule. It can transmit a compact selector such as a methodology name, while the model reconstructs the associated structure from its pretrained knowledge.
 
