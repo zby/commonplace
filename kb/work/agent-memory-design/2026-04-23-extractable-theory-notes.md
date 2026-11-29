@@ -285,7 +285,7 @@ The exact "typed cue index" mechanism may be too implementation-shaped for a the
 
 Added grounding:
 
-[Agent statelessness means the context engine should inject context automatically](../../theory/agent-statelessness-means-the-context-engine-should-inject-context.md) already proposes "on reference" injection. [Always-loaded context mechanisms in agent harnesses](../../theory/always-loaded-context-mechanisms-in-agent-harnesses.md) distinguishes always-loaded, on-demand, and capability-description surfaces. This proposed note would add a missing row to the loading hierarchy: always, on reference, on situation, on invoke, on demand.
+[Agent statelessness means the context engine should inject context automatically](../../theory/whether-to-supply-a-reference-up-front-depends-on-the-task.md) already proposes "on reference" injection. [Always-loaded context mechanisms in agent harnesses](../../theory/always-loaded-context-mechanisms-in-agent-harnesses.md) distinguishes always-loaded, on-demand, and capability-description surfaces. This proposed note would add a missing row to the loading hierarchy: always, on reference, on situation, on invoke, on demand.
 
 Quality risk:
 
@@ -293,7 +293,7 @@ The note should not overclaim that typed cues solve activation. It should stay a
 
 Suggested links:
 
-- `extends`: [Agent statelessness means the context engine should inject context automatically](../../theory/agent-statelessness-means-the-context-engine-should-inject-context.md)
+- `extends`: [Agent statelessness means the context engine should inject context automatically](../../theory/whether-to-supply-a-reference-up-front-depends-on-the-task.md)
 - `grounds`: [Always-loaded context mechanisms in agent harnesses](../../theory/always-loaded-context-mechanisms-in-agent-harnesses.md)
 - `grounds`: [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md)
 - `pairs-with`: `System-definition cues need behavioral faithfulness tests`

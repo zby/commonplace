@@ -24,7 +24,7 @@ Together, the two mechanisms ground the optimization claim: naming provides the 
 ## Open Questions
 
 - Does the pedagogical literature on threshold concepts (Meyer & Land) provide selection criteria that map onto extraction cost? Their criteria — transformative, irreversible, integrative, bounded, troublesome — sound like properties of names that unlock large amounts of previously inaccessible structure, which is what extraction cost reduction measures.
-- Which terms does a reader need before starting the task, and which can be looked up when encountered? For an agent, [supplying a definition up front or leaving a link](./agent-statelessness-means-the-context-engine-should-inject-context.md) is a separate choice from deciding which terms are worth naming.
+- Which terms does a reader need before starting the task, and which can be looked up when encountered? For an agent, [supplying a definition up front or leaving a link](./whether-to-supply-a-reference-up-front-depends-on-the-task.md) is a separate choice from deciding which terms are worth naming.
 
 ---
 

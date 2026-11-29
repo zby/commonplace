@@ -42,7 +42,7 @@ The navigation row states a default access mode, not an invariant difference bet
 
 The tension is genuine: a document optimized for human understanding (rich reasoning, extensive context, open-ended exploration) may be suboptimal for LLM execution (needs clarity, completeness, directness). A document optimized for LLM execution (imperative, complete, no ambiguity) may be opaque to human maintainers (why does it say this? what's the reasoning?).
 
-Commonplace separates explanations from procedures so a reader can consult the reasoning without loading it on every routine task. That is a writing choice. What to load is a separate decision: [whether to supply a reference up front depends on the task](./agent-statelessness-means-the-context-engine-should-inject-context.md). A reviewer deciding whether to approve a release may need the approval rule in view; an editor correcting a typo in the same checklist does not.
+Commonplace separates explanations from procedures so a reader can consult the reasoning without loading it on every routine task. That is a writing choice. What to load is a separate decision: [whether to supply a reference up front depends on the task](./whether-to-supply-a-reference-up-front-depends-on-the-task.md). A reviewer deciding whether to approve a release may need the approval rule in view; an editor correcting a typo in the same checklist does not.
 
 The separation does not eliminate the tension. A methodology note might be loaded by an agent doing a design task. A skill description is read by humans deciding whether to invoke it. Within each tier, the question remains: who is the primary reader?
 
