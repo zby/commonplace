@@ -38,6 +38,6 @@ Relevant Notes:
 - Abstracted into: [RLM, Tendril, and llm-do place symbolic work at different persistence boundaries](./rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md)
 - [Bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: the select/call loop with explicit state update that RLM's code expresses
 - [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — contrast: what happens when the LLM is the scheduler instead of writing it
-- [Ephemeral computation prevents accumulation](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — explains: why RLM's scheduler code is discarded and what that costs
+- [A system can learn across runs even when it discards the generated program](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — mechanism: explains what discarding generated programs costs unless another carrier preserves the lesson
 - [computational-model](../tags/computational-model-README.md) — boundary case: RLM implements the full solution (symbolic orchestration over sub-agents) by having the model author it in a REPL tool
 - [agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — context: situates RLM as one combination of scheduler placement and persistence rather than as one point on a single ladder

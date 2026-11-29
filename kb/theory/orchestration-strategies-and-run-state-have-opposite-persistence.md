@@ -45,7 +45,7 @@ Relevant Notes:
 - [the practical scheduler is the host language](./the-practical-scheduler-is-the-host-language.md) — extends: that note keeps `select`/`K` un-reified; this one splits their lifecycles, promoting recurring `select`-fragments while `K` stays ephemeral
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the `select`/`K` decomposition whose two halves this note assigns opposite persistence economics
 - [RLM has the model write ephemeral orchestrators over sub-agents](./rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md) — contrasts: the system that discards both halves, losing the valuable `select`-strategies along with the task-specific state
-- [ephemeral computation prevents accumulation](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — mechanism: the accumulation cost RLM avoids and that selective promotion deliberately takes back on the promoted half
+- [A system can learn across runs even when it discards the generated program](./a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — mechanism: the maintenance cost discarding avoids and what is lost when nothing else retains the lesson
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — mechanism: the repo-mediated learning loop that test-gated promotion closes
 - [codification](./definitions/codification.md) — contrasts: retaining already-symbolic code is distinct from committing a natural-language rule to symbolic execution
 - [the verifiability gradient](./verifiability-gradient.md) — grounds: promotion needs named checks and costs, not a ranking of REPL and library code

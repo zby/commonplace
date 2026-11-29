@@ -30,7 +30,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-For the learning-paradigm comparison, this is a proposed computational realization to compare with the [theory-builder definition](../theory/definitions/theory-builder.md): expectations are meant to be stated, persist, change, and guide action, but the abstract does not establish criticism of what an expectation says or its reuse on later problems. It also supplies a concrete retention problem alongside [discarding all experience-dependent state prevents cross-run accumulation](../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md). The useful shared distinction is between computing a consequence once and preserving something that can affect later decisions. Neither connection supplies evidence that this architecture successfully implements the full learning loop.
+For the learning-paradigm comparison, this is a proposed computational realization to compare with the [theory-builder definition](../theory/definitions/theory-builder.md): expectations are meant to be stated, persist, change, and guide action, but the abstract does not establish criticism of what an expectation says or its reuse on later problems. It also supplies a concrete retention problem alongside [a system can learn across runs even when it discards the generated program](../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md). The useful shared distinction is between computing a consequence once and preserving something that can affect later decisions. Neither connection supplies evidence that this architecture successfully implements the full learning loop.
 
 ## Learning Claims (our opinion)
 

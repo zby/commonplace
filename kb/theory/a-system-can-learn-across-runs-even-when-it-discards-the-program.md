@@ -5,7 +5,7 @@ traits: [title-as-claim]
 tags: [learning-theory, artifact-analysis, self-improving-systems, continual-learning]
 ---
 
-# Discarding all experience-dependent state prevents cross-run accumulation
+# A system can learn across runs even when it discards the generated program
 
 An ephemeral computation generates an artifact, uses it, and discards it.
 That removes one path for later reuse. It prevents learning across runs only
