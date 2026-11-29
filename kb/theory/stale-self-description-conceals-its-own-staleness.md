@@ -68,6 +68,6 @@ Relevant Notes:
 - [Reflective system](./definitions/reflective-system.md) — grounds: why synchronization rather than intercession is the requirement
 - [Verification needs a typed target before it needs an oracle](./verification-needs-a-typed-target-before-it-needs-an-oracle.md) — contrasts: the parallel soundness-versus-coverage split, there for checks and here for invalidation
 - [Reflection buys addressability](./reflection-buys-addressability.md) — mechanism: why a retained claim can be revised selectively at all
-- [Link graph plus timestamps enables make-like staleness detection](./link-graph-plus-timestamps-enables-make-like-staleness-detection.md) — mechanism: one cheap implementation of the trigger and dependency parts
+- [Link graph plus timestamps enables make-like staleness detection](./outbound-links-over-approximate-note-dependencies.md) — mechanism: one cheap implementation of the trigger and dependency parts
 - [Increasing computational autonomy relocates human effort to the frontier](./increasing-computational-autonomy-relocates-human-effort.md) — extends: the rate coupling, where the autonomy being pursued generates the maintenance load
 - [Exo](../agentic-systems/reviews/exo.md) — evidenced-by: operation present, trigger and dependency absent, over a self map injected into every turn

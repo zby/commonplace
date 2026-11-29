@@ -18,7 +18,7 @@ Making otherwise hidden execution paths, system state, failures, and quality dri
 
 - [Quality signals for KB evaluation](../theory/quality-signals-for-kb-evaluation.md) — catalog of weak signals that can make hidden quality changes visible enough to drive maintenance or learning loops
 - [Notes need quality scores to scale curation](../theory/notes-need-quality-scores-to-scale-curation.md) — compresses many weak signals into ranked note quality so curation effort goes where it matters
-- [Link graph plus timestamps enables make-like staleness detection](../theory/link-graph-plus-timestamps-enables-make-like-staleness-detection.md) — dependency-aware staleness detection turns silent drift into an explicit review queue
+- [Link graph plus timestamps enables make-like staleness detection](../theory/outbound-links-over-approximate-note-dependencies.md) — dependency-aware staleness detection turns silent drift into an explicit review queue
 - [Semantic review catches content errors that structural validation cannot](../theory/semantic-review-catches-content-errors-that-structural-validation.md) — adversarial reading supplies visibility into content failures that deterministic validation never surfaces
 
 ## Inspectable Artifact

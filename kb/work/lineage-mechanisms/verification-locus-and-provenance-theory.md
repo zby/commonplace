@@ -148,6 +148,6 @@ Relevant Notes:
 - [ADR 038](../../reference/adr/038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) — depends-on: the watched note←type edge this theory generalizes
 - [verifiability gradient](../../theory/verifiability-gradient.md) — contrasts: orthogonal axis — cost/mechanism of checking vs what can be checked at all, and when
 - [Checking retained results trades cost against reliance risk](../../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — contrasts: checking reusable results requires available inputs; provenance records preserve history that may no longer be recoverable
-- [link graph plus timestamps enables make-like staleness detection](../../theory/link-graph-plus-timestamps-enables-make-like-staleness-detection.md) — grounds: the build-product model the invalidation corollary formalizes
+- [link graph plus timestamps enables make-like staleness detection](../../theory/outbound-links-over-approximate-note-dependencies.md) — grounds: the build-product model the invalidation corollary formalizes
 - [model provenance](./model-provenance.md) — see-also: the model edge as an instance of the ladder
 - [current practices and theory](./current-practices-and-theory.md) — see-also: the descriptive inventory this frame reorganizes

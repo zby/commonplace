@@ -81,7 +81,7 @@ reduces reliance on manual updates but adds work. This is our interpretation,
 not a measured cost-risk comparison. It is a deployed instance of the forward query in
 [Source changes should surface downstream review targets](../theory/artifacts-produced-from-sources-need-lineage-recorded-at-the-source.md),
 limited to one hop at a time. Against
-[Link graph plus timestamps enables make-like staleness detection](../theory/link-graph-plus-timestamps-enables-make-like-staleness-detection.md),
+[Link graph plus timestamps enables make-like staleness detection](../theory/outbound-links-over-approximate-note-dependencies.md),
 it substitutes recorded version keys for timestamps and adds non-transitive
 flagging, a design choice no KB note discusses. It is the code-side baseline
 that [LLM recompute cost shifts the store-vs-recompute balance](../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md)
@@ -134,6 +134,6 @@ Relevant Notes:
 - [Criteria edits invalidate verdicts; process edits invalidate artifacts](../theory/criteria-edits-invalidate-verdicts-process-edits-invalidate-artifacts.md) — is-evidence-for: a deployed cache key in which the consumer's code version invalidates its own result while upstream process changes propagate only through changed output fingerprints
 - [Checking retained results trades cost against reliance risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — is-evidence-for: bears on the choice of checking mechanism; a production system ships the trusted, hand-declared version string as its default, with source hashing as the checked option, but does not measure the cost-risk trade-off
 - [Source changes should surface downstream review targets](../theory/artifacts-produced-from-sources-need-lineage-recorded-at-the-source.md) — is-evidence-for: a deployed forward query that records consumed input versions and surfaces affected downstream assets, one hop at a time
-- [Link graph plus timestamps enables make-like staleness detection](../theory/link-graph-plus-timestamps-enables-make-like-staleness-detection.md) — compares-with: on the staleness-signal axis; recorded version keys and non-transitive flagging instead of timestamps
+- [Link graph plus timestamps enables make-like staleness detection](../theory/outbound-links-over-approximate-note-dependencies.md) — compares-with: on the staleness-signal axis; recorded version keys and non-transitive flagging instead of timestamps
 - [LLM recompute cost shifts the store-vs-recompute balance](../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md) — compares-with: on the store-vs-recompute axis; Dagster is the deterministic, cost-justified caching baseline
 - [CocoIndex](../agentic-system-analyses/retained/cocoindex-io--cocoindex/memory.md) — compares-with: on incremental materialization of derived stores keyed on code and input fingerprints
