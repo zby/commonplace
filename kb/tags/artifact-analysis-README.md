@@ -46,8 +46,8 @@ type: types/tag-readme.md
 - [Seven documentation cases](../theory/evidence/seven-documentation-cases-left-routing-and-synthesis.md) — dependency and drift checks distinguish copies from useful synthesis
 - [Verification needs a typed target](../theory/verification-needs-a-typed-target-before-it-needs-an-oracle.md) — classification supplies the domain for reusable checks
 - [Strategies and run state](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — different consumption roles justify different retention policies
-- [A system can learn across runs even when it discards the generated program](../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — discarding a generated program loses that artifact's reuse path, not all learning, when another carrier retains the lesson
-- [When ephemerality is safe](../theory/recovering-past-commitments-can-outweigh-code-size-in-retention.md) — disposal depends on embedded knowledge and explanatory-reach
+- [Learning across discarded programs](../theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md) — discarding a program loses its reuse path, not cross-run learning, when another carrier retains the lesson
+- [Commitment recovery over code size](../theory/recovering-past-commitments-can-outweigh-code-size-in-retention.md) — retention depends on recovering behavior, rationale and history, not code size or explanatory-reach alone
 - [RLM, λ-RLM, Tendril, and llm-do](../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) — restriction and persistence distinguish generated capabilities
 - [Adaptation survey and memory governance](../theory/agent-memory-requirements/adaptation-survey-corroborates-memory-requirements.md) — the four fields expose governance gaps
 - [Compiled memory views](../theory/agent-memory-requirements/keep-compiled-views-aligned.md) — lineage and authority govern regeneration and drift checks

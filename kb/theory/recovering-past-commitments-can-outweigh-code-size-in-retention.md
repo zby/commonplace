@@ -1,11 +1,11 @@
 ---
-description: "Regeneration must preserve or recover the commitments later operation depends on; reuse, reconstruction cost, and failure consequences matter more than code size or explanatory-reach alone"
+description: "A retention decision depends on which behavior, rationale and historical evidence a replacement can recover, what recovery costs, and what happens if it fails."
 type: types/note.md
 traits: [has-external-sources, title-as-claim]
 tags: [learning-theory, artifact-analysis]
 ---
 
-# Discarding software requires preserving the operational knowledge later work needs
+# The cost of recovering past commitments can outweigh code size in retention decisions
 
 Software can be regenerated without preserving every version of its code. But
 later operation still needs access to the commitments that replacement must
