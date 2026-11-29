@@ -22,7 +22,17 @@ Kirsch argues that AI coding tools make software easier to generate and modify, 
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Durable artifacts proliferate rather than disappear: code, version history, tests, schemas, specs, audit trails, logs, and postmortems all become more important.
+> --- `kb/sources/.snapshots/the-flawed-ephemeral-software-hypothesis.md` @ `sha256:569727d9440d06e70abc00f016bec7c1c628b2c10148bf129172372d09fabaca` — Section "Core Thesis"
+
+> Edge cases emerge from real usage, bad data, and strange environmental interactions. This knowledge accumulates only after deployment. Regeneration reintroduces novelty, so teams must rediscover or preserve those lessons somehow. If robust regeneration uses logs, incident histories, tests, canaries, and production memory, the system has already become more durable than "ephemeral."
+> --- `kb/sources/.snapshots/the-flawed-ephemeral-software-hypothesis.md` @ `sha256:569727d9440d06e70abc00f016bec7c1c628b2c10148bf129172372d09fabaca` — Section "Structural Barriers", "1. Edge Cases"
+
+> Real systems carry backward-compatibility constraints, migrations, hidden API quirks, and implicit module dependencies. Regenerated code must still work against old state and external systems.
+> --- `kb/sources/.snapshots/the-flawed-ephemeral-software-hypothesis.md` @ `sha256:569727d9440d06e70abc00f016bec7c1c628b2c10148bf129172372d09fabaca` — Section "Structural Barriers", "2. State, Data, and Integration Surfaces"
+
+> Systems with serious stakes also require traceable artifacts for compliance, incident response, and liability. As requirements become more critical, the specification layer must become more formal, pushing it back toward code-like artifacts.
+> --- `kb/sources/.snapshots/the-flawed-ephemeral-software-hypothesis.md` @ `sha256:569727d9440d06e70abc00f016bec7c1c628b2c10148bf129172372d09fabaca` — Section "Structural Barriers", "4. Ambiguity, Determinism, and Auditability"
 
 ## Connections Found
 
