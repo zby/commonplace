@@ -66,6 +66,18 @@ are held; `commonplace-revise publish RUN` writes one on the operator's word. An
 the note is a change made outside the run: the run writes nothing and
 reports a conflict that names the file holding the proposed text.
 
+In a full revise run, each publication or validation hold triggers a forced
+review of the criteria targeted by finding fixes applied since the previous
+publication. The sweep receives that exact text, including a held candidate
+that differs from the note on disk. It keeps its observations and completed
+results under `rechecks/` in the revise run. The `rechecks` field in
+`report.json` and any `continuation.json` identifies the candidate, the
+original finding copy, both criterion outcomes and their findings. An
+unfinished check records its problem and leaves a continuation item.
+Publication proceeds independently. Shared results retain their original
+freshness hashes, so a change to the parts a criterion watches still appears
+in `commonplace-review status --stale`.
+
 Every invocation of a revise or rewrite workflow is a new run, named by its
 UTC start time under the note's path. The run records its start text's hash
 and the captured brief's hash in `start.json`. No run is repeated or resumed

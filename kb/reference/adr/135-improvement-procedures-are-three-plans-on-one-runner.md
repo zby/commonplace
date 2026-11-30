@@ -43,13 +43,19 @@ Made at the operator's direction, after the operator found that a full procedure
 
 **The full procedure also runs the type and collection reviews.** The rule "every review operation that declares a `depth`" excluded both, because their criteria are the note's type spec and its collection's `COLLECTION.md`, and neither file declares a depth. A note could go through the full procedure and still break its type's authoring instructions or its collection's conventions, and the assessor never saw such a finding. The full procedure now runs both reviews beside the operations that declare a depth. It treats both as depth 2, set in code (`CONTRACT_DEPTH` in `revise.py`), so a fix of such a finding is ordered there in a plan. The depth is not declared in the type specs and contracts, because they are not review files. The value is a first guess, as the declared depths are. Each full run launches up to two more reviews per note.
 
+## Amendment (2026-11-30)
+
+In the full procedure, each publication or held candidate gets one re-check per criterion whose finding a plan entry fixed in that slice. This includes edits made before a later pass failed or asked for proposals. The review profile judges the exact candidate. The run keeps both verdicts and their findings for the operator. A second warning may concern a different passage, so a warning alone cannot decide whether the edit worked. Publication and validation holds follow their usual rules even when a re-check fails to return a verdict.
+
+The re-check keeps its observations within the revise run. The original result remains available for comparison, and the next ordinary sweep can refresh it when stale.
+
 ## Considered alternatives
 
 **Keep the full pass beside the runner.** Rejected. It duplicated the editor, the record and the stop rules, and its closing check was weak evidence (below). Keeping it would leave two answers to "how do I improve this note".
 
 **Rename the workflow, for example to `improve`, in the cutover.** Not adopted, on the operator's choice. `revise` stays the command and the procedures are named by flag. A rename can follow without changing the plan model.
 
-**Re-review the candidate in the full procedure.** Rejected. In the first run of the fix variant, on 2026-11-14, the re-review took 41 of the run's launches and most of its cost. Of four pairs whose findings were fixed, two passed and two still warned on other sentences, and one pair whose passage was not edited went from warn to pass. One re-review does not show whether a fix worked. After publication the changed parts' results are stale, and the next sweep refreshes them.
+**Repeat the entire review on the candidate in the full procedure.** Rejected. In the first run of the fix variant, on 2026-11-14, the re-review took 41 of the run's launches and most of its cost. Of four pairs whose findings were fixed, two passed and two still warned on other sentences, and one pair whose passage was not edited went from warn to pass. One re-review does not show whether a fix worked. After publication the changed parts' results are stale, and the next sweep refreshes them.
 
 **Map findings to edits in code.** Not adopted. Only one edit operation declares `responds-to`, so there is no data to build a table from. The assessor uses the shared `depth` scale as its default.
 

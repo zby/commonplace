@@ -141,6 +141,7 @@ import json
 import re
 import shlex
 from dataclasses import asdict, dataclass, field, replace
+from functools import partial
 from pathlib import Path
 
 import yaml
@@ -499,6 +500,7 @@ class ReviseReport:
     plan: dict | None = None
     answers: list[str] = field(default_factory=list)    # the answers files this run consumed, as named
     reviews: list[dict] = field(default_factory=list)    # the review step's sweep reports, in the full procedure
+    rechecks: list[dict] = field(default_factory=list)   # criterion verdicts on specific published or held texts
     findings: list[str] = field(default_factory=list)   # review results the assessor or the triage received
     triage: dict | None = None        # a triage's answers file per review result
     passes: list[PassState] = field(default_factory=list)
@@ -942,12 +944,12 @@ def _sweep(root: Path, run_dir: Path, wanted: list[gates.Pair], profile: Profile
 
 
 def _review(root: Path, artifact: str, text: str, run_dir: Path, profile: Profile, timeout: float | None,
-            harnesses, report: ReviseReport) -> list[Finding]:
+            harnesses, report: ReviseReport) -> tuple[list[Finding], list[gates.Pair]]:
     """Run every review operation with a depth (`review_pairs()`) on `text`, writing results as the sweep does.
 
     Then runs each criterion of `criteria.SUPPLIED` alone, in its own run,
     on its operational inputs, and returns those reports, which are not in
-    the store, for the assessor.
+    the store, for the assessor. Return those reports and the opening sweep's pairs.
     """
     wanted, supplied = review_pairs(root, artifact, text)
     report.reviews.append(_sweep(root, run_dir / REVIEWS, wanted, profile, timeout, harnesses).to_dict())
@@ -960,7 +962,7 @@ def _review(root: Path, artifact: str, text: str, run_dir: Path, profile: Profil
                           criterion_depth(root, done.result.criterion), done.result.outcome,
                           results.result_text(done.result))
                   for done in swept.pairs if done.result is not None]
-    return found
+    return found, wanted
 
 
 def role_pair(root: Path, artifact: str, text: str) -> gates.Pair | None:
@@ -1167,7 +1169,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
             run.accept(START, start)
             instruction = (library_root() / EXECUTION_REL).read_text(encoding="utf-8")
             contracts = result_contract.capture_contract(root, edit_operations.RESULT_TYPE)
-            kb_role, proposed = None, None
+            kb_role, proposed, recheck = None, None, None
             earlier = decisions.earlier(root, artifact, run_dir)
             observations.atomic_json(run_dir / EARLIER_FILE, {"decisions": earlier})
             if triage:
@@ -1181,7 +1183,8 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
             elif named_plan is None:
                 reports = []
                 if review is not None:
-                    supplied = _review(root, artifact, start, run_dir, review, timeout, harnesses, report)
+                    supplied, reviewed = _review(root, artifact, start, run_dir, review, timeout, harnesses, report)
+                    recheck = partial(_recheck, run, root, report, review, {p.criterion: p for p in reviewed})
                     reports = [*depth_one_reports(root, artifact), *supplied]
                 findings = without_rejected(current_findings(root, artifact), earlier)
                 observations.atomic_json(run_dir / ASSESSMENT_INPUTS, {
@@ -1203,7 +1206,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                 proposed = named_plan
             if proposed is not None:
                 _run_plan(run, root, artifact, proposed, known, profiles, report, brief, start,
-                          instruction, contracts, kb_role, earlier, finding_answers or {}, given or {})
+                          instruction, contracts, kb_role, earlier, finding_answers or {}, given or {}, recheck)
     except Conflict as conflict:
         report.conflict = str(conflict)
     except (Stop, OutOfAttempts, LaunchFailed) as stop:      # LaunchFailed includes UsageLimited
@@ -1235,10 +1238,78 @@ def _publish(root: Path, artifact: str, run_dir: Path, start: str, final: str, b
     report.published = True
 
 
+def _recheck_pair(root: Path, artifact: str, data: dict, reviewed: dict[str, gates.Pair]) -> gates.Pair:
+    """Reuse the original selection, including when a fix changes a gate's applicability."""
+    criterion = data["criterion"]
+    if criterion in reviewed:
+        return reviewed[criterion]
+    # The assessor can also name a fresh stored finding outside the full pass's opening sweep.
+    if results.criterion_file(root, criterion).is_relative_to(criteria.gates_dir()):
+        kind = "gate"
+    else:
+        path = observations.safe_path(root, data["observation"])
+        kind = json.loads(path.read_bytes())["request"]["kind"]
+    return gates.Pair(artifact, criterion, kind, results.criterion_id(root, criterion))
+
+
+def _recheck(run: Run, root: Path, report: ReviseReport, profile: Profile, reviewed: dict[str, gates.Pair],
+             entries: list[str], candidate: str, text: str, slice_name: str) -> None:
+    """Judge each fixed criterion once on this slice. Keep the original and new evidence paired per entry."""
+    fixes = [state for state in report.passes if state.state == "applied" and state.finding and state.name in entries]
+    if not fixes:
+        return
+    directory = run.root / "rechecks" / slice_name
+    checks = []
+    pairs = {}
+    for state in fixes:
+        data = frontmatter.parse((root / state.finding).read_bytes().decode("utf-8")).data
+        if data.get("contract") == "report" or data["outcome"] == "report":
+            continue
+        check = {"entry": state.name, "candidate": candidate, "criterion": data["criterion"],
+                 "original-result": state.finding, "original-outcome": data["outcome"],
+                 "original-findings": data["findings"], "recheck-outcome": None}
+        checks.append(check)
+        try:
+            pair = _recheck_pair(root, report.artifact, data, reviewed)
+        except (OSError, ValueError, KeyError) as error:
+            check["problem"] = f"Cannot identify the original review operation: {error}"
+            continue
+        pairs[pair.criterion] = pair
+    report.rechecks.extend(checks)
+    if not pairs:
+        return
+    observations.atomic_json(directory / "sweep.json", {"format": observations.VERSION, "workflow": "revise",
+                                                        "profile": asdict(profile)})
+    swept = gates.sweep(root, list(pairs.values()), profile, directory, timeout=run.timeout,
+                        max_workers=REVIEW_WORKERS, harnesses=run.harnesses, force=True,
+                        publish_results=False, targets={report.artifact: text})
+    outcomes = {pair.criterion: pair for pair in swept.pairs}
+    records = {}
+    for path in (directory / "artifact/reviews").glob("*/observation.json"):
+        observation = json.loads(path.read_bytes())
+        records[observation["request"]["criterion"]] = (path, observation)
+    for check in checks:
+        if "problem" in check:
+            continue
+        criterion = check["criterion"]
+        answer = outcomes[criterion]
+        check.update({"run-dir": swept.run_dir, "state": answer.state, "recheck-outcome": answer.outcome})
+        if criterion in records:
+            path, observation = records[criterion]
+            check["observation"] = _rel(root, path)
+            if answer.state == "not-run":
+                check["state"] = observation["state"]
+            if answer.result:
+                check["result"] = _rel(root, path.parent / observation["latest-result"])
+                check["recheck-findings"] = answer.result.findings
+        if answer.result is None:
+            check["problem"] = answer.problem or swept.stopped or answer.state
+
+
 def _run_plan(run: Run, root: Path, artifact: str, proposed: str, known: dict[str, Pass],
               profiles: dict[str, Profile], report: ReviseReport, brief: dict[str, str], start: str,
               instruction: str, contracts: dict[str, bytes], kb_role: dict[str, str] | None,
-              earlier: list[dict], finding_answers: dict[str, dict], given: dict[str, dict]) -> None:
+              earlier: list[dict], finding_answers: dict[str, dict], given: dict[str, dict], recheck) -> None:
     """Check and keep the plan, then end on its stop or run its passes to the first stop and publish.
 
     A candidate other than the note's text is published
@@ -1255,11 +1326,18 @@ def _run_plan(run: Run, root: Path, artifact: str, proposed: str, known: dict[st
         question = run.artifact / PLAN
         run.accept(STOP_ANSWERS, answers.pending(_rel(root, question), question.read_bytes()))
         return
+
+    def publish(text: str) -> None:
+        _publish(root, artifact, run.root, start, text, brief, report)
+        if recheck:
+            publication = report.publications[-1]
+            recheck(publication["entries"], publication["text"], text, f"publication-{publication['number']}")
+
     origin = (Path(artifact).parent / write_brief_name_for(Path(artifact))).as_posix()
     final, end = _passes(run, root, artifact, start, plan, known, profiles, report,
                          {name: {"origin": origin, "text": value} for name, value in brief.items()},
                          instruction, contracts, kb_role, earlier, finding_answers, given,
-                         lambda text: _publish(root, artifact, run.root, start, text, brief, report))
+                         publish)
     published = (root / report.publications[-1]["text"]).read_text(encoding="utf-8") if report.publications else start
     if final != published:
         warnings = edits.new_warnings(root, artifact, start, final)
@@ -1271,8 +1349,10 @@ def _run_plan(run: Run, root: Path, artifact: str, proposed: str, known: dict[st
             report.not_published = (f"The proposed text is {report.proposed}; it is not published: it adds "
                                     "validation warnings the note does not have. It is published only when the "
                                     f"operator names this run: `{report.held['command']}`.")
+            if recheck:
+                recheck(entries, report.proposed, final, "held")
         else:
-            _publish(root, artifact, run.root, start, final, brief, report)
+            publish(final)
     if end == "failed":
         [failed] = [state for state in report.passes if state.state == "problem"]
         report.stopped = f"{failed.name}: {failed.reason}"
@@ -1400,6 +1480,12 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
     if _claim_questions(run_dir / "artifact" / ASSESSMENT):
         add("claim-questions", "The assessment lists claim questions for the operator.", "operator",
             evidence=[f"{artifact_dir}/{ASSESSMENT}"])
+    for check in report.rechecks:
+        if "problem" in check:
+            evidence = check.get("observation") or check.get("run-dir") or check["original-result"]
+            add("failure", f"The re-check of {check['criterion']} on {check['candidate']} has no verdict: "
+                f"{check['problem']}", "session-agent",
+                evidence=[check["candidate"], evidence])
     if not items:
         return None
     if report.published:
@@ -1416,6 +1502,7 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
               "made-for": {"note": artifact,
                            "sha256": publication["sha256"] if publication else observations.sha(start.encode()),
                            "text": publication["text"] if publication else f"{artifact_dir}/{START}"},
+              **({"rechecks": report.rechecks} if report.rechecks else {}),
               "items": items}
     observations.atomic_json(run_dir / CONTINUATION, record)
     return {"file": f"{run_rel}/{CONTINUATION}", **record}

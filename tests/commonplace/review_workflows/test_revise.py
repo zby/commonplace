@@ -20,7 +20,13 @@ from commonplace.headless.harness import Harness, Profile
 from commonplace.headless.jobs import Run
 from commonplace.lib import answers as answer_files
 from commonplace.lib import library, relocation
-from commonplace.lib.review_workflows import decisions, edits, observations, results
+from commonplace.lib.review_workflows import (
+    decisions,
+    edits,
+    gates,
+    observations,
+    results,
+)
 from commonplace.lib.review_workflows import revise as revise_module
 from commonplace.lib.review_workflows.results import make_result, write_result
 from tests.commonplace.review_workflows.brief_helpers import add_brief, captured_inputs
@@ -1359,10 +1365,18 @@ if frame.removeprefix("Task:\n").startswith("Review one note"):
         Path(frame.split("problem file:\n")[1].splitlines()[0]).write_text(
             json.dumps({"kind": "unable", "message": "cannot review"}), encoding="utf-8")
         sys.exit(0)
+    candidate = Path(listed("note.md")).read_text(encoding="utf-8")
+    fixed = "fix-strategy-taxonomy (all)." in candidate
+    if fixed and "CHECKPROBLEM" in candidate:
+        Path(frame.split("problem file:\n")[1].splitlines()[0]).write_text(
+            json.dumps({"kind": "unable", "message": "cannot re-check"}), encoding="utf-8")
+        sys.exit(0)
     for output in re.findall(r"^- (review[^:]*\.md): ", frame, re.MULTILINE):
         criterion = names[0] if output == "review.md" else output
         outcome = ("report" if "outcome: report" in frame else "warn"
                    if any(name in criterion for name in ("warned", "claim-strength")) else "pass")
+        if fixed and "warned" in criterion:
+            outcome = "pass"
         newline = "\r\n" if "role-in-the-kb" in criterion else "\n"
         Path(listed(output)).write_text(review_text(outcome, criterion), encoding="utf-8", newline=newline)
     sys.exit(0)
@@ -1417,6 +1431,7 @@ def test_full_reviews_then_assesses_with_findings_and_depth_one_reports(reviewed
     assert code == 0 and report["mode"] == "full" and report["published"] and note_text(repo) != original
     assert set(launches[:8]) == REVIEWS and launches[8:10] == [SYNTHESIS, ROLE]
     assert launches[10:] == ["assess - big", ORDINARY[0], "list plain-wording small"]
+    assert not report["rechecks"] and not (repo[0] / report["run-dir"] / "rechecks").exists()
     assert [sweep["counts"] for sweep in report["reviews"]] == [{"reviewed": 9}, {"reviewed": 1}, {"reviewed": 1}]
     store = repo[0] / "kb/workflow-state/data/current/review/results" / NOTE_PATH
     role = repo[0] / report["reviews"][2]["run-dir"]
@@ -1468,9 +1483,13 @@ def test_full_claim_title_repair_cannot_change_the_body(reviewed, capsys, marker
     [state] = report["passes"]
     assert state["name"] == "repair-claim-title/frontmatter/claim-strength"
     if marker == "BODYCONFLICT":
+        assert not report["rechecks"]
         assert state["state"] == "no-change" and not report["published"]
         assert note_text(repo) == original
     else:
+        [check] = report["rechecks"]
+        assert check["original-outcome"] == check["recheck-outcome"] == "warn"
+        assert check["recheck-findings"] == findings("warn")
         assert launches.count("pass repair-claim-title big") == 2, "the first candidate changed the body"
         assert state["state"] == "applied" and report["published"]
         [publication] = report["publications"]
@@ -1490,6 +1509,97 @@ def test_full_claim_title_repair_cannot_change_the_body(reviewed, capsys, marker
         assert (repo[0] / move["destination"]).read_text() == published
         assert "[the example](./alpha-can-change.md)" in inbound.read_text()
         assert "'notes/alpha.md': 'notes/alpha-can-change.md'" in config.read_text()
+
+
+def test_recheck_records_incomplete_workers_and_deduplicates_targets(repo, monkeypatch):
+    root, harnesses, _ = repo
+    original = start(repo)
+    first = stored(repo, "warn")
+    second_criterion = "kb/instructions/review-gates/prose/second.md"
+    second = stored(repo, "fail", gate=second_criterion)
+    directory = edits.new_run_dir(root, "revise", NOTE_PATH)
+    report = revise_module.ReviseReport(str(directory), NOTE_PATH)
+    for entry, finding in [("first fix", first), ("another fix", first), ("second fix", second)]:
+        report.passes.append(revise_module.PassState(entry, None, "judgment", finding, state="applied"))
+
+    def sweep(root, wanted, profile, run_dir, **options):
+        assert [pair.criterion for pair in wanted] == [GATE, second_criterion]
+        assert options["force"] and not options["publish_results"]
+        assert options["targets"] == {NOTE_PATH: "candidate"} and note_text(repo) == original
+        exhausted, unstarted = wanted
+        return gates.SweepReport(run_dir.relative_to(root).as_posix(), [
+            gates.PairReport(NOTE_PATH, exhausted.criterion, exhausted.job, "out-of-attempts", problem="bad output"),
+            gates.PairReport(NOTE_PATH, unstarted.criterion, unstarted.job, "not-run"),
+        ], stopped="launch failed")
+
+    monkeypatch.setattr(gates, "sweep", sweep)
+    profile = Profile("fake", "small", "low")
+    with Run(directory, root, profile, harnesses=harnesses) as run:
+        revise_module._recheck(run, root, report, profile, {}, [state.name for state in report.passes],
+                               "candidate.md", "candidate", "held")
+    assert [check["problem"] for check in report.rechecks] == ["bad output", "bad output", "launch failed"]
+    assert report.ok and all(check["recheck-outcome"] is None for check in report.rechecks)
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("case, words", [("done", ""), ("proposals", "PLAIN"), ("failed", ""),
+                                        ("held", "PLAIN LONGDESC"), ("twice", "PLAIN"),
+                                        ("unverified", "CHECKPROBLEM")])
+def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, capsys, case, words):
+    root = reviewed[0]
+    start(reviewed, f"FIXIT {words}")
+    wanted, _ = revise_module.review_pairs(root, NOTE_PATH, note_text(reviewed))
+    sweep = gates.sweep(root, wanted, Profile("fake", "small", "low"), gates.new_run_dir(root / gates.RUNS),
+                        harnesses=reviewed[1], max_workers=4)
+    assert sweep.ok
+    store = root / results.RESULTS / NOTE_PATH
+    before = {path: path.read_bytes() for path in store.rglob("*.md")}
+    if case == "failed":
+        (root / "fail-place-external-systems").touch()
+    if case == "twice":
+        (root / "no-candidates").touch()
+
+    code, report, launches = revise(reviewed, capsys, NOTE_PATH, "--full", "--profile-review", "j")
+    assert code == (1 if case == "failed" else 0), report
+    directory = root / report["run-dir"]
+    assert json.loads((directory / "report.json").read_bytes()) == report
+    [check] = report["rechecks"]
+    assert check["entry"] == "fix-strategy-taxonomy/prose/warned"
+    assert launches.count("review warned") == 1
+    assert [c for c in launches[launches.index("assess - big"):] if c.startswith("review ")] == ["review warned"]
+    assert {path: path.read_bytes() for path in store.rglob("*.md")} == before
+    original = root / check["original-result"]
+    assert original.is_relative_to(directory / "artifact/findings")
+    assert original.read_bytes() == before[store / "prose/warned.md"]
+    assert check["original-outcome"] == "warn" and check["original-findings"] == findings("warn")
+    if case == "held":
+        assert not report["published"] and report["held"]["candidate"] == check["candidate"]
+    else:
+        assert report["published"] and report["publications"][0]["text"] == check["candidate"]
+    if case == "twice":
+        assert len(report["publications"]) == 2
+        assert (root / check["candidate"]).read_text() != note_text(reviewed)
+    if case == "proposals":
+        assert waiting(report)
+        assert launches.index("review warned") < launches.index("list plain-wording small")
+    observation = root / check["observation"]
+    assert observation.is_relative_to(directory / "rechecks")
+    record = observations.load(observation.parent)
+    assert record["request"]["profile"]["launch_model"] == "big"
+    assert record["request"]["target-sha256"] == observations.sha((root / check["candidate"]).read_bytes())
+    if case == "unverified":
+        assert not check["recheck-outcome"] and "cannot re-check" in str(check["problem"])
+        assert any(item["kind"] == "failure" and check["observation"] in item["evidence"]
+                   for item in report["continuation"]["items"])
+    else:
+        assert check["recheck-outcome"] == "pass" and check["recheck-findings"] == []
+        assert root / check["result"] == observation.parent / record["latest-result"]
+    if report["continuation"]:
+        assert json.loads((directory / "continuation.json").read_bytes())["rechecks"] == [check]
+    if report["published"]:
+        assert main(["status", NOTE_PATH, "--criteria", "prose/warned", "--stale", "--json"]) == 0
+        [row] = json.loads(capsys.readouterr().out)["pairs"]
+        assert row["criterion-id"] == "prose/warned" and row["outcome"] == "warn"
 
 
 @pytest.mark.slow
