@@ -47,7 +47,8 @@ def test_guard_and_results(tmp_path, action, status):
     assert report["status"] == status, report
     assert (tmp_path / report["run_dir"] / "calls").is_dir()
     if "edit" in action:
-        assert report["changes"] == ["draft"] and "answer" not in report
+        assert report["changes"] == ["draft"]
+        assert report.get("answer") == (None if action == "edit-fail" else "a finding")
         assert draft.read_text() == "unexpected"
         assert report["worker_status"] == ("launch-failed" if action == "edit-fail" else "answered")
     if status == "answered":

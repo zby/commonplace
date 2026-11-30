@@ -50,7 +50,7 @@ def launch(root, brief, profile, timeout, *, harnesses=HARNESSES):
     finally:
         changes = changed_paths(before, checkout_state(root, exclude=directory))
         if changes:
-            report.pop("answer", None)
+            # Another session may have made the change, so the answer stays for the caller to judge.
             report.update(worker_status=report.get("status"), status="checkout-changed", changes=changes)
     (root / directory).mkdir(parents=True, exist_ok=True)
     (root / directory / "result.json").write_text(json.dumps(
