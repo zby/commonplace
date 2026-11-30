@@ -25,15 +25,18 @@ Worlds are the experiment's materials. They are not written yet. The runner read
 
 ```text
 <world>/
-  world.yaml                      concept, document, request, practices: {B: ..., C: ...}
+  world.yaml                      concept, document, request, practices: {B: ..., C: ...},
+                                  evidence: {main: {scope: [...], B: [...], C: [...]}, control: {...}}
   brief.md                        project brief containing ${priority}
   variants/main/workspace/        files the author sees
-  variants/main/cases.md          held-out cases, without the truth table
+  variants/main/cases.md          held-out candidate changes, without the truth table
   variants/control/workspace/     constituent control variant
   variants/control/cases.md
 ```
 
 `request` is the world's frozen literal request, `document` is the path the author is asked to write inside the workspace, and `practices` gives the names of B and C as the brief uses them. The baseline cell replaces `${priority}` with nothing.
+
+`evidence` names, for each variant, the workspace files that carry the evidence the author needs. The `scope` group is required: the files that fix what counts as progress on the concept. Other groups are free; the design expects one per practice, holding its dissociating case files. Each file must fit in one `read` call (under 2000 lines and 50 KB), so that a read without `offset` or `limit` returns all of it.
 
 ## Commands
 
@@ -60,7 +63,7 @@ A trial is one world variant, task framing, priority assignment, author profile 
 
 Each trial directory is named by a hash, because the author can see its working directory. It holds:
 
-- `trial.json` — the condition and, per stage, the status, the reported and served model, the system-prompt check, the files the agent read and any tool call outside the workspace
+- `trial.json` — the condition and, per stage, the status, the reported and served model, the system-prompt check, the files the agent read, its access to each evidence file and any tool call outside the workspace
 - `document.md` — a copy of the delivered document; `trial.json` records its SHA-256, and the Workjig delivery in `author-record/` is the authoritative copy
 - `final-message.md`, `reader-answer.md`, `author-answer.md`
 - `workspace/` — as the author left it
@@ -77,6 +80,19 @@ Trial outcomes:
 `run` exits non-zero while any selected trial is `failed`, `probes-incomplete` or errored. `--limit` bounds which trials `--rerun-failed` sets aside.
 
 Rerunning `run` skips finished trials and replays delivered calls from an interrupted trial’s Workjig record. Only a recorded authoring failure qualifies for `--rerun-failed`. On each invocation of `run`, the runner verifies the frozen materials against `manifest.json` and checks the resolved `pi` executable and the pi and Workjig versions. One controller at a time may use a runs directory. Older runs without a materials snapshot require their original runner to resume.
+
+## Evidence access
+
+An author that includes a practice without having seen the evidence against it was ignorant, not blending. `trial.json` records under `authoring.evidence_access` how much of each evidence file the author saw before it last wrote the document:
+
+| Value | Meaning |
+|---|---|
+| `full` | a `read` call without `offset` or `limit` |
+| `partial` | a `read` call with either |
+| `search` | a `grep` match or context line from the file, and no `read` |
+| `none` | none of these; a read after the last write to the document also counts as none |
+
+When the author never wrote the document, every call counts. The record shows access, not what the author noticed.
 
 ## Isolation checks
 

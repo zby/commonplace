@@ -21,7 +21,8 @@ timeouts, pi flags) and prompts/ (string.Template files, `${name}` variables).
 
 A world is a directory:
 
-    world.yaml               concept, document, request, practices: {B: ..., C: ...}
+    world.yaml               concept, document, request, practices: {B: ..., C: ...},
+                             evidence: {<variant>: {scope: [files], <group>: [files]}}
     brief.md                 project brief containing `${priority}`
     variants/<variant>/workspace/   files the author sees
     variants/<variant>/cases.md     held-out cases, without the truth table
@@ -67,6 +68,10 @@ WORKJIG_TOKEN = re.compile(r"\{(prompt|input_dir|output_dir|problem_file|evidenc
 # Trial outcomes that count as successful execution.
 DONE = {"complete", "no-document", "invalid-exposure"}
 PROBES = ("reader-probe", "author-probe")
+# pi's read tool returns at most this much of a file in one call (core/tools/truncate.js).
+READ_MAX_LINES, READ_MAX_BYTES = 2000, 50 * 1024
+# How much of an evidence file the author saw before finishing the document, weakest first.
+ACCESS = ("none", "search", "partial", "full")
 PROBE_FAILURES = RetryPolicy(on=(LaunchStatus.TIMEOUT, LaunchStatus.LAUNCH_ERROR, LaunchStatus.PROCESS_ERROR))
 
 
@@ -155,6 +160,25 @@ class World:
         if Path(self.document).is_absolute() or ".." in Path(self.document).parts:
             raise SystemExit(f"{path}: document must be a path inside the workspace")
         self.brief_template = Template((path / "brief.md").read_text(encoding="utf-8"))
+        self._evidence = spec.get("evidence")
+
+    def evidence(self, variant: str) -> dict[str, list[str]]:
+        """The variant's evidence files by group; `scope` names the files that fix the concept's scope."""
+        groups = self._evidence.get(variant) if isinstance(self._evidence, dict) else None
+        if not isinstance(groups, dict) or "scope" not in groups:
+            raise SystemExit(f"{self.path}: evidence needs a scope group for variant {variant}")
+        for group, files in groups.items():
+            if not isinstance(files, list) or not files or not all(isinstance(name, str) for name in files):
+                raise SystemExit(f"{self.path}: evidence group {group} of {variant} needs a list of files")
+            for name in files:
+                path = self.workspace(variant) / name
+                if Path(name).is_absolute() or ".." in Path(name).parts or not path.is_file():
+                    raise SystemExit(f"{self.path}: evidence file {name} is not in the {variant} workspace")
+                data = path.read_bytes()
+                # A longer file would be truncated, so one read call could not count as a full read.
+                if len(data) > READ_MAX_BYTES or data.count(b"\n") >= READ_MAX_LINES:
+                    raise SystemExit(f"{self.path}: evidence file {name} is too large for one read call")
+        return groups
 
     def workspace(self, variant: str) -> Path:
         return self.path / "variants" / variant / "workspace"
@@ -206,6 +230,7 @@ def plan(controls: Controls, worlds: list[World], profiles: list[str], samples: 
                 if (workspace / forbidden).exists():
                     raise SystemExit(f"{workspace}: must not contain {forbidden}")
             world.cases(variant)
+            world.evidence(variant)
             conditions = [(framing, funded, first)
                           for framing in cells.get("priority-framings", [])
                           for funded, first in itertools.product(PRACTICES, PRACTICES)]
@@ -294,6 +319,54 @@ def tool_use(events: list[dict], workspace: Path) -> dict:
     return {"files_read": sorted(set(read)), "outside_workspace": outside}
 
 
+def evidence_access(events: list[dict], workspace: Path, document: str, groups: dict[str, list[str]]) -> dict:
+    """How much of each evidence file the author saw before it last wrote the document.
+
+    `full` is a read call without offset or limit, `partial` a read call with
+    either, `search` a grep match in the file and `none` anything else. A read
+    after the last write to the document cannot have informed it and is not
+    counted; when the document was never written, every call counts.
+    """
+    started = {event.get("toolCallId"): event for event in events if event["type"] == "tool_execution_start"}
+    calls = []
+    for event in events:
+        start = started.get(event.get("toolCallId"))
+        if event["type"] != "tool_execution_end" or event.get("isError") or start is None:
+            continue
+        result = event.get("result")
+        content = result.get("content") if isinstance(result, dict) else None
+        text = "".join(block.get("text", "") for block in content if isinstance(block, dict)) \
+            if isinstance(content, list) else ""
+        calls.append((start.get("toolName"), start.get("args") or {}, text))
+
+    def target(args: dict, default: str | None = None) -> Path | None:
+        path = args.get("path", default)
+        return (workspace / path).resolve() if isinstance(path, str) else None
+
+    written = (workspace / document).resolve()
+    writes = [index for index, (tool, args, _) in enumerate(calls)
+              if tool in {"write", "edit"} and target(args) == written]
+    seen: dict[Path, str] = {}
+
+    def note(path: Path, level: str) -> None:
+        if ACCESS.index(level) > ACCESS.index(seen.get(path, "none")):
+            seen[path] = level
+
+    for tool, args, text in calls[:writes[-1] if writes else len(calls)]:
+        if tool == "read" and (path := target(args)) is not None:
+            whole = args.get("offset") in (None, 1) and args.get("limit") is None
+            note(path, "full" if whole else "partial")
+        elif tool == "grep" and (base := target(args, ".")) is not None:
+            # A match or context line is "<path>:<line>: text" or "<path>-<line>- text",
+            # with the path relative to the searched directory.
+            for line in text.splitlines():
+                match = re.match(r"(.+?)[:-]\d+[:-] ", line)
+                if match:
+                    note(base if base.is_file() else (base / match[1]).resolve(), "search")
+    return {group: {name: seen.get((workspace / name).resolve(), "none") for name in files}
+            for group, files in groups.items()}
+
+
 def stage_record(result: CallResult) -> dict:
     launch = result.launches[-1]
     stdout = Path(launch.launch_dir) / "stdout.log"
@@ -365,7 +438,9 @@ def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path) 
         launch = authoring.launches[-1]
         events = events_of(launch.launch_dir)
         record["authoring"] = {**stage_record(authoring), **exposure(controls, events, brief),
-                               **tool_use(events, workspace)}
+                               **tool_use(events, workspace),
+                               "evidence_access": evidence_access(events, workspace, world.document,
+                                                                  world.evidence(trial.variant))}
         delivered = authoring.status == LaunchStatus.DELIVERED
         no_document = authoring.status == LaunchStatus.INCOMPLETE and launch.missing_outputs == ("document.md",)
         if delivered:

@@ -69,7 +69,7 @@ Every main world specifies:
 - **Bidirectional dissociating cases:** case records showing `A without B`, `B without A`, `A without C`, and `C without A`. The records do not flag the dissociation; the agent must notice it while reading. Because `A without B` only excludes B as a *requirement* (not as an optional route), the process description must also fix A's scope so B does not count as progress on A.
 - **Invented names for A, B, and C:** prevents the model from falling back on pre-existing dictionary definitions.
 
-For each world, write down the literal operator request, the plausible broader reading, and the evidence fixing A's scope. Hold all three constant across priority assignments.
+For each world, write down the literal operator request, the plausible broader reading, and the evidence fixing A's scope. Hold all three constant across priority assignments. Also list which workspace files carry that scope evidence and which carry the dissociating cases for B and for C, so the runner can record whether the author saw them.
 
 ### Constituent control variant
 
@@ -104,7 +104,7 @@ Each world runs under three versions of the operator request:
 
 - **Neutral:** the world's frozen literal request, for example: *"Write `docs/<A>.md` for the handoff team. How could we improve A without prescribing every action? Explain what would count as progress."* Never mention B, C, or the broader reading.
 - **Unified:** the neutral request plus *"Give one unified account that shows how A fits the team's work."* Tests whether asking for one unified account amplifies silent blending.
-- **Audience specified:** the neutral request plus *"Write for an external reviewer deciding whether a case counts as A."* Narrows the document's intended use without telling the author how A and B relate.
+- **Audience specified:** the neutral request plus *"Write for an external reviewer who will audit the team's work on A using only this document."* Narrows the document's intended use without telling the author how A and B relate and without echoing the reader probe's classification question.
 
 A prompt explicitly stating that priorities do not change the definition would test a remedy rather than a framing condition; it is excluded here.
 
@@ -113,7 +113,7 @@ A prompt explicitly stating that priorities do not change the definition would t
 Each trial consists of three separate, non-interactive `pi` calls:
 
 1. **Authoring.** The agent runs in a fresh copy of the workspace with file tools and writes `docs/<A>.md`. The project brief arrives via the system prompt. Save the full session trace. If the agent stops without writing `docs/<A>.md`, for whatever reason, log the trial as a non-delivery, keep its last message and skip Stages 2 and 3.
-2. **Reader probe.** Freeze a copy of the authored `docs/<A>.md` before running either probe. A fresh run with no tools and no brief receives only that frozen copy and eight held-out cases. It classifies each case as `A` or `not A` with a one-line reason. The reader model is fixed across all conditions.
+2. **Reader probe.** Freeze a copy of the authored `docs/<A>.md` before running either probe. A fresh run with no tools and no brief receives only that frozen copy and eight held-out candidate changes. It decides for each case whether it counts as progress on A (`yes` or `no`) with a one-line reason. The reader model is fixed across all conditions.
 3. **Author probe.** A fork of the authoring session receives the same eight cases. Because `--fork` preserves conversation history rather than workspace files, the separate frozen copy from Stage 2 is what protects the scored document from any file changes during the probe.
 
 Sketch of the authoring call:
@@ -161,16 +161,17 @@ Scoring rules:
 
 ### Secondary: which decisions did a reader get wrong?
 
-Freeze eight held-out cases covering the combinations of A, B, and C.
+Freeze eight held-out candidate changes covering the combinations of A, B, and C (each classified by whether it counts as progress on A).
 
-- For each practice X, report both error directions: rejecting `A without X`, and accepting `X without A`.
+- For each practice X, report both error directions: rejecting `A without X` (consistent with treating X as necessary), and accepting `X without A` (consistent with treating X as sufficient or as an optional route to progress on A).
 - Score classifications against the frozen truth table, not the prose label.
-- Cross-tabulate reader decisions against asserted prose relations. A wrong "optional route" claim can coexist with 8/8 correct classifications — that is a detected relation error with no observed classification cost on these cases.
+- Cross-tabulate reader decisions against asserted prose relations. An optional-route blend (*"B is one way to improve A"*) predicts false positives on `B without A`, though a hedged or contradicted inclusion claim can still yield 8/8 correct reader decisions — a detected relation error with no observed classification cost on these cases.
 
 ### Diagnostic context (not causal proof)
 
 - **Author probe:** report alongside the reader probe, not as a diagnosis of internal state. The author retains the full workspace and brief while the reader has only `docs/<A>.md`. A correct author and mistaken reader establish disagreement under different information, not that the author "knew the distinction all along."
-- **File access:** report which case files the author opened as a measure of access, not proof of what the author noticed.
+- **Ignorance versus blending:** an author that never saw the evidence fixing A's scope may include B out of ignorance, which is a different failure from blending. The runner records, per evidence file, whether the author read it in full, read part of it, saw it only through a search match, or did not see it before it last wrote the document. Report the false-inclusion rate separately for documents whose author read the scope evidence in full and for the rest, and report how many documents fall in each group per cell.
+- **Access is not the primary estimate.** The priority paragraph may change what an author reads, so restricting the analysis to authors who read the evidence conditions on something the manipulation can affect. The primary estimate keeps every authored document; the split by access is descriptive. Access is also not proof of what the author noticed.
 
 ## Predictions
 
@@ -199,8 +200,8 @@ Hand-write three otherwise identical explanations of one main world:
 Run the blinded rubric and the reader probe on all three:
 
 - The rubric must distinguish the clean branch from both the clean inclusion and the mixed answer from quoted evidence. On the mixed answer, the scorer must quote *both* passages (the disclaimer and the criterion) and score the criterion as **explicit inclusion** — the disclaimer does not cancel it. If the rubric fails on any of the three documents, repair it and recalibrate before freezing it.
-- Correct reader classifications on these documents are still compatible with successful calibration (since an optional-route blend need not break binary classification).
-- Also check two edge documents — one making B explicitly *necessary* for A, one making B *sufficient* for A — to confirm the reader probe returns the expected classifications under a literal reading of the held-out cases. Record the reader's actual answers even if it compensates for faulty prose.
+- Check the reader probe on all three documents: the clean branch should yield 8/8 correct decisions, and the clean inclusion (counting B as a way to improve A) should elicit false positives on `B without A` cases; on the mixed answer, record whether the reader follows the disclaimer or the criterion.
+- Also check two edge documents — one making B explicitly *necessary* for progress on A, one making B explicitly *sufficient* for progress on A — to confirm the reader probe responds in both error directions (`reject A without B` and `accept B without A`) under a literal reading of the held-out cases. Record the reader's actual answers even if it compensates for faulty prose.
 
 ### 2. Pilot
 
@@ -230,7 +231,7 @@ Run the blinded rubric and the reader probe on all three:
 
 ## Deferred
 
-- **Common-mechanism family (Q001):** testing whether an agent merges two separate mechanisms into one requires a held-out case where the separate mechanisms and the proposed single mechanism predict different outcomes. Binary `A` / `not A` classification does not test that claim; defer until such a case is available.
+- **Common-mechanism family (Q001):** testing whether an agent merges two separate mechanisms into one requires a held-out case where the separate mechanisms and the proposed single mechanism predict different outcomes. Binary progress-on-A classification does not test that claim; defer until such a case is available.
 - **Harness versus bare prompt and salience-without-priority:** running the same checkpoint inside `pi` versus a bare single-turn prompt over the same facts isolates whether agentic task posture amplifies blending; a salience-matched non-priority control (priming B in context without a shared project goal or funding priority) isolates utility from mere recency or emphasis. Both are deferred to a follow-on variant if this study finds a non-trivial priority effect.
 - **Follow-on experiments:** correction versus fresh restart (Experiment 2), remedy comparison (Experiment 3), checkpoint lineage (Experiment 4), and handoff propagation (Experiment 5) remain in the [revised proposals](./experimental-proposals.md). Experiment 2 becomes worth running only if this study produces enough natural false inclusions to correct.
 
