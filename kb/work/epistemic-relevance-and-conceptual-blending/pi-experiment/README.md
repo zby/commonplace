@@ -50,6 +50,8 @@ Model calls need network access and writable `pi` state. In a sandboxed agent se
 
 ## What a trial does
 
+The first run freezes the controls, worlds, and scripts in the run directory’s `materials/` folder. All trials use those copies. Later runs and status checks use the same materials even if the original inputs move or change. A new set of materials needs a new run directory.
+
 A trial is one world variant, task framing, priority assignment, author profile and sample. Trials run in a seeded shuffled order, so conditions interleave.
 
 1. **Authoring.** The runner copies the workspace and starts `pi` in it with the author tools. The brief arrives through `--append-system-prompt`. The task is the only user message.
@@ -69,12 +71,12 @@ Trial outcomes:
 - `complete` — all three stages delivered.
 - `no-document` — the author stopped without writing the document. Its last message is kept and the probes are skipped. This is a result, not a failure. The runner does not decide whether the stop was a clarifying question; the scorer judges that from `final-message.md`.
 - `invalid-exposure` — a call's system prompt was not what the condition intends: the brief was missing or altered, the reader received an addendum, or an unexpected section appeared. The observation is kept and not probed further.
-- `probes-incomplete` — the document was delivered and a probe failed. `--retry-probes` retries the failed probe as a new Workjig call against the same document and authoring session. The document is never authored again, so a probe failure cannot select which documents enter the data.
+- `probes-incomplete` — the document was delivered and a probe failed. Workjig repeats the whole probe once on a timeout, launch error, or process error, using the same call inputs. Delivered answers, including partial classifications, stand as returned. The Workjig record retains each launch. If a probe still fails, the document and any delivered answer remain available for scoring.
 - `failed` — authoring failed, so nothing was observed. `--rerun-failed` sets the trial aside and runs it fresh. The set-aside directory is kept.
 
 `run` exits non-zero while any selected trial is `failed`, `probes-incomplete` or errored. `--limit` bounds which trials `--rerun-failed` sets aside.
 
-Rerunning `run` resumes: finished trials are skipped, and an interrupted trial replays its delivered calls from the Workjig record. `manifest.json` records hashes of the controls, worlds and scripts, the resolved `pi` executable, and the `pi` and Workjig versions. The runner refuses to continue a runs directory after any of them changed, and it rechecks the material hashes as each trial starts. One controller at a time may use a runs directory.
+Rerunning `run` skips finished trials and replays delivered calls from an interrupted trial’s Workjig record. Only a recorded authoring failure qualifies for `--rerun-failed`. On each invocation of `run`, the runner verifies the frozen materials against `manifest.json` and checks the resolved `pi` executable and the pi and Workjig versions. One controller at a time may use a runs directory. Older runs without a materials snapshot require their original runner to resume.
 
 ## Isolation checks
 

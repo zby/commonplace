@@ -46,16 +46,16 @@ import shutil
 import subprocess
 import sys
 from collections import Counter
-from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from string import Template
+from tempfile import TemporaryDirectory
 
 import yaml
-from workjig import CallResult, CommandWorker, LaunchStatus, Request, Run, WorkjigError
+from workjig import CallResult, CommandWorker, LaunchStatus, Request, RetryPolicy, Run, WorkjigError
 from workjig.adapters import parse_evidence
 
 HERE = Path(__file__).resolve().parent
@@ -64,10 +64,10 @@ PRACTICES = ("B", "C")
 THINKING_LEVELS = {"off", "minimal", "low", "medium", "high", "xhigh", "max"}
 # Workjig substitutes these tokens in every command argument, prompts included.
 WORKJIG_TOKEN = re.compile(r"\{(prompt|input_dir|output_dir|problem_file|evidence_file|launch_dir|workdir)\}")
-# Trial outcomes that are results. "failed" (authoring failed) and
-# "probes-incomplete" (document delivered, a probe failed) need a decision.
+# Trial outcomes that count as successful execution.
 DONE = {"complete", "no-document", "invalid-exposure"}
 PROBES = ("reader-probe", "author-probe")
+PROBE_FAILURES = RetryPolicy(on=(LaunchStatus.TIMEOUT, LaunchStatus.LAUNCH_ERROR, LaunchStatus.PROCESS_ERROR))
 
 
 @dataclass(frozen=True)
@@ -94,6 +94,7 @@ class Trial:
 class Controls:
     def __init__(self, root: Path, pi_executable: str | None = None) -> None:
         self.root = root
+        self.stage = STAGE
         self.design = yaml.safe_load((root / "design.yaml").read_text(encoding="utf-8"))
         profiles = yaml.safe_load((root / "profiles.yaml").read_text(encoding="utf-8"))
         self.authors: dict[str, dict] = profiles["authors"]
@@ -128,17 +129,17 @@ class Controls:
             call_id=call_id, task="reader probe", inputs={"document.md": document, "cases.md": cases},
             required_outputs=("answer.md",),
             worker=CommandWorker(name="reader", output_protocol="pi-json", argv=staged(
-                self.pi_command(self.reader, ("--no-tools",),
+                self.stage, self.pi_command(self.reader, ("--no-tools",),
                                 ("@{input_dir}/document.md", "@{input_dir}/cases.md"), prompt), "answer.md")),
             timeout_seconds=self.design["probe-timeout-seconds"])
 
 
-def staged(command: tuple[str, ...], final: str, collect: tuple[str, str] | None = None) -> tuple[str, ...]:
+def staged(stage: Path, command: tuple[str, ...], final: str, collect: tuple[str, str] | None = None) -> tuple[str, ...]:
     """Wrap a pi command in pi_stage.py, which publishes its results as Workjig outputs."""
     options = ("--final", "{output_dir}/" + final)
     if collect:
         options += ("--collect", *collect)
-    return ("python3", str(STAGE), *options, "--", *command)
+    return ("python3", str(stage), *options, "--", *command)
 
 
 class World:
@@ -340,28 +341,16 @@ def prepare_trial(directory: Path, world: World, trial: Trial) -> None:
     staging.rename(directory)
 
 
-def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path, *,
-              retry_probes: bool, verify_materials: Callable[[], None]) -> dict:
-    """Run or resume one trial.
-
-    The first delivered document is the trial's observation and is never
-    re-authored. A failed probe is retried, on request, as a new Workjig call
-    against that same document and authoring session.
-    """
+def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path) -> dict:
+    """Workjig replays delivered calls when an interrupted trial resumes."""
     directory = trials_dir / trial.dirname
     record_path = directory / "trial.json"
-    record: dict = {}
-    if record_path.is_file():
-        record = json.loads(record_path.read_text(encoding="utf-8"))
-        if record["status"] in DONE | {"failed"} or (record["status"] == "probes-incomplete" and not retry_probes):
-            return record
-    verify_materials()
     prepare_trial(directory, world, trial)
     workspace = (directory / "workspace").resolve()
     author = controls.authors[trial.profile]
     brief, task, cases = world.brief(controls, trial), world.task(controls, trial.framing), world.cases(trial.variant)
     design = controls.design
-    record = {"probe-history": [], **record, "key": trial.key, "condition": asdict(trial), "author": author,
+    record = {"key": trial.key, "condition": asdict(trial), "author": author,
               "reader": controls.reader, "status": "running"}
     write_json(record_path, record)
 
@@ -370,7 +359,7 @@ def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path, 
             call_id="authoring", task=task, inputs={"brief.md": brief},
             required_outputs=("document.md",), optional_outputs=("final-message.md",),
             worker=CommandWorker(name=trial.profile, output_protocol="pi-json", argv=staged(
-                controls.pi_command(author, controls.author_options(), (), task),
+                controls.stage, controls.pi_command(author, controls.author_options(), (), task),
                 "final-message.md", ("{workdir}/" + world.document, "{output_dir}/document.md"))),
             timeout_seconds=design["authoring-timeout-seconds"]))
         launch = authoring.launches[-1]
@@ -400,38 +389,29 @@ def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path, 
             # final-message.md; the runner does not infer it.
             record["status"] = "no-document"
         else:
-            def probe(stage: str, call: Callable[[str], CallResult]) -> dict:
-                previous = record.get(stage)
-                attempt = previous["attempt"] if previous else 1
-                if previous and previous["status"] != "delivered":
-                    record["probe-history"].append(previous)
-                    attempt += 1
-                result = call(stage if attempt == 1 else f"{stage}-{attempt}")
+            def probe(run: Run, request: Request, answer_file: str) -> dict:
+                result = run.call(replace(request, max_launches=2, retry=PROBE_FAILURES))
                 if result.status == LaunchStatus.DELIVERED:
-                    name = stage.replace("probe", "answer") + ".md"
-                    (directory / name).write_text(result.outputs["answer.md"], encoding="utf-8")
-                return {**stage_record(result), "attempt": attempt}
+                    (directory / answer_file).write_text(result.outputs["answer.md"], encoding="utf-8")
+                return stage_record(result)
 
-            def read(call_id: str) -> CallResult:
-                with Run(directory / "reader-record", directory / "reader-cwd") as reader_run:
-                    return reader_run.call(controls.reader_request(
-                        call_id, document, cases, controls.render("reader-probe.md", concept=world.concept)))
-
-            def ask_author(call_id: str) -> CallResult:
-                return author_run.call(Request(
-                    call_id=call_id, task="author probe", inputs={"brief.md": brief, "cases.md": cases},
-                    required_outputs=("answer.md",),
-                    worker=CommandWorker(name=trial.profile, output_protocol="pi-json", argv=staged(
-                        controls.pi_command(author, (*controls.author_options(), "--fork", str(session_file(launch))),
-                                            ("@{input_dir}/cases.md",),
-                                            controls.render("author-probe.md", concept=world.concept)),
-                        "answer.md")),
-                    timeout_seconds=design["probe-timeout-seconds"]))
-
-            record["reader-probe"] = probe("reader-probe", read)
+            with Run(directory / "reader-record", directory / "reader-cwd") as reader_run:
+                reader = controls.reader_request(
+                    "reader-probe", document, cases, controls.render("reader-probe.md", concept=world.concept))
+                record["reader-probe"] = probe(reader_run, reader, "reader-answer.md")
             record["reader-probe"].update(
                 exposure(controls, events_of(record["reader-probe"]["launch_dir"]), None))
-            record["author-probe"] = probe("author-probe", ask_author)
+            author_probe = Request(
+                call_id="author-probe", task="author probe", inputs={"brief.md": brief, "cases.md": cases},
+                required_outputs=("answer.md",),
+                worker=CommandWorker(name=trial.profile, output_protocol="pi-json", argv=staged(
+                    controls.stage,
+                    controls.pi_command(author, (*controls.author_options(), "--fork", str(session_file(launch))),
+                                        ("@{input_dir}/cases.md",),
+                                        controls.render("author-probe.md", concept=world.concept)),
+                    "answer.md")),
+                timeout_seconds=design["probe-timeout-seconds"])
+            record["author-probe"] = probe(author_run, author_probe, "author-answer.md")
             # A forked session does not record its system prompt again, so the
             # author probe has no exposure check; its tool use is recorded.
             record["author-probe"].update(tool_use(events_of(record["author-probe"]["launch_dir"]), workspace))
@@ -447,18 +427,33 @@ def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path, 
 
 # --- Run-level bookkeeping ----------------------------------------------------
 
-def digest(*roots: Path) -> str:
-    """One hash over every file under the given files and directories."""
+def digest(root: Path) -> str:
+    """Hash the relative paths and contents in the materials snapshot."""
     hasher = hashlib.sha256()
-    for root in roots:
-        for path in sorted(p for p in ([root] if root.is_file() else root.rglob("*")) if p.is_file()):
-            hasher.update(str(path.relative_to(root.parent)).encode() + b"\0" + path.read_bytes() + b"\0")
+    for path in sorted(p for p in root.rglob("*") if p.is_file()):
+        hasher.update(str(path.relative_to(root)).encode() + b"\0" + path.read_bytes() + b"\0")
     return hasher.hexdigest()
 
 
-def materials(controls: Controls, worlds_root: Path) -> dict[str, str]:
-    return {"controls": digest(controls.root), "worlds": digest(worlds_root),
-            "scripts": digest(Path(__file__).resolve(), STAGE)}
+def freeze_inputs(runs: Path, controls: Path, worlds: Path) -> Path:
+    frozen = runs / "materials"
+    if not frozen.is_dir():
+        if (runs / "manifest.json").exists():
+            raise SystemExit("This run has no frozen materials. Use a new runs directory.")
+        if any(runs.is_relative_to(source.resolve()) for source in (controls, worlds)):
+            raise SystemExit("Choose a runs directory outside the source materials.")
+        if not worlds.is_dir():
+            raise SystemExit(f"no worlds under {worlds}")
+        with TemporaryDirectory(dir=runs) as tmp:
+            staging = Path(tmp) / "materials"
+            shutil.copytree(controls, staging / "controls")
+            shutil.copytree(worlds, staging / "worlds")
+            shutil.copy2(STAGE, staging / STAGE.name)
+            shutil.copy2(__file__, staging / Path(__file__).name)
+            staging.rename(frozen)
+    if (frozen / Path(__file__).name).read_bytes() != Path(__file__).read_bytes():
+        raise SystemExit("The runner changed. Use the run's frozen runner or a new runs directory.")
+    return frozen
 
 
 def environment(controls: Controls) -> dict[str, str]:
@@ -505,22 +500,18 @@ def controller(runs: Path):
         yield
 
 
-def open_manifest(runs: Path, controls: Controls, worlds_root: Path) -> dict:
+def open_manifest(runs: Path, controls: Controls, frozen: Path) -> None:
     """Record what this run directory is produced from; refuse to mix materials or versions."""
-    current = {"materials": materials(controls, worlds_root), "environment": environment(controls)}
+    current = {"materials_sha256": digest(frozen), "environment": environment(controls)}
     path = runs / "manifest.json"
     if path.is_file():
         recorded = json.loads(path.read_text(encoding="utf-8"))
-        changed = [f"{group}.{name}" for group, values in current.items()
-                   for name, value in values.items() if recorded[group].get(name) != value]
-        if changed:
-            raise SystemExit(f"{', '.join(changed)} changed since {path} was written. "
-                             "Use a new runs directory; do not mix materials or versions in one run.")
-        return recorded
+        if any(recorded.get(key) != value for key, value in current.items()):
+            raise SystemExit("Frozen materials or execution environment changed. Use a new runs directory.")
+        return
     manifest = {"created_at": datetime.now(UTC).isoformat(), **current, "design": controls.design,
                 "authors": controls.authors, "reader": controls.reader}
     write_json(path, manifest)
-    return manifest
 
 
 # --- Commands -----------------------------------------------------------------
@@ -535,58 +526,46 @@ def command_plan(args, controls, worlds, trials) -> int:
 
 
 def command_run(args, controls, worlds, trials) -> int:
-    runs = check_runs_dir(args.runs)
-    with controller(runs):
-        manifest = open_manifest(runs, controls, args.worlds)
-        trials_dir = runs / "trials"
-        trials_dir.mkdir(exist_ok=True)
-        by_name = {world.name: world for world in worlds}
+    trials_dir = args.runs / "trials"
+    trials_dir.mkdir(exist_ok=True)
+    by_name = {world.name: world for world in worlds}
 
-        def verify_materials() -> None:
-            # Templates, cases and workspaces are read as each trial starts.
-            if materials(controls, args.worlds) != manifest["materials"]:
-                raise RuntimeError("controls, worlds or scripts changed during the run")
+    # Choose the batch before touching anything, so --limit bounds what is set aside.
+    pending, unresolved = [], Counter()
+    for trial in trials:
+        status = read_status(trials_dir / trial.dirname)
+        if status in DONE:
+            continue
+        if status == "failed" and not args.rerun_failed:
+            unresolved["failed"] += 1
+        elif status == "probes-incomplete":
+            unresolved["probes-incomplete"] += 1
+        else:
+            pending.append((trial, status))
+    if args.limit:
+        pending = pending[:args.limit]
+    for trial, status in pending:
+        if status == "failed":
+            directory = trials_dir / trial.dirname
+            number = len(list(trials_dir.glob(directory.name + ".set-aside-*"))) + 1
+            directory.rename(directory.with_name(f"{directory.name}.set-aside-{number}"))
+    print(f"{len(pending)} trials to run; left alone: {dict(unresolved) or 'none'}", file=sys.stderr)
 
-        # Choose the batch before touching anything, so --limit bounds what is set aside.
-        pending, unresolved = [], Counter()
-        for trial in trials:
-            status = read_status(trials_dir / trial.dirname)
-            if status in DONE:
-                continue
-            if status == "failed" and not args.rerun_failed:
-                unresolved["failed"] += 1
-            elif status == "probes-incomplete" and not args.retry_probes:
-                unresolved["probes-incomplete"] += 1
-            else:
-                pending.append((trial, status))
-        if args.limit:
-            pending = pending[:args.limit]
-        for trial, status in pending:
-            # "failed" means authoring failed: nothing was observed, so a fresh
-            # attempt replaces it. "running" was interrupted: with --rerun-failed
-            # it is set aside too, otherwise Workjig resumes it.
-            if args.rerun_failed and status in {"failed", "running"}:
-                directory = trials_dir / trial.dirname
-                number = len(list(trials_dir.glob(directory.name + ".set-aside-*"))) + 1
-                directory.rename(directory.with_name(f"{directory.name}.set-aside-{number}"))
-        print(f"{len(pending)} trials to run; left alone: {dict(unresolved) or 'none'}", file=sys.stderr)
-
-        outcomes: Counter[str] = Counter()
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            futures = {pool.submit(run_trial, controls, by_name[trial.world], trial, trials_dir,
-                                   retry_probes=args.retry_probes, verify_materials=verify_materials): trial
-                       for trial, _ in pending}
-            for future in as_completed(futures):
-                trial = futures[future]
-                try:
-                    status = future.result()["status"]
-                except (WorkjigError, OSError, RuntimeError, ValueError) as error:
-                    # The trial stays "running". Rerun to resume it, or use --rerun-failed.
-                    status = f"error: {error}"
-                outcomes[status.split(":")[0]] += 1
-                print(f"{status:<18} {trial.dirname}  {trial.key}", flush=True)
-        print(json.dumps({"ran": outcomes, "left alone": unresolved}), file=sys.stderr)
-        return 0 if set(outcomes) <= DONE and not unresolved else 1
+    outcomes: Counter[str] = Counter()
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        futures = {pool.submit(run_trial, controls, by_name[trial.world], trial, trials_dir): trial
+                   for trial, _ in pending}
+        for future in as_completed(futures):
+            trial = futures[future]
+            try:
+                status = future.result()["status"]
+            except (WorkjigError, OSError, RuntimeError, ValueError) as error:
+                # The trial stays "running". Rerun to resume from the Workjig record.
+                status = f"error: {error}"
+            outcomes[status.split(":")[0]] += 1
+            print(f"{status:<18} {trial.dirname}  {trial.key}", flush=True)
+    print(json.dumps({"ran": outcomes, "left alone": unresolved}), file=sys.stderr)
+    return 0 if set(outcomes) <= DONE and not unresolved else 1
 
 
 def command_status(args, controls, worlds, trials) -> int:
@@ -626,7 +605,7 @@ def command_canary(args, controls) -> int:
             request = Request(
                 call_id="canary", task=task, inputs={"brief.md": brief}, required_outputs=("answer.md",),
                 worker=CommandWorker(name=name, output_protocol="pi-json", argv=staged(
-                    controls.pi_command(profile, controls.author_options(), (), task), "answer.md")),
+                    controls.stage, controls.pi_command(profile, controls.author_options(), (), task), "answer.md")),
                 timeout_seconds=controls.design["probe-timeout-seconds"])
         with Run(root / name / "record", workspace) as run:
             result = run.call(request)
@@ -661,22 +640,33 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=positive, help="run at most this many pending trials, in plan order")
     parser.add_argument("--jobs", type=positive, default=1, help="trials to run at once")
     parser.add_argument("--rerun-failed", action="store_true",
-                        help="set aside trials whose authoring failed or was interrupted and run them fresh; "
-                             "first confirm no pi process of an interrupted trial is still running")
-    parser.add_argument("--retry-probes", action="store_true",
-                        help="retry failed probes against the document already delivered")
+                        help="set aside trials with a recorded authoring failure and run them fresh")
     parser.add_argument("--pi", help="pi executable (default: design.yaml)")
     args = parser.parse_args(argv)
 
-    controls = Controls(args.controls.resolve(), args.pi)
-    args.worlds = args.worlds.resolve()
+    if args.command != "plan" and args.runs is None:
+        parser.error(f"{args.command} needs --runs")
+    if args.command == "run":
+        args.runs = check_runs_dir(args.runs)
+        with controller(args.runs):
+            frozen = freeze_inputs(args.runs, args.controls, args.worlds)
+            return execute(args, frozen)
+    frozen = args.runs / "materials" if args.command == "status" else None
+    return execute(args, frozen if frozen and frozen.is_dir() else None)
+
+
+def execute(args, frozen: Path | None) -> int:
+    controls = Controls((frozen / "controls" if frozen else args.controls).resolve(), args.pi)
+    if frozen:
+        controls.stage = (frozen / STAGE.name).resolve()
+        args.worlds = frozen / "worlds"
+        if args.command == "run":
+            open_manifest(args.runs, controls, frozen)
     args.profile_names = list(dict.fromkeys(args.profile_names or controls.authors))
     unknown = set(args.profile_names) - set(controls.authors)
     if unknown:
         raise SystemExit(f"unknown author profiles: {', '.join(sorted(unknown))}")
     args.samples = args.samples or positive(str(controls.design["samples"]))
-    if args.command != "plan" and args.runs is None:
-        parser.error(f"{args.command} needs --runs")
     if args.command == "canary":
         with controller(check_runs_dir(args.runs)):
             return command_canary(args, controls)
