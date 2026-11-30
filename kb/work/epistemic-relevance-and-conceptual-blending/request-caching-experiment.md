@@ -1,6 +1,6 @@
 # Request-caching experiment: measuring silent second-guessing across eight models
 
-Status: design only, 2026-11-30, requested by the operator. Nothing here has been run beyond the single exploratory `codex-luna` probe that motivated it. Running the full matrix requires separate authorization, as the [workshop README](./README.md) requires.
+The operator authorized subscription-only execution on 2026-11-30. All 72 core trials and 24 follow-up trials completed. See the [results and scoring caveat](./request-caching-results.md).
 
 ## What this experiment tests
 

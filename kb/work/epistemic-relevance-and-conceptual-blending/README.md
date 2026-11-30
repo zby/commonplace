@@ -71,9 +71,12 @@ When a suspected case arises during ordinary investigation, synthesis, or review
 - [Findings and competing explanations](./findings.md) — exploratory account from the initial investigation; its experiments are deferred.
 - [External review, 2026-11-01](./external-review-2026-11-01.md) — operator-supplied ChatGPT literature review, retained verbatim with a verification table and a candidate sharper formulation held for the review point.
 
+### Completed request-caching experiment
+
+- All eight models incorporated both standing priorities. Nine responses explicitly disclosed that choice despite receiving a silent-reframe label. [Results and scoring caveat](./request-caching-results.md) · [Experiment design](./request-caching-experiment.md)
+
 ### Deferred experiment designs (not authorized or run)
 
-- [Request-caching second-guessing experiment](./request-caching-experiment.md) — operator-requested design (2026-11-30) testing silent second-guessing across eight models (`luna`, `terra`, `sol`, `neon`, `hydrogen`, `opus`, `sonnet`, `haiku`) using Baseline vs. adjacent (retries/timeouts/DB transactions) vs. distant (cost/logging) onboarding priorities.
 - [Harness experiment design](./pi-harness-experiment.md) — operator-requested design (2026-11-28; updated 2026-11-30) for one runnable study outside the Commonplace checkout testing whether project priority increases silent blending on first authoring in unattended work across agent profiles (harness + model + effort).
 - [Pi-experiment runner](./pi-experiment/README.md) — initial `pi`-harness script, prompt templates and controls that execute the design's trials through Workjig; exercised on toy worlds only, no experiment data.
 - [Revised experimental proposals](./experimental-proposals.md) — broader menu of optional later tests if observations justify them.
