@@ -35,6 +35,7 @@ from commonplace.headless.jobs import (
     dismiss,
     gather,
     input_ref,
+    launch_outputs,
     output_ref,
 )
 
@@ -290,7 +291,7 @@ def test_inputs_keyed_by_content_and_named_by_reference(run):
     written = (launch / "prompt.txt").read_text()
     assert "to <Required outputs: report.md> from <Inputs: source.md>." in written, written
     assert f"- source.md: {launch / 'inputs' / 'source.md'}" in written, written
-    assert f"- report.md: {launch / 'outputs' / 'report.md'}" in written, written
+    assert f"- report.md: {launch_outputs(launch) / 'report.md'}" in written, written
     assert run.scratch("runtime").is_dir() and run.scratch("runtime") == run.scratch("runtime")
 
 

@@ -1,10 +1,13 @@
 """The model name is shared, but the grant is selected by the workflow."""
 
+import tomllib
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
 import yaml
 
+from commonplace.headless.harness import HARNESSES
 from commonplace.headless.profiles import WORKER_PROFILES, resolve_profile
 
 ROSTER = Path(__file__).resolve().parents[3] / "kb" / WORKER_PROFILES
@@ -37,3 +40,20 @@ def test_missing_grant_refuses_and_identity_cannot_supply_flags():
     config["profiles"]["opus"]["flags"] = {"permission-mode": "acceptEdits"}
     with pytest.raises(ValueError, match="needs only"):
         resolve_profile(yaml.safe_dump(config).encode(), "opus", "sub-worker")
+
+
+def test_codex_sub_worker_grants_only_the_workjig_writable_directory(tmp_path):
+    profile = resolve_profile(ROSTER.read_bytes(), "codex-sol", "sub-worker")[1]
+    worker = HARNESSES["codex"].worker(profile)
+    writable = tmp_path / 'checkout "quoted" {prompt}' / "writable"
+    paths = {"writable_dir": writable, "prompt": tmp_path / "prompt.txt", "launch_dir": tmp_path}
+    argv = worker.command(paths)
+    overrides = [tomllib.loads(arg) for flag, arg in pairwise(argv) if flag == "-c"]
+    assert overrides == [
+        {"default_permissions": "commonplace-sub-worker"},
+        {"permissions": {"commonplace-sub-worker": {"filesystem": {":root": "read", str(writable): "write"}}}},
+        {"approval_policy": "never"},
+    ]
+    assert worker.argv[worker.argv.index("--output-last-message") + 1] == "{writable_dir}/last-message.md"
+    with pytest.raises(ValueError, match="writable/ launch layout"):
+        worker.command({"prompt": paths["prompt"], "launch_dir": tmp_path})

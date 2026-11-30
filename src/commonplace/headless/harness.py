@@ -23,7 +23,7 @@ ceiling disabled (src/adapters/claude.ts).
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import ClassVar
@@ -91,6 +91,20 @@ def subcommands(flags: dict) -> list[str]:
     return [str(s) for s in sub] if isinstance(sub, list) else [str(sub)]
 
 
+class CodexCommandWorker(CommandWorker):
+    def command(self, paths: Mapping[str, Path]) -> tuple[str, ...]:
+        """Quote the Workjig write grant as a TOML key in Codex configuration."""
+        token = "{writable_dir:toml}"
+        if "writable_dir" not in paths and any(token in template for template in self.argv):
+            raise ValueError("Codex sub-workers require Workjig with the writable/ launch layout")
+        args = list(super().command(paths))
+        for index, template in enumerate(self.argv):
+            if token in template:
+                quoted = json.dumps(str(paths["writable_dir"]), ensure_ascii=False).replace("\x7f", "\\u007f")
+                args[index] = args[index].replace(token, quoted)
+        return tuple(args)
+
+
 @dataclass
 class Harness:
     """A harness's executable, its print-mode defaults and how a profile maps onto its flags.
@@ -112,8 +126,9 @@ class Harness:
         flags = {**self.defaults, **self.translate(profile), **profile.flags}
         env = {str(k): str(v) for k, v in (flags.get("_env") or {}).items()}
         argv = (self.executable, *subcommands(flags), *build_args(flags), POINTER)
-        return CommandWorker(argv=argv, name=profile.harness, env=env, output_protocol=self.protocol,
-                             track_native_session=flags.get("_track_native_session", False) and self.protocol is not None)
+        worker = CodexCommandWorker if profile.harness == "codex" else CommandWorker
+        return worker(argv=argv, name=profile.harness, env=env, output_protocol=self.protocol,
+                      track_native_session=flags.get("_track_native_session", False) and self.protocol is not None)
 
 
 def _claude(profile: Profile) -> dict:

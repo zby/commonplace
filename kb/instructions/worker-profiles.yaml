@@ -36,12 +36,19 @@ workflows:
       antigravity: {mode: accept-edits, sandbox: true}
       pi: {tools: "read,grep,find,ls,write"}
   sub-worker:
+    # Workjig captures stdout.log and stderr.log at the launch root. Keep them
+    # outside writable/ so the worker cannot overwrite the captured logs.
     harnesses:
       claude-code:
         tools: "Read,Grep,Glob,Write"
         # Write uses Edit path rules. Workjig expands the placeholders to absolute paths.
         allowed-tools: "Read,Grep,Glob,Edit(/{output_dir}/answer.md),Edit(/{problem_file})"
         disallowed-tools: "Bash,NotebookEdit,Agent,Task"
-      codex: {sandbox: workspace-write}
+      codex:
+        output-last-message: "{writable_dir}/last-message.md"
+        c:
+          - 'default_permissions="commonplace-sub-worker"'
+          - 'permissions.commonplace-sub-worker.filesystem={":root"="read",{writable_dir:toml}="write"}'
+          - 'approval_policy="never"'
       antigravity: {mode: accept-edits, sandbox: true}
       pi: {tools: "read,grep,find,ls,write"}

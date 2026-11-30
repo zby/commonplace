@@ -93,6 +93,7 @@ from commonplace.headless.jobs import (
     Run,
     gather,
     input_ref,
+    launch_outputs,
     output_ref,
 )
 from commonplace.headless.profiles import WORKER_PROFILES
@@ -568,7 +569,7 @@ def ask(run: Run, root: Path, wanted: list[Pair], texts: dict[str, str], *, grou
 
         def candidate(answer, pair, given, output):
             launch = Path(answer.record["launches"][-1])
-            raw_path = launch / "outputs" / f"{output}.md"
+            raw_path = launch_outputs(launch) / f"{output}.md"
             raw = raw_path.read_bytes()
             if (launch / "inputs/note.md").read_bytes() != note_text.encode("utf-8"):
                 raise result_contract.ControllerError("launch target bytes differ from retained capture")

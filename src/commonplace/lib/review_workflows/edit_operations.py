@@ -44,6 +44,7 @@ from commonplace.headless.jobs import (
     OutOfAttempts,
     Run,
     input_ref,
+    launch_outputs,
     output_ref,
 )
 from commonplace.headless.profiles import load_profile
@@ -337,7 +338,7 @@ def ask(run: Run, root: Path, operation: Operation, note: str, text: str, roles:
             # BACKCOMPAT: v2 results pin an observation-owned candidate
             # - remove after v2 run retirement; do not change replayed result bytes.
             "candidate": (_rel(root, saved / "candidate.md" if record["version"] == 2 else
-                               launch / ("outputs/candidate.md" if outcome == "changed" else "inputs/text.md"))
+                               (launch_outputs(launch) / "candidate.md" if outcome == "changed" else launch / "inputs/text.md"))
                           if candidate is not None else None),
             "candidate-sha256": observations.sha(candidate.encode()) if candidate is not None else None,
             "observation": _rel(root, directory / "observation.json"),
@@ -351,7 +352,7 @@ def ask(run: Run, root: Path, operation: Operation, note: str, text: str, roles:
         launch = Path(answer.record["launches"][-1])
         if (launch / "inputs/text.md").read_bytes() != text.encode("utf-8"):
             raise result_contract.ControllerError("launch input text differs from the retained capture")
-        raw = launch / "outputs" / "result.md"
+        raw = launch_outputs(launch) / "result.md"
         fragment = raw.read_bytes().decode("utf-8")
         parsed = frontmatter.parse(fragment)
         if not parsed.ok:

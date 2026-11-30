@@ -19,6 +19,7 @@ from pathlib import Path
 from workjig import Request, Run, UnresolvedSessionError, read_run
 
 from commonplace.headless.harness import Profile
+from commonplace.headless.jobs import launch_outputs
 from commonplace.lib.agentic_analysis.session_evidence import file_hash, inspect_session
 from commonplace.lib.trace_scan import scan_report
 
@@ -305,7 +306,7 @@ def audit(analysis, *, completed: bool) -> dict:
     sessions = [item["trace"] for item in scanned]
     prompts = [Path(item["prompt"]) for item in scanned]
     for prompt in prompts:
-        roots.extend(p for p in (prompt.parent / "inputs", prompt.parent / "outputs")
+        roots.extend(p for p in (prompt.parent / "inputs", launch_outputs(prompt.parent))
                      if p.is_dir() and p.resolve() == p)
     input_map = {**identities, "case_kind": "completed analysis", "source": source,
                  "accepted_artifact": str(analysis.run.artifact), "accepted_receipt": str(run_dir / "receipt.json"),
