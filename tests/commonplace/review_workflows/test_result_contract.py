@@ -1,5 +1,7 @@
 """The new review format, checked without a model or a legacy parser."""
 
+import subprocess
+
 import pytest
 
 from commonplace.lib.review_workflows import result_contract as contract
@@ -22,7 +24,7 @@ def fragment(outcome="pass", findings=None, **extra):
 
 
 def complete(tmp_path, text, target="A unique passage.", **kwargs):
-    path = tmp_path / "kb/workflow-state/data/current/review.md"
+    path = tmp_path / "kb/workflow-state/data/current/review" / kwargs.get("filename", "review.md")
     from tests.commonplace.review_workflows.result_helpers import evidence
     given = kwargs.get("metadata", metadata())
     given.update({key.replace("_", "-"): value for key, value in evidence(tmp_path, target, text).items()})
@@ -42,6 +44,17 @@ def complete(tmp_path, text, target="A unique passage.", **kwargs):
 def test_reject_invalid_fragment(tmp_path, text, match):
     with pytest.raises(ValueError, match=match):
         complete(tmp_path, text)
+
+
+@pytest.mark.parametrize("ignored", [False, True], ids=["non-git", "git-ignored"])
+def test_long_result_title_and_slug(tmp_path, ignored):
+    if ignored:
+        subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+        (tmp_path / ".gitignore").write_text("/kb/workflow-state/data/current/review/\n")
+    title = "Review: " + "x" * 103
+    candidate = complete(tmp_path, fragment().replace("# Review\n", f"# {title}\n"),
+                         filename="r" * 111 + ".md")
+    assert title in candidate.body
 
 
 def test_levels_and_exact_anchors(tmp_path):

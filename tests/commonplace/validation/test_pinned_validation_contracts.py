@@ -1,4 +1,5 @@
 """Local contract fixtures only: no analysis runs or publication effects."""
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -117,6 +118,16 @@ def test_validation_run_threads_pinned_type_and_schema(tmp_path):
     assert good.parse_note(note)[0].note_type == "pinned"
 
 
+def test_pinned_criteria_preserve_git_ignore_exemption(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_text("/kb/run/\n")
+    path = tmp_path / "kb/run/fixture.md"
+    data = b"---\ntype: types/fixture.md\ndescription: Fixture\n---\n# " + b"x" * 111 + b"\n"
+    run = ValidationRun(tmp_path, (path,), content_overrides={path: data},
+                        criteria=snapshot(tmp_path, {"type": "object"}))
+    assert not run.validate(path).fails
+
+
 def test_virtual_note_keeps_its_identity_when_path_resolution_changes(tmp_path, monkeypatch):
     note = tmp_path / "kb/notes/fixture.md"
     data = b"---\ntype: types/fixture.md\ndescription: Fixture\n---\n# Fixture\n"
@@ -203,7 +214,13 @@ def test_public_adapter_checks_exact_members_and_cross_member_identity(tmp_path)
             manifest=manifest, criteria=criteria,
         )
 
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_text("/kb/agentic-system-analyses/state/\n")
     assert not validate().fails
+    overview = members["overview.md"]
+    members["overview.md"] = overview.replace(b"# overview\n", b"# " + b"x" * 111 + b"\n")
+    assert any("title: 111 chars exceeds limit" in failure for failure in validate().fails)
+    members["overview.md"] = overview
     members["overview.md"] = members["overview.md"].replace(b"run-id: fixture", b"run-id: changed")
     assert any("identity field run-id" in failure for failure in validate().fails)
     members["overview.md"] = members["overview.md"].replace(b"run-id: changed", b"run-id: fixture")
@@ -214,8 +231,6 @@ def test_public_adapter_checks_exact_members_and_cross_member_identity(tmp_path)
 
 
 def test_frozen_git_reader_uses_committed_objects_not_checkout(tmp_path, monkeypatch):
-    import subprocess
-
     from commonplace.lib.quote_grounding import FrozenGitObjects
     from commonplace.lib.quote_matching import Citation
 

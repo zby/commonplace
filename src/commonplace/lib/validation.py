@@ -96,6 +96,8 @@ _UNQUOTED_SOURCES_FIX_HINT = (
     "quote the supporting passage verbatim via cp-skill-ground, or split the claim"
 )
 
+_OPERATIONAL_RESULT_TYPES = frozenset({"review-result", "edit-result"})
+
 # Generated connect reports preserve the complete source-artifact stem and add
 # `.connect` for a stable, reversible mapping. Exempting that derived filename
 # assumes these reports remain disposable and gitignored; applying a special
@@ -165,6 +167,7 @@ class ValidationRun:
     frozen_source: Mapping[str, object] | None = None
     # The run parameters and run-id that run identity fields must equal.
     run_values: Mapping[str, str] | None = None
+    assume_authored: bool = False
     _override_paths: dict[Path, Path] = field(default_factory=dict, init=False)
     _bytes: dict[Path, bytes] = field(default_factory=dict, init=False)
     _results: dict[Path, CheckResults] = field(default_factory=dict, init=False)
@@ -401,7 +404,7 @@ class ValidationRun:
 
     def is_git_ignored(self, path: Path) -> bool:
         """Return whether Git excludes one artifact from version control."""
-        if self.criteria is not None:
+        if self.assume_authored:
             # A publication slot is authored even if its working directory is ignored.
             return False
         key = path.resolve()
@@ -644,12 +647,14 @@ def validate_title_and_slug(
     title_length = len(title)
     slug_length = len(path.stem)
 
-    if git_ignored:
-        results.passes.append(
-            f"title: {title_length} chars "
-            "(git-ignored artifact; authored-artifact limit not applied)"
-        )
-    elif title_length > MAX_NOTE_TITLE_LENGTH:
+    if git_ignored or note_type in _OPERATIONAL_RESULT_TYPES:
+        reason = "git-ignored artifact" if git_ignored else note_type
+        exemption = f"({reason}; authored-artifact limit not applied)"
+        results.passes.append(f"title: {title_length} chars {exemption}")
+        results.passes.append(f"filename slug: {slug_length} chars {exemption}")
+        return
+
+    if title_length > MAX_NOTE_TITLE_LENGTH:
         results.fails.append(
             f"title: {title_length} chars exceeds limit of {MAX_NOTE_TITLE_LENGTH}"
         )
@@ -658,12 +663,7 @@ def validate_title_and_slug(
             f"title: {title_length} chars (within {MAX_NOTE_TITLE_LENGTH}-char limit)"
         )
 
-    if git_ignored:
-        results.passes.append(
-            f"filename slug: {slug_length} chars "
-            "(git-ignored artifact; authored-artifact limit not applied)"
-        )
-    elif note_type in _NOTE_SLUG_LIMIT_EXEMPT_TYPES:
+    if note_type in _NOTE_SLUG_LIMIT_EXEMPT_TYPES:
         results.passes.append(
             f"filename slug: {slug_length} chars "
             f"(derived {note_type} name; authored-artifact limit not applied)"
@@ -1759,7 +1759,7 @@ def validate_pinned_artifact_snapshot(
         run = ValidationRun(
             repo, (directory,), member_snapshots={directory: dict(members)},
             content_overrides={directory / MANIFEST_NAME: manifest},
-            criteria=snapshot, frozen_source=frozen_source,
+            criteria=snapshot, frozen_source=frozen_source, assume_authored=True,
         )
         artifact = run.artifact(directory)
         if artifact.manifest["type"] != artifact_type:

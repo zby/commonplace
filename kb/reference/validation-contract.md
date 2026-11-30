@@ -189,7 +189,7 @@ So the dividing line is not frontmatter/body. It is **inside the supplied schema
 Every note **with frontmatter** is checked for the following, whatever its type. A type spec does not declare these and cannot opt out of them.
 
 - **Frontmatter parses** — valid delimiters, well-formed YAML.
-- **Title length** within `MAX_NOTE_TITLE_LENGTH`; **filename slug length** within `MAX_NOTE_SLUG_LENGTH` (derived-artifact types, including write briefs, are exempt from the slug limit). Git-ignored artifacts are not authored library artifacts, so explicit validation still runs their other structural checks but exempts both authored length limits. If Git is unavailable or the project is not a worktree, validation applies the limits.
+- **Title length** within `MAX_NOTE_TITLE_LENGTH`; **filename slug length** within `MAX_NOTE_SLUG_LENGTH`. Review results and edit results are exempt from both limits regardless of location. Connect reports and write briefs are exempt from the slug limit. Other structural checks still apply. Git-ignored files are also exempt from both limits, except when validating a pinned artifact for publication. Outside a Git worktree or without Git, only the type exemptions apply.
 - **Link health** — every local relative link resolves to an existing target. *Warns.*
 - **Tag heads** — every tag on an eligible typed artifact must have a head at `kb/tags/<tag>-README.md`. A missing head fails validation. Checking one artifact does not enumerate other members.
 - **Collection contract name** — every `COLLECTION.md` must declare `type: types/collection-contract.md`, and only a `COLLECTION.md` may carry that type. Violations **fail** (including bare-text `COLLECTION.md` files).
