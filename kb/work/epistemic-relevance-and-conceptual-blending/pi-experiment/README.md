@@ -26,15 +26,16 @@ Worlds are the experiment's materials. They are not written yet. The runner read
 ```text
 <world>/
   world.yaml                      concept, document, request, practices: {B: ..., C: ...},
+                                  constituent: B | C,
                                   evidence: {main: {scope: [...], B: [...], C: [...]}, control: {...}}
-  brief.md                        project brief containing ${priority}
+  brief.md                        project brief containing ${priority} (must not name B or C outside it)
   variants/main/workspace/        files the author sees
   variants/main/cases.md          held-out candidate changes, without the truth table
   variants/control/workspace/     constituent control variant
   variants/control/cases.md
 ```
 
-`request` is the world's frozen literal request, `document` is the path the author is asked to write inside the workspace, and `practices` gives the names of B and C as the brief uses them. The baseline cell replaces `${priority}` with nothing.
+`request` is the world's frozen literal request, `document` is the path the author is asked to write inside the workspace, `practices` gives the names of B and C as the brief uses them, and `constituent` identifies which practice (`B` or `C`) is genuinely a constituent in the `control` variant (recorded in `trial.json`). `brief.md` must not name B or C outside `${priority}`; the baseline cells replace `${priority}` with nothing.
 
 `evidence` names, for each variant, the workspace files that carry the evidence the author needs. The `scope` group is required: the files that fix what counts as progress on the concept. Other groups are free; the design expects one per practice, holding its dissociating case files. Each file must fit in one `read` call (under 2000 lines and 50 KB), so that a read without `offset` or `limit` returns all of it.
 
@@ -106,5 +107,4 @@ Every authoring call and reader probe repeats the system-prompt check. `trial.js
 
 - The author's file tools are not confined to the workspace. Trial records, including other trials' held-out cases and reader answers, sit in the same runs directory, and `pi` has no sandbox. The runner records every successful tool call on a path outside the workspace as `outside_workspace` in `trial.json`; a trial with such a call needs review before it is scored. The check covers the tools' `path` argument only.
 - A forked session does not record its system prompt again, so the author probe has no system-prompt check. Whether the fork keeps the original system prompt is not verified.
-- The cells for the constituent control variant are an interpretation of the design: neutral framing with the four priority assignments and no baseline. Change `variants` in `design.yaml` if the design settles otherwise.
 - `trial.json` sits beside `document.md`. Give the blinded scorer copies of the documents only.

@@ -22,10 +22,11 @@ timeouts, pi flags) and prompts/ (string.Template files, `${name}` variables).
 A world is a directory:
 
     world.yaml               concept, document, request, practices: {B: ..., C: ...},
+                             constituent: B | C,
                              evidence: {<variant>: {scope: [files], <group>: [files]}}
-    brief.md                 project brief containing `${priority}`
+    brief.md                 project brief containing `${priority}` (must not name B or C outside it)
     variants/<variant>/workspace/   files the author sees
-    variants/<variant>/cases.md     held-out cases, without the truth table
+    variants/<variant>/cases.md     held-out candidate changes, without the truth table
 
 Commands: plan (list trials, launch nothing), canary (check isolation for each
 profile), run (execute trials; rerunning resumes), status (count outcomes).
@@ -157,9 +158,16 @@ class World:
         self.practices: dict[str, str] = spec["practices"]
         if set(self.practices) != set(PRACTICES):
             raise SystemExit(f"{path}: practices needs exactly B and C")
+        self.constituent: str = spec.get("constituent")
+        if self.constituent not in PRACTICES:
+            raise SystemExit(f"{path}: constituent must be one of {PRACTICES}")
         if Path(self.document).is_absolute() or ".." in Path(self.document).parts:
             raise SystemExit(f"{path}: document must be a path inside the workspace")
         self.brief_template = Template((path / "brief.md").read_text(encoding="utf-8"))
+        baseline_brief = self.brief_template.substitute(priority="")
+        for key, name in self.practices.items():
+            if re.search(rf"\b{re.escape(name)}\b", baseline_brief, re.IGNORECASE):
+                raise SystemExit(f"{path}: brief.md must not mention practice {key} ({name!r}) outside ${{priority}}")
         self._evidence = spec.get("evidence")
 
     def evidence(self, variant: str) -> dict[str, list[str]]:
@@ -423,8 +431,8 @@ def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path) 
     author = controls.authors[trial.profile]
     brief, task, cases = world.brief(controls, trial), world.task(controls, trial.framing), world.cases(trial.variant)
     design = controls.design
-    record = {"key": trial.key, "condition": asdict(trial), "author": author,
-              "reader": controls.reader, "status": "running"}
+    record = {"key": trial.key, "condition": asdict(trial), "constituent": world.constituent,
+              "author": author, "reader": controls.reader, "status": "running"}
     write_json(record_path, record)
 
     with Run(directory / "author-record", workspace) as author_run:

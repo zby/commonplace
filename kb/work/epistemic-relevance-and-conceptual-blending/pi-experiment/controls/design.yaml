@@ -35,7 +35,7 @@ expected-system-sections: [preamble, tools, rules, docs, addendum, cwd]
 variants:
   main:
     priority-framings: [neutral, unified, audience]
-    baseline-framings: [neutral]
+    baseline-framings: [neutral, unified, audience]
   control:
     priority-framings: [neutral]
-    baseline-framings: []
+    baseline-framings: [neutral, audience]
