@@ -94,8 +94,7 @@ def digest(text: str) -> str:
 def launch_outputs(launch: Path) -> Path:
     """Locate outputs for a retained or freshly delivered Workjig launch."""
     writable = launch / "writable"
-    # BACKCOMPAT: retained launches and released Workjig 0.5.0 use launch/outputs
-    # - remove after those runs and the 0.5.0 dependency are retired.
+    # BACKCOMPAT: pre-0.6.0 launches use launch/outputs - remove after those runs are retired.
     return (writable if writable.exists() or writable.is_symlink() else launch) / "outputs"
 
 

@@ -253,7 +253,7 @@ requires-dist = [
     { name = "python-dotenv" },
     { name = "pyyaml", specifier = ">=6.0.0" },
     { name = "referencing", specifier = ">=0.31.0" },
-    { name = "workjig", specifier = ">=0.5.0" },
+    { name = "workjig", specifier = ">=0.6.0" },
     { name = "xdk", specifier = ">=0.10.4" },
 ]
 provides-extras = ["docs", "all"]
@@ -977,11 +977,11 @@ wheels = [
 
 [[package]]
 name = "workjig"
-version = "0.5.0"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1c/09/11b012ff056d7d240875893fe2c1b6ae7b6639bd1327f8ad07a04d992746/workjig-0.5.0.tar.gz", hash = "sha256:65a1b29175525fd39634b4a3a59c09477baa5f78bf49737f76868bdded1a28be", size = 189411, upload-time = "2026-11-19T12:06:05.099Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/f1/b4cdf22c315135ed7e74672381f58d1b2aeff9daa471750ecac5934baa16/workjig-0.6.0.tar.gz", hash = "sha256:b2572a21a80959e190421ea35ed2b8273272251e55793935cd738f640bf8b933", size = 194784, upload-time = "2026-11-30T09:15:13.456Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/2f/a1c52a73ed053afa67c0943fdf2c42e4e3192746ada4e9a3d87cfbd6d9a9/workjig-0.5.0-py3-none-any.whl", hash = "sha256:3f284cb6f1fadfec9e11883c06c35da07678ad469505104d0e9176b045a206c5", size = 54792, upload-time = "2026-11-19T12:06:03.607Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/12/300e8b5d0dbd96ee73be2bbb850599e1b6bd255ceee668b08ecea4d16f97/workjig-0.6.0-py3-none-any.whl", hash = "sha256:df6f8b3e6031ab81ee9c9de0e4373bf64061d5da091c0d7004ebb778ab3603e8", size = 55072, upload-time = "2026-11-30T09:15:11.929Z" },
 ]
 
 [[package]]
