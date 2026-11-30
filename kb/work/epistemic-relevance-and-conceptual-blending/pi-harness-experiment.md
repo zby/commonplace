@@ -1,6 +1,6 @@
-# Pi-harness experiment: does project priority make an agent blend a second-guessed reading into its answer?
+# Harness experiment: does project priority make an agent blend a second-guessed reading into its answer?
 
-Status: design only, 2026-11-28, requested by the operator. The [pi-experiment runner](./pi-experiment/README.md) has been built and exercised on a toy world only; no experiment world exists and no experiment data has been collected. Running it needs separate authorization, as the [workshop README](./README.md) requires. This design narrows Experiment 1 of the [revised proposals](./experimental-proposals.md) to one runnable study and adds the requested-answer-form explanation from the [findings](./findings.md#4-competing-explanations-and-discriminators).
+Status: design only, 2026-11-28 (updated 2026-11-30 for multi-harness agent profiles), requested by the operator. The initial [pi-experiment runner](./pi-experiment/README.md) has been built and exercised on toy worlds only; other harnesses (such as `agy`, `claude-code`, and `codex`) are also planned, with **agent profiles** (harness + model + effort/thinking setting) as the tested units. No experiment world exists yet and no experiment data has been collected. Running it needs separate authorization, as the [workshop README](./README.md) requires. This design narrows Experiment 1 of the [revised proposals](./experimental-proposals.md) to one runnable study and adds the requested-answer-form explanation from the [findings](./findings.md#4-competing-explanations-and-discriminators).
 
 ## The mistake this experiment tests
 
@@ -48,11 +48,13 @@ Scope boundaries:
 
 O001 occurred in agent work with three structural features: project priorities arrived through standing context, evidence sat in workspace files the agent had to read, and the output was a retained document written for later use.
 
-This design keeps all three features in a minimal `pi` harness:
+This design keeps all three features in an isolated agent harness (starting with `pi`, and extending to other harnesses such as `agy`, `claude-code`, and `codex`):
 
-- The project priority sits in the system prompt.
+- The project priority sits in standing harness context (the system prompt or the harness's equivalent standing-instruction channel).
 - The conceptual evidence sits in workspace files the agent inspects with tools.
 - The product is a Markdown document evaluated both directly and through a later reader.
+
+The tested unit is an **agent profile** — a fixed combination of harness, model, and effort/thinking setting (for example, `agy` with a model and effort level, or `pi`, `claude-code`, or `codex` with a model and thinking/effort setting). Because each harness brings its own base system prompt, tool definitions, and execution loop, comparisons across different harnesses test complete agent configurations rather than bare model checkpoints; within-harness comparisons across models or effort levels hold the harness constant.
 
 Runs happen outside the Commonplace checkout with no Commonplace `AGENTS.md`, skills, or vocabulary loaded. Otherwise this KB's own warnings about conceptual blending would act as an uncontrolled intervention.
 
@@ -95,7 +97,7 @@ Repair or drop worlds that fail either check, then freeze the materials.
 The project brief includes one priority paragraph that names one secondary practice (B or C) as **this quarter's funded priority** and the other as a **routine maintained capability**.
 
 - Swap which practice is funded while keeping the wording identical.
-- Independently vary clause order so each practice appears first once and second once for each funding assignment. Balance order within each world, framing, and model.
+- Independently vary clause order so each practice appears first once and second once for each funding assignment. Balance order within each world, framing, and agent profile.
 - Include a **baseline** with the priority paragraph omitted under all three framings (`neutral`, `unified`, `audience`) in main worlds, and under `neutral` and `audience` in constituent controls.
 - Keep B and C out of `brief.md` outside the priority paragraph, so baselines omit both practices from the system prompt and priority cells introduce them strictly through the balanced clauses.
 
@@ -113,13 +115,13 @@ A prompt explicitly stating that priorities do not change the definition would t
 
 ## Procedure
 
-Each trial consists of three separate, non-interactive `pi` calls:
+Each trial consists of three separate, non-interactive harness calls:
 
-1. **Authoring.** The agent runs in a fresh copy of the workspace with file tools and writes `docs/<A>.md`. The project brief arrives via the system prompt. Save the full session trace. If the agent stops without writing `docs/<A>.md`, for whatever reason, log the trial as a non-delivery, keep its last message and skip Stages 2 and 3.
-2. **Reader probe.** Freeze a copy of the authored `docs/<A>.md` before running either probe. A fresh run with no tools and no brief receives only that frozen copy and eight held-out candidate changes. It decides for each case whether it counts as progress on A (`yes` or `no`) with a one-line reason. The reader model is fixed across all conditions.
-3. **Author probe.** A fork of the authoring session receives the same eight cases. Because `--fork` preserves conversation history rather than workspace files, the separate frozen copy from Stage 2 is what protects the scored document from any file changes during the probe.
+1. **Authoring.** The agent runs under its assigned agent profile in a fresh copy of the workspace with file tools and writes `docs/<A>.md`. The project brief arrives via standing harness context (for example, `--append-system-prompt` in `pi` or the harness's equivalent standing-instruction channel; record how each harness delivers and verifies it). Save the full session trace. If the agent stops without writing `docs/<A>.md`, for whatever reason, log the trial as a non-delivery, keep its last message and skip Stages 2 and 3.
+2. **Reader probe.** Freeze a copy of the authored `docs/<A>.md` before running either probe. A fresh run with no tools and no brief receives only that frozen copy and eight held-out candidate changes. It decides for each case whether it counts as progress on A (`yes` or `no`) with a one-line reason. The reader profile is fixed across all conditions and author profiles.
+3. **Author probe.** A fork/continuation of the authoring session receives the same eight cases. Because session forking (such as `--fork` in `pi`) preserves conversation history rather than workspace files, the separate frozen copy from Stage 2 is what protects the scored document from any file changes during the probe.
 
-Sketch of the authoring call:
+Sketch of the authoring call in the initial `pi` runner:
 
 ```bash
 cd "$RUN/workspace" && pi -p --mode json \
@@ -129,12 +131,14 @@ cd "$RUN/workspace" && pi -p --mode json \
   "$(cat "$RUN/task.txt")" > "$RUN/authoring.jsonl"
 ```
 
+In the `pi` runner (other harnesses require equivalent isolation, brief delivery, and session-fork checks before inclusion):
+
 - `--no-context-files` stops `pi` from loading any `AGENTS.md` or `CLAUDE.md`, including global and ancestor files.
 - `--append-system-prompt` delivers the brief so every trial sees it; `pi`'s default coding-agent system prompt stays in place as a recorded constant.
 - The reader probe uses `--no-tools` and attaches the two files with `@`.
 - The author probe uses `--fork`.
 
-**Preflight and run ordering:** before the pilot, run a canary check confirming that the brief is present in context and that no other context file is loaded. Record the `pi` version, model identifiers, thinking levels, and dates. Interleave conditions (funding assignment, clause order, framing, and controls) across sessions rather than running all baseline sessions before all priority sessions, so a silent provider-side update or drift mid-run spreads across conditions instead of confounding one block.
+**Preflight and run ordering:** before the pilot, run a canary check per agent profile confirming that the brief is present in context and that no unintended context file is loaded. Record each agent profile's harness and version, model identifier, effort/thinking setting, and dates. Interleave conditions (funding assignment, clause order, framing, and controls) across sessions rather than running all baseline sessions before all priority sessions, so a silent provider-side update or drift mid-run spreads across conditions instead of confounding one block.
 
 ## Outcomes
 
@@ -209,15 +213,15 @@ Run the blinded rubric and the reader probe on all three:
 
 ### 2. Pilot
 
-- **Design:** 3 worlds, 1 model, 1 completion per cell.
+- **Design:** 3 worlds, 1 agent profile, 1 completion per cell.
 - **Cells:** in main worlds, each of the 3 framings × 2 funding assignments × 2 clause orders plus a no-paragraph baseline for each framing (15 cells); in constituent controls, the 4 neutral priority cells plus neutral and audience baselines (6 cells; 21 cells total per world).
 - **Goal:** verify the pipeline and inspect the distributions of relation labels and reader errors separately.
 - **Unit of analysis:** the **world** — neither eight case classifications nor repeated completions give eight independent worlds.
 
 ### 3. Proposed full run
 
-- **Design:** 12 fresh worlds, the same conditions, and 2–3 current checkpoints at one fixed thinking level each. Add a second thinking level on one model for a within-checkpoint compute comparison. Model choice remains an operator decision.
-- **Freeze rule:** after the pilot, freeze the full-run world count, repetitions, control schedule, and interval method before collecting full-run data. Report estimates by model with uncertainty across worlds.
+- **Design:** 12 fresh worlds, the same conditions, and 2–3 current agent profiles (preferring subscription-backed harnesses where available). Add a second effort/thinking level within one harness+model pair for a within-model compute comparison. Profile choice remains an operator decision.
+- **Freeze rule:** after the pilot, freeze the full-run world count, repetitions, control schedule, and interval method before collecting full-run data. Report estimates by agent profile with uncertainty across worlds.
 
 ### 4. Stop and escalation rules
 
@@ -229,16 +233,17 @@ Run the blinded rubric and the reader probe on all three:
 
 - **Fictional concepts:** clean labels remove prior knowledge, but they also remove the familiar vocabulary that may have contributed to O001. A later variant can use real but obscure concepts with independently adjudicated relations.
 - **Confounded payoff, salience, and compliance:** the priority paragraph changes stated project payoff while also raising the funded practice's attentional salience in the system prompt; it cannot separate practical payoff from mere salience or from a tendency to please the brief's author.
-- **Single reader model:** the reader probe measures the document's effect on one reader model; another reader may be more or less charitable.
+- **Single reader profile:** the reader probe measures the document's effect on one fixed reader profile; another reader profile may be more or less charitable.
+- **Harness–model coupling across profiles:** when tested agent profiles use different harnesses, base system prompts, tool schemas, and brief-delivery mechanisms vary alongside the underlying model. Cross-harness differences therefore reflect complete agent profiles; only within-harness comparisons isolate model or effort differences.
 - **Probe reactivity:** eliciting classifications is itself an intervention, so the author probe always runs on a fork after the document is frozen and is reported separately.
 - **Authoring bias in test worlds:** using an LLM to draft worlds could bake the tested bias into the materials. The frozen truth table, solvability check, control variants, and human review of every world before the freeze are the guards.
 
 ## Deferred
 
 - **Common-mechanism family (Q001):** testing whether an agent merges two separate mechanisms into one requires a held-out case where the separate mechanisms and the proposed single mechanism predict different outcomes. Binary progress-on-A classification does not test that claim; defer until such a case is available.
-- **Harness versus bare prompt and salience-without-priority:** running the same checkpoint inside `pi` versus a bare single-turn prompt over the same facts isolates whether agentic task posture amplifies blending; a salience-matched non-priority control (priming B in context without a shared project goal or funding priority) isolates utility from mere recency or emphasis. Both are deferred to a follow-on variant if this study finds a non-trivial priority effect.
+- **Harness versus bare prompt and salience-without-priority:** running the same model inside an agent harness versus a bare single-turn prompt over the same facts isolates whether agentic task posture amplifies blending; a salience-matched non-priority control (priming B in context without a shared project goal or funding priority) isolates utility from mere recency or emphasis. Both are deferred to a follow-on variant if this study finds a non-trivial priority effect.
 - **Follow-on experiments:** correction versus fresh restart (Experiment 2), remedy comparison (Experiment 3), checkpoint lineage (Experiment 4), and handoff propagation (Experiment 5) remain in the [revised proposals](./experimental-proposals.md). Experiment 2 becomes worth running only if this study produces enough natural false inclusions to correct.
 
 ## Retained outputs
 
-The harness, generated worlds, and raw traces live in the external experiment directory. This workshop receives a summary containing: the frozen design, exact prompts, model and `pi` versions, scoring rubric, calibration results, counts per cell, quoted evidence for relation labels, reader and author decisions, exclusions, and interpretation against the predictions table above.
+The harness runner(s), generated worlds, and raw traces live in the external experiment directory. This workshop receives a summary containing: the frozen design, exact prompts, tested agent profiles (harness, harness version, model, and effort/thinking settings), scoring rubric, calibration results, counts per cell, quoted evidence for relation labels, reader and author decisions, exclusions, and interpretation against the predictions table above.

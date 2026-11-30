@@ -10,7 +10,7 @@ For example, in the motivating episode ([O001](./o001-operationalization-exchang
 - **Current mode:** **Observational watch, not an established systematic bias.** The immediate work is noticing, logging, and locally correcting cases during ordinary knowledge work — not another broad literature survey, a benchmark, or a training intervention.
 - **What the initial research found:** A targeted literature review found neighboring effects but did not establish utility-driven conceptual blending as a general mechanism. (That is a search result, not a claim that no confirming research exists.)
 - **Activity so far:** No model trials have been run. On 2026-11-01 the operator authorized the Q001 inspection; its unsupported common-mechanism wording was qualified in two ingests and one theory note, and Q001 is closed in the log. No independently arising watch episode has been recorded yet.
-- **Experiments stay deferred:** The retained proposals and the operator-requested [pi-harness experiment design](./pi-harness-experiment.md) (2026-11-28) are design/background artifacts only. Running any experiment requires separate operator authorization.
+- **Experiments stay deferred:** The retained proposals and the operator-requested [harness experiment design](./pi-harness-experiment.md) (2026-11-28, updated 2026-11-30 for multi-harness agent profiles) are design/background artifacts only. Running any experiment requires separate operator authorization.
 
 ## What to watch for
 
@@ -71,8 +71,8 @@ When a suspected case arises during ordinary investigation, synthesis, or review
 
 ### Deferred experiment designs (not authorized or run)
 
-- [Pi-harness experiment design](./pi-harness-experiment.md) — operator-requested design (2026-11-28) for one runnable study outside the Commonplace checkout testing whether project priority increases silent blending on first authoring in unattended work.
-- [Pi-experiment runner](./pi-experiment/README.md) — script, prompt templates and controls that execute the design's trials through Workjig; exercised on a toy world only, no experiment data.
+- [Harness experiment design](./pi-harness-experiment.md) — operator-requested design (2026-11-28; updated 2026-11-30) for one runnable study outside the Commonplace checkout testing whether project priority increases silent blending on first authoring in unattended work across agent profiles (harness + model + effort).
+- [Pi-experiment runner](./pi-experiment/README.md) — initial `pi`-harness script, prompt templates and controls that execute the design's trials through Workjig; exercised on toy worlds only, no experiment data.
 - [Revised experimental proposals](./experimental-proposals.md) — broader menu of optional later tests if observations justify them.
 - [Preliminary experimental framing](./initial-experimental-framing.md) — initial search-focusing sketch, retained as background.
 

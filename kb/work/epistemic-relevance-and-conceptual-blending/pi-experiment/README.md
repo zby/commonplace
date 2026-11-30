@@ -1,6 +1,6 @@
 # Pi-experiment runner
 
-Executes the trials of the [pi-harness experiment design](../pi-harness-experiment.md). It launches every model call through Workjig. It does not author worlds, score documents or analyse results.
+Executes the trials of the [harness experiment design](../pi-harness-experiment.md) for the `pi` harness (the design also plans for other harnesses, with agent profiles as the tested units). It launches every call through Workjig. It does not author worlds, score documents or analyse results.
 
 Status, 2026-11-28: the runner works end to end against a stub `pi` and on one toy trial with a real model. No experiment world exists yet and no experiment data has been collected. Running the experiment still needs the operator's authorization.
 
