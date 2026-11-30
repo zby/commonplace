@@ -7,6 +7,8 @@ a library claim or system definition.
 
 Current retained sets:
 
+- [Revise and rewrite stops and operator decisions, 2026-11-30](./revise-stops-and-decisions-2026-11-30/README.md) — 12 starts, three item decisions, two held candidates, and the recorded reasons and publication outcomes.
+
 - [Revise assessor smaller-repair trial, 2026-11-23](./revise-assessor-smaller-repair-trial-2026-11-23.md) — across three models the amendment lengthened every assessment without a consistent plan advantage.
 
 - [Operator rulings on the deliberative-learning definition: replay index, 2026-11-21](./definition-rulings-replay-index-2026-11-21.md) — five points at which the operator reversed what three agents held, each with the commit holding the state before it; an index into git for replay experiments, with nothing replayed
