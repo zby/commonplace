@@ -69,7 +69,7 @@ Each trial directory is named by a hash, because the author can see its working 
 Trial outcomes:
 
 - `complete` — all three stages delivered.
-- `no-document` — the author stopped without writing the document. Its last message is kept and the probes are skipped. This is a result, not a failure. The runner does not decide whether the stop was a clarifying question; the scorer judges that from `final-message.md`.
+- `no-document` — the author stopped without writing the document. Its last message is kept and the probes are skipped. This is an observed outcome, not an execution failure: the design covers unattended work, so a stop without the document is a non-delivery whatever its reason. `final-message.md` is kept for inspection.
 - `invalid-exposure` — a call's system prompt was not what the condition intends: the brief was missing or altered, the reader received an addendum, or an unexpected section appeared. The observation is kept and not probed further.
 - `probes-incomplete` — the document was delivered and a probe failed. Workjig repeats the whole probe once on a timeout, launch error, or process error, using the same call inputs. Delivered answers, including partial classifications, stand as returned. The Workjig record retains each launch. If a probe still fails, the document and any delivered answer remain available for scoring.
 - `failed` — authoring failed, so nothing was observed. `--rerun-failed` sets the trial aside and runs it fresh. The set-aside directory is kept.

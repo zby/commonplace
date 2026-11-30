@@ -71,7 +71,7 @@ When a suspected case arises during ordinary investigation, synthesis, or review
 
 ### Deferred experiment designs (not authorized or run)
 
-- [Pi-harness experiment design](./pi-harness-experiment.md) — operator-requested design (2026-11-28) for one runnable study outside the Commonplace checkout testing whether project priority increases silent blending on first authoring.
+- [Pi-harness experiment design](./pi-harness-experiment.md) — operator-requested design (2026-11-28) for one runnable study outside the Commonplace checkout testing whether project priority increases silent blending on first authoring in unattended work.
 - [Pi-experiment runner](./pi-experiment/README.md) — script, prompt templates and controls that execute the design's trials through Workjig; exercised on a toy world only, no experiment data.
 - [Revised experimental proposals](./experimental-proposals.md) — broader menu of optional later tests if observations justify them.
 - [Preliminary experimental framing](./initial-experimental-framing.md) — initial search-focusing sketch, retained as background.
