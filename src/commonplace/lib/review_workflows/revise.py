@@ -199,6 +199,7 @@ FINDING_OUTCOMES = ("warn", "fail")
 """The outcomes of the stored results the assessor receives; INFO-level findings sit in `pass` results."""
 ASSESSMENT_INPUTS = "assessment-inputs.json"
 """The review results the assessor received: a record of what the run read."""
+PHASE_ONE_INPUTS = "phase-1-assessment-inputs.json"
 TRIAGE_INPUTS = "triage-inputs.json"
 """The review results a triage asked about: a record of what the run read."""
 TRIAGE_DIR = "findings"
@@ -710,7 +711,8 @@ def record(root: Path, run_dir: Path) -> dict:
     """Write a pending answers file over each review result the revise run at `run_dir` holds; launch nothing.
 
     The results are those the run's assessor or triage received, recorded in
-    `ASSESSMENT_INPUTS` or `TRIAGE_INPUTS`; only a result that is a question
+    `ASSESSMENT_INPUTS` (or `PHASE_ONE_INPUTS` if no final assessment ran)
+    or `TRIAGE_INPUTS`; only a result that is a question
     (`_asks()`) gets a file. Each file is built as a triage builds it: a copy
     of the result in `artifact/findings/` as its question, and
     `finding-answers-<key>.md`, with the run's earlier decisions carried
@@ -727,6 +729,8 @@ def record(root: Path, run_dir: Path) -> dict:
         raise ValueError(f"not a revise run: {run_dir}")
     run_rel, artifact = _rel(root, run_dir), run_dir.parent.relative_to(base).as_posix() + ".md"
     captured = [run_dir / name for name in (ASSESSMENT_INPUTS, TRIAGE_INPUTS) if (run_dir / name).is_file()]
+    if not captured and (run_dir / PHASE_ONE_INPUTS).is_file():
+        captured = [run_dir / PHASE_ONE_INPUTS]
     if not captured:
         raise ValueError(NO_RESULTS.format(run=run_rel, assessed=ASSESSMENT_INPUTS, triaged=TRIAGE_INPUTS))
     found: dict[str, Finding] = {}
@@ -959,14 +963,14 @@ def _substantive(pair: gates.Pair) -> bool:
 
 
 def _review_phase(root: Path, run_dir: Path, directory: str, wanted: list[gates.Pair], supplied: list[gates.Pair],
-                  profile: Profile, timeout: float | None, harnesses, report: ReviseReport) -> list[Finding]:
-    """Publish or reuse this phase's ordinary pairs; return its run-local reports."""
+                  profile: Profile, timeout: float | None, harnesses, report: ReviseReport, start: str) -> list[Finding]:
+    """Review the captured start text in every sweep, including role and synthesis."""
+    sweep = partial(_sweep, profile=profile, timeout=timeout, harnesses=harnesses, targets={report.artifact: start})
     if wanted:
-        report.reviews.append(_sweep(root, run_dir / directory, wanted, profile, timeout, harnesses).to_dict())
+        report.reviews.append(sweep(root, run_dir / directory, wanted).to_dict())
     found = []
     for pair in supplied:
-        swept = _sweep(root, run_dir / SUPPLIED_DIRS[pair.kind], [pair], profile, timeout, harnesses,
-                       _supplied_inputs(root, pair, wanted))
+        swept = sweep(root, run_dir / SUPPLIED_DIRS[pair.kind], [pair], inputs=_supplied_inputs(root, pair, wanted))
         report.reviews.append(swept.to_dict())
         found += [Finding(swept.run_dir, done.result.criterion, results.criterion_id(root, done.result.criterion),
                           criterion_depth(root, done.result.criterion), done.result.outcome,
@@ -982,14 +986,32 @@ def _assessment_evidence(run: Run, report: ReviseReport, findings: list[Finding]
     report.findings = [f.path for f in (*findings, *reports)]
 
 
+def _require_review_target(root: Path, artifact: str, start: str) -> None:
+    """The shared store computes freshness against the checkout, not the captured assessment text."""
+    path = root / artifact
+    if not path.is_file() or path.read_text(encoding="utf-8") != start:
+        raise Conflict(f"{artifact} changed during review; start a new revise run on the changed text")
+
+
 def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pair], role: list[Finding],
                 earlier: list[dict], request, purpose: str | None, must_keep: list[str], profile: Profile) -> str | None:
     """Assess only the first phase's evidence; adapt a stop to the ordinary stopped-plan contract."""
-    identities = {p.criterion for p in first}
-    findings = without_rejected([f for f in current_findings(root, report.artifact) if f.criterion in identities], earlier)
-    reports = [f for f in depth_one_reports(root, report.artifact) if f.criterion in identities] + role
-    _assessment_evidence(run, report, findings, reports, "phase-1-assessment-inputs.json")
+    findings, reports = [], []
+    for row in results.status(root, [(p.note, p.criterion) for p in first]):
+        if row.freshness.state != "fresh":
+            raise Conflict(f"{row.criterion}: substantive review is no longer fresh; start a new revise run")
+        if row.outcome in (*FINDING_OUTCOMES, "report"):
+            finding = read_finding(root, report.artifact, _rel(root, row.path))
+            if row.outcome in FINDING_OUTCOMES:
+                findings.append(finding)
+            elif finding.depth == 1:
+                reports.append(finding)
+    findings = without_rejected(findings, earlier)
+    reports.extend(role)
+    _assessment_evidence(run, report, findings, reports, PHASE_ONE_INPUTS)
     prompt, inputs = request(findings, reports, stop_only=True)
+
+    _require_review_target(root, report.artifact, inputs["artifact"])
 
     def check(data, _text):
         if set(data) != {"stop"} or (data["stop"] is not None and not data["stop"].strip()):
@@ -1000,6 +1022,7 @@ def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pa
                               also=["assessment"], inputs=inputs, attempts=ATTEMPTS, profile=profile)
     if decision is None:
         raise Stop(f"phase-1 assessment: worker problem: {answer.problem}")
+    _require_review_target(root, report.artifact, inputs["artifact"])
     stop = decision["stop"]
     run.accept(ASSESSMENT if stop else "phase-1-assessment.md", answer.outputs["assessment"])
     if stop:
@@ -1233,7 +1256,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                 if review is not None:
                     reviewed, supplied = review_pairs(root, artifact, start)
                     sweep = partial(_review_phase, root, run_dir, profile=review, timeout=timeout,
-                                    harnesses=harnesses, report=report)
+                                    harnesses=harnesses, report=report, start=start)
                     first = [p for p in reviewed if _substantive(p)]
                     role = sweep("reviews-phase-1", first, [p for p in supplied if _substantive(p)])
                     proposed = _stop_check(run, root, report, first, role, earlier, request, purpose, must_keep,
@@ -1247,9 +1270,13 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                         recheck = partial(_recheck, run, root, report, review, {p.criterion: p for p in reviewed})
                 if proposed is None:
                     findings = without_rejected(current_findings(root, artifact), earlier)
+                    if review is not None:
+                        _require_review_target(root, artifact, start)
                     _assessment_evidence(run, report, findings, reports, ASSESSMENT_INPUTS)
                     prompt, inputs = request(findings, reports)
                     proposed = _assess(run, root, artifact, prompt, inputs, known, profiles["judgment"]).outputs["plan"]
+                    if review is not None:
+                        _require_review_target(root, artifact, start)
             else:
                 proposed = named_plan
             if proposed is not None:
@@ -1415,7 +1442,8 @@ def _run_plan(run: Run, root: Path, artifact: str, proposed: str, known: dict[st
 # the files it rests on (`evidence`). An item that waits for an answers file
 # names it in `answers`. The actor is an estimate, not a permission.
 
-CLAIM_QUESTIONS = re.compile(r"^#+[^\n]*\bclaim questions for the operator\b[^\n]*$(.*?)(?=^#|\Z)",
+CLAIM_QUESTIONS = re.compile(r"^#+(?![^\n]*\bno[ \t]+claim questions for the operator\b)"
+                             r"[^\n]*\bclaim questions for the operator\b[^\n]*$(.*?)(?=^#|\Z)",
                              re.MULTILINE | re.DOTALL | re.IGNORECASE)
 
 

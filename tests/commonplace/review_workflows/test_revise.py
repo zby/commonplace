@@ -88,6 +88,8 @@ def result(outcome, **fields):
 
 
 if kind == "stop-check":
+    if "BETWEENPHASES" in text:
+        Path("kb/notes/alpha.md").write_text(text + "An outside edit.\n", encoding="utf-8")
     outputs["assessment"].write_text("# Substantive assessment\n", encoding="utf-8")
     outputs["decision"].write_text("stop: " + ("rewrite-needed" if "EARLYSTOP" in text else "null"), encoding="utf-8")
 elif kind == "assess":
@@ -1370,11 +1372,12 @@ if frame.removeprefix("Task:\n").startswith("Review one note"):
                                            frame, re.MULTILINE)]
     with open(os.environ["FAKE_LOG"], "a", encoding="utf-8") as log:
         log.write("review " + ",".join(sorted(Path(name).stem for name in names)) + "\n")
-    if "NOREVIEW" in Path(listed("note.md")).read_text(encoding="utf-8") and "critique" in names[0]:
+    candidate = Path(listed("note.md")).read_text(encoding="utf-8")
+    if ("NOREVIEW" in candidate and "critique" in names[0] or
+            "POLISHFAIL" in candidate and "detail-overhang" in names[0]):
         Path(frame.split("problem file:\n")[1].splitlines()[0]).write_text(
             json.dumps({"kind": "unable", "message": "cannot review"}), encoding="utf-8")
         sys.exit(0)
-    candidate = Path(listed("note.md")).read_text(encoding="utf-8")
     fixed = "fix-strategy-taxonomy (all)." in candidate
     if fixed and "CHECKPROBLEM" in candidate:
         Path(frame.split("problem file:\n")[1].splitlines()[0]).write_text(
@@ -1384,7 +1387,7 @@ if frame.removeprefix("Task:\n").startswith("Review one note"):
         criterion = names[0] if output == "review.md" else output
         outcome = ("report" if "outcome: report" in frame else "warn"
                    if any(name in criterion for name in ("warned", "claim-strength")) else "pass")
-        if "EARLYSTOP" in candidate and "grounding-alignment" in criterion:
+        if ("EARLYSTOP" in candidate or "POLISHFAIL" in candidate) and "grounding-alignment" in criterion:
             outcome = "warn"
         if fixed and "warned" in criterion:
             outcome = "pass"
@@ -1787,7 +1790,9 @@ def test_record_takes_the_results_of_a_full_run(reviewed, capsys):
 def test_a_plan_stop_leaves_an_answers_file_that_takes_a_resolution_and_refs(reviewed, capsys):
     repo = reviewed
     original = start(repo, "EARLYSTOP")
-    gates_run(repo, capsys, "--grouping", "bundle")  # A fresh polish warning must not enter the stop check.
+    gates_run(repo, capsys, "--grouping", "bundle")
+    # Even an unreadable cached polish result is irrelevant to this assessment.
+    (repo[0] / results.RESULTS / NOTE_PATH / "prose/warned.md").write_text("malformed")
     code, report, launches = revise(repo, capsys, NOTE_PATH, "--full")
     assert code == 0 and report["plan-stop"] == "rewrite-needed" and not report["published"]
     assert set(launches[:5]) == SUBSTANTIVE and launches[5:] == [ROLE, STOP_CHECK]
@@ -1818,6 +1823,37 @@ def test_a_plan_stop_leaves_an_answers_file_that_takes_a_resolution_and_refs(rev
     assert (entry["decision"], entry["resolution"], entry["refs"], entry["proposed-by"]) == (
         "rejected", "rewrote the note", ["0123abc", "kb/work/some-workshop"], "worker")
     assert "refs: 0123abc, kb/work/some-workshop" in decisions.text([entry])
+
+
+def test_negative_claim_question_heading(tmp_path):
+    path = tmp_path / "assessment.md"
+    path.write_text("## No claim questions for the operator\n\nThe remaining edits are mechanical.\n")
+    assert not revise_module._claim_questions(path)
+
+
+@pytest.mark.slow
+def test_full_conflicts_when_note_changes_during_stop_check(reviewed, capsys):
+    original = start(reviewed, "BETWEENPHASES")
+    code, report, launches = revise(reviewed, capsys, NOTE_PATH, "--full")
+    assert code == 1 and "changed during review" in report["conflict"]
+    assert set(launches[:5]) == SUBSTANTIVE and launches[5:] == [ROLE, STOP_CHECK]
+    assert not report["plan"] and not report["published"]
+    assert note_text(reviewed) == original + "An outside edit.\n"
+
+
+@pytest.mark.slow
+def test_record_uses_substantive_capture_when_polish_fails(reviewed, capsys):
+    start(reviewed, "POLISHFAIL")
+    code, report, _ = revise(reviewed, capsys, NOTE_PATH, "--full")
+    assert code == 1 and "detail-overhang" in report["stopped"]
+    directory = reviewed[0] / report["run-dir"]
+    assert not (directory / "assessment-inputs.json").exists()
+    [finding] = json.loads((directory / "phase-1-assessment-inputs.json").read_bytes())["findings"]
+    (reviewed[0] / finding["path"]).unlink()
+    created, launches = record(reviewed, capsys, report["run-dir"])
+    [answer] = created["results"]
+    assert not launches and answer["criterion"] == "semantic/grounding-alignment"
+    assert (directory / "artifact/findings/semantic/grounding-alignment.md").read_text() == finding["text"]
 
 
 @pytest.mark.slow

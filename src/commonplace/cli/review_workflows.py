@@ -99,13 +99,10 @@ one-entry plan that fixes that review result of the artifact). `--quick`,
 `--must-keep`; a plan file carries those fields itself. `--must-keep` lists
 only what this run keeps beyond the note's write brief, whose Must keep every
 worker already receives. The assessor also receives the artifact's fresh
-stored `warn` and `fail` review results. `--full` first runs every review
-operation that declares a `depth` on the artifact, and the type and
-collection reviews, as `commonplace-review` would on
-the profile file's `default` profile, in runs under the revise run
-directory; then the assessor also receives the depth 1 reports, the
-compression synthesis report and the role report, and may stop the plan on a
-proposal to change the artifact. Assessment runs the plan's settled passes
+stored `warn` and `fail` review results. `--full` first reviews claims, placement and role. If the
+assessment stops the plan, no polish reviews run. Otherwise the remaining
+reviews run, including type and applicable compression checks and synthesis.
+The final assessment uses findings and reports from both phases. Assessment runs the plan's settled passes
 automatically, retaining `artifact/assessment.md` and `artifact/plan.yaml`.
 A plan with `stop` set ends the run with `artifact/stop-answers.md`; a
 replacement plan runs with `--plan`. `commonplace-review NOTE --criteria
@@ -348,8 +345,8 @@ def _revise_parser() -> argparse.ArgumentParser:
                                   epilog=_verbs_epilog("commonplace-revise", REVISE_VERBS))
     rev.add_argument("artifact", metavar="NOTE")
     mode = rev.add_mutually_exclusive_group()
-    mode.add_argument("--full", action="store_true", help="run every review operation that declares a depth, "
-                      "type and collection reviews, compression-synthesis, and role report, then assess (the default)")
+    mode.add_argument("--full", action="store_true", help="review claims, placement and role first; unless the assessment "
+                      "stops, run remaining reviews and assess both phases (the default)")
     mode.add_argument("--quick", action="store_true", help="assess from the note and its fresh stored findings, "
                       "launching no review")
     mode.add_argument("--plan", type=Path, help="execute this fixed plan without assessment")

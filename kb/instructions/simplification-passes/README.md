@@ -76,16 +76,13 @@ order. The procedures differ only in how the plan is made.
 - **Quick.** `--quick` asks one assessor to choose the passes. It reads the
   artifact and the artifact's fresh stored `warn` and `fail` review
   results, when any exist. It launches no review.
-- **Full.** `--full` first runs every review operation that declares a
-  `depth` on the artifact: the catalog gates, the compression checks and
-  their synthesis, critique, composition friction, premise
-  decomposition and the [role report](../role-in-the-kb-gate.md). Fresh
-  results are reused and new ones go to the shared store. The assessor
-  then reads the `warn` and `fail` results, the depth 1 reports, the
-  compression synthesis report and the role report. If a depth 1 report
-  proposes changing what the artifact is, or a `collection` conformance
-  review fails on wrong placement, the plan stops and nothing is
-  edited. The role report shows which live dependents rely on the
+- **Full.** `--full` starts with critique, friction, premises, grounding
+  alignment, collection placement and the [role report](../role-in-the-kb-gate.md).
+  A substantive stop ends the run without further reviews or edits. Otherwise
+  the remaining applicable gates, type review, compression checks and synthesis
+  run. The final assessor reads findings and reports from both phases and
+  applies the same [stop rules](./revise-an-article-or-note.md#steps).
+  Ordinary reviews reuse fresh results; role and synthesis stay in the run. The role report shows which live dependents rely on the
   artifact's terms and claims (keeping frozen historical/archived records
   separate); the stop names those a change would reach, and the assessment
   surfaces any pre-existing `NOT SUPPLIED`/`PARTLY SUPPLIED` live
