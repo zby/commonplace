@@ -152,13 +152,14 @@ def answered(root: Path, path: Path, text: str) -> tuple[dict, list[str]]:
     return parsed.data, list(report.fails)
 
 
-def bounds(root: Path, note: str, start: str, text: str, baseline: set[str], *, allow_h1: bool = False) -> list[str]:
+def bounds(root: Path, note: str, start: str, text: str, baseline: set[str], *, allow_h1: bool = False,
+           baseline_warns: set[str] | None = None) -> list[str]:
     """The hard bounds an edited note breaks; empty when it keeps them.
 
     Keep the frontmatter title, type and brief declaration, and the H1 unless
     the specialized title check allows it. Remove `user-verified` after a body
-    change. The validator finds
-    no failure that the start text did not have (`baseline`).
+    change. The validator finds no failure that the start text did not have
+    (`baseline`), and, when `baseline_warns` is supplied, no new warning either.
     """
     parsed, before = frontmatter.parse(text), frontmatter.parse(start)
     if not frontmatter.opens_frontmatter(text) or not parsed.ok:
@@ -170,27 +171,35 @@ def bounds(root: Path, note: str, start: str, text: str, baseline: set[str], *, 
         problems.append(f"the H1 changed; keep `# {start_parts['title']}`")
     if (start_parts is None or parts["body"] != start_parts["body"]) and "user-verified" in parsed.data:
         problems.append("the body changed, so remove `user-verified` from the frontmatter")
-    problems += [f"validation: {fail}" for fail in added(validation_fails(root, note, text), baseline)]
+    checked = validation(root, note, text)
+    problems += [f"validation: {fail}" for fail in added(set(checked.fails), baseline)]
+    if baseline_warns is not None:
+        problems += [f"validation warning: {warn}" for warn in added(set(checked.warns), baseline_warns)]
     return problems
 
 
-def artifact_bounds(root: Path, artifact: str, start: str, text: str, baseline: set[str]) -> list[str]:
+def artifact_bounds(root: Path, artifact: str, start: str, text: str, baseline: set[str], *,
+                    baseline_warns: set[str] | None = None) -> list[str]:
     """The hard bounds a revised artifact breaks; empty when it keeps them.
 
     An artifact with frontmatter keeps the note bounds of `bounds()`. An
     artifact without frontmatter gains none, keeps its first H1 and adds no
-    validation failure. This is the default check; claim title repair has its
-    own narrower check.
+    validation failure (or warning when `baseline_warns` is supplied). This is
+    the default check; claim title repair has its own narrower check.
     """
     if not text.strip():
         return ["the revised artifact is empty"]
     if frontmatter.opens_frontmatter(start):
-        return bounds(root, artifact, start, text, baseline)
+        return bounds(root, artifact, start, text, baseline, baseline_warns=baseline_warns)
     problems = ["the artifact has no frontmatter; add none"] if frontmatter.opens_frontmatter(text) else []
     title, start_title = results.note_parts(text) or {}, results.note_parts(start) or {}
     if title.get("title") != start_title.get("title"):
         problems.append(f"the H1 changed; keep `# {start_title.get('title')}`")
-    return problems + [f"validation: {fail}" for fail in added(validation_fails(root, artifact, text), baseline)]
+    checked = validation(root, artifact, text)
+    problems += [f"validation: {fail}" for fail in added(set(checked.fails), baseline)]
+    if baseline_warns is not None:
+        problems += [f"validation warning: {warn}" for warn in added(set(checked.warns), baseline_warns)]
+    return problems
 
 
 _DESCRIPTION_LINE = re.compile(r"^description:[^\r\n]+", re.MULTILINE)
@@ -209,7 +218,8 @@ def title_relocation(note: str, start: str, text: str) -> dict[str, str] | None:
     return {"note": note, "new-title": title, "destination": destination}
 
 
-def claim_title_bounds(root: Path, note: str, start: str, text: str, baseline: set[str]) -> list[str]:
+def claim_title_bounds(root: Path, note: str, start: str, text: str, baseline: set[str], *,
+                       baseline_warns: set[str] | None = None) -> list[str]:
     """Allow only a supported claim title and description edit at the same path."""
     before, after = frontmatter.parse(start), frontmatter.parse(text)
     if (not before.ok or not after.ok or "title-as-claim" not in (before.data.get("traits") or ())
@@ -240,7 +250,7 @@ def claim_title_bounds(root: Path, note: str, start: str, text: str, baseline: s
     if relocation and ((root / relocation["destination"]).exists()
                        or (root / relocation["destination"]).is_symlink()):
         return [f"the title's relocation destination already exists: {relocation['destination']}"]
-    return bounds(root, note, start, text, baseline, allow_h1=True)
+    return bounds(root, note, start, text, baseline, allow_h1=True, baseline_warns=baseline_warns)
 
 
 _QUOTE_MARK = re.compile(r"^[ \t]*>[ \t]?", re.MULTILINE)

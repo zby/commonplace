@@ -84,6 +84,8 @@ else:
         candidate = candidate.replace("must stay", "may go")
     elif defect == "same":
         candidate = text
+    elif defect == "longdesc":
+        candidate = candidate.replace("description: ", "description: " + "padding " * 32, 1)
     elif defect == "crlf":
         candidate = candidate.replace("\n", "\r\n")
     outputs["candidate"].write_bytes(candidate.encode())
@@ -189,6 +191,7 @@ def test_none_operation_outcomes_are_typed_and_write_nothing(repo, capsys, words
     ("droplink", "the link to `./beta.md` is gone"),
     ("quote", "the quoted span `A quoted line that must stay.` changed"),
     ("same", "the candidate equals the input text"),
+    ("longdesc", "validation warning:"),
     ("owned", "remove controller-owned or unknown fields: input-sha256"),
 ])
 def test_each_bounds_failure_goes_back_to_the_worker(repo, capsys, defect, problem):
@@ -196,6 +199,17 @@ def test_each_bounds_failure_goes_back_to_the_worker(repo, capsys, defect, probl
     code, report, launches = edit(repo, capsys, NONE_OP, NOTE_PATH)
     assert code == 0 and report["outcome"] == "changed" and len(launches) == 2, report
     assert any(problem in found for found in rejections(repo, report)), rejections(repo, report)
+
+
+def test_preexisting_validation_warning_does_not_reject_edit(repo, capsys):
+    """A warning already present on the input text does not reject an edit that keeps it."""
+    (repo[0] / NOTE_PATH).write_text(
+        NOTE.format(words="").replace("description: ", "description: " + "padding " * 32, 1),
+        encoding="utf-8", newline="\n",
+    )
+    code, report, launches = edit(repo, capsys, NONE_OP, NOTE_PATH)
+    assert code == 0 and report["outcome"] == "changed" and len(launches) == 1, report
+    assert rejections(repo, report) == []
 
 
 def test_candidate_line_endings_are_retained_as_the_worker_wrote_them(repo, capsys):

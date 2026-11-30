@@ -150,7 +150,8 @@ else:
     if name == "readability-and-flow" and ("BADPASS" in text or
             "RETITLE" in text and "was rejected" not in frame):
         revised = text.replace("\n# Alpha\n", "\n# Beta\n")
-    if "LONGDESC" in text and name == "readability-and-flow":
+    if ("LONGDESC" in text and ("LONGDESCONCE" not in text or "was rejected" not in frame)
+            and name == "readability-and-flow"):
         revised = revised.replace("description: ", "description: " + "padding " * 32, 1)
     if "BRIEFDRIFT" in text and name == "opening-and-title":
         path = Path("kb/notes/alpha.brief.md")
@@ -329,7 +330,17 @@ def committed(repo):
 
 
 HELD_WORDS = "LONGDESC"
-"""Note words that make readability-and-flow add a validation warning, so its candidate is held."""
+"""Note words that make readability-and-flow add a validation warning."""
+
+
+def allow_warning_candidate(monkeypatch):
+    """Bypass per-pass warning rejection to exercise revise's defense-in-depth hold path."""
+    original = edits.artifact_bounds
+
+    def permissive(root, artifact, start, text, baseline, *, baseline_warns=None):
+        return original(root, artifact, start, text, baseline, baseline_warns=None)
+
+    monkeypatch.setattr(edits, "artifact_bounds", permissive)
 
 
 def test_a_fixed_plan_rejects_ignored_constraints(repo, capsys, tmp_path):
@@ -477,7 +488,30 @@ def test_automatic_preparation_publishes_without_a_stop(repo, capsys):
     assert "user-verified" not in note_text(repo)
 
 
-def test_a_held_candidate_is_published_only_by_naming_its_run(repo, capsys, tmp_path):
+def test_a_pass_retries_an_added_validation_warning_and_publishes(repo, capsys, tmp_path):
+    original = start(repo, "LONGDESCONCE")
+    code, done, launches = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path)))
+    assert code == 0 and launches == [ORDINARY[0], ORDINARY[0]]
+    assert done["outcome"] == "completed" and done["published"] and done["held"] is None
+    assert done["new-warnings"] == [] and LONG not in note_text(repo) and note_text(repo) != original
+
+
+def test_a_persistent_validation_warning_fails_that_pass_without_holding_earlier_passes(repo, capsys):
+    original = start(repo, f"FIXIT {HELD_WORDS}")
+    stored(repo, "warn")
+    code, report, launches = revise(repo, capsys, NOTE_PATH, "--quick")
+    assert code == 1 and report["outcome"] == "failed" and report["held"] is None
+    assert report["published"] and len(report["publications"]) == 1
+    assert report["publications"][0]["entries"] == ["fix-strategy-taxonomy/prose/residue"]
+    assert note_text(repo) != original and LONG not in note_text(repo)
+    assert note_text(repo).endswith("fix-strategy-taxonomy (all).\n")
+    assert [s["state"] for s in report["passes"][:2]] == ["applied", "problem"]
+    assert "validation warning:" in report["passes"][1]["reason"]
+    assert launches.count("pass readability-and-flow big") == 2
+
+
+def test_a_held_candidate_is_published_only_by_naming_its_run(repo, capsys, tmp_path, monkeypatch):
+    allow_warning_candidate(monkeypatch)
     original = start(repo, HELD_WORDS)
     code, ended, launches = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path)))
     assert code == 0 and launches == [ORDINARY[0]] and note_text(repo) == original
@@ -505,7 +539,8 @@ def test_a_held_candidate_is_published_only_by_naming_its_run(repo, capsys, tmp_
 
 
 @pytest.mark.parametrize("change", ["note", "brief", "candidate"])
-def test_publishing_a_held_candidate_is_refused_once_its_inputs_change(repo, capsys, tmp_path, change):
+def test_publishing_a_held_candidate_is_refused_once_its_inputs_change(repo, capsys, tmp_path, monkeypatch, change):
+    allow_warning_candidate(monkeypatch)
     start(repo, HELD_WORDS)
     brief = add_brief(repo[0], NOTE_PATH)
     _, ended, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path)))
@@ -534,7 +569,8 @@ LONG = "padding " * 32
 CLOSING = "readability-and-flow (all).\n"
 
 
-def test_a_revised_text_is_published_after_the_candidate_checks(repo, capsys, tmp_path):
+def test_a_revised_text_is_published_after_the_candidate_checks(repo, capsys, tmp_path, monkeypatch):
+    allow_warning_candidate(monkeypatch)
     original = start(repo, HELD_WORDS)
     _, ended, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path)))
     candidate = artifact_file(repo, ended, "final.md").read_text()
@@ -568,7 +604,8 @@ def test_a_revised_text_is_published_after_the_candidate_checks(repo, capsys, tm
     assert entry["revised"] and (entry["decided-by"], entry["decision"]) == ("operator", "published")
 
 
-def test_a_held_candidate_ends_the_run_before_the_next_per_item_pass_asks(repo, capsys, tmp_path):
+def test_a_held_candidate_ends_the_run_before_the_next_per_item_pass_asks(repo, capsys, tmp_path, monkeypatch):
+    allow_warning_candidate(monkeypatch)
     original = start(repo, HELD_WORDS)
     plan = named_plan(tmp_path, passes=("readability-and-flow", "plain-wording", "opening-and-title"))
     code, ended, launches = revise(repo, capsys, NOTE_PATH, "--plan", str(plan))
@@ -1565,7 +1602,9 @@ def test_recheck_records_incomplete_workers_and_deduplicates_targets(repo, monke
 @pytest.mark.parametrize("case, words", [("done", ""), ("proposals", "PLAIN"), ("failed", ""),
                                         ("held", "PLAIN LONGDESC"), ("twice", "PLAIN"),
                                         ("unverified", "CHECKPROBLEM")])
-def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, capsys, case, words):
+def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, capsys, monkeypatch, case, words):
+    if case == "held":
+        allow_warning_candidate(monkeypatch)
     root = reviewed[0]
     start(reviewed, f"FIXIT {words}")
     wanted, _ = revise_module.review_pairs(root, NOTE_PATH, note_text(reviewed))
@@ -1895,7 +1934,8 @@ def frontmatter_head(path):
     return yaml.safe_load(path.read_text().split("---\n")[1])
 
 
-def test_a_candidate_held_after_a_publication_is_held_over_that_publication(repo, capsys, tmp_path):
+def test_a_candidate_held_after_a_publication_is_held_over_that_publication(repo, capsys, tmp_path, monkeypatch):
+    allow_warning_candidate(monkeypatch)
     original = start(repo, HELD_WORDS)
     (repo[0] / "no-candidates").touch()             # abstractions proposes nothing
     plan = named_plan(tmp_path, passes=("place-external-systems", "abstractions", "readability-and-flow"))

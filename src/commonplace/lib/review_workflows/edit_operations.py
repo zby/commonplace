@@ -312,7 +312,8 @@ def ask(run: Run, root: Path, operation: Operation, note: str, text: str, roles:
     snapshot = result_contract.preflight(root, contracts, RESULT_TYPE)
     observations.prepare(run)
     execution = execution if execution is not None else (library_root() / EXECUTION_REL).read_text(encoding="utf-8")
-    baseline = edits.validation_fails(root, note, text)
+    baseline_check = edits.validation(root, note, text)
+    baseline, baseline_warns = set(baseline_check.fails), set(baseline_check.warns)
     inputs = {"text": text, "operation": operation.text, "execution": execution,
               **{f"output-contract-{index}": value.decode("utf-8")
                  for index, (_, value) in enumerate(sorted(contracts.items()))},
@@ -376,7 +377,7 @@ def ask(run: Run, root: Path, operation: Operation, note: str, text: str, roles:
             else:
                 removed = data.get("removed-links") if isinstance(data.get("removed-links"), list) else []
                 check = edits.claim_title_bounds if claim_title else edits.artifact_bounds
-                problems += check(root, note, text, candidate, baseline)
+                problems += check(root, note, text, candidate, baseline, baseline_warns=baseline_warns)
                 problems += edits.preserved(text, candidate, removed)
                 plain = normalize_text(candidate, "prose")
                 problems += [f"the item `{item['quote'][:60]}` is not approved but was applied; "

@@ -49,7 +49,7 @@ runs through the sweep.
 
 An edit reaches the checkout only through code. Each edited text is checked
 first; frontmatter `title`, `type` and `brief` and the H1 must be
-kept, `user-verified` removed after a body change, and no validation failure
+kept, `user-verified` removed after a body change, and no validation failure or warning
 added. The built-in `repair-claim-title` is the sole H1 exception: it keeps the
 path, body, and other frontmatter unchanged, and refuses to edit a verified note.
 A published H1 that changes the slug adds `relocation` to the publication

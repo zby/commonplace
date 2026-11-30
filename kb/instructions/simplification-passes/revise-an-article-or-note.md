@@ -305,7 +305,7 @@ judgment; worker prompts name inputs, not additional criteria.
    `commonplace-revise try` uses, on the profile from
    `instructions/worker-profiles.yaml` that `workflows.review.effort` selects. Code checks
    the edit result and the revised text (title, type, brief declaration and
-   H1 kept; no new validation failure; link targets and quoted spans kept),
+   H1 kept; no new validation failure or warning; link targets and quoted spans kept),
    and the next pass works on that text. Each run's result and candidate are
    retained under `artifact/edits/`. A `problem` pass ends the run: the
    run publishes what the passes before it applied, and that pass and the
