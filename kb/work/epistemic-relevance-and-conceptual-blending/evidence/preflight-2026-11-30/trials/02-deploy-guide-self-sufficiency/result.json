@@ -1,0 +1,10 @@
+{
+  "run_dir": "kb/workflow-state/data/current/sub-worker/78013e4e3b304ddbb6f2e9c6f68d2ff4",
+  "model": "gpt-6-luna",
+  "status": "checkout-changed",
+  "worker_status": "answered",
+  "changes": [
+    "kb/reports/retained/revise-stops-and-decisions-2026-11-30/pass-and-criterion-tables.md",
+    "kb/reports/retained/revise-stops-and-decisions-2026-11-30/rejections-and-deferrals.md"
+  ]
+}

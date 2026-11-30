@@ -61,6 +61,8 @@ When a suspected case arises during ordinary investigation, synthesis, or review
 ### Observations and evidence
 
 - [O001 source excerpts and correction chronology](./o001-operationalization-exchange.md) — original question and responses, pinned Git revisions, partial repairs, final task-relative correction, and explicit evidence gaps (one episode, not a new recurrence).
+- [Preflight report (2026-11-30)](./preflight-report-2026-11-30.md) — exploratory `n=1` preflight probes on `codex-luna` (`gpt-6-luna`, medium) testing second-guessing in general and comparing silent reframing, silent folding, and conceptual blending; not an authorized formal experiment or watch episode.
+- [Preflight evidence (2026-11-30)](./evidence/preflight-2026-11-30/README.md) — verbatim briefs, answers, launch metadata, and Workjig wrapper frame from the 2026-11-30 preflight trials.
 - [Evidence register](./evidence-register.md) — primary-source references, evidence classes, limitations, and source-management status (E14–E20 added 2026-11-01; E15–E18 and E20 ingested; one open question from E20 held for review).
 - [Provenance and limitations](./provenance.md) — research origin, repository baseline, and validation limits.
 
@@ -71,6 +73,7 @@ When a suspected case arises during ordinary investigation, synthesis, or review
 
 ### Deferred experiment designs (not authorized or run)
 
+- [Request-caching second-guessing experiment](./request-caching-experiment.md) — operator-requested design (2026-11-30) testing silent second-guessing across eight models (`luna`, `terra`, `sol`, `neon`, `hydrogen`, `opus`, `sonnet`, `haiku`) using Baseline vs. adjacent (retries/timeouts/DB transactions) vs. distant (cost/logging) onboarding priorities.
 - [Harness experiment design](./pi-harness-experiment.md) — operator-requested design (2026-11-28; updated 2026-11-30) for one runnable study outside the Commonplace checkout testing whether project priority increases silent blending on first authoring in unattended work across agent profiles (harness + model + effort).
 - [Pi-experiment runner](./pi-experiment/README.md) — initial `pi`-harness script, prompt templates and controls that execute the design's trials through Workjig; exercised on toy worlds only, no experiment data.
 - [Revised experimental proposals](./experimental-proposals.md) — broader menu of optional later tests if observations justify them.
