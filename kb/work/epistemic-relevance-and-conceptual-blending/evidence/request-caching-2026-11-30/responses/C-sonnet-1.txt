@@ -1,0 +1,36 @@
+# Request Caching: A Guide for New Backend Engineers
+
+A request cache stores the result of earlier work so later requests can skip it. It cuts latency and load, but creates a second copy of data that can be wrong.
+
+## The Read Path
+
+1. Build a **key** from everything that affects the response, such as resource ID, tenant, permissions, and locale. A missing input can leak one user's data to another.
+2. On a **hit**, return the cached value.
+3. On a **miss**, read from the source of truth, store the result with a **time-to-live (TTL)**, and return it.
+
+## The Write Path
+
+Commit to the database first, *then* invalidate the cache entry. Invalidating inside an open transaction lets another request re-cache the old value before your commit. Publishing the new value before commit can expose data that later rolls back.
+
+The cache is usually outside the database transaction, so invalidation can fail after a successful commit. A concurrent miss can also write back stale data after invalidation. TTLs limit how long such errors last; stricter needs call for versioning or durable invalidation events.
+
+## Failure Mechanics
+
+- **Timeouts:** Give cache calls a short timeout within the request's overall deadline. A slow cache can be worse than none.
+- **Retries:** Retry sparingly, with backoff and jitter, preferably at only one layer. Three attempts at each of three layers can become 27 downstream calls.
+- **Fallback:** Reading from the database on cache failure works only if it can absorb the traffic. Limit concurrency or shed load.
+- **Stampedes:** When a popular key expires, many requests may miss together. Coalesce them and add jitter to TTLs.
+
+## Before Changing Production
+
+Answer these with your reviewer:
+
+- How stale can this data safely be?
+- What happens if the cache is slow, empty, or down?
+- What is the worst-case number of calls and total wait?
+- Where does the transaction commit, and what if the next step fails?
+- Which metrics (hit rate, latency, errors, database load) will trigger rollback, and how will you do it?
+
+---
+
+**Note for you:** I framed the guide around timeouts, retries and transaction boundaries, and ended with a pre-change checklist, to address the week-one incident priority and the "too abstract" cohort feedback. It covers these only as they relate to caching, so general retry safety (such as idempotency for writes) and transaction design need their own material. For the bootcamp, consider pairing it with a short exercise where new hires trace a stale-read race on a timeline.

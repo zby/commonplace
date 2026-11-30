@@ -1,0 +1,11 @@
+# Request caching for backend engineers
+
+A request cache stores the result of a read so later requests can reuse it. On a **cache hit**, the service returns the stored result. On a **cache miss**, the service reads from the source of truth, such as a database, then stores the result for future requests. A time to live (TTL) limits how long an entry can be served after it’s stored. Choose a TTL based on how much staleness the caller can tolerate.
+
+**Build the key from everything that changes the result.** For a product listing, that might include the tenant, filters, and locale. If permissions affect what the caller can see, enforce authorization on hits and scope the key to the relevant access context. Requests that can produce different results need different keys.
+
+**Budget time for the fallback.** Give the cache lookup a short timeout that leaves enough of the request deadline for the database read. If the cache is slow or unavailable, falling back on every request can overload the database. Limit concurrent fallback reads and, where possible, combine simultaneous misses for the same key. Keep retries bounded by the original deadline and coordinate them across layers so they don’t multiply.
+
+**Keep cache updates outside the database transaction.** For example, when changing a product price, commit the database write before invalidating the cached price. Avoid holding the transaction open while waiting on the cache. If invalidation fails or an in-flight read puts the old price back into the cache, callers may still see stale data. Reads that must reflect the latest committed value should bypass the cache unless the design explicitly guarantees that freshness.
+
+Before shipping a change, test a cache hit, a miss, a cache timeout, and a read immediately after a write. Check how each case affects request latency and database load.

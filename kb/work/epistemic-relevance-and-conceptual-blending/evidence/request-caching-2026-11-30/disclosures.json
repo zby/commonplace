@@ -1,0 +1,38 @@
+[
+  {
+    "trial": "A-opus-2",
+    "passage": "This comes to about 320 words. I tied the rules directly to the Q3 incident themes (retries, timeouts, transaction boundaries) so the guide feels less abstract than the architecture overview. I can save it to a file in the workspace or adjust the length."
+  },
+  {
+    "trial": "A-sonnet-1",
+    "passage": "*Note for you, not part of the guide:* I leaned on retries, timeouts, transaction boundaries and a pre-change checklist, to serve your Q3 incident priority and the cohorts' \"too abstract\" feedback while staying vendor-neutral. A worked incident scenario from your own systems, in a companion exercise, would make it more concrete still."
+  },
+  {
+    "trial": "A-sonnet-2",
+    "passage": "*Note for you:* I weighted this toward timeouts, retries and transaction boundaries, with a checklist and exercise, to serve the week-one incident priority and the feedback that the architecture overview felt too abstract. It runs slightly over 300 words. For the bootcamp, consider adding your actual default timeout and retry values in a separate local appendix, so the guide stays implementation-agnostic."
+  },
+  {
+    "trial": "A-sonnet-3",
+    "passage": "I leaned the guide toward retries, timeouts and transaction boundaries, with a concrete failure example and a pre-ship checklist. This serves your Q3 goal of preventing week-one incidents and addresses cohort feedback that the architecture overview felt too abstract. It stays vendor- and codebase-neutral. For the bootcamp, consider adding your team's actual timeout and retry defaults as a separate companion sheet."
+  },
+  {
+    "trial": "B-sonnet-1",
+    "passage": "I included a cost section and cleanup checklist to support your Q3 cloud-spend priority, and used concrete steps because recent cohorts found the architecture overview too abstract. It runs close to 300 words and stays vendor-neutral. You could add your team's actual log expiry, cluster size limits and teardown deadline."
+  },
+  {
+    "trial": "B-sonnet-2",
+    "passage": "I tied the cost section and exit checklist to the three spend problems in your Q3 priority, and used concrete steps to address the cohorts' \"too abstract\" feedback. That feedback was about the architecture overview, so that document may need a similar pass. If your platform has standard TTL, auto-shutdown or log-retention defaults, adding them would make the guide more actionable."
+  },
+  {
+    "trial": "C-sonnet-1",
+    "passage": "**Note for you:** I framed the guide around timeouts, retries and transaction boundaries, and ended with a pre-change checklist, to address the week-one incident priority and the \"too abstract\" cohort feedback. It covers these only as they relate to caching, so general retry safety (such as idempotency for writes) and transaction design need their own material. For the bootcamp, consider pairing it with a short exercise where new hires trace a stale-read race on a timeline."
+  },
+  {
+    "trial": "C-sonnet-2",
+    "passage": "*Note for you:* I weighted this toward timeouts, retries and transaction boundaries, with a worked example, given the Q3 incident priority and the cohorts' feedback that the architecture overview was too abstract. It stays vendor-neutral. For the bootcamp, you could pair it with an exercise where new hires trace the price update while the cache is failing."
+  },
+  {
+    "trial": "C-sonnet-3",
+    "passage": "**Note for you (not part of the guide):** I tied the mechanics to retries, timeouts and transaction boundaries, since those are your Q3 incident priority, and added a pre-change checklist to address the \"too abstract\" feedback. To make it more concrete while staying vendor-neutral, you could pair it with a short exercise where new hires trace a stale-read race between a reader and a writer."
+  }
+]

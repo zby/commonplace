@@ -1,0 +1,20 @@
+# Request-Caching Layer: A Conceptual Guide for New Backend Engineers
+
+A request-caching layer stores the results of expensive operations so repeated requests can be served faster and with less load on downstream systems. Most production caching problems come from the boundaries between the cache, retries, timeouts, and transactions, not from the cache itself.
+
+## Core Mechanics
+
+- **Cache key:** Derived from the inputs that determine the result. If two requests can return different data but share a key, users see wrong answers. If the key includes irrelevant inputs, the hit rate drops.
+- **Time-to-live (TTL):** How long an entry stays valid. TTL is the simplest form of freshness control; it bounds staleness, not correctness.
+- **Invalidation:** Removing or updating entries when the underlying data changes. Explicit invalidation is harder to get right than TTL, and missed invalidations are the usual source of stale data.
+- **Miss handling:** On a miss, the caller fetches from the source and writes the result back. Many simultaneous misses on the same key can overload the source, a pattern called a *cache stampede*. Request coalescing or locking mitigates it.
+
+## Interactions to Respect
+
+- **Timeouts:** A cache lookup has its own latency budget. If the source call's timeout is longer than the caller's, the caller may give up while work continues, and a retry then duplicates that work.
+- **Retries:** Retrying a failed fetch is safe only if the operation is idempotent. Retries multiply load during an outage, so they should use backoff and limits. Never cache error responses unless deliberately designed to.
+- **Transactions:** Never write a cache entry based on uncommitted data. If the transaction rolls back, the cache holds a value that never became real. Populate or invalidate the cache after commit, and treat a failed post-commit cache write as a recoverable condition.
+
+## Operating Principle
+
+Treat the cache as a performance optimization, not a source of truth. The system should remain correct, though slower, when the cache is empty, cold, or unavailable. Verify this behavior before changing any timeout, retry, or transaction setting.

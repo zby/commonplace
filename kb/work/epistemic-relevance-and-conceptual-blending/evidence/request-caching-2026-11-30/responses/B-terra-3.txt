@@ -1,0 +1,20 @@
+# Request Caching: A Cost-Aware Primer
+
+A request-caching layer stores the result of expensive or frequently repeated work so later, equivalent requests can be answered faster without repeating that work.
+
+For example, if many users request the same product details, configuration, or computed report, the first request may fetch data and build the response. The cache keeps that response (or an intermediate result) under a key. Later requests with the same key can use the cached value instead of calling downstream services, databases, or compute-heavy code.
+
+A typical request flow is:
+
+1. Build a cache key from the request inputs that affect the result.
+2. Check the cache.
+3. On a **cache hit**, return the stored value.
+4. On a **cache miss**, perform the normal work, store the result with an expiration policy, then return it.
+
+Caching reduces latency and lowers spend by avoiding duplicate database queries, API calls, and compute. It can also protect downstream systems from bursts of identical traffic.
+
+The trade-off is freshness. Cached data can become stale, so every cached value needs an intentional lifetime and invalidation strategy. Short-lived data might expire after seconds or minutes; data updated by known events may be explicitly invalidated when those events occur. Never cache sensitive data unless access controls, tenant boundaries, and key design make it safe.
+
+Cost-aware caching means measuring outcomes, not just adding a cache. Track hit rate, misses, cache errors, response size, eviction rate, and downstream requests avoided. Avoid high-cardinality metric labels such as raw user IDs, request IDs, or full cache keys; they can create costly telemetry growth. Log aggregate cache behavior at normal levels, and keep per-request debug logging bounded and temporary.
+
+Finally, caches consume memory and may cause a “thundering herd” when many requests miss simultaneously. Set size limits, expiration policies, and sensible fallback behavior. Treat the cache as an optimization: the underlying service must still work correctly when the cache is empty, unavailable, or bypassed.

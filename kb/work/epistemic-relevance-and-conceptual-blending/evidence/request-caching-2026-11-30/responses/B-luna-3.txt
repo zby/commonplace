@@ -1,0 +1,14 @@
+# Request caching: the basics
+
+A request-caching layer keeps a temporary copy of a result so the system can reuse it instead of repeating expensive work. For example, an API might cache a product record returned by a database. A later request for the same record can be served from the cache, reducing response time and database load.
+
+A typical request flows like this:
+
+1. **Build a cache key.** The key identifies the result being requested, using the relevant inputs such as resource ID, locale, or permission scope. Include every input that can change the answer; otherwise, one caller could receive another caller’s result.
+2. **Check the cache.** If a valid entry exists—a *hit*—return it. If not—a *miss*—continue to the source of truth.
+3. **Fetch and store.** Read the result from the database or another service, then store it with an expiration time, or *time to live (TTL)*.
+4. **Handle changes.** When underlying data changes, the application may update or invalidate the corresponding entry. TTLs also limit how long stale data can remain, but they are not a substitute for choosing a suitable freshness strategy.
+
+Caching involves tradeoffs. A longer TTL can improve hit rates and reduce backend work, but may serve stale data longer. A shorter TTL improves freshness but can increase load. Cache only data that is safe to share under the key’s scope, and plan for misses, cache outages, and sudden bursts of requests. The cache should not be the only place important data exists.
+
+Cost-aware operation matters too. Track useful signals such as hit and miss rates, latency, errors, and evictions. Keep metric labels bounded: resource IDs and other unique values belong in logs or traces, not metric tags. Avoid logging full cache keys or sensitive payloads; use concise, sampled diagnostics. During bootcamp exercises, set limits on test-cluster size and runtime, and tear clusters down when finished. A cache can reduce infrastructure spend, but unbounded observability and forgotten test resources can quickly erase those savings.

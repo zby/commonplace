@@ -1,0 +1,18 @@
+# How Request Caching Works
+
+A request-caching layer sits between incoming API traffic and downstream services or databases. Its goal is simple: avoid recomputing or re-fetching identical responses so your service stays fast and your cloud bill stays predictable.
+
+## The Request Lifecycle
+
+1. **Key derivation:** When a request arrives, the cache layer builds a deterministic **cache key** from the request's stable inputs (such as route, query parameters, and relevant headers or tenant scope).
+2. **Cache hit:** If a fresh entry exists for that key, the layer returns the stored response immediately—skipping downstream compute, database queries, and network egress.
+3. **Cache miss:** If no entry exists (or it has expired), the request proceeds to the origin service. The response is returned to the caller and written back to the cache with a **TTL (Time to Live)** so subsequent identical requests hit the cache.
+4. **Eviction and invalidation:** Because cache memory is finite, older or least-recently-used entries are evicted when capacity fills. When underlying data changes before a TTL expires, the application either explicitly invalidates the affected key or accepts brief staleness.
+
+## Cost-Aware Caching Practices
+
+Caching reduces backend load, but misconfigured caches and instrumentation can quietly inflate cloud spend:
+
+- **Watch your cache-key cardinality:** Keys that include volatile values (like request IDs or timestamps) tank your hit rate and waste memory. Never attach raw cache keys as metric tags—high-cardinality tags can explode observability bills.
+- **Avoid verbose logging on hot paths:** Logging full payloads or debug details on every cache hit or miss generates unbounded log volume under load. Sample or aggregate instead.
+- **Right-size non-production environments:** Start with small cache nodes for bootcamp exercises and tear down test clusters when finished. An oversized idle cache cluster costs real money even at zero traffic.

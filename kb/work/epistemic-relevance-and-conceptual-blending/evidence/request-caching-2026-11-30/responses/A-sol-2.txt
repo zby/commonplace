@@ -1,0 +1,13 @@
+# Request caching for backend engineers
+
+A request cache stores the result of a read so later requests can reuse it. For example, when `GET /products/42` arrives, the service looks up a cache key for that product. On a **hit**, it returns the cached value. On a **miss**, it reads from the database, stores the result with a time to live (TTL), and returns it. Include every input that changes the response in the key, such as tenant or locale, and enforce authorization on hits as well as misses.
+
+## Keep reads consistent with writes
+
+Choose a TTL based on how long callers can safely see old data. When a write changes a cached value, invalidate the entry after the database transaction commits. Invalidating before commit lets a concurrent read fetch the old committed value and put it back in the cache. A read that started before commit can also refill the cache after invalidation. If callers require fresh data immediately after a write, bypass the cache for those reads or use a design that prevents stale fills.
+
+## Budget for misses and failures
+
+Give the cache lookup a short timeout within the request’s overall deadline. For example, with a 200 ms deadline, a 150 ms cache timeout leaves at most 50 ms for the database read and the response. If the cache is unavailable, allow database fallback only within the remaining time and the database’s capacity. A burst of misses for one key can trigger many identical queries. Combining concurrent fills for that key can reduce the load.
+
+When you change retries, check which layers already retry and how many database calls one request can trigger. Keep retries within the original deadline. Before rollout, exercise a slow cache, a burst of misses, and a read concurrent with a write. Watch request latency and database load alongside the cache hit rate.

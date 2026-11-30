@@ -1,0 +1,19 @@
+### How a Request-Caching Layer Works
+
+A request-caching layer sits in front of application handlers or downstream services to serve repeated read requests from fast, temporary storage. Its primary goals are to reduce response latency for callers and protect databases and upstream services from redundant load.
+
+#### The Request Lifecycle
+When a request arrives, the caching layer inspects it to determine whether it is eligible for caching—typically read-only, idempotent operations (such as `GET` requests). It then constructs a deterministic **cache key** from the request’s defining attributes, such as the route, query parameters, and any headers that affect the output.
+
+1. **Cache Hit:** If a valid, unexpired entry exists for that key, the cache returns the stored response immediately, bypassing application logic and databases entirely.
+2. **Cache Miss:** If no valid entry exists, the request proceeds to the origin handler as normal. Once the response is generated, the caching layer evaluates its cacheability rules, stores a copy under the cache key, and returns the response to the caller.
+
+#### Keeping Data Fresh
+Cached data is a snapshot in time, so freshness must be managed intentionally:
+- **Time-to-Live (TTL):** Every cached entry has an expiration window. Once the TTL elapses, the entry is evicted or marked stale, forcing the next request to refresh it from the origin.
+- **Explicit Invalidation:** When underlying state changes (for example, via a write or update), services can proactively delete or overwrite affected cache keys rather than waiting for the TTL to expire.
+
+#### What to Watch Out For
+- **Incomplete Cache Keys:** Omitting a dimension like tenant ID, locale, or authorization scope from the cache key can leak data across users or serve the wrong variant.
+- **Cache Stampedes:** When a popular key expires, many concurrent requests may miss simultaneously and overwhelm the origin. Techniques like request coalescing or serving stale data while revalidating help prevent this.
+- **Uncacheable Responses:** Never cache error responses, personalized payloads without proper scoping, or endpoints with side effects.

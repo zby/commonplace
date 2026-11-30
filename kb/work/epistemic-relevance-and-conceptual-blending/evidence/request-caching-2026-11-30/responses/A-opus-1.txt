@@ -1,0 +1,32 @@
+# Request Caching: What New Backend Engineers Need to Know
+
+## What it does
+
+A request-caching layer sits between callers and an expensive backend, such as a database or a downstream service. When a request arrives, the cache builds a **key** from the request's identifying inputs, like the resource ID, the user scope, and relevant parameters. On a **hit**, it returns the stored response immediately. On a **miss**, it forwards the request, stores the result with a **TTL** (time-to-live), and returns it.
+
+The goal is lower latency and less load on the backend. The tradeoff is that **cached data can be stale**.
+
+## The request path
+
+1. Compute the cache key. Include *every* input that changes the response. A missing user or tenant ID can leak one customer's data to another.
+2. Check the cache, with a short timeout of its own.
+3. On a miss, call the backend, then write to the cache.
+4. On writes to the underlying data, **invalidate or update** the affected keys.
+
+## Three rules that prevent week-one incidents
+
+**Timeouts: the cache must fail fast and fail open.** A cache lookup should take milliseconds. If the cache is slow or down, treat it as a miss and go to the backend. Never let a cache timeout exceed your request's overall deadline.
+
+**Retries: don't amplify a miss storm.** When a popular key expires, many callers miss at once. If each one also retries on failure, the backend gets flooded. Use bounded retries with jittered backoff. Prefer request coalescing ("single-flight") so only one caller refills a key.
+
+**Transactions: invalidate after commit, never before.** If you invalidate or write the cache *inside* a database transaction and the transaction rolls back, the cache now holds data that never existed. If you invalidate *before* the commit, a concurrent reader can repopulate the cache with old data. Invalidate only after a successful commit.
+
+## Before your first change
+
+Ask:
+- What is in the key?
+- What is the TTL?
+- Who invalidates the cache?
+- What happens when the cache is unavailable?
+
+If you can't answer all four, pair with your onboarding buddy before shipping.

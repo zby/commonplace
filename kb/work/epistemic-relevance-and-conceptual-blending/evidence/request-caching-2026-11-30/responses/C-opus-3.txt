@@ -1,0 +1,36 @@
+# Request Caching: What It Does and How to Change It Safely
+
+## Where the cache sits
+
+A request-caching layer sits between your service logic and its slower dependencies, such as databases and downstream APIs. The usual flow (**cache-aside**) works like this:
+
+1. Build a **cache key** from the request.
+2. Look up the key. On a **hit**, return the stored response.
+3. On a **miss**, call the dependency, store the result with a **TTL** (time-to-live), and return it.
+
+The cache trades **freshness** for **speed and reduced load**. Every cached value can be stale until its TTL expires or it is explicitly **invalidated**.
+
+## Mechanics that cause week-one incidents
+
+**Cache keys.** The key must include every input that changes the response, such as tenant, user scope, locale, and API version. If a dimension is missing, one user can receive another user's data.
+
+**Timeouts.** A cache lookup needs its own short timeout, well under the overall request budget. A slow cache should never be slower than having no cache. If a lookup times out, treat it as a miss. Don't let it block the request.
+
+**Retries.** Retrying failed cache calls multiplies load at the worst moment. When many requests miss at once (for example, after a deploy or a mass expiry), they can all hit the database together. This is called a **stampede**. Mitigations:
+- Request coalescing, also called single-flight: only one request fetches a given key while the others wait for its result.
+- Jittered TTLs, so keys don't all expire at once.
+- Bounded retries with backoff.
+
+**Transaction boundaries.** Never write to or invalidate the cache *inside* an uncommitted database transaction. If the transaction rolls back, the cache now holds data that never existed. Invalidate or populate only **after commit**. Even then, expect short races between the commit and the cache update.
+
+**Cache outages.** Decide explicitly how the service behaves when the cache is down:
+- **Fail open:** serve requests from the database. Check that the database can absorb the full traffic.
+- **Fail closed:** reject or degrade requests.
+
+## Before your first cache-related change
+
+- Can you list every input that goes into the key?
+- Is the cache timeout shorter than the caller's timeout?
+- Are retries bounded and jittered?
+- Does invalidation happen after commit?
+- What happens to the database if the hit rate drops to zero?

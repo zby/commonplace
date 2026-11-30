@@ -1,0 +1,30 @@
+# Request-Caching Layer: A Guide for New Backend Engineers
+
+A request-caching layer stores the results of expensive operations, such as database queries or calls to other services, so that repeated requests can be answered faster and with less load on downstream systems. Most of our caching follows the **cache-aside** pattern:
+
+1. The application checks the cache for a key.
+2. On a **hit**, it returns the stored value.
+3. On a **miss**, it reads from the source of truth, writes the result to the cache with a **TTL** (time to live), and returns it.
+
+## Core concepts
+
+- **Keys** must uniquely identify the data and its inputs. A key that omits a parameter returns wrong data to someone.
+- **TTL** bounds how stale data can get. Choose it based on how long stale data is acceptable, not on how long a read takes.
+- **Invalidation** removes or updates entries when the underlying data changes. Time-based expiry alone is often not enough.
+
+## Where new engineers make mistakes
+
+Caching interacts with the three areas that cause most week-one incidents:
+
+- **Retries:** A retry around a cache miss can multiply load on the source of truth during an outage. Retries should be bounded, use backoff with jitter, and apply only to idempotent operations.
+- **Timeouts:** Every cache and downstream call needs an explicit timeout. If the cache is slow, fail over to the source of truth with a bounded wait rather than letting requests pile up.
+- **Transaction boundaries:** Do not write to the cache inside an open database transaction that might roll back. The cache can end up holding data that was never committed. Populate or invalidate the cache only after the commit succeeds.
+
+## Before you ship a change
+
+- Confirm the cache key includes every input that affects the result.
+- Set and justify the TTL.
+- Check what happens when the cache is unavailable.
+- Verify invalidation runs after the data change is committed.
+
+When in doubt, ask the owning team before changing retry, timeout, or transaction settings on a cached path.

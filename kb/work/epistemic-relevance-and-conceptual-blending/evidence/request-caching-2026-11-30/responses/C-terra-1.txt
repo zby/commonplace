@@ -1,0 +1,13 @@
+# Request Caching: A Safe Mental Model
+
+A request-caching layer sits between an application and an expensive or slow dependency, such as a database, service, or computation. Its job is to return a previously computed result when that result is still safe to reuse.
+
+For a cacheable request, the system creates a cache key from the inputs that affect the response: for example, resource ID, tenant, locale, permissions context, and relevant query parameters. If a valid entry exists (a *cache hit*), the cache returns it. On a *cache miss*, the application obtains the authoritative result, stores it with an expiration policy, and returns it to the caller.
+
+Caching improves latency and reduces load, but it trades strict freshness for speed. Treat every cache entry as a potentially stale copy, and decide explicitly how much staleness the product can tolerate. Never cache data whose result varies by identity, authorization, tenant, or request context unless those dimensions are included in the key. A missing key dimension can become a data-isolation incident.
+
+Expiration is only one invalidation strategy. Data-changing operations may also need to invalidate or update affected entries. Transaction boundaries matter: do not publish a cache update or invalidation before the underlying database transaction commits. Otherwise, callers can observe data that was later rolled back. Where possible, make cache invalidation resilient to retries and duplicate delivery.
+
+Timeouts and retries need conservative handling. A cache timeout should normally fall back to the authoritative path only when that dependency can safely absorb the extra load. Avoid retry storms: use bounded retries, short deadlines, backoff, and jitter. A widespread cache failure can turn into a database incident if every request immediately retries or bypasses the cache.
+
+Finally, observe the layer: cache hit rate, latency, error rate, evictions, fallback volume, and downstream database load. Before changing cache behavior in production, identify the correctness requirement, worst-case fallback load, timeout budget, retry policy, and transaction-commit behavior.

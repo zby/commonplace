@@ -1,0 +1,23 @@
+# Request-Caching Layer: Onboarding Guide
+
+A request-caching layer sits between incoming backend requests and your primary data store (such as a database or downstream service) to reduce latency and protect core systems from repeated read load.
+
+## How a Request Flows
+
+1. **Key lookup:** The service builds a deterministic cache key from the request's inputs—including tenant, locale, or authorization scope so users never see each other's data.
+2. **Cache hit:** If a valid entry exists, the service returns it immediately without calling the primary store.
+3. **Cache miss:** If the entry is missing or expired, the service fetches fresh data from the primary store, writes it to the cache with a **TTL (Time-to-Live)**, and returns the response.
+
+## Writes and Data Consistency
+
+Caches trade strict consistency for speed. When underlying data changes, you must either let the TTL expire or explicitly invalidate the affected keys.
+
+- **Respect database transaction boundaries:** Never populate or invalidate the cache *inside* an open database transaction. Always perform cache writes or invalidations **after** the transaction commits. Updating the cache mid-transaction can leave rolled-back or stale values cached for subsequent readers.
+
+## Production Safety Checklist
+
+Most early caching incidents happen when engineers treat the cache as a guaranteed dependency. Before shipping a change, verify:
+
+- **Short timeouts and fail-open behavior:** Configure tight timeouts on cache calls (typically a few milliseconds). If the cache is slow or unreachable, catch the error and fall back to the primary store rather than failing the request.
+- **No blind retries:** Do not retry timed-out cache lookups. Retrying a degraded cache compounds tail latency and rarely succeeds.
+- **Stampede protection:** Add small random jitter to TTLs and coalesce concurrent misses on hot keys so an expiring entry does not flood the database with simultaneous fallback queries.

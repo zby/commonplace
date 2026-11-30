@@ -1,0 +1,20 @@
+### Request-Caching Layer: Architecture & Mechanics
+
+A **request-caching layer** sits between incoming traffic and your primary data stores to serve repeated read requests from fast, in-memory storage instead of recomputing results or querying a database.
+
+#### Core Request Flow
+When a request arrives, the service derives a deterministic **cache key** from the request’s identifying inputs (such as resource ID, query parameters, and authorization scope) and checks the cache first:
+- **Cache Hit:** The stored response is returned immediately, bypassing downstream services and databases.
+- **Cache Miss:** The application fetches or computes the data from the origin, writes the result back into the cache, and returns it to the caller.
+
+#### Freshness and Lifecycle
+Because cached data is a snapshot, every entry needs a bounded lifetime:
+- **Expiration (TTL):** Each entry carries a time-to-live so stale data eventually expires. Adding small random jitter to TTLs prevents many keys from expiring simultaneously.
+- **Invalidation:** When underlying data changes, writes either delete or update the corresponding cache key.
+- **Eviction:** When memory fills up, the cache automatically drops entries (commonly least-recently-used) to make room for new ones.
+
+#### Safe Production Mechanics
+Treat the cache as a **performance optimization, not a guaranteed data store**:
+- **Timeouts and Fail-Open Behavior:** Cache lookups must use strict, short timeouts. If the cache is slow or unreachable, fail open to the origin rather than letting cache latency stall requests—and avoid aggressive cache retries, which add latency without recovering data.
+- **Transaction Boundaries:** Never perform cache reads or writes inside an open database transaction; network delays on cache calls will hold database locks and exhaust connection pools.
+- **Stampede Protection:** On a popular key’s miss, coalesce concurrent origin fetches (or serve slightly stale data briefly) so a surge of traffic does not overwhelm the database.

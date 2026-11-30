@@ -1,0 +1,25 @@
+# Request Caching: A Backend Engineer’s Guide
+
+A request-caching layer stores the result of expensive or frequently repeated work so later, equivalent requests can be answered faster. Instead of always querying a database, calling another service, or recomputing data, the application first checks whether it already has a usable result.
+
+A typical flow looks like this:
+
+1. A request arrives.
+2. The system creates a cache key from the parts of the request that affect the response—for example, resource ID, filters, locale, and authorization scope.
+3. It looks up that key in the cache.
+4. On a **cache hit**, it returns the stored response.
+5. On a **cache miss**, it performs the normal work, stores the result with an expiration policy, then returns it.
+
+Caching can reduce latency, lower load on downstream systems, and improve resilience during traffic spikes. It is especially useful for read-heavy data that changes relatively infrequently.
+
+The central trade-off is freshness. Cached data may be slightly outdated, so every cache needs a clear invalidation strategy. Common approaches include:
+
+- **Time-based expiration (TTL):** discard entries after a set period.
+- **Event-driven invalidation:** remove or update related entries when underlying data changes.
+- **Versioned keys:** change the key namespace or version when data formats or dependencies change.
+
+Choose cache keys carefully. Keys must distinguish responses that should differ, particularly across tenants, users, permissions, languages, and feature flags. A poorly scoped key can expose one user’s data to another or return an incorrect response.
+
+Also plan for failure modes. The cache should usually be an optimization, not the only source of truth: if it is unavailable, the application should safely fall back to the original data path where feasible. Protect downstream dependencies from a “cache stampede,” where many simultaneous misses trigger the same expensive work; techniques include request coalescing, locking, jittered expiration, and serving a briefly stale value while refreshing it.
+
+Finally, measure cache hit rate, latency, eviction rate, error rate, and downstream load. These metrics show whether the cache is helping—and whether its correctness and freshness assumptions still match the system’s needs.

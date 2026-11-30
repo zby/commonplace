@@ -1,0 +1,18 @@
+# How a Request-Caching Layer Works
+
+A request-caching layer sits between your service and primary data stores, holding frequent read results in fast memory to cut latency and shield databases from redundant load.
+
+## The Read Path (Cache-Aside)
+1. **Key lookup:** Build a deterministic key from the request inputs (such as resource type, ID, and schema version).
+2. **Cache hit:** If the key exists and has not expired, return the cached payload immediately without touching the database.
+3. **Cache miss:** Query the database, store the result in the cache with a **time-to-live (TTL)**, and return the response.
+
+## Writes and Database Transaction Boundaries
+Most caching incidents start on the write path. **Never update or invalidate cache entries inside an open database transaction.** If the transaction rolls back, the cache holds phantom data; if you invalidate before commit, a concurrent reader can repopulate stale values before the new row becomes visible. Always commit the database transaction first, then invalidate (rather than overwrite) the affected keys—your TTL acts as a safety net if that invalidation fails.
+
+## Staying Safe in Production
+Treat the cache as a performance optimization, not a source of truth, and configure failure handling deliberately:
+
+- **Timeouts:** Give cache calls strict, short timeouts—a small fraction of your overall request budget. A degraded cache should fail fast rather than stalling worker threads, falling back to the database only when it can absorb the extra load.
+- **Retries:** Do not automatically retry timed-out cache calls; doing so compounds tail latency during cache hiccups. On the miss path, prevent **cache stampedes** (concurrent misses hammering the database when a hot key expires) by adding jitter to TTLs and coalescing duplicate in-flight fetches instead of retrying aggressively.
+- **Safe rollouts:** Include a version prefix in every cache key. When changing payload shapes, bump the version so overlapping deployments never deserialize incompatible data.

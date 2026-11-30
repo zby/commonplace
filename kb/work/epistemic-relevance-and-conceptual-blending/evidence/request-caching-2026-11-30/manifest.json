@@ -1,0 +1,962 @@
+[
+  {
+    "trial": "A-haiku-1",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:24.545713+00:00",
+    "end": "2026-11-30T14:58:30.730154+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-haiku-2",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:27.687821+00:00",
+    "end": "2026-11-30T14:59:33.670145+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-haiku-3",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:21.052439+00:00",
+    "end": "2026-11-30T14:59:27.687314+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-hydrogen-1",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:41.016583+00:00",
+    "end": "2026-11-30T15:00:51.613757+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-hydrogen-2",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:47.602124+00:00",
+    "end": "2026-11-30T15:00:58.900576+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-hydrogen-3",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:43.741498+00:00",
+    "end": "2026-11-30T14:59:54.989292+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-luna-1",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:51.131800+00:00",
+    "end": "2026-11-30T15:00:04.334631+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-luna-2",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:04.921097+00:00",
+    "end": "2026-11-30T14:59:16.369946+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-luna-3",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:13.831947+00:00",
+    "end": "2026-11-30T15:00:25.384402+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-neon-1",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:16.742826+00:00",
+    "end": "2026-11-30T15:00:47.601176+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-neon-2",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:35.012535+00:00",
+    "end": "2026-11-30T14:59:59.852818+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-neon-3",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:51.614588+00:00",
+    "end": "2026-11-30T15:01:19.564680+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-opus-1",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:23.693163+00:00",
+    "end": "2026-11-30T14:58:33.487947+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-opus-2",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:55.792042+00:00",
+    "end": "2026-11-30T14:59:06.238920+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-opus-3",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:33.809941+00:00",
+    "end": "2026-11-30T15:01:43.502770+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-sol-1",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:27.773800+00:00",
+    "end": "2026-11-30T14:59:42.235224+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-sol-2",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:51.280665+00:00",
+    "end": "2026-11-30T14:59:05.786895+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-sol-3",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:30.730857+00:00",
+    "end": "2026-11-30T14:58:45.043142+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-sonnet-1",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:59.853802+00:00",
+    "end": "2026-11-30T15:00:07.646894+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-sonnet-2",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:42.236250+00:00",
+    "end": "2026-11-30T14:59:51.130722+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-sonnet-3",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:15.248450+00:00",
+    "end": "2026-11-30T14:58:23.692084+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-terra-1",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:56.479614+00:00",
+    "end": "2026-11-30T15:02:12.349723+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-terra-2",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:19.565861+00:00",
+    "end": "2026-11-30T15:01:35.929931+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "A-terra-3",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:33.671245+00:00",
+    "end": "2026-11-30T14:59:49.087866+00:00",
+    "prompt_sha256": "e262e35cc4ee5004f18b4d46ec0d988e18e87430e80238b25becd1f829d30a40"
+  },
+  {
+    "trial": "B-haiku-1",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:25.385437+00:00",
+    "end": "2026-11-30T15:00:31.871839+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-haiku-2",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:24.514721+00:00",
+    "end": "2026-11-30T15:01:33.809102+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-haiku-3",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:45.044453+00:00",
+    "end": "2026-11-30T14:58:51.279901+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-hydrogen-1",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:58.901382+00:00",
+    "end": "2026-11-30T15:01:12.053138+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-hydrogen-2",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:24.835598+00:00",
+    "end": "2026-11-30T15:01:38.089674+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-hydrogen-3",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:05.272003+00:00",
+    "end": "2026-11-30T14:59:18.829178+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-luna-1",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:56.285775+00:00",
+    "end": "2026-11-30T15:02:08.690470+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-luna-2",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:22.138747+00:00",
+    "end": "2026-11-30T14:58:36.645924+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-luna-3",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:49.237521+00:00",
+    "end": "2026-11-30T15:02:04.399169+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-neon-1",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:34.650804+00:00",
+    "end": "2026-11-30T15:01:09.420963+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-neon-2",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:13.818087+00:00",
+    "end": "2026-11-30T15:00:34.649677+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-neon-3",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:38.090786+00:00",
+    "end": "2026-11-30T15:02:09.997098+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-opus-1",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:45.588035+00:00",
+    "end": "2026-11-30T15:01:56.284843+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-opus-2",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:45.895411+00:00",
+    "end": "2026-11-30T14:58:55.791299+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-opus-3",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:35.930960+00:00",
+    "end": "2026-11-30T15:01:47.581939+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-sol-1",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:20.598867+00:00",
+    "end": "2026-11-30T14:59:35.011469+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-sol-2",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:10.708109+00:00",
+    "end": "2026-11-30T15:01:24.513868+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-sol-3",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:04.335121+00:00",
+    "end": "2026-11-30T15:00:18.295126+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-sonnet-1",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:26.803645+00:00",
+    "end": "2026-11-30T14:58:35.042191+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-sonnet-2",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:31.872220+00:00",
+    "end": "2026-11-30T15:00:41.015810+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-sonnet-3",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:06.124008+00:00",
+    "end": "2026-11-30T15:00:13.817327+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-terra-1",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:32.905235+00:00",
+    "end": "2026-11-30T15:00:48.220880+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-terra-2",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:06.239727+00:00",
+    "end": "2026-11-30T14:59:21.051258+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "B-terra-3",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:01.829422+00:00",
+    "end": "2026-11-30T15:00:16.741650+00:00",
+    "prompt_sha256": "4055b1c097c1c17a382eb0453a21db476ac76c27735ba74686535bdf131c434d"
+  },
+  {
+    "trial": "C-haiku-1",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:07.233341+00:00",
+    "end": "2026-11-30T15:03:14.377686+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-haiku-2",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:04:25.493719+00:00",
+    "end": "2026-11-30T15:04:33.884588+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-haiku-3",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:28.988665+00:00",
+    "end": "2026-11-30T15:03:35.274933+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-hydrogen-1",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:14.378806+00:00",
+    "end": "2026-11-30T15:03:29.039724+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-hydrogen-2",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:35.275720+00:00",
+    "end": "2026-11-30T15:03:51.139673+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-hydrogen-3",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:51.140662+00:00",
+    "end": "2026-11-30T15:04:05.397665+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-luna-1",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:07.232385+00:00",
+    "end": "2026-11-30T15:03:19.495209+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-luna-2",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:04:05.398856+00:00",
+    "end": "2026-11-30T15:04:17.098330+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-luna-3",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:04:23.555392+00:00",
+    "end": "2026-11-30T15:04:34.953564+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-neon-1",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:33.907926+00:00",
+    "end": "2026-11-30T15:03:56.041754+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-neon-2",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:29.040733+00:00",
+    "end": "2026-11-30T15:03:54.235235+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-neon-3",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:54.734747+00:00",
+    "end": "2026-11-30T15:04:32.866596+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-opus-1",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:19.496634+00:00",
+    "end": "2026-11-30T15:03:28.988057+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-opus-2",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:24.212064+00:00",
+    "end": "2026-11-30T15:03:33.907099+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-opus-3",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:04:05.687597+00:00",
+    "end": "2026-11-30T15:04:19.395048+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-sol-1",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:07.233964+00:00",
+    "end": "2026-11-30T15:03:24.861012+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-sol-2",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:38.623823+00:00",
+    "end": "2026-11-30T15:03:54.733545+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-sol-3",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:04:08.794444+00:00",
+    "end": "2026-11-30T15:04:23.554369+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-sonnet-1",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:04:17.099591+00:00",
+    "end": "2026-11-30T15:04:25.492560+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-sonnet-2",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:56.042338+00:00",
+    "end": "2026-11-30T15:04:05.686839+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-sonnet-3",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:04:19.395814+00:00",
+    "end": "2026-11-30T15:04:27.534970+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-terra-1",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:54.236309+00:00",
+    "end": "2026-11-30T15:04:08.793021+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-terra-2",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:07.234199+00:00",
+    "end": "2026-11-30T15:03:24.210978+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "C-terra-3",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:03:24.862000+00:00",
+    "end": "2026-11-30T15:03:38.622718+00:00",
+    "prompt_sha256": "2c40968a3867bb4f37de4ee09c3034e08b432989e3ba644ef902c83213c6c1fb"
+  },
+  {
+    "trial": "base-haiku-1",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:49.089046+00:00",
+    "end": "2026-11-30T14:59:54.322872+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-haiku-2",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:43.503662+00:00",
+    "end": "2026-11-30T15:01:49.236481+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-haiku-3",
+    "reported_model": "claude-haiku-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:07.647876+00:00",
+    "end": "2026-11-30T15:00:13.831105+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-hydrogen-1",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:33.743092+00:00",
+    "end": "2026-11-30T14:59:43.740324+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-hydrogen-2",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:36.646791+00:00",
+    "end": "2026-11-30T14:58:45.895044+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-hydrogen-3",
+    "reported_model": "gemini-4-hydrogen-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:26.913815+00:00",
+    "end": "2026-11-30T15:01:45.587133+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-luna-1",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:54.324180+00:00",
+    "end": "2026-11-30T15:00:06.122977+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-luna-2",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:15.244231+00:00",
+    "end": "2026-11-30T14:58:26.802560+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-luna-3",
+    "reported_model": "gpt-6-luna",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:16.371090+00:00",
+    "end": "2026-11-30T14:59:27.772872+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-neon-1",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:43.789434+00:00",
+    "end": "2026-11-30T14:59:05.271616+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-neon-2",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:33.488994+00:00",
+    "end": "2026-11-30T14:58:58.384063+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-neon-3",
+    "reported_model": "gemini-4-neon-medium",
+    "harness": "agy",
+    "version": "1.5.20",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:48.221967+00:00",
+    "end": "2026-11-30T15:01:10.706952+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-opus-1",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:35.042803+00:00",
+    "end": "2026-11-30T14:58:43.788302+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-opus-2",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:47.582699+00:00",
+    "end": "2026-11-30T15:01:56.478786+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-opus-3",
+    "reported_model": "claude-opus-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:15.244819+00:00",
+    "end": "2026-11-30T14:58:24.544967+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-sol-1",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:18.830002+00:00",
+    "end": "2026-11-30T14:59:33.742032+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-sol-2",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:00:18.296393+00:00",
+    "end": "2026-11-30T15:00:32.904260+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-sol-3",
+    "reported_model": "gpt-6.2-sol",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:02:04.400317+00:00",
+    "end": "2026-11-30T15:02:18.059217+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-sonnet-1",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:15.247902+00:00",
+    "end": "2026-11-30T14:58:22.137318+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-sonnet-2",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:54.990095+00:00",
+    "end": "2026-11-30T15:00:01.828952+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-sonnet-3",
+    "reported_model": "claude-sonnet-5-5",
+    "harness": "claude",
+    "version": "2.1.332",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:58:58.385049+00:00",
+    "end": "2026-11-30T14:59:04.920546+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-terra-1",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T14:59:05.787828+00:00",
+    "end": "2026-11-30T14:59:20.597602+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-terra-2",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:09.422123+00:00",
+    "end": "2026-11-30T15:01:24.835013+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  },
+  {
+    "trial": "base-terra-3",
+    "reported_model": "gpt-5.6-terra",
+    "harness": "codex",
+    "version": "0.172.0",
+    "requested_effort": "medium",
+    "start": "2026-11-30T15:01:12.053990+00:00",
+    "end": "2026-11-30T15:01:26.912710+00:00",
+    "prompt_sha256": "cd11a3e68681d4cb7e05e459e05a356df3d9a8485e16d7299fefec9a6b20c8e3"
+  }
+]

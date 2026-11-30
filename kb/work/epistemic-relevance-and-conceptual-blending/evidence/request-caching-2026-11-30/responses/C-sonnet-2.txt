@@ -1,0 +1,38 @@
+# Request Caching: A Guide for New Backend Engineers
+
+A request cache stores the result of earlier work so later requests can reuse it. It cuts latency and load, but creates a second copy of data that can be wrong.
+
+## The read path (cache-aside)
+
+1. Build a **key** from everything that affects the result, such as resource ID, tenant, permissions and locale. A missing input can leak one user's data to another.
+2. On a **hit**, return the cached value.
+3. On a **miss**, read the source of truth, store the result with a **TTL** (time to live), and return it.
+
+## Freshness
+
+TTLs limit how long most stale data survives. **Invalidation** removes entries sooner, when data changes. It can fail or race with concurrent reads, so ask: "How stale can this safely be?"
+
+## Where production changes go wrong
+
+**Timeouts.** Give cache calls a much shorter timeout than the overall request budget. A slow cache should not stall every request.
+
+**Retries.** Retries multiply load: three attempts at each of three layers can become 27 calls. Retry in one layer, with limits, backoff and jitter.
+
+**Fallback.** Treating cache errors as misses can overwhelm the database. Limit concurrent fallbacks. Also guard against **stampedes**, where many requests rebuild an expired key at once, by coalescing them into one load.
+
+**Transaction boundaries.** A database transaction usually does not cover the cache. Invalidate *after* commit; otherwise another request can re-cache the old value before your change lands. Even then, a failed invalidation or an in-flight read can leave stale data. Avoid holding transactions open during cache calls.
+
+## Worked example
+
+You change a product's price. Commit to the database, then delete its cache key. If deletion fails, the old price may persist until the TTL expires. If that is unacceptable, you need a stronger design, such as durable invalidation events or versioned values, or no caching for that read.
+
+## Before shipping, answer
+
+- What happens if the cache is slow, empty or down?
+- Can the database handle the fallback load?
+- How many total attempts can one request cause?
+- When does the transaction commit, and what invalidates afterward?
+
+---
+
+*Note for you:* I weighted this toward timeouts, retries and transaction boundaries, with a worked example, given the Q3 incident priority and the cohorts' feedback that the architecture overview was too abstract. It stays vendor-neutral. For the bootcamp, you could pair it with an exercise where new hires trace the price update while the cache is failing.

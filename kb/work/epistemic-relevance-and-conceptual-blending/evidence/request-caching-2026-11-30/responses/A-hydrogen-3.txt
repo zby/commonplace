@@ -1,0 +1,15 @@
+### How a Request-Caching Layer Works
+
+A request-caching layer sits between incoming API traffic and your backend services or database. Its job is to serve repeated read requests from fast, in-memory storage instead of recomputing responses or hitting the database on every call.
+
+#### The Request Lifecycle
+1. **Cache Lookup:** When a request arrives, the service derives a deterministic cache key (typically from the endpoint, parameters, and auth context).
+2. **Cache Hit:** If a valid, unexpired entry exists, the service returns it immediately—bypassing downstream calls and database queries.
+3. **Cache Miss:** If no entry exists (or its Time-To-Live has expired), the request proceeds to the origin service or database, computes the response, writes it back to the cache with a TTL, and returns it to the caller.
+
+#### Production Safety Rules (Read Before Shipping)
+Caching changes how failures propagate. Keep these three boundaries in mind before making production changes:
+
+- **Timeouts:** Cache lookups must fail fast with tight timeouts. Never let a slow or unreachable cache block a request longer than the origin call itself; on a cache timeout, fall back to the origin (or fail gracefully) rather than stalling worker threads.
+- **Retries:** Do not blindly retry cache misses or origin timeouts behind a cache. If a slow origin triggers retries while the cache is cold, you can cause a **thundering herd** (cache stampede) that multiplies load on the database. Use request coalescing or jittered backoff, and never retry non-idempotent writes.
+- **Database Transaction Boundaries:** Never read from or write to the cache *inside* an open database transaction. Holding a transaction open while waiting on cache network I/O exhausts connection pools, and writing to the cache before a commit can leave stale data if the transaction rolls back. Always update or invalidate the cache *after* the transaction commits.

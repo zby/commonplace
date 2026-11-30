@@ -1,0 +1,13 @@
+# Request caching: a safe mental model
+
+A request-caching layer stores the result of an eligible request so a later equivalent request can reuse it instead of repeating work, such as a database read or call to another service. It can reduce latency and load, but only when the cached result is safe to reuse.
+
+A cache key defines what “equivalent” means. It may include the route, relevant query parameters, and a tenant or user identifier. If a value that changes the result is missing from the key, one caller could receive another caller’s data. Include only the inputs that affect the response, and treat authorization and tenant boundaries as part of the design.
+
+An entry also needs a lifetime and an invalidation strategy. A short lifetime limits how long data can be stale; invalidation removes entries when the underlying data changes. Neither guarantees perfect freshness, so decide whether the endpoint can tolerate stale results. Do not cache sensitive or highly user-specific responses unless the isolation and retention behavior are understood.
+
+When a request misses the cache, the application runs its normal work and may store the result. If the cache is unavailable, the system should have a deliberate fallback—often continuing to the source of truth—while protecting that source from a sudden surge of uncached requests. A cache hit must not skip required authorization, validation, or other per-request checks.
+
+Before changing caching behavior, trace the request path and identify which work is skipped on a hit. Check how keys are built, how entries expire or are invalidated, and what happens during outages or traffic spikes. Make changes narrowly and observe hit rates, latency, error rates, and load on the underlying service.
+
+Caching is separate from retry policy, timeout policy, and database transaction boundaries. Do not add retries or extend timeouts just because a cache misses or fails. Keep database transactions scoped to the database work that needs them; a cache operation does not make a database write atomic. Test the relevant failure paths and review the change with the owning team before deploying to production.

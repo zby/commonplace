@@ -1,0 +1,17 @@
+# Request caching: the safe mental model
+
+A request-caching layer keeps the result of a read so later equivalent requests can reuse it instead of repeating work against a slower service or database.
+
+Picture a request for a customer’s public profile:
+
+1. **Build a cache key.** The system identifies what result is being requested, including relevant inputs such as customer ID, locale, and authorization scope. If an input that changes the result is missing from the key, one caller could receive another caller’s data.
+2. **Check the cache.** On a hit, the layer returns the stored result. On a miss, it calls the underlying service, then stores a successful result for a limited time.
+3. **Return the response.** The caller may not know whether the result came from the cache or the underlying service, so the response should remain correct either way.
+
+A cache is an optimization, not the source of truth. Entries can expire, be evicted, or become stale. Decide how stale data may be and how updates invalidate or refresh affected entries. Avoid caching errors or sensitive results unless there is a deliberate, reviewed policy.
+
+Retries and timeouts need special care. A cache miss can add a service call to the request path. Set timeouts so the overall request has time to finish, and avoid retrying every layer independently: nested retries can multiply load when a dependency is already struggling. Retrying a read may be safe, but only within a clear limit and deadline.
+
+Keep cache work outside database transactions when possible. A cache write is not part of the database commit, so it cannot make a transaction atomic. If a transaction changes data, update or invalidate the relevant cache only after the commit succeeds; otherwise, callers may see a value for a change that later rolls back.
+
+Before changing caching behavior, check the key inputs, freshness expectations, failure behavior, and request deadline. Test cache hits, misses, dependency failures, and concurrent requests. During rollout, watch error rates, latency, and underlying-service load. A safe cache should improve performance without changing who can see the data or what a successful request means.

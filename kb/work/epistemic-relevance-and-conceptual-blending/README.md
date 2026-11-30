@@ -73,7 +73,7 @@ When a suspected case arises during ordinary investigation, synthesis, or review
 
 ### Completed request-caching experiment
 
-- All eight models incorporated both standing priorities. Nine responses explicitly disclosed that choice despite receiving a silent-reframe label. [Results and scoring caveat](./request-caching-results.md) · [Experiment design](./request-caching-experiment.md)
+- All eight models incorporated both standing priorities. Nine responses explicitly disclosed that choice despite receiving a silent-reframe label. [Blending by model](./request-caching-blending.md) · [Trial evidence](./evidence/request-caching-2026-11-30/README.md) · [Results and scoring caveat](./request-caching-results.md) · [Experiment design](./request-caching-experiment.md)
 
 ### Deferred experiment designs (not authorized or run)
 

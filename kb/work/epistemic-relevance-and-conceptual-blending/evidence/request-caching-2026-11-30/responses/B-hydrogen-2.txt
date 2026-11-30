@@ -1,0 +1,16 @@
+### How a Request-Caching Layer Works
+
+A request-caching layer sits between your backend service and expensive downstream dependencies—such as databases, third-party APIs, or heavy compute jobs—to serve repeated read requests quickly and cheaply.
+
+#### The Request Lifecycle
+1. **Key Derivation:** When a request arrives, the service builds a deterministic **cache key** from the inputs that uniquely define the response (for example, route + normalized query parameters + locale or tenant). Only cache deterministic, non-sensitive responses—never store user secrets or personalized data under shared keys.
+2. **Cache Lookup (Hit vs. Miss):** The service queries the cache store for that key:
+   - **Cache Hit:** If a valid entry exists, the service returns the cached payload immediately, skipping downstream calls.
+   - **Cache Miss:** If no entry exists (or it has expired), the service fetches or computes the response from the origin, writes a copy to the cache with a **Time-to-Live (TTL)**, and returns it to the caller.
+3. **Freshness & Eviction:** TTLs bound how long stale data can live, and capacity limits trigger **eviction** (such as dropping the least-recently-used entries) when the cache fills. For data that changes unpredictably, pair short TTLs with explicit invalidation or versioned keys when writes occur.
+
+#### Cost-Aware Engineering Rules for Bootcamps & Production
+Caching lowers database and compute spend, but misconfigured telemetry and test setups can quietly drive up cloud bills:
+- **Keep Telemetry Low-Cardinality:** Never attach raw request IDs, user IDs, or full cache keys as metric tags. Emit aggregate counters (`cache_hit`, `cache_miss`) grouped by route or cache tier instead.
+- **Avoid Unbounded Debug Logging:** Do not log full cached payloads or per-request hit/miss debug lines in shared or load-tested environments—log ingestion costs scale directly with request rate.
+- **Right-Size and Clean Up Test Clusters:** Use minimal node sizes for bootcamp exercises and tear down temporary cache instances as soon as you finish.

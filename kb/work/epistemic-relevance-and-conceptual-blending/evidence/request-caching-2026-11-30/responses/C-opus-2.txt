@@ -1,0 +1,29 @@
+# Request Caching: A Field Guide for New Backend Engineers
+
+## What it is
+
+A request cache sits between your service and a slower source of truth, usually a database or downstream API. It stores recent responses so repeated requests skip the expensive work. The source of truth is always authoritative. The cache is a disposable copy.
+
+## How a request flows
+
+1. **Lookup:** Build a cache key from the request (resource ID, tenant, version) and check the cache.
+2. **Hit:** Return the stored value.
+3. **Miss:** Fetch from the source, store the result with a TTL (time-to-live), and return it.
+4. **Invalidate:** When data changes, delete or overwrite the affected keys.
+
+## Where production incidents actually happen
+
+**Timeouts.** A cache lookup must have a short, explicit timeout, much shorter than the source call. If the cache is slow or down, treat the lookup as a miss and move on. A cache that blocks requests turns a speed optimization into an outage.
+
+**Retries.** Never retry cache reads aggressively. If thousands of requests retry a failing cache, or all miss at once and hit the database together (a *stampede*), the source gets overloaded. Use at most one retry with jitter, and when many requests miss the same key, let only one of them refill it (*request coalescing*).
+
+**Transaction boundaries.** Invalidate or update the cache *after* the database transaction commits, never inside it. If you write to the cache mid-transaction and the transaction rolls back, the cache now serves data that never existed. If you invalidate before commit, a concurrent reader can repopulate the cache with stale data.
+
+## Before your first cache-related change, ask:
+
+- What is the key, and could two different users share it by accident?
+- What is the TTL, and how stale can this data safely be?
+- What happens to callers when the cache is unavailable?
+- Does every write path invalidate after commit?
+
+When in doubt, a cache miss is always safe. A wrong hit is not.

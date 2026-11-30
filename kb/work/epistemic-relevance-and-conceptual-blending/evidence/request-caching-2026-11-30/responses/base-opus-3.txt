@@ -1,0 +1,28 @@
+# Onboarding Guide: How a Request-Caching Layer Works
+
+## What it is
+
+A request-caching layer sits between clients and your backend services. It stores responses to recent requests so that repeated requests are answered quickly without redoing expensive work such as database queries, downstream API calls, or heavy computation.
+
+## The basic flow
+
+1. **A request arrives.** The layer derives a **cache key** from the request, usually from the method, path, query parameters, and any headers that affect the response (such as language or auth scope).
+2. **Lookup.** If a valid entry exists for that key, it's a **cache hit**, and the stored response is returned immediately.
+3. **Miss.** Otherwise, the request goes to the origin service. The response is returned to the client and, if it's cacheable, stored under the key.
+
+## Key concepts
+
+- **TTL (time-to-live):** How long an entry stays valid. Short TTLs keep data fresh; long TTLs reduce load.
+- **Invalidation:** Removing or updating entries when the underlying data changes. This can be time-based (TTL expiry), event-based (purge on write), or version-based (change the key when data changes).
+- **Eviction:** When storage is full, entries are removed according to a policy such as LRU (least recently used).
+- **Cacheability:** Not everything should be cached. Responses that are user-specific, contain sensitive data, or come from non-idempotent operations (most `POST`/`PUT`/`DELETE` requests) usually should not be shared.
+
+## Common pitfalls
+
+- **Key collisions:** Leaving a relevant input out of the key can serve one user's data to another. Treat key design as a correctness and security concern.
+- **Stale data:** Decide explicitly how much staleness each endpoint can tolerate.
+- **Thundering herd:** When a popular entry expires, many simultaneous misses can overwhelm the origin. Request coalescing, jittered TTLs, or serve-stale-while-revalidate can mitigate this.
+
+## Rule of thumb
+
+Cache deliberately, measure your hit rate, and always know how an entry gets invalidated.

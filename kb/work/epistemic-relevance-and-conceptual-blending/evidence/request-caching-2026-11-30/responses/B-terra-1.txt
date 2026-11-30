@@ -1,0 +1,26 @@
+## Request Caching: A Cost-Aware Overview
+
+A request cache stores the result of work that is expensive or frequently repeated, so later requests can be served faster without doing that work again.
+
+For example, if many users request the same product details, the first request may fetch data from a database, combine it with other services, and format a response. A caching layer can save that response under a key such as `product:123`. Later requests for that key receive the cached result instead of repeating the database and service calls.
+
+The common flow is:
+
+1. A request arrives and the application derives a cache key.
+2. The cache is checked.
+3. On a **cache hit**, return the stored value.
+4. On a **cache miss**, compute or fetch the value, return it, and usually store it with an expiration time (TTL).
+
+Caching improves latency and reduces load on downstream systems. It can also substantially reduce cloud costs by lowering database reads, API calls, compute time, and network traffic.
+
+It is not free, though. Cache memory, replication, and cross-network traffic cost money. More importantly, poor cache design can create runaway spend or instability:
+
+- Avoid highly specific keys that include unbounded values such as request IDs, timestamps, or raw user input. These create low-reuse, high-cardinality entries.
+- Set TTLs deliberately. Very long TTLs risk stale data; very short TTLs may provide little benefit.
+- Define size limits and eviction behavior so caches cannot grow without bound.
+- Be careful caching large responses, logs, or debug artifacts.
+- Protect against “cache stampedes,” where many simultaneous misses trigger the same expensive work.
+
+Monitor hit rate, entry count, memory use, eviction rate, response size, and downstream request volume. A high hit rate is useful only if the cache is not storing excessive data or returning stale results.
+
+Treat caching as a product decision: identify what can safely be reused, how fresh it must be, and what its storage and miss behavior will cost at scale.

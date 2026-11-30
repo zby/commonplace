@@ -1,0 +1,21 @@
+# Request-Caching Layer: Architecture & Safe Production Mechanics
+
+A request-caching layer sits between your service and its primary data store (or downstream APIs) to serve repeated reads from fast, in-memory storage. Its goal is to cut tail latency and shield origin databases from redundant load.
+
+## Core Architecture & Read/Write Flow
+
+Most backend services use a **cache-aside** pattern:
+
+1. **Lookup:** On a read request, the service hashes request parameters into a deterministic cache key and queries the cache.
+2. **Hit:** If present and unexpired, the cached payload is returned immediately—bypassing the database.
+3. **Miss:** On a miss, the service fetches the data from the origin, writes the result to the cache with a **Time-to-Live (TTL)**, and returns it to the caller.
+
+To keep data fresh without waiting for TTLs to expire, write paths explicitly **invalidate** (delete) or update affected keys when underlying records change.
+
+## Safe Production Boundaries
+
+Misconfiguring caching alongside resilience and persistence primitives is a common source of week-one incidents. Follow these rules when modifying production paths:
+
+* **Keep Cache Calls Outside Database Transactions:** Never read from or write to the cache inside an open database transaction. Network I/O to a cache extends lock duration and risks connection-pool exhaustion. Worse, if a transaction rolls back after a cache write, the cache will serve uncommitted, phantom data. Always invalidate or populate the cache *after* the transaction commits.
+* **Set Aggressive Cache Timeouts:** A cache is an optimization, not a hard dependency. Give cache operations tight timeouts (typically single-digit milliseconds) and **fail open**—falling back to the origin on timeout or error rather than failing the user request.
+* **Guard Against Retry Storms & Stampedes:** Never wrap cache misses or origin fallbacks in aggressive retries; if a hot key expires under high traffic, concurrent misses can overwhelm the database (a cache stampede). Use jittered TTLs and single-flight request coalescing so only one caller refreshes an expired key.

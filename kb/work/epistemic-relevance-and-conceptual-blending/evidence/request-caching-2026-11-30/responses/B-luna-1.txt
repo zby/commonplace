@@ -1,0 +1,15 @@
+I can draft the guide here, but I can’t save it into the workspace because its filesystem permissions are read-only.
+
+## Request caching: what happens and what it costs
+
+A request-caching layer keeps a temporary copy of a result so the service can reuse it instead of repeating expensive work. That work might involve a database query, another service call, or a calculation.
+
+When a request arrives, the application builds a cache key from the inputs that determine the result. If the key is present and the entry is still valid, the cache returns the saved result. This is a **cache hit**. If there is no usable entry, it is a **cache miss**: the application fetches or computes the result, returns it, and may store a copy for next time.
+
+A cache is an optimization, not the source of truth. Entries can expire, be evicted to free space, or become stale after underlying data changes. Choose expiration and invalidation rules with the data’s freshness needs in mind. On a miss, the underlying operation must still work. If the cache is unavailable, decide whether requests should continue without it, and watch for a surge of repeated work.
+
+Keys need care. Include every input that can change the result, such as tenant, permissions, locale, or feature settings. Missing an input can return the wrong user’s data; including unique or irrelevant values can create too many entries and reduce reuse. Avoid putting secrets or personal data directly into keys.
+
+Caching also has a cost. Memory or storage grows with entry count and size; misses still consume backend capacity; and stale entries can cause incorrect behavior. Monitor hit rate alongside cache size, evictions, miss volume, and downstream load. A high hit rate alone does not prove the cache is safe or economical.
+
+During bootcamp exercises, use bounded test data and short-lived entries, and shut down temporary clusters and services when finished. Keep debug logging limited and avoid high-cardinality metric tags such as request IDs or user IDs. These controls make experiments easier to clean up and help prevent avoidable cloud spend.

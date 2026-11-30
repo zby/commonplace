@@ -1,0 +1,30 @@
+# How a Request-Caching Layer Works
+
+## What it is
+
+A request cache sits between clients and your backend service. It stores responses to recent requests so repeated requests can be answered without redoing the expensive work: database queries, downstream API calls, or heavy computation.
+
+## The request flow
+
+1. **Request arrives.** The cache builds a **cache key** from the parts of the request that determine the response, such as path, query parameters, and relevant headers.
+2. **Lookup.** If a valid entry exists (a **hit**), it returns immediately.
+3. **Miss.** On a miss, the request goes to the backend. The response is stored under the key and then returned.
+4. **Expiry.** Each entry has a **TTL (time-to-live)**. After it expires, the next request goes to the backend again.
+
+## Key design decisions
+
+- **Key design.** Include everything that changes the response and nothing that doesn't. If you leave out a user ID, one user can see another user's data. If you include a timestamp or request ID, every request misses.
+- **TTL choice.** Short TTLs keep data fresh. Long TTLs reduce backend load. Pick the TTL based on how stale the data can safely be.
+- **Invalidation.** When the underlying data changes, either delete the affected entries or accept staleness until the TTL expires.
+- **Eviction.** Caches have finite memory. Policies like LRU (least recently used) remove cold entries to make room.
+
+## Cost-aware habits
+
+Caching exists to save money and latency, but it can quietly cost more than it saves:
+
+- **Bound your cache size.** An unbounded cache grows until it forces bigger, pricier instances.
+- **Watch metric cardinality.** Tag hit/miss metrics by endpoint, never by cache key or user ID. Per-key tags can multiply your observability bill.
+- **Log sparingly.** Logging every hit at debug level in production generates huge log volume. Use sampling, and turn debug logging off when you're done.
+- **Tear down test caches.** After experiments, delete any cache clusters you created.
+
+**Rule of thumb:** a healthy cache shows a high hit rate, a stable memory footprint, and lower backend load. If you can't measure all three, you don't yet know whether the cache is helping.

@@ -1,0 +1,29 @@
+# Request Caching: An Onboarding Guide
+
+## What It Is
+
+A request-caching layer sits between clients and your backend services. It stores responses to recent requests so that repeated requests can be answered without redoing expensive work like database queries, computation, or calls to downstream services.
+
+## How It Works
+
+1. **Request arrives.** The cache derives a **cache key** from the request, typically the method, path, query parameters, and any headers that affect the response (such as language or auth scope).
+2. **Lookup.** If a valid entry exists for that key (a **cache hit**), the stored response is returned immediately.
+3. **Miss.** If no entry exists, or it has expired (a **cache miss**), the request is forwarded to the origin service.
+4. **Store.** The origin's response is saved under the key with a **time-to-live (TTL)**, then returned to the client.
+
+## Key Concepts
+
+- **TTL and freshness:** Every entry expires eventually. Short TTLs keep data fresh. Long TTLs reduce load. Choose based on how stale the data can safely be.
+- **Invalidation:** When underlying data changes, related entries may need to be purged explicitly rather than left to expire.
+- **Eviction:** Caches have finite memory. Policies such as least-recently-used (LRU) decide what to drop when space runs out.
+- **Cacheability:** Not everything should be cached. Write operations (POST, PUT, DELETE) and user-specific or sensitive responses usually bypass the cache or are scoped carefully.
+
+## Common Pitfalls
+
+- **Key collisions:** Omitting a relevant input from the key can serve one user's response to another. This is a correctness and security bug.
+- **Stampedes:** When a popular entry expires, many simultaneous misses can overwhelm the origin. Techniques like request coalescing or staggered expiry help.
+- **Stale reads:** Assume cached data may lag behind the source of truth, and design features accordingly.
+
+## Rule of Thumb
+
+Caching trades freshness for speed. Before caching anything, ask: *What happens if this response is wrong for N seconds?*

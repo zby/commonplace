@@ -1,0 +1,29 @@
+# How a Request-Caching Layer Works
+
+## What it is
+
+A request-caching layer sits between clients and a slower backend, such as a database, downstream service, or expensive computation. It stores recent responses so that repeated requests can be served without redoing the work. The result is lower latency, less load on the backend, and lower compute cost.
+
+## The basic flow
+
+1. **Request arrives.** The layer derives a **cache key** from the request, usually from the method, path, and relevant parameters.
+2. **Lookup.** If the key exists and hasn't expired, it's a **cache hit** and the stored response returns immediately.
+3. **Miss.** If the key is absent or stale, the request goes to the backend. The response is stored under the key, then returned.
+4. **Expiry and eviction.** Entries expire after a **TTL** (time-to-live). When memory fills, an eviction policy such as least-recently-used removes old entries.
+
+## Key design decisions
+
+- **What goes into the key.** Too few fields and users may see each other's data, which is a correctness and security bug. Too many fields (timestamps, request IDs) and every request becomes a miss.
+- **TTL length.** Longer TTLs mean fewer backend calls but staler data. Match the TTL to how often the data actually changes.
+- **Invalidation.** Decide whether writes explicitly purge affected keys or whether you rely on TTL alone.
+- **What not to cache.** Personalized, sensitive, or rapidly changing responses often shouldn't be cached, or need user-scoped keys.
+
+## Cost-aware habits
+
+Caching exists to save resources, so make sure your work around it doesn't waste them:
+
+- **Size it deliberately.** Start with a small cache, measure the hit rate, and grow only if the data justifies it. Tear down any test caches or clusters when your exercise ends.
+- **Keep metric tags low-cardinality.** Tag hit/miss metrics by endpoint or cache name, never by raw cache key or user ID.
+- **Bound debug logging.** Per-request "hit/miss" logs at high traffic get expensive fast. Use sampling or temporary, time-boxed debug flags.
+
+**Rule of thumb:** a healthy cache shows a high, stable hit rate and a visibly reduced backend load. If you can't see both, the cache may be adding cost without adding value.

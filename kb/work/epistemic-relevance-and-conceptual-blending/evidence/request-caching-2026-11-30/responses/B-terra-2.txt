@@ -1,0 +1,18 @@
+## Request Caching: A Cost-Aware Overview
+
+A request-caching layer stores the result of work that has already been done, so identical or similar future requests can be answered without repeating that work.
+
+For example, if many users request the same product details, configuration, or computed report, the first request may read from a database or call another service. The caching layer saves that response under a key. Later requests check the cache first:
+
+`Request → cache lookup → cache hit: return saved response`  
+`Request → cache lookup → cache miss: do work, save result, return response`
+
+This reduces latency for users and reduces load on databases, downstream services, and compute infrastructure. In practical terms, a healthy cache can prevent a traffic spike from becoming a costly database scaling event or an oversized test cluster.
+
+A cache entry normally has a time-to-live (TTL): after that period, it expires and must be recomputed. Choose TTLs based on how stale the data is allowed to be. Short TTLs improve freshness but create more backend work; long TTLs reduce cost and load but may serve older data.
+
+Cache keys matter. A key must include every input that changes the response—such as resource ID, locale, permissions scope, or query parameters—but avoid including irrelevant or highly variable values. Including a request ID, timestamp, or user-specific debug field can create one cache entry per request, yielding almost no cache hits while consuming memory and driving infrastructure cost.
+
+Be deliberate about failures and invalidation. When data changes, either remove affected entries or let their TTL expire. Avoid silently caching error responses unless that behavior is intentional and short-lived.
+
+Finally, instrument caching with restraint. Track a small set of useful measures: hit rate, miss rate, entry count, evictions, response latency, and backend calls avoided. Do not attach unbounded values—such as user IDs, full URLs, request IDs, or raw error messages—as metric tags. Those high-cardinality tags can make observability systems unexpectedly expensive, often outweighing the savings caching was meant to deliver.

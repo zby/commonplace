@@ -1,0 +1,27 @@
+# How a Request-Caching Layer Works
+
+A request-caching layer sits between incoming client traffic and downstream backend services or databases. Its goal is simple: serve repeated read requests from fast, temporary storage instead of recomputing results or querying primary data stores every time. This lowers latency for callers and shields downstream systems from unnecessary load.
+
+## The Request Lifecycle
+
+When a request arrives, the caching layer derives a **cache key**—typically from the request method, path, query parameters, and relevant headers (such as locale or tenant scope). It then checks whether a valid entry exists for that key:
+
+- **Cache Hit:** A fresh entry is found and returned immediately, bypassing downstream services.
+- **Cache Miss:** No valid entry exists. The request is forwarded to the origin service, and the response is stored under the cache key before being returned to the client.
+
+## Freshness and Expiration
+
+Cached data eventually goes stale. Freshness is managed in two main ways:
+
+- **Time-to-Live (TTL):** Each entry has an expiration window. Once the TTL elapses, the entry is treated as expired and refreshed on the next miss.
+- **Explicit Invalidation:** When underlying data changes, the owning service can purge or overwrite affected keys so clients do not read outdated state.
+
+## Common Pitfalls to Watch For
+
+- **Incomplete cache keys:** Omitting caller-specific attributes (like user, role, or tenant) from a key can leak private responses across users.
+- **Cache stampedes:** When a popular key expires, many concurrent misses can overwhelm the origin at once. Request coalescing (deduplicating identical in-flight fetches) and jittered TTLs help prevent this.
+- **Caching errors:** Avoid caching transient failure responses unless intentionally configured for brief load shedding.
+
+## Takeaway
+
+Treat the cache as a performance optimization, never as a source of truth. Your endpoints should always remain correct even when the cache is completely empty.

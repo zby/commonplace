@@ -1,0 +1,31 @@
+# Request Caching: A Backend Engineer's Guide
+
+## What a request-caching layer does
+
+A request-caching layer stores the results of expensive operations, such as database queries, downstream API calls, or computed responses, so that repeated requests can be served from a faster, cheaper store. Every cache lookup falls into one of two outcomes:
+
+- **Hit:** the answer is already stored and is returned directly.
+- **Miss:** the answer is not stored, so the service computes it, returns it, and usually writes it back to the cache.
+
+The core trade-off is that you pay storage and staleness risk to save compute, latency, and money.
+
+## The basic flow
+
+1. Build a **cache key** from the inputs that determine the result (for example, endpoint, user ID, and query parameters).
+2. Look up the key.
+3. On a hit, return the stored value.
+4. On a miss, compute the value, store it with a **TTL** (time to live), and return it.
+
+## Cost-aware habits
+
+Caching can cost money in its own right, so treat it like any other production resource:
+
+- **Bound every cache.** Set a maximum size and an eviction policy. An unbounded cache is a memory leak with a longer name.
+- **Always set a TTL.** Entries without expiry accumulate indefinitely.
+- **Keep keys low-cardinality where they become metric tags.** Tag metrics with the cache name or result type (`hit`/`miss`), never with the raw key or user ID. Per-user tags can multiply metric series charges quickly.
+- **Log misses sparingly.** Logging every miss at debug level in a hot path produces large volumes of data. Use counters and sampled logs instead.
+- **Track hit rate.** A low hit rate means the cache costs more than it saves.
+
+## Before you ship
+
+Confirm the TTL matches how stale the data can safely be, verify the cache has a size bound, and remove any temporary debug logging or tags you added while developing.

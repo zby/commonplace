@@ -1,0 +1,25 @@
+# How a Request-Caching Layer Works
+
+A request-caching layer sits between callers and your backend services (or databases) to store responses to previous requests. Its goal is twofold: **reduce latency** for repeat reads and **protect downstream systems** from redundant load.
+
+## The Request Lifecycle
+
+When a request arrives, the cache evaluates whether it can serve a stored response:
+
+1. **Key Construction:** The layer derives a **cache key** from the request's identity—typically the operation or path, query parameters, and any headers that change the response (such as locale, encoding, or tenant).
+2. **Cache Hit:** If a valid entry exists for that key, the cache returns it immediately without calling the origin service.
+3. **Cache Miss:** If no valid entry exists, the request is forwarded to the origin. If the response is marked cacheable, the layer stores a copy under the cache key before returning it to the caller.
+
+## Freshness and Expiration
+
+Cached data inevitably drifts from the source of truth. Layers manage freshness using:
+
+- **Time-to-Live (TTL):** Every entry expires after a configured duration.
+- **Explicit Invalidation:** Write paths actively purge or overwrite affected keys when underlying data changes.
+- **Conditional Revalidation:** Expired entries can be refreshed cheaply by asking the origin whether the resource has changed (e.g., via version tokens or timestamps) rather than recomputing the full payload.
+
+## Common Pitfalls for Backend Engineers
+
+- **Incomplete Cache Keys:** Omitting a varying attribute—especially user or tenant identity—can leak one caller's data to another. Conversely, overly granular keys fragment the cache and hurt hit rates.
+- **Cache Stampedes:** When a popular key expires, dozens of concurrent misses can hit the origin simultaneously. Mitigate this with request coalescing (allowing only one in-flight origin fetch per key) or randomized TTL jitter.
+- **Non-Durable Storage:** Caches have finite capacity and evict entries under pressure (e.g., least-recently-used). Always design services to fall back gracefully on a miss and never treat the cache as a primary store.

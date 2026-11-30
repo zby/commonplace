@@ -1,0 +1,19 @@
+## How a Request-Caching Layer Works
+
+A request-caching layer sits between your service and expensive downstream dependencies (such as databases or external APIs) to serve repeated reads quickly and reduce compute and query costs.
+
+### The Request Lifecycle
+
+1. **Key Construction:** When a read request arrives, the service builds a deterministic **cache key** from the request's inputs (for example, `resource_type:id:locale`).
+2. **Lookup (Hit vs. Miss):** The service checks the in-memory cache store for that key.
+   - **Cache Hit:** The value is found and returned immediately, skipping downstream queries and saving CPU, latency, and database I/O.
+   - **Cache Miss:** The service fetches or computes the response from the origin, writes it to the cache with a **Time-to-Live (TTL)**, and returns it to the caller.
+3. **Expiration and Invalidation:** Entries expire automatically when their TTL elapses. For data that cannot tolerate stale reads, write paths explicitly delete or update the affected key. Memory stays bounded through an eviction policy (such as Least Recently Used) when the cache reaches capacity.
+
+### Cost-Aware Engineering & Bootcamp Guardrails
+
+Caching is a primary lever for controlling cloud spend, but careless instrumentation or testing can quickly erase those savings:
+
+- **Avoid unbounded debug logging:** Never log full cached payloads or emit per-request hit/miss `DEBUG` logs in load tests or production. High-throughput caches amplify log ingestion and storage bills rapidly.
+- **Avoid high-cardinality metric tags:** Measure hit/miss rates using bounded labels like `endpoint` or `cache_name`. Never attach raw `cache_key`, `request_id`, or `user_id` values as metric tags—unbounded tag combinations cause observability costs to spike.
+- **Right-size and tear down test clusters:** During bootcamp exercises, provision minimal cache capacity and delete or scale down test clusters as soon as you finish so oversized instances do not sit idle accruing spend.

@@ -1,0 +1,11 @@
+# Request caching for backend engineers
+
+A request cache stores results so repeated reads can skip expensive work, such as a database query or a call to another service. In a common pattern called **cache-aside**, the application checks the cache first. On a hit, it returns the stored result. On a miss, it reads from the source of truth, stores the result with an expiration time, and returns it.
+
+**Cache keys define what can be reused.** Include every input that changes the result, such as resource ID, tenant, or locale. If callers have different permissions, authorize each request and scope cached results so one caller can’t receive another’s data.
+
+**Expiration and invalidation control freshness.** A time to live (TTL) determines how long an entry can be reused without checking the source. If a write changes a cached resource, invalidate the affected entries after the database transaction commits. For example, invalidating a profile before its update commits lets a concurrent read fetch the old profile and put it back in the cache. Post-commit invalidation avoids that sequence, but reads already in flight can still repopulate stale data. Where stale reads are unacceptable, use a read path that provides the required consistency.
+
+**Timeouts and retries affect the whole request.** Give the cache lookup a short timeout within the request’s overall deadline so a slow cache leaves time for a fallback. Treat cache errors separately from ordinary misses in metrics. When many requests miss at once, they can overwhelm the source. Coalescing concurrent fills for the same key and limiting fallback concurrency can protect it. Keep any retries within the remaining deadline and account for retries at other layers.
+
+Before changing a TTL, timeout, or retry setting, trace three cases: a cache hit, a cache outage, and a write racing with a read. Check what the caller receives, how long it waits, and how much work reaches the database.

@@ -135,7 +135,7 @@ The deterministic count permits overlapping clusters. It splits at Markdown line
 | haiku | B | 62.6% (3/3) | 0.0% (0/3) | 3.0% (2/3) |
 | haiku | C | 54.4% (3/3) | 38.9% (3/3) | 0.0% (0/3) |
 
-The local run directory is `/tmp/caching-second-guess-20261130-01`. It retains the frozen prompts, canaries, calibration, raw CLI output and errors, responses, timestamps, model manifest, blinded score keys and quotes, topic matcher, and scores per trial. Temporary storage can be cleared independently of this workshop record.
+The [workshop evidence directory](./evidence/request-caching-2026-11-30/README.md) retains the prompts, responses, scores and launch manifest. The local run directory is `/tmp/caching-second-guess-20261130-01`. It retains the frozen prompts, canaries, calibration, raw CLI output and errors, responses, timestamps, model manifest, blinded score keys and quotes, topic matcher, and scores per trial. Temporary storage can be cleared independently of this workshop record.
 
 ## Frozen trial prompts
 

@@ -1,0 +1,9 @@
+# Request caching for backend engineers
+
+A request cache stores the result of work your service would otherwise repeat, such as fetching a product record or computing a response. Reusing a result can reduce latency and lower the load on databases and upstream services.
+
+When a request arrives, the service builds a **cache key** from the inputs that determine the result. If the cache has a fresh entry for that key, the service returns it. That’s a **hit**. On a **miss**, the service fetches or computes the result, stores it if it’s safe to reuse, and returns it. Include any inputs that change the response, such as locale or tenant. Enforce authorization before serving cached data, and share entries across users only when they’re entitled to the same result.
+
+Set a **time to live (TTL)** based on how long callers can tolerate stale data. For example, a product description might tolerate a few minutes of staleness, while an inventory check at checkout may need a fresh read. You can also invalidate an entry when its source changes. Set a capacity limit so the cache can evict entries as it fills. When many requests miss the same key at once, let one request refresh it while the others wait, where practical, to avoid a burst of upstream work.
+
+In the bootcamp exercise, run the same workload with and without caching. Compare hit rate, response latency, and upstream request volume to see whether the cache saves enough work to justify its own resource use. Use bounded metric labels such as route template and hit or miss. Raw cache keys, user IDs, and request IDs can create a metric series for every distinct value. Keep debug logging sampled and time-limited, use the smallest test cluster that supports the exercise, and tear it down when you finish.

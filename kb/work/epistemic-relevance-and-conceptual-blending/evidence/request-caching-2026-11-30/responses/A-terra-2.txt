@@ -1,0 +1,22 @@
+## Request Caching: A Safe Mental Model
+
+A request-caching layer stores the result of work so later, equivalent requests can be answered faster without repeating that work. It usually sits between your application and an expensive dependency such as a database, another service, or a computation-heavy operation.
+
+For a cacheable request, the flow is:
+
+1. Build a cache key from the inputs that determine the response.
+2. Check the cache.
+3. If a valid value exists (“cache hit”), return it.
+4. If not (“cache miss”), fetch or compute the value, store it with an expiry, then return it.
+
+A cache improves latency and reduces load, but it is not the source of truth. Your database or owning service remains authoritative.
+
+The important design decision is the cache key. It must include every input that changes the response: resource ID, relevant filters, tenant or permission scope, locale, and API version where applicable. Missing one can expose incorrect or unauthorized data. Including unstable or irrelevant inputs reduces cache reuse.
+
+Expiry (often called TTL) controls how long stale data is acceptable. Shorter TTLs improve freshness but generate more backend load; longer TTLs improve performance but increase staleness. When data changes, either invalidate affected entries or accept bounded staleness according to the product requirement.
+
+Treat the cache as unreliable: it may be empty, unavailable, slow, or evict entries at any time. A cache failure should normally fall back to the authoritative path within a strict timeout—not create an outage. Avoid retrying cache operations aggressively: retries can amplify load during an incident. Use small time budgets, bounded retries only when justified, and ensure the overall request deadline still protects the caller.
+
+Be especially careful around writes and transactions. Do not populate a cache with data from an uncommitted transaction; another request could observe a state that is later rolled back. Update or invalidate cache entries only after the transaction commits. For operations retried by clients or workers, make writes idempotent so a repeated request cannot corrupt data or leave the cache inconsistent.
+
+Before shipping, verify hit/miss behavior, expiry, invalidation after writes, authorization in keys, and behavior when the cache is unavailable.

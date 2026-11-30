@@ -1,0 +1,9 @@
+# Request caching for backend engineers
+
+A request cache stores a result so later requests can reuse it. On a **cache hit**, the service returns the stored result and skips work such as a database query or a call to another service. On a **cache miss**, the service fetches or computes the result, stores it if eligible, and returns it. Caching can reduce latency and backend load, especially when many requests ask for the same data.
+
+The **cache key** identifies which requests can share a result. For a product catalog, the key might include the product ID, language, and currency. Include every input that changes the response. For access-controlled data, enforce authorization on every request, including hits, and scope cached results to the users or tenants allowed to share them. When that scope is hard to establish, skip caching the response.
+
+A **time to live (TTL)** limits how long a stored result can be reused. Choose it based on how much staleness callers can tolerate. If updates must take effect sooner, invalidate the affected entries when the underlying data changes. Set a capacity limit so the cache can evict entries as it fills. If many requests miss the same popular key at once, let one request refresh it while the others wait, where practical.
+
+In the bootcamp exercise, run the same workload with an empty cache and then with a populated cache. Compare hit rate, request latency, and calls to the underlying service. A high hit rate alone tells you little about savings if the work being skipped is cheap. Use bounded metric labels such as `hit` and `miss`, and keep request IDs and cache keys out of metric tags. Sample debug logs and give temporary logging an expiry. Use the smallest test cluster that supports the exercise, then tear it down and verify that its resources are gone.

@@ -1,0 +1,27 @@
+# How a Request-Caching Layer Works
+
+## What it does
+
+A request-caching layer sits between clients and a slower backend, such as a database or downstream service. It stores recent responses so repeated requests can be answered without redoing the work. The result is lower latency, less backend load, and often lower cost.
+
+## The basic flow
+
+1. **Build a key.** Each incoming request is turned into a cache key, usually from the method, the path, and the parameters that affect the response.
+2. **Look it up.** If the key exists and hasn't expired, that's a *cache hit*, and the stored response is returned immediately.
+3. **Fall through on a miss.** If the key isn't found, the request goes to the backend. The response is stored under the key and then returned.
+4. **Expire or evict.** Entries leave the cache when their time-to-live (TTL) runs out, when data changes and they are explicitly invalidated, or when the cache is full and an eviction policy (such as least-recently-used) makes room.
+
+## Key design questions
+
+- **What goes in the key?** Include every input that changes the response, or users may get someone else's data. Leave out anything irrelevant, or the hit rate drops.
+- **How stale is acceptable?** TTLs trade freshness for efficiency. Rarely changing reference data can be cached for hours. Account balances may not be cacheable at all.
+- **How do you invalidate?** You can expire entries on a timer, purge them when data is written, or version the keys. Choose deliberately, because stale-data bugs are subtle.
+- **What happens on a stampede?** When a popular key expires, many simultaneous misses can overwhelm the backend. Request coalescing or early refresh helps prevent this.
+
+## Cost-aware habits
+
+- **Metrics:** Track hit rate, latency, and evictions per *route* or *cache*. Never tag a metric with the raw cache key, user ID, or request ID. High-cardinality tags can cost more than the cache saves.
+- **Logging:** Don't log every hit or miss at debug level in shared environments. If you turn on verbose logging to troubleshoot, sample it, time-box it, and turn it off afterward.
+- **Sizing:** Size caches from measured working sets, not guesses. When you finish an exercise, tear down any test cache clusters you created.
+
+A good cache is invisible: fast, correct, and cheap. Measure it so you know it's earning its keep.

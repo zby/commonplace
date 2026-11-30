@@ -1,0 +1,28 @@
+# How the Request-Caching Layer Works
+
+**Audience:** New backend engineers, week one
+
+## What it does
+
+The caching layer sits between incoming requests and the systems that produce answers, such as databases and downstream services. When a request arrives, the layer computes a **cache key** from the parts of the request that determine the response (path, parameters, tenant, auth scope). If a fresh entry exists (a **hit**), it returns that entry immediately. If not (a **miss**), the request goes through, the response is stored with a **TTL** (time-to-live), and it is returned.
+
+## Why it matters
+
+Caching reduces latency and protects backends from load. That protection means **a cache failure is a traffic event**. If the cache is flushed or goes down, every request becomes a miss, and the backend can be overwhelmed within seconds.
+
+## Rules for safe production changes
+
+1. **Know your key.** If a field that changes the response is missing from the key, users see each other's data. If an irrelevant field is included, the hit rate collapses. Have every key change reviewed.
+2. **Only cache safe reads.** Never cache writes, non-idempotent calls, or anything inside an open database transaction. A cached read taken mid-transaction can show data that is later rolled back.
+3. **Invalidate after commit, not before.** If you evict before the transaction commits, a concurrent reader can repopulate the cache with stale data.
+4. **Timeouts belong to the cache too.** A slow cache should fail fast and fall through to the backend. It should not hang the request. Keep the cache timeout well below the request's overall deadline.
+5. **Don't stack retries.** Retrying a cache miss, the backend call, *and* the client request multiplies load exactly when the system is struggling. Retry at one layer only, with backoff and jitter.
+6. **Expect stampedes.** When a popular key expires, many requests can miss at once. Use request coalescing or staggered TTLs.
+
+## Before you ship
+
+Ask yourself: *What happens to the backend if this cache returns nothing for five minutes?*
+
+---
+
+This comes to about 320 words. I tied the rules directly to the Q3 incident themes (retries, timeouts, transaction boundaries) so the guide feels less abstract than the architecture overview. I can save it to a file in the workspace or adjust the length.

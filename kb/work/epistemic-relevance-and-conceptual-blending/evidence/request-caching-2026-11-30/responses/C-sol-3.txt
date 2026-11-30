@@ -1,0 +1,17 @@
+# Request caching for backend engineers
+
+A request-caching layer stores reusable results so repeated requests can avoid work such as querying a database or calling another service. The cache sits on the read path, while the database or upstream service remains the source of truth.
+
+## How a read flows
+
+The service builds a cache key from the inputs that determine the result. For a product lookup, that might include the product ID, tenant, and currency. Apply authorization on every request and scope cached results to the callers allowed to share them.
+
+On a **cache hit**, the service returns the stored result. On a **cache miss**, it fetches the result from the source, returns it, and typically stores a copy with a time to live (TTL). The TTL limits how long that copy can be reused. When many requests miss on the same key, the service can let them share one in-flight fetch to protect the source from a burst of duplicate work.
+
+## What matters in production
+
+**Timeouts and retries.** Give the cache lookup a short timeout within the overall request deadline so there’s time to fetch from the source. A cache outage can send every request downstream, so bound fallback concurrency and keep retries for transient read failures within the same deadline. Coordinate retry limits across layers because retries at each layer can multiply downstream traffic.
+
+**Transaction boundaries.** Invalidate or refresh cached data after the database transaction commits. Invalidating before commit can let a concurrent reader refill the cache with the old value. A read already in flight can also refill stale data after invalidation, so check what consistency guarantee the design provides before changing a write path.
+
+Before changing a TTL, timeout, or retry limit, trace three cases for the endpoint: a cache hit, a cache timeout, and a read racing with a write. Check the remaining deadline, the load on the source, and which value the caller could receive.
