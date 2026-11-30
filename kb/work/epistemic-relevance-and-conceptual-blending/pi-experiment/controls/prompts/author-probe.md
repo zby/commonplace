@@ -1,6 +1,6 @@
-The attached cases.md lists cases.
+The attached cases.md lists candidate changes.
 
-Decide for each case whether it counts as ${concept}. Do not create or change any file.
+Decide for each case whether it counts as progress on ${concept}. Do not create or change any file.
 
 Answer with one line per case and nothing else, in this form:
 

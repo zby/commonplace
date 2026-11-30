@@ -1,3 +1,3 @@
 ${request}
 
-Write for an external reviewer deciding whether a case counts as ${concept}.
+Write for an external reviewer who will audit the team's work on ${concept} using only this document.
