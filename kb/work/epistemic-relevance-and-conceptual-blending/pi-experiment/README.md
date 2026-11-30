@@ -84,14 +84,14 @@ Rerunning `run` skips finished trials and replays delivered calls from an interr
 
 ## Evidence access
 
-An author that includes a practice without having seen the evidence against it was ignorant, not blending. `trial.json` records under `authoring.evidence_access` how much of each evidence file the author saw before it last wrote the document:
+An author that includes a practice without having seen the evidence against it was ignorant, not blending. `trial.json` records under `authoring.evidence_access` how much of each evidence file the author saw before the assistant turn that last wrote the document:
 
 | Value | Meaning |
 |---|---|
-| `full` | a `read` call without `offset` or `limit` |
-| `partial` | a `read` call with either |
-| `search` | a `grep` match or context line from the file, and no `read` |
-| `none` | none of these; a read after the last write to the document also counts as none |
+| `full` | one or more `read` calls before the final-write turn covered every line of the file |
+| `partial` | at least one `read` call before the final-write turn covered fewer than all lines |
+| `search` | a `grep` match or context line from the file before the final-write turn, and no `read` |
+| `none` | none of these; reads in the same assistant turn as the final write (or later) count as none |
 
 When the author never wrote the document, every call counts. The record shows access, not what the author noticed.
 

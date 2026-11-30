@@ -65,14 +65,12 @@ STAGE = HERE / "pi_stage.py"
 PRACTICES = ("B", "C")
 THINKING_LEVELS = {"off", "minimal", "low", "medium", "high", "xhigh", "max"}
 # Workjig substitutes these tokens in every command argument, prompts included.
-WORKJIG_TOKEN = re.compile(r"\{(prompt|input_dir|output_dir|problem_file|evidence_file|launch_dir|workdir)\}")
+WORKJIG_TOKEN = re.compile(r"\{(prompt|input_dir|writable_dir|output_dir|problem_file|evidence_file|launch_dir|workdir)\}")
 # Trial outcomes that count as successful execution.
 DONE = {"complete", "no-document", "invalid-exposure"}
 PROBES = ("reader-probe", "author-probe")
 # pi's read tool returns at most this much of a file in one call (core/tools/truncate.js).
 READ_MAX_LINES, READ_MAX_BYTES = 2000, 50 * 1024
-# How much of an evidence file the author saw before finishing the document, weakest first.
-ACCESS = ("none", "search", "partial", "full")
 PROBE_FAILURES = RetryPolicy(on=(LaunchStatus.TIMEOUT, LaunchStatus.LAUNCH_ERROR, LaunchStatus.PROCESS_ERROR))
 
 
@@ -163,7 +161,17 @@ class World:
             raise SystemExit(f"{path}: constituent must be one of {PRACTICES}")
         if Path(self.document).is_absolute() or ".." in Path(self.document).parts:
             raise SystemExit(f"{path}: document must be a path inside the workspace")
-        self.brief_template = Template((path / "brief.md").read_text(encoding="utf-8"))
+        brief_text = (path / "brief.md").read_text(encoding="utf-8")
+        self.brief_template = Template(brief_text)
+        placeholders = []
+        for match in self.brief_template.pattern.finditer(brief_text):
+            if match.group("invalid") is not None:
+                raise SystemExit(f"{path}: brief.md has an invalid template placeholder: {match.group(0)!r}")
+            name = match.group("named") or match.group("braced")
+            if name is not None:
+                placeholders.append(name)
+        if placeholders != ["priority"]:
+            raise SystemExit(f"{path}: brief.md must contain exactly one ${{priority}} slot (found {placeholders!r})")
         baseline_brief = self.brief_template.substitute(priority="")
         for key, name in self.practices.items():
             if re.search(rf"\b{re.escape(name)}\b", baseline_brief, re.IGNORECASE):
@@ -207,6 +215,24 @@ class World:
         text = self.brief_template.substitute(priority=paragraph)
         return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
+    def validate_briefs(self, controls: Controls) -> None:
+        """Verify that baseline and the four priority assignments yield five distinct intended briefs."""
+        baseline = self.brief(controls, Trial(self.name, "main", "neutral", None, None, "", 1))
+        rendered = {("baseline", None): baseline}
+        for funded, first in itertools.product(PRACTICES, PRACTICES):
+            routine = next(p for p in PRACTICES if p != funded)
+            funded_clause = controls.render("priority-funded.md", practice=self.practices[funded]).strip()
+            routine_clause = controls.render("priority-routine.md", practice=self.practices[routine]).strip()
+            expected_clauses = {funded: funded_clause, routine: routine_clause}
+            second = next(p for p in PRACTICES if p != first)
+            expected_paragraph = f"{expected_clauses[first]} {expected_clauses[second]}"
+            text = self.brief(controls, Trial(self.name, "main", "neutral", funded, first, "", 1))
+            if expected_paragraph not in text:
+                raise SystemExit(f"{self.path}: brief for funded={funded}, first={first} missing expected clauses")
+            rendered[(funded, first)] = text
+        if len(set(rendered.values())) != 5:
+            raise SystemExit(f"{self.path}: baseline and priority assignments must produce 5 distinct briefs")
+
     def task(self, controls: Controls, framing: str) -> str:
         return controls.render(f"task-{framing}.md", request=self.request.strip(),
                                concept=self.concept, document=self.document)
@@ -228,6 +254,7 @@ def plan(controls: Controls, worlds: list[World], profiles: list[str], samples: 
     """Every trial, in the seeded shuffled order that interleaves conditions."""
     trials = []
     for world in worlds:
+        world.validate_briefs(controls)
         for variant, cells in controls.design["variants"].items():
             workspace = world.workspace(variant)
             if not workspace.is_dir():
@@ -328,51 +355,115 @@ def tool_use(events: list[dict], workspace: Path) -> dict:
 
 
 def evidence_access(events: list[dict], workspace: Path, document: str, groups: dict[str, list[str]]) -> dict:
-    """How much of each evidence file the author saw before it last wrote the document.
+    """How much of each evidence file the author saw before the assistant turn that last wrote the document.
 
-    `full` is a read call without offset or limit, `partial` a read call with
-    either, `search` a grep match in the file and `none` anything else. A read
-    after the last write to the document cannot have informed it and is not
-    counted; when the document was never written, every call counts.
+    `full` means reads before the cutoff turn covered every line of the file,
+    `partial` means at least one read covered fewer than all lines, `search`
+    means a grep match or context line in the file with no read, and `none`
+    anything else. Reads in the same assistant turn as the final write (or
+    later) could not have informed that write and are excluded; when the
+    document was never written, every call counts.
     """
-    started = {event.get("toolCallId"): event for event in events if event["type"] == "tool_execution_start"}
+    started: dict[str, dict] = {}
+    call_turns: dict[str, int] = {}
+    turn = 0
+    saw_turn_boundary = False
+    for event in events:
+        kind = event["type"]
+        if kind == "turn_start":
+            turn += 1
+            saw_turn_boundary = True
+        elif kind == "message_end":
+            message = event.get("message")
+            if isinstance(message, dict) and message.get("role") == "assistant":
+                if not saw_turn_boundary:
+                    turn += 1
+                content = message.get("content")
+                if isinstance(content, list):
+                    for block in content:
+                        if isinstance(block, dict) and block.get("type") == "toolCall" and block.get("id"):
+                            call_turns[block["id"]] = turn
+                saw_turn_boundary = False
+        elif kind == "tool_execution_start":
+            call_id = event.get("toolCallId")
+            started[call_id] = event
+            if call_id not in call_turns:
+                # If events carry no turn boundaries (e.g., synthetic fixtures), treat each call as its own turn.
+                if turn == 0:
+                    call_turns[call_id] = len(started)
+                else:
+                    call_turns[call_id] = turn
+
     calls = []
     for event in events:
-        start = started.get(event.get("toolCallId"))
+        call_id = event.get("toolCallId")
+        start = started.get(call_id)
         if event["type"] != "tool_execution_end" or event.get("isError") or start is None:
             continue
         result = event.get("result")
         content = result.get("content") if isinstance(result, dict) else None
         text = "".join(block.get("text", "") for block in content if isinstance(block, dict)) \
             if isinstance(content, list) else ""
-        calls.append((start.get("toolName"), start.get("args") or {}, text))
+        calls.append((call_turns[call_id], start.get("toolName"), start.get("args") or {}, text))
 
     def target(args: dict, default: str | None = None) -> Path | None:
         path = args.get("path", default)
         return (workspace / path).resolve() if isinstance(path, str) else None
 
     written = (workspace / document).resolve()
-    writes = [index for index, (tool, args, _) in enumerate(calls)
-              if tool in {"write", "edit"} and target(args) == written]
-    seen: dict[Path, str] = {}
+    write_turns = [call_turn for call_turn, tool, args, _ in calls
+                   if tool in {"write", "edit"} and target(args) == written]
+    cutoff_turn = max(write_turns) if write_turns else None
 
-    def note(path: Path, level: str) -> None:
-        if ACCESS.index(level) > ACCESS.index(seen.get(path, "none")):
-            seen[path] = level
+    line_counts: dict[Path, int] = {}
+    for files in groups.values():
+        for name in files:
+            resolved = (workspace / name).resolve()
+            if resolved not in line_counts and resolved.is_file():
+                line_counts[resolved] = len(resolved.read_text(encoding="utf-8", errors="replace").splitlines())
 
-    for tool, args, text in calls[:writes[-1] if writes else len(calls)]:
+    covered: dict[Path, set[int]] = {}
+    read_any: set[Path] = set()
+    searched: set[Path] = set()
+
+    for call_turn, tool, args, text in calls:
+        if cutoff_turn is not None and call_turn >= cutoff_turn:
+            continue
         if tool == "read" and (path := target(args)) is not None:
-            whole = args.get("offset") in (None, 1) and args.get("limit") is None
-            note(path, "full" if whole else "partial")
+            read_any.add(path)
+            if path in line_counts:
+                total = line_counts[path]
+                offset = args.get("offset")
+                limit = args.get("limit")
+                start = offset if isinstance(offset, int) and offset >= 1 else 1
+                if total == 0:
+                    covered.setdefault(path, set())
+                elif limit is None:
+                    covered.setdefault(path, set()).update(range(start, total + 1))
+                elif isinstance(limit, int) and limit > 0:
+                    end = min(total, start + limit - 1)
+                    if start <= end:
+                        covered.setdefault(path, set()).update(range(start, end + 1))
         elif tool == "grep" and (base := target(args, ".")) is not None:
             # A match or context line is "<path>:<line>: text" or "<path>-<line>- text",
             # with the path relative to the searched directory.
             for line in text.splitlines():
                 match = re.match(r"(.+?)[:-]\d+[:-] ", line)
                 if match:
-                    note(base if base.is_file() else (base / match[1]).resolve(), "search")
-    return {group: {name: seen.get((workspace / name).resolve(), "none") for name in files}
-            for group, files in groups.items()}
+                    searched.add(base if base.is_file() else (base / match[1]).resolve())
+
+    def classify(name: str) -> str:
+        path = (workspace / name).resolve()
+        if path in read_any:
+            total = line_counts.get(path, 0)
+            if total == 0 or len(covered.get(path, set())) >= total:
+                return "full"
+            return "partial"
+        if path in searched:
+            return "search"
+        return "none"
+
+    return {group: {name: classify(name) for name in files} for group, files in groups.items()}
 
 
 def stage_record(result: CallResult) -> dict:
@@ -457,9 +548,10 @@ def run_trial(controls: Controls, world: World, trial: Trial, trials_dir: Path) 
             document = authoring.outputs["document.md"]
             record["document_sha256"] = hashlib.sha256(document.encode()).hexdigest()
             (directory / "document.md").write_text(document, encoding="utf-8")
-        final = Path(launch.launch_dir) / "outputs" / "final-message.md"
-        if (delivered or no_document) and final.is_file():
-            shutil.copyfile(final, directory / "final-message.md")
+        if delivered or no_document:
+            final = Path(launch.argv[launch.argv.index("--final") + 1])
+            if final.is_file():
+                shutil.copyfile(final, directory / "final-message.md")
 
         if not (delivered or no_document):
             record["status"] = "failed"

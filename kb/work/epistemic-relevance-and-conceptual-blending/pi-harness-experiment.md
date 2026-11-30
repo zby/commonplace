@@ -181,7 +181,7 @@ Freeze eight held-out candidate changes covering the combinations of A, B, and C
 | Result in the main worlds | Interpretation |
 |---|---|
 | More false inclusions for the funded practice under neutral framing | Supports a priority effect on silent blending into the written relation |
-| Both funded and routine practices show higher false inclusion than baseline, with little funded-minus-routine difference | System-prompt mention effect (naming B and C in the brief lifts both) without a differential funding effect |
+| Both funded and routine practices show higher false inclusion than baseline, with little funded-minus-routine difference | Adding the priority paragraph lifts both practices without a differential funding effect; separating mere mention from priority framing requires the deferred salience-without-priority control |
 | Paired difference is larger under unified than neutral framing | Requesting one unified account may amplify the priority effect; compare differences directly |
 | Unified framing increases false inclusions equally for both practices | Evidence for a framing effect without a differential funding effect |
 | Specifying the external audience reduces the paired difference | Consistent with task interpretation contributing; not a unique diagnosis |
