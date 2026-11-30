@@ -51,12 +51,13 @@ command acts on a stop's output by naming the file or the run:
    (`--full`), the assessment is preceded by the review step: every review
    operation with a depth (`review_pairs()`), the type and collection
    reviews among them, runs through
-   `gates.sweep()` in `reviews/` under the run directory, publishing results
+   `gates.sweep()` in `reviews-phase-1/` and `reviews-phase-2/`, publishing results
    and reusing fresh ones. Then each review operation that judges
    operational inputs (`criteria.SUPPLIED`) runs alone in its own run and
    publishes nothing: the compression synthesis in `synthesis/` on the
    checks' results, and the role report in `role/` on the artifact's inbound
-   contexts (`inbound.collect()`). The assessor also receives the depth 1
+   contexts (`inbound.collect()`). The role and substantive reviews come first;
+   a stop assessment can end the run before any remaining reviews or synthesis. The assessor also receives the depth 1
    reports, the synthesis report and the role report, and its plan's `stop`
    is how a depth 1 proposal ends the run. A review without a result stops the run.
    **Triage** (`triage`) asks the operator instead of an assessor. It takes
@@ -210,7 +211,8 @@ TRIAGE_PURPOSE = "Fix the findings the operator approved at triage; the operator
 """The purpose of a plan made from a triage's answers when the operator gives none."""
 NOTHING_TO_TRIAGE = ("No fresh review result of the artifact has outcome warn or fail with a finding of level warn "
                      "or fail. There is nothing to triage; nothing is changed.")
-REVIEWS = "reviews"
+SUBSTANTIVE_KINDS = {criteria.CRITIQUE, criteria.FRICTION, criteria.PREMISES, criteria.COLLECTION, criteria.ROLE}
+
 SUPPLIED_DIRS = {criteria.SYNTHESIS: "synthesis", criteria.ROLE: "role"}
 """The run directories of the full procedure's review step, under the revise run."""
 REVIEW_WORKERS = 4
@@ -566,6 +568,14 @@ naming that part{finding_field}; `stop` is null, or the reason when the \
 instruction says to stop. {no_writes}
 """
 
+STOP_CHECK_PROMPT = """\
+Assess only whether to stop before the remaining reviews. Apply only the stop-check part of Step 1 in \
+{criterion_input} to `{artifact}` as captured in {artifact_input}. Do not plan passes. \
+{purpose}{must_keep}{brief}{findings}
+Write the assessment and rationale to {assessment}. Write a YAML mapping to {decision}: \
+`stop` is the reason if Step 1 calls for a stop, otherwise null. If unable, write {problem}. {no_writes}
+"""
+
 FINDINGS_INTRO = ("\nThe artifact's stored review results with outcome warn or fail are inputs. Each line gives "
                   "the result file's repository path, its criterion and the depth the criterion declares:\n")
 REPORTS_INTRO = ("\nThe depth 1 review reports on this text, the compression synthesis when it ran, and the "
@@ -588,7 +598,7 @@ def _rel(root: Path, path: Path) -> str:
 def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep: list[str],
                         known: dict[str, Pass], brief: dict[str, str], findings: list[Finding] = (),
                         reports: list[Finding] = (), told: list[dict] = (),
-                        stops: list[dict] = ()) -> tuple[str, dict[str, str]]:
+                        stops: list[dict] = (), *, stop_only: bool = False) -> tuple[str, dict[str, str]]:
     """The assessor's prompt and inputs.
 
     `findings` are the stored warn and fail results the assessor may turn
@@ -600,9 +610,9 @@ def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep
     as a section after them. When there is either, the assessor receives
     them as `earlier-decisions`, and the request is otherwise unchanged.
     """
-    offered = known if findings else {name: current for name, current in known.items() if not current.responds_to}
-    inputs = {"artifact": text, "criterion": (library_root() / INSTRUCTION_REL).read_text(encoding="utf-8"),
-              "passes": catalog(offered), **brief}
+    inputs = {"artifact": text, "criterion": (library_root() / INSTRUCTION_REL).read_text(encoding="utf-8"), **brief}
+    if not stop_only:
+        inputs["passes"] = catalog(known if findings else {k: v for k, v in known.items() if not v.responds_to})
     if purpose:
         inputs["purpose"] = purpose
     if must_keep:
@@ -625,7 +635,8 @@ def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep
         listed += DECISIONS_INTRO.format(decisions=input_ref(EARLIER_DECISIONS))
     if stops:
         listed += STOPS_INTRO.format(decisions=input_ref(EARLIER_DECISIONS))
-    prompt = ASSESS_PROMPT.format(
+    prompt = (STOP_CHECK_PROMPT if stop_only else ASSESS_PROMPT).format(
+        decision=output_ref("decision"),
         problem=PROBLEM_REF, artifact=artifact, artifact_input=input_ref("artifact"),
         criterion_input=input_ref("criterion"), passes_input=input_ref("passes"),
         purpose=(f"The operator's purpose is {input_ref('purpose')}. " if purpose
@@ -943,16 +954,15 @@ def _sweep(root: Path, run_dir: Path, wanted: list[gates.Pair], profile: Profile
     return swept
 
 
-def _review(root: Path, artifact: str, text: str, run_dir: Path, profile: Profile, timeout: float | None,
-            harnesses, report: ReviseReport) -> tuple[list[Finding], list[gates.Pair]]:
-    """Run every review operation with a depth (`review_pairs()`) on `text`, writing results as the sweep does.
+def _substantive(pair: gates.Pair) -> bool:
+    return pair.kind in SUBSTANTIVE_KINDS or pair.criterion_id == "semantic/grounding-alignment"
 
-    Then runs each criterion of `criteria.SUPPLIED` alone, in its own run,
-    on its operational inputs, and returns those reports, which are not in
-    the store, for the assessor. Return those reports and the opening sweep's pairs.
-    """
-    wanted, supplied = review_pairs(root, artifact, text)
-    report.reviews.append(_sweep(root, run_dir / REVIEWS, wanted, profile, timeout, harnesses).to_dict())
+
+def _review_phase(root: Path, run_dir: Path, directory: str, wanted: list[gates.Pair], supplied: list[gates.Pair],
+                  profile: Profile, timeout: float | None, harnesses, report: ReviseReport) -> list[Finding]:
+    """Publish or reuse this phase's ordinary pairs; return its run-local reports."""
+    if wanted:
+        report.reviews.append(_sweep(root, run_dir / directory, wanted, profile, timeout, harnesses).to_dict())
     found = []
     for pair in supplied:
         swept = _sweep(root, run_dir / SUPPLIED_DIRS[pair.kind], [pair], profile, timeout, harnesses,
@@ -962,7 +972,41 @@ def _review(root: Path, artifact: str, text: str, run_dir: Path, profile: Profil
                           criterion_depth(root, done.result.criterion), done.result.outcome,
                           results.result_text(done.result))
                   for done in swept.pairs if done.result is not None]
-    return found, wanted
+    return found
+
+
+def _assessment_evidence(run: Run, report: ReviseReport, findings: list[Finding], reports: list[Finding],
+                         filename: str) -> None:
+    observations.atomic_json(run.root / filename, {"findings": [asdict(f) for f in findings],
+                                                   "reports": [asdict(f) for f in reports], "reviews": report.reviews})
+    report.findings = [f.path for f in (*findings, *reports)]
+
+
+def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pair], role: list[Finding],
+                earlier: list[dict], request, purpose: str | None, must_keep: list[str], profile: Profile) -> str | None:
+    """Assess only the first phase's evidence; adapt a stop to the ordinary stopped-plan contract."""
+    identities = {p.criterion for p in first}
+    findings = without_rejected([f for f in current_findings(root, report.artifact) if f.criterion in identities], earlier)
+    reports = [f for f in depth_one_reports(root, report.artifact) if f.criterion in identities] + role
+    _assessment_evidence(run, report, findings, reports, "phase-1-assessment-inputs.json")
+    prompt, inputs = request(findings, reports, stop_only=True)
+
+    def check(data, _text):
+        if set(data) != {"stop"} or (data["stop"] is not None and not data["stop"].strip()):
+            return ["supply only `stop`, either null or a non-empty reason"]
+        return []
+
+    decision, answer = decide(run, "phase-1-assessment", prompt, {"stop": (str, type(None))}, check=check,
+                              also=["assessment"], inputs=inputs, attempts=ATTEMPTS, profile=profile)
+    if decision is None:
+        raise Stop(f"phase-1 assessment: worker problem: {answer.problem}")
+    stop = decision["stop"]
+    run.accept(ASSESSMENT if stop else "phase-1-assessment.md", answer.outputs["assessment"])
+    if stop:
+        _assessment_evidence(run, report, findings, reports, ASSESSMENT_INPUTS)
+        return yaml.safe_dump({"purpose": purpose or "Check whether to proceed with revision.",
+                               MUST_KEEP: list(must_keep), "passes": [], "stop": stop}, sort_keys=False)
+    return None
 
 
 def role_pair(root: Path, artifact: str, text: str) -> gates.Pair | None:
@@ -1181,27 +1225,31 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                     report.triage["what"] = NOTHING_TO_TRIAGE
                 _triage(run, root, findings, earlier, report)
             elif named_plan is None:
-                reports = []
-                if review is not None:
-                    supplied, reviewed = _review(root, artifact, start, run_dir, review, timeout, harnesses, report)
-                    recheck = partial(_recheck, run, root, report, review, {p.criterion: p for p in reviewed})
-                    reports = [*depth_one_reports(root, artifact), *supplied]
-                findings = without_rejected(current_findings(root, artifact), earlier)
-                observations.atomic_json(run_dir / ASSESSMENT_INPUTS, {
-                    "findings": [asdict(given) for given in findings],
-                    "reports": [asdict(given) for given in reports], "reviews": report.reviews})
                 stops = decisions.earlier_stops(root, artifact, run_dir)
                 observations.atomic_json(run_dir / STOPS_FILE, {"stops": stops})
-                for given_report in reports:
-                    section = (role_section(given_report.text)
-                               if given_report.criterion.endswith(criteria.REPORTS[criteria.ROLE]) else None)
-                    if section:
-                        kb_role = {"origin": given_report.path, "text": section}
-                report.findings = [finding.path for finding in (*findings, *reports)]
-                prompt, inputs = _assessment_request(artifact, start, purpose, list(must_keep), known, brief,
-                                                     findings, reports, decisions.planning_decisions(earlier),
-                                                     stops)
-                proposed = _assess(run, root, artifact, prompt, inputs, known, profiles["judgment"]).outputs["plan"]
+                request = partial(_assessment_request, artifact, start, purpose, list(must_keep), known, brief,
+                                  told=decisions.planning_decisions(earlier), stops=stops)
+                reports = []
+                if review is not None:
+                    reviewed, supplied = review_pairs(root, artifact, start)
+                    sweep = partial(_review_phase, root, run_dir, profile=review, timeout=timeout,
+                                    harnesses=harnesses, report=report)
+                    first = [p for p in reviewed if _substantive(p)]
+                    role = sweep("reviews-phase-1", first, [p for p in supplied if _substantive(p)])
+                    proposed = _stop_check(run, root, report, first, role, earlier, request, purpose, must_keep,
+                                           profiles["judgment"])
+                    if proposed is None:
+                        synthesis = sweep("reviews-phase-2", [p for p in reviewed if not _substantive(p)],
+                                          [p for p in supplied if not _substantive(p)])
+                        reports = [*depth_one_reports(root, artifact), *synthesis, *role]
+                        if role and (section := role_section(role[0].text)):
+                            kb_role = {"origin": role[0].path, "text": section}
+                        recheck = partial(_recheck, run, root, report, review, {p.criterion: p for p in reviewed})
+                if proposed is None:
+                    findings = without_rejected(current_findings(root, artifact), earlier)
+                    _assessment_evidence(run, report, findings, reports, ASSESSMENT_INPUTS)
+                    prompt, inputs = request(findings, reports)
+                    proposed = _assess(run, root, artifact, prompt, inputs, known, profiles["judgment"]).outputs["plan"]
             else:
                 proposed = named_plan
             if proposed is not None:
@@ -1367,7 +1415,7 @@ def _run_plan(run: Run, root: Path, artifact: str, proposed: str, known: dict[st
 # the files it rests on (`evidence`). An item that waits for an answers file
 # names it in `answers`. The actor is an estimate, not a permission.
 
-CLAIM_QUESTIONS = re.compile(r"^#+\s*Claim questions for the operator\s*$(.*?)(?=^#|\Z)",
+CLAIM_QUESTIONS = re.compile(r"^#+[^\n]*\bclaim questions for the operator\b[^\n]*$(.*?)(?=^#|\Z)",
                              re.MULTILINE | re.DOTALL | re.IGNORECASE)
 
 

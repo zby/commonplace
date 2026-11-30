@@ -255,15 +255,14 @@ no assessment either: it ends with one answers file per fresh `warn` or
 `fail` result, the operator decides each finding with
 [decide items](../decide-items.md), and a new run that names the decided
 files to `commonplace-revise apply` fixes the approved findings only, one entry per
-result with an approved finding. The full procedure, `--full`,
-first runs every review operation that declares a `depth` on the artifact,
-and the type and collection reviews, through the same route as `commonplace-review`. Its results go to
-the shared store, and fresh results are reused. The compression synthesis
-then runs on the compression checks' results, and the role report on the
-artifact's inbound contexts; neither publishes a result. The assessment
-receives the fresh `warn` and `fail` results, the depth 1 reports, the
-synthesis report and the role report. A review that ends without a result stops the run before the
-assessment. The full procedure does not review the edited text. Every
+result with an approved finding.
+
+The full procedure (`--full`) reviews the artifact in two phases:
+
+1. Run the applicable critique, friction, premises, grounding-alignment and collection reviews, plus the role report on inbound contexts. Apply only Step 1's stop rules to this evidence; do not plan passes yet. If the artifact needs a stop, return the reason. The run retains the ordinary stopped plan and answers file and launches no further reviews. Otherwise return `stop: null`; the rationale is kept in `artifact/phase-1-assessment.md`.
+2. Run the remaining applicable depth-declaring criteria and the type review, then the compression synthesis if there are compression results. Apply the whole of Step 1 to the fresh warn and fail findings, the depth 1 reports, the synthesis and the role report from phase 1. Plan passes on unaffected passages even when a local claim question remains, if the passes serve the purpose.
+
+Both ordinary sweeps publish to the shared store and reuse fresh results. The role report and compression synthesis stay in the run. A review that ends without a result stops the run. After edits, only the criteria whose findings were fixed are re-checked on the published or held text. Every
 invocation is a new run, named by its start time under the artifact's path;
 no run is repeated or resumed. The run ends at its first stop, where this
 procedure waits for the operator, and leaves a continuation record in its
@@ -278,7 +277,7 @@ only on the operator's stated word for that exact file; it must not infer
 approval from a request to retry. This instruction and the pass files own
 judgment; worker prompts name inputs, not additional criteria.
 
-1. Step 1 runs as one assessment ask, on the profile for `judgment`. The run
+1. Assessments use the `judgment` profile. The run
    retains `assessment.md` and `plan.yaml` under the run directory's
    `artifact/` for inspection and proceeds with the validated plan.
    `--plan FILE` supplies an explicit input or override without assessment

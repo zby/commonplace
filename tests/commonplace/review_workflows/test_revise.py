@@ -55,7 +55,9 @@ for line in frame.splitlines():
 inputs = files.get("Inputs", {})
 outputs = {**files.get("Required outputs", {}), **files.get("Optional outputs", {})}
 task = frame.removeprefix("Task:\n")
-if task.startswith("Assess one artifact"):
+if task.startswith("Assess only whether to stop"):
+    kind = "stop-check"
+elif task.startswith("Assess one artifact"):
     kind = "assess"
 elif "This operation asks before it edits" in task:
     kind = "list"
@@ -70,7 +72,7 @@ with open(os.environ["FAKE_LOG"], "a", encoding="utf-8") as log:
     log.write(f"{kind} {name} {model}\n")
 if Path(f"fail-{name}").exists():
     sys.exit(1)
-text = inputs["artifact" if kind == "assess" else "text"].read_text(encoding="utf-8")
+text = inputs["artifact" if kind in ("assess", "stop-check") else "text"].read_text(encoding="utf-8")
 with open(os.environ["FAKE_LOG"] + ".inputs", "a", encoding="utf-8") as log:
     log.write(json.dumps({"kind": kind, "pass": name,
         "inputs": {key: path.read_text(encoding="utf-8") for key, path in inputs.items()}}) + "\n")
@@ -85,7 +87,10 @@ def result(outcome, **fields):
     outputs["result"].write_text("---\n" + json.dumps(data) + "\n---\n\n# Report\n\nDone.\n", encoding="utf-8")
 
 
-if kind == "assess":
+if kind == "stop-check":
+    outputs["assessment"].write_text("# Substantive assessment\n", encoding="utf-8")
+    outputs["decision"].write_text("stop: " + ("rewrite-needed" if "EARLYSTOP" in text else "null"), encoding="utf-8")
+elif kind == "assess":
     passes = ["readability-and-flow", "place-external-systems", "opening-and-title"]
     if "PLAIN" in text:
         passes.insert(1, "plain-wording")
@@ -105,7 +110,11 @@ if kind == "assess":
         plan = "purpose: p\nmust-keep: []\npasses: []\nstop: rewrite-needed\n"
     if Path("new-proposal").exists():
         plan = plan.replace("purpose: p", "purpose: new")
-    outputs["assessment"].write_text("# Assessment\n\nRanked changes.\n", encoding="utf-8")
+    assessment = "# Assessment\n\nRanked changes.\n"
+    if "LOCALQUESTION" in text:
+        assessment += "## Stale qualifications and claim questions for the operator\n\nIs Alpha still current?\n"
+        plan = plan.replace("- pass: readability-and-flow", "- pass: readability-and-flow\n    scope: the introduction")
+    outputs["assessment"].write_text(assessment, encoding="utf-8")
     outputs["plan"].write_text(plan, encoding="utf-8")
 elif kind == "list":
     proposals = [{"quote": "Alpha body", "change": "alpha", "reason": "decorative"},
@@ -1375,6 +1384,8 @@ if frame.removeprefix("Task:\n").startswith("Review one note"):
         criterion = names[0] if output == "review.md" else output
         outcome = ("report" if "outcome: report" in frame else "warn"
                    if any(name in criterion for name in ("warned", "claim-strength")) else "pass")
+        if "EARLYSTOP" in candidate and "grounding-alignment" in criterion:
+            outcome = "warn"
         if fixed and "warned" in criterion:
             outcome = "pass"
         newline = "\r\n" if "role-in-the-kb" in criterion else "\n"
@@ -1389,6 +1400,7 @@ def review_operation(depth, gate_id=None):
 
 
 REVIEW_FILES = {
+    "kb/instructions/review-gates/semantic/grounding-alignment.md": review_operation(2, "semantic/grounding-alignment"),
     "kb/instructions/review-gates/prose/residue.md": review_operation(2, "prose/residue"),
     "kb/instructions/review-gates/prose/warned.md": review_operation(2, "prose/warned"),
     "kb/instructions/review-gates/sentence/packing.md": review_operation(5, "sentence/packing"),
@@ -1403,9 +1415,10 @@ REVIEW_FILES = {
 }
 
 
-REVIEWS = {"review residue,warned", "review packing", "review detail-overhang", "review critique-note",
-           "review composition-friction-gate", "review premise-decomposition-gate", "review note",
-           "review COLLECTION"}
+SUBSTANTIVE = {"review critique-note", "review composition-friction-gate", "review premise-decomposition-gate",
+               "review COLLECTION", "review grounding-alignment"}
+POLISH = {"review residue,warned", "review packing", "review detail-overhang", "review note"}
+STOP_CHECK = "stop-check - big"
 SYNTHESIS = "review high-impact-simplification-synthesis"
 ROLE = "review role-in-the-kb-gate"
 
@@ -1426,15 +1439,19 @@ def test_full_reviews_then_assesses_with_findings_and_depth_one_reports(reviewed
     repo = reviewed
     (repo[0] / "kb/notes/beta.md").parent.mkdir(parents=True, exist_ok=True)
     (repo[0] / "kb/notes/beta.md").write_text(NOTE.format(words="beta") + "\nBeta cites [Alpha](./alpha.md).\n")
-    original = start(repo, "PLAIN")                         # the plan ends at plain-wording
+    original = start(repo, "PLAIN LOCALQUESTION")           # the plan ends at plain-wording
     code, report, launches = revise(repo, capsys, NOTE_PATH, "--full", "--purpose", "p")
     assert code == 0 and report["mode"] == "full" and report["published"] and note_text(repo) != original
-    assert set(launches[:8]) == REVIEWS and launches[8:10] == [SYNTHESIS, ROLE]
-    assert launches[10:] == ["assess - big", ORDINARY[0], "list plain-wording small"]
+    assert set(launches[:5]) == SUBSTANTIVE and launches[5:7] == [ROLE, STOP_CHECK]
+    assert set(launches[7:11]) == POLISH
+    assert launches[11:] == [SYNTHESIS, "assess - big", ORDINARY[0], "list plain-wording small"]
+    assert artifact_file(repo, report, "phase-1-assessment.md").read_text() == "# Substantive assessment\n"
+    assert "readability-and-flow (the introduction)" in note_text(repo)
     assert not report["rechecks"] and not (repo[0] / report["run-dir"] / "rechecks").exists()
-    assert [sweep["counts"] for sweep in report["reviews"]] == [{"reviewed": 9}, {"reviewed": 1}, {"reviewed": 1}]
+    assert [sweep["counts"] for sweep in report["reviews"]] == [
+        {"reviewed": 5}, {"reviewed": 1}, {"reviewed": 5}, {"reviewed": 1}]
     store = repo[0] / "kb/workflow-state/data/current/review/results" / NOTE_PATH
-    role = repo[0] / report["reviews"][2]["run-dir"]
+    role = repo[0] / report["reviews"][1]["run-dir"]
     assert role.name == "role" and not (store / "kb/instructions/role-in-the-kb-gate.md").exists()
     [given] = role.glob("artifact/reviews/*/observation.json")
     text = observations.read_inputs(given.parent)["inputs/operational/inbound.md"].decode()
@@ -1452,13 +1469,13 @@ def test_full_reviews_then_assesses_with_findings_and_depth_one_reports(reviewed
         "three at depth 1, the synthesis and the role report"
     assert any("## Role" in text for text in reports) and "role report" in call["inputs"]["criterion"]
     assert len(report["findings"]) == 6
-    passes = [c for c in captured_inputs(repo[2]) if c["kind"] not in ("assess", "review")]
+    passes = [c for c in captured_inputs(repo[2]) if c["kind"] not in ("assess", "review", "stop-check")]
     assert passes and all(c["inputs"].get("kb-role") == "It supplies one term.\nRelied on: the term. Unused: none."
                           for c in passes), "each pass receives the role section alone"
     kinds = [row[0] for row in items_of(report)]
-    assert kinds == ["proposals", "direct-entry", "direct-entry", "stale-reviews"]
+    assert kinds == ["proposals", "direct-entry", "direct-entry", "claim-questions", "stale-reviews"]
     stale = report["continuation"]["items"][-1]
-    assert stale["after"] == ["1", "2", "3"] and stale["actor"] == "worker"
+    assert stale["after"] == ["1", "2", "3", "4"] and stale["actor"] == "worker"
     assert stale["how"]["command"] == f"commonplace-review status {NOTE_PATH} --stale"
 
 
@@ -1611,8 +1628,9 @@ def test_full_reuses_fresh_review_results(reviewed, capsys):
     _, report, launches = revise(repo, capsys, NOTE_PATH)
     assert report["mode"] == "full", "a run that names no procedure runs the default one"
     assert sorted(repo[2].read_text().splitlines()[:2]) == ["review residue", "review warned"]
-    assert set(launches[:7]) == REVIEWS - {"review residue,warned"} and launches[7:9] == [SYNTHESIS, ROLE]
-    assert report["reviews"][0]["counts"] == {"fresh": 2, "reviewed": 7}
+    assert set(launches[:5]) == SUBSTANTIVE and launches[5:7] == [ROLE, STOP_CHECK]
+    assert set(launches[7:10]) == POLISH - {"review residue,warned"} and launches[10] == SYNTHESIS
+    assert report["reviews"][2]["counts"] == {"fresh": 2, "reviewed": 3}
 
 
 def gates_run(repo, capsys, *args):
@@ -1768,8 +1786,21 @@ def test_record_takes_the_results_of_a_full_run(reviewed, capsys):
 @pytest.mark.slow
 def test_a_plan_stop_leaves_an_answers_file_that_takes_a_resolution_and_refs(reviewed, capsys):
     repo = reviewed
-    start(repo, "STOP")
-    _, report, _ = revise(repo, capsys, NOTE_PATH, "--full")
+    original = start(repo, "EARLYSTOP")
+    gates_run(repo, capsys, "--grouping", "bundle")  # A fresh polish warning must not enter the stop check.
+    code, report, launches = revise(repo, capsys, NOTE_PATH, "--full")
+    assert code == 0 and report["plan-stop"] == "rewrite-needed" and not report["published"]
+    assert set(launches[:5]) == SUBSTANTIVE and launches[5:] == [ROLE, STOP_CHECK]
+    directory = repo[0] / report["run-dir"]
+    evidence = json.loads((directory / "assessment-inputs.json").read_bytes())
+    assert [f["criterion_id"] for f in evidence["findings"]] == ["semantic/grounding-alignment"]
+    assert len(evidence["reports"]) == 4  # The three depth-one reports and role.
+    assert not (directory / "reviews-phase-2").exists() and not (directory / "synthesis").exists()
+    assert json.loads((directory / "report.json").read_bytes()) == report
+    assert json.loads((directory / "continuation.json").read_bytes())["items"] == report["continuation"]["items"]
+    assert yaml.safe_load(artifact_file(repo, report, "plan.yaml").read_text()) == report["plan"]
+    assert report["plan"]["passes"] == [] and note_text(repo) == original
+    assert artifact_file(repo, report, "assessment.md").read_text() == "# Substantive assessment\n"
     [item] = report["continuation"]["items"]
     [file] = item["answers"]
     path = repo[0] / file

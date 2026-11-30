@@ -49,6 +49,8 @@ In the full procedure, each publication or held candidate gets one re-check per 
 
 The re-check keeps its observations within the revise run. The original result remains available for comparison, and the next ordinary sweep can refresh it when stale.
 
+**Check for a substantive stop before running polish reviews.** In [eight observed full runs](../../reports/retained/revise-stops-and-decisions-2026-11-30/README.md), three stopped at the plan without an edit. A full run now assesses the substantive reviews and role report first. A stop uses the same plan, answers and continuation as a later stop. Continuing costs one extra judgment ask but does not repeat any review; the final assessor still sees both phases' evidence. A local question alone need not prevent edits elsewhere.
+
 ## Considered alternatives
 
 **Keep the full pass beside the runner.** Rejected. It duplicated the editor, the record and the stop rules, and its closing check was weak evidence (below). Keeping it would leave two answers to "how do I improve this note".

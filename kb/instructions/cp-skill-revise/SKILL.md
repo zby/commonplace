@@ -35,7 +35,7 @@ Goal: improve, triage, or rewrite a note through `commonplace-revise` while keep
 | Fix one finding or run one pass/plan | `commonplace-revise NOTE --finding RESULT` / `--pass NAME` / `--plan FILE` | edit workers (no reviews) | yes |
 | Decide fresh stored `warn`/`fail` findings first | `commonplace-revise triage NOTE` | none (local only) | no |
 | Assessor picks passes from fresh stored findings | `commonplace-revise NOTE --quick` | assessor + edit workers (no reviews) | yes |
-| Review, assess, and apply simplification passes | `commonplace-revise NOTE --full` (current bare default; name `--full` when required) | reviews (all depth-declaring criteria + `type`, `collection`, `compression-synthesis`, `role`) + assessor + edit workers + targeted re-checks with the review profile | yes |
+| Review, assess, and apply simplification passes | `commonplace-revise NOTE --full` (current bare default; name `--full` when required) | substantive reviews and role report → stop assessment; only if continuing: remaining reviews and synthesis → full assessment, edits and targeted re-checks | yes |
 | Rebuild unsettled claims or synthesis from sources | `commonplace-revise rewrite NOTE --commission FILE` | writer + candidate review | no (always holds candidate) |
 | Trial one edit operation without writing the note | `commonplace-revise try OPERATION NOTE` | edit worker (no reviews) | no |
 | List operator and automatic decisions | `commonplace-revise decisions [--note NOTE] [--class NAME]` | none (local only) | no |
