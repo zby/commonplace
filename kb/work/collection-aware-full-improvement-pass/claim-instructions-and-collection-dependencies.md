@@ -50,6 +50,8 @@ The earlier [split-and-rehome critique](../agent-note-improvement/case-01-llm-ge
 
 ## Splitting is a conditional optimization
 
+Consider an [architecture decision record](../../reference/types/adr.md). A reviewer can dispute the stated cost or the reason for rejecting an alternative without splitting either assertion from the decision: a maintainer asking “Why did we choose this?” needs them together. If the same record also adopts an unrelated publication policy, a maintainer could reverse that policy without reopening the first decision. That independent change is a reason for a separate record; the number of disputable assertions is not.
+
 Splitting usually improves an atomic theory note when a branch has an independent claim because it gives that claim:
 
 - its own retrieval and citation handle;
