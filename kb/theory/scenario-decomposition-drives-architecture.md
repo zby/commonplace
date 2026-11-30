@@ -61,7 +61,7 @@ The decomposition reveals a layered structure that matches the [instruction spec
 
 ## Recognizing an exception and finding help are different steps
 
-Suppose a procedure tells the agent to choose a template by document type, but two templates fit the request. Seeing both matches can be enough to recognize the exception. What happens next is a different question: can the agent find the rule for choosing between them? Since [a fresh session cannot rely on an earlier lookup](./agent-statelessness-makes-routing-architectural-not-learned.md), test the scenario without supplying the location of that rule.
+Suppose a procedure tells the agent to choose a template by document type, but two templates fit the request. Seeing both matches can be enough to recognize the exception. What happens next is a different question: can the agent find the rule for choosing between them? Since [a fresh session cannot rely on an earlier lookup](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md#what-goes-wrong-without-this-awareness), test the scenario without supplying the location of that rule.
 
 If the agent chooses the first match without noticing the second, clarify when the procedure applies. If it notices the conflict but cannot resolve it, improve the route to the deciding rule. A better link addresses the second failure, not necessarily the first.
 

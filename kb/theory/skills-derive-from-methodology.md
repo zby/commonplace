@@ -60,7 +60,7 @@ This connects to the [loading frequency hierarchy](./instruction-specificity-sho
 
 ### Test whether the fallback is usable
 
-Give an agent a case the skill does not cover, without telling it which source to open. Can it recognize the mismatch and find the relevant reasoning before acting? [A fresh session cannot rely on remembering an earlier lookup](./agent-statelessness-makes-routing-architectural-not-learned.md), but a link or a subject search may be enough. If the reader misses the exception, clarify the step’s limits; if it notices the exception but cannot find the source, improve the route.
+Give an agent a case the skill does not cover, without telling it which source to open. Can it recognize the mismatch and find the relevant reasoning before acting? [A fresh session cannot rely on remembering an earlier lookup](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md#what-goes-wrong-without-this-awareness), but a link or a subject search may be enough. If the reader misses the exception, clarify the step’s limits; if it notices the exception but cannot find the source, improve the route.
 
 ## Caveats
 

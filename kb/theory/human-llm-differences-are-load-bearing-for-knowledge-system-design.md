@@ -48,7 +48,7 @@ The separation does not eliminate the tension. A methodology note might be loade
 
 ## What goes wrong without this awareness
 
-**Assuming experience carries over.** A colleague may remember where they found a rule yesterday. By contrast, [a fresh session cannot rely on an earlier lookup](./agent-statelessness-makes-routing-architectural-not-learned.md) unless the system kept and uses something from it. Check whether the rule can be found from the task itself before relying on familiarity.
+**Assuming experience carries over.** A colleague may remember where they found a rule yesterday. By contrast, a fresh session cannot rely on an earlier lookup unless the system kept and uses something from it. Check whether the rule can be found from the task itself before relying on familiarity.
 
 **Naive mechanism-ism:** Treating the agent as "just a text processor" and ignoring human knowledge management traditions is equally wrong. Many human conventions *do* transfer — just not because the mechanisms are the same. [Model-resolved indirection adds interpretation work to LLM execution](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md), while indirection can burden humans through cognitive load. Both cases can favor resolving stable bindings before consumption, but for different reasons. The right approach evaluates each convention's specific arguments for transfer.
 

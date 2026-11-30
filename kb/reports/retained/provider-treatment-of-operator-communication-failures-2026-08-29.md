@@ -213,7 +213,7 @@ stable technical vocabulary.
 This also reflects a human-agent asymmetry already described by
 [minimum viable vocabulary](../../theory/minimum-viable-vocabulary-is-the-naming-set-that-most-reduces.md)
 and
-[agent statelessness](../../theory/agent-statelessness-makes-routing-architectural-not-learned.md).
+[human-LLM differences in session familiarity](../../theory/human-llm-differences-are-load-bearing-for-knowledge-system-design.md#what-goes-wrong-without-this-awareness).
 Humans retain useful project terms across sessions. Agents normally need those
 definitions loaded again. A durable vocabulary can lower the human's repeated
 reading cost while still requiring deliberate routing for each new agent

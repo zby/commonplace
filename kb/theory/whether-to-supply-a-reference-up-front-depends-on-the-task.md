@@ -18,6 +18,6 @@ Consider two tasks involving the same release checklist and the same linked poli
 
 ## Reasoning
 
-The link identifies *which* policy is relevant to approval, not *whether* the current task involves approval. A [selection rule needs a signal that distinguishes the cases](./rule-based-context-selection-needs-a-pre-existing-signal.md): starting a release review supplies one; merely opening the checklist does not. Nor does [starting a fresh session](./agent-statelessness-makes-routing-architectural-not-learned.md) settle the choice. A fresh agent can follow a link, and a rule read earlier in the same task may still be visible.
+The link identifies *which* policy is relevant to approval, not *whether* the current task involves approval. A [selection rule needs a signal that distinguishes the cases](./rule-based-context-selection-needs-a-pre-existing-signal.md): starting a release review supplies one; merely opening the checklist does not. Nor does starting a fresh session settle the choice. A fresh agent can follow a link, and a rule read earlier in the same task may still be visible.
 
 To test a proposed trigger, compare showing the rule with offering the same link alone. Include tasks where the rule changes the answer and tasks where it does not. Check whether the agent makes the right decision, how many lookups it needs, and how much irrelevant text it receives. Fewer lookups alone is not success if every reader gets a policy they do not need.
