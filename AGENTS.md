@@ -175,6 +175,8 @@ Read the target `COLLECTION.md` before writing or connecting, and its type
 spec before writing.
 For ambiguous content placement, read [content routing](./kb/reference/content-routing.md).
 
+Route new claim-bearing KB notes through `cp-skill-write`, optionally running [Orient before writing](./kb/instructions/orient-before-writing.md) first and passing the report to the forked writer.
+
 | Path | Contribution |
 |---|---|
 | `kb/notes/` | Finished replies, examples and comparisons for a recognizable occasion |

@@ -39,7 +39,7 @@ Target: `$ARGUMENTS` — one artifact path or artifact name. If none provided, a
 
 ## Discovery — per destination
 
-Connect is the skill that pays the cost of active search. The write skill is bounded to a targeted duplicate check + already-loaded context + user-named targets; connect runs the full prospecting procedure on every local destination collection the source's `COLLECTION.md` permits.
+`cp-skill-write` orients qualifying claims before drafting and checks for near-duplicates when a new write skips orientation. Connect handles post-write graph placement and runs the full prospecting procedure on every local destination collection the source's `COLLECTION.md` permits.
 
 Active depth: **standard** (quick: index-only single pass; deep: full discovery, multiple passes, synthesis detection).
 

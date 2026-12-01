@@ -1,6 +1,6 @@
 ---
 name: cp-skill-write
-description: Write one KB document whose intended contribution is already determined, under its collection and type contracts; validate it and hand broader graph discovery to cp-skill-connect.
+description: Write or edit one KB document whose intended contribution is already determined, orienting qualifying claims before drafting; validate it and hand post-write graph discovery to cp-skill-connect.
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Write, Grep, Glob, Bash, Skill
@@ -13,15 +13,15 @@ argument-hint: "[path | collection | type] [topic or claim/purpose] — a docume
 
 **Target: $ARGUMENTS**
 
-**Intent.** Produce a document that is aligned with this KB's doctrine: the standing rules in the root `AGENTS.md`, the target collection's `COLLECTION.md`, the document's type spec, and the Universal Mechanics below. Together they fix what the document may contribute, its quality bar, structure, vocabulary, and links. When done, the document is saved at its resolved path, meets those rules, has its source-dependent claims grounded, and passes `commonplace-validate`. This skill authors only: link discovery beyond a duplicate guard belongs to `cp-skill-connect`, source records to `cp-skill-ingest`, and verification to a human. The step order binds where it protects the target: the source guard (Step 7) finishes before the first write (Step 8). Wording, and structure within the type contract, are the writer's choice.
+**Intent.** Produce a document that is aligned with this KB's doctrine: the standing rules in the root `AGENTS.md`, the target collection's `COLLECTION.md`, the document's type spec, and the Universal Mechanics below. Together they fix what the document may contribute, its quality bar, structure, vocabulary, and links. When done, the document is saved at its resolved path, meets those rules, has its source-dependent claims grounded, and passes `commonplace-validate`. This skill orients qualifying claims before drafting. Post-write graph placement belongs to `cp-skill-connect`, source records to `cp-skill-ingest`, and verification to a human. The step order binds where it protects the target: the source guard (Step 7) finishes before the first write (Step 8). Wording, and structure within the type contract, are the writer's choice.
 
 All documents in the KB live in a **collection**: a directory under `kb/` with a local `COLLECTION.md`, such as `kb/theory/`, `kb/reference/`, or `kb/instructions/`. Each collection that accepts writes has a `COLLECTION.md` with its purpose, intended contribution, quality goal, and linking conventions.
 
 Documents with frontmatter carry a `type:` that names a type-spec doc. The value is the spec's path under a KB root, with `.md`. A global type, defined in the Commonplace library's `types/` directory, is named by its path under the library root, for example `type: types/note.md`. A collection-local type is named by its path under the KB root, starting with its collection, for example `type: reference/types/adr.md`. Bare names and values starting with `./`, `../`, or `kb/` are invalid. Files with no frontmatter are implicit `text`. The library's global types are at `../../types/`, resolved from this skill's real location.
 
-### Step 1 - Parse Arguments
+### Step 1 - Parse Arguments & Route Mode
 
-**Edit mode**: first argument is a path to an existing `.md` file. Read it, infer collection from the path, and read its `type:` path from frontmatter. If it has frontmatter but no `type:`, stop and fix that structural problem before editing. If it has no frontmatter, treat it as implicit `text`. Open the type-spec doc named by `type:` before making structural edits. If it declares `brief:`, read the sibling brief it names; Step 4 uses it. A target whose own type is `types/write-brief.md` is a brief: edit it like any document, and do not look for a brief of a brief.
+**Edit mode**: first argument is a path to an existing `.md` file. Read it, infer collection from the path, and read its `type:` path from frontmatter. If it has frontmatter but no `type:`, stop and fix that structural problem before editing. If it has no frontmatter, treat it as implicit `text`. Open the type-spec doc named by `type:` before making structural edits.
 
 **New-write mode**: everything else. Extract collection, type, and topic from the arguments. Default an unspecified type to `types/note.md`. Use the collection supplied by the caller or selected by the project's authored routing for this contribution; in this KB, theoretical notes go to `theory`, while scaffold projects commonly use `notes`. If routing does not select one collection, ask. If the requested type is an instruction and no collection is explicit, use collection `instructions`.
 
@@ -32,6 +32,10 @@ For new writes, resolve the target collection to a directory under `kb/` with a 
 - If no type was supplied, use `types/note.md`.
 
 This lookup identifies the contract; it does not authorize the type for the target collection. Do not add collection-specific eligibility logic or a `kb/work/` branch. `commonplace-validate` owns that decision. An explicit request for `text` means frontmatter-free Markdown, not a `type:` pointer.
+
+Load the shared contracts (Steps 2–3), then follow Path A for a new document or Path B for an edit.
+
+## Shared contracts
 
 ### Step 2 - Load Collection Conventions
 
@@ -46,6 +50,27 @@ Read the selected type-spec doc. Its frontmatter must include `type: types/type-
 Do not fall back from a missing type path to `note`.
 
 For `text`, write raw markdown with no frontmatter only when the user explicitly wants unstructured capture. Otherwise use `note`.
+
+## Path A — New document
+
+1. Resolve the intended contribution (Step 4) and identify the target directory or caller-supplied path. Finalize the default filename from the candidate's title in Step 6.
+2. Orient qualifying new claims using Step 5 — new substantive claims in claim-bearing collections (such as `theory`, `reference`, or a project's `notes` collection). Skip orientation for unstructured `text`, `types/write-brief.md`, and trivial index or stub captures. A completed orientation covering the target collection also serves as the near-duplicate guard. When orientation is skipped, run a targeted `rg` for the new document's distinctive title terms in the target collection (e.g. `rg -i "key term" kb/<collection>/ --glob "*.md"`). Keep this check to distinctive terms; do not enumerate the whole collection. If a near-duplicate already exists, prefer editing it and ask before switching the commission.
+3. Draft the candidate (Step 6), then guard named source dependencies, save, and validate (Steps 7–9).
+
+## Path B — Edit existing document
+
+1. If the incumbent declares `brief:`, read the sibling brief it names. A target whose own type is `types/write-brief.md` is a brief: edit it like any document, and do not look for a brief of a brief.
+2. Resolve the intended change against the incumbent and any declared brief (Step 4). Run one backlinks lookup on the target path, with no body search beyond that query, so edits don't orphan dependents.
+3. Skip orientation for local or claim-preserving edits. Use Step 5 when the edit introduces a new substantive claim or materially shifts its scope or key attributions.
+4. Draft the candidate (Step 6). Preserve existing frontmatter and links during edits unless the requested change requires changing them.
+
+   For a substantive edit, remove `user-verified` from the candidate. Verification
+   attests to the prior substantive contents and must be granted again explicitly
+   by a human. Preserve it only when the user has explicitly authorized a
+   mechanical trivial-change workflow.
+5. Apply the source guard to the delta, then save and validate (Steps 7–9).
+
+## Shared writing steps
 
 ### Step 4 - Resolve The Intended Contribution
 
@@ -66,39 +91,23 @@ Remembered intent may complete a bare request, but it is not meaning contained i
 
 When those inputs already determine the choices, proceed without a formal brief. If several materially different contributions still fit, treat that as a specification gap rather than something a stronger model should guess: ask one focused question, or use an exploratory workshop when determining the contribution is itself the work. When the contribution is determined but its claims still need substantial grounding or synthesis, stop and explain why the ordinary path is insufficient. Offer the [multistage writing procedure](../cp-skill-write-multistage/SKILL.md) and follow it only after explicit confirmation.
 
-### Step 5 - Search Before Writing
+**External-literature boundary.** Pre-write search in Step 5 is intra-KB only. Do not search the external literature for missing prior art and do not infer novelty from the absence of a named source. If the user explicitly asks whether a document duplicates, restates, or is subsumed by external literature, or asks for a literature disposition of the document on that basis, follow the [multistage writing procedure](../cp-skill-write-multistage/SKILL.md) with the same target and request. That explicit request supplies the confirmation required above; do not ask the user to authorize the handoff again. The multistage skill loads the specialised literature-disposition procedure.
 
-Write does not run active discovery — that is `cp-skill-connect`'s job. Write authors one document and adds only links supplied by the user or already loaded for this write, plus a cheap duplicate guard:
+### Step 5 - Orient Before Writing
 
-1. **Near-duplicate check.** Search the target collection for the new document's distinctive title terms with `rg` (e.g. `rg -i "key term" kb/theory/ --glob "*.md"`). This is a targeted term search — do **not** enumerate the whole collection; a complete listing costs linear context and is the wrong tool for a single document's duplicate check. If a near-duplicate already exists, prefer editing it to creating a second document.
-2. **Context already loaded.** Consider relevant documents loaded for this write, including sources and ingests, as link candidates.
-3. **User-named targets.** Link targets the user mentions in the prompt.
+1. **Reuse a matching report.** Check loaded context, including input from the calling session, for a completed orientation report covering the current claim, scope, and key attributions. For a new document, verify that it scanned the target collection. Rerun orientation when the claim, scope, or key attributions materially shift, including when drafting introduces a key attribution absent from the handoff.
+2. **Prepare the handoff.** After settling the commission, assemble the four-part input specified in [Orient before writing](../orient-before-writing.md): (a) governing question or target claim, (b) scope and explicit exclusions, (c) key premises and proposed attributions (sketch the thesis in three to five bullets first when that helps expose its premises and attributions), and (d) kind of move. Omit raw source prose and keyword lists. Supply the invoking workspace, target collection, and incumbent path (for edits) as routing information.
+3. **Run orientation if needed.** Invoke [Orient before writing](../orient-before-writing.md) in a fresh read-only worker when the harness supports delegation at this depth. A calling session may instead resolve the commission (including any incumbent and brief), run orientation first, and pass the handoff and report into this forked writer. If nested delegation is unavailable or a worker launch fails, fall back to running the reporter's claim-title scan and concept search directly in your own context. If orientation still cannot complete, report the gap and stop before saving.
+4. **Apply the findings.** Check each consequential match's status and authority (for example, an accepted ADR versus a competing live proposal). Open one or two matched notes when the quoted passages leave bearing or authority unclear. Incorporate authoritative constraints that narrow or qualify the claim within the settled commission. If an authoritative match directly contradicts the user's stated claim or already covers the commissioned contribution, stop and ask the operator before amending the commission or switching to an edit.
+5. **Keep the report transient.** Keep raw reports in working context. Never store orientation quotes or search traces in `<stem>.brief.md`. Promote only operator-agreed, lasting boundary rulings into `## Must keep` or `## Must exclude`, under Step 4's write-brief rules.
 
-In edit mode, also run a backlinks lookup on the target document — one query, no body search — so edits don't orphan dependents.
-
-This guard is intra-KB only. Do not search the external literature for missing
-prior art and do not infer novelty from the absence of a named source. If the
-user explicitly asks whether a document duplicates, restates, or is subsumed
-by external literature, or asks for a literature disposition of the document on that basis,
-follow the [multistage writing procedure](../cp-skill-write-multistage/SKILL.md) with the same target and request. That
-explicit request supplies the confirmation required by Step 4; do not ask the
-user to authorize the handoff again. The multistage skill loads the specialised
-literature-disposition procedure.
-
-All other discovery — collection-wide description scans, cross-destination prospecting, body search, tag traversal, link-following, reverse-edge reasoning — belongs to `cp-skill-connect`.
+Use orientation matches, relevant documents already loaded for the write (including sources and ingests), and user-named targets as link candidates. Cite constraining notes where the source document's `COLLECTION.md` authorizes the destination and an appropriate label. Leave broader post-write graph placement to `cp-skill-connect`.
 
 ### Step 6 - Draft The Candidate
 
 Follow the type-spec doc and collection conventions. Derive a lowercase-hyphenated filename from `# Title` unless editing an existing file. For typed documents, write the type as its spec's path under a KB root, such as `types/note.md` or `reference/types/adr.md`.
 
 Set traits only when clearly warranted. The available traits and their meanings are defined in the target type's spec (e.g. the traits table in [the note type](../../types/note.md)) — take the vocabulary from there, not from a remembered list.
-
-Preserve existing frontmatter and links during edits unless the requested change requires changing them.
-
-For a substantive edit, remove `user-verified` from the candidate. Verification
-attests to the prior substantive contents and must be granted again explicitly
-by a human. Preserve it only when the user has explicitly authorized a
-mechanical trivial-change workflow.
 
 Draft the complete candidate in working context without creating or changing
 the target file. The source-dependency guard in Step 7 must finish before the
@@ -171,7 +180,7 @@ commonplace-validate path/to/file.md
 
 Fix structural failures before stopping.
 
-Then suggest `cp-skill-connect` as the next step, for the graph discovery that Step 5 leaves to it. The suggestion is required.
+Then suggest `cp-skill-connect` as the next step, for the post-write graph discovery that Step 5 leaves to it. The suggestion is required.
 
 ## Universal Mechanics
 
