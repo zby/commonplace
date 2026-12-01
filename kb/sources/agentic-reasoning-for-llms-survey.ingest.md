@@ -34,6 +34,15 @@ The problem is important: agent research is split across planning, tool use, mem
 > updates, and to generalize such learning across a long sequence of episodes and tasks.
 > --- `kb/sources/.snapshots/agentic-reasoning-for-llms-survey.md` @ `sha256:27e89a8ac0125eba1cdb1d3aded91d20a76018617eb6a355639aaf866230a85f` — section 8.2, Long-horizon Agentic Reasoning from Extended Interaction
 
+> Self-Evolving Agents: The Meta-Learning Loop. While foundational agents optimize reasoning z within an episode, self-evolving agents optimize the agent system itself across episodes k = 1, . . . , K. Let Sk denote the evolvable system state (e.g., explicit memories, tool libraries, or code). A generic meta-update rule is Sk+1 ← U (Sk , τk , Fk ), (5) where Fk represents environmental feedback (rewards, execution errors) and Sk represents the evolvable state.
+> --- `kb/sources/.snapshots/agentic-reasoning-for-llms-survey.md:589-598` @ `sha256:27e89a8ac0125eba1cdb1d3aded91d20a76018617eb6a355639aaf866230a85f` — section 2.2, Self-Evolving Agents: The Meta-Learning Loop
+
+> Storage Topology and Memory Governance. Systems employ different topologies to balance scalability, privacy, and coherence, each reflecting different assumptions about trust and coordination. SEDM (SelfEvolving Distributed Memory) [426] tackles memory management by turning memory into an active, self-optimizing component through verifiable write admission (via reproducible replay) and utility-based consolidation. This centralized approach with verification gates ensures that only factual or useful information enters the repository and performs cross-domain knowledge diffusion to enable transfer across heterogeneous tasks. In contrast, when privacy and organizational boundaries matter, Collaborative Memory [427] distinguishes private versus shared memory fragments using bipartite graph policies. Every entry carries immutable provenance (source agent, accessed resources, timestamp), enabling compliance auditing and safe cross-agent knowledge transfer in federated systems.
+> --- `kb/sources/.snapshots/agentic-reasoning-for-llms-survey.md:2373-2382` @ `sha256:27e89a8ac0125eba1cdb1d3aded91d20a76018617eb6a355639aaf866230a85f` — section 5.3.2, Multi-agent Memory Management for Evolution
+
+> A central open problem is to develop governance frameworks that jointly address model-level alignment, agent-level policies, and ecosystem-level interactions under realistic deployment conditions.
+> --- `kb/sources/.snapshots/agentic-reasoning-for-llms-survey.md:3871-3874` @ `sha256:27e89a8ac0125eba1cdb1d3aded91d20a76018617eb6a355639aaf866230a85f` — section 8.6, Governance of Agentic Reasoning
+
 ## Connections Found
 
 The survey plays two roles in this KB. It is an outside ML-community reference frame for our learning-outside-weights notes. It is also a second data point for the claim that ML adaptation surveys classify updates by optimization locus and leave governance of individual updates out of their general frameworks.

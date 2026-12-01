@@ -23,7 +23,32 @@ The paper surveys adaptation in agentic AI under a four-paradigm taxonomy: A1 ad
 
 ## Quotes
 
-No source quotes have been retained yet.
+> This survey studies these developments under a single notion of adaptation: improving an agent, its tools, or their interaction after pretraining. We organize the field with a four-paradigm framework spanning agent adaptation and tool adaptation. On the agent side, A1 (tool-execution-signaled) and A2 (agent-output-signaled) improve the agent itself through supervised fine-tuning, preference optimization, and reinforcement learning with verifiable rewards. On the tool side, T1 (agent-agnostic) provides reusable pre-trained modules any agent can call, while T2 (agent-supervised) uses the agent’s outputs to train memory systems, skill libraries, or lightweight subagents.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:44-55` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Abstract
+
+> Agent: the foundation models serving as orchestration and reasoning modules; Tool: callable components other than the agent model that operate independently, e.g., APIs, ML models, subagents, or memory.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:67-70` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Figure 1 caption
+
+> T2: Agent-Supervised Tool Adaptation (§3.2.4, §5.2): The agent remains fixed while its tools are adapted using signals derived from the agent’s outputs. This paradigm includes reward-driven retriever tuning, adaptive rerankers, search subagents, and memory-update modules trained to better support the frozen agent.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:144-149` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Section 1, Introduction
+
+> We adopt the convention that the dominant form of memory adaptation determines the paradigm label. For most external, non-parametric memory systems discussed in this survey, the T2 label applies: the frozen agent’s outputs supervise the evolution of the memory module. We flag boundary cases explicitly in §5 to avoid flattening the important architectural differences among memory forms.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:1392-1398` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Section 3.2, Memory and the Adaptation Paradigms
+
+> Together, these surveys establish that agentic memory is not a single mechanism but a design space with multiple axes: storage modality (parametric vs. explicit vs. latent), temporal scope (transient, session-level, persistent), content type (factual, experiential, working), abstraction level (cases, strategies, skills), and update policy (append-only, reflective, RL-optimized).
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:3316-3323` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Section 5.2, Memory and skills
+
+> Xu and Yan [177] complement this procedural-memory view with a systems perspective: they emphasize progressive context loading, the role of SKILL.md and MCP as interface standards, and the security/governance problems that arise once skills become executable, shareable artifacts rather than passive memories.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:3334-3339` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Section 5.2, Memory and skills
+
+> The central methodological gap in current agentic evaluation is that many of the most consequential phenomena in agentic adaptation (abrupt phase transitions, reward-likelihood divergence, tool-use drift, and reward-hacking episodes) are dynamical in nature and invisible to any single-point measurement. Endpoint-equivalent methods can diverge sharply in stability, data requirements, and safety trajectories, as illustrated in the subsections below and in §7.5. The choice of signal type (§7.2) also shapes the observable dynamics: verifiable execution metrics (A1/T1) produce dense, per-step feedback that yields smooth learning curves, while holistic utility metrics (A2/T2) produce sparse, per-episode signals that can mask intermediate instabilities. We organize dynamics-aware evaluation along three axes: efficiency, generalization, and stability.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:4885-4898` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Section 7.3, Dynamics-aware evaluation
+
+> A rigorous approach to bridging this gap is counterfactual evaluation: systematically varying one component (e.g., replacing the adapted tool with a baseline) while holding others fixed, to isolate marginal contributions. Counterfactual evaluation is already standard in T2 evaluations: s3 reports the frozen generator’s accuracy with and without the adapted searcher [28], and QAgent [162] shows how switching from self-evaluation to frozen-generator evaluation corrects reward hacking.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:5391-5399` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Section 7.5.2, Counterfactual evaluation
+
+> This survey organized agentic AI adaptation around a single question: when the system underperforms, should we change the agent, the tool, or both—and what signal should drive that change? The resulting four-paradigm framework (A1/A2/T1/T2) structures a rapidly growing literature along two axes—locus of optimization (agent vs. tool) and signal source (execution-grounded vs. output-evaluated)—and grounds the abstract taxonomy in three concrete mechanisms: post-training, memory, and skills.
+> --- `kb/sources/.snapshots/adaptation-of-agentic-ai-survey-post-training-memory-skills.md:6306-6314` @ `sha256:93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85` — Section 10, Conclusion
 
 ## Connections Found
 

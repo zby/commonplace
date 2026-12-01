@@ -34,7 +34,7 @@ This tag gathers what agents retain across sessions and how that retention becom
 
 ## External Checks
 
-- [The adaptation survey corroborates memory requirements but misses artifact governance](../theory/agent-memory-requirements/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md) — compares external agentic-adaptation taxonomy against the memory requirements map
+- [Adaptation taxonomies by optimization locus omit artifact governance](../theory/agent-memory-requirements/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md) — compares external agentic-adaptation taxonomy against the memory requirements map
 - [Memory management policy is learnable but oracle-dependent](../theory/memory-management-policy-is-learnable-but-oracle-dependent.md) — AgeMem shows memory policy can be learned when task-completion oracles exist
 - [Three-space agent memory echoes Tulving's taxonomy but the analogy may be decorative](../theory/three-space-agent-memory-echoes-tulvings-taxonomy-but-the-analogy.md) — tests whether knowledge, self, and operational memory earn separate lifecycle treatment
 
