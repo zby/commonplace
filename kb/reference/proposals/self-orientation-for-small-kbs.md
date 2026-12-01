@@ -54,4 +54,5 @@ Counting files and reading descriptions uses existing tools. Adoption changes on
 Relevant Notes:
 
 - [Delegated pre-write orientation](./delegated-pre-write-orientation.md) — extends: adds the small-KB branch to the delegated design
+- [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) — compares-with: governs whether orientation runs at all (skipping claim-preserving edits and reusing an in-context report) before this threshold decides who scans
 - [Write](../../instructions/cp-skill-write/SKILL.md) — procedure: the skill whose orientation step would gain the branch
