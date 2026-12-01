@@ -13,7 +13,7 @@ The system should not count "memory written" as learning. It should evaluate whe
 
 - Direct retrieval: can the system answer the question that motivated storage?
 - Navigability: can an agent or human follow links and provenance to understand why an answer is trustworthy?
-- Contract fitness: does the artifact satisfy the quality goal for its intended form and authority path?
+- Contract fitness: does the artifact satisfy the quality goal for its intended form and authority path (which agent or human consumes it, and with what force, such as a binding rule or an advisory reminder)?
 - Activation: does relevant policy fire before the action where it matters?
 - Behavioral uptake: does the fired memory change the downstream plan, tool use, or artifact in the intended direction?
 - Context efficiency: does the memory earn the tokens, latency, and attention it consumes?
@@ -24,9 +24,9 @@ The system should not count "memory written" as learning. It should evaluate whe
 - Lifecycle health: are stale, duplicate, low-value, sensitive, or superseded memories retired or demoted?
 - Promotion economics: do durable artifacts get reused enough to justify their maintenance burden?
 
-These dimensions are separable. QA-style retrieval tests can pass while activation fails. A cue can fire while behavior remains unchanged. A note can be accurate but too hard to find. A policy can become harmful after the domain changes.
+These dimensions are separable. QA-style retrieval tests can pass while activation fails. A cue can fire while behavior remains unchanged. In causal-intervention tests of self-evolving agents, [Large Language Model Agents Are Not Always Faithful Self-Evolvers](../../sources/llm-agents-are-not-always-faithful-self-evolvers.ingest.md) found that perturbing condensed experience barely changed behavior while perturbing raw trajectories changed it substantially, so a stored memory can be present in context yet inert. A note can be accurate but too hard to find. A policy can become harmful after the domain changes.
 
-[Memento-Skills](../../sources/memento-skills-let-agents-design-agents.ingest.md) demonstrates the useful measurement split: it reports route hits and downstream judged success separately, so a better retrieval policy is not mistaken for the final task effect. It does not run a memory-perturbation test, however, so the selected skill's causal uptake remains unmeasured. Effects-based evaluation therefore needs a stack of tests across discovery, activation, uptake, and outcome rather than one aggregate “memory works” score.
+[Memento-Skills](../../sources/memento-skills-let-agents-design-agents.ingest.md), an arXiv preprint and agent system that keeps its LLM frozen while a trained router selects executable skills for each task and the agent revises those skills from experience, demonstrates the useful measurement split: it reports route hits and downstream judged success separately, so a better retrieval policy is not mistaken for the final task effect. The Read-Write ablation disables skill updates. It tests the value of updating the library, not whether the content of a selected skill caused a particular action. Effects-based evaluation therefore needs a stack of tests across discovery, activation, uptake, and outcome rather than one aggregate “memory works” score.
 
 ## Methods
 
@@ -49,6 +49,6 @@ These dimensions are separable. QA-style retrieval tests can pass while activati
 
 Relevant Notes:
 
-- [Large Language Model Agents are not Always Faithful Self-Evolvers](https://arxiv.org/html/2601.22436v3) - evidence: shows why written memory must be evaluated for behavioral influence rather than assumed effective
-- [Memento-Skills](../../sources/memento-skills-let-agents-design-agents.ingest.md) - evidence: reports routing and downstream outcomes separately, while leaving causal uptake as an additional evaluation layer
-- [Designing a Memory System for LLM-Based Agents](../designing-agent-memory-systems.md) - derives evaluation as the closure condition for all memory requirements
+- [Large Language Model Agents Are Not Always Faithful Self-Evolvers](../../sources/llm-agents-are-not-always-faithful-self-evolvers.ingest.md) — evidenced-by: qualifies the claim with a case where stored condensed memory was present but barely changed behavior under perturbation, so presence and uptake must be measured separately
+- [Memento-Skills](../../sources/memento-skills-let-agents-design-agents.ingest.md) — evidenced-by: illustrates and bounds the measurement split; it reports routing and downstream outcomes separately, while leaving causal uptake as an additional evaluation layer
+- [Designing a Memory System for LLM-Based Agents](../designing-agent-memory-systems.md) — extends: the design synthesis motivates evaluating memory by its effects on future tasks; this note identifies what to measure

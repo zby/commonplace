@@ -16,7 +16,7 @@ Direct creation is not blank-page writing. The memory system should help the age
 - Instructions, skills, checklists, and runbooks for repeated work patterns.
 - Indexes and link maintenance for navigation and context discovery.
 - Tests, validators, scripts, plugins, and runtime extensions for deterministic learned behavior.
-- Governed learned artifacts embedded in work surfaces when that surface is the authoritative destination.
+- Governed learned artifacts embedded in work surfaces (the files, trackers and configuration that ongoing work already reads and writes), held to a creation contract and review like other memory, when that surface is the authoritative destination.
 - Routing cues, type-specific templates, quality requirements, validators, preview checks, and conversion helpers loaded before writing.
 
 ## Failure Modes
@@ -25,14 +25,14 @@ Direct memory fails when it becomes generic capture rather than a role-specific 
 
 ## Evaluation Questions
 
-- Did the system preserve context, provenance, caveats, and intended use while the agent still held that understanding?
-- Did it route the material into the right representational form and authority path?
-- Did validation or review catch malformed or low-quality memory before promotion?
+- Did the system preserve context, provenance, caveats, and intended use while that material was still in the agent's context?
+- Did it route the material into the right [representational form](../definitions/representational-form.md) (how the content is encoded and consumed: natural-language, symbolic or distributed-parametric) and authority path (which consumer applies it, through which channel and with what force; see [behavioral authority](../definitions/behavioral-authority.md))?
+- Did validation or review catch malformed or low-quality memory before promotion, the step that moves a candidate artifact into authoritative memory?
 - Can a future agent find and apply the artifact without replaying the original session?
 
 ---
 
 Relevant Notes:
 
-- [Designing a Memory System for LLM-Based Agents](../designing-agent-memory-systems.md) - derives this requirement from contextual competence and artifact governance
-- [Axes of artifact analysis](../axes-of-artifact-analysis.md) - grounds the representational-form and behavioral-authority distinction
+- [Designing a Memory System for LLM-Based Agents](../designing-agent-memory-systems.md) — grounds: this requirement is worked out from its contextual competence and artifact governance argument
+- [Axes of artifact analysis](../axes-of-artifact-analysis.md) — grounds: supplies the representational-form and behavioral-authority distinction this note routes memory by

@@ -22,7 +22,7 @@ Import is not copying. It is a condensing step (directed context compression) an
 
 ## Related Systems
 
-[sift-kg](../../agent-memory-systems/reviews/sift-kg.md) is a partial fulfillment of this import need in a document-to-graph setting. It turns document folders into a derived knowledge graph with discovered schemas, materialized pipeline stages, confidence scores, provenance, and human-gated merge or relation review. The implementation shows what import requires beyond "upload documents": schema choice, source preservation, deduplication, review state, and derived artifacts that can be regenerated.
+[sift-kg](../../agent-memory-systems/reviews/sift-kg.md) partly fulfills this import need in a document-to-graph setting. It turns document folders into a derived knowledge graph. Its pipeline uses discovered or authored schemas, writes a file output for each stage, assigns confidence scores, and records source-document provenance. Its merge and flagged-relation decisions are reviewable and have confidence-based auto-approval defaults. In this one implementation, import involves more than "upload documents": it involves schema choice, source provenance, deduplication, review state, and derived artifacts that can be regenerated. The source documents themselves stay outside the graph. sift-kg records references and evidence rather than preserving copies.
 
 ## Evaluation Questions
 
