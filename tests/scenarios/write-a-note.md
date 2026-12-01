@@ -1,48 +1,70 @@
 ---
-description: Framework loads for writing a KB note, with a separate cost for optional link discovery
+description: Cost of writing a new claim-bearing note with pre-write orientation
 type: scenario
 frequency: common
 ---
 
-# Write a note
+# Write a new note
 
-The user asks the agent to capture an insight as a KB note. The orchestrator routes the request; `cp-skill-write` drafts and validates the note, then suggests `cp-skill-connect`. Count Forks 1 and 2 for writing alone. Include Fork 3 only if connect is invoked; it produces a candidate-link report, not an edit to the note.
+The user commissions a new substantive theory note. The default path assumes the claim is settled and fresh orientation is needed. The writer commissions a read-only reporter before drafting and uses its findings when deciding whether to proceed.
 
 ## Forks
 
 ### Fork 1 — orchestrator (main session)
+
 | load | kind | source | hops |
 |---|---|---|---|
-| routing table + active vocabulary | overhead | `AGENTS.md` | 0 |
-| the insight to capture | content | variable | 0 |
+| routing and active vocabulary | overhead | `AGENTS.md` | 0 |
+| user’s request | content | already in session | 0 |
 
-Notes: AGENTS.md is always loaded in the main session (0 hops, bytes still count). The orchestrator picks the target collection from the routing table, then invokes `cp-skill-write`. The insight is already in the prompting session.
+### Fork 2 — cp-skill-write (writer)
 
-### Fork 2 — cp-skill-write (context: fork)
 | load | kind | source | hops |
 |---|---|---|---|
-| drafting procedure | overhead | `kb/instructions/cp-skill-write/SKILL.md` | 0 |
-| collection conventions + outbound-linking rules | overhead | `kb/notes/COLLECTION.md` | 1 |
-| type-spec (artifact shape) | overhead | `kb/types/note.md` | 1 |
-| near-duplicate check (key-term search) | overhead | `rg` over `kb/notes/` | 1 |
-| the insight + any user-named sources | content | variable | 0-2 |
-| targeted validation | overhead | `commonplace-validate` run | 1 |
+| writing procedure | overhead | `kb/instructions/cp-skill-write/SKILL.md` | 0 |
+| target collection contract | overhead | `kb/theory/COLLECTION.md` in the checkout example | 1 |
+| note type | overhead | `kb/types/note.md` | 1 |
+| request and named sources | content | request in context, source reads as needed | 0-2 |
+| orientation report, when used | overhead | returned or supplied report text | 0 |
+| matched passages reopened to resolve ambiguity | content | variable | 0-2 |
+| validation after saving | overhead | `commonplace-validate` output | 1 |
 
-Notes: the writer searches for near duplicates rather than scanning a whole collection. Cross-collection link discovery is separate. Use the evaluator’s `agents_per_fork` setting to match whether the harness supplies root instructions to each fork.
+Charge conditional rows only when they apply. An injected report costs its text length at zero read hops. Charge the reporter procedure in the writer too if the writer opens it to prepare the handoff.
 
-### Fork 3 — cp-skill-connect (optional follow-up)
+### Fork 3 — orientation reporter (fresh search only)
+
+| load | kind | source | hops |
+|---|---|---|---|
+| settled claim, scope, premises and kind of change | content | writer’s handoff, injected | 0 |
+| reporter procedure | overhead | `kb/instructions/orient-before-writing.md` | 1 |
+| all claim titles in the target collection | overhead | title listing from the procedure’s first `rg` command, run against `kb/theory/` | 1 |
+| concept searches and candidate path lookups | overhead | scoped `rg` results and relevant tag heads | 1-3 |
+| passages and authority of candidate notes | content | variable, use the bodies actually opened | 1-3 |
+
+Measure the title listing’s output bytes. Repeat the listing for each additional collection implicated by the search. Count extra reads if output needs batching. The ranges illustrate a bounded search. Use actual reads when evaluating a trace.
+
+### Fork 4 — cp-skill-connect (optional follow-up)
+
 | load | kind | source | hops |
 |---|---|---|---|
 | connection procedure | overhead | `kb/instructions/cp-skill-connect/SKILL.md` | 0 |
-| source-collection linking rules | overhead | `kb/notes/COLLECTION.md` | 1 |
+| source-collection linking rules | overhead | `kb/theory/COLLECTION.md` | 1 |
 | curated heads + scoped `rg` description listings per authorized destination | overhead | destination `README.md` / tag indexes + `rg` listings | 5 |
-| the just-written note | content | variable | 1 |
+| the saved note | content | variable | 1 |
 | candidate notes (body search, tag traversal, reverse-edge) | content | variable | 2-5 |
 
-Notes: if connect runs, it reads the source contract and uses its search guidance to prospect permitted local destinations. The number of destination reads depends on that contract; the table illustrates five.
+If connect runs, it reads the source contract and uses its search guidance to prospect permitted local destinations. The number of destination reads depends on that contract; the table illustrates five.
 
 ## Variants
 
-**Write only:** report total overhead and the heaviest fork using Forks 1–2. **Write followed by connect:** report both measures using Forks 1–3. Do not include the optional fork in the write-only total or feasibility check.
+**Fresh orientation.** Count Forks 1–3 for the write. The title scan and concept search also check whether another note already covers the contribution.
 
-**Installed project:** measure the target project’s `AGENTS.md` and collection contract. Read global type specs and canonical skill bodies from the installed library identified by `.commonplace/library.md`, not from copies under the project’s `kb/`. For a collection-local type, use its spec under the project’s `kb/<collection>/types/`. If the task needs deeper methodology, count the additional library reads in the fork that makes them.
+**Caller-supplied orientation.** Reuse a report covering the settled claim, scope and key attributions that scanned the target collection. Include its bytes in the writer’s context. Count its production once if the caller commissioned it during this write. A report already available at the start adds no new search.
+
+**Exempt captures.** For unstructured text, a write brief, or a trivial index or stub, omit the reporter and report loads. Charge the writer one targeted title-term search in the collection and use the applicable type contract.
+
+**Self-orientation.** When the writer performs the fresh search itself, move the reporter’s procedure, searches and candidate reads into Fork 2. Omit the separate handoff and returned report. This changes which context must fit the search.
+
+Use the evaluator’s `agents_per_fork` setting for root instructions. Report gross overhead across the active forks and the heaviest single fork’s net load. Add Fork 4 only when post-write link discovery runs.
+
+In an installed project, use its root instructions and target collection contract. Resolve the writer skill, reporter procedure and global type spec through `.commonplace/library.md`. Scan the project’s target collection.
