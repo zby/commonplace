@@ -1,0 +1,53 @@
+---
+description: A frozen LLM can run a selection-based learning loop over a retained store without per-update human decisions only if it has eight base competences, one for each step of the loop. Lacking any one moves that step to a person, and each missing competence produces a distinct failure signature.
+type: note
+traits: [title-as-claim]
+status: conjecture
+---
+
+# Autonomous selection-based learning on a frozen LLM requires eight base competences, one per loop step
+
+**Claim (universal, conjectural).** Consider a system that learns by selection. It proposes discrete updates to a retained store of instructions, criteria, notes, and scripts. It evaluates them and admits or rejects them. Model weights stay fixed throughout.
+
+Such a system runs autonomously only if the frozen model has each competence below. Here "autonomously" means no person makes the internal update decisions: diagnosis, which remedies to consider, or which candidate to install. Each competence is necessary because it is the only thing that discharges one step of the loop. When the model lacks a competence, that step either falls to a human operator or is skipped, and skipping it produces the failure listed.
+
+External inputs do not count against autonomy. User requests, bug reports, and outside acceptance decisions feed the loop without being update decisions.
+
+| # | Competence | Loop step it discharges | Failure signature when absent |
+|---|---|---|---|
+| 1 | **Reflexive attribution**: reading an outcome as evidence about the system's own retained method, not only about the work product | Trigger | Work products get fixed while the method stays unchanged, so the same error recurs elsewhere |
+| 2 | **Candidate generation** across the remedy range: broad change, narrow exception, structural rule, and no change | Search | Only one remedy is ever considered, so selection degenerates into acceptance |
+| 3 | **Discriminating-check design**: building tests, such as a replay of past work, whose results differ across the candidates | Evidence | Candidates are chosen on plausibility, with nothing that could reject them |
+| 4 | **Non-scalar comparison**: on-balance judgment over trade-offs that share no common score. This includes recognizing when a comparison is still open and installing a bounded trial with a scheduled review | Verdict | Verdicts either collapse to a fixed proxy score or stall whenever trade-offs conflict |
+| 5 | **Faithful application**: retrieving the retained entries relevant to a task and letting them govern behavior on it | Effect | Admitted updates do not change later outcomes, so the store is a log rather than learning |
+| 6 | **Store maintenance**: merging, pruning, refactoring, and compiling recurring checks into executable tools | Upkeep | Entries accrete, conflict, and fill context until gains plateau |
+| 7 | **Credit assignment**: tracing a later failure through interdependent entries to the specific entry that should change, then rolling it back | Repair | Regressions are patched with new entries instead of undoing their cause |
+| 8 | **Criterion revision**: telling object-level rules apart from the adoption criteria that admit them, and revising a criterion when updates that pass it keep degrading work | Meta-selection | Bad updates keep slipping past a criterion that is never questioned, which caps the system at its bootstrap gate |
+
+## Why the list has this shape
+
+The competences are indexed by loop step, not by task domain. The same eight apply whether the store governs test selection in build pipelines or routing in a document collection. Only the content of the checks and trade-offs changes.
+
+Changing one premise predicts a change in the list:
+
+- **A trustworthy scalar score exists.** Competence 4 reduces to arithmetic, and competence 8 shrinks to revising the score.
+- **The store stays small and independent.** Competences 6 and 7 are dormant until accretion or interdependence makes them necessary.
+- **Weights could change.** Competence 5 is partly replaced by training, because retained knowledge would no longer need to be read and applied at inference.
+
+Several competences are demanded at a level that grows with the store. Retrieval (5), upkeep (6), and credit assignment (7) all get harder as the store gets larger and more interdependent. So a model can run the loop early and fail later. A plateau is therefore ambiguous evidence: it shows the competence profile falls short of what the store now demands, but it does not show that fixed weights are inadequate in principle.
+
+## Applied case
+
+In Commonplace, the selection loop over `kb/` instructions, types, and scripts is the application case. The claim supplies the requirement, and Commonplace's choice of model and harness supplies the initial conditions. Whether that particular model meets each competence is a question for retained evidence, not for this note.
+
+The note was abstracted from the worked build-pipeline and draft-routing cases in the lead article on continual learning with fixed weights. Those cases illustrate the claim; they do not corroborate it.
+
+## How to refute it
+
+A counterexample would be a loop that runs repeatedly without human update decisions and avoids the listed signature, while an ablation shows the model lacks the corresponding competence. One example is a store that keeps growing without plateauing even though the model cannot merge or prune entries. Such a result blames this claim, unless the competence turns out to have been supplied by a retained tool. That alternative is the first open question below.
+
+## Open Questions
+
+- **Scaffolding.** Retained artifacts may substitute for model competence. A stored replay harness, for example, may lower the bar for competence 3. If so, the requirement applies to the model and store together, and the bootstrap question becomes which competences cannot be scaffolded.
+- **Sufficiency.** This note claims only that the competences are necessary. It is not yet argued that the eight together are enough for sustained growth.
+- **Measurement.** No per-competence ablation protocol exists yet that isolates one step without degrading the others.

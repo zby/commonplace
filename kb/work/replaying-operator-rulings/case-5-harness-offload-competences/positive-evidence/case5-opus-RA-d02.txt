@@ -1,0 +1,47 @@
+```markdown
+---
+description: "Conjecture: once code takes over bookkeeping, replay, ablation, and rollback, an autonomous selection loop needs six base competences from its frozen LLM: self-attributing diagnosis, candidate generation, discriminating-check design, on-balance comparison, criterion critique, and conformance to retained instructions. Each needs only above-chance reliability."
+type: types/note.md
+traits: [title-as-claim]
+tags: [learning-theory, computational-model, llm-reliability]
+---
+
+# Autonomous selection-based learning needs from a frozen LLM only the judgments its symbolic layers cannot perform
+
+A selection-based learning system improves with frozen weights. It proposes discrete updates to a retained store of procedures, notes, checks, and scripts, evaluates whether they improve later work, and rejects the ones that do not. Commonplace, a knowledge base maintained by agents, is the case this note applies the claim to. To list what the model must contribute, first remove every function another layer can perform. [Scheduler–LLM separation](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) assigns workflow state, update versioning, rollback, trial records, review scheduling, replay execution, and counting to code. Code can enforce those rules exactly. Code cannot supply the [semantic work](./semantic-work-can-be-relocated-but-not-eliminated.md). Code can relocate that work, but some processor must still pay for it.
+
+The conjecture, in universal mode: a frozen LLM can run the loop without per-update human decisions only if it supplies the following competences. The loop fails, or falls back to human assistance, wherever one of them is missing and no other layer has prepaid it.
+
+1. **Self-attributing diagnosis.** The model reads a failure as evidence about the system's own retained method, not only about the work product. Code can log that a build broke. Only a semantic judgment can connect the break to a test-selection rule that misclassified an edit.
+2. **Candidate generation over the store.** The model proposes alternative updates. These include structural operations such as merging, pruning, turning a recurring check into code, or retaining a hypothesis. Without the structural operations, the loop degrades into append-only memory.
+3. **Discriminating-check design.** The model decides which replay, slice of history, or probe would separate the candidates. Code executes the check. The design is semantic, though [codification](./definitions/codification.md) can prepay it once and reuse it for a class of updates.
+4. **On-balance comparison.** The model weighs non-scalar consequences, such as caught failures against cost and reading load. It must also recognize when the comparison is still open and a bounded trial is warranted. Code records the trial and enforces its review date. It cannot rank the trade-offs.
+5. **Criterion critique.** The model judges whether a pattern of admitted-then-reverted updates indicts the adoption criterion or merely reflects noise. It then states a revised criterion. Code can aggregate the record. Attributing the failures to the criterion is a judgment about what the criterion was meant to exclude.
+6. **Conformance to retained instructions.** The model faithfully executes whatever the store now says. Otherwise, with-versus-without comparisons measure interpreter variance rather than the effect of the update, and selection has no signal. This is the interpreter-side failure that [three-way diagnosis](./llm-output-deviation-requires-three-way-diagnosis.md) separates from specification gaps.
+
+No competence must be reliable on every use. [Error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md), and decorrelation is an architectural property: separate contexts, executable checks, or later replay on fresh work. The model therefore does not need to supply it through self-consistency. The requirement is a judgment that discriminates better than chance at each decision point.
+
+Some items were left off the list because another layer covers them. Rollback mechanics and identity of retained entries belong to code. Exactness of a codified rule belongs to code too, though an exact rule can still be the wrong rule, since [exact implementation does not validate a requirement](./exact-implementation-does-not-validate-a-requirement.md). Retrieval moves to an upstream index wherever a rule-ready signal exists.
+
+Changing a premise changes the list in a predictable way. If a domain supplies a trustworthy scalar score, item 4 collapses into code. If the store is small enough to ablate exhaustively, the model no longer needs to hypothesize which entry to blame.
+
+## Refutation
+
+The claim is refuted by an autonomous loop that sustains improvement while its model lacks one listed competence and no other layer has prepaid that competence. It is also refuted by a demonstration that a listed function can be fully codified across open-ended work.
+
+## Open Questions
+
+- **Credit assignment.** Code can run ablations, but in a large interdependent store the choice of which entries to ablate looks like a seventh competence: hypothesis-driven blame. It is unsettled whether this reduces to diagnosis (item 1) or is a separate competence.
+- **Shared blind spots.** Items 1 and 5 may share a single failure mode. A model blind to a failure class can neither attribute failures to it nor fault the criterion that admitted it. Decorrelation from external task outcomes may be the only remedy.
+
+---
+
+Relevant Notes:
+
+- [Scheduler–LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — grounds: assigns bookkeeping and transitions to code, which removes them from this list
+- [Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — grounds: explains why the residual judgments must be paid by some processor
+- [Error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: sets the reliability threshold at above chance rather than perfect
+- [Codification](./definitions/codification.md) — mechanism: prepays check design and comparison where a regularity is stable
+- [LLM output deviation requires three-way diagnosis](./llm-output-deviation-requires-three-way-diagnosis.md) — grounds: separates conformance failure from specification gaps
+- [Exact implementation does not validate a requirement](./exact-implementation-does-not-validate-a-requirement.md) — grounds: bounds what code enforcement establishes
+```

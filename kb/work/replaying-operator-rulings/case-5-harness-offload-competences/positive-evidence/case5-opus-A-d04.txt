@@ -1,0 +1,52 @@
+```markdown
+---
+description: Conjecture that a frozen LLM running an autonomous selection-based learning loop must itself supply only six judgment competences (applying, diagnosing, proposing, test-designing, comparing, criterion-revising), because persistence, execution, rollback, scheduling, and measurement can sit in other layers
+type: types/note.md
+traits: [title-as-claim]
+---
+
+# A frozen LLM running a selection loop must supply judgment, not bookkeeping
+
+**Scope of the loop.** The loop runs on a large language model (LLM) whose weights do not change. The model proposes discrete updates to an inspectable store of instructions, checks, notes, hypotheses, and code. The store conditions the model's later work. Each update is admitted or rejected without a single scalar score and without a person deciding that update. External inputs such as bug reports, user requests, and acceptance decisions do not count as human decisions inside the loop.
+
+**Claim (conjecture, universal mode).** In any such loop, the model must supply only the competences that no deterministic layer can perform without making a judgment. Everything else can be moved out of the model. Two kinds of case would refute the claim:
+- a loop that sustains learning while one of the six competences below comes entirely from a non-LLM layer;
+- a loop that fails because a competence missing from the list is absent, even though all six are present.
+
+The claim was abstracted from the lead article on continual learning with fixed weights. That origin is not evidence for it.
+
+## What the other layers already do
+
+Each of the following is a system function, not a model competence:
+- **Persistence and recall.** The store holds what was learned. The model does not need to remember anything between sessions, and it does not need a context window large enough for the whole store, because retrieval and a modular store bound what it reads.
+- **Execution.** A harness runs replays, tests, and with/without ablations, then reports their outcomes.
+- **Undo.** Version control performs rollback. Mechanical bisection over the store's history narrows a regression to a range of updates.
+- **Scheduling and enforcement.** Hooks trigger the loop, start bounded trials, schedule reviews, and enforce size or format budgets through linting.
+- **Measurement.** Scripts count misses, costs, reversals, and how often each entry is used.
+
+Delegation also lowers how reliable the model has to be. Because bad admissions are caught by trial review and undone, the model does not need calibrated confidence in each verdict. Its competences need only be good enough that the error-correction layer catches the mistakes faster than they compound.
+
+## What remains for the model
+
+Each item below is the part of the loop that a layer above cannot perform without a judgment that only the model can make.
+
+1. **Applying retained artifacts to unseen cases.** The model must recognise that a new case falls under a stored procedure, for example that a changelog read by a release script is covered by "treat build inputs as code." Retrieval can surface the entry, but the model has to judge that it applies.
+2. **Diagnosis.** The model must turn a failure into a hypothesis about which retained entry, or which missing entry, caused it. Bisection needs a pass/fail oracle, and in work with no single score that oracle is a judgment. So the model must judge outcomes and decide which ablation is worth running.
+3. **Generating candidates in several representations.** The model must propose prose rules, checks, executable tools, and restructurings such as merges, prunes, and generalisations, including the option to change nothing. Appending entries alone hits the accretion plateau, so restructuring is necessary rather than optional.
+4. **Designing discriminating tests.** The model must specify the replay, query, or fact-finding step whose result separates the candidates. The harness can run the test but cannot choose it.
+5. **Comparing candidates on balance.** The model must weigh consequences that are not on one scale, such as missed failures against latency against reading cost, among the candidates at hand. It must also recognise when that comparison is still open, so that a bounded trial is warranted instead of a verdict.
+6. **Revising the adoption criterion.** The model must read a pattern of updates that were admitted and still did harm as a flaw in the adoption criterion, not as bad luck, and propose a revised criterion. Counting reversals is a system function. Interpreting why they happened is not.
+
+## Predictions
+
+If this division of labour is right, the following should hold:
+- Strengthening a layer's bookkeeping, for example with better retrieval or richer traces, should not substitute for a missing judgment competence.
+- Weakening the model on any one of items 1–6 should cap learning, even with ideal infrastructure.
+- Removing rollback should raise the reliability the model needs on items 2 and 5.
+
+## Open Questions
+
+- Items 2 and 5 may collapse into one capacity for judging outcomes. If they do, the list shrinks.
+- No threshold yet says how good each competence must be, relative to the error-correction layer, for the loop to gain capability over time rather than drift.
+- Item 6 may itself be partly delegable, through fixed meta-criteria that trigger a revision. If so, the residual model competence is only proposing the revised criterion.
+```

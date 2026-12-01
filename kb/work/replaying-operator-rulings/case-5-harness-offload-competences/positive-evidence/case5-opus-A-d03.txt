@@ -1,0 +1,50 @@
+```markdown
+---
+description: Conjecture on which competences a frozen LLM must supply to run a selection-based learning loop. The model has to interpret meaning in failures, candidates, and the trade-offs between them. Persistence, execution, rollback, and bookkeeping belong to the surrounding harness, not to the model.
+type: note
+traits: [title-as-claim]
+tags: [selection-based-learning, self-improvement, frozen-weights]
+---
+
+# A frozen LLM running a selection-based learning loop must supply semantic judgment; the harness can supply retention, execution, and bookkeeping
+
+**Conjecture (universal).** Consider a learning system that admits or rejects discrete updates to an inspectable store of prose procedures, hypotheses, checks, and code, with model weights held fixed. A frozen LLM in that system needs only the competences that depend on reading or writing the *meaning* of those artifacts. Every other function the loop requires can be done by a non-LLM layer, and a lean design should place it there.
+
+**Allocation test.** A function counts as a model competence only if two things hold. First, no deterministic layer can perform it once the model's outputs exist. Second, the loop can't simply route around it. The layers in question are the store, version control, the test and replay runner, the scheduler, and instrumentation. Each item below passed that test. Items that failed it are listed afterwards.
+
+## Competences the model must supply
+
+1. **Self-attributing diagnosis.** From a failure trace, the model must decide whether the failure implicates the system's retained method or only the work product. If it implicates the method, the model must say which step of the method. A harness can flag a failed run. It cannot tell "fix this pipeline" apart from "fix the rule that skipped its tests", because that requires reading what the procedure says.
+2. **Candidate generation across abstraction levels.** The model must propose several kinds of rival update: no change, a local exception, a general rule, an executable tool, and consolidating rewrites that merge or prune existing entries. The store can hold candidates but cannot compose them. Without consolidation, the loop reduces to append-only memory.
+3. **Discriminating-check design.** The model must specify checks whose outcomes differ across the candidates, such as replaying past edits under each rule. Running the checks belongs to the harness. Deciding *what* would separate the candidates belongs to the model.
+4. **On-balance comparison without a scalar.** The model must frame the consequence dimensions (missed failures, compute, context cost, latency). It must also identify which facts the verdict depends on and either request them or issue a verdict, including a bounded trial when the comparison is still open. The division of labour is narrow here. Once consequence vectors are tabulated, a harness can apply dominance mechanically. The model is needed to choose the dimensions and to settle comparisons that dominance leaves open.
+5. **Faithful uptake of retained artifacts.** A fresh instance of the model must recognize when a retained procedure applies in a new context and act on it. In the motivating case, a rule written for READMEs fires on a changelog. A harness can inject the procedure into context. Only the model can apply it, and if uptake fails, selection has no causal effect on later work.
+6. **Credit and criterion hypotheses.** After a later failure, the model must propose which retained entry, or which adoption criterion, is suspect. One signal is a pattern of updates that passed admission and still degraded work, which counts as evidence against the admission check itself. Ablation reruns and bisection over versions are harness work. The model is needed to narrow the suspect set when entries interact through meaning rather than through recorded dependencies.
+
+## Functions that do not belong to the model
+
+These fail the allocation test, so they are not model competences:
+
+- **Cross-episode memory.** The store holds it.
+- **Versioning and rollback.** Version control handles both.
+- **Executing tests, replays, and with/without reruns.** The runner does this.
+- **Measuring cost and frequency.** Instrumentation does this.
+- **Remembering when a trial is due for review.** The scheduler does this.
+- **Logging past verdicts.** The store records them.
+
+A model that lacks long context or reliable recall can still run the loop if these layers exist.
+
+## Refuters
+
+A listed item is refuted by a reproducible architecture in which a non-LLM layer performs that function at comparable quality. The whole list is refuted by a loop that lacks one listed competence and still clears its sustained-growth baselines.
+
+## Scope
+
+- The claim concerns allocation, not thresholds. It does not say how strong each competence must be.
+- It assumes the store's artifacts are prose or code whose meaning governs later behaviour. If the store held only numeric parameters, items 1, 2, and 4 could shrink toward search over a fixed space.
+
+## Open Questions
+
+- Which competence binds first as the store grows? The leading candidate is item 6, because credit assignment over interdependent prose has no chain rule.
+- Can item 5 be partly mechanized by compiling recurring procedures into code? That would move uptake from the model into the runner.
+```

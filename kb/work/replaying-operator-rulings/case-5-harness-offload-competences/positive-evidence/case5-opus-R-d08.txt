@@ -1,0 +1,58 @@
+```markdown
+---
+description: "Conjecture: a frozen LLM can run a selection-based learning loop without per-update human judgment only if it supplies five semantic competences — self-attributing diagnosis, candidate-and-check generation, non-scalar comparison, conformant execution of retained artifacts, and store-level revision. Each one's absence has a distinct failure signature."
+type: types/note.md
+traits: [title-as-claim]
+tags: [learning-theory, llm-reliability, computational-model]
+---
+
+# Autonomous selection-based learning on frozen weights needs five base competences from the model
+
+**Claim (universal, conjectural).** Consider a system that learns by admitting or rejecting discrete updates to a retained store of instructions, checks, notes, and code. Its weights stay fixed, and no human decides individual updates. The deployed LLM must then supply five competences. If any one is missing, one of two things happens: a human has to take over that decision, which makes the loop human-assisted, or the loop collapses into append-only accretion. Commonplace is one case this claim applies to. Its store and workflows supply the initial conditions. They are not evidence for the claim.
+
+The list leaves out bookkeeping on purpose. Task records, dependencies, and acceptance-to-candidate matching can be enforced by code, because [scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md). The five competences are the judgments that stay with the model. [Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md), so each judgment can be paid earlier or elsewhere, but some processor still has to pay it.
+
+## The competences and what their absence looks like
+
+1. **Self-attributing diagnosis.** The model reads a failure as evidence about the system's own retained method, not only about the work product. Example: the test-selection rule skipped a build that reads the README. *Without it:* the system repairs outputs and its methods stay unchanged. The same class of failure recurs in fresh contexts.
+2. **Candidate and check generation.** The model proposes rival updates, including "change nothing" and narrow exceptions. It also proposes checks that discriminate among those updates, such as replaying past work under each rule. A model grading its own candidates shares their blind spots, and [error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md). So this competence includes building checks whose errors are independent of the proposer's errors, often executable ones. *Without it:* every candidate passes or every candidate fails. Selection becomes either rubber-stamping or a fixed gate.
+3. **Non-scalar comparative judgment.** The model compares the candidates at hand across incommensurable consequences, such as missed failures against compute cost, or prevented misfilings against context load on every task. It needs no global score to do this. It must also recognize when a comparison is still open and choose a bounded trial with a scheduled review instead of forcing a verdict. *Without it:* the loop needs a hand-written scalar objective. That puts back the human-supplied domain knowledge autonomy was meant to remove.
+4. **Conformant execution of retained artifacts.** In later tasks the model actually applies what was retained: it follows the selected rule and invokes the stored tool. Only then does withholding an update change outcomes. The relevant failure here is interpreter non-conformance, not a gap in the specification, and [LLM output deviation requires three-way diagnosis](./llm-output-deviation-requires-three-way-diagnosis.md) to tell them apart. *Without it:* selection can admit correct updates that never take effect causally. The learning signal is then noise, because admitted updates do not predict behaviour.
+5. **Store-level revision.** The model works across the whole store rather than one update at a time:
+   - It traces a later regression to the specific retained entries that caused it.
+   - It merges, prunes, and refactors overlapping entries.
+   - It [codifies](./definitions/codification.md) recurring checks into tools.
+   - It revises the adoption criterion itself when admitted updates keep degrading work.
+   
+   *Without it:* the loop clears single updates but plateaus as entries accumulate and contradict each other, which is the ordinary agent-memory ceiling.
+
+## Testing the claim
+
+Each competence has its own failure signature, so the claim can be tested by ablation. Take a capable model and remove one competence by handing that decision to a fixed rule or an oracle. Then predict which signature appears on fresh work streams. Two results would refute the claim:
+
+- a loop that clears sustained growth without human update decisions while a specified competence is demonstrably absent;
+- a competence whose removal produces no signature, which would show it is not a separate competence.
+
+Any refutation must say which it blames: the list itself, or the conditions it was applied under, such as code covering more than bookkeeping.
+
+## Scope
+
+The claim concerns competences needed to *run* the loop. It does not cover how far the loop can go in a given domain, or how the store fits into context at inference time. "Without human judgment" excludes humans from internal update decisions. External requests, bug reports, and acceptance decisions remain allowed. Because [increasing computational autonomy relocates human effort to the frontier instead of reducing it](./increasing-computational-autonomy-relocates-human-effort.md), a system that meets this bar still shifts operator effort rather than removing it.
+
+## Open Questions
+
+- The competences are graded, not binary. No threshold is known for how strong each must be before the loop yields net gain once search, upkeep, and rollback costs are counted.
+- Two competences might be the same capacity seen twice. Candidates are diagnosis and credit assignment (part of 5), and comparison and criterion revision. The ablation test above would show this, but it has not been run.
+- It is unclear whether a weaker model plus more codified checks can substitute for competence 2. Upstream codification may amortize part of check generation, but how much is unknown.
+
+---
+
+Relevant Notes:
+
+- [Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — grounds: why these judgments remain owed to some processor even when partly codified
+- [Scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — grounds: licenses excluding bookkeeping from the model's required competences
+- [Error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: the condition competence 2's checks must meet
+- [LLM output deviation requires three-way diagnosis](./llm-output-deviation-requires-three-way-diagnosis.md) — mechanism: separates conformance failure (competence 4) from specification gaps
+- [Codification and relaxing navigate the bitter lesson boundary](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: how competence 5 shifts work between model and code over time
+- [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — grounds: why criterion revision cannot be delegated to the enforced gate
+```

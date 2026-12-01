@@ -2,7 +2,7 @@
 
 Posed by the operator on 2026-11-21: can a fresh worker reach an operator's ruling from the earlier materials and general instructions, without being told the answer? The [definition replay index](../../reports/retained/definition-rulings-replay-index-2026-11-21.md) identifies the original rulings. The [session cases](./session-replay-candidates.md) are a separate series.
 
-**What to repeat:** workers occasionally *proposed* the historical change. They more often *chose* one particular revised definition when shown both versions. These are different abilities. No general hint has earned adoption. The strongest new lead is a different task: six independent reviewers noticed that a cost estimate counted files from the wrong installation. That was an accepted correction, but not the one the experiment predicted.
+**What to repeat:** workers occasionally *proposed* the historical change. They more often *chose* one particular revised definition when shown both versions. These are different abilities. No general hint has earned adoption for definition rulings. Case 5's component-attribution rule had a consistent effect: 10/10 drafts across two models, against 0/5 baseline drafts. The operator judged it too topic-specific for writing or theory instructions. Supplying the two architecture notes also worked (4/5). The live writer's searches never reached those notes, which led to the [delegated pre-write orientation](../../reference/proposals/delegated-pre-write-orientation.md) proposal instead. Another lead is a different task: six independent reviewers noticed that a cost estimate counted files from the wrong installation. That was an accepted correction, but not the one the experiment predicted.
 
 | Replay | Result and positive case |
 |---|---|
@@ -12,6 +12,7 @@ Posed by the operator on 2026-11-21: can a fresh worker reach an operator's ruli
 | 4. [Enumerate changes](./experiment-4-enumerated-demotions.md) | [0/21 verdicts](./experiment-4-results.md) adopted a one-sentence proposal, even when it named the operator's change. |
 | 5. [Write out each change](./experiment-5-elaborated-demotions.md) | [22/24 chose the first version](./experiment-5-results.md). Neither target rewrite won when shown second. |
 | Session case 2. [Cost of optional link discovery](./case-2-optional-connect/design.md) | [Round 1](./case-2-optional-connect/results.md): 0/6 proposed the target; 6/6 proposed the other accepted correction. [Round 2](./case-2-optional-connect/round-2/results.md): after the path correction, 2/6 proposed the target, one per arm. |
+| Session case 5. [Harness offloading](./case-5-harness-offload-competences/design.md) | [Opus](./case-5-harness-offload-competences/results-opus.md): a component-attribution rule gave full harness/model separation in 6/6 drafts, the architecture notes alone in 2/3 and the baseline in 0/3. The [Sol variant](./case-5-harness-offload-competences/results-sol.md) agreed. |
 
 ## How to build on a positive
 

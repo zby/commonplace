@@ -1,0 +1,56 @@
+---
+description: "A frozen LLM can run selection-based learning without per-update human judgment only if it is above chance at five meaning-dependent stages: diagnosing which retained entry failed, proposing alternatives, building checks that tell them apart, judging trade-offs between them, and following what was retained. Bookkeeping can move into code; these stages cannot be removed"
+type: types/note.md
+traits: [title-as-claim]
+tags: [learning-theory, llm-reliability, computational-model]
+---
+
+# Autonomous selection-based learning needs above-chance competence at every semantic stage of the loop
+
+**Selection-based learning** is a loop in which a system changes what it keeps for later work. It proposes discrete updates to a store of instructions, notes, checks, and scripts. It evaluates each update on whether it would improve later work, and it can reject the update. The model's weights stay fixed. The loop is **autonomous** when the deployed system makes the internal update decisions. Those decisions are what to diagnose, which remedies to consider, and which candidate to install. External inputs such as bug reports or acceptance decisions do not count against autonomy.
+
+The claim, stated as universal, is that a frozen model can run this loop autonomously only if it is above chance at every stage whose output depends on meaning. If any one stage sits at chance, the loop stops improving the system on that class of updates, whatever the other stages contribute.
+
+## The competences, by stage
+
+1. **Self-attributive diagnosis.** The model must read an outcome as evidence about its own retained method, not only about the work product. It must also locate the specific retained entry that should change. This is credit assignment without a chain rule. If this stage is at chance, updates land on the wrong entries and the store fills with patches that do not address the cause.
+2. **Candidate generation.** The model must propose remedies that span the real options. These include leaving the method unchanged and structural edits: merging, pruning, replacing a reminder with a procedure, or [codifying](./definitions/codification.md) a recurring check as a script. Selection can only pick from what search produces. A generator that only appends gives the plateau seen in append-only memory, however good the judge is.
+3. **Discriminating-check construction.** The model must build tests whose results differ across candidates, such as replaying past work under each rule. Without them, the verdict rests on the judge's prior alone. The note on [error correction](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) explains why that is not enough: correction needs checks that discriminate and errors that do not all point the same way.
+4. **Comparative on-balance judgment.** The model must compare a few local candidates on outcomes that do not reduce to one score, such as prevented failures against context or compute cost. It must count the update's own upkeep cost. When the comparison stays open, it must be able to install a candidate on a bounded trial with a scheduled review.
+5. **Conformance to retained artifacts.** In later work, the model must actually follow what was retained. If it does not, the update has no causal effect. Rerunning a job with and without the retained entry shows no difference, and selection is choosing among entries that change nothing. This is the interpreter-failure branch of [LLM output deviation](./llm-output-deviation-requires-three-way-diagnosis.md). A clearer specification cannot repair it.
+
+**Criterion revision**, which makes the loop double-loop, does not need a sixth competence. It is diagnosis (stage 1) applied to the adoption check itself. The model must notice that updates which passed the check still made later work worse, and trace that to the check rather than to the updates.
+
+## What the model does not need to supply
+
+Bookkeeping can be enforced in code instead. This covers candidate identities, trial schedules, rollback records, and links between updates and outcomes. The reasoning is in [scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md). The five stages above are different: they can be placed elsewhere but not removed, because [semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md). A codified check moves stage 3 earlier in time; someone still had to judge what the check should test. In an autonomous loop, the model pays for that judgment at some point.
+
+## Predictions from varying one competence
+
+- **Weaken diagnosis:** rollbacks and pruning hit the wrong entries, so regressions persist after "fixes."
+- **Weaken generation:** the store grows without consolidating, and long-run growth stalls.
+- **Weaken discrimination:** accepted updates track the judge's systematic biases, and errors pile up in the same direction.
+- **Weaken conformance:** the store grows while behaviour stays unchanged, and with/without reruns show no difference.
+
+Each failure has its own signature, so the claim can be refuted stage by stage. Suppose a loop is shown to improve over time while one stage measurably performs at chance, and the improvement is reproducible. That refutes the claim, or refutes the decomposition into these stages.
+
+## Application
+
+Commonplace is one application. Its retained store is the repository's instructions, theory notes, type specs, and validation scripts, and its scheduling and validation are partly codified. The claim says which parts of that loop must stay with the model if the bootstrap provided by human operators is withdrawn.
+
+## Open Questions
+
+- What counts as "above chance" when different stages fail with different costs? The thresholds probably interact, but no model of that interaction exists yet.
+- Can discriminating checks built in code make up for a weak judge? If so, stages 3 and 4 are not independent, and the claim that one weak stage stalls the loop needs restating.
+- Can conformance be measured apart from specification quality without a with/without rerun for every entry?
+
+---
+
+Relevant Notes:
+
+- [Error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: sets the above-chance and decorrelation conditions that stages 3 and 4 must meet
+- [Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — grounds: explains why the five stages can be placed elsewhere but not removed
+- [Scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — enables: removes bookkeeping from what the model must do
+- [LLM output deviation requires three-way diagnosis](./llm-output-deviation-requires-three-way-diagnosis.md) — grounds: separates conformance failure from specification failure
+- [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — extends: explains why passing a fixed adoption check does not end the need for criterion revision
+- [Codification and relaxing navigate the bitter lesson boundary](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: covers how codified checks are added and later reopened as evidence comes in

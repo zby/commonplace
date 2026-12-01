@@ -1,0 +1,45 @@
+```markdown
+---
+description: Running a selection-based learning loop over an inspectable store without per-update human judgment or a scalar score requires seven base competences of the frozen model; each one's absence leaves a distinct, predictable failure signature.
+type: note
+traits: [title-as-claim]
+status: conjecture
+---
+
+# Autonomous selection-based learning on a frozen LLM needs seven base competences, each with a distinct failure signature
+
+**Claim (universal, conjectural).** Take a system whose model weights stay fixed. It learns by admitting or rejecting discrete updates to a retained store of instructions, notes, checks, and scripts that govern its later work. No human makes the internal update decisions, and no single scalar score ranks candidates. That loop sustains improvement only if the model has each competence below. Removing any one competence produces the failure signature listed for it, even when the other six stay intact. Commonplace is one such system, with a prose-and-script store and LLM judges. It is a case the claim applies to, not evidence for the claim.
+
+The argument rests on three assumptions: frozen weights, no human in the internal decisions, and no scalar score. It does not use the store's format, the domain, or the size of the store.
+
+## The competences
+
+1. **Reflexive diagnosis.** The model must read a failure as evidence about its own retained method, not only about the work product. *Absent:* it repairs outputs while its own rules stay unchanged, so the same class of error recurs in fresh contexts.
+2. **Candidate generation including the null.** The model must propose several distinct remedies at different levels of generality, plus "change nothing". *Absent:* selection degenerates into accepting the first patch. The store then grows by one-off exceptions.
+3. **Discriminating-check construction.** The model must design tests that would separate the candidates, such as replaying past work or running with and without an update. *Absent:* it chooses on plausibility, and adopted updates cannot be shown to have changed later outcomes.
+4. **On-balance comparison without a scalar.** The model must weigh plural consequences, such as misses against cost or prevented errors against context load. It must also investigate the facts those weights depend on. It needs to recognize when no candidate dominates and use a bounded trial instead of a verdict. *Absent:* it either collapses into a proxy score and inherits Goodhart failures, or stalls on comparisons that remain open.
+5. **Consolidation.** The model must prune, merge, generalize, and compile recurring checks into procedures or code. *Absent:* the store accretes overlapping reminders and plateaus, as append-only memory does.
+6. **Attribution and rollback.** The model must trace a later failure back to specific retained entries and undo or revise them. *Absent:* errors are compounded rather than corrected, and growing interdependence makes the store progressively harder to repair.
+7. **Criterion revision.** The model must keep object-level rules separate from adoption criteria. It must also notice when updates that pass the current criterion still degrade work, and revise the criterion itself. *Absent:* the loop is capped by whatever admission checks it was bootstrapped with.
+
+The model also needs a precondition beneath all seven: **faithful execution of retained artifacts.** A learned rule changes behavior only if the model reliably follows what the store says. If it does not, every competence above operates on a store with no causal effect.
+
+## Why these are necessary rather than convenient
+
+Each competence corresponds to a decision that the assumptions remove from humans and from a score. Diagnosis, generation, checking, and judging are the steps of a single selection. Consolidation and attribution maintain the store across many selections. Criterion revision maintains the selector itself. If any decision has no competent agent, one of two things happens. Either a human takes it over, which breaks autonomy, or a fixed rule takes it over, which reintroduces a hand-crafted ceiling.
+
+**Changing a premise:**
+
+- If a trusted scalar score exists, competence 4 shrinks to computing that score.
+- If humans approve every update, competences 2, 4, and 7 can be weak without the signatures appearing.
+
+## Testing
+
+Weaken one competence at a time and look for its signature. Weakening can be done through prompting, a smaller model, or ablating the step. The claim is refuted if a loop sustains gains on fresh work streams while one of the seven competences is demonstrably absent, and no human or score is supplying it covertly.
+
+## Open Questions
+
+- The list may not be minimal. Attribution may reduce to diagnosis plus discriminating checks applied across time.
+- The required strength of each competence is unknown. "Has the competence" is binary here, but the real dependence is likely graded and may interact. For example, strong consolidation might reduce the attribution difficulty.
+- Each competence may degrade differently as the store grows. Attribution is the likeliest first bottleneck, because no chain rule exists to localize blame.
+```

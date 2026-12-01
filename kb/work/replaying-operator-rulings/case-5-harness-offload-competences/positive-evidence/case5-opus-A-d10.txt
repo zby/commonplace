@@ -1,0 +1,52 @@
+---
+type: note
+traits: [title-as-claim]
+description: Conjecture that a frozen LLM running an autonomous selection loop over a retained store needs six judgment competences (diagnosis, generation, check design, comparison, faithful application, criterion revision), while bookkeeping functions belong to the harness.
+---
+
+# A frozen LLM running a selection-based learning loop needs judgment competences, not bookkeeping ones
+
+**Claim (conjecture, universal mode).** Consider a selection-based learning system: a deployed agent with frozen weights proposes discrete updates to a retained, inspectable store of instructions, notes, checks, and scripts, then evaluates them and admits or rejects them without per-update human decisions. Commonplace is one such system. For this loop to run autonomously, the frozen LLM must supply six competences. Every other function of the loop can be performed by a non-LLM harness and should not be counted as a model requirement.
+
+The allocation test is this: a function counts as a model competence only if no deterministic or scripted layer can perform it from the artifacts the loop already produces. Applying the test strips out most of what "learning" seems to demand.
+
+## What the harness carries
+
+These functions run without model judgment once the model has specified them:
+
+- persisting, versioning, and rolling back store entries;
+- executing replays, tests, and with/without ablations of a retained entry;
+- scheduling the review of a trial adoption;
+- logging outcomes and aggregating them per entry and per adoption criterion;
+- enforcing mechanical admission limits such as length or format;
+- loading retained entries into context.
+
+Credit assignment is partly delegable in the same way. Bisection over store versions and ablation of a suspected entry are mechanical. What the harness cannot do is choose which entries to ablate when the space of interacting entries is too large to search exhaustively.
+
+## What the model must supply
+
+1. **Reflective diagnosis.** Read a failure as evidence about the system's own retained method, not only about the work product. Where exhaustive ablation is too costly, propose which retained entry is implicated.
+2. **Candidate generation across levels.** Produce competing remedies, including leaving the store unchanged, one-off exceptions, general rules, reusable abstractions, and executable code. Also produce consolidations that merge or prune existing entries. Without consolidation the store follows the append-only accretion path.
+3. **Discriminating-check design.** Specify checks whose outcomes differ across the candidates, such as which historical edits to replay and what counts as a caught failure. The harness runs these checks; it cannot invent them for a novel failure class.
+4. **On-balance comparison without a scalar.** Weigh multi-dimensional consequences, such as misses against compute or misfilings against context cost. Recognize when no compatible weighting opposes a change and at least one favors it. Also recognize when the comparison stays open and a bounded trial is warranted instead.
+5. **Faithful governed application.** Follow loaded retained entries in later work and extend them to instances their wording did not name. An example is a dependency rule written for a README that later catches a changelog. Without this competence, retention has no causal effect on later behavior, and the with/without test shows no difference.
+6. **Criterion-level reflection.** Interpret aggregated outcomes in which updates passed the adoption criterion yet degraded work, and propose a revised criterion. The harness can surface the pattern; deciding that the criterion, rather than the individual updates, is at fault is judgment.
+
+## What would refute it
+
+The claim is refuted in either of two ways:
+
+- a reproducible autonomous loop sustains net gain over a static baseline while its model demonstrably lacks one listed competence, with no harness substitute performing that function; or
+- a harness mechanism is shown to perform a listed function from loop artifacts alone.
+
+Each refutation names which component it blames, the list or the allocation test. A model that has all six competences but whose loop still plateaus does not refute the claim. The claim states necessity, not sufficiency.
+
+## Scope
+
+The claim concerns what the loop requires of the model, not how well the loop scales. It also assumes the store is inspectable text or code the model can read. Some systems instead retain opaque artifacts that only the harness interprets; there the allocation shifts.
+
+## Open Questions
+
+- The boundary of competence 1 moves as harness search gets cheaper. It is not yet established how much credit assignment remains irreducibly judgmental for interdependent stores.
+- Competences 4 and 6 may rest on one underlying capacity, comparison of evaluative standards. If so, the list should be reduced to five.
+- Whether a frozen model can supply competence 6 without collapsing into rationalizing its own earlier verdicts is untested.

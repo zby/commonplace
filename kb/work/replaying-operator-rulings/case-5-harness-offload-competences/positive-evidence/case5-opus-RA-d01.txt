@@ -1,0 +1,53 @@
+```markdown
+---
+description: "Conjecture: to run selection-based learning autonomously, a frozen LLM must supply six semantic competences at above-chance accuracy. Bookkeeping, check execution, rollback, and per-call reliability belong to other layers of the system."
+type: types/note.md
+traits: [title-as-claim]
+tags: [learning-theory, llm-reliability, computational-model]
+---
+
+# A frozen LLM running a selection loop needs above-chance semantic judgment, not reliable bookkeeping
+
+Selection-based learning admits or rejects discrete updates to an inspectable retained store of procedures, notes, checks, and scripts. Each update is proposed, evaluated on whether it improves later work, and can be rejected. This note conjectures a **universal** claim about such loops when no human makes internal update decisions. The frozen model must supply only the meaning-dependent judgments of the loop. For each one it needs above-chance accuracy, not per-call reliability.
+
+The method is subtraction. List the functions the loop needs, then remove from the model's account every function another layer can perform. Two layers do most of that work:
+
+- A scheduler enforces state and transitions, [exploiting an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md).
+- Code executes defined checks [symbolically](./code-complements-weight-prompt-with-symbolic-operations.md).
+
+What remains cannot be removed, because [semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md).
+
+## Functions assigned to other layers
+
+- **Workflow state and provenance.** Code can maintain the update log, the record of which entries were loaded in each run, adoption records tied to exact candidate bytes, and scheduled trial reviews.
+- **Rollback.** Version control can restore a prior store.
+- **Executing discriminating checks.** Code can run a replay of last quarter's edits under each candidate rule, count missed failures, or rerun a job with and without a retained entry.
+- **Retrieval.** Where a signal such as a path, type field, or tool event already exists, [rule-based selection](./rule-based-context-selection-needs-a-pre-existing-signal.md) handles it.
+- **Per-call reliability.** Repeated sampling, independent reviewers, and voting raise end-to-end reliability, provided [checks discriminate and errors are sufficiently decorrelated](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md). The model must be above chance and not systematically wrong in a way its checks share.
+
+## Residual competences of the model
+
+1. **Self-attributing diagnosis.** The model must read an outcome as evidence about the system's own retained method, not only about the work product. It must also say which entries' content plausibly explains the outcome. Code can narrow the suspects through load traces and ablation reruns. Interpreting why an entry's wording produced the failure is semantic.
+2. **Candidate generation at several levels of abstraction.** The model proposes alternatives, including the null update. These range from a one-off exception, to a general rule, to an executable tool. It must also be able to write code, since an executable tool is the update that turns a recurring check into reusable machinery.
+3. **Discriminating-check design.** The model decides which test would separate the candidates at hand. Code runs the replay, but cannot choose what the replay should measure.
+4. **Comparative judgment over non-scalar trade-offs.** The model ranks a few local candidates when costs are incommensurable, such as missed failures against latency, or misfilings against context cost on every unrelated task. It must also recognize which facts the comparison turns on and investigate them. The scheduler records the verdict and enforces the trial period. It cannot weigh the consequences.
+5. **Consolidation.** The model detects redundancy, contradiction, and subsumption among retained entries, then merges, refactors, or prunes them. Without this, the store grows only by accretion.
+6. **Criterion diagnosis.** Code can count admitted updates that were later reverted. The model must judge which property of the adoption criterion let them pass and propose a revised criterion. This is the double-loop step. [Exact enforcement of a rule never validates the rule](./exact-implementation-does-not-validate-a-requirement.md), so this judgment cannot be codified away.
+
+Applying retained prose to later work also needs interpreter conformance. That need is partly offloadable. [Codification](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) moves stable rules into code, leaving the model to follow only the residual prose. When the model fails to follow prose, [diagnose specification versus interpreter failure separately](./llm-output-deviation-requires-three-way-diagnosis.md).
+
+## What would refute this
+
+The claim is refuted by an autonomously running loop in which one of the six residual competences is performed below chance, or by no LLM, with no human or upstream-paid regularity supplying it. It is also refuted if a function listed above as offloadable proves to need model judgment in ordinary operation.
+
+## Scope
+
+Amortization can lower how often each competence is exercised. For example, a codified routing rule removes repeated filing judgments. It does not remove the competence. Someone must still decide when that rule misleads.
+
+Applied to Commonplace, the conjecture predicts that the model's load concentrates in competences 1, 4, and 6. Review, validation, and git already carry the bookkeeping.
+
+## Open Questions
+
+- Whether above-chance accuracy on competence 1 is enough as the store grows interdependent. Credit assignment without a chain rule may need a sharper diagnostic floor than the other competences.
+- Whether the model's errors on competences 4 and 6 decorrelate across samples and prompts, or share systematic biases that no voting layer can repair.
+```

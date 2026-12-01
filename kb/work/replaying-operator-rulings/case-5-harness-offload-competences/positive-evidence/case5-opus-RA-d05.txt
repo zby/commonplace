@@ -1,0 +1,56 @@
+```markdown
+---
+description: "In an autonomous selection loop over an inspectable store, the frozen model needs only the meaning-dependent judgments no other layer can supply: diagnosis, candidate generation, discriminating-check design, on-balance choice, criterion appraisal, and conformant use of what was retained"
+type: types/note.md
+traits: [title-as-claim]
+tags: [learning-theory, computational-model, llm-reliability]
+---
+
+# Autonomous selection-based learning needs from a frozen LLM only the judgments its harness cannot codify
+
+This note concerns a selection-based learning system. Such a system proposes discrete updates to a retained, inspectable store of instructions, notes, checks, and scripts. It evaluates each proposal on whether it improves later work and can reject it. Model weights stay fixed. The loop is autonomous when no person makes per-update decisions: which remedies to consider, how to diagnose a failure, or which candidate to install. User requests and bug reports still enter from outside.
+
+The conjecture, in universal mode, is that the base competences required of the frozen model are exactly the loop's meaning-dependent judgments. Every other loop function can be carried by code. This is a necessity claim only; it does not claim sufficiency. It is refuted by an autonomous loop that achieves sustained gain while its model lacks one listed competence, with no other layer and no earlier model-authored artifact supplying it.
+
+## Assign mechanical functions to code first
+
+The [scheduler–LLM separation](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) moves to code any function with explicit state and specified transitions. Code can enforce such functions without the model interpreting a rule each time. That removes these functions from the model's requirements:
+
+- storing and versioning entries, and rolling them back;
+- recording which entries were active in each run;
+- executing replays and with/without ablations;
+- counting misses and costs;
+- scheduling trial reviews;
+- refusing to install any update that lacks an admission record.
+
+A loop that asks the model to do these things imposes extra demands on the model. Those demands are not base competences.
+
+## The residue that cannot be codified
+
+[Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md). A meaning-dependent judgment can be prepaid upstream, but someone must pay for it. Autonomy rules out prepayment by a person for each update, so the residue falls on the model. It falls either at use time or through artifacts the model authored earlier.
+
+1. **Self-attribution diagnosis.** The model reads a failure as evidence about the retained method, not only about the work product. It then picks the causally responsible entry among those provenance shows were active. Ablation replay can narrow the candidates, but deciding which ablations are worth running is still judgment.
+2. **Candidate generation.** The model proposes alternatives that span the null update, local patches, structural edits (merge, prune, refactor), and code that [codifies](./definitions/codification.md) a settled rule. A generator that only appends notes reproduces the accretion plateau.
+3. **Discriminating-check design.** The model turns "which candidate is better?" into tests that separate the candidates. Where possible these tests are executable, so their verdicts do not share the model's errors. This matters because [error correction needs above-chance oracles with decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md). A frozen model judging its own proposals is maximally correlated with itself.
+4. **On-balance choice under non-scalar trade-offs.** The model recognizes when no compatible weighting of consequences opposes a candidate and at least one weighting favors it. When the comparison stays open, it chooses a bounded trial instead of a verdict.
+5. **Criterion appraisal.** The model notices when updates that pass the adoption criterion keep degrading work, and it proposes a revised criterion. Code can enforce a criterion, but [exact enforcement does not validate it against the objective](./exact-implementation-does-not-validate-a-requirement.md).
+6. **Conformant application.** On later tasks, the model acts on what was retained. If it does not, selected updates never cause different behavior, and selection learns nothing. This is the interpreter role that [three-way deviation diagnosis](./llm-output-deviation-requires-three-way-diagnosis.md) separates from specification gaps.
+
+## Threshold, not perfection
+
+No item needs to be reliable on its own. Each needs to be above chance with errors that the code-enforced checks can catch. Competence 3 therefore carries the most weight. It is the item that converts the model's fallible judgments into evidence that is independent of the model. Changing one premise shows the dependence. If execution and replay were removed from the harness, the model would also need well-calibrated self-verification, a much stronger demand than the list above.
+
+## Open Questions
+
+- Competences 1 and 5 may reduce to one capacity, attribution applied at two levels, rather than two distinct ones.
+- The required above-chance margin as the store grows interdependent is unknown. This is where credit assignment without a chain rule bites.
+
+---
+
+Relevant Notes:
+
+- [Scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — grounds: licenses removing bookkeeping from the model's requirements
+- [Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — grounds: explains why a residue must be paid and why autonomy assigns it to the model
+- [Error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: sets the threshold form of each competence
+- [Codification](./definitions/codification.md) — defined-in: the operation candidate generation must be able to emit
+```
