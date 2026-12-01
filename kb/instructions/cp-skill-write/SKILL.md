@@ -3,7 +3,7 @@ name: cp-skill-write
 description: Write or edit one KB document whose intended contribution is already determined, orienting qualifying claims before drafting; validate it and hand post-write graph discovery to cp-skill-connect.
 type: types/instruction.md
 user-invocable: true
-allowed-tools: Read, Write, Grep, Glob, Bash, Skill
+allowed-tools: Read, Write, Grep, Glob, Bash, Skill, Task
 context: fork
 model: opus
 argument-hint: "[path | collection | type] [topic or claim/purpose] — a document path for editing, or a collection/type/subject for new documents"

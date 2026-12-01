@@ -12,7 +12,7 @@ The intended outcome is the same orientation result at lower cost where the KB i
 
 ## Current state (as of 2026-12-01)
 
-- [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) is a live proposal, not shipped. [`cp-skill-write`](../../instructions/cp-skill-write/SKILL.md) Step 5 still runs only a title-term near-duplicate check.
+- [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) is implemented as a trial, with its retrieval probe still pending. [`cp-skill-write`](../../instructions/cp-skill-write/SKILL.md) Step 5 already falls back to self-orientation at any KB size when a worker cannot launch. This proposal would make self-orientation the chosen route below the threshold rather than only a fallback.
 - At this KB's density, titles plus descriptions take roughly 150–250 bytes per note, so 100 notes is about 15–25 KB. `kb/theory` holds 466 files, about 111 KB, so this KB is well above the threshold everywhere that matters.
 - No mechanism reports a KB's or a collection's size to a skill. A writer can count with `rg -l` over the scope.
 
