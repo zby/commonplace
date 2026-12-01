@@ -6,13 +6,13 @@ tags: [context-engineering]
 
 # Self-orientation for small KBs
 
-[Delegated pre-write orientation](./delegated-pre-write-orientation.md) has the writer hand orientation to a reporter agent before drafting a new claim. That design is sized for this KB. Installed projects are often much smaller: a scaffold KB or a young project may hold a few dozen notes. There, a sub-agent costs a launch and a handoff to protect a context the whole orientation surface would barely touch. This proposal lets the writer orient itself when the searched scope is small, and keeps delegation above a threshold of about 100 notes.
+[Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) has the writer hand pre-write orientation to a reporter agent before drafting a new or scope-shifting claim. That design is sized for this KB. Installed projects are often much smaller: a scaffold KB or a young project may hold a few dozen notes. There, a sub-agent costs a launch and a handoff to protect a context the whole orientation surface would barely touch. This proposal lets the writer orient itself when the searched scope is small, and keeps delegation above a threshold of about 100 notes.
 
 The intended outcome is the same orientation result at lower cost where the KB is small. The conjecture is that below the threshold the writer can scan every title and description in scope and open the notes that bear on the claim, provided the orientation question is stated explicitly.
 
 ## Current state (as of 2026-12-01)
 
-- Delegated pre-write orientation is a live proposal, not shipped. [`cp-skill-write`](../../instructions/cp-skill-write/SKILL.md) Step 5 still runs only a title-term near-duplicate check.
+- [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) is a live proposal, not shipped. [`cp-skill-write`](../../instructions/cp-skill-write/SKILL.md) Step 5 still runs only a title-term near-duplicate check.
 - At this KB's density, titles plus descriptions take roughly 150–250 bytes per note, so 100 notes is about 15–25 KB. `kb/theory` holds 466 files, about 111 KB, so this KB is well above the threshold everywhere that matters.
 - No mechanism reports a KB's or a collection's size to a skill. A writer can count with `rg -l` over the scope.
 
@@ -53,6 +53,5 @@ Counting files and reading descriptions uses existing tools. Adoption changes on
 
 Relevant Notes:
 
-- [Delegated pre-write orientation](./delegated-pre-write-orientation.md) — extends: adds the small-KB branch to the delegated design
-- [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) — compares-with: governs whether orientation runs at all (skipping claim-preserving edits and reusing an in-context report) before this threshold decides who scans
+- [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) — compares-with: base proposal governing when orientation runs (skipping claim-preserving edits and reusing an in-context report) and delegating it above this threshold; this proposal adds the small-KB self-orientation branch
 - [Write](../../instructions/cp-skill-write/SKILL.md) — procedure: the skill whose orientation step would gain the branch
