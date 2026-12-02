@@ -1,6 +1,7 @@
 ---
 description: "Agent memory systems need import paths when authoritative project knowledge already exists outside the memory substrate"
 type: types/note.md
+brief: import-external-knowledge.brief.md
 traits: [has-external-sources]
 tags: [agent-memory, context-engineering, learning-theory]
 ---

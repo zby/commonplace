@@ -1,6 +1,7 @@
 ---
 description: "Why validity is not enough for promotion: route candidate memory across discard, inbox, notes, procedures, codified checks, or always-loaded policy by marginal retrieval/activation value against maintenance, consultation, and behavioral-risk cost"
 type: types/note.md
+brief: promote-only-when-value-exceeds-cost.brief.md
 tags: [agent-memory, context-engineering, continual-learning, improvement-loop, self-improving-systems, learning-theory]
 ---
 

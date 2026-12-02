@@ -1,6 +1,7 @@
 ---
 description: "Direct memory creation preserves live understanding by writing useful artifacts before later trace extraction loses structure"
 type: types/note.md
+brief: create-memory-directly.brief.md
 tags: [agent-memory, context-engineering, learning-theory]
 ---
 

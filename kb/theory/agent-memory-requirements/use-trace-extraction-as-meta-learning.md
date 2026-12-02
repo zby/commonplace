@@ -1,13 +1,14 @@
 ---
 description: "Trace extraction is an after-the-fact learning path that must respect signal quality, review, and readable-artifact versus distributed-parametric learning boundaries"
 type: types/note.md
+brief: use-trace-extraction-as-meta-learning.brief.md
 traits: [has-external-sources]
 tags: [agent-memory, context-engineering, learning-theory, continual-learning, improvement-loop, self-improving-systems]
 ---
 
 # Use Trace Extraction As Meta-Learning
 
-Trace extraction is the parallel path for memory that was not captured while understanding was live, or that only becomes visible across later traces. Session logs contain latent memory-creation opportunities, but those opportunities differ by oracle strength.
+Trace extraction is the parallel path for memory that was not captured during the live session, or that only becomes visible across later traces. Session logs contain latent memory-creation opportunities, but those opportunities differ by oracle strength.
 
 Corrections are strongest because the log contains both a negative and positive signal. Silent failures are weaker: the task appears completed, but the trace shows errors, retries, fallback paths, warning output, or weakened guarantees. Preferences are distributed over many accept/reject events. Procedures show up as recurring action sequences. Discoveries and broad syntheses have the weakest immediate oracle; their value often appears only through later reuse.
 
@@ -28,7 +29,7 @@ Extraction needs an evolution operation, not only creation. New memory may updat
 - Batch analysis over many sessions for preferences, procedures, and recurring failure patterns.
 - Manual observation inboxes that let agents record noticed improvement opportunities without interrupting the current task.
 - Human or agent review queues for weak-oracle candidates such as discoveries, broad design principles, or high-impact policy changes.
-- Confidence, source pointers, and candidate status fields so extracted items do not masquerade as durable knowledge.
+- Confidence, source pointers, and candidate status fields so extracted items are not read as durable knowledge.
 - Evolution proposals that update tags, context summaries, links, nearby notes, or existing observations when new evidence changes how older memory should be read.
 
 ## Evaluation Questions

@@ -1,6 +1,7 @@
 ---
 description: "Behavior-changing memory must activate before relevant actions rather than waiting for explicit retrospective search"
 type: types/note.md
+brief: activate-behavior-changing-memory.brief.md
 traits: [has-external-sources]
 tags: [agent-memory, context-engineering, learning-theory, evaluation]
 ---

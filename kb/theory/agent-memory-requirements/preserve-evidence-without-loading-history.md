@@ -1,6 +1,7 @@
 ---
 description: "Trace retention should preserve evidence for audit and extraction without making raw history the agent's default context"
 type: types/note.md
+brief: preserve-evidence-without-loading-history.brief.md
 traits: [has-external-sources]
 tags: [agent-memory, context-engineering, learning-theory]
 ---

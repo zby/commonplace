@@ -1,13 +1,14 @@
 ---
 description: "Memory architecture must state who can read, write, promote, activate, enforce, revise, and retire memory across risk levels"
 type: types/note.md
+brief: make-authority-explicit.brief.md
 traits: [has-external-sources]
 tags: [agent-memory, context-engineering, warranted-autonomy, self-improving-systems, learning-theory]
 ---
 
 # Make Authority Explicit
 
-The memory system must say who or what is allowed to write, promote, activate, enforce, revise, and retire memory. The [comparative review's agency trilemma](../../agent-memory-systems/agentic-memory-systems-comparative-review.md) remains decisive: no option combines high agency, high throughput, and high curation quality without trade-offs. Agent-managed memory has task context but spends reasoning budget. External services scale but guess what matters. Humans curate well but slowly. Learned policies need strong oracles.
+A memory system must state who—or which process—is allowed to read, write, promote, activate, enforce, revise, and retire memory. Those operations carry different risk profiles, so leaving authority implicit or collapsing it into one default causes concrete failures: automated capture can overwrite curated policy, a transfer can drop local recall before shared review finishes, or a scope check can be declared without authenticating callers. Because [the boundary of automation is the boundary of verification](../the-boundary-of-automation-is-the-boundary-of-verification.md), authority over memory operations must scale with risk and verification strength: automated processes can capture traces and propose candidates, while humans or reviewed workflows govern durable knowledge and behavior-shaping artifacts.
 
 ## Team And Multi-Agent Topology
 
@@ -15,7 +16,7 @@ For team or multi-agent memory, authority is also a topology problem. A system m
 
 ## Access Control, Tenancy, And Audit
 
-Write authority is incomplete if the system cannot say who may read which memory, which tenant or account owns it, and what provenance trail proves the operation happened. [SAGE](../../agentic-system-analyses/retained/l33tdawg--sage/runtime.md#rt-rte-targeted-recall) checks authorization when serving targeted recall. [OpenViking](../../agentic-system-analyses/retained/volcengine--openviking/runtime.md#rt-clm-scoped-retrieval) constructs scope filters for retrieval; their effect depends on the configured backend enforcing them. [Hindsight](../../agentic-system-analyses/retained/vectorize-io--hindsight/runtime.md#rt-clm-tenant-check) exposes a tenant check, but its default extension does not authenticate callers. Naming a tenant is not proof of isolation. Not every local single-user system needs this machinery, but any shared or regulated memory system does.
+Write authority is incomplete if the system cannot say who may read which memory, which tenant or account owns it, and what provenance trail proves the operation happened. [SAGE](../../agentic-system-analyses/retained/l33tdawg--sage/runtime.md#rt-rte-targeted-recall) applies authorization filtering on its REST targeted-recall path (full transport enforcement remains uninspected). [OpenViking](../../agentic-system-analyses/retained/volcengine--openviking/runtime.md#rt-clm-scoped-retrieval) constructs scope filters for retrieval; their effect depends on the configured backend enforcing them. [Hindsight](../../agentic-system-analyses/retained/vectorize-io--hindsight/runtime.md#rt-clm-tenant-check) exposes a tenant check, but its default extension does not authenticate callers. Naming a tenant is not proof of isolation. Not every local single-user system needs this machinery, but any shared or regulated memory system does.
 
 ## Authority Rules
 
@@ -40,5 +41,5 @@ Write authority is incomplete if the system cannot say who may read which memory
 
 Relevant Notes:
 
-- [Designing a Memory System for LLM-Based Agents](../designing-agent-memory-systems.md) - places authority inside the memory boundary
-- [The boundary of automation is the boundary of verification](../the-boundary-of-automation-is-the-boundary-of-verification.md) - grounds why high-impact memory mutation needs stronger review
+- [Designing a Memory System for LLM-Based Agents](../designing-agent-memory-systems.md) — extends: places explicit authority governance inside the broader memory-system boundary
+- [The boundary of automation is the boundary of verification](../the-boundary-of-automation-is-the-boundary-of-verification.md) — grounds: explains why high-impact memory mutations require stronger review and verification

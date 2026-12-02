@@ -1,15 +1,16 @@
 ---
 description: "Memory systems need lifecycle operations for redaction, decay, supersession, retirement, relaxation, and temporal validity"
 type: types/note.md
+brief: retire-redact-supersede-relax.brief.md
 traits: [has-external-sources]
 tags: [agent-memory, context-engineering, constraining, learning-theory]
 ---
 
 # Retire, Redact, Supersede, And Relax Memory
 
-Learning is incomplete without forgetting and revision. Raw traces can contain secrets or obsolete assumptions. Observations can be duplicates, wrong, low-value, or superseded. Cues can grow stale. Policies can become too broad. Tests can fossilize temporary workarounds.
+Learning is incomplete without forgetting and revision. Raw traces can contain secrets or obsolete assumptions. Observations can be duplicates, wrong, low-value, or superseded. Cues, short entries that load a lesson into context when their trigger matches the agent's situation (see [activate behavior-changing memory](./activate-behavior-changing-memory.md)), can grow stale. Policies can become too broad. Tests can fossilize temporary workarounds.
 
-Append-only capture is useful for provenance. Indexes, extracted observations, and activated policy surfaces still need redaction, decay, supersession, retirement, and relaxation. This is context efficiency as lifecycle work: every stale artifact competes for attention, search rank, review time, or behavioral authority.
+Append-only capture is useful for provenance. Indexes, extracted observations, and policies placed where they act, such as prompt files, checklists, and lint rules, still need redaction, decay, supersession, retirement, and relaxation. This is context efficiency as lifecycle work: every stale artifact competes for attention, search rank, review time, or behavioral authority.
 
 ## Methods
 
