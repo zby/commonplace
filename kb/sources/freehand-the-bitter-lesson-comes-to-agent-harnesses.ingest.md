@@ -29,7 +29,11 @@ The most informative result is the change in which harness wins when the task se
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Table 13 Direct crutch-to-cage capability × harness interaction tests (difference-in-differences) on Terminal- Bench 4 (63 paired tasks, 5 rounds per arm).
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Appendix G, Table 13
+
+>  Model family (first-party harness)                   Lower ∆ Frontier ∆ Reversal (DiD)     95% CI      pperm    pHolm,2     pt   pWilc Claude family (Sonnet 5.5 → Opus 5.5; Claude Code)    −6.7      +7.0        +13.7        [+4.1, +23.5] <0.001 0.001 <0.001 0.001 GPT-6 family (GPT-6 Sol → GPT-6-astra; Codex)         −5.7      +2.5        +8.3         [−1.6, +18.1] 0.052 0.052 0.044 0.055 Pooled across both families (63 tasks × 5 rounds)     −6.2      +4.8        +11.0        [+3.7, +18.6] <0.001     —       <0.001 0.002
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Appendix G, Table 13
 
 ## Connections Found
 

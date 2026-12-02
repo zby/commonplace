@@ -30,7 +30,9 @@ This differs from the content-class defense that [a commitment's record resists 
 
 ## Observed at both ends
 
-Current engineering reports illustrate both movements, without establishing a cross-generation trend:
+The [Freehand study](../sources/freehand-the-bitter-lesson-comes-to-agent-harnesses.ingest.md) tested whether the choice of harness depends on model tier. It ran the same 63 Terminal-Bench 4 tasks with Freehand and each model family's own harness. Averaged across Claude and GPT, Freehand went from 6.2 percentage points behind at the lower tier to 4.8 points ahead at the higher tier. The shift was clear for Claude. For GPT, the 95% confidence interval for the shift included zero. This comparison shows that the better-performing harness can change on a fixed workload. Switching whole harnesses leaves open which preset a stronger model can dispense with. Holding the tasks fixed also leaves open what structure pays off when a deployment assigns harder work.
+
+Two engineering reports illustrate how scaffolding changes in practice:
 
 - In one author's Fable-oriented rebuild, [principle-level instruction following made checklists, compliance scripts, and synchronization layers unnecessary](../sources/claude-workstream-kit-fable-agent-scaffolding.ingest.md). The report does not hold task difficulty, model generation, or deployment conditions fixed.
 - Separately, an [Opus 4.5 agent loop with compaction and only a high-level web-app prompt fell short](../sources/effective-harnesses-for-long-running-agents.ingest.md); the reported harness added persistent progress artifacts, a structured feature list, incremental work, and explicit browser-based end-to-end testing. This is one deployment configuration, not a stronger-model comparison or a necessity result.
