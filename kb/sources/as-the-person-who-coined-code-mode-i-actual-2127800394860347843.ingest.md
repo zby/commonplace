@@ -26,7 +26,8 @@ In code mode, a model writes a program that calls tools as APIs. Varda favors it
 
 ## Quotes
 
-No source quotes have been retained yet.
+> But if it has to use code mode to edit files, then the file-edit content needs to be written as strings, which need to be escaped, which makes the model dumber.
+> --- `kb/sources/.snapshots/as-the-person-who-coined-code-mode-i-actual-2127800394860347843.md` @ `sha256:4312aa40cc93f60659daff596cd33a793a05ce3d8f573c064b021dc708d73a75` — post 1
 
 ## Connections Found
 
