@@ -9,7 +9,7 @@ description: "A reply for discussions about AI review: distinguish a check for a
 
 ## Scope
 
-That distinction is a reason to test what a better critic can do, not evidence that a particular upgrade improved criticism. The [Commonplace critique instruction](../instructions/critique-note.md) also permits “no surviving attack.” Judge the critic by whether its objection holds up against the text, not by how many faults it reports.
+That distinction is a reason to test what a better critic can do, not evidence that a particular upgrade improved criticism. The [critique instruction](../instructions/critique-note.md) of Commonplace, a framework for agent-operated knowledge bases, also permits “no surviving attack.” Judge the critic by whether its objection holds up against the text, not by how many faults it reports.
 
 ---
 
