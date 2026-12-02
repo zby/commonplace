@@ -7,6 +7,8 @@ a library claim or system definition.
 
 Current retained sets:
 
+- [Collection prototype catalogue replay](./collection-prototype-catalogue-replay.md) — all 24 Sol reviewers recommended the retired catalogue; six described how authors could use the templates without it and still recommended linking to it.
+
 - [Revise and rewrite stops and operator decisions, 2026-11-30](./revise-stops-and-decisions-2026-11-30/README.md) — 12 starts, three item decisions, two held candidates, and the recorded reasons and publication outcomes.
 
 - [Revise assessor smaller-repair trial, 2026-11-23](./revise-assessor-smaller-repair-trial-2026-11-23.md) — across three models the amendment lengthened every assessment without a consistent plan advantage.
