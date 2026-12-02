@@ -901,6 +901,7 @@ plugins:
         'reference/proposals/ingest-source-units-and-supporting-material.md': 'reference/proposals/archive/ingest-source-units-and-supporting-material.md'
         'reference/proposals/lens-prefixed-canonical-record-ids.md': 'reference/adr/096-analysis-passes-declare-their-own-records-under-lens-prefixes.md'
         'reference/proposals/library-served-from-the-installed-package.md': 'reference/adr/086-projects-read-the-library-from-the-installed-package.md'
+        'reference/proposals/lifecycle-split-for-write-and-revise.md': 'reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md'
         'reference/proposals/merging-analysis-runs-back-from-isolated-worktrees.md': 'reference/adr/106-merge-analysis-publications-from-isolated-worktrees.md'
         'reference/proposals/model-partition-registry.md': 'reference/proposals/archive/model-partition-registry.md'
         'reference/proposals/multi-target-validation-cli.md': 'reference/proposals/archive/multi-target-validation-cli.md'

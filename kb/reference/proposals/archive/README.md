@@ -14,6 +14,7 @@ This README is navigation only; it states no rules ([ADR 084](../../adr/084-kind
 
 ## Contents
 
+- [Lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md) — adopted by ADR 143, 2026-12-02. The pre-split 6,103-token two-path `cp-skill-write` baseline (`91c7127bc`) and post-split `o200k_base` token measurements across creation, direct edit, report application, and orientation (`df807b665`).
 - [Multi-target validation in commonplace-validate](./multi-target-validation-cli.md) — adopted in `dc94eed87`, 2026-11-23. The single-target CLI baseline and five-file timing comparison.
 
 - [Model partition registry](./model-partition-registry.md) — retired by ADR 127, 2026-11-10. The 2026-era review identity keyed by model partition, and the registry weighed for validation, aliases and runner defaults.

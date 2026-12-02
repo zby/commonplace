@@ -68,7 +68,7 @@ Option 2 adds only one runbook and one log under `kb/tasks/` using shipped `comm
 
 Relevant Notes:
 
-- [Lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md) — compares-with: downstream proposal building on the `cc4ef8bce` `connected:` mark and `commonplace-note-hash` digest
+- [ADR 143: Split authoring into write, edit, and revise with connect marks](../adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) — decided-by: adopts the `cc4ef8bce` `connected:` mark, `commonplace-note-hash`, and `write`/`edit`/`revise` split, leaving only the recurring sweep open here
 - [Periodic connect-report mining](./periodic-connect-report-mining.md) — compares-with: mines existing connect reports for cross-note themes; Option 2 schedules per-note connect refreshes as the KB grows
 - [ADR 044: User verification replaces global note status](../adr/044-user-verification-replaces-global-note-status.md) — decided-by: protects `user-verified: true` notes against unattended body link edits
 - [Checking retained results trades cost against reliance risk](../../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — rests-on: governs trading sweep cadence against neighborhood staleness

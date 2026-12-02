@@ -10,11 +10,11 @@ Commits `4bfe9fa9d` and `5ee4e5803` shipped a reversible trial of mode separatio
 
 The intended outcome is to settle those open parameters from live use (or a discriminating probe) before promoting the trial to an ADR or rolling back delegation. The explanatory conjecture behind the shipped trial is that drafting misses happen when writers never read constraining notes in another vocabulary, and that a reporter starting from a structured handoff without source prose reaches notes that source-vocabulary searches miss.
 
-A follow-on proposal, [self-orientation for small KBs](./self-orientation-for-small-kbs.md), covers making self-orientation the chosen route below roughly 100 notes rather than only a fallback. A separate successor proposal, [lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md), considers moving edit mode out of `cp-skill-write` into `cp-skill-revise` on top of the `connected:` mark and `commonplace-note-hash` shipped in `cc4ef8bce` (whose open recurring-sweep remainder lives in [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md)).
+A follow-on proposal, [self-orientation for small KBs](./self-orientation-for-small-kbs.md), covers making self-orientation the chosen route below roughly 100 notes rather than only a fallback. [ADR 143](../adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) subsequently split direct editing out of `cp-skill-write` into `cp-skill-edit` on top of the `connected:` mark and `commonplace-note-hash` shipped in `cc4ef8bce` (whose open recurring-sweep remainder lives in [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md)).
 
 ## Current state (as of 2026-12-02)
 
-- **Adopted (as a trial):** commits `4bfe9fa9d` and `5ee4e5803` split [`cp-skill-write`](../../instructions/cp-skill-write/SKILL.md) into Path A (new document) and Path B (edit existing document), added [`orient-before-writing.md`](../../instructions/orient-before-writing.md) with a 4-part structured handoff and in-context reuse, granted `Task` to `cp-skill-write` (for Claude Code; `agy` ignores `allowed-tools` and delegates via `invoke_subagent`), aligned [`cp-skill-connect`](../../instructions/cp-skill-connect/SKILL.md)'s write/connect boundary sentence, and added a routing cue in `AGENTS.md`. No ADR has been written yet.
+- **Adopted (as a trial, then split under ADR 143):** commits `4bfe9fa9d` and `5ee4e5803` added [`orient-before-writing.md`](../../instructions/orient-before-writing.md) with a 4-part structured handoff and in-context reuse, granted `Task` to `cp-skill-write`, aligned [`cp-skill-connect`](../../instructions/cp-skill-connect/SKILL.md), and added a routing cue in `AGENTS.md`. Commit `2b3af0624` ([ADR 143](../adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md)) then moved direct editing out of `cp-skill-write` into `cp-skill-edit`; delegated orientation itself remains an unverified trial.
 - **Unverified trial status:** the trial shipped ahead of its original retrieval probe and Claude Code depth-2 (`Task` inside `context: fork`) verification. On 2026-12-01, a planned retrospective Case 5 probe was cancelled because current writers no longer reliably reproduce the original baseline miss; evaluation therefore depends on live use or a fresh discriminating case.
 - **Motivating episode (Case 5, 2026-11-24):** an agent (Gemini 4 Neon) extracted a theory note from the lead article (commit `d7b028047`) in conversation without loading `cp-skill-write`, assigning rollback, replay, and bookkeeping to the frozen LLM. Its pre-narrowing searches in article vocabulary never opened [Semantic work can be relocated but not eliminated](../../theory/semantic-work-can-be-relocated-but-not-eliminated.md) (present among 24 hits) or found [Scheduler–LLM separation exploits an error-correction asymmetry](../../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md); concept queries (`bookkeeping`, `scheduler`) reached both. The operator narrowed the note in `872cf794e` (now `base-llm-competences-for-autonomous-selection-based-learning.md`).
 - **Case 5 replays (`785ffc64a`, workshop `kb/work/replaying-operator-rulings/case-5-harness-offload-competences/`):** fresh tool-free writers given the two architecture notes produced full harness/model separation in 4 of 5 drafts across Opus and Sol; baseline writers 0 of 5; a topic-specific component-attribution rule 10 of 10 (rejected by the operator as too specific for writing/theory instructions). Replays supplied the notes and did not test autonomous retrieval.
@@ -42,13 +42,7 @@ If live use shows delegated reporters miss constraining notes, fail depth-2 laun
 
 **Operativity path:** edit `cp-skill-write/SKILL.md` Step 5 (and remove `Task` if unneeded), delete or archive `orient-before-writing.md`, and align `cp-skill-connect/SKILL.md` and `AGENTS.md`.
 
-### 4. Split `cp-skill-write` into separate skills
-
-Replace the two internal paths in `cp-skill-write` with separate top-level skills—either `cp-skill-create` / `cp-skill-edit`, or create-only `cp-skill-write` plus expanded `cp-skill-revise` as developed in [lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md).
-
-**Operativity path:** skill-set and manifest/caller migration across `cp-skill-write`, `cp-skill-revise`, `cp-skill-write-multistage`, `cp-skill-review`, `AGENTS.md`, and installed project stubs.
-
-*(Rejected earlier and kept out of the live trial: storing raw orientation findings in `<stem>.brief.md`, which mixes advisory KB state into binding operator intent under ADR 092.)*
+*(Resolved separately by [ADR 143](../adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md): direct editing moved out of `cp-skill-write` into `cp-skill-edit` in `2b3af0624`. Rejected earlier and kept out of the live trial: storing raw orientation findings in `<stem>.brief.md`, which mixes advisory KB state into binding operator intent under ADR 092.)*
 
 ## Forces
 
@@ -67,7 +61,7 @@ Replace the two internal paths in `cp-skill-write` with separate top-level skill
 
 ## Feasibility and commitment scope
 
-All remaining choices edit only skill/instruction prose (`cp-skill-write/SKILL.md`, `orient-before-writing.md`) except Option 4, which changes the public skill boundary and is evaluated in [lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md). The shipped trial has low reversal cost because no tracked artifact schema or Python code depends on it.
+All remaining choices edit only skill/instruction prose (`cp-skill-write/SKILL.md`, `cp-skill-edit/SKILL.md`, `orient-before-writing.md`). The shipped trial has low reversal cost because no tracked artifact schema or Python code depends on it.
 
 ## Adoption criteria (to promote the trial to an ADR or revise it)
 
@@ -79,7 +73,7 @@ All remaining choices edit only skill/instruction prose (`cp-skill-write/SKILL.m
 
 Relevant Notes:
 
-- [Lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md) — compares-with: successor proposal considering moving Path B out of `cp-skill-write` into `cp-skill-revise` with graph-neighborhood orientation
+- [ADR 143: Split authoring into write, edit, and revise with connect marks](../adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) — decided-by: splits direct editing into `cp-skill-edit` while leaving the delegated orientation trial tracked here
 - [Connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) — compares-with: companion proposal whose `connected:` mark and `commonplace-note-hash` shipped in `cc4ef8bce`, leaving only the recurring connect sweep open
 - [Self-orientation for small KBs](./self-orientation-for-small-kbs.md) — compares-with: follow-on threshold rule making self-orientation the chosen route (not only a fallback) below ~100 notes
 - [Deterministic write-context assembly](./deterministic-write-context-assembly.md) — compares-with: covers deterministic mode-aware assembly of fixed contracts while excluding semantic orientation
