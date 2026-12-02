@@ -48,7 +48,7 @@ type: types/tag-readme.md
 - [Strategies and run state](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — different consumption roles justify different retention policies
 - [Continuity across durable carriers](../theory/regenerable-software-splits-continuity-across-durable-carriers.md) — software regeneration splits behaviour and rationale across tests, contracts and explanations while preserving unrecoverable history
 - [RLM, λ-RLM, Tendril, and llm-do](../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) — restriction and persistence distinguish generated capabilities
-- [Adaptation survey and memory governance](../theory/agent-memory-requirements/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md) — the four fields expose governance gaps
+- [Adaptation survey and memory governance](../theory/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md) — the four fields expose governance gaps
 - [Compiled memory views](../theory/agent-memory-requirements/keep-compiled-views-aligned.md) — lineage and authority govern regeneration and drift checks
 - [Code as prompt or symbolic operation](../theory/code-complements-weight-prompt-with-symbolic-operations.md) — consumption path changes what the same artifact does
 - [Commitment creates new ground truth](../theory/commitment-not-derivation-creates-new-ground-truth.md) — added resolutions require supersession rather than recomputation
