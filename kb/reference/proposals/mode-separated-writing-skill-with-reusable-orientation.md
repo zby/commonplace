@@ -10,7 +10,7 @@ Commits `4bfe9fa9d` and `5ee4e5803` shipped a reversible trial of mode separatio
 
 The intended outcome is to settle those open parameters from live use (or a discriminating probe) before promoting the trial to an ADR or rolling back delegation. The explanatory conjecture behind the shipped trial is that drafting misses happen when writers never read constraining notes in another vocabulary, and that a reporter starting from a structured handoff without source prose reaches notes that source-vocabulary searches miss.
 
-A follow-on proposal, [self-orientation for small KBs](./self-orientation-for-small-kbs.md), covers making self-orientation the chosen route below roughly 100 notes rather than only a fallback. A separate successor proposal, [lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md), considers moving edit mode out of `cp-skill-write` into `cp-skill-revise` alongside [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md).
+A follow-on proposal, [self-orientation for small KBs](./self-orientation-for-small-kbs.md), covers making self-orientation the chosen route below roughly 100 notes rather than only a fallback. A separate successor proposal, [lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md), considers moving edit mode out of `cp-skill-write` into `cp-skill-revise` on top of the `connected:` mark and `commonplace-note-hash` shipped in `cc4ef8bce` (whose open recurring-sweep remainder lives in [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md)).
 
 ## Current state (as of 2026-12-02)
 
@@ -80,7 +80,7 @@ All remaining choices edit only skill/instruction prose (`cp-skill-write/SKILL.m
 Relevant Notes:
 
 - [Lifecycle split for write and revise](./lifecycle-split-for-write-and-revise.md) — compares-with: successor proposal considering moving Path B out of `cp-skill-write` into `cp-skill-revise` with graph-neighborhood orientation
-- [Connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) — compares-with: prerequisite proposal adding `connected: "YYYY-MM-DD"` and `source_sha256` on connect reports
+- [Connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) — compares-with: companion proposal whose `connected:` mark and `commonplace-note-hash` shipped in `cc4ef8bce`, leaving only the recurring connect sweep open
 - [Self-orientation for small KBs](./self-orientation-for-small-kbs.md) — compares-with: follow-on threshold rule making self-orientation the chosen route (not only a fallback) below ~100 notes
 - [Deterministic write-context assembly](./deterministic-write-context-assembly.md) — compares-with: covers deterministic mode-aware assembly of fixed contracts while excluding semantic orientation
 - [Recorded revision of write briefs](./recorded-revision-of-write-briefs.md) — compares-with: governs operator approval and recording when a lasting boundary ruling is promoted into a write brief
