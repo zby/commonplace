@@ -1,0 +1,116 @@
+---
+description: "Proposal: narrow cp-skill-write to new documents and expand cp-skill-revise across direct edits, Workjig passes, and rewrites, using graph-neighborhood orientation for bounded edits on connected notes"
+type: reference/types/design-proposal.md
+tags: [context-engineering, kb-maintenance]
+---
+
+# Lifecycle split for write and revise
+
+Commonplace currently organizes its authoring skills by **execution machinery** rather than by **document lifecycle**. [`cp-skill-write`](../../instructions/cp-skill-write/SKILL.md) handles both creating new documents (Path A) and directly editing existing documents (Path B), [`cp-skill-revise`](../../instructions/cp-skill-revise/SKILL.md) wraps only automated Workjig passes and rewrites over reviewable notes, and [`cp-skill-write-multistage`](../../instructions/cp-skill-write-multistage/SKILL.md) straddles both existing-note rewrites (Part A) and new artifacts (Part B).
+
+This proposal builds on the prerequisite [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) proposal and realigns the skills around the **create → connect → revise** lifecycle:
+
+1. **`cp-skill-write` creates new documents only** (drops Path B), keeping KB-wide pre-write orientation ([`orient-before-writing.md`](../../instructions/orient-before-writing.md)) because a new document has no graph neighborhood yet.
+2. **`cp-skill-revise` owns all modifications to existing documents** across three tiers—Tier 0 direct edits (any KB artifact), Tier 1 Workjig passes/triage/apply (reviewable notes), and Tier 2 ground-up `rewrite`—with three-level orientation on Tier 0 edits and regime-specific handling of unconnected notes.
+
+The intended outcome is a simpler creation skill, one unified entry point for modifying existing documents, less redundant KB-wide searching on bounded edits of connected notes, and clear interactive versus automated handling when a note has not yet incorporated a connect report. The explanatory conjecture is that separating creation from modification aligns skill boundaries with both user intent and execution policy, and that for bounded refinements of a connected note, reading implicated linked neighbors supplies adequate orientation without a full KB scan.
+
+## Current state (as of 2026-12-02)
+
+- [`cp-skill-write`](../../instructions/cp-skill-write/SKILL.md) (trial shipped in commits `4bfe9fa9d` and `5ee4e5803`) separates Path A (new document) and Path B (edit existing document) internally, declares `context: fork` and `allowed-tools: Read, Write, Grep, Glob, Bash, Skill, Task`, and invokes [`orient-before-writing.md`](../../instructions/orient-before-writing.md) for qualifying new claims and scope-shifting edits. Path B **already** skips KB-wide orientation on local or claim-preserving edits, loading only the incumbent, any `brief:`, and one backlinks query.
+- **Unverified trial dependencies:** the `4bfe9fa9d`/`5ee4e5803` trial shipped ahead of its adoption criteria in [mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md)—neither the retrieval probe nor the Claude Code depth-2 (`Task` inside `context: fork`) check has run. (In Case 5—the 2026-11-24 live episode that motivated pre-write orientation—an agent drafted a theory note assigning harness-offloadable loop functions to the frozen LLM because its searches missed two standing architecture notes; see [mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md).)
+- [`cp-skill-revise`](../../instructions/cp-skill-revise/SKILL.md) wraps `commonplace-revise` (Workjig passes, triage, apply, publish, and `rewrite`) for reviewable notes only. It runs in-session (no `context: fork`), declares `allowed-tools: Read, Write, Edit, Grep, Glob, Bash` (**missing** `Skill` and `Task`), and forbids creating or editing `<stem>.brief.md` without the operator's word (`SKILL.md` L25, L74). Both `cp-skill-write` and `cp-skill-revise` are already promoted skills in `src/commonplace/scaffold_manifest.py`.
+- **Cross-skill callers of `cp-skill-write` for edits:** [`cp-skill-write-multistage`](../../instructions/cp-skill-write-multistage/SKILL.md) (L22–L23: *"Route a settled edit to `cp-skill-write`"*), [`cp-skill-review`](../../instructions/cp-skill-review/SKILL.md) (L56: brief updates via `cp-skill-write`), and `kb/types/write-brief.md` (L18: cites directive-text rules in `cp-skill-write`). `commonplace-init` refreshes skill stubs without updating existing projects' `AGENTS.md`, and `AGENTS.md.template` carries no write/revise split guidance.
+- **`commonplace-revise` workflow mechanics:** `--quick` launches no reviews and acts only on *fresh* stored findings (`src/commonplace/lib/review_workflows/revise.py`); adding body links before `--quick` stales all 36 body-watching catalog gates ([review architecture](../review-architecture.md#freshness-hash-boundary)) and blinds `--quick`. `rewrite` runs isolated headless workers (`rewrite.py`, `edits.py`, `write-a-rewrite-candidate.md`) that do not read `cp-skill-revise/SKILL.md`.
+- [Connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) is a prerequisite live proposal introducing `connected: "YYYY-MM-DD"`, `source_sha256` on `connect-report`, migration, and a read-only recurring connect sweep.
+
+## Options
+
+### 1. Keep shipped two-path `cp-skill-write` and Workjig-only `cp-skill-revise`
+
+No skill split. Adopt (or skip) [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) directly inside `cp-skill-write` Path B without expanding `cp-skill-revise`.
+
+**Operativity path:** none beyond the prerequisite proposal. Zero skill-routing migration across callers or installed projects, and preserves `cp-skill-revise`'s clean Workjig-only surface, but leaves editing split across three skills (`cp-skill-write` Path B, `cp-skill-revise`, `cp-skill-write-multistage` Part A).
+
+### 2. Create-only `cp-skill-write` + unified 3-tier `cp-skill-revise` (recommended)
+
+Split creation from modification across the two existing promoted skills, consuming `connected: "YYYY-MM-DD"` and `source_sha256` from the prerequisite proposal (degrading cleanly to link/context heuristics if adopted without it):
+
+- **`cp-skill-write` (new documents only):** remove Path B and all edit-mode conditionals. Keep `context: fork`, `Task`, contract loading, Step 4 commission resolution, Step 5 pre-write orientation ([`orient-before-writing.md`](../../instructions/orient-before-writing.md)), Step 7 source-dependency guard, validation, and the required `cp-skill-connect` suggestion. If duplicate check or orientation finds an existing artifact that already `covers` the claim, stop and hand back to `cp-skill-revise` rather than switching to edit mode internally.
+- **`cp-skill-revise` (existing documents, full range):** keep `SKILL.md` slim as a tier router pointing to local sub-files (matching `cp-skill-write-multistage`'s `references/` pattern), and add `Skill` and `Task` to `allowed-tools` so Tier 0 can invoke `cp-skill-ground`, `cp-skill-write-multistage`, `cp-skill-connect`, and `orient-before-writing.md`:
+  - **Tier 0 — Direct edit (`references/direct-edit.md`):** covers *any* KB artifact (notes, proposals, ADRs, instructions, write briefs, `text`). Loads incumbent, `COLLECTION.md`, `type:` spec, sibling `brief:`, and one backlinks lookup; runs delta Step 7 source guard, drops `user-verified` on substantive edits, and validates. Explicitly authorizes creating/updating a paired `<stem>.brief.md` in the same write when the operator fixes lasting boundaries (preserving bidirectional `commonplace-validate` pairing while keeping Tiers 1–2 CLI commands forbidden from mutating briefs).
+  - **Tier 1 — Automated passes and triage (`references/workjig-revise.md`):** existing `commonplace-revise` `--quick`, `--full`, `--pass`, `--finding`, `triage`, `apply`, `publish` for reviewable notes.
+  - **Tier 2 — Ground-up rewrite:** `commonplace-revise rewrite` for unsettled claims on reviewable notes.
+- **Three-level orientation in Tier 0 (avoiding routine-edit read bloat and false safety):**
+  1. *Local or claim-preserving edits:* skip both KB-wide orientation and bulk outbound-link reads—read only linked targets directly touched by the edit, plus `brief:` and backlinks (matching shipped Path B's low read cost).
+  2. *Bounded refinements within existing linked claims (when `connected:` is present and recent):* read only the specific implicated outbound links, backlinks, and `brief:`.
+  3. *New claims, material scope/attribution shifts, or unconnected/stale notes:* run `orient-before-writing.md` (passing existing outbound and inbound links as known context so the reporter skips re-discovering them). State explicitly in Tier 0 that judging whether an edit stayed inside its existing neighborhood is unverified agent judgment carrying a residual miss risk when a constraining note arrived after `connected:`.
+- **Handling unconnected notes by run regime:**
+  - **Interactive Tier 0 edits (judgment over three cheap local signals):** check (i) whether a matching orientation report is already in session context, (ii) whether a `*.connect.md` report sits on disk whose `source_sha256` matches the current file, and (iii) whether the edit is iterative prose polish versus a cold substantive claim change:
+    1. *Iterating in-session* (orientation report in context, or local prose polish on a fresh draft): apply the edit without interrupting the user; remind them to connect once the draft settles.
+    2. *Fresh unapplied connect report on disk (`source_sha256` matches) + small/settling edit:* read the report for free orientation and ask once whether to incorporate its links in this pass (stamping `connected:`) or wait until edits settle.
+    3. *Stale or superseded connect report on disk (`source_sha256` mismatches, or major reshaping edit):* read it for orientation only if helpful, apply the edit first, and warn that the connect report is stale and needs a refresh after edits settle.
+    4. *Cold unconnected note + substantive claim edit + no report in context or on disk:* ask once with the concrete trade-off—run `orient-before-writing.md` first, or apply the edit now and connect once edits settle.
+  - **Automated Workjig runs (aligned with `commonplace-revise` mechanics):**
+    - **`--quick`:** never mutate body links before `--quick` (doing so stales all 36 body-watching gates and blinds `--quick`). Connect *after* `--quick` settles, or escalate to `--full`.
+    - **`rewrite`:** never incorporate/stamp `connected:` before `rewrite` (which rebuilds unsettled claims and clears `connected:`). Read any existing connect report strictly as read-only commission context if helpful.
+    - **`--full`:** if a fresh unapplied connect report (`source_sha256` matches) exists and the note is **not** `user-verified: true`, offer/run link incorporation first before launching the full review sweep; if none exists or the note is `user-verified: true`, surface a pre-run notice rather than mutating links silently.
+
+**Operativity path:** edits to `cp-skill-write/SKILL.md` (create-only + `covers`/duplicate exit), `cp-skill-revise/SKILL.md` (slim router + `Skill`, `Task` in `allowed-tools` + `references/direct-edit.md` and `references/workjig-revise.md`), shared authoring rules factor (Universal Mechanics + Step 7), and cross-skill callers (`cp-skill-write-multistage/SKILL.md`, `cp-skill-review/SKILL.md`, `kb/types/write-brief.md`, `AGENTS.md`, `AGENTS.md.template`). Both `cp-skill-write` and `cp-skill-revise` are already promoted skills, so installed projects pick up the changes on `commonplace-init` (though existing projects' `AGENTS.md` files do not auto-update). Reversal restores Path B to `cp-skill-write` and reverts `cp-skill-revise` and caller pointers.
+
+### 3. Separate `cp-skill-edit` skill alongside create-only `cp-skill-write` and Workjig-only `cp-skill-revise` (boundary-preserving packaging rival)
+
+Keep `cp-skill-revise` strictly a Workjig CLI wrapper for reviewable notes, narrow `cp-skill-write` to create-only, and add a new promoted skill `cp-skill-edit` owning Tier 0 direct edits (all KB artifacts, brief creation/updates, three-level orientation, and interactive unconnected-note judgment).
+
+**Operativity path:** add `cp-skill-edit` to `kb/instructions/`, `.claude/skills/`, `.agents/skills/`, and `MANIFEST.promoted_skills` in `src/commonplace/scaffold_manifest.py`, plus the same caller updates as Option 2. Avoids mixing reviewable-note Workjig constraints (no brief edits, note-only CLI) with general-artifact direct edits inside `cp-skill-revise`, at the cost of adding another top-level promoted skill and requiring users/agents to choose between `cp-skill-edit` and `cp-skill-revise` up front.
+
+### 4. One-pass `write → connect → revise` (drop pre-write orientation)
+
+Adopt Option 2's lifecycle split (and prerequisite `connected:` mark), but retire `orient-before-writing.md`. New notes draft without pre-write orientation; `cp-skill-connect` flags `contradicts` and `narrows` alongside link candidates; `cp-skill-revise` incorporates both links and any thesis narrowing in one pass and stamps `connected:`.
+
+**Operativity path:** delete `orient-before-writing.md`, remove Step 5 orientation from `cp-skill-write`, extend `cp-skill-connect` and `connect-report` with contradiction/narrowing sections, and handle them in `cp-skill-revise`. Cuts discovery from two passes to one per new note, at the cost of **draft anchoring**: once a full draft exists, link incorporation favors adding a footer link (`see-also` / `contrasts`) over rethinking the draft's thesis (the failure mode observed in Case 5).
+
+## Forces
+
+- **Lifecycle versus machinery alignment.** Callers know immediately whether they are creating a new artifact or modifying an existing one, but not always whether an edit needs a 5-line direct fix, a Workjig pass, or a rewrite. Splitting creation (`context: fork` + `Task`) from revision (in-session + `Edit`, plus `Skill`/`Task` for Tier 0 escapes) aligns with [skills are instructions plus routing and execution policy](../../theory/skills-are-instructions-plus-routing-and-execution-policy.md), though Option 3 shows that domain purity (all artifacts vs. reviewable notes only, plus differing write-brief authority) pulls in the opposite direction.
+- **Neighborhood orientation limits and circularity.** Reading only implicated linked neighbors avoids bulk reads on local edits and skips KB-wide search on bounded refinements. However, deciding that *"an edit stayed inside its existing claim neighborhood"* is circular: the edits most likely to miss a constraining note are those where the agent does not know it crossed into another concept area or where a constraining note was authored after `connected:`. Treating that boundary explicitly as unverified judgment—and keeping `orient-before-writing.md` active for any claim/attribution shift—bounds the risk without pretending neighborhood reads are exhaustive.
+- **Interactive flow versus automated workflow invariants.** Forcing `cp-skill-connect` mid-iteration ruins interactive drafting, so interactive Tier 0 uses intent-framed judgment ([fix what the executor can't determine](../../theory/fix-what-the-executor-cant-determine-not-what-it-will.md)). Conversely, automated Workjig commands have hard mechanical invariants: mutating body links before `--quick` stales its stored `watches:` findings, and stamping `connected:` before `rewrite` contradicts `rewrite`'s own clearing of `connected:`.
+- **Rule sharing without skill bloat.** Both `cp-skill-write` and `cp-skill-revise` Tier 0 (or `cp-skill-edit`) need Universal Mechanics and the Step 7 source-dependency guard (~80 lines). Isolating Tier 0 in `references/direct-edit.md` keeps Workjig runs lean while sharing authoring rules through one canonical file or checked inline blocks.
+- **Unverified upstream trial.** Option 2's rejection of Option 4 and its `context: fork` + `Task` rationale rest on the unverified trial in [mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md). If Claude Code blocks depth-2 `Task` inside `context: fork`, `cp-skill-write` shifts toward caller-first/non-forked execution; if delegated orientation fails live evaluation, Option 4 reopens.
+
+## Free choices
+
+- **Shared authoring rules delivery:** extract Universal Mechanics and Step 7 (~80 lines) into one shared library reference read by both `cp-skill-write` and `cp-skill-revise/references/direct-edit.md`, or keep checked inline copies ([checked inline blocks](./checked-inline-blocks-for-shared-instruction-text.md)) to avoid an extra read.
+- **Shared prospecting mechanics between `orient-before-writing.md` and `cp-skill-connect`:** the two share only ~12 lines of repo-local prospecting (`rg` claim-title scan, title-to-path resolution, concept queries, and `x.brief.md` counts as `x.md`), while inputs, filters, and outputs differ. Prefer keeping those 12 lines inline (optionally as a checked inline block if they drift), and extract a small read-only CLI helper (listing claim titles and collection byte counts, also useful to [self-orientation for small KBs](./self-orientation-for-small-kbs.md)) only if shell `rg` boilerplate causes friction.
+- **Fate of `cp-skill-write-multistage` Part A:** keep Part A as a thin pointer to `commonplace-revise rewrite` or fold it into `cp-skill-revise` Tier 2 later.
+- **Staleness threshold on `connected:` for Tier 0:** what age or collection growth since `connected:` triggers a staleness hint during interactive edits.
+
+## Feasibility and commitment scope
+
+Option 2 changes skill prose, `references/` subfiles, `cp-skill-revise` frontmatter (`allowed-tools`), and cross-skill caller pointers—no Python CLI changes beyond the prerequisite proposal's `rewrite.py`/`edits.py` clearing of `connected:`. Commitment scope is moderate because shifting direct edits from `cp-skill-write` to `cp-skill-revise` changes user/agent routing habits, cross-skill pointers, and installed skill stubs (and existing projects' `AGENTS.md` files do not auto-update on `commonplace-init`). Reversal restores Path B in `cp-skill-write` and reverts caller links in one commit.
+
+Feasibility depends on two upstream checks: (1) [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) supplying `connected:` and `source_sha256` (without which interactive/automated stale-report checks fall back to weaker heuristics), and (2) the unverified trial checks in [mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) (`context: fork` + `Task` depth-2 behavior and live retrieval value).
+
+## Adoption criteria
+
+- **Prerequisite settled:** [connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) is adopted (or Option 2 is explicitly scoped to run in degraded mode without `connected:`).
+- **Neighborhood-versus-KB-wide orientation check (tests the central conjecture):** on an edit to a connected note where a note *outside* its current outbound links and backlinks should change or narrow the claim, compare Tier 0 neighborhood orientation against KB-wide `orient-before-writing.md`. Confirm whether Tier 0's trigger reliably escalates claim/attribution shifts to KB-wide orientation—or measure the miss rate and decide whether bounded neighborhood orientation is safe enough.
+- **Skill boundary and caller check:** verify across `cp-skill-write` (new note + `covers`/duplicate handback to `cp-skill-revise`), `cp-skill-revise` Tier 0 (direct edit on both a theory note with paired brief creation and a non-note artifact such as a proposal or ADR), and `cp-skill-revise` Tier 1/2 (`--quick`, `--full`, `rewrite`) that no safeguard is lost, Workjig runs do not load direct-edit rules, `--quick` findings are never staled by pre-pass edits, and every cross-skill caller (`cp-skill-write-multistage`, `cp-skill-review`, `write-brief.md`, `AGENTS.md.template`) routes cleanly.
+- **Interactive unconnected-note check:** exercise all four Tier 0 interactive cases (in-session iteration after `cp-skill-write`, fresh `source_sha256`-matching connect report + small edit, stale/reshaping edit with mismatched `source_sha256`, cold unconnected substantive edit) and confirm the agent neither nags mid-iteration nor silently edits cold substantive claims blind.
+
+---
+
+Relevant Notes:
+
+- [Connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) — compares-with: prerequisite proposal supplying `connected: "YYYY-MM-DD"`, `source_sha256` on connect reports, migration, and read-only recurring sweeps
+- [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) — compares-with: tracks the open remainder and unverified trial dependencies of the shipped `4bfe9fa9d`/`5ee4e5803` orientation trial
+- [Self-orientation for small KBs](./self-orientation-for-small-kbs.md) — compares-with: small-KB threshold for pre-write orientation; under Option 2 it applies to `cp-skill-write` (creation) and the unconnected/claim-shift escape hatch in `cp-skill-revise`
+- [Checked inline blocks for shared instruction text](./checked-inline-blocks-for-shared-instruction-text.md) — compares-with: one candidate mechanism for sharing Universal Mechanics and Step 7 between `cp-skill-write` and `cp-skill-revise` without an extra file read
+- [Review architecture](../review-architecture.md) — evidenced-by: explains why mutating body links before `commonplace-revise --quick` stales body-watching gates
+- [Skills are instructions plus routing and execution policy](../../theory/skills-are-instructions-plus-routing-and-execution-policy.md) — rests-on: governs comparing unified 3-tier `cp-skill-revise` (Option 2) against separate `cp-skill-edit` (Option 3) on execution policy
+- [An author should fix what the executor can't determine, not what it will](../../theory/fix-what-the-executor-cant-determine-not-what-it-will.md) — rests-on: grounds leaving interactive unconnected-note handling to intent-framed agent judgment rather than a rigid gate
+- [Write](../../instructions/cp-skill-write/SKILL.md) — procedure: skill narrowed to new-document creation under Option 2
+- [Revise](../../instructions/cp-skill-revise/SKILL.md) — procedure: skill expanded to own Tier 0 direct edits alongside Workjig passes and rewrites
+- [Multistage write](../../instructions/cp-skill-write-multistage/SKILL.md) — procedure: cross-skill caller routing settled edits and sharing the `references/` subfile pattern
+- [Connect](../../instructions/cp-skill-connect/SKILL.md) — procedure: read-only post-write discovery skill
+- [Orient before writing](../../instructions/orient-before-writing.md) — procedure: pre-draft orientation kept for new claims and claim/attribution shifts on edits
