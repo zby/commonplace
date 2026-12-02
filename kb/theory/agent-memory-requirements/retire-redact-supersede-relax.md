@@ -27,7 +27,7 @@ Some domains also need queryable temporal memory, not only lifecycle labels. Sup
 
 ## Related Systems
 
-Reviewed systems show both partial fulfillment and a common failure mode. cass-memory has candidate/established/proven/deprecated states, harmful-feedback weighting, and decay. REM defines `active`, `contradicted_by`, and `superseded` columns but does not wire them into an actual update path. Lifecycle metadata becomes memory management only when some process reads and acts on it.
+Reviewed systems show both partial fulfillment and a common failure mode. [cass-memory](../../agentic-system-analyses/retained/dicklesworthstone--cass_memory_system/memory.md#mem-obj-feedback-events), a system that turns coding sessions into feedback-scored guidance rules, has candidate/established/proven/deprecated states, harmful-feedback weighting, and decay. [REM](../../agentic-system-analyses/retained/satyammistari--rem/memory.md#mem-abs-memory-withdrawal), an episodic-plus-semantic memory service, defines `active`, `contradicted_by`, and `superseded` columns but does not wire them into an actual update path. Lifecycle metadata becomes memory management only when some process reads and acts on it.
 
 ## Evaluation Questions
 
