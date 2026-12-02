@@ -1,6 +1,6 @@
 ---
 name: cp-skill-review
-description: "Review KB notes with commonplace-review: check status and warnings, run gate sweeps, compression checks, or report criteria (critique, friction, premises, role), and retry or resume runs. Never writes a note; use cp-skill-revise to edit."
+description: "Review KB notes without editing: check status and warnings, run gate sweeps, compression checks or report criteria, and retry or resume reviews. Use cp-skill-revise for automated edits or cp-skill-edit for direct edits."
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Grep, Glob, Bash
@@ -19,7 +19,7 @@ Goal: inspect review status or produce fresh review results for selected notes w
 - Exact flags live in `commonplace-review --help` and `commonplace-review ACTION --help`.
 
 **Cannot do (limitations):**
-- **Never writes, fixes, commits, or reverts notes.** To edit or improve a note, switch to `cp-skill-revise`. Do not launch reviewer sub-agents yourself or review pairs in your own context.
+- **Never writes, fixes, commits, or reverts notes.** For direct edits use `cp-skill-edit`; for automated passes use `cp-skill-revise`. Do not launch reviewer sub-agents yourself or review pairs in your own context.
 - **No recursive directory sweeps or automatic ignored-tree pickup.** Passing a directory covers only its direct frontmatter-bearing notes (skipping indexes, `COLLECTION.md`, type specs, and subdirectories); notes in validation-ignored directories must be named explicitly.
 - **No freshness or catalog results for `role`, `compression-synthesis`, `--criterion-file`, `--input`, or `--fixture` runs.** They never skip as fresh, never replace stored results, and `status` refuses `role` and `compression-synthesis` (inspect output with `commonplace-review show RUN`).
 - **Reviewers cannot search the corpus.** A worker sees only the note, its criterion, files the note directly links to, and at most one criterion-derived local path (such as a snapshot for `(snapshot required)`). Corpus-wide discovery belongs to `cp-skill-connect` or `role`'s pre-collected inbound links.
@@ -53,5 +53,5 @@ Resolve relative links below from this skill's real location in the library.
 1. **Count what will launch before running.** For criteria with freshness, run `commonplace-review status NOTES... [--criteria ...] --stale`. Report the missing/stale count to the operator before spending paid launches; if none, stop. Confirm before launching when the operator has not already authorized that scope or launch count (including unassessed-freshness runs such as `role` and `compression-synthesis`).
 2. **Choose grouping and run.** Use `--grouping bundle` for several catalog gates per note to share fixed context; keep the default `--grouping pair` for one or two gates or when independent contexts matter (bundle vs. pair verdict quality has not been compared). Apply the [execution environment](#execution-environment) rule before launching.
 3. **Read the JSON report.** Check `counts`, `stopped`, `guard`, and per-pair `state`, `outcome`, and `problem`. Exit 0 means every pair has a current result, 1 means incomplete, and 2 means a command failure or another process holding the run. Always inspect `guard.changed`.
-4. **Report results accurately.** If a `role` report lists relied-on terms or claims missing from the note's sibling write brief (`brief:` in frontmatter), tell the operator and offer to add them or create the brief in a separate write step (`cp-skill-write`); never edit a brief without the operator's word.
+4. **Report results accurately.** If a `role` report lists relied-on terms or claims missing from the note's sibling write brief (`brief:` in frontmatter), tell the operator and offer to add them or create the brief in a separate direct edit (`cp-skill-edit`); never edit a brief without the operator's word.
 5. **Stops, retries, or multi-note sweeps.** Follow [run-review-batches.md](../run-review-batches.md) for `--resume`, `retry`, `acknowledge`, and stop handling.

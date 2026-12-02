@@ -20,7 +20,7 @@ the user approves them.
 
 Use this skill when the intended contribution is known but its claims,
 evidence, or synthesis remain unsettled. Route a settled edit to
-`cp-skill-write`. Keep work with no authorized library target in a separate
+`cp-skill-edit`. Keep work with no authorized library target in a separate
 ordinary workshop and stop.
 
 The invoking agent is the **session agent**. It talks with the user, fixes the

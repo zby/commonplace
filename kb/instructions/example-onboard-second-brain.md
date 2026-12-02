@@ -27,7 +27,7 @@ Interview the operator with 5–7 conversational questions covering: role and da
 
 Write the result to `kb/notes/me.md` as a plain note (`type: types/note.md`) or frontmatter-free `text` — `me.md` is descriptive about a person, so a note with no claim title is fine; leave `user-verified` absent.
 
-Run `/cp-skill-connect kb/notes/me.md` to surface candidate links. With operator approval, ask `/cp-skill-write kb/notes/me.md` to apply that report. A decision to add no links is valid.
+Run `/cp-skill-connect kb/notes/me.md` to surface candidate links. With operator approval, ask `/cp-skill-edit kb/notes/me.md` to apply that report. A decision to add no links is valid.
 
 ### 1b. Design new collections
 

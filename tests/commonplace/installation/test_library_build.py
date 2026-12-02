@@ -44,6 +44,16 @@ def _repo(tmp_path: Path, note_body: str) -> Path:
     return repo
 
 
+def test_write_and_edit_share_universal_mechanics() -> None:
+    def mechanics(skill: str) -> bytes:
+        data = (REPO_ROOT / "kb/instructions" / skill / "SKILL.md").read_bytes()
+        marker = b"\n## Universal Mechanics\n"
+        assert data.count(marker) == 1
+        return data.split(marker)[1]
+
+    assert mechanics("cp-skill-write") == mechanics("cp-skill-edit")
+
+
 def test_links_leaving_the_library_are_rewritten(tmp_path: Path) -> None:
     hook = _load_hook_module()
     repo = _repo(
@@ -77,6 +87,8 @@ def test_shipped_library_excludes_collection_owned_analysis(tmp_path: Path) -> N
     hook.prepare_library(REPO_ROOT, out)
 
     assert (out / "instructions/cp-skill-write/SKILL.md").is_file()
+    assert (out / "instructions/cp-skill-edit/SKILL.md").is_file()
+    assert (out / "instructions/guard-named-source-dependencies.md").is_file()
     assert (out / "types/instruction.md").is_file()
     assert (out / "types/note.schema.yaml").is_file()
     assert (out / "theory/COLLECTION.md").is_file()

@@ -1,6 +1,6 @@
 ---
 name: cp-skill-revise
-description: "Edit, improve, triage findings on, or rewrite a KB note with commonplace-revise: focused fixes, triage, quick or full passes, rewrites, stops, and publication. May write the note. Use cp-skill-review for read-only review."
+description: "Run an automated improvement pass on, triage findings on, or rewrite a KB note with commonplace-revise: focused fixes, triage, quick or full passes, rewrites, stops, and publication. May write the note. Use cp-skill-review for read-only review."
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
@@ -10,6 +10,8 @@ argument-hint: "[<note> [--full|--quick|--pass NAME|--finding RESULT|--plan FILE
 # cp-skill-revise
 
 Goal: improve, triage, or rewrite a note through `commonplace-revise` while keeping operator decisions, publication boundaries, and continuation stops explicit.
+
+For a direct interactive edit, connect-report application, or an edit to a non-reviewable artifact, use `cp-skill-edit` instead.
 
 ## What it can and cannot do
 
@@ -52,6 +54,8 @@ Resolve relative links below from this skill's real location in the library.
 1. **Confirm the procedure before launching.** Tell the operator which procedure will run, whether it launches headless workers or reviews, and whether it may write the note. For worker-launching commands, apply the [execution environment](#execution-environment) rule.
    - Pass `--purpose` and `--must-keep` when the operator states them (not with `--plan FILE`, which carries its own). `--must-keep` holds only additions beyond the note's sibling write brief (`brief:` in frontmatter), which every assessor and pass already reads.
    - Use `commonplace-revise` passes when the note's claims stand. Use `commonplace-revise rewrite` when claims or synthesis must be rebuilt from grounded sources; follow [cp-skill-write-multistage](../cp-skill-write-multistage/SKILL.md) to ground sources and write the commission.
+   - Never apply links before `--quick`: body edits stale the findings it consumes. Offer discovery afterward. Do not apply a report before `rewrite`; the rewrite clears `connected:`.
+   - Before `--full` (including the bare default), a connect report for this exact target whose `source_sha256` matches `commonplace-note-hash <target>` can justify an offer when `connected:` is absent or older than the report date. Neither date proves application. Do not offer a pre-pass edit on a verified target or a missing/mismatched digest; mention the reason if a report was found. A full pass never authorizes incorporation. Only if the operator authorizes that report and target, hand back to the session agent for `cp-skill-edit`; finish and validate that edit before starting the full pass. Otherwise proceed without changing links.
 2. **Inspect the report and diff after running.** Check `outcome`, `published`, `held`, `continuation`, and `guard`. Exit 0 means `completed` or `needs-continuation`, 1 means failure or concurrent-edit conflict, and 2 means a command error. Always inspect `guard.changed` (other sessions' edits show up too; nothing is reverted) and review the actual diff rather than relying on a worker's summary.
 3. **Handle publication, held candidates, and continuation.**
    - **`published: true`**: follow [approve-a-text.md](../approve-a-text.md#after-a-revise-run-publishes) — report covered plan entries, note path, diff path, and that the edit is uncommitted and reversible with git.

@@ -24,6 +24,7 @@ The user commissions a new substantive theory note. The default path assumes the
 | writing procedure | overhead | `kb/instructions/cp-skill-write/SKILL.md` | 0 |
 | target collection contract | overhead | `kb/theory/COLLECTION.md` in the checkout example | 1 |
 | note type | overhead | `kb/types/note.md` | 1 |
+| source guard, when triggered | overhead | `kb/instructions/guard-named-source-dependencies.md` | 1 |
 | request and named sources | content | request in context, source reads as needed | 0-2 |
 | orientation report, when used | overhead | returned or supplied report text | 0 |
 | matched passages reopened to resolve ambiguity | content | variable | 0-2 |

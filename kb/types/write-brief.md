@@ -15,7 +15,7 @@ A brief is a sidecar. It sits next to its target, named `<target-stem>.brief.md`
 
 **Force.** A brief binds later writers as intent until a user amends it. Current user direction always prevails. When a request conflicts with the brief, follow the request and state which brief item it amends, then update the brief in the same write, or ask the user when the conflict is not resolvable from the request. Editing a brief affects only the next write of its target. It has no review or freshness consequences.
 
-**Content.** A brief is directive text. Its form follows the directive-text rule in `cp-skill-write`: intent first, then the boundaries every route must respect, with the means left to the writer. Keep it to what the document must do, keep and exclude. Do not copy the document's claims, evidence, outline or prose into the brief. A brief that restates the document drifts from it and adds nothing a writer cannot read in the target.
+**Content.** A brief is directive text. Its form follows the directive-text rule in `cp-skill-write` and `cp-skill-edit`: intent first, then the boundaries every route must respect, with the means left to the writer. Keep it to what the document must do, keep and exclude. Do not copy the document's claims, evidence, outline or prose into the brief. A brief that restates the document drifts from it and adds nothing a writer cannot read in the target.
 
 **Part of its document.** A brief is an integral part of the document it commissions, like a preface written for writers instead of readers. It lives in a sibling file for two reasons only:
 

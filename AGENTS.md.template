@@ -152,6 +152,8 @@ The `cp-skill-*` family (`cp-skill-write`, `cp-skill-connect`, etc.) is availabl
 
 ### Commands and implementation source
 
+Use `cp-skill-write` to create a document, `cp-skill-edit` for direct edits and authorized connect-report application, and `cp-skill-revise` for automated passes and rewrites on reviewable notes.
+
 After writing or editing a KB artifact, run `commonplace-validate <file-path>` unless the workflow already validated the final version.
 
 The `llm-commonplace` package provides `commonplace-*` CLI commands for validation, snapshots, note operations, and the review system. See `<library>/reference/commands.md` for the command catalogue, and prefer each live command's `--help` for exact usage. For exact implementation behavior, inspect the source of the installed package rather than relying on a prose restatement; `commonplace-source` prints the package directory for the same installation that supplies the commands. Use `<library>/reference/` for architecture boundaries, invariants, rationale, and orientation that the implementation does not itself recover.

@@ -56,7 +56,7 @@ Best effort:
 These are this KB's active terms. Read the linked definition when using or
 assessing its technical meaning; the term list is not a substitute for it.
 First-mention glossing and linking in authored artifacts is governed by
-`cp-skill-write`. Capitalize Commonplace in prose; lowercase only in identifiers.
+`cp-skill-write` and `cp-skill-edit`. Capitalize Commonplace in prose; lowercase only in identifiers.
 
 | Term | Definition |
 |---|---|
@@ -175,7 +175,7 @@ Read the target `COLLECTION.md` before writing or connecting, and its type
 spec before writing.
 For ambiguous content placement, read [content routing](./kb/reference/content-routing.md).
 
-Route new claim-bearing KB notes through `cp-skill-write`, optionally running [Orient before writing](./kb/instructions/orient-before-writing.md) first and passing the report to the forked writer.
+Route new claim-bearing KB notes through `cp-skill-write`, optionally running [Orient before writing](./kb/instructions/orient-before-writing.md) first and passing the report to the forked writer. Use `cp-skill-edit` for direct edits to existing artifacts and authorized connect-report application. Use `cp-skill-revise` for automated passes and rewrites on reviewable notes.
 
 | Path | Contribution |
 |---|---|
