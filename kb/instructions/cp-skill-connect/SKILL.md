@@ -10,7 +10,7 @@ model: opus
 
 # Connect — Discovery Only
 
-Find candidate connections for a single artifact and write them to a **discovery report** at `kb/workflow-state/data/current/connect/<collection>/<artifact-name>.connect.md`. The report is the only direct write this skill performs. Do not edit the source artifact, other artifacts, indexes, collection files, or logs.
+Find candidate connections for a single artifact and write them to a **discovery report** at `kb/workflow-state/data/current/connect/<collection>/<artifact-name>.connect.md`. The report is the only retained write this skill performs. Do not edit the source artifact or its `connected:` field, other artifacts, indexes, collection files, or logs.
 
 Connect reports are gitignored; they are immediate downstream context and can be regenerated from the source artifact plus current KB state.
 
@@ -27,7 +27,7 @@ Target: `$ARGUMENTS` — one artifact path or artifact name. If none provided, a
 
 1. Determine the source collection from the target artifact's path (`kb/theory/...` -> `theory`, `kb/reports/retained/foo.md` -> `reports`, etc.). **Hard fail immediately if `kb/<source-collection>/COLLECTION.md` does not exist** — do not attempt discovery, do not fall back to defaults, do not soldier on. Report the missing file path to the user and stop. The COLLECTION.md is the only linking-rules surface; without it the skill has no authorised destinations or labels and any output would be invented.
 2. Read the global [`connect-report`](../../types/connect-report.md) type spec before candidate discovery. It defines the report sections, quality standards, and template you will use while judging candidates.
-3. Read the target artifact fully. Identify its claim, mechanism, implications, scope, and tensions. If the target has no frontmatter (`text` file), continue discovery from its title/body and mark the report as provisional.
+3. Capture the target's bytes once in a private temporary `.md` file outside the workspace. Run `commonplace-note-hash <temporary-file>` and retain its output as `source_sha256`. Read that same unchanged copy fully and use it for all source-content judgments, including frontmatter and existing links. Resolve paths, links, and collection rules from the original target path, not the temporary path. If capture, reading, or hashing fails, stop without saving a report; never substitute a digest from a later read of the live target. Remove the temporary copy when done. Identify the source's claim, mechanism, implications, scope, and tensions. If it has no frontmatter (`text` file), continue discovery from its title/body and mark the report as provisional.
 4. Read `kb/<source-collection>/COLLECTION.md` and find its **outbound-linking section** (heading varies — look for the one that names destinations and labels). Read it as authoritative guidance — extract three things, regardless of whether the section is structured as per-destination blocks, a single labels table with a destinations column, prose, or any mix:
    - **Which local destination collections to prospect from this source** (and which are excluded), and whether the reserved `external` destination is authorized. The destination wildcard `any` includes `external`.
    - **Which labels are authorised for which source->destination pairs**, with the reader-need each label serves.
@@ -127,7 +127,9 @@ Snapshots in `kb/sources/` are immutable; their authored connection surface is n
 
 ## Output
 
-Save the report to `kb/workflow-state/data/current/connect/<source-collection>/<artifact-name>.connect.md`. `<artifact-name>` is the target's filename without its final `.md` and nothing else: `foo.md` gives `foo.connect.md`, and `foo.ingest.md` gives `foo.ingest.connect.md`. Dropping an inner suffix would overwrite another artifact's report. Use the loaded `connect-report` template (`type: types/connect-report.md`) and file-relative markdown links in the body. Tell the user: `Report saved: <full path>`.
+Before saving, check that the live target still has the captured bytes. If it changed or is no longer readable, stop and report that discovery must be rerun. Set the report's `source` to the workspace-relative target path and `source_sha256` to the digest computed from the copy you examined, including for frontmatter-free sources.
+
+Save the report to `kb/workflow-state/data/current/connect/<source-collection>/<artifact-name>.connect.md`. `<artifact-name>` is the target's filename without its final `.md` and nothing else: `foo.md` gives `foo.connect.md`, and `foo.ingest.md` gives `foo.ingest.connect.md`. Dropping an inner suffix would overwrite another artifact's report. Use the loaded `connect-report` template (`type: types/connect-report.md`) and file-relative markdown links in the body. Once validation passes, tell the user: `Report saved: <full path>`.
 
 Every section describes **candidate** signal for a future writer to act on. The connect skill does not author any of these edges into any artifact — the report is the entire connection deliverable.
 

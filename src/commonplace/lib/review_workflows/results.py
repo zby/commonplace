@@ -207,12 +207,23 @@ def note_sha256(note_text: str, criterion_text: str) -> str:
     """SHA-256 over the note parts the criterion watches, or over the whole note.
 
     The whole note is hashed when the criterion declares no valid `watches:`
-    or the note's frontmatter does not parse. The parts are JSON-encoded, so
-    part content cannot forge a part boundary.
+    or the note's frontmatter does not parse.
     """
+    return _note_sha256(note_text, watches(criterion_text))
+
+
+def source_sha256(note_text: str) -> str:
+    """Hash all watchable parts for connect reports, or all text without frontmatter."""
+    return _note_sha256(note_text, WATCHABLE, require_frontmatter=True)
+
+
+def _note_sha256(note_text: str, watched: set[str] | None, *, require_frontmatter: bool = False) -> str:
+    """Normalize line endings and encode watched parts with unambiguous boundaries."""
     note_text = note_text.replace("\r\n", "\n").replace("\r", "\n")
-    watched = watches(criterion_text)
-    parts = note_parts(note_text) if watched is not None else None
+    # Review also watches parts of plain Markdown; connect reports hash all of it.
+    parts = None
+    if watched is not None and (not require_frontmatter or frontmatter.opens_frontmatter(note_text)):
+        parts = note_parts(note_text)
     if parts is None:
         data = note_text
     else:

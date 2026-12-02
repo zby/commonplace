@@ -28,6 +28,7 @@ from commonplace.lib.review_workflows import rewrite as rewrite_module
 from tests.commonplace.review_workflows.brief_helpers import add_brief, captured_inputs
 from tests.commonplace.review_workflows.result_helpers import copy_contract
 from tests.commonplace.review_workflows.test_revise import (
+    CONNECTED,
     EDIT_TYPES,
     FIX,
     NOTE,
@@ -111,8 +112,12 @@ if Path("same-text").exists():
     candidate = text
 else:
     candidate = text.replace("user-verified: true\n", "").replace("Alpha body", "Alpha, rewritten from sources")
+    if not Path("keep-connected").exists():
+        candidate = re.sub(r"^connected: .*\n", "", candidate, flags=re.MULTILINE)
 if kind == "candidate-repair":
     candidate += "REPAIRED.\n"
+    if Path("repair-connected").exists():
+        candidate = candidate.replace("type: types/note.md\n", "type: types/note.md\n" + Path("repair-connected").read_text())
 if Path("bad-bounds").exists():
     candidate = candidate.replace("\n# Alpha\n", "\n# Beta\n")
 outputs["candidate"].write_text(candidate, newline="\n", encoding="utf-8")
@@ -212,7 +217,8 @@ def calls(repo):
 
 
 def test_a_rewrite_runs_its_calls_and_holds_its_candidate_for_the_operator(repo, capsys):
-    original = note_text(repo)
+    original = note_text(repo).replace("user-verified:", CONNECTED + "user-verified:")
+    (repo[0] / NOTE_PATH).write_text(original)
     brief = add_brief(repo[0], NOTE_PATH)
     subprocess.run(["git", "add", "."], cwd=repo[0], check=True)
     subprocess.run(["git", "commit", "-q", "-m", "brief"], cwd=repo[0], check=True)
@@ -252,6 +258,7 @@ def test_a_rewrite_runs_its_calls_and_holds_its_candidate_for_the_operator(repo,
     done = publish(repo, capsys, report)
     assert note_text(repo) == artifact_file(repo, report, "final.md").read_text()
     assert "Alpha, rewritten from sources" in note_text(repo) and "user-verified" not in note_text(repo)
+    assert "connected:" not in note_text(repo)
     assert done["published"]["decided-by"] == "operator" and done["published"]["entries"] == []
     assert done["current-result"]["freshness"] == "fresh" and done["not-current"] is None
     stored = results.read_result(repo[0] / done["current-result"]["result"])     # validates as a review result
@@ -380,6 +387,23 @@ def test_a_candidate_that_breaks_the_bounds_is_refused(repo, capsys):
     assert note_text(repo) == original
 
 
+@pytest.mark.parametrize("repair", [False, True])
+def test_a_rewrite_rejects_connected_before_reviewing_the_candidate(repo, capsys, repair):
+    original = note_text(repo)
+    if repair:
+        (repo[0] / "block-1").touch()
+        (repo[0] / "repair-connected").write_text(CONNECTED)
+    else:
+        original = original.replace("user-verified:", CONNECTED + "user-verified:")
+        (repo[0] / NOTE_PATH).write_text(original)
+        (repo[0] / "keep-connected").touch()
+    code, report, launches = rewrite(repo, capsys)
+    step = "candidate-repair" if repair else "candidate"
+    assert code == 1 and "a rewrite must omit `connected`" in report["stopped"]
+    assert launches == (STEPS if repair else []) + [step, step]
+    assert report["held"] is None and note_text(repo) == original
+
+
 def test_an_accepted_unchanged_candidate_ends_without_a_held_candidate(repo, capsys):
     original = note_text(repo).replace("user-verified: true\n", "")
     (repo[0] / NOTE_PATH).write_text(original)
@@ -476,6 +500,10 @@ def test_a_revised_text_is_published_but_is_not_the_reviewed_result(repo, capsys
     _, report, _ = rewrite(repo, capsys)
     revised = artifact_file(repo, report, "final.md").read_text() + "The operator's sentence.\n"
     path = tmp_path / "revised.md"
+    path.write_text(revised.replace("type: types/note.md\n", "type: types/note.md\n" + CONNECTED))
+    assert revise_main(["publish", report["run-dir"], "--revised", str(path)], harnesses=repo[1]) == 2
+    assert "a rewrite must omit `connected`" in capsys.readouterr().err
+    assert not artifact_file(repo, report, "revised.md").exists()
     path.write_text(revised)
     assert note_text(repo) == original
     done = publish(repo, capsys, report, "--revised", str(path))
@@ -484,6 +512,19 @@ def test_a_revised_text_is_published_but_is_not_the_reviewed_result(repo, capsys
     assert results.freshness(repo[0], NOTE_PATH, f"kb/{criteria.REWRITE_REL}").state == "missing"
     [entry] = [e for e in decisions.entries(repo[0]) if e["note"] == NOTE_PATH]
     assert entry["workflow"] == "rewrite" and entry["revised"] and entry["decision"] == "published"
+
+
+def test_publish_refuses_an_exact_rewrite_candidate_held_before_connected_was_checked(repo, capsys, monkeypatch):
+    original = note_text(repo).replace("user-verified:", CONNECTED + "user-verified:")
+    (repo[0] / NOTE_PATH).write_text(original)
+    (repo[0] / "keep-connected").touch()
+    with monkeypatch.context() as legacy:
+        legacy.setattr(edits, "_connected_problems", lambda *args, **kwargs: [])
+        code, report, _ = rewrite(repo, capsys)
+    assert code == 0 and CONNECTED in artifact_file(repo, report, "final.md").read_text()
+    assert revise_main(["publish", report["run-dir"]], harnesses=repo[1]) == 2
+    assert "a rewrite must omit `connected`" in capsys.readouterr().err
+    assert note_text(repo) == original and not (repo[0] / report["run-dir"] / edits.PUBLISHED).exists()
 
 
 def test_decisions_lists_the_rewrite_publication_and_marks_an_overtaken_candidate(repo, capsys):

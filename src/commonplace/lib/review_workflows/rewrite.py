@@ -344,11 +344,11 @@ Output:
 GIVEN = {
     "candidate": ("The note's text when the run started is `note`; it is not evidence for its own claims. "
                   "The candidate keeps the note's frontmatter `title`, `type` and `brief` declaration and its "
-                  "H1, drops `user-verified` when the body changes and adds no validation failure."),
+                  "H1, omits `connected`, drops `user-verified` when the body changes and adds no validation failure."),
     "candidate-repair": ("The note's text when the run started is `note`; it is not evidence for its own claims. "
                          "A reviewer blocked the candidate `blocked-candidate` with the review `review`; write the "
                          "candidate again, making the changes its findings require. The candidate keeps the "
-                         "note's frontmatter `title`, `type` and `brief` declaration and its H1, drops "
+                         "note's frontmatter `title`, `type` and `brief` declaration and its H1, omits `connected`, drops "
                          "`user-verified` when the body changes and adds no validation failure."),
 }
 ROLES = {
@@ -413,7 +413,8 @@ def _candidate_check(root: Path, artifact: str, start: str, baseline: set[str], 
     def check(outputs: dict[str, str]) -> list[str]:
         problems = [f"report: {problem}" for problem in _missing(outputs["report"], REPORT_SECTIONS)]
         problems += [f"candidate: {problem}"
-                     for problem in edits.artifact_bounds(root, artifact, start, outputs["candidate"], baseline)]
+                     for problem in edits.artifact_bounds(root, artifact, start, outputs["candidate"], baseline,
+                                                          clear_connected=True)]
         if blocked is not None and outputs["candidate"] == blocked:
             problems.append("the candidate is the blocked candidate; make the changes the review requires")
         return problems

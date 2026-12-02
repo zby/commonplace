@@ -72,6 +72,13 @@ Correct for this. When an objection arrives, give leaving the definition unchang
 | `type` | Yes | `types/definition.md`. |
 | `tags` | No | Navigation tags for the concept area the term belongs to. |
 | `user-verified` | No | Optional explicit human attestation; may only be `true` and must be removed after substantive edits. |
+| `connected` | No | Date of an attested decision about what to incorporate from a connect report. |
+
+## Connect report incorporation
+
+`connected: "YYYY-MM-DD"` records the date an agent or operator reviewed a connect report for this artifact and decided what to incorporate, even if they added nothing. Omission means only that no incorporation date is attested. The mark does not establish that connections are current, and validation does not tie it to a report.
+
+Leave the field unset on creation. Report generation and a reverse link added to a neighbor do not warrant stamping the source or neighbor, respectively. Preserve the mark on local or claim-preserving edits, including ordinary simplification passes. Remove it on major scope changes or ground-up rewrites.
 
 ## Template
 

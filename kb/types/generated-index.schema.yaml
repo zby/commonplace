@@ -10,6 +10,7 @@ allOf:
           - type
           - index_source
         properties:
+          connected: false
           type:
             const: types/generated-index.md
           index_source:

@@ -11,6 +11,7 @@ allOf:
           - effort
           - decision
         properties:
+          connected: false
           type:
             const: types/edit-operation.md
           effort:

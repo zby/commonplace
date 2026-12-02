@@ -17,6 +17,8 @@ A connect report records evidence for future KB authoring; it is not itself a du
 
 - Set `source` to the repo-root target artifact path, for example `kb/sources/source-name.md`.
 - Set `source_has_frontmatter` to `true` when the source starts with YAML frontmatter and `false` for raw `text` files.
+- `source_sha256` is required. It holds the lowercase SHA-256 from `commonplace-note-hash` for the source text examined during discovery. The command hashes the title, description, and body, or falls back to normalized-LF text when frontmatter is absent or unparseable.
+- Before applying any report, compare `source_sha256` to `commonplace-note-hash <source-path>`. A match means source text is unchanged, not that connections are current: tags, neighboring artifacts, and collection contracts can change independently. A missing or mismatched digest requires rediscovery or explicit re-review, not automatic application.
 - Use `depth: quick`, `standard`, or `deep` to match the discovery pass that was actually run.
 - Use file-relative Markdown links in the report body.
 
@@ -92,6 +94,7 @@ description: "Discovery report for possible KB connections from one source artif
 type: types/connect-report.md
 source: "{repo-root source path}"
 source_has_frontmatter: {true|false}
+source_sha256: "{digest from commonplace-note-hash for source text examined}"
 date: "{YYYY-MM-DD}"
 depth: standard
 ---

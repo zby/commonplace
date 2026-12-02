@@ -19,6 +19,7 @@ Use an ADR for a concrete architectural decision that has been made and implemen
 | `type` | Yes | `reference/types/adr.md`. |
 | `tags` | No | Navigation tags, usually empty for ADRs. |
 | `status` | No | Decision lifecycle: `accepted`, `superseded`, or `deprecated`. |
+| `connected` | No | Date of an attested decision about what to incorporate from a connect report. |
 
 - The title should start with the numeric ADR prefix used in this collection, then a short decision label.
 - `Status` records the decision lifecycle, not the note-writing status.
@@ -29,6 +30,12 @@ Use an ADR for a concrete architectural decision that has been made and implemen
 - For decisions dated 2026-07-25 or later, the ADR must carry a `## Considered alternatives` section: the options weighed and why each lost, the forces that decided, and any free choices resolved or deliberately left open. A commitment recorded without its alternatives cannot be audited or revisited — and once the design work behind it is archived, the ADR is the only frontier carrier of that reasoning ([ADR 056](../adr/056-adopted-and-retired-proposals-archive-out-of-the-frontier.md)). Compress: a paragraph per option, not the option's full text. "None developed" is admissible content and is itself information about how the decision was reached. ADRs dated earlier predate this requirement and are not retrofitted; 044 and 045 were retrofitted as ADR 056's worked cases.
 - An ADR retains what revising the decision needs and leaves the change narrative to git ([ADR 074](../adr/074-git-is-the-change-history-layer.md)). Context states the forces that would recur if the decision were reverted, not the before-state as a diff. Do not record migration steps, inventories of files touched, implementation details recoverable from `src/commonplace/`, or which documents were edited to match; those are in the implementing commits. A revised or superseding ADR must account for decision-relevant evidence and reasoning retained in its implementation history, including measurements that support or limit the decision. For example, `git log --grep='ADR 0NN'` can help locate implementing and subsequent change commits; a shallow clone may require fetching earlier history.
 - For decisions dated 2026-07-24 or later, the ADR must also name the decision's operativity path: what consumes the changed organization, through which channel, and with what force — in `Consequences`, or in `Decision` when the path is itself part of the choice. A decision without a named consumer is recorded but inert, and the record is where that should become visible. ADRs dated earlier predate this requirement and are not retrofitted. When the decision changes a form, identity, layout, or rule that more than one kind of consumer reads, work through [change a contract that several consumers read](../../instructions/change-a-contract-that-several-consumers-read.md) before implementing it; the operativity path then names the consumer classes that procedure inventoried.
+
+## Connect report incorporation
+
+`connected: "YYYY-MM-DD"` records the date an agent or operator reviewed a connect report for this artifact and decided what to incorporate, even if they added nothing. Omission means only that no incorporation date is attested. The mark does not establish that connections are current, and validation does not tie it to a report.
+
+Leave the field unset on creation. Report generation and a reverse link added to a neighbor do not warrant stamping the source or neighbor, respectively. Preserve the mark on local or claim-preserving edits, including ordinary simplification passes. Remove it on major scope changes or ground-up rewrites.
 
 ## Template
 

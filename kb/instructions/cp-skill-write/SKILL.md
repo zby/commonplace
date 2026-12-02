@@ -13,7 +13,7 @@ argument-hint: "[path | collection | type] [topic or claim/purpose] — a docume
 
 **Target: $ARGUMENTS**
 
-**Intent.** Produce a document that is aligned with this KB's doctrine: the standing rules in the root `AGENTS.md`, the target collection's `COLLECTION.md`, the document's type spec, and the Universal Mechanics below. Together they fix what the document may contribute, its quality bar, structure, vocabulary, and links. When done, the document is saved at its resolved path, meets those rules, has its source-dependent claims grounded, and passes `commonplace-validate`. This skill orients qualifying claims before drafting. Post-write graph placement belongs to `cp-skill-connect`, source records to `cp-skill-ingest`, and verification to a human. The step order binds where it protects the target: the source guard (Step 7) finishes before the first write (Step 8). Wording, and structure within the type contract, are the writer's choice.
+**Intent.** Produce a document that is aligned with this KB's doctrine: the standing rules in the root `AGENTS.md`, the target collection's `COLLECTION.md`, the document's type spec, and the Universal Mechanics below. Together they fix what the document may contribute, its quality bar, structure, vocabulary, and links. When done, the document is saved at its resolved path, meets those rules, has its source-dependent claims grounded, and passes `commonplace-validate`. This skill orients qualifying claims before drafting. Post-write connection discovery belongs to `cp-skill-connect`. Apply a connect report only in an authorized interactive edit. Source records belong to `cp-skill-ingest`, and verification to a human. The step order binds where it protects the target: the source guard (Step 7) finishes before the first write (Step 8). Wording, and structure within the type contract, are the writer's choice.
 
 All documents in the KB live in a **collection**: a directory under `kb/` with a local `COLLECTION.md`, such as `kb/theory/`, `kb/reference/`, or `kb/instructions/`. Each collection that accepts writes has a `COLLECTION.md` with its purpose, intended contribution, quality goal, and linking conventions.
 
@@ -21,7 +21,7 @@ Documents with frontmatter carry a `type:` that names a type-spec doc. The value
 
 ### Step 1 - Parse Arguments & Route Mode
 
-**Edit mode**: first argument is a path to an existing `.md` file. Read it, infer collection from the path, and read its `type:` path from frontmatter. If it has frontmatter but no `type:`, stop and fix that structural problem before editing. If it has no frontmatter, treat it as implicit `text`. Open the type-spec doc named by `type:` before making structural edits.
+**Edit mode**: first argument is a path to an existing `.md` file. Read it, infer collection from the path, and read its `type:` path from frontmatter. For connect-report application, retain the exact bytes from this read. If it has frontmatter but no `type:`, stop and fix that structural problem before editing. If it has no frontmatter, treat it as implicit `text`. Open the type-spec doc named by `type:` before making structural edits.
 
 **New-write mode**: everything else. Extract collection, type, and topic from the arguments. Default an unspecified type to `types/note.md`. Use the collection supplied by the caller or selected by the project's authored routing for this contribution; in this KB, theoretical notes go to `theory`, while scaffold projects commonly use `notes`. If routing does not select one collection, ask. If the requested type is an instruction and no collection is explicit, use collection `instructions`.
 
@@ -55,20 +55,66 @@ For `text`, write raw markdown with no frontmatter only when the user explicitly
 
 1. Resolve the intended contribution (Step 4) and identify the target directory or caller-supplied path. Finalize the default filename from the candidate's title in Step 6.
 2. Orient qualifying new claims using Step 5 — new substantive claims in claim-bearing collections (such as `theory`, `reference`, or a project's `notes` collection). Skip orientation for unstructured `text`, `types/write-brief.md`, and trivial index or stub captures. A completed orientation covering the target collection also serves as the near-duplicate guard. When orientation is skipped, run a targeted `rg` for the new document's distinctive title terms in the target collection (e.g. `rg -i "key term" kb/<collection>/ --glob "*.md"`). Keep this check to distinctive terms; do not enumerate the whole collection. If a near-duplicate already exists, prefer editing it and ask before switching the commission.
-3. Draft the candidate (Step 6), then guard named source dependencies, save, and validate (Steps 7–9).
+3. Draft the candidate (Step 6) without `connected:`. Drafting links into a new document is not a connect-report application. Guard named source dependencies, save, and validate (Steps 7–9).
 
 ## Path B — Edit existing document
 
 1. If the incumbent declares `brief:`, read the sibling brief it names. A target whose own type is `types/write-brief.md` is a brief: edit it like any document, and do not look for a brief of a brief.
 2. Resolve the intended change against the incumbent and any declared brief (Step 4). Run one backlinks lookup on the target path, with no body search beyond that query, so edits don't orphan dependents.
-3. Skip orientation for local or claim-preserving edits. Use Step 5 when the edit introduces a new substantive claim or materially shifts its scope or key attributions.
-4. Draft the candidate (Step 6). Preserve existing frontmatter and links during edits unless the requested change requires changing them.
+3. If this is an authorized interactive connect-report edit, follow the branch below before drafting. Otherwise, do not apply a report or set or advance `connected:`. Skip orientation for local or claim-preserving edits. Use Step 5 when the edit introduces a new substantive claim or materially shifts its scope or key attributions.
+4. Draft the candidate (Step 6). Preserve existing frontmatter and links during edits unless the requested change requires changing them. Preserve `connected:` on local or claim-preserving edits; remove it on a major scope shift or ground-up rewrite. Do not treat a reverse link added to a neighbor as application of the source's report to that neighbor.
 
    For a substantive edit, remove `user-verified` from the candidate. Verification
    attests to the prior substantive contents and must be granted again explicitly
    by a human. Preserve it only when the user has explicitly authorized a
-   mechanical trivial-change workflow.
+   mechanical trivial-change workflow. An edit that only sets `connected:`
+   preserves `user-verified`.
 5. Apply the source guard to the delta, then save and validate (Steps 7–9).
+
+### Path B branch — Apply a connect report interactively
+
+Decide which, if any, of the report's connections to add to one existing,
+editable target. Use this branch only when the user authorizes applying the
+report to that target. Discovery, review-only requests, and ordinary writing
+do not authorize application. Do not edit neighbors, indexes, the report, or
+any other artifact based on its recommendations. Do not combine application
+with a major scope shift or rewrite; discover connections for the revised
+artifact separately.
+
+1. Resolve one report from the request or the current connect-report path for
+   the target. Read it in full. Require `type: types/connect-report.md` and a
+   `source` that identifies the exact workspace-relative target, not merely a
+   matching basename. If the report is missing, ambiguous, unreadable,
+   incomplete, or for a different source, stop and report the problem. Handle
+   missing or malformed digests separately below. A report on an immutable
+   snapshot is not the report on its authored companion.
+2. Retain the exact incumbent bytes read in Step 1. Run
+   `commonplace-note-hash <target-path>` and compare the output to the report's
+   `source_sha256` before considering any candidate for application, whether or
+   not the target already has `connected:`. If hashing fails or the live bytes
+   no longer match the incumbent, stop and report the problem. A digest match
+   means the hashed source text is unchanged, not that the connections are
+   current. Neither date identifies a report or proves it was applied, even
+   when the dates differ.
+3. If the digest is missing, malformed, or mismatched, do not apply the report
+   as-is. Report the reason and request rediscovery or explicit authorization
+   to re-review it against the current target. In a re-review, use the old
+   report only as leads and independently reassess candidates on the current
+   text. In either case, check the candidates against the current artifacts,
+   collection rules, and target type. Keep only authorized, useful, nonduplicate
+   outbound links; resolve links from the target's path, not the report's.
+4. Complete and report the decision, including an explicit decision to add no
+   links. When the loaded target type permits `connected:`, set it to the
+   application date as a quoted `"YYYY-MM-DD"`, even on a completed zero-link
+   decision. Do not copy the report's date. If the user's scope excludes that
+   metadata edit, clarify scope before applying. For an ineligible type, never
+   add the field; if no links are selected, leave the file unchanged. Do not
+   stamp an incomplete, blocked, or review-only result.
+5. Before saving in Step 8, require the live target to still have the exact bytes
+   you reviewed. If it changed, stop without writing and repeat the check and
+   review against the new incumbent before applying. If the candidate is
+   identical to the incumbent, do not rewrite it. After Step 9, tell the user
+   which report was reviewed, what changed, and whether `connected:` was set.
 
 ## Shared writing steps
 
@@ -160,9 +206,11 @@ unambiguous source identity. Read its complete Quotes section and the
   not create source records.
 
 If neither an exact ingest nor a canonical URL can be resolved, stop and ask
-for that source identity rather than inventing an input. This writer invokes
-the grounding skill but never edits an ingest itself, never creates one, and
-introduces no separate result protocol. It reads a source snapshot only for a
+for that source identity rather than inventing an input. This guard invokes
+the grounding skill; the writer does not create or edit an ingest as a way
+to ground a source dependency. An authorized connect-report edit targeting
+an existing ingest leaves its capture metadata and Quotes unchanged. This
+guard introduces no separate result protocol. It reads a source snapshot only for a
 declared `snapshot required` dependency.
 
 ### Step 8 - Save
@@ -180,7 +228,7 @@ commonplace-validate path/to/file.md
 
 Fix structural failures before stopping.
 
-Then suggest `cp-skill-connect` as the next step, for the post-write graph discovery that Step 5 leaves to it. The suggestion is required.
+After an ordinary write or edit, suggest `cp-skill-connect` as the next step for the post-write graph discovery that Step 5 leaves to it. The suggestion is required; it does not authorize applying a report.
 
 ## Universal Mechanics
 

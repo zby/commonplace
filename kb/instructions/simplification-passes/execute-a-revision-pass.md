@@ -57,7 +57,8 @@ Keep the title, type, brief declaration and H1. Only the built-in
 narrower bounds. Otherwise propose title changes only in the report. Keep
 every link target unless you name its removal under `removed-links`, and keep
 every quoted span: a blockquote, or a quotation cited as verbatim. Remove
-`user-verified` after a substantive body change.
+`user-verified` after a substantive body change. Keep the existing `connected:`
+value unchanged, and do not add the field if it is absent.
 
 A `per-item` operation first proposes: return `outcome: proposed` with the
 proposals and apply nothing. Each proposal's `quote` is a passage copied from

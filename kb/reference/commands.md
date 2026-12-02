@@ -34,6 +34,10 @@ Audit `verbatim`-marked quotations across Markdown files or directories, includi
 
 ## Note operations
 
+### commonplace-note-hash
+
+Print the SHA-256 digest that connect reports record in `source_sha256`. It covers the normalized title, description, and body of `PATH`, or the whole text with line endings normalized to LF if frontmatter is missing or malformed. A match means those inputs are unchanged, not that the report's connections are current.
+
 ### commonplace-relocate-note
 
 Rename or move one note (plus its sibling `<stem>.brief.md` write brief if declared) and rewrite KB backlinks. Dry-runs unless `--apply` is passed.

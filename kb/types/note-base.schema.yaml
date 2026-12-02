@@ -37,6 +37,23 @@ properties:
           type: string
       user-verified:
         const: true
+      connected:
+        type: string
+        format: date
+    # Inheriting this schema does not make a local type eligible for the mark.
+    if:
+      required: [connected]
+    then:
+      properties:
+        type:
+          enum:
+            - types/note.md
+            - types/definition.md
+            - types/ingest-report.md
+            - types/source-review.md
+            - reference/types/adr.md
+            - reference/types/design-proposal.md
+          description: this type is not eligible for connected
     additionalProperties: true
   body:
     type: string

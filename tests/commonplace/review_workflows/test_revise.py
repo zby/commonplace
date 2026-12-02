@@ -147,6 +147,9 @@ else:
     else:
         scope = inputs["scope"].read_text(encoding="utf-8") if "scope" in inputs else "all"
         revised = text.replace("user-verified: true\n", "") + f"{name} ({scope}).\n"
+    if Path("change-connected").exists():
+        revised = re.sub(r"^connected: .*\n", "", revised, flags=re.MULTILINE)
+        revised = revised.replace("type: types/note.md\n", "type: types/note.md\n" + Path("change-connected").read_text())
     if name == "readability-and-flow" and ("BADPASS" in text or
             "RETITLE" in text and "was rejected" not in frame):
         revised = text.replace("\n# Alpha\n", "\n# Beta\n")
@@ -169,6 +172,7 @@ PROFILES = ("workflows: {review: {default: s, effort: {simple: s, judgment: j}, 
 NOTE = ("---\ndescription: A note about alpha that is long enough to describe what it is for\n"
         "type: types/note.md\nuser-verified: true\n---\n\n# Alpha\n\nAlpha body {words}.\n")
 NOTE_PATH = "kb/notes/alpha.md"
+CONNECTED = 'connected: "2026-12-02"\n'
 PASSES = REPO_ROOT / "kb/instructions/simplification-passes"
 EDIT_TYPES = ("kb/types/edit-result.md", "kb/types/edit-result.schema.yaml", "kb/types/answers.md",
               "kb/types/answers.schema.yaml")
@@ -337,8 +341,8 @@ def allow_warning_candidate(monkeypatch):
     """Bypass per-pass warning rejection to exercise revise's defense-in-depth hold path."""
     original = edits.artifact_bounds
 
-    def permissive(root, artifact, start, text, baseline, *, baseline_warns=None):
-        return original(root, artifact, start, text, baseline, baseline_warns=None)
+    def permissive(root, artifact, start, text, baseline, *, baseline_warns=None, clear_connected=False):
+        return original(root, artifact, start, text, baseline, clear_connected=clear_connected)
 
     monkeypatch.setattr(edits, "artifact_bounds", permissive)
 
@@ -471,7 +475,7 @@ def test_an_edit_after_the_proposals_overtakes_their_answers(repo, capsys, tmp_p
 
 
 def test_automatic_preparation_publishes_without_a_stop(repo, capsys):
-    original = start(repo)
+    original = start(repo, text=NOTE.format(words="").replace("user-verified:", CONNECTED + "user-verified:"))
     code, report, launches = revise(repo, capsys, NOTE_PATH, "--quick", "--purpose", "p")
     assert code == 0 and launches == ["assess - big", *ORDINARY]
     assert report["outcome"] == "completed" and report["published"] and report["not-published"] is None
@@ -485,7 +489,18 @@ def test_automatic_preparation_publishes_without_a_stop(repo, capsys):
     assert note_text(repo) == (repo[0] / publication["text"]).read_text() != original
     assert [p["profile"]["launch-model"] for p in report["passes"]] == ["big", "small", "big"]
     assert report["new-warnings"] == []
-    assert "user-verified" not in note_text(repo)
+    assert "user-verified" not in note_text(repo) and CONNECTED in note_text(repo)
+
+
+@pytest.mark.parametrize(("before", "after"), [(CONNECTED, ""), (CONNECTED, CONNECTED.replace("-02", "-03")),
+                                               ("", CONNECTED)])
+def test_a_pass_cannot_change_connected(repo, capsys, before, after):
+    original = start(repo, text=NOTE.format(words="").replace("user-verified:", before + "user-verified:"))
+    (repo[0] / "change-connected").write_text(after)
+    code, report, launches = revise(repo, capsys, NOTE_PATH, "--pass", "readability-and-flow")
+    assert code == 1 and launches == [ORDINARY[0], ORDINARY[0]]
+    assert "frontmatter `connected` changed" in report["passes"][0]["reason"]
+    assert not report["published"] and report["held"] is None and note_text(repo) == original
 
 
 def test_a_pass_retries_an_added_validation_warning_and_publishes(repo, capsys, tmp_path):
@@ -571,13 +586,14 @@ CLOSING = "readability-and-flow (all).\n"
 
 def test_a_revised_text_is_published_after_the_candidate_checks(repo, capsys, tmp_path, monkeypatch):
     allow_warning_candidate(monkeypatch)
-    original = start(repo, HELD_WORDS)
+    original = start(repo, text=NOTE.format(words=HELD_WORDS).replace("user-verified:", CONNECTED + "user-verified:"))
     _, ended, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path)))
     candidate = artifact_file(repo, ended, "final.md").read_text()
     source = tmp_path / "revised.md"
     for damage, problem in ((lambda text: text.replace("\n# Alpha\n", "\n# Beta\n"), "the H1 changed"),
                             (lambda text: text.replace("type: types/note.md\n", ""), "frontmatter `type` changed"),
                             (lambda text: text.replace("---\n", "", 1), "frontmatter does not parse"),
+                            (lambda text: text.replace(CONNECTED, ""), "frontmatter `connected` changed"),
                             (lambda text: original, "is the note's current text")):
         source.write_text(damage(candidate))
         code, error = publish(repo, capsys, ended, "--revised", str(source))
@@ -591,7 +607,7 @@ def test_a_revised_text_is_published_after_the_candidate_checks(repo, capsys, tm
         CLOSING, "The operator's closing sentence.\n")              # the operator removes the warning
     source.write_text(revised)
     code, done = publish(repo, capsys, ended, "--revised", str(source))
-    assert code == 0 and note_text(repo) == revised and done["new-warnings"] == []
+    assert code == 0 and note_text(repo) == revised and CONNECTED in revised and done["new-warnings"] == []
     files = done["revised-candidate"]
     assert (repo[0] / files["revised"]).read_text() == revised
     assert (repo[0] / files["candidate"]).read_text() == candidate     # the workflow's candidate is kept

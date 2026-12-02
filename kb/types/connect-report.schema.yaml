@@ -10,9 +10,11 @@ allOf:
           - type
           - source
           - source_has_frontmatter
+          - source_sha256
           - date
           - depth
         properties:
+          connected: false
           type:
             const: types/connect-report.md
           source:
@@ -20,6 +22,10 @@ allOf:
             minLength: 1
           source_has_frontmatter:
             type: boolean
+          source_sha256:
+            type: string
+            pattern: '^[0-9a-f]{64}$'
+            maxLength: 64
           date:
             type: string
             format: date

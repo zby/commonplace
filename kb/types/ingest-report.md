@@ -74,6 +74,12 @@ their differences in meaning made explicit.
 - Link to durable KB artifacts and external sources in the report body. Never
   link to the local `.snapshots/` cache or generated connect reports.
 
+## Connect report incorporation
+
+The optional `connected: "YYYY-MM-DD"` records the date an agent or operator reviewed a connect report for this artifact and decided what to incorporate, even if they added nothing. Omission means only that no incorporation date is attested. The mark does not establish that connections are current, and validation does not tie it to a report.
+
+Leave the field unset on creation. Report generation and a reverse link added to a neighbor do not warrant stamping the source or neighbor, respectively. Preserve the mark on local or claim-preserving edits, including ordinary simplification passes. Remove it on major scope changes or ground-up rewrites.
+
 ## Genre
 
 The ingest's `genre` is the durable source classification. Use the vocabulary

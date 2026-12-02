@@ -30,10 +30,17 @@ Use a design proposal for a finished but unadopted design: the problem, the opti
 | `type` | Yes | `reference/types/design-proposal.md`, including once archived. |
 | `tags` | No | Navigation tags. |
 | `traits` | No | Review-routing traits, e.g. `has-external-sources`. |
+| `connected` | No | Date of an attested decision about what to incorporate from a connect report. |
 
 - The schema enforces the `Proposal` lead and the dated current-state heading; the other clauses are checked by type-conformance review.
 - Review separates the artifact's regions. Current-state claims answer to the system; explanatory conjectures answer to argument and evidence; candidate choices answer to requirements, constraints, consequences, and trade-offs. Intended outcomes are prospective, not claims of achieved results. Do not flag a stated benefit solely because it has not yet been achieved, or demand hesitant wording solely because an explanation remains conjectural. Criticize its explanatory case, feasibility, or requested commitment rather than automatically deleting or hedging it. Neither confident wording nor tentative wording supplies support.
 - Type-conformance review applies the content requirements above without demanding a particular matrix, section layout, or production history. A finished proposal can contain unresolved choices when it makes their consequences and route to resolution inspectable. Before flagging a missing execution check or planning detail, identify what decision-relevant information is absent and why a competent, authorized executor could not determine it from the proposal, inherited rules, and execution evidence. The reviewer's ability to anticipate an issue is not by itself a reason to prescribe a check for it. Claim-title expectations do not apply.
+
+## Connect report incorporation
+
+`connected: "YYYY-MM-DD"` records the date an agent or operator reviewed a connect report for this artifact and decided what to incorporate, even if they added nothing. Omission means only that no incorporation date is attested. The mark does not establish that connections are current, and validation does not tie it to a report.
+
+Leave the field unset on creation. Report generation and a reverse link added to a neighbor do not warrant stamping the source or neighbor, respectively. Preserve the mark on local or claim-preserving edits, including ordinary simplification passes. Remove it on major scope changes or ground-up rewrites.
 
 ## Lifecycle
 

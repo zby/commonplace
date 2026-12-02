@@ -14,6 +14,7 @@ allOf:
           - watches
           - staleness
         properties:
+          connected: false
           type:
             const: types/review-gate.md
           gate_id:

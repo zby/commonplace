@@ -82,7 +82,14 @@ durable report.
    `snapshot_sha256` before analysis. Do not hash a companion PDF, JSON, image,
    or extracted text file.
 
-   In `repair` mode, read the existing `candidate_path` only after this check.
+   Separately, require the connect report's `source` to name `snapshot_path`
+   and its `source_sha256` to match `commonplace-note-hash <snapshot_path>`.
+   If either check fails or the digest is missing, stop and request fresh
+   discovery. Do not compare this normalized digest to `snapshot_sha256`.
+   Discovery examined the snapshot, not the ingest you are drafting; do not
+   stamp the ingest `connected:` on the strength of the snapshot's report.
+
+   In `repair` mode, read the existing `candidate_path` only after these checks.
    If it does not exist, draft it from the authoritative inputs. Treat an
    existing draft as a repair candidate, not as source evidence.
 

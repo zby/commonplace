@@ -24,6 +24,13 @@ Use `source-review` when you want a structured extraction from an external sourc
 | `type` | Yes | `types/source-review.md`. |
 | `tags` | No | Navigation tags for the reviewed source or the claims it supports. |
 | `user-verified` | No | Optional explicit human attestation; creation and source review do not add it automatically. |
+| `connected` | No | Date of an attested decision about what to incorporate from a connect report. |
+
+## Connect report incorporation
+
+`connected: "YYYY-MM-DD"` records the date an agent or operator reviewed a connect report for this artifact and decided what to incorporate, even if they added nothing. Omission means only that no incorporation date is attested. The mark does not establish that connections are current, and validation does not tie it to a report.
+
+Leave the field unset on creation. Report generation and a reverse link added to a neighbor do not warrant stamping the source or neighbor, respectively. Preserve the mark on local or claim-preserving edits, including ordinary simplification passes. Remove it on major scope changes or ground-up rewrites.
 
 ## Template
 

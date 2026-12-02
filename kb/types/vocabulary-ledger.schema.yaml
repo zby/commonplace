@@ -4,6 +4,7 @@ allOf:
   - properties:
       frontmatter:
         properties:
+          connected: false
           type:
             const: types/vocabulary-ledger.md
       body:

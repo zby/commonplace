@@ -152,13 +152,23 @@ def answered(root: Path, path: Path, text: str) -> tuple[dict, list[str]]:
     return parsed.data, list(report.fails)
 
 
+def _connected_problems(before: dict, after: dict, *, clear_connected: bool) -> list[str]:
+    if clear_connected:
+        return ["a rewrite must omit `connected` from the frontmatter"] if "connected" in after else []
+    absent = object()
+    if before.get("connected", absent) != after.get("connected", absent):
+        return ["frontmatter `connected` changed; keep it as it was"]
+    return []
+
+
 def bounds(root: Path, note: str, start: str, text: str, baseline: set[str], *, allow_h1: bool = False,
-           baseline_warns: set[str] | None = None) -> list[str]:
+           baseline_warns: set[str] | None = None, clear_connected: bool = False) -> list[str]:
     """The hard bounds an edited note breaks; empty when it keeps them.
 
     Keep the frontmatter title, type and brief declaration, and the H1 unless
     the specialized title check allows it. Remove `user-verified` after a body
-    change. The validator finds no failure that the start text did not have
+    change. Preserve `connected` unless this is a rewrite, which must omit it.
+    The validator finds no failure that the start text did not have
     (`baseline`), and, when `baseline_warns` is supplied, no new warning either.
     """
     parsed, before = frontmatter.parse(text), frontmatter.parse(start)
@@ -166,6 +176,7 @@ def bounds(root: Path, note: str, start: str, text: str, baseline: set[str], *, 
         return ["the edited note's frontmatter does not parse; keep the note's frontmatter"]
     problems = [f"frontmatter `{key}` changed; keep it as it was" for key in PRESERVED
                 if parsed.data.get(key) != before.data.get(key)]
+    problems += _connected_problems(before.data, parsed.data, clear_connected=clear_connected)
     parts, start_parts = results.note_parts(text), results.note_parts(start)
     if not allow_h1 and start_parts is not None and parts["title"] != start_parts["title"]:
         problems.append(f"the H1 changed; keep `# {start_parts['title']}`")
@@ -179,7 +190,7 @@ def bounds(root: Path, note: str, start: str, text: str, baseline: set[str], *, 
 
 
 def artifact_bounds(root: Path, artifact: str, start: str, text: str, baseline: set[str], *,
-                    baseline_warns: set[str] | None = None) -> list[str]:
+                    baseline_warns: set[str] | None = None, clear_connected: bool = False) -> list[str]:
     """The hard bounds a revised artifact breaks; empty when it keeps them.
 
     An artifact with frontmatter keeps the note bounds of `bounds()`. An
@@ -190,7 +201,8 @@ def artifact_bounds(root: Path, artifact: str, start: str, text: str, baseline: 
     if not text.strip():
         return ["the revised artifact is empty"]
     if frontmatter.opens_frontmatter(start):
-        return bounds(root, artifact, start, text, baseline, baseline_warns=baseline_warns)
+        return bounds(root, artifact, start, text, baseline,
+                      baseline_warns=baseline_warns, clear_connected=clear_connected)
     problems = ["the artifact has no frontmatter; add none"] if frontmatter.opens_frontmatter(text) else []
     title, start_title = results.note_parts(text) or {}, results.note_parts(start) or {}
     if title.get("title") != start_title.get("title"):
@@ -350,13 +362,14 @@ def revised_files(note: str, start: str, final: str, revised: str) -> dict[str, 
             REVISION_DIFF: diff(final, revised, f"{note} (candidate)", f"{note} (revised candidate)")}
 
 
-def revised_problems(root: Path, note: str, start: str, revised: str) -> list[str]:
+def revised_problems(root: Path, note: str, start: str, revised: str, *, clear_connected: bool = False) -> list[str]:
     """What a revised candidate breaks: the candidate bounds of `artifact_bounds()`, and no text to publish.
 
     The per-pass bounds of an edit operation (`preserved()`) do not apply:
     the revision is the operator's.
     """
-    problems = artifact_bounds(root, note, start, revised, validation_fails(root, note, start))
+    problems = artifact_bounds(root, note, start, revised, validation_fails(root, note, start),
+                               clear_connected=clear_connected)
     if revised == start:
         problems.append("the revised candidate is the note's current text; do not publish instead")
     return problems
@@ -539,14 +552,20 @@ def publish_held(root: Path, run_dir: Path, revised: str | None = None, source: 
             raise ValueError(f"the write brief cannot be read; nothing was written: {error}") from error
         if (sha256(brief["brief"]) if "brief" in brief else None) != start_record["brief-sha256"]:
             raise ValueError(f"the write brief of {note} changed since the run; nothing was written")
-        text = final
+        clear_connected = "review" in held  # Only rewrite holds an accepted review.
+        text = final if revised is None else revised
+        if revised is None:
+            problems = _connected_problems(frontmatter.parse(base).data, frontmatter.parse(text).data,
+                                           clear_connected=clear_connected)
+            candidate = "held"
+        else:
+            problems = revised_problems(root, note, base, revised, clear_connected=clear_connected)
+            candidate = "revised"
+        if problems:
+            raise ValueError(f"the {candidate} candidate is refused; nothing was written: " + "; ".join(problems))
         if revised is not None:
-            problems = revised_problems(root, note, base, revised)
-            if problems:
-                raise ValueError("the revised candidate is refused; nothing was written: " + "; ".join(problems))
             for name, content in revised_files(note, base, final, revised).items():
                 write_text(run_dir / "artifact" / name, content)
-            text = revised
         try:
             entry = record_publication(run_dir, root, note, base, text, held.get("entries", []),
                                        observations.timestamp(), decided_by="operator",

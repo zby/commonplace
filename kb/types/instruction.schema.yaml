@@ -9,6 +9,7 @@ allOf:
           - description
           - type
         properties:
+          connected: false
           type:
             const: types/instruction.md
           name:
