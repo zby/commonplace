@@ -62,7 +62,7 @@ Capture an X/Twitter post, thread, or article into ignored `kb/sources/.snapshot
 
 ### commonplace-ingest-handoff
 
-Open (`prepare`), `publish`, `close`, and `prune` the staging handoff under `kb/workflow-state/data/current/ingest/` for an ingest draft. Used by `cp-skill-ingest`.
+Open (`prepare`), `publish`, `close`, and `prune` the staging handoff under `kb/workflow-state/data/current/ingest/` for an ingest draft. Used by `cp-skill-ingest`. The grounding writer uses `append-quotes INGEST ITEMS` to validate and publish only new quote items under the same ingest lock.
 
 ## Review and editing
 

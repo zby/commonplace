@@ -40,6 +40,8 @@ instead of assessing again.
    rewrite will replace is not worth a pass; recommend passes only over the
    parts the assessment expects to survive.
 
+   Before recommending a claim decision, distinguish a missing passage in an already-cited ingest from a passage that does not support the inference. For the former, list distinct `evidence-gaps` in priority order: the exact repository-relative ingest path and the source-side question. Pause without planning edits; put only independent stop reasons in `stop`. Do not ground or write as assessor. In direct use the calling agent handles the same evidence gap as in [continue a revise pass](../continue-a-revise-pass.md), including the request-wide allowance and targeted review. Run `commonplace-review NOTE --criteria semantic/grounding-alignment --force` for that recheck. Fixed passes do not assess evidence.
+
    When the assessment finds that a claim itself is wrong or unsupported,
    the passes cannot fix it: they do not change claims. Set the plan's
    `stop`, name the claim, and name the rewrite route:
@@ -259,7 +261,7 @@ result with an approved finding.
 
 The full procedure (`--full`) reviews the artifact in two phases:
 
-1. Run the applicable critique, friction, premises, grounding-alignment and collection reviews, plus the role report on inbound contexts. Apply only Step 1's stop rules to this evidence; do not plan passes yet. If the artifact needs a stop, return the reason. The run retains the ordinary stopped plan and answers file and launches no further reviews. Otherwise return `stop: null`; the rationale is kept in `artifact/phase-1-assessment.md`.
+1. Run the applicable critique, friction, premises, grounding-alignment and collection reviews, plus the role report on inbound contexts. Apply only Step 1's stop rules to this evidence; do not plan passes yet. Return any missing-passage questions before proceeding, keeping independent stop reasons separate. For an ordinary stop, return the reason. The run retains the ordinary stopped plan and answers file and launches no further reviews. Otherwise return `stop: null`; the rationale is kept in `artifact/phase-1-assessment.md`.
 2. Run the remaining applicable depth-declaring criteria and the type review, then the compression synthesis if there are compression results. Apply the whole of Step 1 to the fresh warn and fail findings, the depth 1 reports, the synthesis and the role report from phase 1. Plan passes on unaffected passages even when a local claim question remains, if the passes serve the purpose.
 
 Both ordinary sweeps publish to the shared store and reuse fresh results. The role report and compression synthesis stay in the run. A review that ends without a result stops the run. After edits, only the criteria whose findings were fixed are re-checked on the published or held text. Every

@@ -87,7 +87,14 @@ def result(outcome, **fields):
     outputs["result"].write_text("---\n" + json.dumps(data) + "\n---\n\n# Report\n\nDone.\n", encoding="utf-8")
 
 
-if kind == "stop-check":
+if kind in ('stop-check', 'assess') and 'MISSINGPASSAGE' in text:
+    outputs['assessment'].write_text('Check the formula separately from the thesis.')
+    decision = {'stop': 'Independent thesis objection' if 'MIXED' in text else None,
+                'evidence-gaps': [{'ingest': 'kb/sources/cited.ingest.md', 'question': 'Which formula?'}]}
+    if kind == 'assess':
+        decision.update({'purpose': 'p', 'must-keep': [], 'passes': []})
+    outputs['decision' if kind == 'stop-check' else 'plan'].write_text(json.dumps(decision))
+elif kind == "stop-check":
     if "BETWEENPHASES" in text:
         Path("kb/notes/alpha.md").write_text(text + "An outside edit.\n", encoding="utf-8")
     outputs["assessment"].write_text("# Substantive assessment\n", encoding="utf-8")
@@ -637,6 +644,36 @@ def test_a_held_candidate_ends_the_run_before_the_next_per_item_pass_asks(repo, 
     assert code == 0 and LONG in note_text(repo)
     code, later, launches = continued(repo, capsys, per_item)
     assert code == 0 and launches == ["list plain-wording small"] and waiting(later)
+
+
+@pytest.mark.parametrize(('mode', 'words'), [('--quick', ''), ('--full', 'MIXED')])
+def test_missing_passage_leaves_only_cited_questions_and_preserves_independent_stop(reviewed, capsys, mode, words):
+    repo = reviewed
+    ingest = repo[0] / 'kb/sources/cited.ingest.md'
+    ingest.parent.mkdir(exist_ok=True)
+    ingest.write_text('Source evidence.')
+    original = start(repo, f'MISSINGPASSAGE {words} [Survey](../sources/cited.ingest.md)')
+    code, ended, _ = revise(repo, capsys, NOTE_PATH, mode)
+    assert code == 0 and not ended['published'] and note_text(repo) == original
+    gap, *other = ended['continuation']['items']
+    assert gap['kind'] == 'evidence-gap' and gap['actor'] == 'session-agent'
+    assert gap['questions'] == [{'ingest': 'kb/sources/cited.ingest.md', 'question': 'Which formula?'}]
+    assert shlex.split(gap['how']['recheck']) == [
+        'commonplace-review', NOTE_PATH, '--criteria', 'semantic/grounding-alignment', '--force']
+    assert [item['kind'] for item in other] == (['plan-stop'] if words else [])
+    assert ingest.read_text() == 'Source evidence.'
+    # The caller runs precisely this command after grounding, on unchanged note bytes.
+    args = shlex.split(gap['how']['recheck'])[1:]
+    assert main(args, harnesses=repo[1]) == 0
+    pair = [(NOTE_PATH, 'kb/instructions/review-gates/semantic/grounding-alignment.md')]
+    [before] = results.status(repo[0], pair)
+    assert before.outcome == 'fail'
+    ingest.write_text('Source evidence. Retained formula.')
+    assert main(args, harnesses=repo[1]) == 0
+    [after] = results.status(repo[0], pair)
+    assert after.outcome == ('warn' if words else 'pass') and after.freshness.state == 'fresh'
+    assert note_text(repo) == original
+    assert revise_module._gap_checks({'evidence-gaps': gap['questions']}, repo[0], NOTE_PATH, 'no cite')
 
 
 def test_a_plan_stop_ends_the_run_and_a_replacement_plan_is_a_new_run(repo, capsys, tmp_path):
@@ -1442,6 +1479,9 @@ if frame.removeprefix("Task:\n").startswith("Review one note"):
                    if any(name in criterion for name in ("warned", "claim-strength")) else "pass")
         if ("EARLYSTOP" in candidate or "POLISHFAIL" in candidate) and "grounding-alignment" in criterion:
             outcome = "warn"
+        if 'MISSINGPASSAGE' in candidate and 'grounding-alignment' in criterion:
+            retained = 'Retained formula.' in Path('kb/sources/cited.ingest.md').read_text()
+            outcome = ('warn' if 'MIXED' in candidate else 'pass') if retained else 'fail'
         if fixed and "warned" in criterion:
             outcome = "pass"
         newline = "\r\n" if "role-in-the-kb" in criterion else "\n"

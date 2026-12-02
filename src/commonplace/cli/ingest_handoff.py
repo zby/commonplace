@@ -25,6 +25,7 @@ from pathlib import Path
 
 from commonplace.lib.ingest_handoff import (
     HandoffError,
+    append_quotes,
     close_handoff,
     load_record,
     prepare_handoff,
@@ -52,6 +53,13 @@ def _prepare(args: argparse.Namespace, repo_root: Path) -> int:
     print(f"output_path: {_shown(record.ingest, repo_root)}")
     print(f"snapshot_sha256: {record.snapshot_sha256}")
     print(f"incumbent: {'none (new output)' if record.incumbent_sha256 is None else 'exists; it stays unchanged until publish'}")
+    return 0
+
+
+def _append(args: argparse.Namespace, repo_root: Path) -> int:
+    for warning in append_quotes(args.ingest, args.items.read_text(encoding='utf-8'), repo_root=repo_root):
+        print(f'warning: {warning}')
+    print(f'Quotes added: {args.ingest}')
     return 0
 
 
@@ -106,6 +114,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     prepare.add_argument("--created-snapshot", action="store_true", help="this run captured the snapshot")
     prepare.set_defaults(run=_prepare)
 
+    append = commands.add_parser('append-quotes', help='validate and append quote items to an existing ingest')
+    append.add_argument('ingest', type=Path)
+    append.add_argument('items', type=Path, help='file containing only new attributed blockquotes')
+    append.set_defaults(run=_append)
+
     publish = commands.add_parser("publish", help="publish a clean candidate and end the run")
     publish.add_argument("record", type=Path, help="the handoff record")
     publish.set_defaults(run=_publish)
@@ -124,7 +137,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.run(args, Path.cwd().resolve())
-    except HandoffError as error:
+    except (HandoffError, OSError, UnicodeError) as error:
         print(f"commonplace-ingest-handoff: {error}", file=sys.stderr)
         return 1
 

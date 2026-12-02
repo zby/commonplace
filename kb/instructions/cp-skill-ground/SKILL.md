@@ -86,33 +86,7 @@ collection's edit-time rule.
      the writer to include the exact marker `(snapshot required)` in the ingest
      link text. The source claim must pass `semantic/grounding-alignment` while
      the verified snapshot is present.
-7. For the bounded-quotes route, append the items yourself:
-   - Retain the ingest's complete incumbent bytes. Construct a candidate by
-     splicing only within the `## Quotes` section, using the incumbent file's
-     newline convention: when the section body is exactly
-     `No source quotes have been retained yet.`, replace only that sentence;
-     otherwise insert the new items after all incumbent items and before the
-     next level-two heading, adding only the separator newlines valid adjacent
-     items need. Preserve every incumbent item and every byte outside the
-     section. Do not merge, deduplicate, reorder, or reword anything.
-   - Recheck the paired paths, source identity, and checksum against the
-     current bytes, write the candidate once, then run
-     `commonplace-validate kb/sources/<slug>.ingest.md`. The validator resolves
-     each attributed extract against the name-paired snapshot and
-     fails on an absent, ambiguous, or out-of-range quote; that check, not your own reading, is
-     the verification — an agent checking text it just transcribed confirms
-     its own copy. Earlier grounding runs produced false extracts by silently
-     repairing capture artifacts (line-break hyphenation, an inline footnote
-     marker, a LaTeX arrow); quote the snapshot's bytes as they are.
-   - Re-read the result and require the intended splice plus exact
-     preservation of all other bytes. If any post-write check or validation
-     fails, restore the retained incumbent bytes exactly, verify that
-     restoration, and report failure rather than leaving an invalid or partial
-     append. A `source quote` failure is about the item, not the splice: fix
-     the extract against the snapshot, never rewrite the file around it.
-     A `populated Quotes section conflicts` failure identifies stale prose
-     outside Quotes. Restore the incumbent and report that non-quote prose must
-     be repaired before grounding is retried; this skill must not repair it.
+7. For the bounded-quotes route, put only the new attributed items in a temporary file. From the repository root run `commonplace-ingest-handoff append-quotes INGEST ITEMS`. This command shares the ingest publication lock, validates the splice against the pinned snapshot before publication, and never restores an old ingest. Do not edit the ingest directly. On a conflict, reread the ingest before deciding whether anything is still needed. On validation failure report the reason; never repair prose outside Quotes. Remove the temporary file.
 8. Return the ingest path and exactly one route: `quotes sufficient`, `quotes
    added`, or `snapshot required`. For `quotes added`, also return the appended
    quote texts. If validation warned that a populated Quotes section coexists

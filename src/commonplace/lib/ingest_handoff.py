@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import re
 import shutil
+import tempfile
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -414,7 +416,70 @@ def close_handoff(record: HandoffRecord) -> None:
     _end(record, "closed")
 
 
+@contextmanager
+def _ingest_write(ingest: Path, repo_root: Path):
+    locks = repo_root / WORKING_ROOT / '.locks'
+    locks.mkdir(parents=True, exist_ok=True)
+    lock = locks / ingest.name
+    try:
+        lock.mkdir()
+    except FileExistsError as exc:
+        raise HandoffError(f'ingest busy: {lock}; check ownership before removing a stale lock') from exc
+    try:
+        yield
+    finally:
+        lock.rmdir()
+
+
+def append_quotes(ingest: Path, items: str, *, repo_root: Path) -> list[str]:
+    """Splice only attributed extracts. Validate in memory, never roll back a live file."""
+    ingest = ingest.resolve()
+    if ingest.parent != repo_root / 'kb/sources' or not ingest.name.endswith('.ingest.md'):
+        raise HandoffError('expected an existing kb/sources/*.ingest.md')
+    lines = items.strip('\r\n').splitlines()
+    if not lines or any(line and not line.startswith('>') for line in lines):
+        raise HandoffError('supply only attributed blockquotes')
+    with _ingest_write(ingest, repo_root):
+        original = read_exact(ingest)
+        blocks = quotes_blocks(original)
+        if len(blocks) != 1:
+            raise HandoffError('expected exactly one Quotes section')
+        block = blocks[0]
+        newline = '\r\n' if '\r\n' in original else '\n'
+        addition = newline.join(lines)
+        if addition in block:
+            raise HandoffError('quote items already retained; reread the ingest')
+        if block.split('\n', 1)[-1].strip() == EMPTY_INGEST_QUOTES_SENTENCE:
+            replacement = block.replace(EMPTY_INGEST_QUOTES_SENTENCE, addition)
+        else:
+            replacement = block + ('' if block.endswith(newline * 2) else newline * 2) + addition + newline * 2
+        heading = INGEST_QUOTES_HEADING_RE.search(original)
+        start = heading.start()  # quotes_blocks found exactly one heading
+        candidate = (original[:start] + replacement + original[start + len(block):]).encode()
+        metadata = frontmatter.parse(original).data
+        snapshot = name_paired_snapshot(ingest)
+        if (exact_sha256(snapshot) != metadata.get('snapshot_sha256') or not snapshot.is_file()
+                or frontmatter.parse(read_exact(snapshot)).data.get('source') != metadata.get('source')):
+            raise HandoffError('name-paired snapshot unavailable or identity differs')
+        result = validate_at_destination(candidate, ingest, repo_root=repo_root)
+        if not result or result.fails or not any('resolve against the pinned snapshot' in p for p in result.passes):
+            raise HandoffError('; '.join(result.fails if result and result.fails else ['quotes not verified']))
+        with tempfile.TemporaryDirectory(dir=ingest.parent, prefix='.ground-') as scratch:
+            temp = Path(scratch) / ingest.name
+            temp.write_bytes(candidate)
+            shutil.copymode(ingest, temp)
+            if read_exact(ingest) != original:
+                raise HandoffError('ingest changed; did not retain quotes')
+            temp.replace(ingest)
+        return result.warns
+
+
 def publish_handoff(record: HandoffRecord, *, repo_root: Path) -> HandoffResult:
+    with _ingest_write(record.ingest, repo_root):
+        return _publish_locked(record, repo_root=repo_root)
+
+
+def _publish_locked(record: HandoffRecord, *, repo_root: Path) -> HandoffResult:
     """Publish the candidate if it is clean and end the run.
 
     The check runs again here, so only bytes that pass it reach the library.

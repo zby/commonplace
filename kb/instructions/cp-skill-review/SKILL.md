@@ -39,7 +39,7 @@ Goal: inspect review status or produce fresh review results for selected notes w
   - Catalog gate ids (`prose/source-residue`), bundle names (`prose`), `type` / `type/<name>`, `collection` / `collection/<path>`.
   - Opt-in criteria (never included by default): `critique`, `friction`, `premises`, individual compression checks (`compression/core-claim-obscured`, `compression/branch-bloat`, `compression/detail-overhang`, `compression/marginal-value-redundancy`; bare `compression` is refused), `compression-synthesis` (one note, requires `--input ROLE=PATH`), and `role` (one note, collects inbound links).
   - Draft gate: `--criterion-file PATH` (evidence only; writes no catalog result).
-  - Use `--force` only when the operator asks to re-judge fresh pairs. Under `--grouping bundle`, a pair with rejected findings is asked alone outside its bundle call.
+  - Use `--force` only when the operator asks to re-judge fresh pairs or the calling agent handles an assessed revision’s evidence-gap continuation. The latter covers only `semantic/grounding-alignment` on the assessed note. Under `--grouping bundle`, a pair with rejected findings is asked alone outside its bundle call.
 
 ## Execution environment
 

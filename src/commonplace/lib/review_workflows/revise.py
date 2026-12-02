@@ -151,7 +151,6 @@ from commonplace.headless.decisions import decide, parse, violations
 from commonplace.headless.harness import HARNESSES, Profile
 from commonplace.headless.jobs import (
     PROBLEM_REF,
-    Answer,
     LaunchFailed,
     OutOfAttempts,
     Run,
@@ -166,6 +165,7 @@ from commonplace.lib.library import (
     library_root,
 )
 from commonplace.lib.naming import write_brief_name_for
+from commonplace.lib.note_parser import find_markdown_links
 from commonplace.lib.review_workflows import (
     criteria,
     decisions,
@@ -513,6 +513,7 @@ class ReviseReport:
     publications: list[dict] = field(default_factory=list)   # the run's publication (`edits.PUBLISHED`)
     not_published: str | None = None  # why the proposed text was not written
     held: dict | None = None          # the candidate held for the operator, and the commands that publish it
+    evidence_gaps: list[dict] = field(default_factory=list)
     plan_stop: str | None = None      # the plan's `stop` text: the assessment is the result
     continuation: dict | None = None  # the unfinished work, as in the run's `CONTINUATION` file
     stopped: str | None = None
@@ -566,7 +567,7 @@ step 1 says, each item as a claim's text; `passes` \
 lists the recommended passes in run order, each a mapping with `pass` (its \
 name) and, when the pass should touch only part of the artifact, `scope` \
 naming that part{finding_field}; `stop` is null, or the reason when the \
-instruction says to stop. {no_writes}
+instruction says to stop for an independent reason. {gap_fields} {no_writes}
 """
 
 STOP_CHECK_PROMPT = """\
@@ -574,7 +575,7 @@ Assess only whether to stop before the remaining reviews. Apply only the stop-ch
 {criterion_input} to `{artifact}` as captured in {artifact_input}. Do not plan passes. \
 {purpose}{must_keep}{brief}{findings}
 Write the assessment and rationale to {assessment}. Write a YAML mapping to {decision}: \
-`stop` is the reason if Step 1 calls for a stop, otherwise null. If unable, write {problem}. {no_writes}
+`stop` is the reason if Step 1 calls for a stop, otherwise null. {gap_fields} If unable, write {problem}. {no_writes}
 """
 
 FINDINGS_INTRO = ("\nThe artifact's stored review results with outcome warn or fail are inputs. Each line gives "
@@ -645,21 +646,56 @@ def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep
         must_keep=(f"The operator's must-keep list for this run is {input_ref(MUST_KEEP)}. " if must_keep
                    else ""),
         brief=f"The write brief is {input_ref('brief')}. " if brief else "",
+        gap_fields='For missing passages only, add `evidence-gaps`: a list of {ingest, question} mappings, '
+                   'with exact repository-relative cited ingest paths and distinct source-side questions. '
+                   'Leave passes empty while evidence is pending. Keep independent stop reasons in `stop`.',
         findings=listed, finding_field=FINDING_FIELD if findings else "",
         assessment=output_ref("assessment"), plan=output_ref("plan"), no_writes=NO_WRITES)
     return prompt, inputs
 
 
+def _gap_checks(data: dict, root: Path, artifact: str, text: str) -> list[str]:
+    if 'evidence-gaps' not in data:
+        return []
+    gaps = data['evidence-gaps']
+    if not isinstance(gaps, list) or (gaps and data.get('passes')):
+        return ['evidence-gaps requires a list and no planned passes']
+    sources = root / 'kb/sources'
+    cited = set()
+    for link in find_markdown_links(frontmatter.strip(text)):
+        path = link.partition('#')[0]
+        if path.endswith('.ingest.md') and not Path(path).is_absolute():
+            target = ((root / artifact).parent / path).resolve()
+            if target.parent == sources and target.is_file():
+                cited.add(_rel(root, target))
+    seen = set()
+    for gap in gaps:
+        if (not isinstance(gap, dict) or set(gap) != {'ingest', 'question'}
+                or not isinstance(gap['ingest'], str) or gap['ingest'] not in cited
+                or not isinstance(gap['question'], str) or not gap['question'].strip()):
+            return ['each evidence gap must name an already-cited ingest and a source-side question']
+        pair = gap['ingest'], gap['question'].strip()
+        if pair in seen:
+            return ['list each distinct source-side question only once per ingest']
+        seen.add(pair)
+    return []
+
+
 def _assess(run: Run, root: Path, artifact: str, prompt: str, inputs: dict[str, str], known: dict[str, Pass],
-            profile: Profile) -> Answer:
-    """Ask for the assessment and plan; keep the assessment and return its answer."""
+            profile: Profile, report: ReviseReport) -> str:
+    """Separate the assessor's evidence handoff from the executable plan."""
     data, answer = decide(run, "assessment", prompt, PLAN_SCHEMA, output="plan", also=["assessment"],
-                          check=lambda data, _text: plan_checks(data, known, root, artifact), attempts=ATTEMPTS,
+                          check=lambda d, _: (_gap_checks(d, root, artifact, inputs['artifact']) +
+                              plan_checks({k: v for k, v in d.items() if k != 'evidence-gaps'}, known, root, artifact)),
+                          attempts=ATTEMPTS,
                           inputs=inputs, profile=profile)
     if data is None:
         raise Stop(f"assessment: worker problem: {answer.problem}")
     run.accept(ASSESSMENT, answer.outputs["assessment"])
-    return answer
+    if 'evidence-gaps' in data:
+        report.evidence_gaps = data.pop('evidence-gaps')
+        return yaml.safe_dump(data, sort_keys=False)
+    return answer.outputs['plan']
 
 
 def _asks(finding: Finding) -> bool:
@@ -1014,9 +1050,9 @@ def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pa
     _require_review_target(root, report.artifact, inputs["artifact"])
 
     def check(data, _text):
-        if set(data) != {"stop"} or (data["stop"] is not None and not data["stop"].strip()):
+        if set(data) - {'evidence-gaps'} != {"stop"} or (data["stop"] is not None and not data["stop"].strip()):
             return ["supply only `stop`, either null or a non-empty reason"]
-        return []
+        return _gap_checks(data, root, report.artifact, inputs['artifact'])
 
     decision, answer = decide(run, "phase-1-assessment", prompt, {"stop": (str, type(None))}, check=check,
                               also=["assessment"], inputs=inputs, attempts=ATTEMPTS, profile=profile)
@@ -1024,8 +1060,10 @@ def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pa
         raise Stop(f"phase-1 assessment: worker problem: {answer.problem}")
     _require_review_target(root, report.artifact, inputs["artifact"])
     stop = decision["stop"]
-    run.accept(ASSESSMENT if stop else "phase-1-assessment.md", answer.outputs["assessment"])
-    if stop:
+    report.evidence_gaps = decision.get('evidence-gaps', [])
+    paused = stop or report.evidence_gaps
+    run.accept(ASSESSMENT if paused else "phase-1-assessment.md", answer.outputs["assessment"])
+    if paused:
         _assessment_evidence(run, report, findings, reports, ASSESSMENT_INPUTS)
         return yaml.safe_dump({"purpose": purpose or "Check whether to proceed with revision.",
                                MUST_KEEP: list(must_keep), "passes": [], "stop": stop}, sort_keys=False)
@@ -1274,7 +1312,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                         _require_review_target(root, artifact, start)
                     _assessment_evidence(run, report, findings, reports, ASSESSMENT_INPUTS)
                     prompt, inputs = request(findings, reports)
-                    proposed = _assess(run, root, artifact, prompt, inputs, known, profiles["judgment"]).outputs["plan"]
+                    proposed = _assess(run, root, artifact, prompt, inputs, known, profiles["judgment"], report)
                     if review is not None:
                         _require_review_target(root, artifact, start)
             else:
@@ -1402,6 +1440,9 @@ def _run_plan(run: Run, root: Path, artifact: str, proposed: str, known: dict[st
         run.accept(STOP_ANSWERS, answers.pending(_rel(root, question), question.read_bytes()))
         return
 
+    if report.evidence_gaps:
+        return
+
     def publish(text: str) -> None:
         _publish(root, artifact, run.root, start, text, brief, report)
         if recheck:
@@ -1499,10 +1540,17 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
             command=_apply(files, purpose, must_keep),
             record=decisions.RECORD.format(file="FILE"), answers_files=files,
             evidence=[path for given in report.triage["results"] for path in (given["question"], given["answers"])])
+    gap_id = None
+    if report.evidence_gaps and not failure:
+        gap_id = add('evidence-gap', 'Check the cited sources before presenting claim decisions.', 'session-agent',
+            evidence=[f'{artifact_dir}/{ASSESSMENT}'])
+        items[-1]['questions'] = report.evidence_gaps
+        items[-1]['how']['recheck'] = shlex.join(['commonplace-review', artifact, '--criteria',
+                                                  'semantic/grounding-alignment', '--force'])
     if report.plan_stop:
         stop_file = f"{artifact_dir}/{STOP_ANSWERS}"
         add("plan-stop", f"The plan stops with a proposal, which names its own route: {report.plan_stop}", "operator",
-            record=decisions.RECORD.format(file=stop_file), answers_files=[stop_file],
+            after=[gap_id] if gap_id else [], record=decisions.RECORD.format(file=stop_file), answers_files=[stop_file],
             evidence=[f"{artifact_dir}/{ASSESSMENT}", f"{artifact_dir}/{PLAN}"])
     held = None
     if report.held:

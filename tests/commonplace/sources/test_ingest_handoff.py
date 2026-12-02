@@ -6,7 +6,9 @@ altered retained quotes, and a write before acceptance would lose the
 incumbent, so each source-integrity rule is pinned.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 
 import pytest
 import yaml
@@ -17,6 +19,7 @@ from commonplace.lib.ingest_handoff import (
     CANONICAL_EMPTY_QUOTES,
     HandoffError,
     HandoffRecord,
+    append_quotes,
     check_handoff,
     close_handoff,
     load_record,
@@ -98,6 +101,61 @@ def pair(tmp_path: Path) -> tuple[Path, Path, str]:
     ingest = tmp_path / "kb/sources/paper.ingest.md"
     ingest.write_bytes(_ingest(checksum).encode("utf-8"))
     return ingest, snapshot, checksum
+
+
+def test_failed_quote_append_never_rolls_back_another_writer(pair, monkeypatch):
+    from commonplace.lib import ingest_handoff
+
+    ingest, snapshot, checksum = pair
+    root = ingest.parents[2]
+    items = _populated_quotes(checksum).split('\n\n')[1]
+    first = append_quotes(ingest, items, repo_root=root)
+    assert isinstance(first, list)
+    after_first = ingest.read_bytes()
+    checking, release = Event(), Event()
+    validate = ingest_handoff.validate_at_destination
+
+    def blocked(*args, **kwargs):
+        checking.set()
+        assert release.wait(5)
+        return validate(*args, **kwargs)
+
+    monkeypatch.setattr(ingest_handoff, 'validate_at_destination', blocked)
+    second = items.replace('Shorter contexts help agents.', 'A paper')
+    with ThreadPoolExecutor() as pool:
+        failing = pool.submit(append_quotes, ingest, items.replace('Shorter', 'Made up'), repo_root=root)
+        try:
+            assert checking.wait(5)
+            with pytest.raises(HandoffError, match='busy'):
+                append_quotes(ingest, second, repo_root=root)
+        finally:
+            release.set()
+        with pytest.raises(HandoffError, match='source quote'):
+            failing.result()
+    assert ingest.read_bytes() == after_first
+    append_quotes(ingest, second, repo_root=root)
+    assert items in ingest.read_text() and second in ingest.read_text()
+    before = ingest.read_bytes()
+    snapshot.unlink()
+    with pytest.raises(HandoffError, match='snapshot'):
+        append_quotes(ingest, items.replace('Shorter', 'Another'), repo_root=root)
+    assert ingest.read_bytes() == before
+
+
+def test_append_quotes_cli_preserves_crlf_and_refuses_other_sections(pair, tmp_path, monkeypatch):
+    ingest, _, checksum = pair
+    monkeypatch.chdir(tmp_path)
+    incumbent = ingest.read_text().replace('\n', '\r\n').encode()
+    ingest.write_bytes(incumbent)
+    quotes = _populated_quotes(checksum).split('\n\n')[1]
+    items = tmp_path / 'items.md'
+    items.write_text(quotes + '\n\n## Summary\n\nAn unauthorized edit.')
+    argv = ['append-quotes', str(ingest), str(items)]
+    assert handoff_main(argv) == 1 and ingest.read_bytes() == incumbent
+    items.write_text(quotes)
+    assert handoff_main(argv) == 0
+    assert ingest.read_bytes() == incumbent.replace(
+        b'No source quotes have been retained yet.', quotes.replace('\n', '\r\n').encode())
 
 
 def _prepare(ingest: Path, **options: object) -> HandoffRecord:
