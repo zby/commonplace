@@ -28,11 +28,13 @@ For an initial trial, allow one batch of at most two pairs per revision request,
 | Snapshot absent, mismatched, or unverifiable | Report what prevented the check. Do not recommend narrowing on that basis or retry the same unchanged inputs. |
 | Source checked but proposition not established | State what was checked and which claim remains unsupported. Leave narrowing, removal, or replacement to the operator. |
 
-## The shared write
+## Shared-write safeguard
 
 A request to revise one note would authorize one additional kind of edit: retaining validated quotes in an ingest the note already cites. A successful append belongs to the ingest, not to a candidate revision of the note. Do not roll it back if the note later stops. Report the ingest path and retained quote separately from whether the note was published, held, or left unchanged.
 
-Two notes can cite the same ingest. A note publication lock cannot protect that file. Before enabling automatic writes, the grounding writer must ensure that neither an append nor restoration after failed validation can overwrite another writer’s change. This guarantee must hold across grounding callers, not just between two revision commands. The choice of locking or conflict detection can stay with the writer. This protection is independently useful: the writing skills already share the same writer.
+Two notes can cite the same ingest. A note publication lock cannot protect that file. Before enabling automatic writes, the grounding writer must ensure that neither an append nor restoration after failed validation can overwrite another writer’s change. This guarantee must hold across grounding callers, not just between two revision commands. The writer may serialize changes per ingest or detect conflicts. In either case, it must not write a candidate based on stale bytes or restore an old copy over a newer edit. On an unresolved conflict, leave the other edit intact and report that the quote was not retained.
+
+## Targeted recheck
 
 A quote passing validation establishes that the words occur in the pinned source, not that they warrant the inference. Current review freshness checks the watched note text, the criterion and the output contract, not the cited ingest. After a batch returns usable evidence, the caller would request one forced `semantic/grounding-alignment` review of the current note, publishing its result to the ordinary review store for that note and criterion. That reviewer, not the assessor or grounding writer, owns the new verdict. A successful recheck replaces the stored result even if other findings still fail; `commonplace-review status` must show that result. A failed recheck leaves the use unverified. The revision contract would authorize this specific recheck, not arbitrary forced sweeps or invalidation of every note citing the ingest.
 
@@ -53,4 +55,4 @@ The writing skills demonstrate the grounding handoff; neither revision path abov
 - In a mixed case modeled on the adaptation-survey run, the new stored review clears the formula objection only if the passage supports it. The four-requirement objection still stops revision. The report identifies the retained quote and the unchanged note.
 - Two notes sharing an ingest can request different quotes without loss, including when one append fails validation. An unavailable snapshot produces no ingest change and no claim verdict.
 
-Until these conditions hold, retain the separate grounding procedure. Automatic invocation could later be disabled without removing valid retained quotes. No change to review admissibility or to the operator’s authority over claims is proposed.
+Until these conditions hold, keep grounding manual. Once the shared-write safeguard and targeted recheck pass these cases, the proposed default is to invoke grounding when a missing passage would otherwise stop an assessed revision. The revision request covers that bounded append and recheck without a separate approval for each quote. It does not authorize a new revision run. Automatic invocation could later be disabled without removing valid retained quotes. No change to review admissibility or to the operator’s authority over claims is proposed.
