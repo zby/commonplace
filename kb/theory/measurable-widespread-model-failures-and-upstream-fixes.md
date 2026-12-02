@@ -3,6 +3,7 @@ description: "When to discount the lifetime of agent instructions that compensat
 type: types/note.md
 traits: [title-as-claim]
 tags: [kb-maintenance, curation]
+connected: "2026-11-11"
 ---
 
 # Measurable, widespread model failures are candidates for upstream fixes

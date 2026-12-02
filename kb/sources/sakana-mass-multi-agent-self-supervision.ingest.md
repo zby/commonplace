@@ -7,6 +7,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 7bb64c0be9502072c8f3b1d56fabf4d25264f6606c2d3769d46b54aa756e9ca6
 ingested: "2026-10-24"
+connected: "2026-10-24"
 type: types/ingest-report.md
 domains: [self-improving-systems, multi-agent-orchestration, oracle-design, post-training]
 learning_claims: true

@@ -3,6 +3,7 @@ description: "Explains why an input stream alone can't answer 'what to store' in
 type: types/note.md
 traits: [title-as-claim, has-comparison]
 tags: [agent-memory, context-engineering, learning-theory]
+connected: "2026-07-17"
 ---
 
 # Open-domain memory retention needs a declared output spec

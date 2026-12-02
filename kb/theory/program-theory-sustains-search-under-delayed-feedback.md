@@ -3,6 +3,7 @@ description: "Holding a program's theory is tested by whether a partial, tentati
 type: types/note.md
 traits: [title-as-claim]
 tags: [self-improving-systems, theory-builder, improvement-loop, learning-theory]
+connected: "2026-08-30"
 ---
 
 # Holding a program theory means sustaining coherent search under delayed feedback

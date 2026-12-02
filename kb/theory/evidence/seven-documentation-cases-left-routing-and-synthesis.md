@@ -3,6 +3,7 @@ description: "A seven-artifact Commonplace sweep found that direct source access
 type: types/note.md
 traits: [title-as-claim]
 tags: [artifact-analysis, kb-maintenance, context-engineering, document-system, learning-theory]
+connected: "2026-08-24"
 ---
 
 # Seven documentation cases left routing and synthesis

@@ -3,6 +3,7 @@ type: types/note.md
 description: Explains why improving context selection within a fixed operation interface cannot establish that the interface admits every useful active-context projection.
 traits: [title-as-claim, has-comparison, has-external-sources]
 tags: [context-engineering, computational-model, architecture, evaluation]
+connected: "2026-08-27"
 ---
 
 # A context-operation interface bounds the projections its policy can realize

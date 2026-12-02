@@ -3,6 +3,7 @@ description: "A search controller should be evaluated by the branches and probes
 type: types/note.md
 traits: [title-as-claim]
 tags: [evaluation, self-improving-systems, improvement-loop, learning-theory, goal-prioritization]
+connected: "2026-08-30"
 ---
 
 # A search controller is tested by what it brings to stronger evaluation

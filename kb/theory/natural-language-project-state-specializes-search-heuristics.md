@@ -3,6 +3,7 @@ description: "The natural-language part of project state may specialize general 
 type: types/note.md
 traits: [title-as-claim]
 tags: [context-engineering, self-improving-systems, theory-builder, improvement-loop, learning-theory]
+connected: "2026-08-30"
 ---
 
 # Natural-language project state may specialize weight-resident search heuristics

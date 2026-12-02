@@ -3,6 +3,7 @@ description: "Open-ended improvement must choose which questions, candidates, ex
 type: types/note.md
 traits: [title-as-claim]
 tags: [computational-model, self-improving-systems, improvement-loop, evaluation, learning-theory, goal-prioritization]
+connected: "2026-08-30"
 ---
 
 # Open-ended improvement must allocate search before decisive evaluation is available

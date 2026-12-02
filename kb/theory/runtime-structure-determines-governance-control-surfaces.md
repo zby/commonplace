@@ -3,6 +3,7 @@ description: Runtime structure and runtime governance are separable, but the run
 type: types/note.md
 traits: []
 tags: [architecture, computational-model, commonplace-architecture, observability]
+connected: "2026-07-07"
 ---
 
 # Runtime structure determines the control surfaces available to governance

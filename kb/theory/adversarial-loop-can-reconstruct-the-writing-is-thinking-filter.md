@@ -3,6 +3,7 @@ description: "The writing-is-thinking filter is the loop's, not the pen's — an
 type: types/note.md
 traits: [title-as-claim]
 tags: [document-system, evaluation]
+connected: "2026-06-16"
 ---
 
 # An adversarial human-agent loop can reconstruct the writing-is-thinking filter

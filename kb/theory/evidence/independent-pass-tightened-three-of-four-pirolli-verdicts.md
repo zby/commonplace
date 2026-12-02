@@ -3,6 +3,7 @@ description: "A Commonplace grounding case changed three of four support verdict
 type: types/note.md
 traits: [title-as-claim, has-comparison, has-external-sources]
 tags: [evaluation, kb-maintenance, claims-and-grounding]
+connected: "2026-08-26"
 ---
 
 # An independent pass tightened three of four Pirolli grounding verdicts

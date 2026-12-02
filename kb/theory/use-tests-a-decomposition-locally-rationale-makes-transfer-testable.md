@@ -3,6 +3,7 @@ description: Running a decomposition confirms only that it sufficed here; becaus
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
 tags: [learning-theory, continual-learning, evaluation]
+connected: "2026-07-27"
 ---
 
 # Use tests a decomposition locally; retained rationale is what makes transfer testable

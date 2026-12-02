@@ -3,6 +3,7 @@ description: "A search judgment is lightweight when its authority stops at alloc
 type: types/note.md
 traits: [title-as-claim]
 tags: [self-improving-systems, improvement-loop, learning-theory, goal-prioritization]
+connected: "2026-08-30"
 ---
 
 # Lightweight search control allocates further search without licensing adoption

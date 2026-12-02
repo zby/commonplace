@@ -3,6 +3,7 @@ description: "Between an improvement objective and its oracles sits a target lev
 type: types/note.md
 traits: [title-as-claim]
 tags: [self-improving-systems, evaluation, learning-theory, goal-prioritization]
+connected: "2026-07-26"
 ---
 
 # A proximate target is checked for achievement, not for warrant

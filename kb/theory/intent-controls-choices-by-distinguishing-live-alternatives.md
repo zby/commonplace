@@ -3,6 +3,7 @@ description: "A stated intent controls a local choice only when it changes which
 type: types/note.md
 traits: [title-as-claim]
 tags: [method-guided-action, goal-prioritization]
+connected: "2026-08-30"
 ---
 
 # Intent controls a local choice only when it distinguishes its live alternatives

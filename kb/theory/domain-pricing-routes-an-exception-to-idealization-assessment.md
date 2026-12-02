@@ -3,6 +3,7 @@ description: "Pricing signatures are defeasible, author-external evidence that a
 type: types/note.md
 traits: [title-as-claim, has-comparison, has-external-sources]
 tags: [document-system, failure-modes, kb-maintenance, claims-and-grounding]
+connected: "2026-08-19"
 ---
 
 # Domain pricing routes an exception to idealization assessment but does not decide it

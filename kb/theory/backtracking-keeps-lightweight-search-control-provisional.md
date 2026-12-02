@@ -3,6 +3,7 @@ description: "Backtracking preserves the provisional status of a heuristic branc
 type: types/note.md
 traits: [title-as-claim]
 tags: [self-improving-systems, improvement-loop, learning-theory]
+connected: "2026-08-30"
 ---
 
 # Backtracking keeps lightweight search control provisional

@@ -3,6 +3,7 @@ description: "An explanation of a failed branch becomes operative search control
 type: types/note.md
 traits: [title-as-claim]
 tags: [learning-theory, self-improving-systems, improvement-loop, goal-prioritization]
+connected: "2026-08-30"
 ---
 
 # A failure explanation becomes search control only when it changes a later branch decision

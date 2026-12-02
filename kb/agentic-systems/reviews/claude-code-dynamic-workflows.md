@@ -3,6 +3,7 @@ description: "How Claude Code's dynamic-workflows API works — a model-authored
 type: types/note.md
 traits: [has-external-sources]
 tags: [computational-model]
+connected: "2026-06-12"
 ---
 
 # Claude Code dynamic workflows

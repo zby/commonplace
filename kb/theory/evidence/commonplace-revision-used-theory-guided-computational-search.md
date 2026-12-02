@@ -3,6 +3,7 @@ description: "A 2026-08-30 Commonplace revision shows retained project theory gu
 type: types/note.md
 traits: [title-as-claim]
 tags: [self-improving-systems, theory-builder, improvement-loop, learning-theory]
+connected: "2026-08-30"
 ---
 
 # The 2026-08-30 Commonplace revision used retained theory to guide computational search

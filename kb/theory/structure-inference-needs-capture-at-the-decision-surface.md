@@ -3,6 +3,7 @@ description: "Bottom-up inference of entities and relations from traces needs de
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
 tags: [agent-memory, learning-theory]
+connected: "2026-07-07"
 ---
 
 # Bottom-up structure inference needs capture at the decision surface, not the state
