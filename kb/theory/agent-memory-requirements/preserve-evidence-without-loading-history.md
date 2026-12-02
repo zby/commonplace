@@ -28,6 +28,7 @@ Session lifecycle is part of this requirement, not just an implementation detail
 ## Evaluation Questions
 
 - Does the system separate capture from activation?
+- Can the acting agent recover an omitted detail for an ordinary task without loading the full trace?
 - Can retained evidence support audit, debugging, and later extraction?
 - Are payload form, privacy, user scope, and behavioral authority handled before broad retention becomes the default?
 - Can a failed or interrupted session be resumed, retried, or inspected?

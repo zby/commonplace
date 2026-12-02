@@ -1,0 +1,50 @@
+---
+description: "Hatchery tests searchable event logs as a baseline for agent memory: selective reads beat loading full history on DolphinBench, while the benefit of adding a wiki varies by model on SQL tasks."
+source: https://hatchery.build/blog/the-bitter-lesson-for-agent-memory
+captured: "2026-12-02"
+capture: static-article-html
+capture_scope: partial-source
+genre: practitioner-report
+snapshot_sha256: 8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb
+ingested: "2026-12-02"
+type: types/ingest-report.md
+domains: [agentic log search, DolphinBench, sleep-time wiki, cross-session transfer]
+learning_claims: true
+---
+
+# Ingest: The bitter lesson for agent memory
+
+## Classification
+
+Arjun Kumar reports [Hatchery's benchmark runs](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) with the Tardigrade agent. He describes the tools, costs, and task traces from the team's own setup; the concluding memory design is a proposal, not a tested system.
+
+## Summary
+
+Rather than predict at write time which facts a future task will need, Tardigrade retains verbatim events and lets the agent choose what to read using full-text search and read-only SQL. On DolphinBench it reports 85.7% at $4.73 versus Graphon's self-reported 84.0% at $11.84 with the leaderboard model. In a separate three-model comparison, selective search beat loading the entire 500K-token history at each tier, at roughly one eighth to one tenth the cost. The article also reports strong long-history recall on BEAM and LongMemEval; on LongMemEval V2 a system using grep over transcripts scored slightly higher. For transfer across 40 related SQL tasks, adding an after-task reflection wiki to searchable history helped some models but made little difference for others. Kumar proposes caching frequent answers and indexing less frequent ones while keeping the log searchable; the benchmarks do not test that hierarchy.
+
+## Quotes
+
+No source quotes have been retained yet.
+
+## Connections Found
+
+DolphinBench supports the distinction in [Preserve evidence without making history the next context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md) but qualifies its advice about when to read traces. Finding a user's coffee preference to place an order is ordinary execution, not audit. The agent can read the relevant turn without loading thousands of unrelated ones. The comparison with [Anthropic's memory experiments](./components-of-agent-memory.ingest.md) turns on the baseline: a gain over stateless sessions can reflect access to prior work. Only the comparison with logs already searchable measures the added value of Hatchery's reflection-and-wiki step on its SQL suite.
+
+## Learning Claims (our opinion)
+
+The raw-log agent uses earlier experience without changing its model: after a database migration, a search for electronics prices led Opus to past events naming the new price column, which it used in a successful query. Against the [theory-builder criteria](../theory/definitions/theory-builder.md), the column choice is identifiable in written SQL, and its consumption is visible in the later query. That supports reuse of stated content. It does not show the agent criticizing a particular schema claim or carrying that criticism into another round. The wiki arm gives a second agent task grades and logs to revise named pages between episodes. Those pages persist into later sessions within the run, but neither a grade nor a revision alone shows which claim was challenged or whether later work used the correction.
+
+Learning has separate evidence here: agents with searchable history earned higher mean rewards than stateless agents on later work in the same database suite. The reported traces make reuse a plausible explanation; the transfer test does not establish a general improvement in database reasoning. Replacing the model behind the same search tools tests which models can exploit that history, not whether an individual model learned to search better over time.
+
+## Extractable Value
+
+1. **Use searchable history as the baseline for consolidation.** On the SQL suite the wiki added 0.227 mean reward for Sonnet but changed Opus by −0.011 relative to logs alone. Both arms retained the same access to history. This tests that reflection pass and its wiki together, not the value of all prepared notes. [experiment]
+2. **Distinguish access to a trace from automatic loading.** When a question turns on an unanticipated detail, a ranked snippet can locate a turn and a verbatim read can recover its context. This gives a concrete test for a KB memory interface: can an agent answer a routine question whose evidence was not selected for a summary? [quick-win]
+
+## Limitations (our opinion)
+
+The partial static capture contains both default DolphinBench panels but not the alternate LongMemEval and BEAM panels; the prose and separate model-gain chart do not permit checking every cost and comparator behind the headline. Leaderboard entries compare whole systems, not identical agents with only the stored representation changed. Search control, tool interfaces, and what gets retained can all differ, so a lower competitor score does not isolate information loss at write time. The SQL wiki comparison is narrower and better matched, but uses one suite with repeated schema-dependent tasks. It does not measure the latency saved by precomputing a frequent answer, or test whether reconstructing an explanation from logs can replace maintaining one across unrelated problems.
+
+## Recommended Next Action
+
+Add an evaluation question to [Preserve evidence without making history the next context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md): can the acting agent recover an omitted detail for an ordinary task without loading the full trace?
