@@ -1,0 +1,16 @@
+---
+description: "Proposal (adopted): the 2026-11-24 Case 5 miss, 785ffc64a replay rates, and 2026-12-01 collection-scale measurements behind pre-write orientation"
+type: reference/types/design-proposal.md
+tags: []
+---
+
+# Mode-separated writing skill with reusable orientation
+
+> **Archived** (see [archive README](./README.md)). Adopted as a reversible trial in commits `4bfe9fa9d` and `5ee4e5803`, then consolidated with the write/edit/revise split by [ADR 143](../../adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md): [`cp-skill-write`](../../../instructions/cp-skill-write/SKILL.md), [`cp-skill-edit`](../../../instructions/cp-skill-edit/SKILL.md), and [`orient-before-writing.md`](../../../instructions/orient-before-writing.md) carry the live design, and ADR 143 carries the weighed alternatives and remaining trial limits. This record retains the motivating episode, replay rates, and collection-scale measurements — design texture only.
+
+## Current state (as of 2026-12-02)
+
+- **Shipped trial and split baseline:** commits `4bfe9fa9d` and `5ee4e5803` added [`orient-before-writing.md`](../../../instructions/orient-before-writing.md) with a 4-part structured handoff and in-context reuse, granted `Task` to `cp-skill-write`, aligned [`cp-skill-connect`](../../../instructions/cp-skill-connect/SKILL.md), and added a routing cue in `AGENTS.md`. Commit `2b3af0624` (ADR 143) moved direct editing out of `cp-skill-write` into `cp-skill-edit`. On 2026-12-01, a planned retrospective Case 5 retrieval probe was cancelled because current writers no longer reliably reproduced the original baseline miss.
+- **Motivating episode (Case 5, 2026-11-24):** an agent (Gemini 4 Neon) extracted a theory note from the lead article (commit `d7b028047`) in conversation without loading `cp-skill-write`, assigning rollback, replay, and bookkeeping to the frozen LLM. Its pre-narrowing searches in article vocabulary never opened [Semantic work can be relocated but not eliminated](../../../theory/semantic-work-can-be-relocated-but-not-eliminated.md) (present among 24 hits) or found [Scheduler–LLM separation exploits an error-correction asymmetry](../../../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md); concept queries (`bookkeeping`, `scheduler`) reached both. The operator narrowed the note in `872cf794e` (now `base-llm-competences-for-autonomous-selection-based-learning.md`).
+- **Case 5 replays (`785ffc64a`, workshop `kb/work/replaying-operator-rulings/case-5-harness-offload-competences/`):** fresh tool-free writers given the two architecture notes produced full harness/model separation in 4 of 5 drafts across Opus and Sol; baseline writers 0 of 5; a topic-specific component-attribution rule 10 of 10 (rejected by the operator as too specific for writing/theory instructions). Replays supplied the notes directly and did not test autonomous retrieval.
+- **Collection scale (as of 2026-12-01):** description plus filename bytes measured roughly 111 KB for `kb/theory/` (466 files), 59 KB for `kb/reference/` (268 files), and 22 KB for `kb/instructions/` (127 files). Full claim-title scans (`rg -N --no-filename -m1 '^# (.*)' -r '$1'`, excluding briefs) measured 28.9 KB over `kb/theory/` (458 titles) and 12.6 KB over `kb/reference/` (267 titles).
