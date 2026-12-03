@@ -1,5 +1,5 @@
 ---
-description: Text artifacts can be tested with the same pyramid as software — deterministic checks, LLM rubrics, corpus compatibility — built from real failures not taxonomy
+description: "Text artifacts can be tested by a three-layer pyramid—deterministic structural checks, semantic rubric reviews, and cross-document corpus checks—built from real failures rather than abstract taxonomies"
 type: types/note.md
 traits: []
 tags: [document-system, evaluation, type-system]
@@ -7,17 +7,23 @@ tags: [document-system, evaluation, type-system]
 
 # Automated tests for text
 
-Text artifacts can be tested like software if you define contracts per document type. The same test pyramid applies: cheap deterministic checks at the base, LLM-based rubric grading in the middle, cross-document corpus checks at the top.
+Text artifacts can be tested like software once contracts are declared per document type. Checks separate along two orthogonal dimensions—**method** (deterministic script vs. LLM semantic judgment) and **scope** (single document vs. cross-document corpus)—producing a practical testing pyramid:
 
-Since [document types should be verifiable](./document-types-should-be-verifiable.md), each type and trait asserts a checkable structural property — and those properties are exactly what testing contracts should verify. A `spec` needs Design/Implementation sections; `structured-claim` needs Evidence and Reasoning sections. The type system and the test pyramid are two sides of the same coin: types define what to check, tests do the checking.
+- **Deterministic structural checks** (hard oracle, cheap and repeatable) — valid frontmatter schema, required fields and sections, enum values, link resolution, and citation bounds. These run in milliseconds as scripts across one note or an entire corpus.
+- **Semantic rubric checks** (soft oracle, judgment-based) — clarity, single clear thesis, grounding alignment, internal consistency, and claim-scope boundaries. Even a single paragraph can require an LLM or human reviewer when the property cannot be checked mechanically.
+- **Cross-document corpus checks** — contradiction detection against neighboring claims, terminology consistency, and duplicate detection. Scope alone does not fix cost: link resolution is corpus-wide yet deterministic, while contradiction detection requires semantic comparison.
 
-Key principle: build contracts from real failures, not from a taxonomy of possible checks. Same way you build a test suite — add a test when something breaks, not before.
+Since [document types should be verifiable](./document-types-should-be-verifiable.md), each type and trait asserts a checkable property—and those properties are what testing contracts verify. The type system and the testing stack are two sides of the same coin: types define what to check, and validators and review gates do the checking.
 
-Levels we might use:
-- **Deterministic** — required sections, description present, link validity, no dangling wiki-links, length
-- **LLM rubric** — clarity, single clear thesis, claims sourced or marked as assumptions
-- **Corpus compatibility** — contradiction check against existing notes, terminology alignment, duplicate detection
+Build contracts from observed failures rather than from an abstract taxonomy of possible checks: add a check when a recurring failure would have been caught by it, not before.
 
-A knowledge base can retain LLM-generated notes selected for reuse. [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md), which makes each accepted note a stable artifact-testing target even when its language remains ambiguous. The distinction between testing the prompt (will it produce good notes?) and testing the artifact (is *this* note good?) matters here: the pyramid above is all artifact testing. [Generators and their artifacts are separate testing targets](./programming-practices-for-prompts-need-question-specific-evidence.md#generators-and-their-artifacts-are-separate-testing-targets), including when generation is deterministic. An acceptable note does not establish that its generator reliably produces acceptable notes, and confidence in the generator does not certify every output.
+A knowledge base retains LLM-generated notes selected for reuse. [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md), making each accepted note a stable artifact-testing target even when its language remains open to interpretation. Artifact testing is distinct from generator testing: [generators and their artifacts are separate testing targets](./programming-practices-for-prompts-need-question-specific-evidence.md#generators-and-their-artifacts-are-separate-testing-targets), including when generation is deterministic. An acceptable note does not establish that its generator reliably produces acceptable notes, and confidence in a generator does not certify every output.
 
-We haven't built any of this yet. Start when we hit a concrete quality problem that a check would have caught.
+---
+
+Relevant Notes:
+
+- [Document types should be verifiable](./document-types-should-be-verifiable.md) — grounds: types and traits declare the checkable structural and semantic properties this pyramid enforces
+- [Oracle strength spectrum](./oracle-strength-spectrum.md) — grounds: separates hard-oracle deterministic scripts from soft-oracle semantic reviewers
+- [Semantic review catches content errors that structural validation cannot](./semantic-review-catches-content-errors-that-structural-validation.md) — extends: applies the semantic-rubric layer to structurally valid documents
+- [The verifiability gradient](./verifiability-gradient.md) — extends: compares verification by requirement, reset condition, retry cost, and feedback strength

@@ -149,7 +149,7 @@ This would make `/validate` cheaper (skip deterministic checks already passed by
 When we encounter:
 - Need to track source processing status as queryable metadata
 - Notes that supersede other notes (need explicit replacement links)
-- Decision to split validation into script (deterministic) + skill (judgment) — see [deterministic-validation-should-be-a-script](../theory/deterministic-validation-should-be-a-script.md)
+- Decision to split validation into script (deterministic) + skill (judgment) — see [oracle strength spectrum](../theory/oracle-strength-spectrum.md)
 - Any other recurring note shape — check here first whether Thalo has a useful structure for it
 
 ---

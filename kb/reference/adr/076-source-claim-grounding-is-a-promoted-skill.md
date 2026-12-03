@@ -124,5 +124,5 @@ Relevant Notes:
 - [Capability placement should follow autonomy readiness](../../theory/capability-placement-should-follow-autonomy-readiness.md) — rests-on: the readiness criterion under which a repeatedly-run bounded procedure belongs on the skill surface
 - [Skills are instructions plus routing and execution policy](../../theory/skills-are-instructions-plus-routing-and-execution-policy.md) — rests-on: why promotion changes discovery and invocation while leaving the procedure intact
 - [ADR 073 — Untracked source snapshots require ingest grounding](./073-untracked-source-snapshots-require-ingest-grounding.md) — extends: gives the grounding procedure it defined a routable entry point without altering its result protocol
-- [Deterministic validation should be a script](../../theory/deterministic-validation-should-be-a-script.md) — rests-on: why the hard-oracle quote check belongs in `commonplace-validate` rather than in a second reviewing agent
+- [Oracle strength spectrum](../../theory/oracle-strength-spectrum.md) — rests-on: why the hard-oracle quote check belongs in `commonplace-validate` rather than in a second reviewing agent
 - [Ground a source-dependent claim](../../instructions/cp-skill-ground/SKILL.md) — implemented-by: the promoted skill this decision installs

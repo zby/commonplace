@@ -14,7 +14,7 @@ Agents are stateless and context is finite. Title and description let an agent d
 
 ## Metadata enforcement
 
-Navigation depends on metadata existing reliably. The [type system enforces metadata that navigation depends on](./type-system-enforces-metadata-that-navigation-depends-on.md) — descriptions exist because the [note base type](../types/note.md) requires them. Without enforcement, agents and humans under time pressure skip metadata, and the knowledge base degrades to a collection navigable only by opening every document.
+Navigation depends on metadata existing reliably, and metadata does not appear spontaneously. The [note base type](../types/note.md) requires both a path-valued `type` and a `description` (checked structurally by validation, while whether a description is discriminating remains a judgment check). Without enforcement, agents and humans under time pressure skip metadata, and the knowledge base degrades to a library with missing catalogue cards—navigable only by opening every document.
 
 ## Verification
 
@@ -69,7 +69,6 @@ Relevant Notes:
 - [collections and types](../reference/collections-and-types.md) — the current path-valued type model and examples
 - [directory-scoped-types-are-cheaper-than-global-types](./directory-scoped-types-are-cheaper-than-global-types.md) — the economic argument for thin global types and local extension
 - [Artifact classification separates content kind, lineage, and authority](./artifact-classification-separates-content-kind-lineage-and-authority.md) — explains the region- and path-level questions that collection and type contracts do not answer
-- [type-system-enforces-metadata-that-navigation-depends-on](./type-system-enforces-metadata-that-navigation-depends-on.md) — develops: the enforcement role that makes navigation reliable
 - [human-writing-structures-transfer-to-llms-because-failure-modes-overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — develops: the failure-mode transfer argument for output quality
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: limits what prompt-performance evidence establishes about the mechanism behind output quality
 - [structured-output-is-easier-for-humans-to-review](./structured-output-is-easier-for-humans-to-review.md) — develops: the readability argument for output quality

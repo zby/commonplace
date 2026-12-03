@@ -138,8 +138,8 @@ about a new kind of consumer. The traversal avoids repeated bookkeeping;
 the judgment handles a case the current procedure does not settle. Either part
 can be revised when evidence exposes an inadequacy.
 
-The [deterministic-validation note](./deterministic-validation-should-be-a-script.md)
-gives a bounded example: structural frontmatter and link checks have defined
+The [text-testing pyramid](./automated-tests-for-text.md) and [oracle strength spectrum](./oracle-strength-spectrum.md)
+give a bounded example: structural frontmatter and link checks have defined
 consumers, while judgments about a description's usefulness require a different
 assessment. This does not establish that every semantic judgment must remain
 model-mediated forever.

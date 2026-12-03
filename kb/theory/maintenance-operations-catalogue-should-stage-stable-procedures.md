@@ -81,4 +81,4 @@ Relevant Notes:
 
 - [periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in-routing](./periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in.md) — foundation: routing docs stay slim while periodic operations are externally triggered
 - [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — target form: mature catalogue entries become reusable instructions
-- [deterministic-validation-should-be-a-script](./deterministic-validation-should-be-a-script.md) — escalation path: deterministic operations can move beyond instructions into scripts
+- [scheduler–LLM separation](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — escalation path: deterministic operations can move beyond instructions into scripts

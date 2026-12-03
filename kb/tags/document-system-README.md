@@ -29,7 +29,6 @@ For how the live Commonplace system uses global and collection-local type contra
 ## Testing
 
 - [automated-tests-for-text](../theory/automated-tests-for-text.md) — text artifacts can be tested with the same pyramid as software: deterministic checks, LLM rubrics, corpus compatibility
-- [deterministic-validation-should-be-a-script](../theory/deterministic-validation-should-be-a-script.md) — hard-oracle checks (enums, link resolution, frontmatter structure) belong in a script, not an LLM skill; the argument behind what is now `commonplace-validate`
 - [unit-testing-llm-instructions-requires-mocking-the-tool-boundary](../theory/unit-testing-llm-instructions-requires-mocking-the-tool-boundary.md) — skills are programs whose I/O boundary is tool calls; mocking that boundary enables instruction-level testing that complements text artifact testing
 
 ## Claim Quality and Repair

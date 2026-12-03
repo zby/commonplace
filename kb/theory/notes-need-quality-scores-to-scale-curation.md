@@ -1,68 +1,62 @@
 ---
-description: As the KB grows, /connect will retrieve too many candidates — evidence, type, inbound links, recency, and link strength can rank what is worth evaluating
+description: "As a KB grows, keyword and title scans return too many curation candidates—use-shaped signals (type, weighted inbound links, review vetting, type-dependent recency) can rank candidates without claiming one universal quality scalar"
 type: types/note.md
-traits: []
+traits: [title-as-claim]
 tags: [kb-maintenance, observability, curation]
 ---
 
 # Notes need quality scores to scale curation
 
-The /connect skill searches for candidate notes by keyword, then an agent evaluates each candidate for genuine connections. At current scale (~100 notes) this works — the candidate list is short enough for an agent to scan. As the KB grows, keyword searches will return dozens or hundreds of candidates, most not worth evaluating. Curation doesn't scale if every candidate gets equal attention.
+Connection discovery searches for candidate notes by keyword or title scan, then asks an agent to judge which candidates warrant links. While a corpus is small enough for every candidate to fit in one scan, flat evaluation works. As the KB grows, keyword searches return dozens or hundreds of candidates, most not worth evaluating. Curation stops scaling when every candidate receives equal attention.
 
-The fix is a quality score per note that lets /connect filter and rank candidates before the agent evaluates them. Only the top N candidates get full attention.
+The operational fix is **task-specific candidate ranking**: assembling observable signals to filter and order candidates before spending agent judgment on them, while keeping an exploration slice so newly written or unlinked notes are not starved.
 
-## Scoring dimensions
+## Candidate-ranking signals
 
-**No global scalar supplies quality.** `user-verified: true` records human attestation to an artifact as written, not evidence strength, currency, usefulness, or review coverage. It may be a presentation filter when a user explicitly wants only attested artifacts, but it must not dominate connection ranking. Candidate quality has to be assembled from use-shaped signals instead.
+**No single global scalar supplies universal quality.** Human attestation (`user-verified: true`) records explicit review of an artifact as written, not evidence strength, currency, or usefulness; it may filter presentation when a reader wants only attested artifacts, but should not dominate curation ranking. Candidate ordering must be assembled from use-shaped signals—or combined via partial-order rules ([necessary preference](./necessary-preference-can-guide-improvement-without-a-global-measure.md)) rather than an arbitrary global score:
 
-**Type** reflects structural maturity. A `structured-claim` with Evidence/Reasoning sections is a more valuable link target than a `text` with no frontmatter — it's a developed argument you can reason with.
+- **Type** reflects structural maturity: a `structured-claim` with Evidence and Reasoning sections is a more developed premise target than untyped capture `text`.
+- **Inbound link count** acts as a graph-topology citation signal, weighted by [link strength](./link-strength-is-encoded-in-position-and-prose.md): three inline `"since [X]"` premise links carry more weight than ten footer links.
+- **Review vetting** reuses stored gate verdicts (freshness and pass/warn mix) as a zero-extra-authoring quality signal produced as a byproduct of review operation.
+- **Type-dependent recency** accounts for different aging rates across artifact kinds:
 
-**Inbound link count** is a social proof signal. A note that many other notes link to has been repeatedly judged worth connecting to. This is the graph-topology version of citation count. But it must be weighted by [link strength](./link-strength-is-encoded-in-position-and-prose.md) — ten footer "related" links count less than three inline "since [X]" premise links.
-
-**Review vetting** is a use-shaped signal that did not exist when this note was first written: review result files now record gate verdicts per note and criterion, so "does this note have fresh results, and what is its pass/warn mix" is a quality dimension that costs no authoring at all — it is a byproduct of review operation.
-
-**Recency** matters differently per content type. A source snapshot from yesterday is more relevant than one from six months ago. A design principle note doesn't decay — older often means more refined. Type-dependent recency decay captures this: different content types age at different rates.
-
-| Content type | Recency decay | Why |
+| Content type | Time-based decay | Why |
 |---|---|---|
-| Source snapshots, practitioner reports | Fast | Practices and tools evolve |
-| Design notes, structured claims | None | Timeless if still current |
-| Task-related, session artifacts | Fast | Operational, high churn |
-| ADRs | None | Permanent record |
+| Source snapshots, practitioner reports | Fast | Practices and tools evolve rapidly |
+| Theory claims, design principles | None (time-based) | Stable if premises hold—though still subject to model-upgrade obsolescence |
+| Task-related, workshop artifacts | Fast | Operational, high churn |
+| ADRs | None | Permanent historical record |
 
-## Where scores get used
+## Where candidate ranking applies
 
-**Connect candidate filtering.** /connect searches for keywords, gets N results, filters to top M by score, agent evaluates M. This is the primary driver — without it, /connect doesn't scale past a few hundred notes.
-
-**Retrieval ranking.** When qmd returns semantic search results, scores rerank them so the best notes surface first.
-
-**Budget-bounded titles listings.** The complete claim-title listing — generated fresh at invocation as /connect's cheapest full-recall surface, and a candidate for other loading moments — stays loadable whole only while the corpus is small. Past that, the score is what truncates it: rank titles by the composite, cut at a token budget, and the same mechanism serves three hundred notes (budget covers everything, today's behavior unchanged) or thirty thousand (top slice). The truncation must reserve an exploration slice for low-degree and recent notes, because a listing filtered purely by inbound links starves exactly the orphans connect exists to integrate.
-
-**Quality signals.** The [quality signals](./quality-signals-for-kb-evaluation.md) note identifies graph-topology and content-proxy signals. Note scores are the composite of those signals — a single number that summarises "how valuable is this note as a link target?"
+- **Connection-discovery filtering:** retrieve N keyword or semantic candidates, rank to top M, and spend agent evaluation on M.
+- **Semantic-search reranking:** rerank embedding or lexical retrieval hits so structurally mature, well-vetted notes surface ahead of raw captures.
+- **Budget-bounded title listings:** a complete claim-title listing stays loadable whole only while the corpus fits in the context budget. Past that boundary, ranking truncates the listing to budget while reserving an exploration slice for low-degree and recent notes—otherwise filtering purely by inbound links starves the exact orphan notes connection discovery exists to integrate.
+- **Composite curation signals:** [Quality signals for KB evaluation](./quality-signals-for-kb-evaluation.md) catalogues the underlying graph-topology and content-proxy signals; candidate ranking is one downstream consumer of those signals.
 
 ## Implementation spectrum
 
-At our current scale, none of this needs implementation. When it does, there's a spectrum:
+Implement only as much ranking machinery as corpus scale actually demands:
 
-- **Cheapest:** /connect ranks by type and strong inbound links, then lets the agent inspect evidence and caveats. No persisted scalar is required.
-- **Medium:** A script computes scores from frontmatter + inbound link count, writes them to a derived index. /connect reads the index for candidate ranking.
-- **Full:** The SQLite index from the retrieval scoring layer proposal, with composite scores, recency decay, and per-note overrides.
-
-The right point on this spectrum depends on when /connect starts struggling. We'll know because the agent will start producing low-quality connections or taking too long to evaluate candidates.
+- **Lightweight:** rank candidates on the fly by document type and strong inbound links, leaving evidence and caveat inspection to the agent (no persisted score).
+- **Medium:** compute ranking features mechanically from frontmatter, review results, and link graph into a derived index consulted during discovery.
+- **Full:** maintain an indexed retrieval-ranking store combining structural signals, type-dependent decay, and exploration quotas.
 
 ## Open questions
 
-- Should scores be visible in frontmatter, retained in a derived index, or computed on demand? This theoretical question is open: [checking retained results trades cost against reliance risk](./checking-retained-results-trades-cost-against-reliance-risk.md), rather than forbidding persisted judgments. A mechanical score can be checked on a chosen schedule; an authored judgment needs review, not deterministic reconstruction. Choosing between them requires costs and reliance risks this note has not established. This reopens the retention conclusion, not Commonplace's shipped decision to remove the `status` field.
-- How do you bootstrap scores for new notes? A fresh note with no inbound links scores low, but it might be exactly the right link target. Some grace period or "new note bonus" might be needed.
-- Does filtering by score create a rich-get-richer problem? Well-connected notes get more connections, new notes get ignored. This is the scaling version of the orphan detection problem. The exploration slice in budget-bounded listings is the current answer in design: reserve part of any truncated surface for low-degree and recent notes regardless of score.
+- **Derived vs. persisted signals:** [checking retained results trades cost against reliance risk](./checking-retained-results-trades-cost-against-reliance-risk.md). Mechanical scores can be recomputed or checked on a schedule; authored judgments need review, not deterministic reconstruction.
+- **Cold-start bootstrapping:** a fresh note has zero inbound links yet may be the exact target a new note needs. Reserving a fixed exploration slice for recent and low-degree notes mitigates rich-get-richer starvation, though the right balance remains empirical (see [How do we value notes?](./questions/how-do-we-value-notes.md)).
+- **Goodharting composite scores:** compressing non-commensurate dimensions into one scalar invites gaming; where dimensions conflict, partial-order preference rules may outperform a single number.
 
 ---
 
 Relevant Notes:
 
-- [link strength is encoded in position and prose](./link-strength-is-encoded-in-position-and-prose.md) — link strength weights feed into note scoring: strong inbound links count more than weak ones
-- [quality signals for KB evaluation](./quality-signals-for-kb-evaluation.md) — note scores are the composite of graph-topology and content-proxy signals this note catalogues
-- [collections and types](../reference/collections-and-types.md) — type as a scoring dimension depends on path-valued contracts being meaningful
-- [automating KB learning is an open problem](./questions/what-gaps-remain-in-our-learning-loop.md) — note scoring is what makes automated curation tractable at scale
-- [Model upgrades obsolete notes by function rather than uniformly](./model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) — contrasts: shows that zero time-based recency decay on design notes does not rule out capability-driven obsolescence across model upgrades
+- [Link strength is encoded in position and prose](./link-strength-is-encoded-in-position-and-prose.md) — grounds: inline premise links carry more weight than footer links in inbound-link ranking
+- [Quality signals for KB evaluation](./quality-signals-for-kb-evaluation.md) — grounds: catalogues the graph-topology and content-proxy signals that candidate ranking consumes
+- [Necessary preference can guide improvement without a global measure](./necessary-preference-can-guide-improvement-without-a-global-measure.md) — contrasts: formalizes multi-dimensional selection without collapsing dimensions into a single scalar
+- [How do we value notes?](./questions/how-do-we-value-notes.md) — extends: situates structural ranking proxies inside the broader open question of note valuation and cold-start admission
+- [What gaps remain in our learning loop?](./questions/what-gaps-remain-in-our-learning-loop.md) — extends: candidate ranking is one prerequisite for keeping automated curation tractable at scale
+- [Collections and types](../reference/collections-and-types.md) — see-also: type as a ranking signal relies on meaningful path-valued contracts
+- [Model upgrades obsolete notes by function rather than uniformly](./model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) — contrasts: zero time-based decay on design principles does not rule out capability-driven obsolescence across model upgrades
 - [Discriminating examples may outlast principles across upgrades](./discriminating-examples-may-outlast-principles-across-upgrades.md) — contrasts: conjectures that preserved search work in discriminating examples can outlast standalone abstract principles across upgrades
