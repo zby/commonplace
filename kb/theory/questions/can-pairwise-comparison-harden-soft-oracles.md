@@ -5,7 +5,7 @@ traits: [has-external-sources]
 tags: [evaluation, llm-reliability, learning-theory]
 ---
 
-# Brainstorming: how to test whether pairwise comparison can harden soft oracles
+# Can pairwise comparison harden soft oracles?
 
 This note starts from a plausible conjecture: in open-ended tasks, asking a judge "which of these two outputs is better?" may be easier and more stable than asking "score this output 1-5." Before promoting that conjecture into a stronger claim, we need a test design that can distinguish genuine oracle hardening from mere prompt reformulation.
 

@@ -5,7 +5,7 @@ traits: [has-external-sources, has-comparison]
 tags: [learning-theory, llm-reliability, evaluation]
 ---
 
-# Brainstorming: maintainability oracles for agentic development
+# How could we build maintainability oracles for agentic development?
 
 This exploratory note keeps two coupled design questions open:
 

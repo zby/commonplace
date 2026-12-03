@@ -1,11 +1,11 @@
 ---
 description: Deutsch's reach, registered here as explanatory-reach, applied to KB notes — a maintenance risk signal, not a retrieval signal, because high-explanatory-reach revisions break downstream reasoning silently
 type: types/note.md
-traits: []
+traits: [title-as-claim]
 tags: [learning-theory, kb-maintenance, discovery]
 ---
 
-# Brainstorming: how explanatory-reach informs KB design
+# Explanatory-reach signals maintenance risk, not retrieval value
 
 Deutsch's "reach" (*The Beginning of Infinity*), registered in this KB as **explanatory-reach**: a good explanation applies far beyond the specific situation it was devised for. Notes in a KB vary in explanatory-reach, and this variation matters — but not for the reason you might first expect.
 
