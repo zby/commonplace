@@ -6,7 +6,7 @@ tags: [kb-maintenance, observability, review-system, document-system]
 
 # Semantic review catches content errors that structural validation cannot
 
-The validate skill checks structural properties: valid frontmatter, link health, required sections, description quality. These are Level A checks in the [text testing pyramid](./text-testing-framework.md) — deterministic, cheap, reliable. But they miss an entire class of errors: content that is structurally perfect but semantically wrong.
+The validate skill checks structural properties: valid frontmatter, link health, required sections, description quality. These are the deterministic base checks in the [text testing pyramid](./automated-tests-for-text.md) — cheap and reliable. But they miss an entire class of errors: content that is structurally perfect but semantically wrong.
 
 ## The motivating case
 
@@ -46,7 +46,7 @@ The review system should load the note, identify its key claims, run the relevan
 
 Relevant Notes:
 
-- [text-testing-framework](./text-testing-framework.md) — grounds: the three-level testing pyramid (deterministic / LLM rubric / corpus) that these semantic checks map to as Level B
+- [automated-tests-for-text](./automated-tests-for-text.md) — grounds: the three-level testing pyramid (deterministic / LLM rubric / corpus) that these semantic checks map to as the LLM-rubric layer
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: the four semantic checks are decorrelated weak oracles; combining them amplifies discriminative power
 - [quality-signals-for-kb-evaluation](./quality-signals-for-kb-evaluation.md) — extends: semantic review is the single-note complement to the corpus-level signals catalogued there
 - [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — parallel: structural validation assumes the type system is trustworthy; semantic review checks whether the content lives up to its structural claims

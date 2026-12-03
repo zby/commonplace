@@ -45,7 +45,7 @@ The `/connect` report identified that this source is already well-integrated int
 2. [structured-output-is-easier-for-humans-to-review](../theory/structured-output-is-easier-for-humans-to-review.md) — **grounds**: argues for Evidence/Reasoning separation without citing Toulmin as the theoretical basis
 3. [writing-styles-are-strategies-for-managing-underspecification](../theory/writing-styles-are-strategies-for-managing-underspecification.md) — **grounds**: uses "warrant" terminology from Toulmin without linking
 4. [Skills derive from methodology](../theory/skills-derive-from-methodology.md) — compares explaining a proposed link with stating a warrant; the comparison does not establish where the skill came from
-5. [text-testing-framework](../theory/text-testing-framework.md) — **grounds**: operationalizes Toulmin's grounds/warrant separation in truthfulness contracts
+5. [automated-tests-for-text](../theory/automated-tests-for-text.md) — **grounds**: applies Toulmin-style claim/evidence separation in text testing contracts (formerly linked to retired `text-testing-framework.md`)
 7. [wikiwiki-principle](../theory/wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md) — **enables**: references structured-claim/Toulmin sections as the top of the refinement ladder
 
 The overall pattern: the synthesis note (claim-notes-should-use-toulmin) captured the main insight, but Toulmin vocabulary has diffused into many notes that reference the concepts without linking the formal source.
