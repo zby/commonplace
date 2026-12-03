@@ -129,7 +129,7 @@ The second divergence is read-back authority. SkillX pushes retrieved plans and 
 
 Relevant Notes:
 
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - applies: SkillX extracts durable plans and skills from successful agent trajectories.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - applies: SkillX extracts durable plans and skills from successful agent trajectories.
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - frames: SkillX has an explicit prompt-time read-back path rather than passive storage.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: the review separates JSON libraries, natural-language plans, symbolic tool records, transient embeddings, and raw trajectories.
 - [Behavioral authority](../../theory/definitions/behavioral-authority.md) - frames: selected skills move from evidence to prompt instruction/routing authority.

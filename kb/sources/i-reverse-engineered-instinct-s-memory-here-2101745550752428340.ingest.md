@@ -30,9 +30,9 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The reported profile lag supplies a concrete, bounded failure case for [Keep Lineage And Compiled Views From Drifting](../theory/agent-memory-requirements/keep-compiled-views-aligned.md): maintained records and the derivative injected into an answering model can have different freshness. The source does not establish the derivative's authoritative backing or regeneration mechanism.
+The reported profile lag supplies a concrete, bounded failure case for [Keep Lineage And Compiled Views From Drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned): maintained records and the derivative injected into an answering model can have different freshness. The source does not establish the derivative's authoritative backing or regeneration mechanism.
 
-The contrast between explicit recall and implicit personalization is practitioner evidence relevant to [Knowledge storage does not imply contextual activation](../theory/knowledge-storage-does-not-imply-contextual-activation.md). It illustrates why recall and spontaneous use need separate assessment, without distinguishing failed retrieval from failed uptake of already visible information. Reported corrections, dated notes and Git history also provide a comparison with [Retire, Redact, Supersede, And Relax Memory](../theory/agent-memory-requirements/retire-redact-supersede-relax.md): changing a current record, expiring a fact and removing historical access are separate operations.
+The contrast between explicit recall and implicit personalization is practitioner evidence relevant to [Knowledge storage does not imply contextual activation](../theory/knowledge-storage-does-not-imply-contextual-activation.md). It illustrates why recall and spontaneous use need separate assessment, without distinguishing failed retrieval from failed uptake of already visible information. Reported corrections, dated notes and Git history also provide a comparison with [Retire, Redact, Supersede, And Relax Memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax): changing a current record, expiring a fact and removing historical access are separate operations.
 
 ## Learning Claims (our opinion)
 
@@ -58,4 +58,4 @@ The captured text refers to file-tree illustrations, example files and a roughly
 
 ## Recommended Next Action
 
-Update [Keep Lineage And Compiled Views From Drifting](../theory/agent-memory-requirements/keep-compiled-views-aligned.md) with the narrowly attributed two-day profile-lag observation, preserving the uncertainty about its cause and using a source-support declaration appropriate to the evidence needed.
+Update [Keep Lineage And Compiled Views From Drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) with the narrowly attributed two-day profile-lag observation, preserving the uncertainty about its cause and using a source-support declaration appropriate to the evidence needed.

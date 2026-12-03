@@ -28,7 +28,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The paper supplies a bounded empirical case for [evaluating memory by effects](../theory/agent-memory-requirements/evaluate-memory-by-effects.md): it reports created skills, subsequent recorded uses, policy content, and terminal outcomes as different observations. Seventeen of 18 created skills record later use, but that does not establish beneficial causal uptake. Because Hermes versus ReAct is a comparison of framework bundles, its performance advantage cannot supply the missing memory-specific attribution.
+The paper supplies a bounded empirical case for [evaluating memory by effects](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects): it reports created skills, subsequent recorded uses, policy content, and terminal outcomes as different observations. Seventeen of 18 created skills record later use, but that does not establish beneficial causal uptake. Because Hermes versus ReAct is a comparison of framework bundles, its performance advantage cannot supply the missing memory-specific attribution.
 
 In one Claude Opus 4.8 Hermes run, the agent inferred that removing weak listings would concentrate traffic, and its shelf contracted from 47 listings on Day 54 to three on Day 322 despite the simulator's independent demand opportunities. The case shows why retained operating beliefs deserve evaluation; it does not test whether a particular admission or revision procedure would have prevented the loss.
 
@@ -54,4 +54,4 @@ The framework comparison has no matched skill-withholding or memory-content inte
 
 ## Recommended Next Action
 
-Update [Evaluate Memory By Effects, Not By Existence](../theory/agent-memory-requirements/evaluate-memory-by-effects.md) with MerchantBench as a bounded case separating created skills, recorded use, and business outcomes, keeping the absence of a memory-specific intervention beside the example.
+Update [Evaluate Memory By Effects, Not By Existence](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects) with MerchantBench as a bounded case separating created skills, recorded use, and business outcomes, keeping the absence of a memory-specific intervention beside the example.

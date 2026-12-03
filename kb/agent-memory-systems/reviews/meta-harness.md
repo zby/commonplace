@@ -123,4 +123,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: generated harness code, logs, skills, frontiers, and prompt templates carry different forms and authorities.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: logs, reports, evaluation summaries, and traces are evidence for later proposer decisions.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: generated Python harnesses, proposer skills, prompt templates, benchmark configs, and validation scripts shape future behavior directly.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Meta-Harness converts prior run traces into revised harness code.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Meta-Harness converts prior run traces into revised harness code.

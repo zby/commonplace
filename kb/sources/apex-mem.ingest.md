@@ -33,7 +33,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-APEX-MEM is a concrete design case for [preserving evidence without making history the next context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md): event/fact history and supporting utterances remain stored while the reader selects query-relevant context. This supports the feasibility of separating retention from activation, not exhaustive capture fidelity or a causal benefit from append-only storage.
+APEX-MEM is a concrete design case for [preserving evidence without making history the next context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history): event/fact history and supporting utterances remain stored while the reader selects query-relevant context. This supports the feasibility of separating retention from activation, not exhaustive capture fidelity or a causal benefit from append-only storage.
 
 Its strongest empirical connection is to [access burden and transformation burden](../theory/access-burden-and-transformation-burden-are-distinct-query-dimensions.md). Entity lookup and hybrid search locate useful evidence; SQL can join relations, aggregate values, and calculate durations. Within the same graph and extraction pipeline, adding GraphSQL to schema inspection and entity lookup raises Haiku temporal accuracy from 72.92% to 82.29%; adding Search then raises overall accuracy from 79.45% to 87.00% while temporal accuracy falls to 79.17%. The tools overlap in function, so this is a bounded illustration of the distinction, not an experiment isolating the two abstract burdens.
 

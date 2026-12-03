@@ -144,4 +144,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: graph nodes, vector indexes, cache entries, feedback weights, skill bodies, and tool schemas carry different lineage and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: graph triplets, summaries, Q&A entries, trace feedback, and recall results mostly advise as evidence or context.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: skill procedures, tool schemas, query routing, ACLs, and decorator/LLMGateway injection shape later behavior more strongly.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Cognee turns session Q&A, feedback, and tool traces into durable graph memory and ranking signals.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Cognee turns session Q&A, feedback, and tool traces into durable graph memory and ranking signals.

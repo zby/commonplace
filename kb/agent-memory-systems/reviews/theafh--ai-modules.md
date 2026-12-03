@@ -135,7 +135,7 @@ Authority at consumption depends on the file read. A wiki concept page is adviso
 Relevant Notes:
 
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - applies: stored wiki files affect behavior only when the skill's orientation/search path brings them into context.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - applies: `wiki_wrapup` distills session traces into durable wiki candidates.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - applies: `wiki_wrapup` distills session traces into durable wiki candidates.
 - [Trace-learning techniques in related systems](../trace-learning-techniques-in-related-systems.md) - places: `ai-modules` is an approval-gated session-to-wiki trace extraction system.
 - [Frontloading spares execution context](../../theory/frontloading-spares-execution-context.md) - aligns: wiki pages and changelog entries precompute source understanding so future sessions do not re-derive it from raw material.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: skills, manifests, wiki pages, raw sources, lints, logs, and deployment outputs carry different forms and authorities.

@@ -117,4 +117,4 @@ Relevant Notes:
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: config, quality weights, extraction prompts, FTS ranking, confidence formulas, decay, cascade propagation, and tool schemas shape future behavior.
 - [Context engineering](../../theory/definitions/context-engineering.md) - frames: Quicky Wiki's central agent-facing mechanism is selecting bounded claim context for explicit queries.
 - [Context efficiency is the central design concern in agent systems](../../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) - compares: ordinary questions use bounded FTS retrieval, while consensus mode loads the whole graph.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - contrasts: Quicky Wiki uses extraction, but from documents and saved answers rather than operational traces.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - contrasts: Quicky Wiki uses extraction, but from documents and saved answers rather than operational traces.

@@ -28,9 +28,9 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The paper supplies a bounded empirical case for [Retire, Redact, Supersede, And Relax Memory](../theory/agent-memory-requirements/retire-redact-supersede-relax.md): superseded entries leave ordinary active retrieval, but remain recoverable through their successors. Temporal metadata helps distinguish an ordered update from a same-scope conflict. The tested mechanism addresses supersession and temporal validity, not the note's redaction, retirement, or policy-relaxation requirements.
+The paper supplies a bounded empirical case for [Retire, Redact, Supersede, And Relax Memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax): superseded entries leave ordinary active retrieval, but remain recoverable through their successors. Temporal metadata helps distinguish an ordered update from a same-scope conflict. The tested mechanism addresses supersession and temporal validity, not the note's redaction, retirement, or policy-relaxation requirements.
 
-It also supports the capture/loading distinction in [Preserve Evidence Without Making History The Next Context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md). The default merge policy retains separate extracted memories and provenance while query-time selection controls what enters context. In the fixed atomic-memory pipeline, compact merging trades better contradiction resolution for worse multi-hop performance. This is evidence for preserving distinctions that later questions may need; it does not test comprehensive raw-trace retention or establish that all compression loses useful evidence.
+It also supports the capture/loading distinction in [Preserve Evidence Without Making History The Next Context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history). The default merge policy retains separate extracted memories and provenance while query-time selection controls what enters context. In the fixed atomic-memory pipeline, compact merging trades better contradiction resolution for worse multi-hop performance. This is evidence for preserving distinctions that later questions may need; it does not test comprehensive raw-trace retention or establish that all compression loses useful evidence.
 
 ## Learning Claims (our opinion)
 
@@ -58,4 +58,4 @@ The runtime result belongs to the reported Qwen3.5-9B, vLLM, parallel-processing
 
 ## Recommended Next Action
 
-Update [Preserve Evidence Without Making History The Next Context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md) with the linked-versus-compact merge result as a bounded empirical example of task-dependent evidence loss during consolidation, retaining the fixed-pipeline and mixed-outcome qualifications.
+Update [Preserve Evidence Without Making History The Next Context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history) with the linked-versus-compact merge result as a bounded empirical example of task-dependent evidence loss during consolidation, retaining the fixed-pipeline and mixed-outcome qualifications.

@@ -21,7 +21,7 @@ Notes on handing decisions from humans to a computational actor: which decisions
 
 - [Unattended work needs the functions that interaction supplied](../theory/unattended-work-needs-the-functions-that-interaction-supplied.md) — identifies operator contributions concealed by interactive success before deciding which can transfer
 
-- [Make memory authority explicit](../theory/agent-memory-requirements/make-authority-explicit.md) — risk and verification govern automation, review, and approval
+- [Make memory authority explicit](../notes/checklist-for-agentic-memory-systems.md#make-authority-explicit) — risk and verification govern automation, review, and approval
 - [Computationally directed self-improvement is a fixed-boundary reallocation ending in contraction](../theory/computationally-directed-self-improvement-is-a-reallocation.md) — progress is which decision-bearing functions humans still supply; the endpoint is contracting the boundary to exclude them
 - [Methodological and computational closure track different changes](../theory/methodological-and-computational-closure-track-different-changes.md) — what a method settles and whether a human decided during operation are separate questions
 - [Warranted transfer out of the human cut leaves people the hardest-to-warrant decisions](../theory/warranted-transfer-leaves-people-the-hardest-to-warrant-decisions.md) — easy-to-warrant decisions move first, so the human residue gets harder per decision

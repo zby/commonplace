@@ -123,4 +123,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - supports separating raw sources, compiled wiki articles, SQLite indexes, schema prompts, and trace-extracted drafts by substrate, form, lineage, and authority.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - describes the authority of schema files, prompts, ranking code, lint checks, and retrieval budgets.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - describes the evidence role of raw sources, wiki article content, logs, sessions, and digests.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - frames browzy's session digests and insight drafts as trace-extracted artifact learning with a staging boundary.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - frames browzy's session digests and insight drafts as trace-extracted artifact learning with a staging boundary.

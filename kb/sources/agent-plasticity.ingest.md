@@ -33,7 +33,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-This source is a bounded empirical case for [Evaluate Memory By Effects, Not By Existence](../theory/agent-memory-requirements/evaluate-memory-by-effects.md): within fixed-weight, fresh-context game lineages, the paper measures future task scores and acquisition costs separately from artifact availability and invocation. Strong reuse alongside different game scores supports keeping those measurement levels separate, not treating invocation as causal benefit. Relative to the note's existing routing-versus-outcome distinction, the paper adds full checkpoint trajectories, acquisition-cost accounting, and failure-coverage diagnostics. Its results do not test Commonplace's own memory architecture or compare alternative artifact representations.
+This source is a bounded empirical case for [Evaluate Memory By Effects, Not By Existence](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects): within fixed-weight, fresh-context game lineages, the paper measures future task scores and acquisition costs separately from artifact availability and invocation. Strong reuse alongside different game scores supports keeping those measurement levels separate, not treating invocation as causal benefit. Relative to the note's existing routing-versus-outcome distinction, the paper adds full checkpoint trajectories, acquisition-cost accounting, and failure-coverage diagnostics. Its results do not test Commonplace's own memory architecture or compare alternative artifact representations.
 
 ## Learning Claims (our opinion)
 
@@ -66,4 +66,4 @@ Board-game OOD evaluation means stronger opponents, not new tasks. Separately tr
 
 ## Recommended Next Action
 
-Update [Evaluate Memory By Effects, Not By Existence](../theory/agent-memory-requirements/evaluate-memory-by-effects.md) with a bounded evaluation example that separates checkpoint task outcomes, acquisition cost, decision-level reuse, and failure-conditioned coverage diagnostics.
+Update [Evaluate Memory By Effects, Not By Existence](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects) with a bounded evaluation example that separates checkpoint task outcomes, acquisition cost, decision-level reuse, and failure-conditioned coverage diagnostics.

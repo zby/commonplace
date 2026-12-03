@@ -28,7 +28,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The source supplies a concrete measurement example for [evaluating memory by its effects](../theory/agent-memory-requirements/evaluate-memory-by-effects.md): self-score agreement and later strict-mode performance are separate outcomes. Across the tested history and summary treatments, agreement with verifier rewards does not reliably predict the next checkpoint's gain. This supports keeping intermediate quality and downstream benefit separate, without establishing that improving the judge would have no causal effect.
+The source supplies a concrete measurement example for [evaluating memory by its effects](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects): self-score agreement and later strict-mode performance are separate outcomes. Across the tested history and summary treatments, agreement with verifier rewards does not reliably predict the next checkpoint's gain. This supports keeping intermediate quality and downstream benefit separate, without establishing that improving the judge would have no causal effect.
 
 The mixed summary results are a bounded comparison with [diagnostic richness](../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md). Only cross-episode experience is compressed; current state and current-episode history remain available. Consequently, the authors' explanation that failed summaries lose needed state detail is a hypothesis about use of prior experience, not a demonstration that the agent lacked its present state. The additional call and duplicated game prompt also make this an example of why [an experiment identifies only its actual contrast](../theory/an-experiment-identifies-only-the-contrast-it-actually-runs.md): the comparison varies a memory-and-prompt treatment, not rawness, causal explanation, or judgment accuracy independently.
 
@@ -58,4 +58,4 @@ The training study uses a different model and 20 checkpoints, with optimizer, fi
 
 ## Recommended Next Action
 
-Update [Evaluate Memory By Effects, Not By Existence](../theory/agent-memory-requirements/evaluate-memory-by-effects.md) with S3Gym as a bounded example of measuring self-judgment accuracy separately from subsequent verified performance, retaining the qualification that their association does not test the causal benefit of improving the judge.
+Update [Evaluate Memory By Effects, Not By Existence](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects) with S3Gym as a bounded example of measuring self-judgment accuracy separately from subsequent verified performance, retaining the qualification that their association does not test the causal benefit of improving the judge.

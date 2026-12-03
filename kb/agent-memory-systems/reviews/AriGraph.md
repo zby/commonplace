@@ -127,7 +127,7 @@ Relevant Notes:
 
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - applies: AriGraph's graph matters because the pipeline reads it back into prompts, not merely because it stores facts.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - supports separating in-memory graph state, natural-language observations, embeddings, prompts, and evaluation logs.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - frames AriGraph's observation-to-graph loop as trace-learning.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - frames AriGraph's observation-to-graph loop as trace-learning.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies retrieved graph facts and episodic observations as advisory evidence/context.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - distinguishes authored prompts and pathfinding/routing code from ordinary graph facts.
 - [Lineage](../../theory/definitions/lineage.md) - highlights the review risk around extracted facts that lack source-span provenance or invalidation history.

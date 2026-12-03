@@ -148,4 +148,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: SAGE mixes natural-language memories, symbolic consensus state, hooks, validation logic, and embedding-based selectors.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: committed memories are primarily evidence/context until read back through MCP or hooks.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: MCP tool schemas, skill instructions, validators, access rules, and fork gates shape future behavior.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: SAGE retains agent-authored summaries and reflections derived from session traces.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: SAGE retains agent-authored summaries and reflections derived from session traces.

@@ -144,4 +144,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: attempts, notes, skills, role files, heartbeat prompts, generated instructions, and access rules carry different lineage and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: attempts, logs, notes, and grader feedback mostly advise future agents as evidence or context.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: generated runtime instructions, heartbeat prompts, task config, workspace permissions, and grader/queue rules shape or enforce later behavior.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - relates: CORAL records eval/session traces and prompts agents to distill them, while keeping semantic extraction mostly manual.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - relates: CORAL records eval/session traces and prompts agents to distill them, while keeping semantic extraction mostly manual.

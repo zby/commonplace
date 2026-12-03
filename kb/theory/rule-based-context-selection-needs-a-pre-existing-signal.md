@@ -29,6 +29,6 @@ The bound is on selection, not presence: a bounded superset can hold the right i
 
 - [agentic memory systems comparative review](../agent-memory-systems/agentic-memory-systems-comparative-review.md) — evidenced-by: the cross-system push/pull split this mechanism explains
 
-- [Activate Behavior-Changing Memory Before The Mistake](./agent-memory-requirements/activate-behavior-changing-memory.md) — extends: applies the bound to pre-action activation and separates typed from inferred cues
+- [Activate Behavior-Changing Memory Before The Mistake](../notes/checklist-for-agentic-memory-systems.md#activate-behavior-changing-memory) — extends: applies the bound to pre-action activation and separates typed from inferred cues
 
 - [Promotion selects for unreliable activation, and the regress ends only at an external trigger](./promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md) — extends: absent a rule-ready signal, develops the delivery fork — always-loaded slot or classifier as one recognition judgment relocated, not removed

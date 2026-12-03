@@ -148,4 +148,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: vault notes, facts, graph indexes, checkpoints, and hook instructions carry different lineage and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: Markdown notes, observations, facts, and retrieved snippets mostly advise as evidence or context.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: OpenClaw hook instructions, config schemas, message filters, and search/profile policies shape behavior with stronger force.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: ClawVault extracts observations, facts, and distilled notes from sessions and hook events.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: ClawVault extracts observations, facts, and distilled notes from sessions and hook events.

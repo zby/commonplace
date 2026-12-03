@@ -146,4 +146,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: JSON facts, HRR runtime vectors, prompt injection, gateway schedules, and promoted `MEMORY.md` entries have different forms and authorities.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: recalled facts and prompt-injected nuggets mostly advise as evidence, context, or preference knowledge.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: promoted `MEMORY.md`, tool guidelines, and gateway prompt instructions can shape future behavior with instruction-like force.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Nuggets turns tool results, user inputs, compaction summaries, and recall events into retained memory and promotion signals.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Nuggets turns tool results, user inputs, compaction summaries, and recall events into retained memory and promotion signals.

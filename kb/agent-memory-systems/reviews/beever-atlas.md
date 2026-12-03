@@ -136,7 +136,7 @@ Quality and faithfulness are not established by code inspection. The code can sh
 
 Relevant Notes:
 
-- [Use Trace Extraction As Meta-Learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Atlas turns communication traces into facts, graph structures, topic summaries, and wiki pages.
+- [Use Trace Extraction As Meta-Learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Atlas turns communication traces into facts, graph structures, topic summaries, and wiki pages.
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - frames: Atlas stores rich memory but still relies on explicit ask/search/wiki/MCP calls for read-back.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: Atlas needs separate treatment for vector facts, graph relationships, wiki pages, service queues, and tool contracts.
 - [Frontloading spares execution context](../../theory/frontloading-spares-execution-context.md) - aligns: Atlas precomputes facts, clusters, summaries, and wiki pages before later QA calls.

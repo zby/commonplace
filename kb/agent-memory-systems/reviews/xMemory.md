@@ -125,4 +125,4 @@ Relevant Notes:
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - distinguishes: xMemory stores memory but exposes pull retrieval rather than automatic agent activation in the inspected code.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: xMemory's JSONL records, Chroma indexes, themes, graph files, and evaluation prompts carry different forms and authorities.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: episodes, semantic statements, and theme summaries advise later answering.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - relates: xMemory converts conversation traces into durable abstractions for later retrieval.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - relates: xMemory converts conversation traces into durable abstractions for later retrieval.

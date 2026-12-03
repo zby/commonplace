@@ -15,19 +15,14 @@ This tag gathers what agents retain across sessions and how that retention becom
 - [Raw accumulation does not create usable memory](../theory/raw-accumulation-does-not-create-usable-memory.md) — separates preserving material from making it searchable, scoped, trustworthy, and lifecycle-managed
 - [Memory design adds operational axes to artifact analysis](../theory/memory-design-adds-operational-axes-to-artifact-analysis.md) — extends artifact analysis with capture, derivation, activation, authority assignment, lifecycle, and evaluation policies
 
-## Requirements Map
+## Requirements Checklist
 
-- [Agent Memory Requirements](../theory/agent-memory-requirements/README.md) — navigation hub for concrete requirements extracted from the memory-system design synthesis
-- [Activate Behavior-Changing Memory Before The Mistake](../theory/agent-memory-requirements/activate-behavior-changing-memory.md) — memory must reach the operative context before the relevant action, not only after explicit search
-- [Make Authority Explicit](../theory/agent-memory-requirements/make-authority-explicit.md) — governance rule for who can read, write, promote, activate, enforce, revise, and retire memory
-- [Keep Lineage And Compiled Views From Drifting](../theory/agent-memory-requirements/keep-compiled-views-aligned.md) — generated cues, prompt files, indexes, and assistant-specific views need provenance and staleness checks
-- [Evaluate Memory By Effects, Not By Existence](../theory/agent-memory-requirements/evaluate-memory-by-effects.md) — memory succeeds when downstream tasks, behavior, context efficiency, or lineage improve
-- [Retire, Redact, Supersede, And Relax Memory](../theory/agent-memory-requirements/retire-redact-supersede-relax.md) — lifecycle operations for changing, invalid, sensitive, or over-constrained memory
+- [Checklist for Agentic Memory Systems](../notes/checklist-for-agentic-memory-systems.md) — single-page operational audit checklist covering all 11 memory requirements (capture, import, trace preservation, trace extraction, multi-consumer access modes, proactive activation, value-gated promotion, compiled-view alignment, lifecycle/relaxation, explicit authority, and effect-based evaluation) with real-system failure cases
 
 ## Boundaries And Failure Modes
 
 - [Active work state is not retrospective memory or chat history](../theory/active-work-state-is-not-retrospective-memory-or-chat-history.md) — separates live task state from retained retrospective memory
-- [Preserve Evidence Without Making History The Next Context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md) — keeps trace evidence available for audit and extraction without loading raw history by default
+- [Session history should not be the default next context](../theory/session-history-should-not-be-the-default-next-context.md) — separates trace persistence for audit and extraction from default context loading
 - [Flat memory predicts specific cross-contamination failures that are empirically testable](../theory/flat-memory-predicts-specific-cross-contamination-failures-that-are.md) — predicts search pollution, identity scatter, and insight trapping when memory roles collapse
 - [Trace-extracted memory earns authority per operation, not at capture](../theory/trace-extracted-memory-earns-authority-per-operation-not-at-capture.md) — trace-extracted records become knowledge only after operations such as verification, abstraction, and consultation
 - [Bottom-up structure inference needs capture at the decision surface, not the state](../theory/structure-inference-needs-capture-at-the-decision-surface.md) — relation inference works only when capture preserves the decision-shaped "why"

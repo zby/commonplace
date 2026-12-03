@@ -55,7 +55,7 @@ Six questions establish what a coverage claim actually covers:
 
 ## A worked pass
 
-[Keep lineage and compiled views from drifting](./agent-memory-requirements/keep-compiled-views-aligned.md) gives source-of-truth rules for a memory system whose authored source renders into cues, prompt files, indexes, lint rules, and assistant-specific views. Put to the six questions:
+[Keep lineage and compiled views from drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) gives source-of-truth rules for a memory system whose authored source renders into cues, prompt files, indexes, lint rules, and assistant-specific views. Put to the six questions:
 
 - **Aspects and operations.** Behavior-shaping knowledge — policies, conventions, cues; observation via provenance and version metadata, intervention directional: edit the source, then regenerate the view or mark it stale.
 - **Transfer.** A renderer with target-specific filtering — named, but not represented.
@@ -98,5 +98,5 @@ Relevant Notes:
 - [Behavioral authority](./definitions/behavioral-authority.md) — defined-in: identifies the consumer, channel, and force by which one representation governs behavior
 - [Moving the interpretation–enforcement boundary requires cross-form coverage](./moving-the-interpretation-enforcement-boundary-requires-coverage.md) — extends: why governing a transfer of responsibility between interpreted guidance and formal enforcement requires modification-grade coverage of both forms and their mapping
 - [Commonplace as a reflective system](./evidence/commonplace-as-a-reflective-system.md) — evidenced-by: modification-grade coverage of natural-language and symbolic artifacts, plus an internal binding that requests selection of an uncovered external parametric dependency
-- [Keep lineage and compiled views from drifting](./agent-memory-requirements/keep-compiled-views-aligned.md) — worked case: source-of-truth, regeneration, and staleness rules for behavior-changing derivatives, read here as a mapping whose transfer and kernel boundary stay unrepresented
+- [Keep lineage and compiled views from drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) — worked case: source-of-truth, regeneration, and staleness rules for behavior-changing derivatives, read here as a mapping whose transfer and kernel boundary stay unrepresented
 - [Code and prompts can share a unified interface so programmers choose between them as systems evolve](./a-unified-interface-lets-programmers-choose-prompts-or-code.md) — mechanism: supplies one interface-level mapping while leaving aspect coverage, authority, and lineage as separate obligations

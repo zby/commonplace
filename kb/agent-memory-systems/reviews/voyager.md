@@ -133,7 +133,7 @@ Relevant Notes:
 
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - applies: Voyager's skills matter because they are retrieved and injected into later action prompts, not merely stored in checkpoint files.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: Voyager requires separating file storage, vector indexes, generated code, natural-language descriptions, and execution authority.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - applies: Voyager turns task trajectories into reusable symbolic/natural-language/parametric artifacts.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - applies: Voyager turns task trajectories into reusable symbolic/natural-language/parametric artifacts.
 - [Codification](../../theory/definitions/codification.md) - applies: successful action attempts cross from natural-language task context into executable JavaScript skills.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: prompts, control primitives, validators, and executable skills can carry instruction or execution force.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: QA answers, chest memory, and retrieved descriptions mostly advise rather than enforce.

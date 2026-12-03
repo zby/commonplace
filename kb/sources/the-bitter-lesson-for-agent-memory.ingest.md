@@ -28,7 +28,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-DolphinBench supports the distinction in [Preserve evidence without making history the next context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md) but qualifies its advice about when to read traces. Finding a user's coffee preference to place an order is ordinary execution, not audit. The agent can read the relevant turn without loading thousands of unrelated ones. The comparison with [Anthropic's memory experiments](./components-of-agent-memory.ingest.md) turns on the baseline: a gain over stateless sessions can reflect access to prior work. Only the comparison with logs already searchable measures the added value of Hatchery's reflection-and-wiki step on its SQL suite.
+DolphinBench supports the distinction in [Preserve evidence without making history the next context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history) but qualifies its advice about when to read traces. Finding a user's coffee preference to place an order is ordinary execution, not audit. The agent can read the relevant turn without loading thousands of unrelated ones. The comparison with [Anthropic's memory experiments](./components-of-agent-memory.ingest.md) turns on the baseline: a gain over stateless sessions can reflect access to prior work. Only the comparison with logs already searchable measures the added value of Hatchery's reflection-and-wiki step on its SQL suite.
 
 ## Learning Claims (our opinion)
 
@@ -47,4 +47,4 @@ The partial static capture contains both default DolphinBench panels but not the
 
 ## Recommended Next Action
 
-Add an evaluation question to [Preserve evidence without making history the next context](../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md): can the acting agent recover an omitted detail for an ordinary task without loading the full trace?
+Add an evaluation question to [Preserve evidence without making history the next context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history): can the acting agent recover an omitted detail for an ordinary task without loading the full trace?

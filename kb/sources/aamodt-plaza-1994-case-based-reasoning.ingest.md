@@ -34,7 +34,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The survey provides a historical precedent for the judgment in [Use trace extraction as meta-learning](../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) that a new episode need not produce a new memory item. It adds a precise alternative: when an old case was a poor match, the useful change may be to the cue that retrieved it, not to the solution it records. That is a precedent for deciding *what changes* after experience, not proof that the system deliberates about that choice.
+The survey provides a historical precedent for the judgment in [Use trace extraction as meta-learning](../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) that a new episode need not produce a new memory item. It adds a precise alternative: when an old case was a poor match, the useful change may be to the cue that retrieved it, not to the solution it records. That is a precedent for deciding *what changes* after experience, not proof that the system deliberates about that choice.
 
 ## Learning Claims (our opinion)
 
@@ -53,4 +53,4 @@ The task hierarchy assigns decisions to a reasoner without requiring it to compa
 
 ## Recommended Next Action
 
-Add a historical comparison to [Use trace extraction as meta-learning](../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) distinguishing the CBR precedent for choosing what to retain and how to retrieve it from the stronger claim that a learner deliberates about its retention policy.
+Add a historical comparison to [Use trace extraction as meta-learning](../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) distinguishing the CBR precedent for choosing what to retain and how to retrieve it from the stronger claim that a learner deliberates about its retention policy.

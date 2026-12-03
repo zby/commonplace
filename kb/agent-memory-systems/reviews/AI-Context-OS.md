@@ -119,4 +119,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - supports separating Markdown memories, generated adapters, scoring records, observability rows, and proposals by substrate, form, lineage, and authority.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - describes the authority carried by generated routers, rules, MCP tools, scoring policy, and validation checks.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - describes the evidence/context role of ordinary Markdown memories, sources, journal entries, and observability records.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - frames AI-Context-OS's usage-derived optimization suggestions as a modest trace-learning loop rather than transcript-to-rule learning.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - frames AI-Context-OS's usage-derived optimization suggestions as a modest trace-learning loop rather than transcript-to-rule learning.

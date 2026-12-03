@@ -10,7 +10,7 @@ The history moves from the first public release through Codex support and integr
 
 ## 1. Follow a corrected claim to its least obvious reader
 
-Commonplace’s [review-freshness rule](../theory/criteria-edits-invalidate-verdicts-process-edits-invalidate-artifacts.md) ties a judgment to the content judged. Its [multiple-consumer note](../theory/agent-memory-requirements/serve-multiple-consumers.md) asks what each reader actually receives. Applied together: a correction accepted in the project record and a successful export do not establish that the paper says what the referee checked.
+Commonplace’s [review-freshness rule](../theory/criteria-edits-invalidate-verdicts-process-edits-invalidate-artifacts.md) ties a judgment to the content judged. Its [multiple-consumer note](../notes/checklist-for-agentic-memory-systems.md#serve-multiple-consumers) asks what each reader actually receives. Applied together: a correction accepted in the project record and a successful export do not establish that the paper says what the referee checked.
 
 The local advisory audit found a concrete divergence. The [example writer](https://github.com/nasqret/labyrinth-exploration/blob/019a93da59313e697dc6f28bcfe1588a376c7565/examples/triangle-counts/exhaustive_n8.py#L88-L96) updates `result`, status and references. The [table renderer](https://github.com/nasqret/labyrinth-exploration/blob/019a93da59313e697dc6f28bcfe1588a376c7565/templates/lab.py#L374-L404) prefers a separate optional `result_tex` for LaTeX. Markdown and the dashboard read `result`. A new TeX file can therefore pair the old assertion with the new proof reference. This is not a stale-file or interrupted-write case. The shipped `tc-n8` row has no override; no wrong paper was observed.
 

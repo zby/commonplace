@@ -129,4 +129,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: generated code, descriptions, embeddings, planner nodes, and courses carry different forms and authorities.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: course JSON and execution traces are evidence or task sources until promoted.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: prompts, generated tools, retrieval indexes, and planner graphs configure future behavior.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: FRIDAY extracts reusable behavior from task traces after execution and judging.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: FRIDAY extracts reusable behavior from task traces after execution and judging.

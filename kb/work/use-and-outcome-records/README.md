@@ -158,7 +158,7 @@ does not require establishing a general learning advantage.
 
 ## Relevant inputs
 
-- [Preserve evidence without making history the next context](../../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md)
+- [Preserve evidence without making history the next context](../../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history)
   — separates evidence capture from routine loading.
 - [Retaining episode evidence keeps a distilled rule open to re-examination](../../theory/retaining-episode-evidence-keeps-a-distilled-rule-open-to.md)
   — frames the tradeoff between compressed conclusions and retained cases.

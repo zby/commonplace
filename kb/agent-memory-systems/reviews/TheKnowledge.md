@@ -141,4 +141,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: TheKnowledge's files, policies, examples, validators, hooks, source maps, and service notebooks carry different forms and authorities.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: raw sources, wiki pages, filter examples, logs, and source maps usually advise or provide evidence.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: gateway ops, validators, policies, skills, hooks, and scheduler definitions constrain later behavior.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - relates: filter decisions and operational events can be distilled into candidate policies and digest pages.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - relates: filter decisions and operational events can be distilled into candidate policies and digest pages.

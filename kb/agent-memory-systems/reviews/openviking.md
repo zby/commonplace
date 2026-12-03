@@ -146,5 +146,5 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies to OpenViking's split between files, sidecars, vectors, session archives, hooks, and policies.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies retrieved resources, memories, summaries, and profile facts when they act as evidence or advice.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies hooks, middleware, skills, templates, namespace policy, and generated session skills when they shape behavior with stronger force.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - connects to OpenViking's session archive and memory extraction pipeline.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - connects to OpenViking's session archive and memory extraction pipeline.
 - [Frontloading spares execution context](../../theory/frontloading-spares-execution-context.md) - explains OpenViking's sidecar summaries, session working memory, and pre-action recall budgets.

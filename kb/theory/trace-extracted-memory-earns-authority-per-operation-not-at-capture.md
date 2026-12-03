@@ -25,7 +25,7 @@ The rung boundaries are free choices — investigate and verify could merge, abs
 
 The ladder is not one process with intermediate save points; each rung is a different kind of work against a different oracle. Documenting a failure needs only a signal that something went wrong. Investigation needs reasoning over the trace. Verification needs an oracle that can discriminate a correct diagnosis from a plausible-but-wrong one. Abstraction needs judgment about which features of the case generalize. Consultation needs routing machinery that delivers the rule at the moment it applies.
 
-Because the oracles differ in strength, the rungs differ in tractability. The fail rung is cheap and its signal quality is well understood: [trace extraction must respect signal quality](./agent-memory-requirements/use-trace-extraction-as-meta-learning.md), and the candidate-status, confidence, and source-pointer fields it prescribes are exactly the markers that keep a rung-1 artifact from being read as a rung-4 rule. Verify and abstract are where oracles get hard — the same place [automating KB learning stalls](./questions/what-gaps-remain-in-our-learning-loop.md): generation is easy, evaluation is the bottleneck.
+Because the oracles differ in strength, the rungs differ in tractability. The fail rung is cheap and its signal quality is well understood: [trace extraction must respect signal quality](../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning), and the candidate-status, confidence, and source-pointer fields it prescribes are exactly the markers that keep a rung-1 artifact from being read as a rung-4 rule. Verify and abstract are where oracles get hard — the same place [automating KB learning stalls](./questions/what-gaps-remain-in-our-learning-loop.md): generation is easy, evaluation is the bottleneck.
 
 ## Attribution can route verification but cannot complete it
 
@@ -66,7 +66,7 @@ The [change that survives across sessions](./deployed-systems-can-learn-from-fee
 Relevant Notes:
 
 - [knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — extends: the consult rung is the activation step; an abstracted rule that is never read back is one rung short of payoff
-- [Use trace extraction as meta-learning](./agent-memory-requirements/use-trace-extraction-as-meta-learning.md) — grounds: the fail rung's signal-quality distinctions and candidate-status fields keep early-rung artifacts from being read as mature rules
+- [Use trace extraction as meta-learning](../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) — grounds: the fail rung's signal-quality distinctions and candidate-status fields keep early-rung artifacts from being read as mature rules
 - [automating KB learning is an open problem](./questions/what-gaps-remain-in-our-learning-loop.md) — grounds: the verify and abstract rungs are where oracles get hard, so full automation of the climb is out of reach for judgment-heavy claims
 - [abstract an experience into a lesson only when you can state where the lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) — mechanism: the abstract rung generalizes a verified case into a bounded lesson
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — extends: shows why keeping a trace and using a rule derived from it are distinct steps

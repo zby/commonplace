@@ -41,7 +41,7 @@ Relevant Notes:
 
 - [Only explicit retention is durable, writable, and addressable at once](./only-explicit-retention-is-durable-writable-and-addressable.md) — grounds: the property comparison behind the substitution costs
 - [Retained artifact](./definitions/retained-artifact.md) — defined-in: the umbrella term for the records a retention layer holds
-- [Keep lineage and compiled views from drifting](./agent-memory-requirements/keep-compiled-views-aligned.md) — extends: turns the derivative-cache distinction into source-version, regeneration, staleness, and authority rules
+- [Keep lineage and compiled views from drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) — extends: turns the derivative-cache distinction into source-version, regeneration, staleness, and authority rules
 - [ROME: Locating and Editing Factual Associations in GPT](../sources/rome-locating-and-editing-factual-associations-in-gpt.ingest.md) — evidenced-by: demonstrates a rank-one factual edit with specificity and counterfactual-generalization tests; applicability scope, rationale, lineage, and invalidation are target-side comparison properties
 - [Exo](../agentic-systems/reviews/exo.md) — evidenced-by: a self-modifying agent harness that protects canonical state, lifecycle, and the record of prior attempts beneath a rewritable executor
 - [We should take text optimization more seriously](../sources/we-should-take-text-optimization-more-seriously.ingest.md) — evidenced-by: argues the same routing — stable repeated information toward weights, volatile and auditable information in text

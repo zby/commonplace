@@ -13,7 +13,7 @@ Start with **[tags](../tags/README.md)** to browse by topic (the main access pat
 - [definitions/](./definitions/README.md) — transferable vocabulary such as constraining, codification, and discovery lifecycle, one term per file. Selected Commonplace vocabulary lives in reference definitions instead.
 - [evidence/](./evidence/README.md) — bounded datasets, experiments, trace cohorts, and comparative casebooks.
 - [proposals/](./proposals/README.md) — finished theory waiting on an adoption decision.
-- [agent-memory-requirements/](./agent-memory-requirements/README.md) — concrete agent-memory requirements inventory.
+- [agent-memory-requirements/](../notes/checklist-for-agentic-memory-systems.md) — concrete agent-memory requirements inventory.
 
 ## How to read these notes
 

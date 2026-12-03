@@ -142,4 +142,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: safeguard files, command natural-language, hooks, git state, plans, audits, and sidecar indexes carry different authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: logs, comments, plans, feature records, and audit reports mostly serve as evidence and context.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: `CLAUDE.md`, slash commands, hooks, audit rules, and itemisation rules instruct or validate future behavior.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Context Guard turns session and tool traces into durable operational memory files.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Context Guard turns session and tool traces into durable operational memory files.

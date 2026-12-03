@@ -124,7 +124,7 @@ Agent-R's trace pipeline is also more automated than Commonplace's normal author
 Relevant Notes:
 
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - contrasts: Agent-R has trace-extracted retention, but no runtime retrieval or textual memory activation.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - applies: Agent-R turns trajectories into future behavior through self-training.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - applies: Agent-R turns trajectories into future behavior through self-training.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: Agent-R requires separating raw trace files, synthesized training data, authored scripts, and parametric checkpoints.
 - [Lineage](../../theory/definitions/lineage.md) - frames: the useful audit question is how a checkpoint traces back to MCTS trees and revision examples.
 - [Behavioral authority](../../theory/definitions/behavioral-authority.md) - frames: checkpoint loading gives retained traces strong policy-level authority without textual context.

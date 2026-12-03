@@ -119,4 +119,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: pipeline code, LMDB state, target stores, source feeds, and skill files have different forms and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: target rows, vectors, graph records, and generated files advise downstream agents as evidence or context.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: pipeline declarations, connector handlers, target schemas, and the shipped skill shape behavior with instruction, routing, validation, and ranking force.
-- [Keep compiled views aligned](../../theory/agent-memory-requirements/keep-compiled-views-aligned.md) - relates: CocoIndex is mostly a freshness and incremental-update mechanism for derived context stores.
+- [Keep compiled views aligned](../../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) - relates: CocoIndex is mostly a freshness and incremental-update mechanism for derived context stores.

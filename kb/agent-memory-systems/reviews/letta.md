@@ -144,4 +144,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: Letta's blocks, messages, passages, tools, embeddings, and git files differ by substrate, form, lineage, and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: archival passages, recall search results, source passages, and summaries mostly advise as context.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: system prompts, core-memory rendering, tool rules, schemas, read-only flags, and background memory policies.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Letta's compaction and sleeptime loops turn traces into durable behavior-shaping memory.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Letta's compaction and sleeptime loops turn traces into durable behavior-shaping memory.

@@ -146,4 +146,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: thoughts, relations, vector sidecars, skill versions, bearer-token records, and dashboard settings carry different forms and authorities.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: remembered thoughts, recent context, and context bundles mainly advise later work.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: skills, MCP tool contracts, bearer-token policy, signatures, and dashboard settings instruct or constrain behavior.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - relates: MentisDB has a staged extraction path from free-form traces to typed memory candidates.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - relates: MentisDB has a staged extraction path from free-form traces to typed memory candidates.

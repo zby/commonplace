@@ -3,5 +3,6 @@
 Short replies, examples and comparisons worth retrieving as written. See the [collection contract](./COLLECTION.md) for placement. Looking for the former notes collection? Its design claims are in [Theory](../theory/README.md).
 
 - [Can an agent read an archive larger than its context window?](./can-an-agent-read-an-archive-larger-than-its-context-window.md)
+- [Checklist for Agentic Memory Systems](./checklist-for-agentic-memory-systems.md)
 - [How can a skill budget tool calls across harnesses?](./how-can-a-skill-budget-tool-calls-across-harnesses.md)
 - [Will better models make review checklists obsolete?](./will-better-models-make-review-checklists-obsolete.md)

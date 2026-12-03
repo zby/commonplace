@@ -144,4 +144,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: Memori's conversations, facts, triples, summaries, embeddings, hooks, and tools differ by substrate, form, lineage, and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: recalled facts, summaries, and conversation history mostly advise later action.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: SDK hooks, storage schemas, source/signal validators, and integration tool definitions route or constrain memory behavior.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - relates: completed turns and tool traces are distilled into retained memory for later tasks.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - relates: completed turns and tool traces are distilled into retained memory for later tasks.

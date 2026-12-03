@@ -130,7 +130,7 @@ ACE's read-back is also simpler. The generator gets the entire current playbook,
 Relevant Notes:
 
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - contrasts: ACE activates retained playbook memory by pushing it into every generator prompt.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - applies: ACE turns task trajectories and feedback into future playbook behavior.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - applies: ACE turns task trajectories and feedback into future playbook behavior.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: ACE requires separating playbook text, logs, prompt contracts, curator operations, and best snapshots.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: playbook bullets advise future reasoning as retained knowledge.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: prompt templates, task processors, and curator machinery configure future behavior.

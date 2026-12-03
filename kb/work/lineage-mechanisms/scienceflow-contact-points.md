@@ -41,7 +41,7 @@ This is an operational example of the workshop's source-preservation rule. The c
 - audit or replay needs the uncompressed record;
 - a later Unfold needs the addressable source behind the summary.
 
-The general consequence is stronger than “keep raw logs.” Retention follows future operations. A derivative may be sufficient for reading while its source remains necessary for verification, regeneration, restoration, or alternate-context assembly. This aligns with [preserve evidence without loading history](../../theory/agent-memory-requirements/preserve-evidence-without-loading-history.md) and gives the lineage workshop a runtime case rather than only an artifact-publication case.
+The general consequence is stronger than “keep raw logs.” Retention follows future operations. A derivative may be sufficient for reading while its source remains necessary for verification, regeneration, restoration, or alternate-context assembly. This aligns with [preserve evidence without loading history](../../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history) and gives the lineage workshop a runtime case rather than only an artifact-publication case.
 
 ## Lineage sufficiency is consumer-relative
 

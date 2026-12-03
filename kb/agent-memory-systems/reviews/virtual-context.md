@@ -132,7 +132,7 @@ Authority at consumption varies. Retrieved summaries, facts, quotes, and restore
 Relevant Notes:
 
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) - distinguishes: Virtual Context implements both durable storage and proxy-mediated read-back, including prompt-time push.
-- [Use trace extraction as meta-learning](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Virtual Context derives summaries, facts, tags, embeddings, and restore handles from conversation and tool traces.
+- [Use trace extraction as meta-learning](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Virtual Context derives summaries, facts, tags, embeddings, and restore handles from conversation and tool traces.
 - [Trace-learning techniques in related systems](../trace-learning-techniques-in-related-systems.md) - places: Virtual Context belongs in the trace-to-working-memory family with engineered read-back.
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: raw traces, summaries, facts, embeddings, tools, and proxy rules carry different storage, form, lineage, and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: stored turns, summaries, facts, quotes, and restored tool outputs advise later reasoning when consumed.

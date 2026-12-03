@@ -134,4 +134,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: cheatsheets, prompt templates, embeddings, result traces, and evaluators differ by substrate, form, lineage, and authority.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: previous solutions and saved result traces are examples, evidence, and audit material.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: generator and curator prompts define how retained memory changes and how it influences later solver behavior.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: raw solver trajectories are distilled into a durable behavior-shaping cheatsheet.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: raw solver trajectories are distilled into a durable behavior-shaping cheatsheet.

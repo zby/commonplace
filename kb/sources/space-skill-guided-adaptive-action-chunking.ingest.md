@@ -28,7 +28,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-SPACE supplies a concrete example for [trace extraction as meta-learning](../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md): extracted procedures can become intermediate supervision for a distributed-parametric policy. The induced library and the deployed capability have different retention and consumption paths. The reported improvement occurs within a supplied two-level skill structure and primitive-action interface; it does not compare retaining an external procedural memory at deployment with distilling that memory into weights.
+SPACE supplies a concrete example for [trace extraction as meta-learning](../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning): extracted procedures can become intermediate supervision for a distributed-parametric policy. The induced library and the deployed capability have different retention and consumption paths. The reported improvement occurs within a supplied two-level skill structure and primitive-action interface; it does not compare retaining an external procedural memory at deployment with distilling that memory into weights.
 
 It also provides a comparison for [LLM/code boundaries as natural checkpoints](../theory/llm-code-boundaries-are-natural-checkpoints.md). An action chunk is an explicit sequence that an executor can inspect and run. Syntax checking and interruption on an invalid action expose useful boundaries, but do not establish that each valid action remains appropriate after intervening observations. The source therefore adds an observation-frequency tradeoff to the checkpoint discussion.
 
@@ -58,4 +58,4 @@ Figure 6 is unreliable as a matched-task illustration: its stated task concerns 
 
 ## Recommended Next Action
 
-Update [Use Trace Extraction As Meta-Learning](../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) with SPACE as a bounded example of trace-derived programmatic artifacts supplying training supervision for a policy that no longer accesses them at deployment.
+Update [Use Trace Extraction As Meta-Learning](../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) with SPACE as a bounded example of trace-derived programmatic artifacts supplying training supervision for a policy that no longer accesses them at deployment.

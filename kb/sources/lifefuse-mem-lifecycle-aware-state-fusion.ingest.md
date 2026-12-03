@@ -29,7 +29,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The source supplies a neural-memory comparison for [Retire, Redact, Supersede, And Relax Memory](../theory/agent-memory-requirements/retire-redact-supersede-relax.md): lifecycle distinctions affect behavior only when writes or reads consume them. Here a temporary exception remains locally usable while earlier evidence is protected. That differs from permanent supersession and does not establish redaction, retirement, or revision operations. The retention gains apply to supervised routing plus phase-aware checkpoint readout, so they cannot directly validate lifecycle handling in a Markdown KB.
+The source supplies a neural-memory comparison for [Retire, Redact, Supersede, And Relax Memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax): lifecycle distinctions affect behavior only when writes or reads consume them. Here a temporary exception remains locally usable while earlier evidence is protected. That differs from permanent supersession and does not establish redaction, retirement, or revision operations. The retention gains apply to supervised routing plus phase-aware checkpoint readout, so they cannot directly validate lifecycle handling in a Markdown KB.
 
 It also provides a bounded example for [Learning inside a fixed decomposition inherits its mistakes](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md). The coordinate basis and router are learned, while the two lifecycle classes, rank allocation, and controlled readout interface remain supplied choices. The experiment establishes improvement within this arrangement without comparing it against alternative memory representations or lifecycle ontologies.
 
@@ -55,4 +55,4 @@ Conditional retention uses each method's initially acquired subset, whose member
 
 ## Recommended Next Action
 
-Update the evaluation questions in [Retire, Redact, Supersede, And Relax Memory](../theory/agent-memory-requirements/retire-redact-supersede-relax.md) with one acquisition-controlled temporary-exception test that checks local exception use, later durable-rule recovery, and overall accuracy separately.
+Update the evaluation questions in [Retire, Redact, Supersede, And Relax Memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax) with one acquisition-controlled temporary-exception test that checks local exception use, later durable-rule recovery, and overall accuracy separately.

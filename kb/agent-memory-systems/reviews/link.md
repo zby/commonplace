@@ -144,4 +144,4 @@ Relevant Notes:
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) - applies: Link's wiki pages, memory pages, raw captures, indexes, skills, and operation journals carry different substrates, forms, lineages, and authorities.
 - [Knowledge artifact](../../theory/definitions/knowledge-artifact.md) - classifies: recalled memories, source pages, query packets, and graph context mostly advise later agents.
 - [System-definition artifact](../../theory/definitions/system-definition-artifact.md) - classifies: `LINK.md`, validators, MCP tool descriptions, skills, schema markers, and operation journals configure or constrain behavior.
-- [Use trace extraction](../../theory/agent-memory-requirements/use-trace-extraction-as-meta-learning.md) - exemplifies: Link turns saved session traces into proposal candidates and accepted durable memory pages.
+- [Use trace extraction](../../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning) - exemplifies: Link turns saved session traces into proposal candidates and accepted durable memory pages.

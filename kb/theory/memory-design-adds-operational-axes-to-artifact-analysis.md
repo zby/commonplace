@@ -59,12 +59,12 @@ For comparison, the [Rosebud LLM-memory essay](https://rosebudjournal.notion.sit
 
 Use this note as a router into the detailed requirement notes:
 
-- Capture and derivation: [raw accumulation does not create usable memory](./raw-accumulation-does-not-create-usable-memory.md) and [use trace extraction as meta-learning](./agent-memory-requirements/use-trace-extraction-as-meta-learning.md).
-- Activation: [Activate Behavior-Changing Memory Before The Mistake](./agent-memory-requirements/activate-behavior-changing-memory.md).
-- Authority: [Make Authority Explicit](./agent-memory-requirements/make-authority-explicit.md).
-- Lifecycle: [Retire, Redact, Supersede, And Relax Memory](./agent-memory-requirements/retire-redact-supersede-relax.md).
-- Compiled views: [Keep Memory Roles And Compiled Views From Drifting](./agent-memory-requirements/keep-compiled-views-aligned.md).
-- Evaluation: [Evaluate Memory By Effects](./agent-memory-requirements/evaluate-memory-by-effects.md).
+- Capture and derivation: [raw accumulation does not create usable memory](./raw-accumulation-does-not-create-usable-memory.md) and [use trace extraction as meta-learning](../notes/checklist-for-agentic-memory-systems.md#use-trace-extraction-as-meta-learning).
+- Activation: [Activate Behavior-Changing Memory Before The Mistake](../notes/checklist-for-agentic-memory-systems.md#activate-behavior-changing-memory).
+- Authority: [Make Authority Explicit](../notes/checklist-for-agentic-memory-systems.md#make-authority-explicit).
+- Lifecycle: [Retire, Redact, Supersede, And Relax Memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax).
+- Compiled views: [Keep Memory Roles And Compiled Views From Drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned).
+- Evaluation: [Evaluate Memory By Effects](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects).
 
 ---
 
