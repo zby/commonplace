@@ -28,7 +28,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The strongest connection is a concrete experimental comparison for [Brainstorming how to enrich web search](../theory/brainstorming-how-to-enrich-web-search.md). DualGraph operationalizes the proposed temporary research graph's search-and-redirect role: relations across retrieved evidence expose questions that an outline alone may omit. Its controlled ablations support that role within a shared evidence-bank and section-writing workflow. They do not evaluate Commonplace's connection method or the brainstorming note's subsequent bridge into a persistent KB.
+The strongest connection is a concrete experimental comparison for [Brainstorming how to enrich web search](../work/brainstorming-how-to-enrich-web-search.md). DualGraph operationalizes the proposed temporary research graph's search-and-redirect role: relations across retrieved evidence expose questions that an outline alone may omit. Its controlled ablations support that role within a shared evidence-bank and section-writing workflow. They do not evaluate Commonplace's connection method or the brainstorming note's subsequent bridge into a persistent KB.
 
 The paper also makes the distinction in [Context efficiency is the central design concern in agent systems](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) concrete. Section writers receive selected evidence rather than the entire research history, yet the full workflow spends more aggregate tokens. Fewer refinement rounds therefore do not establish lower cost, and the paper does not isolate a per-window capability benefit from selective loading.
 
@@ -56,4 +56,4 @@ The mutable graph and outline sit inside a fixed entity/concept representation, 
 
 ## Recommended Next Action
 
-Update [Brainstorming how to enrich web search](../theory/brainstorming-how-to-enrich-web-search.md) with DualGraph as a bounded comparison for temporary-graph query generation, preserving the untested persistent-KB bridge and the equal-budget evaluation gap.
+Update [Brainstorming how to enrich web search](../work/brainstorming-how-to-enrich-web-search.md) with DualGraph as a bounded comparison for temporary-graph query generation, preserving the untested persistent-KB bridge and the equal-budget evaluation gap.

@@ -21,7 +21,7 @@ Evaluation asks what a check, judge, or experiment establishes about a claim, ch
 - [Reasoning production is not reasoning evaluation](../theory/reasoning-production-is-not-reasoning-evaluation.md) — a critic can reconstruct the answer instead of checking the reasoning, so process validity needs its own check
 - [Review automation should target verifiable subroles before reviewer identity](../theory/verifiable-subroles-before-reviewer-identity.md) — decompose reviewer work into separately checkable parts before granting reviewer-level authority
 - [A search controller is tested by what it brings to stronger evaluation](../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) — provisional judgments route candidates to stronger checks; they are not acceptance claims
-- [Brainstorming: pairwise comparison and soft oracles](../theory/brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md) — a staged plan for testing whether pairwise judges improve discrimination, stability, and calibration
+- [Brainstorming: pairwise comparison and soft oracles](../theory/questions/can-pairwise-comparison-harden-soft-oracles.md) — a staged plan for testing whether pairwise judges improve discrimination, stability, and calibration
 
 ## Warrant and theory fit
 

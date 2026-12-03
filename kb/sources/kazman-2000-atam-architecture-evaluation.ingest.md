@@ -79,7 +79,7 @@ testable](../theory/use-tests-a-decomposition-locally-rationale-makes-transfer-t
 (is-evidence-for). A non-risk must be re-justified when its assumptions change,
 which is retained rationale whose antecedents make a later change testable. It
 supports [brainstorming: maintainability oracles for agentic
-development](../theory/brainstorming-maintainability-oracles-for-agentic-development.md)
+development](../theory/questions/how-could-we-build-maintainability-oracles-for-agentic-development.md)
 (is-evidence-for). ATAM's modifiability scenarios state maintainability as
 person-effort budgets for named future changes. Those judgements are
 qualitative and predictive, not calibrated oracle data.

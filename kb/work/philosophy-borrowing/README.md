@@ -23,7 +23,7 @@ This workshop keeps that adoption bar. It considers only the three most promisin
 - [An assumption worth disputing is worth stating](../../theory/an-assumption-worth-disputing-is-worth-stating.md) — uses Toulmin’s distinction between evidence and the assumption connecting it to a claim
 - [Constraining](../../theory/definitions/constraining.md) — current home of the Carnap explication reference
 - [Document types should be verifiable](../../theory/document-types-should-be-verifiable.md) — type semantics the speech-act candidate may sharpen
-- [Brainstorming: how reach informs KB design](../../theory/brainstorming-how-explanatory-reach-informs-kb-design.md) — maintenance risk from high-reach revisions, relevant to Quine
+- [Brainstorming: how reach informs KB design](../../theory/explanatory-reach-signals-maintenance-risk-not-retrieval-value.md) — maintenance risk from high-reach revisions, relevant to Quine
 
 ## Candidate artifacts
 

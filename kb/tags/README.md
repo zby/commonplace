@@ -52,4 +52,4 @@ Recurring theoretical questions in [kb/theory/questions/](../theory/questions/RE
 
 ## Gaps
 
-- [brainstorming-how-to-enrich-web-search](../theory/brainstorming-how-to-enrich-web-search.md) — enriching web search by temporarily expanding the corpus and applying connection methodology
+- [brainstorming-how-to-enrich-web-search](../work/brainstorming-how-to-enrich-web-search.md) — enriching web search by temporarily expanding the corpus and applying connection methodology

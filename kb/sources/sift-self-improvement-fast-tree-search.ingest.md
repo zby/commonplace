@@ -32,7 +32,7 @@ SIFT supplies bounded evidence for [testing a search controller by what it bring
 
 Its speculative expansions exemplify [lightweight search control](../theory/lightweight-search-control-does-not-license-adoption.md): a candidate that passes an easy gate may receive further search while its measured performance remains unknown. The inherited parent accuracy is scheduling state, not an observation of the child. Judge-based final selection is a separate use, tested in the paper alongside selection by benchmark accuracy; Algorithm 1 itself returns the highest measured accuracy.
 
-For the [pairwise-comparison test plan](../theory/brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md), SIFT contributes representation ablations and a distinction between archive-wide ranking and ordering the strongest candidates. It does not compare pairwise judging with scalar judging under matched resources, so it leaves that note's central interface question open.
+For the [pairwise-comparison test plan](../theory/questions/can-pairwise-comparison-harden-soft-oracles.md), SIFT contributes representation ablations and a distinction between archive-wide ranking and ordering the strongest candidates. It does not compare pairwise judging with scalar judging under matched resources, so it leaves that note's central interface question open.
 
 ## Learning Claims (our opinion)
 

@@ -54,10 +54,10 @@ rg -ni '^#{1,6}[[:space:]]+.*open questions' kb/theory --glob '*.md' | sort
 - [theory/automated-synthesis-is-missing-good-oracles.md](../../theory/automated-synthesis-is-missing-good-oracles.md) — line 45: `## Open questions`
 - [theory/bitter-lesson-selects-against-unearned-reach-not-against-structure.md](../../theory/bitter-lesson-selects-against-unearned-reach-not-against-structure.md) — line 55: `## Open Questions`
 - [theory/bounded-context-orchestration-model.md](../../theory/bounded-context-orchestration-model.md) — line 67: `## Scope and open questions`
-- [theory/brainstorming-how-explanatory-reach-informs-kb-design.md](../../theory/brainstorming-how-explanatory-reach-informs-kb-design.md) — line 43: `## Open questions`
-- [theory/brainstorming-how-to-enrich-web-search.md](../../theory/brainstorming-how-to-enrich-web-search.md) — line 68: `## Open Questions`
-- [theory/brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md](../../theory/brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md) — line 155: `## Open questions`
-- [theory/brainstorming-maintainability-oracles-for-agentic-development.md](../../theory/brainstorming-maintainability-oracles-for-agentic-development.md) — line 172: `## Open Questions`
+- [theory/brainstorming-how-explanatory-reach-informs-kb-design.md](../../theory/explanatory-reach-signals-maintenance-risk-not-retrieval-value.md) — line 43: `## Open questions`
+- [theory/brainstorming-how-to-enrich-web-search.md](../brainstorming-how-to-enrich-web-search.md) — line 68: `## Open Questions`
+- [theory/brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md](../../theory/questions/can-pairwise-comparison-harden-soft-oracles.md) — line 155: `## Open questions`
+- [theory/brainstorming-maintainability-oracles-for-agentic-development.md](../../theory/questions/how-could-we-build-maintainability-oracles-for-agentic-development.md) — line 172: `## Open Questions`
 - [theory/candidacy-evidence-licenses-escalation-not-acceptance.md](../../theory/candidacy-evidence-licenses-escalation-not-acceptance.md) — line 31: `## Open Questions`
 - [theory/changing-requirements-conflate-genuine-change-with-disambiguation.md](../../theory/changing-requirements-conflate-genuine-change-with-disambiguation.md) — line 43: `## Open Questions`
 - [theory/cheap-adoption-and-weak-retirement-accumulate-cost.md](../../theory/cheap-adoption-and-weak-retirement-accumulate-cost.md) — line 44: `## Open Questions`

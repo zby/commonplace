@@ -12,7 +12,7 @@ This exploratory note keeps two coupled design questions open:
 1. How could we construct an oracle that discriminates maintainable from merely correct agent-generated code?
 2. How should that oracle participate in planning, implementation, review, and later learning without turning noisy proxies into hard gates?
 
-The starting conjecture is that [weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md). Tests exert strong selection pressure on immediate correctness; maintainability is delayed, distributed across later changes, and judged through weaker signals. A stronger oracle might change which candidates survive without requiring the generator to acquire new design knowledge.
+The starting conjecture is that [weakly discriminated qualities tend to be underselected](../weakly-discriminated-qualities-tend-to-be-underselected.md). Tests exert strong selection pressure on immediate correctness; maintainability is delayed, distributed across later changes, and judged through weaker signals. A stronger oracle might change which candidates survive without requiring the generator to acquire new design knowledge.
 
 Nothing below is a finished scoring model or development method. The purpose is to expose the design space, name the experiments it needs, and separate ideas that usually get collapsed into “add another review agent.”
 
@@ -50,20 +50,20 @@ Maintainability should normally compare candidates that already satisfy required
 
 ### Activation versus judgment
 
-A review can fail in two ways: the model never considers a relevant concern, or it considers the concern and judges badly. [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md), and direct probes can elicit failures that generic self-review misses, which is what [maintained question-generation systems](./elicitation-requires-maintained-question-generation-systems.md) supply through perspectives, checklists, and adversarial questions.
+A review can fail in two ways: the model never considers a relevant concern, or it considers the concern and judges badly. [Knowledge storage does not imply contextual activation](../knowledge-storage-does-not-imply-contextual-activation.md), and direct probes can elicit failures that generic self-review misses, which is what [maintained question-generation systems](../elicitation-requires-maintained-question-generation-systems.md) supply through perspectives, checklists, and adversarial questions.
 
 Those mechanisms improve coverage, but coverage is not discrimination. An oracle also needs evidence that a surfaced concern separates better from worse patches rather than merely generating plausible criticism.
 
 ### Oracle strength versus target alignment
 
-A check can be reliable and still measure the wrong target. The [Huxley-Gödel Machine (snapshot required)](../sources/huxley-godel-machine-human-level-coding-agent-development.ingest.md) finds that immediate benchmark performance can mis-rank an agent's long-run lineage productivity. A maintainability oracle can fail the same way: an exact complexity threshold may be a hard oracle for its metric while remaining a weak oracle for future change cost. Every proposed signal therefore needs two tests:
+A check can be reliable and still measure the wrong target. The [Huxley-Gödel Machine (snapshot required)](../../sources/huxley-godel-machine-human-level-coding-agent-development.ingest.md) finds that immediate benchmark performance can mis-rank an agent's long-run lineage productivity. A maintainability oracle can fail the same way: an exact complexity threshold may be a hard oracle for its metric while remaining a weak oracle for future change cost. Every proposed signal therefore needs two tests:
 
 - Does it discriminate its stated observable reliably?
 - Does that observable predict the maintainability target and time horizon we care about?
 
 ### Selection evidence versus diagnostic evidence
 
-A scalar score may choose the better candidate without teaching the next agent why it was better. [Diagnostic richness constrains outer-loop learning quality](./diagnostic-richness-constrains-outer-loop-learning-quality.md): improving both the proposals and the oracle itself takes diffs, traces, violated constraints, reviewer disagreements, and later outcomes. The development system should therefore retain enough evidence to audit a decision and mine new checks from escaped failures, not only the final score.
+A scalar score may choose the better candidate without teaching the next agent why it was better. [Diagnostic richness constrains outer-loop learning quality](../diagnostic-richness-constrains-outer-loop-learning-quality.md): improving both the proposals and the oracle itself takes diffs, traces, violated constraints, reviewer disagreements, and later outcomes. The development system should therefore retain enough evidence to audit a decision and mine new checks from escaped failures, not only the final score.
 
 ## Possible oracle architectures
 
@@ -81,11 +81,11 @@ Keep dimensions separate — correctness, change locality, architectural fit, re
 
 ### Pairwise comparison
 
-Ask which of two correct implementations would be easier and safer to change under named future scenarios. Pairwise judgment may be easier than absolute scoring, but position bias, instability, and cyclic preferences must be measured. The existing [pairwise soft-oracle brainstorming](./brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md) supplies a calibration ladder rather than assuming pairwise is stronger.
+Ask which of two correct implementations would be easier and safer to change under named future scenarios. Pairwise judgment may be easier than absolute scoring, but position bias, instability, and cyclic preferences must be measured. The existing [pairwise soft-oracle brainstorming](./can-pairwise-comparison-harden-soft-oracles.md) supplies a calibration ladder rather than assuming pairwise is stronger.
 
 ### Escalation classifier
 
-Do not attempt to score maintainability globally. Predict whether the automated evidence is sufficient for this change; accept covered low-risk cases and escalate the remainder. This aligns with [warranted autonomy being bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md). Its difficult failure is false confidence: the classifier must discriminate cases outside its own competence.
+Do not attempt to score maintainability globally. Predict whether the automated evidence is sufficient for this change; accept covered low-risk cases and escalate the remainder. This aligns with [warranted autonomy being bounded by oracle domain](../warranted-autonomy-is-bounded-by-oracle-domain.md). Its difficult failure is false confidence: the classifier must discriminate cases outside its own competence.
 
 These architectures compose. A practical system might use hard vetoes, maintain a profile for advisory comparison, and let an escalation classifier decide when a human must judge unresolved dimensions.
 
@@ -104,7 +104,7 @@ A possible experimental ladder:
 9. **Grant narrow authority.** Gate only the change classes where discrimination and false-positive cost are acceptable. Escalate the rest.
 10. **Recalibrate from misses.** Convert escaped regressions, expensive later edits, and bad blocks into new examples, revised probes, or retired signals.
 
-The sequencing principle comes from [evaluation automation being phase-gated by comprehension](./evaluation-automation-is-phase-gated-by-comprehension.md) — observe real failures, specify evaluators, calibrate them, and only then automate — and the amplification condition from [error correction](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md): weak checks help when they discriminate and their errors are sufficiently decorrelated.
+The sequencing principle comes from [evaluation automation being phase-gated by comprehension](../evaluation-automation-is-phase-gated-by-comprehension.md) — observe real failures, specify evaluators, calibrate them, and only then automate — and the amplification condition from [error correction](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md): weak checks help when they discriminate and their errors are sufficiently decorrelated.
 
 ## Incorporating the oracle into development methods
 
@@ -144,7 +144,7 @@ Short spans reduce the cost of an imperfect oracle; they do not make it stronger
 - Make clear which findings block, advise, or trigger human review.
 - Preserve human overrides with reasons for later calibration.
 
-[Agentic Code Reasoning](../sources/agentic-code-reasoning.ingest.md) suggests that semi-formal premises and execution traces can improve soft code verification, but it also leaves a nontrivial error rate — structured reasoning is a candidate evidence generator, not automatic authority.
+[Agentic Code Reasoning](../../sources/agentic-code-reasoning.ingest.md) suggests that semi-formal premises and execution traces can improve soft code verification, but it also leaves a nontrivial error rate — structured reasoning is a candidate evidence generator, not automatic authority.
 
 ### After merge: collect delayed labels
 
@@ -153,9 +153,9 @@ Short spans reduce the cost of an imperfect oracle; they do not make it stronger
 - Sample apparently successful changes to detect silent proxy gaming.
 - Update failure taxonomies and question sets from escaped cases.
 
-[SlopCodeBench](../sources/why-software-factories-fail-slopcodebench-2081797628552270027.ingest.md) is an early practitioner instance of this design: incrementally revealed requirements force each later checkpoint to exercise the structure left by earlier ones, while held-out black-box tests provide a delayed accumulated-defect signal. Horthy's small run is evidence that the surface can distinguish trajectories, not evidence that strict pass or static slop metrics are sufficient maintainability oracles; generating delayed evidence does not by itself justify transferring review authority from humans to the benchmark.
+[SlopCodeBench](../../sources/why-software-factories-fail-slopcodebench-2081797628552270027.ingest.md) is an early practitioner instance of this design: incrementally revealed requirements force each later checkpoint to exercise the structure left by earlier ones, while held-out black-box tests provide a delayed accumulated-defect signal. Horthy's small run is evidence that the surface can distinguish trajectories, not evidence that strict pass or static slop metrics are sufficient maintainability oracles; generating delayed evidence does not by itself justify transferring review authority from humans to the benchmark.
 
-The [Eval Engineering workflow](../sources/towards-automating-eval-engineering-2079976006644072796.ingest.md) offers a useful pattern here: mine production traces into reproducible tasks, inspect verifier trajectories, and keep the user involved while the target is still being specified.
+The [Eval Engineering workflow](../../sources/towards-automating-eval-engineering-2079976006644072796.ingest.md) offers a useful pattern here: mine production traces into reproducible tasks, inspect verifier trajectories, and keep the user involved while the target is still being specified.
 
 ## A minimal pilot
 
@@ -165,7 +165,7 @@ This tests the motivating conjecture directly: can stronger selection over candi
 
 ## Parallel application to agent-operated KBs
 
-Code maintainability is one instance of a delayed quality. Commonplace has the same shape: deterministic validation strongly selects structural conformance, while explanatory-reach, connection value, and synthesis quality have weaker oracles. The existing [quality-signals brainstorming](./quality-signals-for-kb-evaluation.md) explores structural, semantic, metamorphic, and agent-use signals for that domain.
+Code maintainability is one instance of a delayed quality. Commonplace has the same shape: deterministic validation strongly selects structural conformance, while explanatory-reach, connection value, and synthesis quality have weaker oracles. The existing [quality-signals brainstorming](../quality-signals-for-kb-evaluation.md) explores structural, semantic, metamorphic, and agent-use signals for that domain.
 
 The two cases could inform each other. Code supplies executable and longitudinal outcomes; the KB supplies explicit type contracts, review criteria, and inspectable knowledge artifacts. A general result worth eventual promotion would concern how composite oracles for delayed qualities are constructed and assigned authority — not a code-specific metric.
 
@@ -185,14 +185,14 @@ The two cases could inform each other. Code supplies executable and longitudinal
 
 Relevant Notes:
 
-- [Weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) — grounds: the selection mechanism that motivates building a stronger maintainability oracle
-- [Oracle strength spectrum](./oracle-strength-spectrum.md) — grounds: positions hard checks, soft judges, delayed outcomes, and human judgment as different verification surfaces
-- [Evaluation automation is phase-gated by comprehension](./evaluation-automation-is-phase-gated-by-comprehension.md) — mechanism: failure observation and calibration must precede automated optimization
-- [Error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — mechanism: conditions under which heterogeneous weak checks can amplify
-- [Elicitation requires maintained question-generation systems](./elicitation-requires-maintained-question-generation-systems.md) — enables: supplies and maintains the probes needed to activate relevant failure knowledge
-- [Diagnostic richness constrains outer-loop learning quality](./diagnostic-richness-constrains-outer-loop-learning-quality.md) — contrasts: selection scores and improvement evidence are separate requirements
-- [Brainstorming: how to test whether pairwise comparison can harden soft oracles](./brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md) — exemplifies: staged calibration of one candidate judgment method
-- [Quality signals for KB evaluation](./quality-signals-for-kb-evaluation.md) — compares: parallel composite-oracle design space for semantic KB quality
-- [Ingest: ATAM: Method for Architecture Evaluation](../sources/kazman-2000-atam-architecture-evaluation.ingest.md) — evidenced-by: qualifies the design space with modifiability scenarios that state maintainability as person-effort budgets for named future changes; an uncalibrated candidate signal, not oracle data
-- [005-quality-check placement](../reference/adr/005-quality-check-placement.md) — evidenced-by: existing workflow placement based on determinism, cost, and false-positive tolerance
-- [Why Software Factories Fail: Benchmarking the new frontier](../sources/why-software-factories-fail-slopcodebench-2081797628552270027.ingest.md) — evidenced-by: a bounded practitioner benchmark of incrementally revealed requirements, strict accumulated passes, and deterministic maintainability proxies
+- [Weakly discriminated qualities tend to be underselected](../weakly-discriminated-qualities-tend-to-be-underselected.md) — grounds: the selection mechanism that motivates building a stronger maintainability oracle
+- [Oracle strength spectrum](../oracle-strength-spectrum.md) — grounds: positions hard checks, soft judges, delayed outcomes, and human judgment as different verification surfaces
+- [Evaluation automation is phase-gated by comprehension](../evaluation-automation-is-phase-gated-by-comprehension.md) — mechanism: failure observation and calibration must precede automated optimization
+- [Error correction works with above-chance oracles and decorrelated checks](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — mechanism: conditions under which heterogeneous weak checks can amplify
+- [Elicitation requires maintained question-generation systems](../elicitation-requires-maintained-question-generation-systems.md) — enables: supplies and maintains the probes needed to activate relevant failure knowledge
+- [Diagnostic richness constrains outer-loop learning quality](../diagnostic-richness-constrains-outer-loop-learning-quality.md) — contrasts: selection scores and improvement evidence are separate requirements
+- [Brainstorming: how to test whether pairwise comparison can harden soft oracles](./can-pairwise-comparison-harden-soft-oracles.md) — exemplifies: staged calibration of one candidate judgment method
+- [Quality signals for KB evaluation](../quality-signals-for-kb-evaluation.md) — compares: parallel composite-oracle design space for semantic KB quality
+- [Ingest: ATAM: Method for Architecture Evaluation](../../sources/kazman-2000-atam-architecture-evaluation.ingest.md) — evidenced-by: qualifies the design space with modifiability scenarios that state maintainability as person-effort budgets for named future changes; an uncalibrated candidate signal, not oracle data
+- [005-quality-check placement](../../reference/adr/005-quality-check-placement.md) — evidenced-by: existing workflow placement based on determinism, cost, and false-positive tolerance
+- [Why Software Factories Fail: Benchmarking the new frontier](../../sources/why-software-factories-fail-slopcodebench-2081797628552270027.ingest.md) — evidenced-by: a bounded practitioner benchmark of incrementally revealed requirements, strict accumulated passes, and deterministic maintainability proxies

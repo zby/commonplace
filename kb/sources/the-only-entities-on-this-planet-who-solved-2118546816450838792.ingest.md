@@ -29,7 +29,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The source is a motivating anecdote for [Brainstorming: maintainability oracles for agentic development](../theory/brainstorming-maintainability-oracles-for-agentic-development.md), not validation of its proposed methods. The note distinguishes immediate correctness from future change cost and proposes comparing correct candidates under declared follow-up changes. That turns the post's complaint into a testable evaluation question without accepting its personality-based explanation. For Commonplace, the relevance is similarly bounded: passing structural checks does not establish that an artifact will remain easy for later agents to inspect or revise. The post contributes no direct evidence about KB artifacts.
+The source is a motivating anecdote for [Brainstorming: maintainability oracles for agentic development](../theory/questions/how-could-we-build-maintainability-oracles-for-agentic-development.md), not validation of its proposed methods. The note distinguishes immediate correctness from future change cost and proposes comparing correct candidates under declared follow-up changes. That turns the post's complaint into a testable evaluation question without accepting its personality-based explanation. For Commonplace, the relevance is similarly bounded: passing structural checks does not establish that an artifact will remain easy for later agents to inspect or revise. The post contributes no direct evidence about KB artifacts.
 
 ## Extractable Value
 
@@ -40,7 +40,7 @@ The source is a motivating anecdote for [Brainstorming: maintainability oracles 
 
 The retained observation is one post. It links an earlier challenge post but contains neither the challenge specification nor the reviewed solutions. Model identities, prompts, number of attempts, human comparison group, defect counts, and acceptance criteria are absent. Consequently, neither exclusive success nor superiority to experts can be verified, and solving the challenge cannot be equated with bug-free correctness.
 
-The explanation moves from alleged properties of outputs to claims about model motivation and internal processing. Convoluted code does not establish arrogance or show that the model held the whole problem in mind. No intervention compares decomposition strategies or tests whether simplification reduces defects. As the [maintainability-oracle brainstorm](../theory/brainstorming-maintainability-oracles-for-agentic-development.md) emphasizes, structural complexity is also not itself a measure of later change cost. The anecdote motivates investigation but cannot establish a general causal account or justify new KB quality gates.
+The explanation moves from alleged properties of outputs to claims about model motivation and internal processing. Convoluted code does not establish arrogance or show that the model held the whole problem in mind. No intervention compares decomposition strategies or tests whether simplification reduces defects. As the [maintainability-oracle brainstorm](../theory/questions/how-could-we-build-maintainability-oracles-for-agentic-development.md) emphasizes, structural complexity is also not itself a measure of later change cost. The anecdote motivates investigation but cannot establish a general causal account or justify new KB quality gates.
 
 ## Recommended Next Action
 

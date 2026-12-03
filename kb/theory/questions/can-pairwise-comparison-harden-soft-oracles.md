@@ -13,7 +13,7 @@ The core question is not whether pairwise comparison *sounds* more natural. It i
 
 ## What would count as "hardening" here?
 
-On the [oracle strength spectrum](./oracle-strength-spectrum.md), pairwise comparison would count as hardening only if it moves a judge toward a more useful signal, not merely a differently formatted one. At least one of these should improve:
+On the [oracle strength spectrum](../oracle-strength-spectrum.md), pairwise comparison would count as hardening only if it moves a judge toward a more useful signal, not merely a differently formatted one. At least one of these should improve:
 
 - **Higher discrimination** — pairwise judgments separate better outputs from worse ones more reliably than scalar scores do
 - **Lower variance** — repeated judgments on the same examples fluctuate less
@@ -164,8 +164,8 @@ If that works, the next step would be a mutation-based KB experiment where the j
 
 Relevant Notes:
 
-- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — **extends**: turns that note's abstract oracle-hardening question into a concrete experimental program
-- [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — **qualifies**: asks whether pairwise comparison improves the base signal before amplification, rather than replacing amplification
-- [Autocontext](../agentic-system-analyses/retained/greyhaven-ai--autocontext/runtime.md#rt-rte-task-revision) — **possible test site**: its judge-guided output-revision loop is implemented; comparing pairwise ranking with scalar judging there is a proposed experiment, not a reported result
-- [quality-signals-for-kb-evaluation](./quality-signals-for-kb-evaluation.md) — **parallel**: another brainstorming note about manufacturing better soft oracles, but at KB-wide rather than candidate-ranking scope
-- [Mazur position-bias benchmark](../sources/position-bias.ingest.md) — **evidence**: concrete empirical baseline for the Test 1 “position bias rate” measure — in the pinned repository snapshot, 27 judge models evaluated 193 sibling-edit story pairs in both display orders, and the median model changed its canonical winner in 44.8% of decisive swapped-order pairs (repository snapshot; decisive-pair statistic; sibling-edit surface only)
+- [oracle-strength-spectrum](../oracle-strength-spectrum.md) — **extends**: turns that note's abstract oracle-hardening question into a concrete experimental program
+- [error-correction-works-above-chance-oracles-with-decorrelated-checks](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — **qualifies**: asks whether pairwise comparison improves the base signal before amplification, rather than replacing amplification
+- [Autocontext](../../agentic-system-analyses/retained/greyhaven-ai--autocontext/runtime.md#rt-rte-task-revision) — **possible test site**: its judge-guided output-revision loop is implemented; comparing pairwise ranking with scalar judging there is a proposed experiment, not a reported result
+- [quality-signals-for-kb-evaluation](../quality-signals-for-kb-evaluation.md) — **parallel**: another brainstorming note about manufacturing better soft oracles, but at KB-wide rather than candidate-ranking scope
+- [Mazur position-bias benchmark](../../sources/position-bias.ingest.md) — **evidence**: concrete empirical baseline for the Test 1 “position bias rate” measure — in the pinned repository snapshot, 27 judge models evaluated 193 sibling-edit story pairs in both display orders, and the median model changed its canonical winner in 44.8% of decisive swapped-order pairs (repository snapshot; decisive-pair statistic; sibling-edit surface only)

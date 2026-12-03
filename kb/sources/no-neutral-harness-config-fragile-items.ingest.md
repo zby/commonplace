@@ -31,7 +31,7 @@ The paper supplies empirical evidence for the diagnostic use of [systematic prom
 
 It also provides a comparison case for [the limits of an experimental contrast](../theory/an-experiment-identifies-only-the-contrast-it-actually-runs.md). Exact item-level measurement cannot isolate the components changed together by switching from generated labels to likelihood-scored continuations. Even the letter-versus-digit templates vary answer instructions as well as labels. The reported dominance of the scoring axis is consequently a result for the implemented bundle of differences.
 
-The [pairwise-comparison test plan](../theory/brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md) offers a narrower transfer destination: evaluate winner stability across interface variants alongside discrimination and agreement with adjudicated quality. This is a design analogy. The paper evaluates multiple-choice answering, not pairwise judging or Commonplace's review process.
+The [pairwise-comparison test plan](../theory/questions/can-pairwise-comparison-harden-soft-oracles.md) offers a narrower transfer destination: evaluate winner stability across interface variants alongside discrimination and agreement with adjudicated quality. This is a design analogy. The paper evaluates multiple-choice answering, not pairwise judging or Commonplace's review process.
 
 ## Extractable Value
 
