@@ -29,7 +29,17 @@ The strongest contribution is a benchmark design decision: the same environment 
 
 ## Quotes
 
-No source quotes have been retained yet.
+> The big world hypothesis says that for many learning problems, the world is multiple orders of magnitude larger than the agent. The agent neither fully perceives the state of the world nor can it learn the correct value or optimal action for each state. It has to rely on approximate solutions to achieve its goals. In this paper, we make a case for embracing the big world hypothesis. We argue that even as computational resources grow, the big world hypothesis remains relevant.
+> --- `kb/sources/.snapshots/big-world-hypothesis.md:29-33` @ `sha256:89d301e7d7c437e61eb746d719b52a818ebd0086b4f263c897bc2dea2b5d7a64` — Abstract
+
+> if the agent does not have the resources to learn and retain everything important about the world simultaneously, it can learn aspects that are important for decision-making at the current time and discard them when they are no longer useful by learning continually.
+> --- `kb/sources/.snapshots/big-world-hypothesis.md:143-146` @ `sha256:89d301e7d7c437e61eb746d719b52a818ebd0086b4f263c897bc2dea2b5d7a64` — Section 4.1, Online continual learning in big worlds
+
+> Learning things when they are needed and discarding them when they are not is sometimes called tracking.
+> --- `kb/sources/.snapshots/big-world-hypothesis.md:149-150` @ `sha256:89d301e7d7c437e61eb746d719b52a818ebd0086b4f263c897bc2dea2b5d7a64` — Section 4.1, Tracking definition
+
+> A key requirement or tracking to be effective is temporal coherence. Temporal coherence means that parts of the world the agent experiences from one step to the next are correlated.
+> --- `kb/sources/.snapshots/big-world-hypothesis.md:152-154` @ `sha256:89d301e7d7c437e61eb746d719b52a818ebd0086b4f263c897bc2dea2b5d7a64` — Section 4.1, Temporal coherence
 
 ## Connections Found
 

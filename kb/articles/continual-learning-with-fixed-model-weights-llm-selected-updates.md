@@ -7,8 +7,11 @@ source_notes:
   - kb/theory/definitions/self-improving-system.md
   - kb/theory/definitions/reflective-system.md
   - kb/theory/definitions/selection-based-learning.md
+  - kb/theory/definitions/representational-form.md
   - kb/theory/selection-based-learning-needs-only-a-local-comparison.md
   - kb/theory/base-llm-competences-for-autonomous-selection-based-learning.md
+  - kb/theory/computationally-directed-self-improvement-is-a-reallocation.md
+  - kb/theory/real-improvement-systems-are-open-coupled-networks-not-one-loop.md
   - kb/theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md
   - kb/theory/defining-improvement-for-open-ended-work.md
   - kb/theory/on-balance-judgment-with-an-llm.md
@@ -18,6 +21,7 @@ source_notes:
   - kb/theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md
   - kb/theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md
   - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
+  - kb/theory/the-bitter-lesson-applies-compute-to-design-not-execution.md
   - kb/theory/retained-theories-may-improve-sample-efficiency.md
   - kb/theory/definitions/addressable-theory.md
   - kb/theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md
@@ -29,26 +33,38 @@ source_notes:
 > and counterexamples are welcome on
 > [the repository's GitHub Discussions page](https://github.com/zby/commonplace/discussions).
 
-Showing that a fixed-weight agent can learn *something* across tasks is easy.
-Existing agent memory systems already save notes, append reminders to prompt
-files, or patch scripts and perform better on the next few runs. The hard
-question is why those systems plateau so quickly. As local patches pile up,
-rules contradict each other, context windows fill, retrieval misses the right
-entry, and the system stalls or degrades unless a person cleans it up. Because
-of that low ceiling, many researchers assume that real continual
-learning—growing steadily more capable across months of work on a codebase,
-organization, or research domain—requires updating model weights.
+Showing that a fixed-weight agent can learn *something* across tasks is easy—and
+trivial as a claim. Existing agent memory systems already save notes, append
+reminders to prompt files, or patch scripts and perform better on the next few
+runs. The hard problem is long-horizon continual learning: why those systems
+plateau so quickly. As local patches pile up, rules contradict each other,
+context windows fill, retrieval misses the right entry, and the system stalls or
+degrades unless a person cleans it up.
 
-This article states a stronger empirical bet and two conditional arguments
+The need for ongoing adaptation is well established. When an environment is vastly
+larger than any bounded agent, even growing compute does not yield one permanent
+optimal solution; the agent must keep adapting to what matters now and discarding
+what is no longer useful—"Learning things when they are needed and discarding
+them when they are not is sometimes called tracking."
+([Javed and Sutton](../sources/big-world-hypothesis.ingest.md), verbatim). Yet
+the reason to keep adapting does not settle which
+[representational form](../theory/definitions/representational-form.md) must
+carry the updates. Because ordinary prompt-and-code memory stalls so early, most
+researchers assume that sustained continual learning—and eventually closing a
+self-improvement loop—must happen in **distributed-parametric** form (updating
+model weights).
+
+This article states a sharper empirical bet and two conditional arguments
 about [learning with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md).
-The bet is that this low ceiling is a failure of weak memory and selection
-loops, not an inherent limit of fixed weights. On top of a capable
+The bet is that this low ceiling reflects weak initial instructions, checks, and
+code for selection—not an inherent limit of fixed weights. On top of a capable
 fixed-weight large language model (LLM), autonomous
 [selection-based learning](../theory/definitions/selection-based-learning.md)
-over an inspectable store of procedures, hypotheses, and code can deliver
-sustained, compounding continual learning for open-ended knowledge and
-software work without per-update human judgment and without a single scalar
-score—clearing four bars that ordinary agent memory misses:
+over **localized forms** (natural-language procedures and hypotheses paired with
+symbolic checks and code) can be enough to close an internal improvement loop
+for open-ended knowledge and software work without per-update human judgment and
+without a single scalar score—clearing four bars that ordinary agent memory
+misses:
 
 1. **Sustained long-horizon growth without an accretion plateau**—pruning,
    refactoring, and synthesizing retained artifacts across long streams of
@@ -171,12 +187,22 @@ selection**—making the system a
 [self-improving system](../theory/definitions/self-improving-system.md) for
 this class of updates.
 
-The boundary matters for the claim of automation. User requests, bug reports,
-reader objections, and external acceptance decisions come from outside the
-deployed system; depending on them does not make the learning loop
-human-assisted. The loop is human-assisted only when people make the internal
-update decisions at issue: which remedies to consider, how to diagnose the
-failure, or which candidate to install.
+The boundary matters for what "closing the loop" means. Thought experiments
+about recursive self-improvement often picture a single isolated cycle—machines
+taking over the full R&D loop behind trends like Moore's Law and running it
+faster. Real engineering and research systems do not form one self-contained
+cycle; they sit inside
+[open coupled networks](../theory/real-improvement-systems-are-open-coupled-networks-not-one-loop.md)
+whose inputs arrive continuously from the wider economy—user requests, bug
+reports, reader objections, new tools, upstream models, and external acceptance
+decisions. Depending on those external inputs does not make the learning loop
+human-assisted; sealing a system off from them would sever the reality checks
+that keep adaptation grounded. The loop is human-assisted only when people
+supply the internal update decisions inside the declared boundary: noticing
+recurring failures, diagnosing causes, proposing remedies or checks, deciding
+which candidate to install, or revising a misleading check. Closing the loop
+means [contracting that internal human cut set](../theory/computationally-directed-self-improvement-is-a-reallocation.md)
+on declared update pathways while the system stays open to the wider economy.
 
 Two criteria must be kept apart. An object-level rule governs the work
 itself—which tests an edit gets, or where a document is filed. An adoption
@@ -238,10 +264,21 @@ instructions, rubrics, and scripts looks like hand-crafted knowledge.
 
 The lesson contrasts how knowledge is produced, not
 [how it is represented](../theory/the-bitter-lesson-selects-production-methods-not-representational.md).
-Computation can produce prose procedures, structured criteria, and code as
-well as floating-point weights. Reading the lesson this way is an
-interpretation; Sutton's own essay does not address representation, and in
-later work he argues for continual weight updates.
+Looking at automation historically sharpens the same point: computers have
+automated *intellectual execution*—accounting, compilation, numerical solvers,
+and hand-coded game heuristics—for decades. What is new in the Bitter Lesson
+is [applying computation to design](../theory/the-bitter-lesson-applies-compute-to-design-not-execution.md):
+using search and learning to produce the method, representation, or check itself
+rather than only executing procedures that humans designed. Because deep
+learning solved credit assignment in distributed-parametric weights first,
+compute-driven design was easily conflated with weight updates. Yet most
+engineering, scientific, and organizational design is retained in localized
+forms—natural-language instructions, hypotheses, checks, and code. Reading the
+lesson this way is an interpretation; Sutton's own essay does not frame the
+shift around design or representational form, and in a later interview he argues
+that weight plasticity remains necessary for concept formation: "So context can
+be in the state, too. It could be both, but you still need to be able to update
+the weights." ([Sutton and Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim).
 
 This loop fits the lesson only if additional computation does the
 domain-specific discovery and selection: diagnosing recurring failures,
@@ -353,6 +390,12 @@ these four bars yet. The bet and both conditional arguments remain untested.
   and
   [Credit assignment without a chain rule is a debugging problem over an interdependent store](../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md)
   — what work falls to the base model and how debugging governs credit assignment as the store grows.
+- [Real improvement systems are open coupled networks, not one feedback loop](../theory/real-improvement-systems-are-open-coupled-networks-not-one-loop.md)
+  and
+  [The Bitter Lesson applies compute to design rather than intellectual execution](../theory/the-bitter-lesson-applies-compute-to-design-not-execution.md)
+  — why "closing the loop" means contracting internal human cut sets inside an
+  open economy-fed network, and how localized continual learning applies compute
+  to open-ended design rather than merely intellectual execution.
 - [Defining Improvement for Open-Ended Work](../theory/defining-improvement-for-open-ended-work.md),
   [On-balance judgment with an LLM](../theory/on-balance-judgment-with-an-llm.md),
   and
