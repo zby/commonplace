@@ -11,6 +11,7 @@ How KB content commits to claims and how those claims stay tied to what supports
 
 - [Idealization requires adequacy commitments](../theory/domain-pricing-routes-an-exception-to-idealization-assessment.md) — declared use and bounded exceptions keep a repaired claim refutable
 - [Defensive generality spends precision](../theory/generality-bought-to-avoid-counterexamples-is-paid-for-in.md) — ask what revised wording rules out and state counterexamples openly
+- [A borrowed term's built-in hedge belongs in explicit claim conditions](../theory/a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md) — a hedge such as "nearly" loses its refuter when the source's measure does not transfer; state it as an adequacy record or in-clause conditions
 - [Claim titles enable reasoning traversal](../theory/title-as-claim-enables-traversal-as-reasoning.md) — titles expose premises; topical and definitional references serve different roles
 - [Theory warrant should be tracked at the finest granularity evidence licenses](../theory/theory-warrant-tracked-at-the-finest-granularity-evidence-licenses.md) — support stays with the claim, conjunction, or model and scope identified by the evidence; joint comparative support does not automatically support each component
 - [Mixed epistemic status must be preserved below the document level](../theory/mixed-epistemic-status-must-be-preserved-below-the-document-level.md) — observations, deductions, and plausible explanations need separate warrants inside one document

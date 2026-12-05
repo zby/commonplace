@@ -34,6 +34,7 @@ For how the live Commonplace system uses global and collection-local type contra
 ## Claim Quality and Repair
 
 - [generality bought to avoid counterexamples is paid for in precision](../theory/generality-bought-to-avoid-counterexamples-is-paid-for-in.md) — widening a claim's vocabulary to survive counterexamples keeps content flat; unreadability is the symptom
+- [a borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](../theory/a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md) — a borrowed hedged term keeps the source's apparent authority while losing its refuter; an adequacy record or in-clause conditions restore what the claim forbids
 - [narrowing bought to survive review is paid for in content](../theory/narrowing-bought-to-survive-review-is-paid-for-in-content.md) — shrinking a defeated claim's subject can end in an analytic title that passes every gate and says nothing
 - [domain-pricing-routes-an-exception-to-idealization-assessment](../theory/domain-pricing-routes-an-exception-to-idealization-assessment.md) — the workflow shape for defeated-but-retainable claims: domain pricing opens an idealization assessment, adequacy evidence decides it, and pricing-gated acceptance is an immunizing slot
 
