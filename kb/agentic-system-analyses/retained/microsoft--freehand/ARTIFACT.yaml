@@ -1,0 +1,32 @@
+type: agentic-system-analyses/types/agentic-system-analysis-set.md
+members:
+  boundary.md:
+    sha256: 9a2fae1dd7176acb41c3912d94041abe28264f8dd78948fb724857071109d942
+  runtime.md:
+    sha256: 6286d24c32547beca577cdd0e07557e1618673f66ff2f8340889352e9ad51beb
+  memory.md:
+    sha256: c1855483c51e2a7cb5c2ce5c3b2d638f7b6410cdb9ecccabf856f618a1722e57
+  epistemic.md:
+    sha256: 115754b3addc1c1001ff729c19e72cf19f0c1a9219e2c2759ecabcd782287412
+  workflow.md:
+    sha256: 9d298f3ba04b322cd616c79a0cf81359a3dd5bf86604918f89c28bc56b1e97dc
+  reconciliation.md:
+    sha256: 493d374862cbb5800c8dda3864b4dbf4966d0fe0a03da21ea56e6b1b8289fc49
+  memory-profile.md:
+    sha256: 8a230a00935649a548c07950e59e98d9a20c922a7db965699528b69459628437
+  synthesis.md:
+    sha256: cbc569ff2c6a8d10a7ebc5f858ee84e1d5d092901aab69932f29bc1bebb14ec8
+  report-verification.md:
+    sha256: 30854988ec9a65334ebb353d511fbd2a67f37b4e20f4569e4db06e23a28a66d3
+  profile-verification.md:
+    sha256: e8fa1877cb45e6a71602ad7a55c3e36f63b4403dfd2f16d7ccb60df6676fa723
+  synthesis-verification.md:
+    sha256: 4249e659fcfd2bbcfe29ef8ccaad0475f255b8bb51c791f2e08f067b6d07fae8
+  overview.md:
+    sha256: 0559e01d318ea49e6ec065f0a1b050b0b5d9aca1ed79234c86ff37d77c7a2de7
+worker:
+  profile: codex-astra
+  harness: codex
+  launch-model: gpt-6.2-astra
+  effort: medium
+  model: gpt-6.2-astra
