@@ -26,7 +26,7 @@ The package's semantics may be precise while too complex to inspect for a partic
 
 [English can approximate a model-defined prompt language](./english-can-approximate-a-model-defined-prompt-language.md) develops this relationship. The English reading is a candidate coarse account of selected behavioral effects. Its fidelity must be assessed for the package, inputs and edits where it will be used. Model-specific conventions and empirical probes can improve that account.
 
-If the account captures the interactions relevant to a question, it supports local reasoning. Where it fails, the inspector needs a refinement or additional evidence. Useful understanding need not locate a separate block of parameters for each clause. [Near-decomposability](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md), where interactions across parts can be summarized within the question's tolerance, is a proposed explanation of when such local inspection stays affordable. The prompting account does not require that conjecture to succeed.
+If the account captures the interactions relevant to a question, it supports local reasoning. Where it fails, the inspector needs a refinement or additional evidence. Useful understanding need not locate a separate block of parameters for each clause. [Pre-inspection dependency structure](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — partitioning into blocks whose cross-block dependencies route through accurate interface summaries — is a proposed explanation of when such local reading stays accurate. The prompting account does not require that conjecture to succeed.
 
 ## Executing English through a fallible interpreter
 
@@ -92,7 +92,7 @@ Neither account treats generated code as necessarily a valid interpretation of i
 
 This is a distinction between governing references, not a claim about which account most users hold, a universal ranking of prompts and conventional code by inspection cost, or a literal internal interpret-then-execute pipeline. It needs no impossibility claim about formalizing English. Actual programming-language references can also have defects and unsettled cases.
 
-The examples are conceptual cases. The reliability of an English-based abstraction, the usefulness of a particular near-decomposition, and the prevalence of failures caused by missing composition rules require empirical assessment. The proposed unification of addressability and near-decomposability remains open; this argument needs only meaningful parts and evidence about their interactions.
+The examples are conceptual cases. The reliability of an English-based abstraction, the usefulness of a particular block-and-interface decomposition, and the prevalence of failures caused by missing composition rules require empirical assessment. The proposed unification of addressability and block-and-interface structure remains open; this argument needs only meaningful parts and evidence about their interactions.
 
 ---
 

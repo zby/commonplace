@@ -5,20 +5,21 @@ type: types/note.md
 
 # Addressability and near-decomposability
 
-**Status:** candidate. **Recorded:** 2026-11-03, operator discussion of prompt
+**Status:** candidate (writing decision updated 2026-12-05). **Recorded:** 2026-11-03, operator discussion of prompt
 semantics following the opacity coherence audit.
 
 **Terms and homes.** [Addressable theory](../../theory/definitions/addressable-theory.md)
 exposes assumptions, scope conditions and parts for individual inspection and
-revision. [Near-decomposability](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)
-is proposed as a mechanism for local inspection: interactions within blocks
-can be considered while interactions across blocks are summarized or neglected
-within a question's tolerance.
+revision. The local-inspection conjecture ([Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md))
+originally used Simon's `near-decomposability` as its local term, and now states
+its local condition explicitly as a block-and-interface decomposition whose
+pre-inspection dependencies route through named interfaces with accurate
+summaries (see [a borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](../../theory/a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md)).
 
 **Proposed unification.** Both may express one organization into meaningful
 parts with manageable interactions, used for different goals. Addressability
-uses it for targeted criticism and revision; near-decomposability uses it for
-understanding behavior. At a coarse semantic level, a prompt clause can expose
+uses it for targeted criticism and revision; the block-and-interface conjecture
+uses it for understanding behavior locally. At a coarse semantic level, a prompt clause can expose
 a commitment such as target language without exposing the model computation
 that realizes it. Its usefulness for both goals depends on how well that
 description captures the relevant interactions.
@@ -26,7 +27,7 @@ description captures the relevant interactions.
 **Distinctions still to test.** The current minimum for addressability is
 weaker than this common account: separately identifiable and editable
 commitments can remain strongly coupled. Conversely, a system may have a
-near-decomposition that an agent cannot access or does not know. Determine
+block-and-interface decomposition that an agent cannot access or does not know. Determine
 whether these are different grades or access conditions of one property, or
 differences that require separate concepts. Compare the same semantic level,
 consumer, question and tolerance; editable text and isolated parameter blocks
@@ -40,10 +41,14 @@ decomposition. It does not show that no decomposition is possible, or that
 behavior under an adopted package has strong cross-part interactions; those
 are further questions.
 
-**Decision for new text.** Keep the current terms and definitions. Do not
-infer independent effects from separate editability, or absence of semantic
-addressability from absence of separately located parameter blocks. Treat the
-common account as a candidate, not an adopted synonym relation.
+**Decision for new text.** Keep [addressable theory](../../theory/definitions/addressable-theory.md)
+as the registered term and definition. Reserve `near-decomposability` for
+attributing Herbert Simon's dynamic-systems model; state local artifact
+conditions explicitly as plain decomposability or block-and-interface
+decomposition rather than adopting `near-decomposability` as local vocabulary.
+Do not infer independent effects from separate editability, or absence of
+semantic addressability from absence of separately located parameter blocks.
+Treat the common account as a candidate, not an adopted synonym relation.
 
 **Resolution test.** Explain both useful local revision and useful local
 inspection through the proposed common organization. Check the account
