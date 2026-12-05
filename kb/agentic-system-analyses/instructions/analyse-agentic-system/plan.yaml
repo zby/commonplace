@@ -121,7 +121,6 @@ jobs:
           workflow: required, reconciliation: required, memory-profile: required, 'memory-profile:answers': optional}
 - role: synthesis
   instruction: jobs/synthesize-analysis.md
-  max-attempts: 2
   outputs: [synthesis, answers]
   criteria: [worker, contracts]
   reads: {boundary: required, runtime: required, memory: required, epistemic: required,
@@ -129,7 +128,6 @@ jobs:
           profile-verification: required}
 - role: synthesis-verification
   instruction: jobs/verify-synthesis.md
-  max-attempts: 2
   outputs: [verification, answers]
   criteria: [worker, contracts]
   reads: {boundary: required, runtime: required, memory: required, epistemic: required,

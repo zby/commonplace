@@ -29,7 +29,7 @@ verifier's correction, a re-ask after an input changed and a timed-out or
 incomplete launch each spend one; the advisory audit has its separate budget.
 The verifier's own budget bounds the number
 of verifications (ADR 108's three record verifications; the plan's budgets
-give two profile corrections and one synthesis correction). The run stops on
+give two profile corrections and two synthesis corrections). The run stops on
 an exhausted budget, blockers at a verifier's last attempt, a worker's
 problem, a usage limit or an environment failure; nothing is published then.
 
