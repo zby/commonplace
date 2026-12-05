@@ -61,7 +61,8 @@ Relevant Notes:
 
 - [Axes of artifact analysis](./axes-of-artifact-analysis.md) — grounds: form and consumption path identify what is being inspected
 - [Inspectable artifact, not supervision, defeats the blackbox problem](./inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) — contrasts: readable code is an inspection opportunity, not a guarantee for every question and budget
-- [Near-decomposability may make local inspection affordable](./near-decomposability-may-make-local-inspection-affordable.md) — mechanism: one condition proposed behind the three sources, with a description-length reading of the cost
+- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./near-decomposability-may-make-local-inspection-affordable.md) — mechanism: classifies the three opacity sources by block-and-interface obstacle and predicted remedy
+- [Comparing inspection costs requires fixing the unit vocabulary before the comparison](./comparing-inspection-costs-requires-fixing-the-unit-vocabulary.md) — mechanism: supplies the qualitative description-length reading of inspection cost under a fixed unit vocabulary
 - [Simon, The Architecture of Complexity](../sources/herbert-simon-architecture-of-complexity.ingest.md) — evidenced-by: near-decomposability as the condition under which a local question stays affordable; the transfer to artifacts is conjectural
 - [On the impossibility of obfuscating programs](../sources/on-the-impossibility-of-obfuscating-programs.ingest.md) — evidenced-by: bounds the hiding claim; circuit descriptions can reveal more than oracle access, preventing general virtual black-box obfuscation
 - [Indistinguishability obfuscation from well-founded assumptions](../sources/indistinguishability-obfuscation-well-founded-assumptions.ingest.md) — evidenced-by: bounds deliberate hiding to indistinguishability among equivalent same-size circuits under the stated assumptions
