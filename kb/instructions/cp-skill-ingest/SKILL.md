@@ -85,6 +85,12 @@ re_ingest_request:
 ## Steps
 
 1. **Resolve the target and replacement policy.**
+   - As soon as a URL or local snapshot resolves to an existing snapshot and
+     its name-paired ingest, stop unless the operator explicitly asked to
+     refresh or re-ingest it. Report `Already ingested` with the ingest path,
+     the snapshot's `captured` date, and the report's `ingested` date when
+     present. Stop before code inspection, handoff preparation, or connection
+     discovery. A structured `re_ingest_request` counts as an explicit refresh.
    - If the target is a `re_ingest_request`, require exactly one existing
      `kb/sources/<slug>.ingest.md` and its exact name-paired
      `kb/sources/.snapshots/<slug>.md`. Reject a different `snapshot_path`; do
