@@ -58,12 +58,10 @@ empirical question.
   is checked against the failure and against other cases.
 - **Locating a fault and containing a repair are separate.** A trace can
   implicate a shared rule even when many other parts depend on it. That rule
-  can be a repair candidate while checking the edit requires cases across
+  can be a repair candidate while checking the edit still requires cases across
   those dependencies ([locating an intervention point does not establish safe repair](../locating-an-intervention-point-does-not-establish-safe-repair.md)).
-  [Pre-inspection dependency structure](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md)
-  proposes when block-and-interface reading stays accurate; whether that keeps
-  a repair check local is treated in the repair note, and neither is a
-  requirement for addressability or for identifying a candidate part.
+  Bounded inspection of a repair's effects is not a requirement for
+  addressability or for identifying a candidate part.
 
 ## Precedent
 
@@ -109,7 +107,6 @@ Relevant Notes:
 - [Representational form](./representational-form.md) — grounds: the localization and assigned-consequences axes
 - [Codification](./codification.md) — grounds: the crossing that fixes a part's consequences against a reference, separately from whether those consequences are affordable to inspect
 - [Reflection buys addressability](../reflection-buys-addressability.md) — extends: what addressability changes about an improvement pathway
-- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — mechanism: proposes when block-and-interface reading answers a question within tolerance; the repair note applies this to checking an edit
 - [Locating an intervention point does not establish safe repair](../locating-an-intervention-point-does-not-establish-safe-repair.md) — extends: separates finding an editable unit or fault candidate from verifying that an edit preserves required invariants
 - [Theory refinement combining analytical and empirical methods](../../sources/theory-refinement-analytical-empirical-methods.ingest.md) — evidenced-by: the classical precedent
 - [Automated refinement of first-order Horn-clause domain theories](../../sources/automated-refinement-first-order-horn-clause-domain-theories.ingest.md) — evidenced-by: the classical precedent and its search limits
