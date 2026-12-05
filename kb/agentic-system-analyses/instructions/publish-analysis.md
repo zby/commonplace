@@ -36,7 +36,7 @@ publications serially through each prepared worktree's pinned command and
 working directory. Low-level `run` still stops at publication; integrating such
 a result or a legacy publication-only controller needs separate authorization.
 For that route, call `commonplace-analysis integrate <run>` from its prepared
-worktree (an agent adds `--model <model-id>`).
+worktree. The publication commit carries the `Workflow: commonplace-analysis` trailer.
 
 The recorded origin must be clean and on `main`. Integration proves the opening
 and receipt bindings, exact retained bytes and the archive of the method commit's

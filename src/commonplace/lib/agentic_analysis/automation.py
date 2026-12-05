@@ -119,10 +119,8 @@ def limits(concurrency: int, max_workers: int, timeout: float) -> None:
 
 def create(origin: Path, targets: list[dict], *, profile: str, revision: str | None,
            state: Path | None, worktree_root: Path | None, concurrency: int,
-           max_workers: int, timeout: float, require_clean_origin: bool, model: str | None = None) -> Path:
+           max_workers: int, timeout: float, require_clean_origin: bool) -> Path:
     targets = validate_targets(targets)
-    if model is not None and (not model.strip() or any(c in model for c in "\r\n\x00")):
-        raise ValueError("model must be nonempty single-line text")
     limits(concurrency, max_workers, timeout)
     origin, commit = select_method(origin, revision)
     protocol = run_command(["git", "show", f"{commit}:src/commonplace/lib/agentic_analysis/execution.py"], cwd=origin)
@@ -149,7 +147,7 @@ def create(origin: Path, targets: list[dict], *, profile: str, revision: str | N
               "worker-profile": profile, "concurrency": concurrency, "max-workers": max_workers,
               "maximum-role-workers": concurrency * max_workers, "timeout": timeout,
               "require-clean-origin": require_clean_origin, "targets": items,
-              "integration-policy": INTEGRATION_PROTOCOL, "model": model}
+              "integration-policy": INTEGRATION_PROTOCOL}
     state.mkdir(parents=True, exist_ok=False)
     save(state / "controller.json", record)
     return state
@@ -246,10 +244,7 @@ class Controller:
             try:
                 with lease(self.state / "leases" / item["key"]) as fd:
                     self.update(item, phase="finalizing", integration={"state": "active"})
-                    args = ["integrate", item["run"]]
-                    if self.record.get("model") is not None:
-                        args.extend(["--model", self.record["model"]])
-                    response = self.child(item, args, fd)
+                    response = self.child(item, ["integrate", item["run"]], fd)
                     integration = self.integration_probe(item, fd)
                     if integration["state"] != "integrated":
                         integration = {**integration, "state": "refused" if response.returncode else "operator-attention",

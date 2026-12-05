@@ -71,7 +71,7 @@ def test_crash_windows_are_recognized_or_fail_closed(publication, monkeypatch, p
     monkeypatch.setattr(transfer, "save", crash_save)
     receipt = (p.run / aw.RECEIPT).read_bytes()
     with pytest.raises(RuntimeError, match="simulated controller death"):
-        transfer.integrate(p.run, model="initiating-agent")
+        transfer.integrate(p.run)
     assert triggered
     monkeypatch.setattr(transfer, "git", original_git)
     monkeypatch.setattr(transfer, "save", original_save)
@@ -87,9 +87,6 @@ def test_crash_windows_are_recognized_or_fail_closed(publication, monkeypatch, p
         assert transfer.integrate(p.run) == merge
         assert transfer.inspect_integration(p.run)["state"] == "integrated"
         assert git(p.root, "rev-list", "--count", f"{p.method}..main") == "2"
-        assert "Model: initiating-agent" in git(p.tree, "show", "-s", "--format=%B", "HEAD")
-        with pytest.raises(ValueError, match="attribution"):
-            transfer.integrate(p.run, model="another-agent")
     assert (p.run / aw.RECEIPT).read_bytes() == receipt
 
 

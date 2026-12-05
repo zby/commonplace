@@ -35,7 +35,7 @@ def test_refused_publication_resumes_without_workers_and_failed_audit_does_not_v
     dirty.write_text("operator work must not be staged or removed\n")
     before = git(origin, "rev-parse", "HEAD")
     state = tmp_path / "controller"
-    code, record, err = invoke(capsys, "analyse", IDENTITY, "--state", str(state), "--model", "initiating-agent")
+    code, record, err = invoke(capsys, "analyse", IDENTITY, "--state", str(state))
     assert code == 3, (record, err)
     item, = record["targets"]
     assert item["status"] == "published" and item["integration"]["state"] == "refused"
@@ -54,7 +54,7 @@ def test_refused_publication_resumes_without_workers_and_failed_audit_does_not_v
     assert (run / "receipt.json").read_bytes() == receipt
     assert {p.name: p.read_bytes() for p in scenario.with_name("counts").iterdir()} == counts
     tree = Path(item["worktree"])
-    assert "Model: initiating-agent" in git(tree, "show", "-s", "--format=%B", "HEAD")
+    assert "Workflow: commonplace-analysis" in git(tree, "show", "-s", "--format=%B", "HEAD")
     assert git(origin, "status", "--porcelain") == ""
 
 

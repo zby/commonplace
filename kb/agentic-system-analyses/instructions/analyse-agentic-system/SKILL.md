@@ -38,8 +38,6 @@ commonplace-analysis analyse https://github.com/owner/repository
 The command validates locator shape without network probes. New runs default to
 `pi-sol` (`gpt-6.2-sol`, medium effort). Pass `--worker-profile <name>` for an
 explicit override; every role, including verifiers, uses that one profile.
-An initiating agent supplies `--model <its-model-id>` for integration commit
-attribution; do not infer that identity from the analyst profile.
 `--source-revision <full-40-hex-commit>` pins a caller-selected GitHub revision.
 Do not select another method revision after preparation refuses the default;
 `--revision <commit>` requires the operator's choice.
@@ -142,8 +140,7 @@ not perform either as part of this run.
 Cleanup remains separately authorized. For manual integration of an existing
 publication, obtain authorization and read [publication](../publish-analysis.md);
 call the prepared worktree's `commonplace-analysis integrate <run>` from that
-worktree, with `--model <model-id>` for an agent commit. Never copy outputs into
-`main`. Do not retrofit new integration code or authority into an old run.
+worktree. Never copy outputs into `main`. Do not retrofit new integration code or authority into an old run.
 Worktree removal requires every publication integrated, no unresolved integration
 branch, and useful audit evidence extracted or the operator's explicit decision
 that none needs retention. Failed worktrees and local non-complete results need

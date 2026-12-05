@@ -291,8 +291,8 @@ def _integration_publication(run_dir: Path, worktree: Path, method: str) -> tupl
     return paths, overview["reviewed-boundary"]
 
 
-def integrate_analysis(run_dir: Path, *, model: str | None = None) -> str:
+def integrate_analysis(run_dir: Path) -> str:
     """Transfer a publication with durable recognition of committed/merged effects."""
     from commonplace.lib.agentic_analysis.integration import integrate
 
-    return integrate(run_dir, model=model)
+    return integrate(run_dir)

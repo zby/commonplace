@@ -213,15 +213,13 @@ def _origin_ready(origin: Path, method: str, paths: list[str]) -> None:
     _unfinished(origin)
 
 
-def integrate(run: Path, *, model: str | None = None) -> str:
+def integrate(run: Path) -> str:
     from commonplace.headless.jobs import run_lock
     from commonplace.lib.agentic_analysis.guards import publication_lock
     from commonplace.lib.agentic_analysis.worktree import analysis_run, inspect_analysis
 
     run, tree = analysis_run(run)
     require_run_code(run, cwd=Path.cwd())
-    if model is not None and (not model.strip() or any(c in model for c in "\n\r\x00")):
-        raise ValueError("model must be nonempty single-line text")
     with run_lock(run), publication_lock(tree), origin_lock(tree):
         ownership = inspect_analysis(run)
         audit = ownership.get("advisory-audit") or {}
@@ -230,8 +228,6 @@ def integrate(run: Path, *, model: str | None = None) -> str:
             raise ValueError("unsettled worker or advisory audit ownership; preserve publication")
         _, origin, method, paths, source, binding = _binding(run, tree)
         view = _inspect(run, tree)
-        if model is not None and "model" in view and model != view["model"]:
-            raise ValueError("model attribution differs from integration intent")
         if view["state"] == "integrated":
             save(run / JOURNAL, view)
             return view["merge-commit"]
@@ -245,11 +241,9 @@ def integrate(run: Path, *, model: str | None = None) -> str:
             if git(tree, "rev-parse", "HEAD") != method:
                 raise ValueError("worktree HEAD differs from its preparation commit")
             body = f"Run: {run.name}\nMethod: {method}\nSource: {source}"
-            if model:
-                body += f"\n\nModel: {model}"
-            view = {**binding, "state": "pending", "model": model,
+            view = {**binding, "state": "pending",
                     "origin-head": git(origin, "rev-parse", "HEAD"),
-                    "message": f"Publish analysis result\n\n{body}"}
+                    "message": f"Publish analysis result\n\n{body}\n\nWorkflow: commonplace-analysis"}
             save(run / JOURNAL, view)
         if view["state"] != "committed":
             branch = view["branch"]

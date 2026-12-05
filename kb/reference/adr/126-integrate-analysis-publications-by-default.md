@@ -53,9 +53,8 @@ must still be excluded.
 
 A published but unintegrated result is unfinished delivery and returns nonzero.
 Advisory audit findings are not an integration veto; unsettled process ownership
-remains a reason to stop new effects. Explicit initiating-agent attribution may
-supply a model trailer. A tool-only call does not infer it from the analyst's
-profile.
+remains a reason to stop new effects. The publication commit identifies the workflow with the
+`Workflow: commonplace-analysis` trailer.
 
 ## Considered alternatives
 

@@ -13,7 +13,7 @@
     commonplace-analysis retry RUN JOB [--key KEY]   # dismiss a worker problem or an answer; a rerun asks again
     commonplace-analysis acknowledge RUN LAUNCH # confirm a launch an earlier controller left unsettled has stopped
     commonplace-analysis reset RUN      # withdraw an unreleased worktree publication
-    commonplace-analysis integrate RUN [--model ID]
+    commonplace-analysis integrate RUN
 
 `run` exits 0 when the run completed (published, or a local non-complete
 result), 2 when it stopped and printed why (a budget, a worker's problem, a
@@ -86,7 +86,6 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--state", type=Path, help="new durable controller directory; retained, never cleaned automatically")
         command.add_argument("--worktree-root", type=Path, help="new worktree parent (default ignored .commonplace/worktrees)")
         command.add_argument("--require-clean-origin", action="store_true")
-        command.add_argument("--model", help="explicit initiating-agent attribution for the integration commit")
     resume = commands.add_parser(
         "resume",
         help="reconcile a controller before continuing pending or explicitly selected stopped targets",
@@ -198,12 +197,10 @@ def _parser() -> argparse.ArgumentParser:
         help="commit exact published bytes and merge into main",
         description=(
             "Verify opening/receipt bindings and exact retained bytes, then commit and merge into clean main "
-            "under an origin-wide lock. Conflicts preserve the branch and worktree. Supply --model for agent "
-            "commit attribution."
+            "under an origin-wide lock. Conflicts preserve the branch and worktree."
         ),
     )
     integrate.add_argument("run", type=Path)
-    integrate.add_argument("--model", help="explicit initiating-agent attribution for the integration commit")
     return parser
 
 
@@ -296,7 +293,7 @@ def _automate(arguments: argparse.Namespace) -> int:
         state = create(Path.cwd(), targets, profile=arguments.worker_profile, revision=arguments.revision,
                        state=arguments.state, worktree_root=arguments.worktree_root,
                        concurrency=getattr(arguments, "concurrency", 1), max_workers=arguments.max_workers,
-                       timeout=arguments.timeout, require_clean_origin=arguments.require_clean_origin, model=arguments.model)
+                       timeout=arguments.timeout, require_clean_origin=arguments.require_clean_origin)
         print(f"controller: {state}", file=sys.stderr, flush=True)
     result = (report(state) if arguments.command == "report" else
               Controller(state).run(selected=getattr(arguments, "target", [])))
@@ -344,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
 
             print(json.dumps(inspect_integration(arguments.run), indent=2))
         elif arguments.command == "integrate":
-            print(integrate_analysis(arguments.run, model=arguments.model))
+            print(integrate_analysis(arguments.run))
         elif arguments.command == "inspect":
             print(json.dumps(inspect_analysis(arguments.run), indent=2, sort_keys=True))
         elif arguments.command == "reset":
