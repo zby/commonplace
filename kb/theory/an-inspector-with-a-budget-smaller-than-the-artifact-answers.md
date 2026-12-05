@@ -1,61 +1,58 @@
 ---
-description: "Separates the analytic budget lemma that a bounded inspector reads only a part plus prior summaries from the refutable conjecture that every warranted method relies on block-and-interface localization."
+description: "Separates the analytic budget lemma that reading less than an artifact leaves the unread remainder reliant on non-reading warrant from the deterministic conjecture that non-sampling inspection needs block-and-interface localization."
 type: types/note.md
 traits: [title-as-claim]
 tags: [learning-theory, artifact-analysis]
 ---
 
-# An inspector with a budget smaller than the artifact answers from a part and summaries of the rest
+# An inspector reading less than an artifact needs non-reading warrant for the rest
 
-An inspector whose reading budget is smaller than an artifact cannot examine the entire artifact. Assuming the budget and artifact size share a reading unit, any answer the inspector produces must come from the subset it reads plus whatever assumptions or summaries it already holds about the unread remainder. That budget identity is an **analytic lemma**, not an empirical conjecture. Its value is diagnostic: it exposes arguments that treat some inspector as needing no abstractions or aggregate concepts as secretly assuming an unbounded budget.
+When an inspector's reading budget is smaller than an artifact (measured in a shared reading unit), the inspector cannot read the whole artifact and therefore has no reading-based warrant for the unread remainder. Whatever the answer depends on about that unread part must be warranted by something else: prior summaries, structural assumptions, statistical guarantees, or the question's independence of the unread part. That **budget lemma** is analytic, not empirical. Its practical value is diagnostic: it exposes claims that a powerful inspector needs no abstractions or outside assumptions as quietly assuming an unbounded budget.
 
-A separate, **universal empirical conjecture** sits on top of that lemma: every affordable, *warranted* inspection method — whether performed by a human, a model call, or a program analyzer — relies on reading material with block-and-interface structure under an independent structural criterion, either in the artifact itself or in a checked proxy artifact such as a proof certificate or an abstraction.
+A separate, **universal empirical conjecture** sits on top of that lemma — narrowed to deterministic questions that cannot rely on sampling guarantees: every affordable, deterministically warranted inspection method (whether human, model, or static analyzer) relies on reading blocks of a pre-fixed block-and-interface partition, either in the artifact itself or in a checked proxy artifact tied to it.
 
 ## The analytic budget lemma and its diagnostic use
 
-An inspector with an unlimited budget is the limiting case, not a counterexample. Laplace's demon, which tracks every particle, needs no summaries. A demon able to track every molecule in a glass of water, but no more, still needs aggregate summaries such as temperature for the ocean around the glass.
+An inspector with an unlimited budget is the limiting case, not a counterexample. Laplace's demon, which tracks every particle, needs no outside warrant. A demon able to track every molecule in a glass of water, but no more, still needs non-reading warrant (such as temperature aggregates or independence assumptions) for any question that depends on the surrounding ocean beyond tolerance.
 
-The lemma's practical work is diagnostic. Claims that a sufficiently strong model or analyzer needs no aggregate concepts often leave the premise *"its budget is at least as large as the system it inspects"* unstated. Stating the budget identity makes clear that a larger budget shifts the granularity at which summaries become necessary without eliminating the need.
+The lemma's main use is exposing hidden premises. Arguments that some future model or analyzer will dispense with abstractions or aggregate concepts silently assume a budget at least as large as the inspected system. Increasing the budget moves the granularity at which non-reading warrant becomes necessary without removing the limit.
 
-For one artifact and one question, inspectors with different budgets operate at different granularities: a larger budget permits a larger examined block or tighter tolerance, while a smaller budget forces smaller blocks and coarser summaries. A different question can change which interactions matter and therefore change the partition itself, not only its fineness — for example, a single codebase partitioned along call-graph boundaries for a control-flow question may require a different partition along shared-state boundaries for a data-ownership question.
+For one artifact and one question, different budgets support different granularities: a larger budget permits reading a larger block or meeting a tighter tolerance. A different question can change which dependencies matter and therefore change the partition itself, not only its fineness — for example, one codebase partitioned along call-graph boundaries for a control-flow question may need a different partition along shared-state boundaries for a data-ownership question.
 
-## The empirical conjecture: block-and-interface localization
+## Why probabilistic methods already refute the unrestricted conjecture
 
-The analytic lemma says only that a bounded inspector omits part of the artifact. Calling whatever subset an inspector happened to read a "block" and the unread remainder "summarized within tolerance" turns necessity into a tautology, because any correct bounded answer — even a lucky guess — constructs its own read/unread split after the fact.
+Calling whatever subset an inspector read a "block" and the unread part "summarized within tolerance" makes necessity a tautology, because any bounded answer — even a lucky guess — constructs a read/unread split after the fact. To test whether bounded inspection really requires block-and-interface localization, the conjecture must use the same structural criterion as [the companion pre-inspection conjecture](./near-decomposability-may-make-local-inspection-affordable.md): a partition fixed before the question, cross-block dependencies routed through named interfaces, reads drawn from blocks of that partition, and — when a proxy artifact is checked instead — a verified relation tying the proxy to the artifact (which rules out treating the inspector's own execution trace as a proxy).
 
-To make the necessity claim falsifiable, the partition must satisfy an **independent structural criterion** checked before the question is answered, and the answer must be **warranted** rather than accidental. A usable criterion is that each checked step references a bounded number of other units, and any relied-on interface summaries exist before the question is answered and are smaller than the material they replace.
+Under that criterion, probabilistic and statistical methods already refute an unrestricted universal claim over all bounded inspection:
 
-Under that criterion, this note conjectures that methods appearing to avoid decomposing the artifact actually relocate local reading rather than bypass it:
+- **Uniform random sampling** estimates an aggregate over a random-access collection from scattered reads, warranted by random access and concentration bounds rather than by a cohesive block-and-interface partition.
+- **Sublinear property testing and probabilistically checkable proofs (PCPs)** establish stated-confidence guarantees from a handful of randomized spot-checks without reading a coherent module or verifying a proof step by step.
 
-- **Proof certificates.** Checking a certificate is local reading of the certificate itself: each step is verified against a bounded number of referenced steps, with the rest of the proof summarized by their verified conclusions — a block-and-interface structure built for the checking question, typically with zero tolerance for unsummarized steps.
-- **Abstractions.** An abstraction moves the local reading onto a smaller proxy artifact; it yields a warranted answer only where its omitted dependencies stay within the question's tolerance.
+Because these methods deliver genuine stated-confidence warrant without block-and-interface structure, any surviving necessity conjecture must be restricted to **deterministically warranted** answers about a specific artifact (where sampling assumptions or probabilistic error bounds are not permitted).
 
-**Need does not imply availability.** The conjecture states what warranted bounded inspection requires, not that a usable structure exists. Where no affordable block-and-interface structure exists for an inspector and question — in the artifact or in an available proxy — the artifact stays opaque to that inspector for that question. An artifact lacking one therefore does not refute the conjecture; an affordable, warranted, correct answer obtained without local block-and-interface reading of any artifact would.
+## The narrowed empirical conjecture: deterministic inspection
 
-## Hard test cases
+For questions requiring a deterministic guarantee about a specific artifact, this note conjectures that methods appearing to avoid decomposing the artifact relocate block-and-interface reading onto a checked proxy rather than bypass it:
 
-Three families of non-local inspection methods directly challenge the empirical conjecture because they answer within tolerance from scattered reads rather than cohesive blocks:
+- **Proof certificates.** Checking a deterministic certificate reads the certificate locally: each step is checked against a bounded set of referenced prior steps, with earlier derivations summarized by their verified conclusions — a block-and-interface partition built for the checking question, typically with zero tolerance for unsummarized steps.
+- **Sound abstractions.** A sound abstraction replaces the artifact with a smaller proxy tied to it by a checked soundness relation; answering locally from the abstraction holds only where omitted dependencies stay within tolerance.
 
-- **Random sampling and statistical estimation.** Estimating an aggregate property of a large dataset or corpus reads scattered units and relies on sampling assumptions rather than a block-and-interface partition.
-- **Sublinear property testing and probabilistically checkable proofs (PCPs).** Randomized spot-checks decide global properties or verify proofs from a tiny random query set without reading a coherent module or checking every step sequentially.
-- **Execution-based evidence.** Running an artifact and inspecting its outputs examines traces rather than the artifact's structure. Whether sampled execution answers a question or only bounds failure rates determines whether execution can refute the conjecture.
-
-Under the loose outcome-defined reading, all three can be absorbed trivially ("block = the sample, summary = the uniformity assumption"). Under an independent structural criterion, they are genuine candidate counterexamples that have not yet been worked through.
+**Need does not imply availability.** The conjecture states what deterministic bounded inspection requires, not that a usable structure exists. Where no affordable block-and-interface partition exists for an inspector and question — in the artifact or in a checked proxy — the artifact stays opaque for deterministic inspection. An affordable, deterministically warranted, correct answer obtained without block-and-interface reading of either the artifact or a checked proxy would refute the conjecture.
 
 ## Scope
 
-- The budget lemma assumes budget and artifact size are measured in a shared reading unit. Where a method compresses reading through a cheaper physical channel (such as hardware-accelerated execution versus line-by-line reading), the relevant comparison is cost in the inspector's actual budget, not raw byte count.
-- The empirical conjecture is untested against the hard cases above. Keeping the analytic lemma separate from the empirical conjecture ensures that refuting the structural localization bet does not invalidate the diagnostic budget argument.
+- The budget lemma assumes budget and artifact size share a reading unit. Where a method lowers cost through a faster physical channel (such as hardware execution versus line-by-line reading), the binding comparison is cost in the inspector's actual budget, not raw byte count.
+- Probabilistic methods (sampling, property testing, PCPs) are already outside the empirical conjecture's scope as shown above. Keeping the analytic budget lemma separate ensures that any future refutation of the deterministic conjecture leaves the diagnostic budget argument intact.
 
 ## Open Questions
 
-- Can sublinear property testing, random sampling, or PCP verification be reconstructed as block-and-interface reading under an independent structural criterion, or do they refute the universal empirical conjecture and narrow it to deterministic inspection?
-- Does sampled execution count as local reading of a trace artifact, or does it establish that behavioral probing escapes structural decomposition whenever bounded-error answers suffice?
+- Does execution-based testing count as a counterexample to the deterministic conjecture (when exhaustive over a bounded input domain, or via symbolic execution), or do exhaustive traces exceed the budget whenever block-and-interface structure is absent?
+- Are there deterministic global algebraic checks (for example, checksums or invariant-preserving homomorphisms) that answer a specific structural question affordably without decomposing either the artifact or a checked proxy into blocks and interfaces?
 
 ---
 
 Relevant Notes:
 
-- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./near-decomposability-may-make-local-inspection-affordable.md) — extends: states the converse budget lemma and empirical necessity conjecture alongside the sufficiency conjecture for pre-inspection dependency structure
-- [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines opacity relative to the inspection question and affordable budget that this note's lemma constrains
-- [A borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](./a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md) — grounds: explains why the necessity claim must separate an analytic tolerance identity from an independently checkable structural criterion
+- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./near-decomposability-may-make-local-inspection-affordable.md) — extends: states the analytic budget lemma and the deterministic necessity conjecture complementing the companion note's sufficiency conjecture
+- [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines opacity relative to the inspection question and affordable budget that this note's budget lemma constrains
+- [A borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](./a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md) — grounds: explains why the necessity claim must separate an analytic budget lemma from an independently checkable structural criterion
