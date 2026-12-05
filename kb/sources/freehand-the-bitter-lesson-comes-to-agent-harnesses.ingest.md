@@ -1,5 +1,5 @@
 ---
-description: "Paired benchmarks show when model-controlled harness decisions improve scores and isolate a cost benefit from editable working context."
+description: "Freehand’s paired benchmark runs show when model tier changes the preferred harness and distinguish the cost of managing active context from its effect on task scores."
 source: https://arxiv.org/abs/2612.02442
 captured: "2026-12-02"
 capture: pdftotext
@@ -7,25 +7,25 @@ capture_scope: full-source
 doi: "10.48550/arXiv.2612.02442"
 genre: scientific-paper
 snapshot_sha256: b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906
-ingested: "2026-12-02"
+ingested: "2026-12-05"
 type: types/ingest-report.md
+domains: [agent harnesses, model capability, context compaction, terminal benchmarks]
 learning_claims: true
-domains: [agent harnesses, model capability, context compaction, agent benchmarks]
 ---
 
-# Ingest: Freehand: The Bitter Lesson Comes to Agent Harnesses
+# Ingest: Freehand — The Bitter Lesson Comes to Agent Harnesses
 
 ## Classification
 
-Zezi Zeng and colleagues at Microsoft Research and three universities built Freehand and evaluated it against pinned harness versions on repeated trials with official benchmark graders. Their [December 2026 preprint](https://arxiv.org/abs/2612.02442) reports the design, controlled comparisons and task-level uncertainty.
+Scientific paper. Zezi Zeng and colleagues introduce Freehand and evaluate their own design against first-party and third-party harnesses. The preprint reports paired benchmark results, controlled changes to Freehand, and selected execution traces.
 
 ## Summary
 
-Freehand gives the model a shell with a deadline it can set per command, an editable copy of the active conversation and a per-turn measure of resource use. It leaves the order of work and choice of tools to the model. Across 11 frontier-model settings it scored 5.1 percentage points above first-party harnesses on average at 49% lower mean cost. Two models ran on all five benchmarks and a third on Terminal-Bench 4 alone. These comparisons vary the whole harness. On the same 63 Terminal-Bench 4 tasks, lower-tier models in two families scored better with their first-party harnesses. A separate timing check on 44 tasks completed by all five harnesses found competitors took 17–62% longer on average.
+Freehand gives the acting model a shell with a per-command timeout, an editable conversation transcript, and a per-turn account of resource use. It leaves the model to choose how to do the task and which history to keep. Across 11 frontier model–benchmark settings, the authors report a mean advantage of 5.1 percentage points over the corresponding first-party harness at 49% lower mean cost. On the same 63 Terminal-Bench 4 tasks, the first-party harnesses scored higher with lower-tier Claude and GPT models. These comparisons change the whole harness. A narrower test on Agents’ Last Exam attributes part of the cost difference to how the harness manages the current conversation.
 
 ## Contribution assessment (our opinion)
 
-The most informative result is the change in which harness wins when the task set stays fixed and the model tier changes. It offers an explanation for why engineers evaluating similar scaffolding with different models could reach opposite conclusions. The within-harness experiments also narrow the explanation for the frontier results. The combined effect of prompts and tools is clearer than the benefit of removing any particular rule.
+The most informative test asks whether the choice of harness changes when only the model tier changes within a family on the same tasks. The pooled shift toward Freehand was 11.0 percentage points (95% interval 3.7 to 18.6). The shift was clear for Claude and uncertain for GPT alone. This makes model tier a consequential variable in evaluating a harness. It gives little basis for predicting which individual rule will become expendable next.
 
 ## Quotes
 
@@ -37,21 +37,22 @@ The most informative result is the change in which harness wins when the task se
 
 ## Connections Found
 
-Freehand supplies a controlled comparison for the fixed-task claim in [Scaling absorbs scaffolding at fixed task difficulty](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). Across the two model families on Terminal-Bench 4, switching from the lower to the frontier tier shifted the mean score difference between Freehand and the first-party harness by 11 points in Freehand's favor. This adds a matched task set to the [Fable project account](./claude-workstream-kit-fable-agent-scaffolding.ingest.md), where the operator chose which checklists to retire as the project changed.
+Freehand supplies the fixed-workload evidence in [Scaling absorbs scaffolding at fixed task difficulty](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). The study holds the 63 tasks constant as model tier changes. The note’s separate claim about the value of external structure when operators assign harder work still needs a deployment comparison. The [Claude Workstream Kit report](./claude-workstream-kit-fable-agent-scaffolding.ingest.md) illustrates the distinction in practice. Its author retired compliance checks after a model upgrade and retained project state for later sessions. Freehand’s context comparison concerns history available during one task.
 
 ## Learning Claims (our opinion)
 
-The model adapts its actions within a run. In one reported research task, a failed document request prompted it to reconstruct the required series from other public records. Freehand's editable transcript supplies identifiable messages, and the next inference consumes the revised history. These meet the content and consumption prerequisites for a [theory builder](../theory/definitions/theory-builder.md) when a message states a conjecture that guides action. The trace shows feedback changing a later decision. It supplies weaker evidence for criticism of a stated conjecture or for carrying such criticism into another round. The experiments measure what existing models can do with different interfaces. They leave open whether the experience improves the model's capacity on later tasks.
+Freehand adapts within a run. A model can keep a checkpoint, delete bulky outputs, and consult the revised history on its next turn. In the reported microarchitecture task, it saved progress to disk across six reductions in active context. In [theory-builder](../theory/definitions/theory-builder.md) terms, the checkpoints localize content, and the next model call consumes the edited transcript. The trace shows repeated use of the resulting state. Reducing context size gives little evidence that the agent criticized a particular claim or that a retained correction guided the next attempt. The study measures resource use and task performance within episodes. It leaves open whether an edit improves the agent’s capacity on a subsequent problem.
 
 ## Extractable Value
 
-1. **Test a harness change at two model tiers on the same tasks.** The pooled 11-point shift had a 95% interval of 3.7 to 18.6 points. The Claude family showed a clear reversal. The GPT family estimate pointed the same way, with an interval spanning zero. This supplies a bounded test of a claim previously illustrated by project accounts. [quick-win]
-2. **Measure the cost of deciding when to compact.** On Agents’ Last Exam with GPT-6-astra, replacing direct context editing with automatic compaction at 90% of the window raised cost per task from $1.92 to $2.28. Scores met the authors’ equivalence criterion of ±3 points. This gives the [proposal for model-guided unloading and recall](../theory/attention-can-be-reused-as-a-kind-of-soft-reference-count.md) a measured baseline for unloading. The benefit of specifying when information should return remains open. [experiment]
+1. **Repeat the same harness comparison after a model upgrade.** The paired terminal tasks separate a change in relative harness performance from a change in workload. A whole-harness reversal identifies where to test individual rules. [experiment]
+2. **Measure compaction cost separately from task quality.** With GPT-6-astra on Agents’ Last Exam, replacing editable history and its status meter with automatic summarization at 90% of the context window increased mean cost by 19%. Scores were equivalent within the authors’ three-point margin. On Terminal-Bench 4, the smaller cost difference and wider score interval leave both conclusions uncertain. [experiment]
+3. **Inspect repeated work after a timeout.** In one terminal task, a fixed command cutoff led the agent to poll for completion repeatedly. That trace gives [Operational signals that a component is a relaxing candidate](../theory/operational-signals-that-a-component-is-a-relaxing-candidate.md) a concrete symptom to check before trying a different timeout policy. [quick-win]
 
 ## Limitations (our opinion)
 
-The model-tier comparison covers one benchmark. It holds task difficulty fixed and leaves the [deployment-frontier prediction](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md) untested. In the Freehand loop, restoring the Codex prompt and tool suite together reduced GPT-6-astra's score by 3.8 points and raised cost by 68% on Agents’ Last Exam. Either change or their interaction could contribute. All arms retained a task environment and an external grader. The results say little about the value of persistent project records, human oversight or coordination across sessions.
+Changing the prompt and specialized tools together leaves their individual effects unresolved. The context ablation also removes resource feedback and introduces an image helper, so the cost result applies to that package. Only Terminal-Bench 4 supplies the paired lower-tier comparison. The controlled speed rerun covers 44 tasks that completed normally across harnesses and excludes long-tail tasks. The experiments leave cross-session continuity, authorization requirements, and performance at increasing task difficulty open.
 
 ## Recommended Next Action
 
-Add the Terminal-Bench 4 model-tier comparison and its family-specific uncertainty to the evidence section of [Scaling absorbs scaffolding at fixed task difficulty](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md).
+Add the repeated-polling trace to [Operational signals that a component is a relaxing candidate](../theory/operational-signals-that-a-component-is-a-relaxing-candidate.md) as an example of how to identify the cost of a correctly enforced command cutoff.
