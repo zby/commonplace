@@ -1,0 +1,32 @@
+type: agentic-system-analyses/types/agentic-system-analysis-set.md
+members:
+  boundary.md:
+    sha256: bf679e78e7a399321b4cdd61f6ecb4ce1c4194e9a1a883cd4b213d20fa2cffbe
+  runtime.md:
+    sha256: fd523b40b384e621a1b33f00756ee4f0b79bb7da3cf23ef22876c28a61ab4ad3
+  memory.md:
+    sha256: 9873eb21df8ec439f627ed0431233e4fdbf21b82e07ecdccf3a84564482d12ee
+  epistemic.md:
+    sha256: 8178cd644b36e1ad3533fa8c7ab8661e11e7a5533e5eb1adbbec8940c35c2eec
+  workflow.md:
+    sha256: 910c9590bfbcc19613de606dbed7331cc74017c2a8a998837609d082ff27e9e4
+  reconciliation.md:
+    sha256: 74ce41718b4a8c03851e8ef387279d6531e5857f927f2b75e1f128a0c1d40aa1
+  memory-profile.md:
+    sha256: ad60bdff3ed28fd10cacd7524550b4cb37ee7ecafef45c3251e1b2d0906fb51a
+  synthesis.md:
+    sha256: c346cf174ef5993bd0a20de72d9d54aa8f7f8b4bb9683c6f8163ede56e4d81ea
+  report-verification.md:
+    sha256: 125b48fb49b8ccd5f729ea402103b14453c809c93ec21631c654e9050765233a
+  profile-verification.md:
+    sha256: bb6a1d5d073e4640256912a42c10e73fc2dc3c10377d23b4b3e1bfbced84f2d6
+  synthesis-verification.md:
+    sha256: 7760fd3f6eae14789cb71c33468a882a3d686974f3a1abf15af28e62b07f8523
+  overview.md:
+    sha256: c83699be8fa9cb2f24a038d8b8c47b606f14cf1d587fd61ded21f5c541bed766
+worker:
+  profile: opus
+  harness: claude-code
+  launch-model: opus
+  effort: medium
+  model: claude-opus-5-5
