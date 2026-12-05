@@ -17,7 +17,7 @@ Reviewed the revised argument, dependent notes, relevant tag heads and backlinks
 | Readable code, opaque conventional code, locally understandable prompt | Pass: [representational form](../../theory/definitions/representational-form.md) separates reference adoption from question-relative inspection; [English approximation](../../theory/english-can-approximate-a-model-defined-prompt-language.md) permits local understanding without a parameter-level decomposition. |
 | Successful artifact, unreliable generator | Pass: programming practices and [text testing](../../theory/automated-tests-for-text.md) retain separate obligations even for deterministic generation. The tool-mocking backlink now does too. |
 | Information arriving through summaries, tools or shared state | Pass: [scoping](../../theory/llm-context-is-composed-without-scoping.md) defines a frame as one invocation's complete context. Supplied summaries and tool results are inside it; direct input exclusion does not establish causal noninterference. |
-| Small interaction breaks a required invariant | Pass: [near-decomposability](../../theory/near-decomposability-may-make-local-inspection-affordable.md) distinguishes locating an intervention from preserving invariants; weak interaction is not permission to ignore correctness-relevant effects. |
+| Small interaction breaks a required invariant | Pass: [near-decomposability](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) distinguishes locating an intervention from preserving invariants; weak interaction is not permission to ignore correctness-relevant effects. |
 
 ## Closing repairs
 

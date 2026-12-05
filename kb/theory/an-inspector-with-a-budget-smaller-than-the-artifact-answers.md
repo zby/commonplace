@@ -21,7 +21,7 @@ For one artifact and one question, different budgets support different granulari
 
 ## Why probabilistic methods already refute the unrestricted conjecture
 
-Calling whatever subset an inspector read a "block" and the unread part "summarized within tolerance" makes necessity a tautology, because any bounded answer — even a lucky guess — constructs a read/unread split after the fact. To test whether bounded inspection really requires block-and-interface localization, the conjecture must use the same structural criterion as [the companion pre-inspection conjecture](./near-decomposability-may-make-local-inspection-affordable.md): a partition fixed before the question, cross-block dependencies routed through named interfaces, reads drawn from blocks of that partition, and — when a proxy artifact is checked instead — a verified relation tying the proxy to the artifact (which rules out treating the inspector's own execution trace as a proxy).
+Calling whatever subset an inspector read a "block" and the unread part "summarized within tolerance" makes necessity a tautology, because any bounded answer — even a lucky guess — constructs a read/unread split after the fact. To test whether bounded inspection really requires block-and-interface localization, the conjecture must use the same structural criterion as [the companion pre-inspection conjecture](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md): a partition fixed before the question, cross-block dependencies routed through named interfaces, reads drawn from blocks of that partition, and — when a proxy artifact is checked instead — a verified relation tying the proxy to the artifact (which rules out treating the inspector's own execution trace as a proxy).
 
 Under that criterion, probabilistic and statistical methods already refute an unrestricted universal claim over all bounded inspection:
 
@@ -53,6 +53,6 @@ For questions requiring a deterministic guarantee about a specific artifact, thi
 
 Relevant Notes:
 
-- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./near-decomposability-may-make-local-inspection-affordable.md) — extends: states the analytic budget lemma and the deterministic necessity conjecture complementing the companion note's sufficiency conjecture
+- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — extends: states the analytic budget lemma and the deterministic necessity conjecture complementing the companion note's sufficiency conjecture
 - [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines opacity relative to the inspection question and affordable budget that this note's budget lemma constrains
 - [A borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](./a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md) — grounds: explains why the necessity claim must separate an analytic budget lemma from an independently checkable structural criterion

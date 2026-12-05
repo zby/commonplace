@@ -10,7 +10,7 @@ semantics following the opacity coherence audit.
 
 **Terms and homes.** [Addressable theory](../../theory/definitions/addressable-theory.md)
 exposes assumptions, scope conditions and parts for individual inspection and
-revision. [Near-decomposability](../../theory/near-decomposability-may-make-local-inspection-affordable.md)
+revision. [Near-decomposability](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)
 is proposed as a mechanism for local inspection: interactions within blocks
 can be considered while interactions across blocks are summarized or neglected
 within a question's tolerance.

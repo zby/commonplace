@@ -20,7 +20,7 @@ The numerical example shows that convergence can coexist with crossing a require
 
 ## Connection to the preceding workshop
 
-- [Near-decomposability may make local inspection affordable](../../theory/near-decomposability-may-make-local-inspection-affordable.md): motivates separating weak interaction from preservation of requirements.
+- [Near-decomposability may make local inspection affordable](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md): motivates separating weak interaction from preservation of requirements.
 - [Clear instructions can compose into an unsettled contract](../../theory/clear-instructions-can-compose-into-an-unsettled-contract.md): distinguishes an unsettled requirement from failure to preserve an agreed one.
 - [Addressable theory](../../theory/definitions/addressable-theory.md): concerns locating and revising parts; preservation needs further evidence.
 

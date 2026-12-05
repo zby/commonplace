@@ -35,7 +35,7 @@ Grünwald cautions that an ad hoc hypothesis code is easily skewed because the l
 
 Relevant Notes:
 
-- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./near-decomposability-may-make-local-inspection-affordable.md) — extends: supplies the qualitative explanation-length proxy for the block-plus-interface material examined during local inspection
+- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — extends: supplies the qualitative explanation-length proxy for the block-plus-interface material examined during local inspection
 - [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines inspection cost relative to question, consumption path, and budget
 - [Representational form](./definitions/representational-form.md) — defined-in: defines the consumption path that fixes which vocabulary of units an inspector addresses
 - [Grünwald, A tutorial introduction to the minimum description length principle](../sources/grunwald-mdl-tutorial.ingest.md) — abstracted-from: crude two-part MDL, restricted computable description methods, and the arbitrary-L(H) warning
