@@ -3,6 +3,7 @@ description: "Why borrowing a hedged technical term such as Simon's near-decompo
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
 tags: [claims-and-grounding, document-system]
+connected: "2026-12-05"
 ---
 
 # A borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind
@@ -79,10 +80,13 @@ Relevant Notes:
 - [Derivation and inheritance give starting warrant; discriminating evidence or proof earns scope](./derivation-and-inheritance-give-starting-warrant-earns-scope.md) — grounds: formal proof earns scope only inside its formal domain and requires an explicit bridge when a decomposition is inherited into a target domain
 - [Domain pricing routes an exception to idealization assessment but does not decide it](./domain-pricing-routes-an-exception-to-idealization-assessment.md) — grounds: the adequacy record that replaces the built-in hedge for fixed-regime claims, and the immunization failure it prevents
 - [Generality bought to avoid counterexamples is paid for in precision](./generality-bought-to-avoid-counterexamples-is-paid-for-in.md) — contrasts: widening a claim's vocabulary to evade counterexamples against importing a hedged term whose source measure stayed behind; both preserve surface wording while eroding what the claim forbids
+- [Narrowing bought to survive review is paid for in content](./narrowing-bought-to-survive-review-is-paid-for-in-content.md) — contrasts: shrinking a claim's subject into an empty analytic title against keeping a borrowed hedged term whose omitted measure conceals missing refuters or outcome-defined circularity
+- [Abstract an experience into a lesson only when you can state where the lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) — contrasts: dropping applicability conditions during episode compression against hiding them inside a borrowed qualifier whose source measure stayed behind
 - [Claim modality is the inference form of the refuter](./claim-modality-is-the-inference-form-of-the-refuter.md) — grounds: why refuter structure separates ideal-type fixed-regime claims from open-quantified universal and analytic claims
 - [Load-bearing vocabulary collisions should be prevented or visibly scoped at write time](./vocabulary-collisions-prevented-at-write-time-not-read-time.md) — contrasts: sense collision on a shared word against a rare borrowed compound carrying unearned source warrant
 - [Figurative wording can suggest relations that the target claim does not justify](./figurative-wording-imports-source-domain-entailments-unless-mapped.md) — extends: the same unjustified source-to-target inference risk, arising from a borrowed technical term rather than a figure
 - [Minimum viable vocabulary is the naming set that most reduces extraction cost for a bounded observer](./minimum-viable-vocabulary-is-the-naming-set-that-most-reduces.md) — grounds: when recurring local wording earns a local coinage instead of staying inlined
 - [ADR 066: claims declare modality in text](../reference/adr/066-claims-declare-modality-in-text-and-passes-repair-mode-mismatch.md) — see-also: the shipped claim modes and adequacy-record format used for fixed-regime claims
+- [ADR 091: refutation needs a checkable counterexample, and corroboration needs a test](../reference/adr/091-refutation-needs-a-checkable-counterexample-corroboration-a-test.md) — see-also: amends ADR 066 with the checkable universal refuter and origin-is-not-corroboration rule applied in Scope
 - [Addressability and near-decomposability](../reference/vocabulary-unifications/addressability-and-near-decomposability.md) — see-also: candidate unification record whose writing decision now aligns with reserving `near-decomposability` for Simon attribution while keeping the conceptual unification question open
 - [Simon, The Architecture of Complexity](../sources/herbert-simon-architecture-of-complexity.ingest.md) — abstracted-from: the matrix definition, off-block bound ε, cited aggregation theorem, and propositions (a) and (b) from which this general argument is drawn

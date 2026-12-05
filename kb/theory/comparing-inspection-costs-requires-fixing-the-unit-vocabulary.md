@@ -3,6 +3,7 @@ description: "Uses Grünwald's crude two-part MDL as a qualitative explanation-l
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
 tags: [learning-theory, artifact-analysis]
+connected: "2026-12-05"
 ---
 
 # Comparing explanation lengths requires fixing the unit vocabulary first
@@ -38,4 +39,8 @@ Relevant Notes:
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — extends: supplies the qualitative explanation-length proxy for the block-plus-interface material examined during local inspection
 - [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines inspection cost relative to question, consumption path, and budget
 - [Representational form](./definitions/representational-form.md) — defined-in: defines the consumption path that fixes which vocabulary of units an inspector addresses
+- [Addressability grain, not compression ratio, sets a matched selective-read floor](./addressability-grain-sets-a-matched-selective-read-floor.md) — contrasts: contrasts whole-account explanation length (`L(H) + L(D|H)`) across block-and-interface partitions against raw addressed-unit read volume for one matched selective unit, both requiring a fixed common comparison basis
+- [An inspector reading less than an artifact needs non-reading warrant for the rest](./an-inspector-with-a-budget-smaller-than-the-artifact-answers.md) — contrasts: sibling split note separating the shared-reading-unit budget lemma and deterministic necessity conjecture from this qualitative explanation-length proxy
+- [Epiplexity by example: what entropy and complexity miss](./epiplexity-by-example-what-entropy-and-complexity-miss.md) — contrasts: situates practical `C`-restricted crude two-part MDL between uncomputable Kolmogorov complexity and time-bounded epiplexity
+- [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — extends: develops why holding a unit vocabulary `C` fixed leaves omissions and ranking flips induced by `C` itself outside what internal comparison can test or repair
 - [Grünwald, A tutorial introduction to the minimum description length principle](../sources/grunwald-mdl-tutorial.ingest.md) — abstracted-from: crude two-part MDL, restricted computable description methods, and the arbitrary-L(H) warning

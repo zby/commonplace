@@ -3,6 +3,7 @@ description: "Finding an interpretable feature or editable unit provides an inte
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
 tags: [learning-theory, artifact-analysis]
+connected: "2026-12-05"
 ---
 
 # Locating an intervention point does not establish safe repair
@@ -37,7 +38,13 @@ To decide whether a partition supports safe local repair, an inspector must veri
 Relevant Notes:
 
 - [Addressable theory](./definitions/addressable-theory.md) — defined-in: the graded property exposing individually inspectable and revisable parts, separate from the cost of verifying a repair's effects
+- [Representational form](./definitions/representational-form.md) — defined-in: defines `distributed-parametric` and consumption paths behind the SAE activation path versus ordinary interpreter-path weights distinction
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — extends: applies the question-relative tolerance test from reading an artifact to checking whether an edit preserves required invariants
+- [An inspector reading less than an artifact needs non-reading warrant for the rest](./an-inspector-with-a-budget-smaller-than-the-artifact-answers.md) — grounds: sibling budget lemma grounding why verifying invariants across a broad dependency footprint relies on verified interface summaries rather than reading everything
+- [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — grounds: cross-substrate operation profile separating edit handles from collateral-effect verification
+- [The readable-artifact loop is the tractable unit for continual learning](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) — extends: develops the localization-versus-verification split into the continual-learning validation-radius criterion
 - [Localized retention pays when sparse changes have bounded impact in a matching decomposition](./localized-retention-pays-where-change-is-sparse-in-a-matching.md) — contrasts: matching unit boundaries to sparse change topology (Parnas) against separating fault localization from invariant-preservation verification after an edit
+- [Credit assignment without a chain rule is a debugging problem over an interdependent store](./credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) — contrasts: backward suspect-narrowing over interdependent stores against forward invariant verification once a candidate edit site is located
+- [Revision guided by rationale needs faithfulness, not just legibility](./revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) — contrasts: pre-edit fault-localization error from unfaithful rationales against post-edit invariant failure even at a genuine intervention site
 - [Templeton et al., Scaling Monosemanticity](../sources/scaling-monosemanticity-claude-3-sonnet.ingest.md) — evidenced-by: qualifying case showing SAE feature steering yields thematic behavioral influence under partial coverage (~60% of London boroughs in the 34M SAE)
 - [ROME](../sources/rome-locating-and-editing-factual-associations-in-gpt.ingest.md) — evidenced-by: qualifying case (abstract-level capture) showing localized rank-one weight edits achieve counterfactual specificity and generalization on single factual associations

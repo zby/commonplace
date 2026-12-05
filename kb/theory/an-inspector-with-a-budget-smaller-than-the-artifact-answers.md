@@ -3,6 +3,7 @@ description: "Separates the analytic budget lemma that reading less than an arti
 type: types/note.md
 traits: [title-as-claim]
 tags: [learning-theory, artifact-analysis]
+connected: "2026-12-05"
 ---
 
 # An inspector reading less than an artifact needs non-reading warrant for the rest
@@ -56,3 +57,9 @@ Relevant Notes:
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — extends: states the analytic budget lemma and the deterministic necessity conjecture complementing the companion note's sufficiency conjecture
 - [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines opacity relative to the inspection question and affordable budget that this note's budget lemma constrains
 - [A borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](./a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md) — grounds: explains why the necessity claim must separate an analytic budget lemma from an independently checkable structural criterion
+- [A note is an atomic step relative to the check that reads it](./a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md) — extends: develops the sub-artifact reading-budget constraint into the choice between capping a reviewer's reading budget and bounding the artifact by construction
+- [A linked note discharges its own grounding, so a citing note owes representation, not re-grounding](./a-linked-note-discharges-its-own-grounding-so-a-citing-note-owes.md) — extends: instantiates the checked-proxy route in KB citations, where a grounded note replaces re-reading underlying sources when representation is checked
+- [An insufficient summary precedes the source rather than replacing it](./an-insufficient-summary-precedes-the-source-rather-than-replacing.md) — extends: states the stopping consequence when a prior summary cannot supply enough non-reading warrant for the task's required reliability
+- [Comparing explanation lengths requires fixing the unit vocabulary first](./comparing-inspection-costs-requires-fixing-the-unit-vocabulary.md) — contrasts: sibling split note contrasting a shared reading unit for budget versus artifact size against fixed-vocabulary explanation-length comparisons
+- [Soft degradation can bind before the hard cap even when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — evidenced-by: qualifies what counts as an LLM inspector's binding budget under the Scope reading-unit caveat even when raw bytes fit the hard context window
+- [A five-link cap missed four grounding findings in twelve reviews](../reports/retained/a-five-link-cap-missed-four-grounding-findings-in-twelve-reviews.md) — evidenced-by: qualifies the budget lemma's diagnostic stakes with a bounded Commonplace case where a five-link reader cap hid four findings in unread links 6–16
