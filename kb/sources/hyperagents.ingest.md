@@ -98,3 +98,9 @@ Finally, the captured ar5iv text contains LaTeXML math markup and conversion art
 ## Recommended Next Action
 
 Add HyperAgents to the [pathway-profile casebook](../theory/evidence/real-self-improving-systems-occupy-combinations-no-rung-captures.md), separating its editable meta-agent procedure, supplied outer exploration process, whole-hyperagent compounding contribution, and unestablished sustained-compounding claim from the existing Darwin Gödel Machine row.
+
+---
+
+Relevant Notes:
+
+- [Ingest: Waiting for Gödel](./waiting-for-godel-self-improving-agents.ingest.md) — compares-with: on the axis of how the fixed-meta-agent ablation is read, that paper reproduces this ablation's gap on paper review and robotics and shows it narrows when the fixed editor's starting prompt names the evaluation-log location; the Improvement@50 transfer experiment was not re-run

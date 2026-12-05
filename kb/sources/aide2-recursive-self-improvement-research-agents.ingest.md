@@ -63,3 +63,9 @@ No component ablations identify which accepted changes caused the outcome gains 
 ## Recommended Next Action
 
 Update [Compounding is tested in later improvement, not by the accepting metric](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) with AIDE2's ignition comparison as an inconclusive later-improvement test alongside demonstrated task transfer, keeping the shared starting agent, three-seed limit, and missing external endpoint evaluations explicit.
+
+---
+
+Relevant Notes:
+
+- [Ingest: Waiting for Gödel](./waiting-for-godel-self-improving-agents.ingest.md) — compares-with: on the axis of testing for a better improver, that paper runs a larger matched-target editor swap across models and benchmarks and finds evolved editors not consistently better, where this ignition test was inconclusive at three seeds

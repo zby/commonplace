@@ -62,3 +62,9 @@ Running the relevant contrast is necessary, not sufficient, for causal identific
 Any identified effect also remains indexed by the studied tasks and population, model and harness, wording and delivery surface, opportunity structure, comparison implementation, evaluator, aggregation rule, and observation horizon. Evidence earns warrant only for the claim and scope it covers, since [theory warrant should be tracked at the finest granularity evidence licenses](./theory-warrant-tracked-at-the-finest-granularity-evidence-licenses.md).
 
 Accept a causal noun only when it names the observed treatment-versus-comparison difference at no finer grain than the intervention. Otherwise report a level, a bundle effect, or an untested hypothesis.
+
+---
+
+Relevant Notes:
+
+- [Ingest: Waiting for Gödel](../sources/waiting-for-godel-self-improving-agents.ingest.md) — evidenced-by: bounds readings of a fixed-component ablation: when the fixed HyperAgents editor's starting prompt stated where evaluation logs were, the reproduced gap "substantially narrows when the starting prompt states the location of evaluation logs" ([source](../sources/waiting-for-godel-self-improving-agents.ingest.md), verbatim), so the original contrast also varied what the comparison arm was told, not only whether the editor evolved
