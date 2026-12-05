@@ -136,7 +136,7 @@ Relevant Notes:
 - [codification](./codification.md) — defined-in: the move from natural-language into symbolic form, by rewriting or by adoption
 - [storage substrate](./storage-substrate.md) — contrasts: where content is stored, separate from how it is encoded
 - [behavioral authority](./behavioral-authority.md) — contrasts: which consumer applies content, through which channel, and with what force
-- [opacity depends on the inspection question and budget](../opacity-depends-on-the-inspection-question-and-budget.md) — contrasts: scale is one source of the opaque modifier, not the only one
+- [opacity depends on the inspection question and budget](../opacity-depends-on-the-inspection-question-and-budget.md) — extends: develops the three sources of opacity (scale, the reference's form, deliberate obfuscation) and the obfuscation evidence
 - [addressable theory](./addressable-theory.md) — extends: the localized side supplies parts for inspection and separate revision; the assigned-consequences question fixes whether a contradiction is computed or interpreted
 - [codification and relaxing navigate the bitter-lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: when to relax a symbolic commitment
 - [Symbolic form holds consumers to a semantic reference](../symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: the held-to-reference criterion separates membership, inspection cost and requirement adequacy

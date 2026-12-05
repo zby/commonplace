@@ -1,5 +1,5 @@
 ---
-description: "Candidate common account of addressable theory and near-decomposability, with counterexamples and tests for deciding whether to retain both concepts."
+description: "Candidate common account of addressable theory and block-and-interface decomposition (first discussed under Simon's near-decomposability), with counterexamples and tests for deciding whether both concepts unify."
 type: types/note.md
 ---
 
@@ -26,7 +26,8 @@ description captures the relevant interactions.
 
 **Distinctions still to test.** The current minimum for addressability is
 weaker than this common account: separately identifiable and editable
-commitments can remain strongly coupled. Conversely, a system may have a
+commitments can remain strongly coupled, and the definition already separates
+locating a candidate from bounding a repair's effects. Conversely, a system may have a
 block-and-interface decomposition that an agent cannot access or does not know. Determine
 whether these are different grades or access conditions of one property, or
 differences that require separate concepts. Compare the same semantic level,
@@ -52,7 +53,7 @@ Treat the common account as a candidate, not an adopted synonym relation.
 
 **Resolution test.** Explain both useful local revision and useful local
 inspection through the proposed common organization. Check the account
-against a prompt's coarse semantic clauses, explicit but coupled equations,
+against a prompt's coarse semantic clauses, [explicit but coupled equations](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md),
 and a decomposition unavailable to the inspecting agent. State what would
 change in the current definition of addressability if the common account were
 adopted, and which distinctions writers would still need. The existing
