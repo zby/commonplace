@@ -85,6 +85,33 @@ Simon argues that complexity frequently takes the form of hierarchy, meaning nes
 > decomposable systems, in which the interactions
 > --- `kb/sources/.snapshots/herbert-simon-architecture-of-complexity.md` @ `sha256:f158ed330d3752913429be86047c75f6471a06814ee82d7f1cc9d6803f754267` — Nearly Decomposable Systems; left-column fragment 5 of the definition sentence; the sentence ends with the earlier retained item "among the subsystems are weak, but not negligible."
 
+> room, v i j will be nonzero but small. Hence, by
+> grouping all the cubicles together that are in the
+> same room, we can arrange the matrix of coefficients so that all its l a r"~ kelements lie inside a
+> string of square submatrices along the main diagonal. All the elements outside these diagonal
+> squares will be either zero or small (see figure 1).
+> W e may take some small number, E , as the upper
+> bound of the extradiagonal elements. W e shall
+> call a matrix having these properties a nearly
+> decot~zposablewzatrix.
+> --- `kb/sources/.snapshots/herbert-simon-architecture-of-complexity.md` @ `sha256:f158ed330d3752913429be86047c75f6471a06814ee82d7f1cc9d6803f754267` — Nearly Decomposable Systems; definition of a nearly decomposable matrix (heat-flow example: large elements in diagonal submatrices, extradiagonal elements bounded by small epsilon)
+
+> Now it has been proved that a dynamic system
+> that can be described by a nearly decomposable
+> matrix has the properties, stated above, of nearly
+> decomposable system. In our simple example of
+> --- `kb/sources/.snapshots/herbert-simon-architecture-of-complexity.md` @ `sha256:f158ed330d3752913429be86047c75f6471a06814ee82d7f1cc9d6803f754267` — Nearly Decomposable Systems; the proved result applies to a dynamic system described by a nearly decomposable matrix (Simon–Ando, footnote 15)
+
+> As a glance at figure 1 shows, near decomposability is a rather strong property for a matrix to
+> possess, and the matrices that have this property
+> will describe very special dynamic systems-vanishingly few systems out of all those that are
+> thinkable. How few they will be depends, of
+> course, on how good an approximation we insist
+> up011. If we demand that epsilon be very small,
+> correspondingly few dynamic systems will fit the
+> definition. But we have already seen that in the
+> --- `kb/sources/.snapshots/herbert-simon-architecture-of-complexity.md` @ `sha256:f158ed330d3752913429be86047c75f6471a06814ee82d7f1cc9d6803f754267` — Near Decomposability of Social Systems; how many systems fit depends on the epsilon one insists upon
+
 ## Connections Found
 
 For the occasion, the source's role is a **candidate mechanism** for the scale source of opacity. [Opacity depends on the inspection question and budget](../theory/opacity-depends-on-the-inspection-question-and-budget.md) states that "coupling can defeat local reasoning even where each unit remains readable" and that "there is no single size at which every question about an artifact becomes opaque", but it names no structural condition that decides when a question stays local. Simon's near-decomposability supplies one. A question about a subsystem's short-run behavior needs only that subsystem's strong internal interactions. Other subsystems enter through a few aggregate variables. Inspection cost then tracks the size of the strongly coupled block that contains the question plus the number of aggregates crossing its boundary, not total size. The same mechanism explains why the opacity judgment is question-relative. The answer depends on the time horizon (short run versus long run) and on the tolerance ε, which corresponds to "acceptable cost". Whether this transfers to symbolic artifacts depends on reading interaction as dependency or information flow between units. That reading is our transfer, not Simon's claim, and it bears on the opaque modifier in [representational form](../theory/definitions/representational-form.md) only for scale, not for the reference's form or deliberate obfuscation.
