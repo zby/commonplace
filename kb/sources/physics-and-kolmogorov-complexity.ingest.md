@@ -27,7 +27,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The two machines give a worked analogy for [comparing explanation lengths under a fixed vocabulary](../theory/comparing-inspection-costs-requires-fixing-the-unit-vocabulary.md). A new term can make an explanation one word long because its definition contains the whole account. The note already explains how to compare such accounts: use the same vocabulary, or count the dictionaries under a common code. The essay adds a reason to ask whether a dictionary was independently available or devised for this example. Its construction cost is not a measure of a reader’s inspection effort.
+The two machines give a worked analogy for [comparing explanation lengths under a fixed vocabulary](../theory/comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md). A new term can make an explanation one word long because its definition contains the whole account. The note already explains how to compare such accounts: use the same vocabulary, or count the dictionaries under a common code. The essay adds a reason to ask whether a dictionary was independently available or devised for this example. Its construction cost is not a measure of a reader’s inspection effort.
 
 ## Extractable Value
 
@@ -40,4 +40,4 @@ The essay does not show how to rank machines when supplied bits, construction ti
 
 ## Recommended Next Action
 
-Use the two-machine example in [the fixed-vocabulary note](../theory/comparing-inspection-costs-requires-fixing-the-unit-vocabulary.md) to ask where the information in a short description comes from. Keep the limit of the analogy explicit: a shared dictionary may have cost someone a million bits to write; in the imagined universe, nobody has to write them.
+Use the two-machine example in [the fixed-vocabulary note](../theory/comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md) to ask where the information in a short description comes from. Keep the limit of the analogy explicit: a shared dictionary may have cost someone a million bits to write; in the imagined universe, nobody has to write them.
