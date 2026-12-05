@@ -45,8 +45,8 @@ verification. The analyst returns a complete report and one answer per
 blocker addressed to it: a correction, or a reason for declining. A runtime
 correction finishes before memory and epistemic corrections start, because
 both read the runtime report; they then read the corrected version. A new
-reconciliation and verification follow each correction step. The loop keeps
-three verifications, and blockers at the third stop the run.
+reconciliation and verification follow each correction step. The loop allows an initial verification and up to three repairs. Blockers
+at the fourth verification stop the run.
 
 Every version of a report stays in the run directory. Later jobs and
 publication receive one current version of each report; the published set
@@ -106,8 +106,7 @@ that a trial can attribute its outcome to report correction alone.
 Consumers read reports as written, and the rule to judge records as amended
 is gone. A correction cycle costs one job per addressed analyst plus a
 reconciliation and a verification. A dependent passage that neither the
-verifier nor the analyst notices waits for the next verification, and the
-third verification still ends the run.
+verifier nor the analyst notices waits for the next verification.
 
 A defect the reconciler would have caught before verification now waits for
 the verifier. A record cannot be removed by a correction; a wrong record
@@ -117,8 +116,7 @@ Sets published before this decision can carry value amendments in their
 reconciliation member, and their readers still resolve those. The acceptance
 rules apply to new runs only.
 
-The decision rests on two stopped runs and scripted workflow tests. It has
-not been exercised by a model run. Whether three verifications suffice, how
-often analysts decline, and whether reconcilers stay within the narrower
-role are open until a trial. The publication policy for unresolved issues is
+Four Endgame analyses each reached a third verification with one report
+blocker still open. A third repair lets the analyst address that finding;
+it does not establish that the fourth verification will accept the result. The publication policy for unresolved issues is
 a separate decision and may change what happens to blockers at the limit.

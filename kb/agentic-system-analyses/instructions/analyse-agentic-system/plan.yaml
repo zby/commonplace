@@ -75,29 +75,35 @@ jobs:
   - function: commonplace.lib.agentic_analysis.declared_checks.bound_boundary
     inputs: {metadata: 'opening:metadata', source: 'acquire:source'}
 - role: runtime
+  max-attempts: 4
   instruction: jobs/trace-runtime.md
   outputs: [report, answers]
   criteria: [worker, contracts]
   reads: {boundary: required}
 - role: memory
+  max-attempts: 4
   instruction: jobs/analyse-memory.md
   outputs: [report, answers]
   criteria: [worker, contracts]
   reads: {boundary: required, runtime: order-only}
 - role: epistemic
+  max-attempts: 4
   instruction: jobs/trace-epistemic.md
   outputs: [report, answers]
   criteria: [worker, contracts]
   reads: {boundary: required, runtime: order-only}
 - role: workflow
+  max-attempts: 4
   instruction: jobs/trace-workflow.md
   outputs: [report, answers]
   criteria: [worker, contracts]
   reads: {boundary: required, runtime: order-only}
 - role: reconciliation
+  max-attempts: 4
   instruction: jobs/reconcile-records.md
   criteria: [worker, contracts]
 - role: report-verification
+  max-attempts: 4
   instruction: jobs/verify-reports.md
   outputs: [verification]
   criteria: [worker, contracts]

@@ -358,19 +358,20 @@ def test_non_complete_boundary_publishes_nothing(workflow):
 def test_exhausted_verifier_budget_stops_before_correcting(workflow):
     run_dir, new = workflow(disposition="complete",
                             **{"report-verification": ["- runtime: reconsider the SRC-1 runtime account."]})
-    # The script's own stop: the verifier's budget is spent, not an analyst's (runtime has exactly 3).
+    # The script's own stop: the verifier's budget is spent, not an analyst's (runtime has exactly 4).
     _, stop = run(new, (Stopped, OutOfAttempts))
     assert isinstance(stop, Stopped) and "last attempt" in str(stop), repr(stop)
     log = events(run_dir)
     verdicts = [i for i, e in enumerate(log) if e["event"] == "verdict"]
-    assert len(verdicts) == 3, [log[i] for i in verdicts]
+    assert len(verdicts) == 4, [log[i] for i in verdicts]
     assert all(v["refused"] == ["runtime"] for v in (log[i] for i in verdicts))
     after = [e for e in log[verdicts[-1]:] if e["event"] in ("job", "launch")]
-    assert not after, f"asked after the third verdict: {after}"
-    assert [e["role"] for e in log if e["event"] == "job" and e["correcting"]] == ["runtime", "runtime"]
+    assert not after, f"asked after the fourth verdict: {after}"
+    assert [e["role"] for e in log if e["event"] == "job" and e["correcting"]] == ["runtime"] * 3
     assert not (run_dir / "receipt.json").exists()
     assert "published" not in [e["event"] for e in log]
-    assert launch_counts(run_dir)["runtime"] == 3
+    counts = launch_counts(run_dir)
+    assert counts["runtime"] == counts["reconciliation"] == counts["report-verification"] == 4
 
 
 def test_run_command_refuses_a_held_run(workflow, capsys):
