@@ -25,7 +25,26 @@ The chapter derives Pearl's three causal layers—observation, intervention, and
 
 ## Quotes
 
-No source quotes have been retained yet.
+> In words, performing an external intervention (or action) is modelled through the replacement of the original (natural) mechanisms associated with some variables X with a constant x, which is represented by the do-operator.12,13
+> --- `kb/sources/.snapshots/on-pearls-hierarchy-foundations-causal-inference.md:872-873` @ `sha256:d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db142` — Section 1.2, after Definition 3
+
+> Theorem 1. [Causal Hierarchy Theorem (CHT), formal version] With respect to the Lebesgue measure over (a suitable encoding of L3 -equivalence classes of) SCMs, the subset in which any PCH collapse occurs is measure zero.
+> --- `kb/sources/.snapshots/on-pearls-hierarchy-foundations-causal-inference.md:1379-1381` @ `sha256:d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db142` — Section 1.3, Theorem 1 (formal version)
+
+> Corollary 1. To answer questions at Layer i, one needs knowledge at Layer i or higher.
+> --- `kb/sources/.snapshots/on-pearls-hierarchy-foundations-causal-inference.md:1353-1353` @ `sha256:d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db142` — Section 1.3, Corollary 1
+
+> The CHT is not to be understood as a general impossibility result for causal inferences, quite the contrary, as will become clear in the rest of this chapter. In fact, some of the most celebrated results in the field are precisely about conditions under which these inferences are allowed from lower layer data together with minimal assumptions about the underlying SCM.
+> --- `kb/sources/.snapshots/on-pearls-hierarchy-foundations-causal-inference.md:1366-1369` @ `sha256:d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db142` — Section 1.3, footnote 29
+
+> In fact, Layer 2 never collapses to Layer 1: for any SCM M ∗ there is always another SCM M with the same L1 -theory but a different L2 -theory.
+> --- `kb/sources/.snapshots/on-pearls-hierarchy-foundations-causal-inference.md:1391-1392` @ `sha256:d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db142` — Section 1.3, CHT proof sketch
+
+> after fixing the parents of a variable by intervention, the corresponding function should be insensitive to any other intervention elsewhere in the system. In words, the parents Pai interventionally shield Vi from interventions (do(X)) on other variables.
+> --- `kb/sources/.snapshots/on-pearls-hierarchy-foundations-causal-inference.md:1978-1979` @ `sha256:d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db142` — Section 1.4, after Definition 12 (missing-link / modularity)
+
+> After all, we learned from the Causal Hierarchy Theorem (Thm. 1) that claims from a certain layer need to be supported by knowledge at the same layer or above, regardless of the amount of data or computational resources available.
+> --- `kb/sources/.snapshots/on-pearls-hierarchy-foundations-causal-inference.md:3312-3315` @ `sha256:d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db142` — Section 1.5, Tension between Layers 1 and 2
 
 ## Connections Found
 
@@ -68,3 +87,4 @@ Extend [the causal route in the formal-assessment note](../theory/formal-systems
 Abstracted into:
 
 - [Competing causal theories can guide distinguishing experiments](../theory/competing-causal-theories-can-guide-distinguishing-experiments.md) — applies intervention semantics and causal non-identifiability to retaining rivals for KB evidence selection; the noisy binary example and design consequence are the note's construction
+- [Causal layer and claim modality jointly determine which tests bear](../theory/causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md) — applies the three-layer SCM hierarchy, Causal Hierarchy Theorem, and Corollary 1 alongside claim modality to characterize when lower-layer evidence bears on higher-layer KB claims
