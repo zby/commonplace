@@ -62,7 +62,9 @@ Count distinct non-exempt paths once (`files-scanned`). Apply the same path set 
 
 Scan the description inventory in batches of 60–100 lines alongside Stage 1 outputs. Treat size and regex hits as **hints**, not automatic verdicts.
 
-Shortlist a file when it has a Stage 1 defect/hint **or** its title, description, or sibling cluster indicates one of:
+Look for changes that could invalidate advice even when no old command is named. Search recent decisions and maintenance records for replaced choices or unresolved retirements concerning the scope. Follow a bounded set of leads to their current paths; discard completed retirements. Also sample a prescription or operational catalogue from the inventory independently of those records. In the scan trace distinguish prior leads rechecked from candidates found in this run; a prior recommendation is not evidence that the note should go.
+
+Shortlist a file when a change displaced its premise, it has a Stage 1 defect/hint, or its title, description, or sibling cluster indicates one of:
 
 1. **Retire:** claim appears subsumed by a stronger sibling, tied to a retired/unused feature, or a raw pattern observation without a mechanism.
 2. **Relocate or rename:** content kind fails the collection's placement test and belongs in another collection or subdirectory (see `## Collection rules`).
@@ -71,7 +73,7 @@ Shortlist a file when it has a Stage 1 defect/hint **or** its title, description
 5. **Rewrite or refresh:** useful claim paired with stale concrete references, weak framing, or a mismatch between title and contribution.
 6. **Automatic edit candidate:** unambiguous mechanical defect matching the strict gate in Stage 3.
 
-**Inspection cap:** Inspect at most **35 files in full** per run. When the inventory suggests overlapping siblings, reserve room within the cap to read at least one plausible pair together. State what could be combined and what would be lost, even if the answer is to keep both. If no pair is plausible, say so. Allocate remaining reads in this order:
+**Inspection cap:** Inspect at most **35 files in full** per run. When the inventory suggests overlapping siblings, reserve room within the cap to read at least one plausible pair together. State what could be combined and what would be lost, even if the answer is to keep both. If no pair is plausible, say so. Within the same cap, reserve reads for the strongest displaced-premise lead and an independently selected candidate if available, including their plausible successors. Allocate remaining reads in this order:
 1. Validator failures and missing-frontmatter files
 2. Stale-reference probe hits
 3. Very short notes (`< 180` words) and obvious misplacement/cluster candidates
@@ -92,7 +94,7 @@ For each shortlisted file (up to the cap):
    rg -n '<filename-stem>\.md' kb/ -g '!kb/workflow-state/**' -g '!kb/reports/**' -g '!kb/work/**'
    ```
    Confirm the resolved target and distinguish **note-to-note live dependents** (which import a term, claim, premise, or anchor) from `README.md`/tag-head listings and `kb/sources/` dated records. Count distinct resolved referring paths, not occurrences. Call a path a verified dependent only if you inspected the referring passage and can name the imported premise or anchor. For a consequential disposition cite at least one such path and import if found; distinguish unchecked references from verified imports. For separator-only changes, comparing the unchanged target, anchor and label suffices. Leave exhaustive per-reference rewrites to `kb/instructions/retire-artifact.md`.
-4. **Verify successors before recommending Retire.** Open the proposed successor note and confirm its text actually states the claim. Record any unique claim or nuance that must be extracted first. For retired-feature claims, cite evidence that the feature is actually retired or unused.
+4. **Test what a reader would lose.** For a possible retirement or merger, compare the strongest recommendation in the body (not just the description) with the successor's actual text. Name a case where following the two would lead to different choices, or explain why they agree. Identify any example, acceptance test, or anchor the successor lacks. Check whether redirecting an inbound citation would silently preserve a premise the successor rejects. Route a redundant claim with unique material to extraction before retirement; route a still-useful claim with stale examples to refresh. For a playbook presented as theory, check what the procedures do and who still uses them before proposing relocation or retirement. For a retired-feature claim, cite evidence of retirement or disuse.
 5. **Apply the automatic-edit gate.** Put an item in `## Automatic edits` **only if all four hold**:
    - the change is purely local and mechanical (no claim, scope, relation-label choice, or title/anchor change);
    - the exact existing line(s) and exact replacement line(s) are uniquely determined by a cited contract;
