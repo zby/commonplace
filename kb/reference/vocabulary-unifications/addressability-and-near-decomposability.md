@@ -27,12 +27,23 @@ description captures the relevant interactions.
 **Distinctions still to test.** The current minimum for addressability is
 weaker than this common account: separately identifiable and editable
 commitments can remain strongly coupled, and the definition already separates
-locating a candidate from bounding a repair's effects. Conversely, a system may have a
-block-and-interface decomposition that an agent cannot access or does not know. Determine
-whether these are different grades or access conditions of one property, or
-differences that require separate concepts. Compare the same semantic level,
-consumer, question and tolerance; editable text and isolated parameter blocks
-are not interchangeable tests.
+locating a candidate from bounding a repair's effects. On the revision side,
+three distinct conditions must not be conflated: (1) **separate editability**
+(locating and modifying one unit individually), (2) **mechanism modularity** in
+Pearl's sense, where replacing one unit's rule leaves other units' rules intact
+— "after fixing the parents of a variable by intervention, the corresponding
+function should be insensitive to any other intervention elsewhere in the
+system. In words, the parents Pai interventionally shield Vi from interventions
+(do(X)) on other variables."
+([Bareinboim et al.](../../sources/on-pearls-hierarchy-foundations-causal-inference.ingest.md),
+verbatim) — and (3) **bounded downstream impact**, because even a modular
+replacement still propagates through downstream dependents and can break
+required invariants outside the edited unit. Conversely, a system may have a
+block-and-interface decomposition that an agent cannot access or does not know.
+Determine whether these are different grades or access conditions of one
+property, or differences that require separate concepts. Compare the same
+semantic level, consumer, question and tolerance; editable text and isolated
+parameter blocks are not interchangeable tests.
 
 The [JSON/exception case](../../theory/clear-instructions-can-compose-into-an-unsettled-contract.md)
 is a constructed test: the clauses are separately editable, but their combined
@@ -47,8 +58,10 @@ as the registered term and definition. Reserve `near-decomposability` for
 attributing Herbert Simon's dynamic-systems model; state local artifact
 conditions explicitly as plain decomposability or block-and-interface
 decomposition rather than adopting `near-decomposability` as local vocabulary.
-Do not infer independent effects from separate editability, or absence of
-semantic addressability from absence of separately located parameter blocks.
+Do not infer mechanism modularity or bounded downstream impact from separate
+editability, do not infer bounded downstream impact from mechanism modularity
+alone, and do not infer absence of semantic addressability from absence of
+separately located parameter blocks.
 Treat the common account as a candidate, not an adopted synonym relation.
 
 **Resolution test.** Explain both useful local revision and useful local
@@ -59,4 +72,6 @@ change in the current definition of addressability if the common account were
 adopted, and which distinctions writers would still need. The existing
 [matching and bounded-impact account](../../theory/localized-retention-pays-where-change-is-sparse-in-a-matching.md)
 is a comparison target: determine whether it supplies the missing conditions
-or establishes a substantive separation.
+or establishes a substantive separation. For the unadopted vocabulary question
+around mechanism modularity itself, see the open
+[mechanism-modularity proposal](../../theory/proposals/mechanism-modularity-and-interventional-contrast-testing.md).
