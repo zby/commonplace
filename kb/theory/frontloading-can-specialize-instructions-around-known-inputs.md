@@ -26,7 +26,7 @@ Partial evaluation (PE) specialises a program P with respect to known **static**
 | Binding-time analysis | The author's judgment about what depends on runtime context vs what doesn't |
 | Specialisation | The build-time/setup-time step that produces concrete instructions |
 
-[Build-time template expansion](./generate-instructions-at-build-time.md) binds known values before execution. Its expansion rules can be checked separately from the behavior of the resulting prompt under a model. Correct expansion alone does not establish equivalence to a prompt that asks the model to resolve the values itself.
+Template expansion binds known values before execution. For instance, Commonplace's [generated skill stub](../reference/architecture.md#where-the-library-is-read) supplies the path of the canonical skill before the agent reads it. Its expansion rules can be checked separately from the behavior of the resulting prompt under a model. Correct expansion alone does not establish equivalence to a prompt that asks the model to resolve the values itself.
 
 ## What preservation requires
 
@@ -53,6 +53,5 @@ Relevant Notes:
 - [Frontloading spares execution context](./frontloading-spares-execution-context.md) — grounds: defines the frontloading operation and its context-saving rationale
 - [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — enabling property: the shared token medium allows textual insertion; it does not establish semantic equivalence
 - [Prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: the governing reference determines the comparison; inspection cost and evidence of preservation remain separate questions
-- [Generate KB skills at build time, don't parameterise them](./generate-instructions-at-build-time.md) — exemplifies: template expansion binds known values before the consuming call
 - [Model-resolved indirection adds interpretation work to LLM execution](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) — exemplifies: upstream variable resolution removes work from the consuming call; behavior preservation is a separate check
 - [Bounded-context orchestration model](./bounded-context-orchestration-model.md) — broader frame: the scheduling model treats frontloading as the single-step case

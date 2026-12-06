@@ -27,7 +27,6 @@ System structure in agent-operated KBs and agent runtimes: how responsibilities,
 - [AGENTS.md as a control plane](../theory/agents-md-should-be-organized-as-a-control-plane.md) — layers invariants, routing, and escalation by function and scope
 - [Instruction specificity and loading frequency](../theory/instruction-specificity-should-match-loading-frequency.md) — divides guidance between always-loaded and on-demand surfaces
 - [KB goals in always-loaded context](../theory/kb-goals-in-always-loaded-context-guide-inclusion-decisions.md) — places domain scope in the control plane while separating installation-specific inputs from framework defaults
-- [Generate KB skills at build time](../theory/generate-instructions-at-build-time.md) — assigns installation-known binding to setup rather than model execution
 - [Always-loaded context mechanisms](../theory/always-loaded-context-mechanisms-in-agent-harnesses.md) — compares prompt files, capability descriptions, memory, and configuration as distinct surfaces
 - [Scenario decomposition drives architecture](../theory/scenario-decomposition-drives-architecture.md) — derives placement and routing requirements from the context needed at each step of a user story
 

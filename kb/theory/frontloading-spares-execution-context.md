@@ -27,7 +27,7 @@ The basic test is whether the value is known before the consuming call runs.
 - Variable resolution — paths, project names, configuration values known at setup time (the [model-resolved binding elimination](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) case)
 - File listings — "here are the files in `kb/theory/`" rather than "list the files in `kb/theory/`"
 - Aggregations — counts, summaries of known datasets, pre-computed indexes
-- Template expansion — [build-time generation](./generate-instructions-at-build-time.md) of skills and instructions
+- Template expansion — a [generated skill stub](../reference/architecture.md#where-the-library-is-read) gives the agent the installed skill's path rather than asking it to discover the location
 - Caller-resolved inputs — what a parent agent has discovered, decided, or framed at runtime, packaged into instructions for a sub-agent that doesn't see the parent's conversation
 
 What counts as known-before-the-call depends on the consumer. State that is dynamic for a parent agent's LLM can be static for a sub-agent it spawns. This is possible because the parent can package its judgment as a self-contained instruction. Hybrid sub-procedures are common: frontload the known parts and instruct the rest.
@@ -49,7 +49,6 @@ Inlining is the most common realization: it substitutes the pre-computed result 
 Relevant Notes:
 
 - [Model-resolved indirection adds interpretation work to LLM execution](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) — overlaps: upstream variable resolution can be frontloading and constraining; it becomes codification only when a formal mechanism consumes the resolved value
-- [Generate KB skills at build time, don't parameterise them](./generate-instructions-at-build-time.md) — overlaps: template expansion frontloads setup work and may codify generated fields when downstream tooling assigns them consequences
 - [Soft degradation can bind before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — grounds: frontloading can avoid degradation from volume, complexity, and interference in affected workloads rather than only avoiding hard token overflow
 - [Ad hoc prompts extend the system without schema changes](./ad-hoc-prompts-extend-the-system-without-schema-changes.md) — application: ad hoc instruction artifacts frontload caller judgment at a clean context boundary, but should not merely duplicate stable skill contracts
 - [Instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — motivates: the context loading hierarchy is one response to execution context being the bottleneck

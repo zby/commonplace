@@ -32,7 +32,7 @@ kb/notes/document-system.md	untraced	—
 kb/notes/document-types-should-be-verifiable.md	untraced	—
 kb/notes/error-correction-works-above-chance-oracles-with-decorrelated-checks.md	untraced	—
 kb/notes/files-not-database.md	untraced	—
-kb/notes/generate-instructions-at-build-time.md	pilot-reviewed	kb/theory/generate-instructions-at-build-time.md
+kb/notes/generate-instructions-at-build-time.md	retired-after-triage	kb/reference/architecture.md
 kb/notes/human-llm-differences-are-load-bearing-for-knowledge-system-design.md	untraced	—
 kb/notes/human-writing-structures-transfer-to-llms-because-failure-modes-overlap.md	untraced	—
 kb/notes/index.md	untraced	—

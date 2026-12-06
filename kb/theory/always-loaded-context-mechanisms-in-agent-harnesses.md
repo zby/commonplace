@@ -68,7 +68,7 @@ Some always-loaded values are static within one installation but variable across
 - Settings merge: defaults → global config → project config → session overrides
 - Environment variable injection
 
-This is [partial evaluation applied to instructions](./frontloading-spares-execution-context.md) — pre-computing static parts so the agent doesn't waste context on resolution at runtime. The inputs can be repo-committed or [installation-specific](./generate-instructions-at-build-time.md) (local paths, endpoints) — the mechanism is the same.
+This is [partial evaluation applied to instructions](./frontloading-spares-execution-context.md) — pre-computing static parts so the agent doesn't waste context on resolution at runtime. The inputs can be repo-committed or installation-specific (local paths, endpoints). What matters is [who resolves those values](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md).
 
 ## Design principles
 
