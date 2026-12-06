@@ -72,4 +72,4 @@ Relevant Notes:
 - [minimum viable vocabulary](./minimum-viable-vocabulary-is-the-naming-set-that-most-reduces.md) — instance: the vocabulary that maximally reduces extraction cost for a bounded observer
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: arrangement-sensitive extraction makes distribution selection plausible but does not identify it as the cause of a prompt gain
 - [Epiplexity paper](https://arxiv.org/html/2601.03220v1) — related formalization: epiplexity captures the pattern-extraction aspect (learnable structure a bounded model extracts from sequential data) but does not cover fact-level observer-relativity
-- [Epiplexity by example](./epiplexity-by-example-what-entropy-and-complexity-miss.md) — examples: encrypted messages, shuffled textbooks, and chess notation illustrating observer-relative structure
+- [Epiplexity by example](../notes/epiplexity-by-example-what-entropy-and-complexity-miss.md) — examples: encrypted messages, shuffled textbooks, and chess notation illustrating observer-relative structure

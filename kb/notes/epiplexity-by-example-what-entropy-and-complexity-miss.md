@@ -7,7 +7,7 @@ tags: [learning-theory, discovery]
 
 # Epiplexity by example: what entropy and complexity miss
 
-**Entropy asks how surprising the symbols are. Complexity asks how short the best exact recipe is. [Epiplexity](./information-value-is-observer-relative.md) asks how much structure *this observer* can actually extract with the tools and time they have.**
+**Entropy asks how surprising the symbols are. Complexity asks how short the best exact recipe is. [Epiplexity](../theory/information-value-is-observer-relative.md) asks how much structure *this observer* can actually extract with the tools and time they have.**
 
 Think of a locked box. Entropy and complexity describe the contents as an object. Epiplexity asks: can *this* observer open the box, and if they can, how much pattern can they recover from what is inside? "Observer" means the full toolkit — intelligence, side information, prior knowledge, keys, decompressors, domain expertise, and time.
 
@@ -147,13 +147,13 @@ Same string. Same entropy. Same Kolmogorov complexity. Four levels of extractabl
 
 Entropy measures randomness. Complexity measures shortest description. Neither tells you what a particular observer can *do* with the data. Epiplexity fills that gap: structure that is both present in the data and accessible to the observer within their budget.
 
-This is why the same note in a KB can have different value for different readers, why [context arrangement matters](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) even when the tokens are identical, and why [reverse-compression](./reverse-compression-is-when-llm-output-expands-without-adding.md) — expanding text without adding extractable structure — is a real failure mode even when the expanded text is correct.
+This is why the same note in a KB can have different value for different readers, why [context arrangement matters](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) even when the tokens are identical, and why [reverse-compression](../theory/reverse-compression-is-when-llm-output-expands-without-adding.md) — expanding text without adding extractable structure — is a real failure mode even when the expanded text is correct.
 
 ---
 
 Relevant Notes:
 
-- [information value is observer-relative](./information-value-is-observer-relative.md) — grounds: epiplexity formalizes the observer-dependence of information value; this note provides concrete examples for that formalization
+- [information value is observer-relative](../theory/information-value-is-observer-relative.md) — grounds: epiplexity formalizes the observer-dependence of information value; this note provides concrete examples for that formalization
 - [Epiplexity paper](../sources/from-entropy-to-epiplexity-rethinking-information-computational.ingest.md) — source: supplies the bounded-observer definition, time-bounded formulation, prequential heuristic, ordering effect, and negligible-CSPRNG result used above; the worked examples are local extrapolations
-- [context efficiency is the central design concern](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — extends: identical tokens can differ in usable structure depending on observer and arrangement
-- [reverse-compression](./reverse-compression-is-when-llm-output-expands-without-adding.md) — extends: output that grows without raising extractable structure
+- [context efficiency is the central design concern](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) — extends: identical tokens can differ in usable structure depending on observer and arrangement
+- [reverse-compression](../theory/reverse-compression-is-when-llm-output-expands-without-adding.md) — extends: output that grows without raising extractable structure

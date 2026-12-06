@@ -43,7 +43,7 @@ Sources:
 
 Relevant Notes:
 
-- [Epiplexity by example: what entropy and complexity miss](./epiplexity-by-example-what-entropy-and-complexity-miss.md) — grounds: makes the arrangement-sensitive bounded-observer mechanism concrete.
+- [Epiplexity by example: what entropy and complexity miss](../notes/epiplexity-by-example-what-entropy-and-complexity-miss.md) — grounds: makes the arrangement-sensitive bounded-observer mechanism concrete.
 - [Human writing structures transfer to LLMs because failure modes overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — contrasts: supplies an independent justification for structure based on failure-mode transfer.
 - [Structured output is easier for humans to review](./structured-output-is-easier-for-humans-to-review.md) — contrasts: supplies an independent justification based on reviewability.
 - [Process structure and output structure are independent levers](./process-structure-and-output-structure-are-independent-levers.md) — mechanism: distinguishes two effects that the distribution-selection hypothesis must not conflate.
