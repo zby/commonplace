@@ -47,12 +47,12 @@ Use a locus-and-signal taxonomy to decide where learning should happen and which
 
 Relevant Notes:
 
-- [Axes of artifact analysis](./axes-of-artifact-analysis.md) - grounds: the four fields that locus-and-signal labels leave unclassified
-- [Designing a Memory System for LLM-Based Agents](./designing-agent-memory-systems.md) - contrasts: asks what justifies governing a learned artifact as memory, where adaptation taxonomies ask where optimization happens and which signal drives it
-- [Make authority explicit](../notes/checklist-for-agentic-memory-systems.md#make-authority-explicit) - extends: who may write, promote, activate, enforce, revise or retire memory
-- [Keep lineage and compiled views from drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) - extends: source-of-truth and derivation rules that a T1/T2 label does not record
-- [Promote only when future value exceeds maintenance cost](../notes/checklist-for-agentic-memory-systems.md#promote-only-when-value-exceeds-cost) - extends: promotion decisions the signal does not settle under weak verification
-- [Retire, redact, supersede, and relax memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax) - extends: retirement paths absent from locus-and-signal classification
-- [Evaluate memory by effects](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects) - extends: the survey's component-counterfactual evaluation is effect-based evaluation
-- [Ingest: Adaptation of Agentic AI](../sources/adaptation-of-agentic-ai-survey-post-training-memory-skills.ingest.md) - abstracted-from: the A1/A2/T1/T2 taxonomy this claim generalizes from
-- [Ingest: Agentic Reasoning for Large Language Models](../sources/agentic-reasoning-for-llms-survey.ingest.md) - evidenced-by: bounds the claim; its general update rule has no governance step while its multi-agent memory section reports governed writes; shares authors with the adaptation survey, so it is not an independent case
+- [Axes of artifact analysis](./axes-of-artifact-analysis.md) — grounds: the four fields that locus-and-signal labels leave unclassified
+- [Designing a Memory System for LLM-Based Agents](./designing-agent-memory-systems.md) — contrasts: asks what justifies governing a learned artifact as memory, where adaptation taxonomies ask where optimization happens and which signal drives it
+- [Make authority explicit](../notes/checklist-for-agentic-memory-systems.md#make-authority-explicit) — extends: who may write, promote, activate, enforce, revise or retire memory
+- [Keep lineage and compiled views from drifting](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) — extends: source-of-truth and derivation rules that a T1/T2 label does not record
+- [Promote only when future value exceeds maintenance cost](../notes/checklist-for-agentic-memory-systems.md#promote-only-when-value-exceeds-cost) — extends: promotion decisions the signal does not settle under weak verification
+- [Retire, redact, supersede, and relax memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax) — extends: retirement paths absent from locus-and-signal classification
+- [Evaluate memory by effects](../notes/checklist-for-agentic-memory-systems.md#evaluate-memory-by-effects) — extends: the survey's component-counterfactual evaluation is effect-based evaluation
+- [Ingest: Adaptation of Agentic AI](../sources/adaptation-of-agentic-ai-survey-post-training-memory-skills.ingest.md) — abstracted-from: the A1/A2/T1/T2 taxonomy this claim generalizes from
+- [Ingest: Agentic Reasoning for Large Language Models](../sources/agentic-reasoning-for-llms-survey.ingest.md) — evidenced-by: bounds the claim; its general update rule has no governance step while its multi-agent memory section reports governed writes; shares authors with the adaptation survey, so it is not an independent case

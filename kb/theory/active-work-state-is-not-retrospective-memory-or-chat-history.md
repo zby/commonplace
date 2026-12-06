@@ -21,10 +21,10 @@ For Commonplace, the implication is that active work belongs in the workshop lay
 
 Relevant Notes:
 
-- [A functioning knowledge base needs a workshop layer, not just a library](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) - grounds: defines the library/workshop lifecycle distinction this note applies to active work state.
-- [Serve Multiple Consumers, Not One Retrieval Interface](../notes/checklist-for-agentic-memory-systems.md#serve-multiple-consumers) - extends: names active work as a separate memory surface and warns against interface collapse.
-- [Session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) - grounds: explains why persisted traces should not automatically become the next prompt.
-- [The chat-history model trades context efficiency for implementation simplicity](./the-chat-history-model-trades-context-efficiency-for-implementation.md) - contrasts: chat history is useful as an exploratory default but becomes inefficient once the needed state shape is known.
-- [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) - grounds: active work state must be read back at the moment it matters, not merely stored.
+- [A functioning knowledge base needs a workshop layer, not just a library](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) — grounds: defines the library/workshop lifecycle distinction this note applies to active work state.
+- [Serve Multiple Consumers, Not One Retrieval Interface](../notes/checklist-for-agentic-memory-systems.md#serve-multiple-consumers) — extends: names active work as a separate memory surface and warns against interface collapse.
+- [Session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — grounds: explains why persisted traces should not automatically become the next prompt.
+- [The chat-history model trades context efficiency for implementation simplicity](./the-chat-history-model-trades-context-efficiency-for-implementation.md) — contrasts: chat history is useful as an exploratory default but becomes inefficient once the needed state shape is known.
+- [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — grounds: active work state must be read back at the moment it matters, not merely stored.
 - [Claude Workstream Kit](../agentic-system-analyses/retained/christophera--claude-workstream-kit/runtime.md) - evidence: implements repo-local active work state with session-start read-back, lifecycle closure, evidence gates, and verifier roles.
-- [Ingest: Claude Fable 5 Made Most of My Agent Scaffolding Obsolete](../sources/claude-workstream-kit-fable-agent-scaffolding.ingest.md) - abstracted-from: initial source that proposed the active-work-state distinction before code-grounded review.
+- [Ingest: Claude Fable 5 Made Most of My Agent Scaffolding Obsolete](../sources/claude-workstream-kit-fable-agent-scaffolding.ingest.md) — abstracted-from: initial source that proposed the active-work-state distinction before code-grounded review.
