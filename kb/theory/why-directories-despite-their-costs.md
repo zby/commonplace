@@ -11,7 +11,7 @@ The KB keeps [authored files canonical while meanings and write rules remain uns
 
 ## What directories give us
 
-**Scale without tooling.** A `notes/` directory with 30 files is browsable. With 300, it isn't. Splitting into `notes/`, `claw-design/`, `sources/`, `adr/` keeps each directory in the browsable range. This isn't infinite — at thousands of notes you'd need deeper nesting or actual search infrastructure — but it extends the file-substrate sweet spot considerably.
+**Scale without tooling.** A `notes/` directory with 30 files is browsable. With 300, it isn't. Splitting into `theory/`, `notes/`, `sources/`, `adr/` keeps each directory in the browsable range. This isn't infinite — at thousands of notes you'd need deeper nesting or actual search infrastructure — but it extends the file-substrate sweet spot considerably.
 
 **Local conventions per subsystem.** A task queue can use folders for pending and completed tasks without imposing those states on every document. A working folder can also [keep temporary files out of suggestions for lasting references](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md). In both cases the path tells a reader or tool where the local rule applies.
 
@@ -25,38 +25,38 @@ A proposal in `kb/reference/proposals/archive/` keeps the same `design-proposal`
 
 A collection-local type works throughout its owning collection, not in arbitrary peer collections. For example, `type: theory/types/structured-claim.md` has the same contract at the root of `kb/theory/` and in its subdirectories. The type path carries structural expectations; subdirectories may carry another organization axis.
 
-If types depended on arbitrary content directories, you'd need to redefine types whenever someone creates a new subdirectory. If those directories encoded type information, you'd lose the freedom to organise by whatever dimension matters — topic, lifecycle, provenance, project area. In the [current type system](../reference/collections-and-types.md), an artifact points to its contract directly; subdirectories inside the owning collection do not determine its type.
+If types depended on arbitrary content directories, you'd need to redefine types whenever someone creates a new subdirectory. If those directories encoded type information, you'd lose the freedom to organise by whatever dimension matters — topic, lifecycle, provenance, project area. In Commonplace's [type system](../reference/collections-and-types.md), an artifact points to its contract directly; subdirectories inside the owning collection do not determine its type.
 
 ## Operational costs of directories
 
-Each new top-level directory imposes a registration tax across multiple places:
+Each new top-level directory or collection imposes a registration tax across multiple surfaces:
 
-1. **CLAUDE.md routing table** — the "Where Things Go" table maps content types to directories. New directory = new row + routing heuristic prose explaining when to use it vs neighbours.
-2. **qmd-collections.yml** — each directory needs its own collection entry for search indexing. Currently 11 entries.
-3. **Skills hardcode directory lists** — `/connect` searches across three hardcoded directories (`notes/`, `claw-design/`, `sources/`). `/validate` only knows about `notes/`. `/convert` only knows about `notes/`. Adding a directory means auditing every skill.
-4. **WRITING.md** — the "Where It Goes" section duplicates routing guidance. The templates table lists directory-specific templates.
-5. **generate_notes_index.py** — needs to be invoked per directory (the script itself is directory-agnostic, but someone has to know to run it).
+1. **Control-plane routing** — an always-loaded routing table maps content kinds to directories. Each new top-level directory adds a row plus boundary prose explaining when to choose it over its neighbours.
+2. **Search and index configuration** — search tools, site generators, and collection indexes must register each top-level directory or be invoked across it explicitly.
+3. **Skills and validation tooling** — skills and validators that enumerate target directories (for discovery, validation, or link checking) must be audited whenever a top-level directory is added unless they read from a shared registry.
+4. **Local contracts and navigation** — a distinct top-level directory with its own rules needs a contract, landing index, and placement guidance; without a single source of truth, routing prose drifts across docs.
 
 Softer costs:
 
-6. **Cross-directory links** — relative path depth varies. `notes/foo.md` links to `../claw-design/bar.md`, but `notes/subdir/foo.md` needs `../../claw-design/bar.md`. More directories = more relative-path arithmetic.
-7. **Agent routing decisions** — every new directory is a classification decision an agent has to make. The `notes/` vs `claw-design/` heuristic is already non-trivial ("Is it about general systems connecting LLMs and software, or about a specific genre — the KB genre?"). More directories = more routing errors.
+5. **Cross-directory links** — relative path depth varies with nesting (`notes/foo.md` links to `../theory/bar.md`, while `notes/subdir/foo.md` needs `../../theory/bar.md`). More directories and nesting levels mean more relative-path arithmetic.
+6. **Agent routing decisions** — every new directory adds a classification boundary an agent must apply on write. Fine-grained distinctions between sibling directories increase misrouting and grow the always-loaded guidance needed to prevent it.
 
-## Current stance
+## Design stance
 
-The registration tax is real but manageable at the current scale (~6 top-level directories). The benefits — human navigability, local conventions, metabolic separation — outweigh the costs. The danger point is if we keep adding directories without noticing the cumulative tax: each one is small, but the aggregate burden on routing, skills, and search config grows linearly.
+The registration tax is real, and its burden grows linearly with the number of top-level directories: each individual addition looks small, while the cumulative load on routing tables, skills, tooling, and search configuration compounds. At moderate counts, the benefits — human navigability, local conventions, and metabolic separation — outweigh the tax.
 
-Mitigations to consider if directory count grows:
-- A single registry file that skills and config derive from (instead of N hardcoded lists)
-- Convention that subdirectories within a collection (like `notes/definitions/`) don't need registration — only top-level collections do
-- Tooling to validate that all collections are consistently registered
+Three mitigations keep the tax bounded as a KB grows:
 
-For now, the right default is: be reluctant to create new top-level directories. Subdirectories within existing collections are cheap. New collections are expensive.
+- Derive skill, validation, and index lists from a single collection registry or directory-local contract rather than maintaining N hardcoded lists.
+- Keep registration at the top-level collection boundary so subdirectories within an existing collection (such as `theory/definitions/` or `theory/questions/`) inherit its contract without separate registration.
+- Validate that every registered collection stays consistent across routing, navigation, and tooling.
+
+The resulting default is asymmetric: be reluctant to create new top-level collections, because they pay the full registration, navigation, and contract tax. Subdirectories within an existing collection are cheap when separated by role or metabolic rate.
 
 ---
 
 Relevant Notes:
 
-- [Canonical files may defer a shared schema while database authority remains a separate commitment](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md) — supplies the local canonical-file premise whose human navigation directories extend; it does not settle the substrate comparison
-- [collections and types](../reference/collections-and-types.md) — the path-valued type system that operates independently of arbitrary content subdirectories
-- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — routing decisions are part of the context loading problem
+- [Canonical files may defer a shared schema while database authority remains a separate commitment](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md) — grounds: supplies the local canonical-file premise whose human navigation directories extend; it does not settle the substrate comparison
+- [collections and types](../reference/collections-and-types.md) — see-also: the path-valued type system that operates independently of arbitrary content subdirectories
+- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: explains why growing an always-loaded routing table taxes every session
