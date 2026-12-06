@@ -1,20 +1,20 @@
 ---
-description: "Candidate common account of addressable theory and block-and-interface decomposition (first discussed under Simon's near-decomposability), with counterexamples and tests for deciding whether both concepts unify."
+description: "Candidate common account of addressable theory and block-and-interface decomposition, with counterexamples, revision-side distinctions, and tests for deciding whether both concepts unify."
 type: types/note.md
 ---
 
-# Addressability and near-decomposability
+# Addressability and block-and-interface decomposition
 
-**Status:** candidate (writing decision updated 2026-12-05). **Recorded:** 2026-11-03, operator discussion of prompt
+**Status:** candidate. **Recorded:** 2026-11-03, operator discussion of prompt
 semantics following the opacity coherence audit.
 
 **Terms and homes.** [Addressable theory](../../theory/definitions/addressable-theory.md)
 exposes assumptions, scope conditions and parts for individual inspection and
 revision. The local-inspection conjecture ([Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md))
-originally used Simon's `near-decomposability` as its local term, and now states
-its local condition explicitly as a block-and-interface decomposition whose
-pre-inspection dependencies route through named interfaces with accurate
-summaries (see [a borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](../../theory/a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md)).
+states its local structural condition as a **block-and-interface decomposition**
+whose pre-inspection dependencies route through named interfaces with accurate
+summaries, with plain decomposability as the empty-interface special case
+(see [a borrowed term's built-in hedge belongs in explicit claim conditions when its measure stays behind](../../theory/a-borrowed-terms-built-in-hedge-belongs-in-claim-conditions.md)).
 
 **Proposed unification.** Both may express one organization into meaningful
 parts with manageable interactions, used for different goals. Addressability
@@ -38,10 +38,12 @@ system. In words, the parents Pai interventionally shield Vi from interventions
 ([Bareinboim et al.](../../sources/on-pearls-hierarchy-foundations-causal-inference.ingest.md),
 verbatim) — and (3) **bounded downstream impact**, because even a modular
 replacement still propagates through downstream dependents and can break
-required invariants outside the edited unit. Conversely, a system may have a
-block-and-interface decomposition that an agent cannot access or does not know.
-Determine whether these are different grades or access conditions of one
-property, or differences that require separate concepts. Compare the same
+required invariants outside the edited unit. On the inspection side, a system
+may have a block-and-interface decomposition that an agent cannot access or
+does not know, and accurate local reading additionally requires pre-inspection
+dependency routing and verified interface summaries that addressability alone
+does not supply. Determine whether these are different grades or access
+conditions of one property, or differences that require separate concepts. Compare the same
 semantic level, consumer, question and tolerance; editable text and isolated
 parameter blocks are not interchangeable tests.
 
@@ -65,8 +67,10 @@ separately located parameter blocks.
 Treat the common account as a candidate, not an adopted synonym relation.
 
 **Resolution test.** Explain both useful local revision and useful local
-inspection through the proposed common organization. Check the account
-against a prompt's coarse semantic clauses, [explicit but coupled equations](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md),
+inspection through the proposed common organization, accounting for both
+pre-inspection interface summaries (inspection) and the editability /
+mechanism-modularity / bounded-downstream-impact separation (revision). Check
+the account against a prompt's coarse semantic clauses, [explicit but coupled equations](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md),
 and a decomposition unavailable to the inspecting agent. State what would
 change in the current definition of addressability if the common account were
 adopted, and which distinctions writers would still need. The existing
