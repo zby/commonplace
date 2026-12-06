@@ -56,7 +56,7 @@ Run only commands backed by the resolved scope (using `kb/<collection>` when `su
    ```
 4. **Run collection-specific mechanical probes** listed in `## Collection rules` for `<collection>`.
 
-Count total non-exempt files scanned (`files-scanned`).
+Count distinct non-exempt paths once (`files-scanned`). Apply the same path set to each probe; keep out-of-scope validator warnings separate.
 
 ### Stage 2 — Build a bounded shortlist
 
@@ -71,7 +71,7 @@ Shortlist a file when it has a Stage 1 defect/hint **or** its title, description
 5. **Rewrite or refresh:** useful claim paired with stale concrete references, weak framing, or a mismatch between title and contribution.
 6. **Automatic edit candidate:** unambiguous mechanical defect matching the strict gate in Stage 3.
 
-**Inspection cap:** Inspect at most **35 files in full** per run. If the shortlist exceeds 35, prioritize in this order:
+**Inspection cap:** Inspect at most **35 files in full** per run. When the inventory suggests overlapping siblings, reserve room within the cap to read at least one plausible pair together. State what could be combined and what would be lost, even if the answer is to keep both. If no pair is plausible, say so. Allocate remaining reads in this order:
 1. Validator failures and missing-frontmatter files
 2. Stale-reference probe hits
 3. Very short notes (`< 180` words) and obvious misplacement/cluster candidates
@@ -91,13 +91,13 @@ For each shortlisted file (up to the cap):
    ```bash
    rg -n '<filename-stem>\.md' kb/ -g '!kb/workflow-state/**' -g '!kb/reports/**' -g '!kb/work/**'
    ```
-   Confirm the resolved target and distinguish **note-to-note live dependents** (which import a term, claim, premise, or anchor) from `README.md`/tag-head listings and `kb/sources/` dated records. Record the live-dependent count and what dependents rely on; leave exhaustive per-reference rewrites to `kb/instructions/retire-artifact.md`.
+   Confirm the resolved target and distinguish **note-to-note live dependents** (which import a term, claim, premise, or anchor) from `README.md`/tag-head listings and `kb/sources/` dated records. Count distinct resolved referring paths, not occurrences. Call a path a verified dependent only if you inspected the referring passage and can name the imported premise or anchor. For a consequential disposition cite at least one such path and import if found; distinguish unchecked references from verified imports. For separator-only changes, comparing the unchanged target, anchor and label suffices. Leave exhaustive per-reference rewrites to `kb/instructions/retire-artifact.md`.
 4. **Verify successors before recommending Retire.** Open the proposed successor note and confirm its text actually states the claim. Record any unique claim or nuance that must be extracted first. For retired-feature claims, cite evidence that the feature is actually retired or unused.
 5. **Apply the automatic-edit gate.** Put an item in `## Automatic edits` **only if all four hold**:
    - the change is purely local and mechanical (no claim, scope, relation-label choice, or title/anchor change);
    - the exact existing line(s) and exact replacement line(s) are uniquely determined by a cited contract;
    - no live dependent's imported premise or anchor changes;
-   - `commonplace-validate` (or the relevant landing validator) verifies the result.
+   - the downstream editor can verify that the exact old span occurs once, only the specified replacement was made, and validation still passes. Give the check; do not apply or claim to have tested the replacement during triage.
    Route relation-label selection (such as unlabeled footer bullets), `title-as-claim` additions, and heading/prefix edits to judgment sections, never `## Automatic edits`.
 6. **Group shared contract issues by cause.** Emit one entry under `## Collection-level or contract issues` only when evidence identifies a shared contract or collection-rule mismatch across multiple notes (do not collapse unrelated note defects merely because they share a symptom).
 7. **Prefer precision over volume.** Do not invent minor style quibbles to populate sections.
@@ -146,7 +146,7 @@ If that path already exists, append `-2`, `-3`, etc.; never overwrite an earlier
 
 - Report exists at the Stage 4 path and did not overwrite a prior report.
 - `commonplace-validate <report-path>` passes with 0 failures.
-- `coverage` matches reality (`partial` whenever `## Pending (capped)` is non-empty).
+- Reconcile distinct scoped paths: shortlisted = inspected + pending; `coverage` describes the shortlist only. Account for each in-scope probe-hit path by finding, clearance or pending entry. Count a file with several findings once. Report a verification gap instead of claiming complete coverage if the counts do not reconcile.
 - Every item in `Retire`, `Relocate or rename`, `Consolidate clusters`, `Split`, and `Substantial rewrite or refresh` was read in full in Stage 3, with brief-guard and dependent checks performed.
 - `git status --short` output is identical to the Stage 0 baseline. If it differs, record the differing paths in `## Scan trace` and do **not** revert anything.
 

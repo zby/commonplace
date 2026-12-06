@@ -29,6 +29,8 @@ Every entry in a collection triage report is a **candidate** for a downstream pa
 
 ## Section contract
 
+Lead with the next decision or action and its reason (or say no action is supported). Give distinct file counts for inventory, shortlist, full inspection and pending. An empty disposition describes inspected candidates only. Put verbatim automatic edits after the dispositions.
+
 - **`## Automatic edits`** (always present): Verbatim mechanical replacements only. Every entry must give exact existing text (`Old`), exact replacement text (`New`), and the cited contract plus validation command. Wrap quoted `Old`/`New` text in inline backticks or unindented fenced blocks so quoted relative links do not trigger link-health warnings. Exclude any edit that changes a claim, scope, heading/anchor, trait, or relation label.
 - **Disposition sections** (omit if empty, or write `None`):
   - **`## Retire`** — path, reason (`subsumed`, `retired-feature`, `unanchored-stub`, or `out-of-scope`) with evidence, verified successor path (or `none`), unique residue to extract first, live-dependent summary (note-to-note imports vs. nav/tag vs. sources), and open prerequisites.
@@ -41,6 +43,8 @@ Every entry in a collection triage report is a **candidate** for a downstream pa
   - **`## Checked and cleared`** — brief-protected notes or recurring false positives worth suppressing in later runs (not every cleared hint).
 - **`## Pending (capped)`** (required when `coverage: partial`; omit when `complete`): Exact unread shortlisted paths in priority order for continuation.
 - **`## Scan trace`** (always present): Validator summary counts and failing/warning paths, probes run with hit counts, and working-tree status (`clean`, pre-existing dirty paths, or unexpected diff paths).
+
+The scan trace accounts for every in-scope probe-hit path by disposition, clearance or pending status; it may refer to a group already listed above. Name inspected paths compactly and record sibling comparisons, including a reason to keep distinct notes. Separate counts of distinct referring paths from imports verified in a named passage; do not infer a live-dependent count from search hits.
 
 When `dirty-tree: true`, include a notice under the H1 that downstream passes must recheck cited text against current files before acting.
 
@@ -63,12 +67,7 @@ files-scanned: <integer>
 
 > If `dirty-tree: true`, downstream passes must recheck cited text against current files before acting.
 
-## Automatic edits
-
-- **`<repo-root path>`** — `<edit kind>`
-  - Old: `<exact existing line or span>`
-  - New: `<exact replacement line or span>`
-  - Contract / check: `<rule cited and validation command>`
+<Next decision or action and why. Inventoried N; shortlisted S; inspected I; pending P.>
 
 ## Retire
 
@@ -131,8 +130,16 @@ files-scanned: <integer>
 
 - `<repo-root path>`
 
+## Automatic edits
+
+- **`<repo-root path>`** — `<edit kind>`
+  - Old: `<exact existing line or span>`
+  - New: `<exact replacement line or span>`
+  - Contract / check: `<rule cited and validation command>`
+
 ## Scan trace
 
+- Inspection and probe accounting: <paths or references to groups above; sibling comparison outcome>
 - Validator: `<commonplace-validate summary counts and failing/warning paths>`
 - Probes run: `<commands and hit counts>`
 - Tree status: `<clean | pre-existing dirty paths | unexpected diff paths>`
