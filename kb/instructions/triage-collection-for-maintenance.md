@@ -104,106 +104,13 @@ For each shortlisted file (up to the cap):
 
 ### Stage 4 — Write the triage report
 
+Read the [`collection-triage-report`](../types/collection-triage-report.md) type spec and follow its frontmatter, section contract, and template (`type: types/collection-triage-report.md`).
+
 Create parent directories if needed and write the report to a **new, non-existing** file:
 
 `kb/workflow-state/data/current/collection-triage/<collection>/<YYYY-MM-DD>-<short-sha>[-<subset-slug>][-<run-id>].md`
 
-If that path already exists, append `-2`, `-3`, etc.; never overwrite an earlier report. Use repo-root paths (`kb/...`). Do not add topic `tags:` or a `Relevant Notes:` footer (`kb/workflow-state/COLLECTION.md`). Omit empty sections or write `None`.
-
-```markdown
----
-description: "Maintenance triage report for <scope>"
-collection: <collection>
-scope: <resolved repo-root scope>
-date: "<YYYY-MM-DD>"
-commit: "<full 40-char git HEAD SHA>"
-dirty-tree: <true|false>
-coverage: <complete|partial>
-files-scanned: <integer>
----
-
-# Maintenance triage: <scope> (<YYYY-MM-DD>)
-
-> If `dirty-tree: true`, downstream passes must recheck cited text against current files before acting.
-
-## Automatic edits
-
-Verbatim mechanical replacements passing the Stage 3 automatic-edit gate.
-
-- **`<repo-root path>`** — `<edit kind>`
-  - Old: `<exact existing line or span>`
-  - New: `<exact replacement line or span>`
-  - Contract / check: `<rule cited and validation command>`
-
-## Retire
-
-- **`<repo-root path>`**
-  - Reason: <subsumed | retired-feature | unanchored-stub | out-of-scope> — <concrete evidence>
-  - Successor: `<repo-root path>` (verified at `<section/claim>`) | none
-  - Unique residue to extract first: <specific passage/claim, or `none verified`>
-  - Live dependents: `<N>` note-to-note (`<what they import>`), `<M>` nav/tag, `<K>` sources
-  - Open prerequisites: <unresolved extraction, archive, or redirect decision, or `none`>
-
-## Relocate or rename
-
-- **`<repo-root path>`** -> **`<exact destination path including filename>`**
-  - Reason: <placement rule failing at source and holding at destination>
-  - Live dependents: `<N>` note-to-note (`<key imports or anchors>`)
-  - Post-move follow-up (separate commit): <e.g., H1 update, destination `README.md` listing, or `none`>
-
-## Consolidate clusters
-
-- **`<cluster directory or exact member paths>`** (`<N>` files)
-  - Proposed target: `<existing verified path or proposed new path and kind>`
-  - Overlap: <shared proposition or checklist nature>
-  - Standalone exceptions to relocate out first: <paths or `none`>
-  - Preserve: <distinct passages, claims, or anchors relied on by dependents>
-
-## Split
-
-- **`<repo-root path>`** (`<words>` words)
-  - Bundled claims or roles: <2+ distinct claims/roles found in body>
-  - Proposed pieces: <title/scope per piece>
-  - Live dependents: `<N>` (note any section anchor links)
-
-## Substantial rewrite or refresh
-
-- **`<repo-root path>`**
-  - Defect kind: <stale-framing | missing-mechanism | claim-body-mismatch | unlabeled-footer-set>
-  - Evidence: <exact stale references or quoted passages>
-  - Preserve: <claims/terms imported by live dependents>
-  - Suggested route: `cp-skill-edit` (bounded refresh) | `cp-skill-revise` | `cp-skill-write-multistage`
-
-## Collection-level or contract issues
-
-- **<Short issue name>** (`<N>` affected files)
-  - Shared cause: <specific contract or collection-rule mismatch>
-  - Sample paths: <3–5 paths>
-  - Suggested action: <e.g., log in `kb/log.md` rather than batch-editing notes>
-
-## Needs operator judgment
-
-- **`<repo-root path>`**
-  - Options: `<Option A>` vs. `<Option B>`
-  - Evidence: <concise observations>
-  - Deciding question: <one concrete question>
-
-## Checked and cleared
-
-List only brief-protected notes or recurring false positives worth suppressing in later runs (not every cleared hint).
-
-- `<repo-root path>` — `<reason cleared>`
-
-## Pending (capped)
-
-Include only when `coverage: partial`. List exact unread shortlisted paths in priority order.
-
-## Scan trace
-
-- Validator: `<commonplace-validate summary counts and failing/warning paths>`
-- Probes run: `<commands and hit counts>`
-- Tree status: `<clean | pre-existing dirty paths | unexpected diff paths>`
-```
+If that path already exists, append `-2`, `-3`, etc.; never overwrite an earlier report.
 
 ## Collection rules
 
@@ -238,6 +145,7 @@ Include only when `coverage: partial`. List exact unread shortlisted paths in pr
 ## Verify
 
 - Report exists at the Stage 4 path and did not overwrite a prior report.
+- `commonplace-validate <report-path>` passes with 0 failures.
 - `coverage` matches reality (`partial` whenever `## Pending (capped)` is non-empty).
 - Every item in `Retire`, `Relocate or rename`, `Consolidate clusters`, `Split`, and `Substantial rewrite or refresh` was read in full in Stage 3, with brief-guard and dependent checks performed.
 - `git status --short` output is identical to the Stage 0 baseline. If it differs, record the differing paths in `## Scan trace` and do **not** revert anything.

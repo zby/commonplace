@@ -1,0 +1,74 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+required:
+  - frontmatter
+  - body
+  - headings
+properties:
+  frontmatter:
+    type: object
+    additionalProperties: false
+    required:
+      - type
+      - description
+      - collection
+      - scope
+      - date
+      - commit
+      - dirty-tree
+      - coverage
+      - files-scanned
+    properties:
+      type:
+        const: types/collection-triage-report.md
+      description:
+        type: string
+        minLength: 1
+        pattern: '\S'
+      collection:
+        type: string
+        minLength: 1
+        pattern: '^[a-z0-9-]+$'
+      scope:
+        type: string
+        minLength: 1
+        pattern: '^kb/[^\s\\]+$'
+      date:
+        type: string
+        format: date
+      commit:
+        type: string
+        pattern: '^[0-9a-f]{40}$'
+      dirty-tree:
+        type: boolean
+      coverage:
+        enum:
+          - complete
+          - partial
+      files-scanned:
+        type: integer
+        minimum: 0
+  body:
+    type: string
+    minLength: 1
+  headings:
+    type: array
+    allOf:
+      - contains:
+          pattern: '^# '
+      - contains:
+          const: '## Automatic edits'
+      - contains:
+          const: '## Scan trace'
+allOf:
+  - if:
+      properties:
+        frontmatter:
+          properties:
+            coverage:
+              const: partial
+    then:
+      properties:
+        headings:
+          contains:
+            const: '## Pending (capped)'
