@@ -278,7 +278,16 @@ without independently authenticating execution or establishing causal benefit.
 
 A contrast is necessary but not sufficient for causal identification:
 attribution is no finer than the treatment and comparison actually performed,
-and a component effect requires independent variation of that component.
+and a component effect requires independent variation of that component. One
+counter-branch shown reachable from supported inputs, or one observed violation
+inside the claim's stated conditions, refutes a universal claim; neither
+establishes `causally supported`.
+
+No finding is worded above its conclusion status or guarantee strength:
+`observed` instances do not make a universal or causal claim, and a `best
+effort` guarantee is not an `invariant`. Keep each guarantee's scope as
+evidenced. A source rule with an explicit override is stated as the rule
+together with that override, not as an `invariant` and not as a tendency.
 
 Source-native operation precedes a Commonplace interpretation. The fit and
 any partial or unresolved mapping are stated; ontology never replaces the
