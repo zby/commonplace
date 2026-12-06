@@ -9,7 +9,7 @@ Consult this table during vocabulary reviews and definition revisions. Pending c
 
 | Terms | Proposed common account |
 |---|---|
-| <a id="addressability-and-near-decomposability"></a>[Addressability and near-decomposability](./vocabulary-unifications/addressability-and-near-decomposability.md) | Organisation into meaningful parts with manageable interactions may support both targeted revision and local inspection. |
+| <a id="addressability-and-near-decomposability"></a>[Addressability and near-decomposability](./vocabulary-unifications/addressability-and-block-and-interface-decomposition.md) | Organisation into meaningful parts with manageable interactions may support both targeted revision and local inspection. |
 
 ## Maintenance
 
