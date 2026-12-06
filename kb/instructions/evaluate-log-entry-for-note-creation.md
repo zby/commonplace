@@ -160,11 +160,12 @@ Action:
 Before drafting, write a short note plan:
 
 - one-sentence claim
+- intended claim modality (universal, statistical with its refuter, or ideal-type with its adequacy record) and causal layer (observational, interventional, or counterfactual) — a single observational episode does not corroborate a universal or interventional claim
 - what existing note it most directly differs from
 - what mechanism it adds
 - what consequence or prediction it adds
 
-If you cannot fill in all four, stop and choose a smaller outcome.
+If you cannot fill in all five, stop and choose a smaller outcome.
 
 ## Red flags
 

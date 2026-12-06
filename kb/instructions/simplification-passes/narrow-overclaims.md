@@ -28,8 +28,13 @@ Apply these moves, each to the sentence that needs it:
   can decide something precisely, replace the claim with the instrument that
   produced the result in the artifact and a sentence saying what is not yet
   stated.
-- **Narrow, do not delete.** A weakened sentence keeps its place and its
-  link. The reader should still see the point and its limit.
+- **Narrow, do not delete or silently convert mode.** A weakened sentence keeps
+  its place and its link, so the reader still sees the point and its limit. Do
+  not weaken a universal claim into a vacuous tendency with no stated refuter,
+  drop an ideal-type adequacy record, or shift causal layer beyond the evidence.
+  When evidence points to a mode conversion (statistical or ideal-type) rather
+  than local narrowing, leave the claim unchanged and report the candidate mode
+  and its required guard (stated refuter or adequacy record) for the operator.
 
 A flagged sentence whose evidence supports it as written stays as written.
 The assessment's flag is a claim to check, not a finding to satisfy; report
@@ -42,6 +47,8 @@ that bounds it.
 
 ## Preserve
 
-The claims in the `must-keep` input and the write brief's Must keep. Narrow
-such a claim's wording only if the operator confirms; report the proposed
-narrowing instead of applying it.
+The claims in the `must-keep` input, the write brief's Must keep, and any
+declared claim modality (including stated statistical refuters and ideal-type
+adequacy records). Narrow such a claim's wording or convert its mode only if
+the operator confirms; report the proposed narrowing or mode conversion instead
+of applying it.

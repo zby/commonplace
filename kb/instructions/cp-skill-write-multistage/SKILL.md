@@ -311,8 +311,10 @@ contracts, source-only assessment records, and any explicitly bounded
 duplicate or premise search. Exclude the target, `original.md`, incumbent-aware
 comparisons, prior candidates, and reviews. The author records how every
 material reconstructed commitment is treated, including its basis, scope,
-qualifiers, dependencies, unsupported boundary, and destination. The author
-chooses the disposition format.
+intended claim modality and causal layer (for empirical claims, with any
+required statistical refuter or ideal-type adequacy record), qualifiers,
+dependencies, unsupported boundary, and destination. The author chooses the
+disposition format.
 
 After the parent verifies and freezes that source-first account, give the same
 author `original.md` and any named incumbent-aware assessment, or confirm new

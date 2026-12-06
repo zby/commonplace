@@ -50,8 +50,10 @@ An operation's own Steps section names any further role it reads, such as
 
 Run only the assigned operation. Choose edits within its bounds, not new passes,
 a different purpose or a wider scope. Do not add claims or remove evidence.
-Preserve qualifications, contrasts, examples and links unless the commission
-explicitly permits their change; account for permitted removals in the report.
+Preserve qualifications, contrasts, examples, links, explicit claim-modality
+markers (including any stated statistical refuter or ideal-type adequacy
+record), and causal-layer boundaries unless the commission explicitly permits
+their change; account for permitted removals in the report.
 Keep the title, type, brief declaration and H1. Only the built-in
 `repair-claim-title` operation may change the H1 and description, within its
 narrower bounds. Otherwise propose title changes only in the report. Keep

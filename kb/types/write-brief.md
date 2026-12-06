@@ -49,7 +49,7 @@ description: "Commission for <target>: <what it must do for its reader, in one s
 
 ## Must keep
 
-- <Passage, distinction, or qualification — and why, e.g. the artifact that relies on it.>
+- <Passage, distinction, or qualification — and why, e.g. the artifact that relies on it, or a declared modality or adequacy record that passes must not drop.>
 
 ## Must exclude
 
@@ -57,7 +57,7 @@ description: "Commission for <target>: <what it must do for its reader, in one s
 
 ## Reserved decisions
 
-- <Choices a later writer must not make without the user.>
+- <Choices a later writer must not make without the user, e.g. retitling or converting claim modality.>
 ```
 
 Omit a section that has nothing in it. A brief that ends up with only `## Intent` should not exist.

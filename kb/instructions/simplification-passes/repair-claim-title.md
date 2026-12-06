@@ -19,10 +19,13 @@ The session agent handles any file relocation after publication.
    clause. If it merely states a truism, state the non-obvious result the body
    supports. Do not choose a new thesis.
 2. Check the proposed title against the opening, evidence, examples and scope.
-   Preserve the claim's force: for example, do not turn a possibility into a
-   claim that something occurs routinely. Check that the description adds the
-   mechanism or scope without asserting more than the title and body support.
-   Keep the resulting filename slug within 70 characters. Do not move the file.
+   Preserve the claim's force, modality, and causal layer: for example, do not
+   turn a possibility into a claim that something occurs routinely, an
+   observational association into an interventional effect, or a statistical or
+   ideal-type claim into an unqualified universal. Check that the description
+   adds the mechanism or scope without asserting more than the title and body
+   support. Keep the resulting filename slug within 70 characters. Do not move
+   the file.
 3. If these checks pass, edit only the first H1 and, if needed, the description
    line. Leave notes marked `user-verified` or with a separate frontmatter title
    unchanged. If the body, brief or inbound use prevents a coherent title-only
