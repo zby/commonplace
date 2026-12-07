@@ -66,7 +66,7 @@ These artifacts are composition siblings. Before changing their trigger, inputs,
    - `merge` — an existing local artifact can carry the surviving contribution with a cheaper faithful path;
    - `retire` — direct sources and existing local artifacts replace every warranted use, leaving no independent contribution.
 
-   A mixed target may receive different region-level outcomes, but the final artifact action must preserve one coherent contribution or type-appropriate purpose. For a merge that changes another artifact, use the multistage workflow's user-decision gate. For retirement, read and follow [Retire an artifact](./retire-artifact.md), including its approval stop after the inbound inventory. Keep relocations pure when an outcome changes only the artifact's address.
+   A mixed target may receive different region-level outcomes, but the final artifact action must preserve one coherent contribution or type-appropriate purpose. For a merge that changes another artifact, use the multistage workflow's user-decision gate. For an authorized retirement, follow [Retire an artifact](./retire-artifact.md). Keep relocations pure when an outcome changes only the artifact's address.
 
 9. **Execute and verify.** Record the final disposition, evidence paths, search boundary, unresolved coverage, and inbound classifications in the workshop. Use the remaining multistage steps for an authorized rewrite, thin, or merge. Validate every changed artifact. A keep or cohort removal produces no target edit. After a changed artifact validates, suggest `cp-skill-connect` for broader graph discovery. Never report the result as proof that no prior art exists outside the recorded boundary.
 

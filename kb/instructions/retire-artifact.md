@@ -43,13 +43,13 @@ Two destinations. **Delete** is the default. **Archive** moves the file into a s
 
 4. **Verify nothing unique remains.** For every claim in the artifact, locate the sentence elsewhere that states it and read that sentence. Do not accept that a successor "covers" a claim without checking its text. If a claim has no home, return to step 2. If it has one that states it worse, fix the successor first.
 
-5. **Inventory inbound references, then stop for approval.**
+5. **Inventory inbound references.**
 
    ```bash
    rg -c '<artifact-slug>' -g '*.md' kb/
    ```
 
-   Present every reference with the disposition you propose for it and wait for approval before editing anything. Gitignored reports under `kb/workflow-state/data/current/connect/` are exempt — leave them.
+   Once retirement is authorized, apply the repairs in step 6 without a separate approval round. If a repair requires a substantive decision the retirement did not settle, ask about that reference before disposing of the target. Gitignored reports under `kb/workflow-state/data/current/connect/` are exempt — leave them.
 
 6. **Handle inbound references — this differs by destination.**
 
