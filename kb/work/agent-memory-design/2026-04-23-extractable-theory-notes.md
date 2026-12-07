@@ -342,7 +342,7 @@ Reason to hesitate:
 This is valuable, but it may overlap with existing maintenance and entropy notes:
 
 - [Maintenance capacity must match harmful-artifact inflow](../../theory/maintenance-capacity-must-match-harmful-artifact-inflow.md)
-- [Notes need quality scores to scale curation](../../theory/notes-need-quality-scores-to-scale-curation.md)
+- [Notes need quality scores to scale curation](../../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md)
 - [Ephemeral computation prevents accumulation](../../theory/rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md)
 
 It may be better as a revision to one of those notes or as a short companion only if the "retrieval cost versus maintenance cost" formulation becomes reusable.

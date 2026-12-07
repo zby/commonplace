@@ -20,7 +20,7 @@ A count would also erase a real difference in stakes even where decompositions d
 ## Open Questions
 
 - Whether a coarse, largely system-independent function list — search, evaluation, retention, from [the proposal-selection loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — can serve as a common ontology that most systems' finer decompositions refine, making cross-system and across-time comparison possible at that coarser grain even when finer function lists diverge.
-- Whether a rough, admittedly imprecise proxy — counting non-human-performed functions, weighted by both scope and the search/evaluation stakes asymmetry above — is worth adopting despite lacking a principled basis, the way composite proxy scores are tolerated elsewhere for KB curation ([notes need quality scores to scale curation](./notes-need-quality-scores-to-scale-curation.md)).
+- Whether a rough, admittedly imprecise proxy — counting non-human-performed functions, weighted by both scope and the search/evaluation stakes asymmetry above — is worth adopting despite lacking a principled basis, the way composite proxy scores are tolerated elsewhere for KB curation ([notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md)).
 
 ---
 

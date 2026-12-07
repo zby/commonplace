@@ -17,7 +17,7 @@ Making otherwise hidden execution paths, system state, failures, and quality dri
 ## Detection & Signals
 
 - [Quality signals for KB evaluation](../theory/quality-signals-for-kb-evaluation.md) — catalog of weak signals that can make hidden quality changes visible enough to drive maintenance or learning loops
-- [Notes need quality scores to scale curation](../theory/notes-need-quality-scores-to-scale-curation.md) — compresses many weak signals into ranked note quality so curation effort goes where it matters
+- [Notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — compresses many weak signals into ranked note quality so curation effort goes where it matters
 - [A note's outbound links are a cheap over-approximation of its dependencies](../theory/outbound-links-over-approximate-note-dependencies.md) — dependency-aware staleness detection turns silent drift into an explicit review queue
 - [Semantic review catches content errors that structural validation cannot](../theory/semantic-review-catches-content-errors-that-structural-validation.md) — adversarial reading supplies visibility into content failures that deterministic validation never surfaces
 

@@ -43,7 +43,7 @@ This is the [boiling cauldron](../theory/questions/what-gaps-remain-in-our-learn
 
 ## Architectural tensions
 
-**Depth vs. cost.** Each iteration means more LLM calls. `/connect` already uses depth modes (deep/standard/quick). Deep search compounds this — N results x connection passes x iteration rounds. Aggressive pruning heuristics are needed — the same candidate-explosion problem that [notes need quality scores to scale curation](../theory/notes-need-quality-scores-to-scale-curation.md) identifies for /connect, but amplified by web-scale result sets. The [quality signals](../theory/quality-signals-for-kb-evaluation.md) note has relevant metrics (centrality measures to identify which results are worth deeper investigation).
+**Depth vs. cost.** Each iteration means more LLM calls. `/connect` already uses depth modes (deep/standard/quick). Deep search compounds this — N results x connection passes x iteration rounds. Aggressive pruning heuristics are needed — the same candidate-explosion problem that [notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) identifies for /connect, but amplified by web-scale result sets. The [quality signals](../theory/quality-signals-for-kb-evaluation.md) note has relevant metrics (centrality measures to identify which results are worth deeper investigation).
 
 **Workshop lifecycle.** Where do intermediate artifacts live? This is quintessential [workshop layer](../theory/a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) material — high-churn, value-consuming-over-time, needing extraction bridges to become library material. Candidate: `kb/research/{session-id}/` with explicit human review before anything becomes permanent.
 
@@ -84,7 +84,7 @@ Relevant Notes:
 - [quality signals for KB evaluation](../theory/quality-signals-for-kb-evaluation.md) — centrality metrics for pruning search result graphs
 - [skills derive from methodology](../theory/skills-derive-from-methodology.md) — a deep search skill would be worked out from this methodology note
 - [oracle-strength spectrum](../theory/oracle-strength-spectrum.md) — stopping criteria for the iteration loop map to oracle types of varying strength
-- [notes need quality scores to scale curation](../theory/notes-need-quality-scores-to-scale-curation.md) — extends: deep search amplifies the candidate-explosion problem /connect faces at KB scale
+- [notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — extends: deep search amplifies the candidate-explosion problem /connect faces at KB scale
 - [two kinds of navigation](../theory/link-following-and-search-impose-different-metadata-requirements.md) — synthesizes: deep search creates a temporary corpus where both navigation modes operate — long-range search retrieves, then local link-following inter-connects
 - [scenario decomposition drives architecture](../theory/scenario-decomposition-drives-architecture.md) — enables: the MVP's five phases are a scenario decomposition whose context needs could be measured like other scenarios
 - [instructions are typed callables](../theory/instructions-are-typed-callables.md) — extends: deep search's compound type signature (query + context → research-report + source-reviews) chains multiple existing skill signatures

@@ -109,7 +109,7 @@ rg -ni '^#{1,6}[[:space:]]+.*open questions' kb/theory --glob '*.md' | sort
 - [theory/methodological-and-computational-closure-track-different-changes.md](../../theory/methodological-and-computational-closure-track-different-changes.md) — line 166: `## Open Questions`
 - [theory/minimum-viable-vocabulary-is-the-naming-set-that-most-reduces.md](../../theory/minimum-viable-vocabulary-is-the-naming-set-that-most-reduces.md) — line 24: `## Open Questions`
 - [theory/near-decomposability-may-make-local-inspection-affordable.md](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — line 74: `## Open Questions`
-- [theory/notes-need-quality-scores-to-scale-curation.md](../../theory/notes-need-quality-scores-to-scale-curation.md) — line 53: `## Open questions`
+- [theory/notes-need-quality-scores-to-scale-curation.md](../../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — line 53: `## Open questions`
 - [theory/open-domain-memory-retention-needs-a-declared-output-spec.md](../../theory/open-domain-memory-retention-needs-a-declared-output-spec.md) — line 33: `## Open Questions`
 - [theory/open-ended-improvement-allocates-search-before-evaluation.md](../../theory/open-ended-improvement-allocates-search-before-evaluation.md) — line 101: `## Open Questions`
 - [theory/open-ended-theory-learning-and-factory-learning-close-the-same.md](../../theory/open-ended-theory-learning-and-factory-learning-close-the-same.md) — line 192: `## Open Questions`

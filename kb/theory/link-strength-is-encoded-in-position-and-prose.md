@@ -67,7 +67,7 @@ The inferred approach is probably right for now — position (inline vs footer) 
 Relevant Notes:
 
 - [009-link-relationship-semantics](../reference/adr/009-link-relationship-semantics.md) — defines link semantics (relationship types, context phrases); this note adds the strength dimension the ADR doesn't address
-- [notes need quality scores to scale curation](./notes-need-quality-scores-to-scale-curation.md) — note scores should weight inbound links by strength; strong inbound links count more
+- [notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — note scores should weight inbound links by strength; strong inbound links count more
 - [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — link strength is a traversal heuristic: strong links are worth following, weak links are maybes
 - [quality signals for KB evaluation](./quality-signals-for-kb-evaluation.md) — strong-to-weak link ratio is a graph health signal
 - [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — claim titles make link strength legible: "since [claim-title]" is visibly a premise link
