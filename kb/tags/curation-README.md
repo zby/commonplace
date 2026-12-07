@@ -20,7 +20,7 @@ How the KB's indexes, tag heads, and body of notes stay usable as it grows: what
 
 - [Link strength follows position and prose](../theory/link-strength-is-encoded-in-position-and-prose.md) — weighted links support note ranking and graph-health signals
 - [Quality signals for KB evaluation](../theory/quality-signals-for-kb-evaluation.md) — graph-topology, content-proxy, and LLM-hybrid signals combined into a weak composite oracle
-- [Notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — recomputable scores rank candidates once connect retrieves too many
+- [Ranking link candidates under a fixed inspection budget](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — proposes comparing relevance with prior citations when choosing which candidates to read.
 - [A note's outbound links are a cheap over-approximation of its dependencies](../theory/outbound-links-over-approximate-note-dependencies.md) — existing links plus timestamps flag possibly stale notes without new annotation
 
 ## Growth and retirement

@@ -32,7 +32,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The source provides bounded empirical support for the inbound-link ranking hypothesis in [Notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md). Within ScaleMAS's fixed structured-message store and capped read interface, citation-weighted ranking improves BrowseComp-Plus performance over BM25 alone. That supports testing dependency reuse as an attention-allocation signal, not adopting citation count as a truth measure or validating the note's full composite score. The note's reserved exploration slice remains important: ScaleMAS does not test protection for low-degree material or sustained curation of a durable library.
+The source provides bounded empirical support for the inbound-link ranking hypothesis in [Ranking link candidates under a fixed inspection budget](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md). Within ScaleMAS's fixed structured-message store and capped read interface, citation-weighted ranking improves BrowseComp-Plus performance over BM25 alone. That supports testing dependency reuse as an attention-allocation signal, not adopting citation count as a truth measure or establishing a gain for KB link discovery. The note's reserved exploration slice remains important: ScaleMAS does not test protection for low-degree material or sustained curation of a durable library.
 
 ## Learning Claims (our opinion)
 
@@ -60,4 +60,4 @@ Failure tests cover injected errors and intermittent absence, not agents publish
 
 ## Recommended Next Action
 
-Design a bounded retrieval-ranking experiment for [Notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md), comparing relevance-only ranking with relevance plus dependency-reuse signals while holding the candidate pool and read budget fixed and reserving exploration for low-degree artifacts.
+Design a bounded retrieval-ranking experiment for [Ranking link candidates under a fixed inspection budget](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md), comparing relevance-only ranking with relevance plus dependency-reuse signals while holding the candidate pool and read budget fixed and reserving exploration for low-degree artifacts.

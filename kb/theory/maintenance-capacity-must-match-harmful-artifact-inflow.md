@@ -31,6 +31,6 @@ This shifts the operational question from “How many artifacts did agents gener
 
 Relevant Notes:
 
-- [Notes need quality scores to scale curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — extends: risk-weighted ranking is one way to spend bounded maintenance capacity on the most consequential candidates
+- [Ranking link candidates under a fixed inspection budget](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — see-also: a proposed comparison of two ways to spend a limited reading budget during link discovery.
 - [Stale self-description conceals its own staleness](./stale-self-description-conceals-its-own-staleness.md) — extends: time-driven reflexive drift can create harmful inflow even when artifact generation is low
 - [Where change candidates come from in Commonplace](../reference/case-studies/where-change-candidates-come-from-in-commonplace.md) — evidenced-by: the current system has several detection channels whose outputs still require capacity and prioritization

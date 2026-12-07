@@ -36,7 +36,7 @@ The connection report identified 9 genuine connections, with the strongest being
 
 3. **[flat-memory-predicts-specific-cross-contamination-failures](../theory/flat-memory-predicts-specific-cross-contamination-failures-that-are.md)** — extends with empirical evidence: the paper's finding that uncontrolled memory accumulation causes "false memory propagation" is direct evidence for predicted failure mode #1 (operational debris pollutes search).
 
-4. **[notes-need-quality-scores-to-scale-curation](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md)** — enables: the paper's relevance scoring formula (recency + frequency + semantic alignment) is a tested implementation of note quality scoring for curation at scale.
+4. **[Ranking link candidates under a fixed inspection budget](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md)** — enables: the paper's relevance scoring formula (recency + frequency + semantic alignment) was tested for memory retrieval. Its usefulness for ordering candidate links in a KB would need a separate comparison.
 
 5. **[context-efficiency-is-the-central-design-concern](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md)** and **[maintenance-capacity-must-match-harmful-artifact-inflow](../theory/maintenance-capacity-must-match-harmful-artifact-inflow.md)** — exemplifies both: the framework is a concrete technical response to context scarcity, and its continuous forgetting is a mechanism for reducing harmful retained-artifact inflow at conversational scale.
 
