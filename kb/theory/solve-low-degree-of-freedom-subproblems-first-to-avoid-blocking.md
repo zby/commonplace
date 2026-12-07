@@ -43,10 +43,10 @@ This rule orders choices by their remaining options to avoid blocking feasible d
 
 Relevant Notes:
 
-- [alexander-patterns-and-knowledge-system-design](./alexander-patterns-and-knowledge-system-design.md) — operationalization: extracts a concrete sequencing heuristic from the broader generative-process framing
+- [alexander-patterns-and-knowledge-system-design](./alexander-patterns-and-knowledge-system-design.md) — extends: the sequencing heuristic specifies which decision to fix first in Alexander’s incremental design process
 - [decomposition-heuristics-for-bounded-context-scheduling](./decomposition-heuristics-for-bounded-context-scheduling.md) — extends: applies the same ordering rule to agent decomposition strategy
 - [bounded-context-orchestration-model](./bounded-context-orchestration-model.md) — enables: symbolic state lets constrained choices be fixed before costly semantic calls
-- [legal-drafting-solves-the-same-problem-as-context-engineering](./legal-drafting-solves-the-same-problem-as-context-engineering.md) — example: hard constraints precede softer interpretive guidance
+- [legal-drafting-solves-the-same-problem-as-context-engineering](./legal-drafting-solves-the-same-problem-as-context-engineering.md) — contrasts: legal precedence determines which constraint wins a conflict, while sequencing by flexibility protects scarce design options
 - [Dynamic variable ordering in CSPs](../sources/bacchus-van-run-dynamic-variable-ordering-csps.ingest.md) — evidenced-by: MRV ordering in exact constraint search, with fail-first as a rival mechanism and named limits
 - [Chaff: engineering an efficient SAT solver](../sources/chaff-engineering-an-efficient-sat-solver.ingest.md) — evidenced-by: forced single-option assignments precede decisions; conflict activity ranks the rest when option counts cannot
 - [Ingest: General Morphological Analysis (Ritchey)](../sources/ritchey-general-morphological-analysis.ingest.md) — evidenced-by: qualifies the first open question with an established way to count remaining options for unquantifiable design choices, elicited pairwise consistency judgments queried by fixing driver values; it does not test the ordering rule, and pairwise-only counts over-approximate

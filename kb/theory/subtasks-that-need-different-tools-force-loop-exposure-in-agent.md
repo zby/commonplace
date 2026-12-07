@@ -25,6 +25,4 @@ So loop exposure — the property of [keeping the tool loop optional](./llm-fram
 
 Relevant Notes:
 
-- [stateful tools recover control by becoming hidden schedulers](./stateful-tools-recover-control-by-becoming-hidden-schedulers.md) — concession: grants the strongest stateful-tool escape hatch without treating it as a clean recovery
-- [semantic sub-goals that exceed one context window become scheduling problems](./semantic-sub-goals-that-exceed-one-context-window-become-scheduling.md) — complements: some sub-goals require fresh calls not only because tools change but because the sub-goal itself exceeds one context window
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: each child task is naturally a fresh bounded call with its own selected context and tools

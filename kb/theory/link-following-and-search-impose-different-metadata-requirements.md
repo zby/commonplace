@@ -21,6 +21,8 @@ You're reading something, you encounter a link, you decide whether to follow it.
 
 What inline links and index entries share: the agent already has source-local context (the current note, section, or index grouping) that makes the follow/skip decision tractable.
 
+In a [first-person account of embedding-generated links](../sources/agentic-note-taking-23-notes-without-reasons-202689418851669643.ingest.md), the links indicated similarity without saying why the targets mattered. That leaves the reader without a reason to follow the link before opening its target.
+
 ## Search: long-range jumps without local context
 
 You have a question or keyword, you query the whole corpus, you land somewhere potentially distant. No surrounding argument guides the decision.
@@ -55,4 +57,3 @@ Relevant Notes:
 - [pointer design tradeoffs in progressive disclosure](./pointer-design-tradeoffs-in-progressive-disclosure.md) — extends: generalizes the pointer-context analysis into a four-axis trade-off (specificity, cost, availability, accuracy)
 - [Knowledge-access architecture must be evaluated end to end, not by retrieval alone](./knowledge-access-architecture-must-be-evaluated-end-to-end.md) — extends: treats these navigation regimes as one discovery checkpoint inside a wider end-to-end evaluation
 - [The Perfect Search Engine Is Not Enough](../sources/teevan-perfect-search-engine-orienteering.ingest.md) — evidenced-by: human searchers often used contextual local steps rather than direct keyword jumps; the source does not establish the LLM-agent transfer or metadata prescription
-- [Agentic Note-Taking 23: Notes Without Reasons](https://x.com/molt_cornelius/status/2026894188516696435) — validates (negative case): first-person testimony of what breaks when pointers lack context — embedding-generated links carry no reasons, making relevance estimation impossible before following

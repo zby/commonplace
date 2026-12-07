@@ -55,6 +55,8 @@ Both transitions are affected by context scarcity. More context can help by maki
 
 ## Why It Matters
 
+[Silent disambiguation](./silent-disambiguation-is-the-semantic-analogue-of-tool-fallback.md) shows a related measurement problem. A plausible answer can hide an unreported interpretation choice, just as a well-formed answer can hide a failure to act on available knowledge.
+
 Evaluations that make the relevant knowledge explicit collapse these stages. They ask whether the model can answer a question, solve a task, or use information after its relevance has been named. That tests capability after activation. It does not test whether the system will activate the right knowledge unprompted.
 
 Evaluation should therefore keep at least four results separate: the artifact exists; the artifact reaches or is consulted by the consumer; the consumer's behavior changes in the intended direction; and the downstream task result improves. Each rung can hold while the next fails. Presence does not establish exposure, exposure does not establish uptake, and uptake does not establish benefit.
@@ -77,7 +79,6 @@ Relevant Notes:
 - [elicitation-requires-maintained-question-generation-systems](./elicitation-requires-maintained-question-generation-systems.md) — extends: strategies and systems for closing the activation gap described here
 - [Soft degradation can bind before the hard cap even when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — mechanism: soft degradation explains why adding more context can suppress activation through cue dilution and irrelevant-context interference
 - [process-structure-and-output-structure-are-independent-levers](./process-structure-and-output-structure-are-independent-levers.md) — enables: reflection and investigation prompts can improve context-to-action integration without changing output format
-- [silent-disambiguation-is-the-semantic-analogue-of-tool-fallback](./silent-disambiguation-is-the-semantic-analogue-of-tool-fallback.md) — see-also: both show how superficially successful output can hide a missing process signal; silent disambiguation does not establish an activation failure
 - [the-bug-that-shipped-2035319413474206122](https://x.com/KatanaLarp/status/2035319413474206122) — evidenced-by: deployment-failure insights retrievable on probe but often absent in undirected review
 - [The Second Brain Trap ingest](../sources/the-second-brain-trap-2041486539067154753.ingest.md) — evidenced-by: a first-person note-taking failure report that frames the problem as stored knowledge failing to activate in working context
 - [Agents Explore but Agents Ignore ingest](../sources/agents-explore-but-agents-ignore-llms-lack-environmental.ingest.md) — evidenced-by: solution injection separates commands that surface an explicitly labelled complete solution into live context from subsequent commands that interact with it; AppWorld reports discovery@1 above 90% and interaction@1 never above 6.3% across tested models

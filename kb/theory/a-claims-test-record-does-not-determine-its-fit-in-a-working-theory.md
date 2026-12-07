@@ -17,7 +17,7 @@ Truth and the test record correspond to Popper's truth and corroboration. Fit is
 
 ## A test record is not truth
 
-A claim that has survived every test so far is still a conjecture, and it may be false. A valid derivation is an exception only in part: it settles a formal claim relative to its premises, and the premises remain conjectures. Popper states the difference directly: truth is timeless, while a claim is corroborated only with respect to the statements accepted up to a particular time, so every appraisal of corroboration carries a date ([*Logic of Scientific Discovery*, §84](../sources/popper-logic-of-scientific-discovery.ingest.md)). A good test record is nonetheless the best available reason to rely on a claim.
+Under the KB’s [fallibilist stance](../reference/epistemic-stance.md), a claim that has survived every test so far is still a conjecture, and it may be false. A valid derivation is an exception only in part: it settles a formal claim relative to its premises, and the premises remain conjectures. Popper states the difference directly: truth is timeless, while a claim is corroborated only with respect to the statements accepted up to a particular time, so every appraisal of corroboration carries a date ([*Logic of Scientific Discovery*, §84](../sources/popper-logic-of-scientific-discovery.ingest.md)). A good test record is nonetheless the best available reason to rely on a claim.
 
 ## A good test record does not make a claim fit
 
@@ -56,4 +56,3 @@ Relevant Notes:
 
 - [System use provides evidence of theory fit and causal usefulness, not an independent test](./system-use-provides-evidence-of-theory-fit-not-an-independent-test.md) — extends: applies the limit on fit as a test to evidence from operating a live system
 - [System use is an initial selection environment when theory fit lacks a fixed oracle](./system-use-selects-theory-fit-without-a-fixed-oracle.md) — extends: develops how a live system can expose theory fit when no complete fixed oracle decides it
-- [Epistemic stance](../reference/epistemic-stance.md) — grounds: the fallibilism under which a test record is a dated report and never a proof

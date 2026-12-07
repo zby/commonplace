@@ -19,11 +19,15 @@ The [observed trace](./tag-readme-trace-observed-causal-connection.md) discharge
 
 ## What the mapping settles, and what it does not
 
+This mapping supplies the improvement dynamics and actor allocation for the [classification of Commonplace as a reflective self-improving system](./commonplace-as-a-reflective-system.md).
+
 Naming the objective is the step the reflective reading never had to take, and it is what makes the loop improvement-*directed* rather than merely change-directed. A change loop with no objective can only report that something moved; this one can report that a specific bar — do not mislead a thorough reader — is being held, and can fail against it.
 
 The honesty check lives here too: the validator passing means the marks are consistent, not that the type split actually made the KB better. Evaluating the *objective* is mechanical; evaluating whether the objective was worth adopting is not, and that judgment stays the maintainer's. The pass is a result; the improvement is still a claim.
 
 ## The allocation the mapping exposes
+
+The agent’s role in Search is one example of [how Commonplace develops change candidates](../../reference/case-studies/where-change-candidates-come-from-in-commonplace.md).
 
 Search and evaluation are joint: the maintainer chooses the target and judges the design's shape, while the agent formulates the candidate and the validator checks the codified objective. Retention becomes computational after human adoption. The whole pathway is reflective because the accepted change is mediated through operative self-representation, but that does not determine actor allocation. Human gates remain where no adequate automatic check reaches, [since warranted autonomy is bounded by oracle domain](../warranted-autonomy-is-bounded-by-oracle-domain.md).
 
@@ -31,9 +35,6 @@ Search and evaluation are joint: the maintainer chooses the target and judges th
 
 Relevant Notes:
 
-- [Commonplace as a reflective self-improving system](./commonplace-as-a-reflective-system.md) — part-of: the classification and allocation profile this reading supports
-- [The tag-readme change as an observed causal-connection trace](./tag-readme-trace-observed-causal-connection.md) — part-of: the trace this reading interprets
-- [Where change candidates come from in Commonplace](../../reference/case-studies/where-change-candidates-come-from-in-commonplace.md) — part-of: surveys the wider set of candidate-forming mechanisms the agent's role in Search is one instance of
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — grounds: why actor allocation is reported separately from the pathway's reflectivity
 - [Self-improving system](../definitions/self-improving-system.md) — defined-in: the definition this trace is read against
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: the search/evaluation/retention grid used here

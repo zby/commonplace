@@ -19,7 +19,7 @@ The analogy is limited. LLM contexts do not provide Lisp's structural syntax or 
 
 ## Low-friction extension
 
-The shared medium removes a translation and registration boundary. Because an LLM can interpret new free-form instructions, a system can [absorb a requirement in a prompt without changing its schema](./ad-hoc-prompts-extend-the-system-without-schema-changes.md). A Markdown rule can remain readable documentation while also becoming a behavioral specification when an authorized caller loads it.
+The shared medium removes a translation and registration boundary. Because an LLM can interpret new free-form instructions, a system can [absorb a requirement in a prompt without changing its schema](./ad-hoc-prompts-extend-the-system-without-schema-changes.md). A Markdown rule can remain readable documentation while also becoming a behavioral specification when an authorized caller loads it. A [unified callable interface](./a-unified-interface-lets-programmers-choose-prompts-or-code.md) can expose such a prompt-backed operation alongside code functions.
 
 The benefit is narrower than "natural language is enough." Natural-language competence and permissive orchestration are also required, and a system can accept new natural-language tasks while still keeping instructions and payloads in separate fields. The specific benefit here is lower local extension cost: the same artifact can move between documentation and behavior without format conversion. That does not guarantee validation, reliability, reuse, or broad expressiveness.
 
@@ -33,6 +33,8 @@ Role markers remain evidence the model interprets unless architecture makes thei
 
 **Discoverability.** When behavioral specifications live in ordinary prose files, the operative system is distributed across artifacts that also look like documentation. Without routing, indexing, or registration, it becomes hard to tell which text actually changes behavior.
 
+The distinction between the requirement, governing reference, and execution determines how [typing, testing, and code extraction](./programming-practices-for-prompts-need-question-specific-evidence.md) apply.
+
 [Constraining](./methodology-enforcement-is-constraining.md)—narrowing the range of valid interpretations—is the architectural response. Moving recurring requirements from instructions toward schemas and scripts gives interpreters whose language defines scope, such as a parser or runtime, the authority and scope rules that the natural-language medium itself does not enforce.
 
 ---
@@ -42,7 +44,5 @@ Relevant Notes:
 - [Ad hoc prompts extend the system without schema changes](./ad-hoc-prompts-extend-the-system-without-schema-changes.md) — exemplifies: shared representation lowers the cost of turning a natural-language artifact into behavior
 - [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — exemplifies: one attention process provides no binding boundary against scope contamination
 - [Prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: learned interpretation makes both natural-language extension and role confusion possible
-- [Code and prompts can share a unified interface so programmers choose between them as systems evolve](./a-unified-interface-lets-programmers-choose-prompts-or-code.md) — applies: one interface can resolve names to prompt-backed agents or code functions
-- [Programming practices apply to prompting](./programming-practices-for-prompts-need-question-specific-evidence.md) — context: typing, testing and code extraction answer distinct questions about requirements and execution
 - [Methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — grounds: moving from instruction to script imposes interpreter-enforced boundaries
 - [Context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: instructions and content compete within the same bounded context

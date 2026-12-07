@@ -67,8 +67,4 @@ Relevant Notes:
 
 - [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — grounds: the verifiability principle that shapes what types can be
 - [collections and types](../reference/collections-and-types.md) — see-also: the current path-valued type model and examples
-- [directory-scoped-types-are-cheaper-than-global-types](./directory-scoped-types-are-cheaper-than-global-types.md) — the economic argument for thin global types and local extension
-- [Artifact classification separates content kind, lineage, and authority](./artifact-classification-separates-content-kind-lineage-and-authority.md) — explains the region- and path-level questions that collection and type contracts do not answer
-- [human-writing-structures-transfer-to-llms-because-failure-modes-overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — develops: the failure-mode transfer argument for output quality
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: limits what prompt-performance evidence establishes about the mechanism behind output quality
-- [structured-output-is-easier-for-humans-to-review](./structured-output-is-easier-for-humans-to-review.md) — develops: the readability argument for output quality

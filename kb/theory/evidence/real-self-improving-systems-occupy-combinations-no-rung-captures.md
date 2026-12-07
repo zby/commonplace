@@ -9,7 +9,7 @@ tags: [self-improving-systems, learning-theory]
 
 The argument that improvement-pathway properties do not entail one another is made where each property is defined. This note supplies the other half: the combinations are not merely permitted by the ontology, they are the ones actually occupied by the systems it has to place. No canonical ordering follows from the profile alone — a scale over these thirteen would have to rank a proof-governed rewriter against a randomized relay bank against a repository of human-reviewed natural-language, and any total order it produced would have to import priorities the descriptive fields do not contain. A declared objective can supply those priorities; the profile cannot. Even then the supply is indirect, [since an objective stated over outcomes ranks no architecture without a claim connecting structure to outcome](../a-proximate-target-is-checked-for-achievement-not-for-warrant.md).
 
-Every row is a reading under a declared boundary. Change the boundary and the reading changes — most visibly for Commonplace, which is a member at all only under a frame that includes its maintainers, [since attributions are elliptical until their parameters are named](../self-improvement-is-relative-to-a-declared-objective.md).
+The placements use selected fields from the [four-part pathway profile](../../tags/self-improving-systems-README.md). Every row is a reading under a declared boundary. Change the boundary and the reading changes — most visibly for Commonplace, which is a member at all only under a frame that includes its maintainers, [since attributions are elliptical until their parameters are named](../self-improvement-is-relative-to-a-declared-objective.md).
 
 ## The placements
 
@@ -67,13 +67,11 @@ Accumulated Behavioral Rules turns on one person at capture time: "The engineer 
 
 Relevant Notes:
 
-- [Self-improving systems](../../tags/self-improving-systems-README.md) — see-also: the curated head listing the four dimensions these placements are read against
 - [Self-improvement is relative to a declared objective](../self-improvement-is-relative-to-a-declared-objective.md) — grounds: why each row names its frame, and why no ordering follows from the profile alone
 - [Accumulation counts dependence through the retained result, not through the evidence it caused](../accumulation-counts-dependence-through-the-retained-result.md) — grounds: the cumulativity column's criterion
 - [Reflection buys addressability](../reflection-buys-addressability.md) — grounds: what the reflective column is worth, and what parametric accumulation does without it
 - [Warranted autonomy is bounded by oracle domain](../warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: the evidential-limit column for the proposal-selection rows, why computational allocation does not fill it, and the scope that keeps it off the direct ones
 - [Measuring autonomy well enough to see it improve is an open problem](../measuring-autonomy-well-enough-to-see-it-improve-is-an-open-problem.md) — extends: why these rows still cannot be ordered even after the profile is fixed
-- [Ashby, Design for a Brain — ultrastability](../../sources/ashby-design-for-a-brain-ultrastability.md) — evidenced-by: the operative, non-cumulative, non-reflective floor
 - [Self-Improving Algorithms](https://page.mi.fu-berlin.de/mulzer/pubs/selfimpSICOMP.pdf) — evidenced-by: cumulative retention with no representation and no gate
 - [DreamCoder](../../sources/dreamcoder-wake-sleep-bayesian-program-learning.ingest.md) — evidenced-by: iterative growth of a symbolic library, with coverage split across that library and an opaque network; the capture states no acceptance criterion
 - [Knowledge-Centric Self-Improvement](../../sources/knowledge-centric-self-improvement-2607.19592.ingest.md) — evidenced-by: addressability operations exercised computationally, with warrant split by question

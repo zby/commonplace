@@ -20,6 +20,6 @@ The appropriate comparison therefore varies both representation and consumption 
 Relevant Notes:
 
 - [Programming as Theory Building](../sources/programming-as-theory-building.ingest.md) — abstracted-from: supplies the compiler case, the package given to the successor group, and Naur's interpretation of its failure
-- [Naur binds program theory to humans by equating machine execution with formulated criteria](./naur-equates-machine-execution-with-formulated-criteria.md) — parallels: the human-only inference and the transfer evidence are both bounded by the computational and documentary technology being considered
-- [Holding a program theory means sustaining coherent search under delayed feedback](./program-theory-sustains-search-under-delayed-feedback.md) — supplies: the longitudinal bearer test that newer transfer machinery must pass
-- [Design rationale must preserve decision premises its interpreter cannot regenerate](./design-rationale-must-preserve-unregenerable-decision-premises.md) — sharpens: what a rationale package must add beyond implementation and generic competence
+- [Naur binds program theory to humans by equating machine execution with formulated criteria](./naur-equates-machine-execution-with-formulated-criteria.md) — contrasts: the companion argument analyzes the technology assumptions in Naur’s human-only inference; this note examines what his concrete transfer episode tested
+- [Holding a program theory means sustaining coherent search under delayed feedback](./program-theory-sustains-search-under-delayed-feedback.md) — enables: supplies a longitudinal test for whether the recipient can sustain coherent work under delayed feedback
+- [Design rationale must preserve decision premises its interpreter cannot regenerate](./design-rationale-must-preserve-unregenerable-decision-premises.md) — enables: identifies decision premises a rationale package has to supply when its recipient cannot recover them

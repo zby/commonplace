@@ -21,7 +21,7 @@ A conversation cannot erase what a recipient has already heard, but correction i
 
 **Conversation is cheaper for the caller.** The caller just passes the answer string. The sub-agent continues with its existing context, including whatever useful work it did before asking the question. This preserves the execution trace in-band.
 
-**Prompt refinement is cleaner for the callee.** Each invocation gets a fresh [lexically scoped frame](./llm-context-is-composed-without-scoping.md) without the accumulated debris of the initial misframing, the question, and the correction. The refined prompt is a compressed handoff artifact: it preserves what mattered from the exchange without carrying the whole trace forward.
+**Prompt refinement is cleaner for the callee.** Each invocation gets a fresh [lexically scoped frame](./llm-context-is-composed-without-scoping.md) without the accumulated debris of the initial misframing, the question, and the correction. The refined prompt preserves what mattered from the exchange without carrying the whole trace forward. It uses the caller’s available knowledge to assemble a [task-specific view](./theory-and-methodology-form-a-two-layer-execution-system.md) for the next invocation.
 
 **Prompt refinement is more work for the caller.** The caller must: parse the sub-agent's question, formulate the answer, integrate it into a revised self-contained prompt, and re-dispatch. This is genuine coordination work that conversation avoids.
 
@@ -55,10 +55,7 @@ But voooooogel's forking pattern adds a twist. The pattern is: spawn one sub-age
 Relevant Notes:
 
 - [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — grounds: sub-agents as lexically scoped frames is what makes prompt refinement produce cleaner context than conversation
-- [session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — context: conversation, refinement, and forking are three different answers to whether execution history itself should be the unit later calls inherit
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the scheduler already holds the coordination state that prompt refinement requires
 - [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: conversation adds volume (misframing and correction transcript) to the scarce context resource
-- [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — complicates: when the caller is also an LLM, the "push complexity to the scheduler" argument weakens
-- [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — foundation: prompt refinement works out a focused handoff from the caller's knowledge and the sub-agent's task
-- [evolving understanding needs holistic rewriting](./evolving-understanding-needs-holistic-rewrite-not-composition.md) — parallel: an evolving narrative likewise needs to be rewritten as a whole rather than extended by composition
+- [evolving understanding needs holistic rewriting](./evolving-understanding-needs-holistic-rewrite-not-composition.md) — contrasts: applies revision of a whole retained account to a narrative, whereas prompt refinement applies it to a handoff
 - [The preference for self-correction in the organization of repair in conversation](../sources/schegloff-jefferson-sacks-self-correction-repair.ingest.md) — evidenced-by: qualifies the append-only analogy with ordered repair-initiation opportunities beginning in the trouble-source turn; it is a human-interaction comparison, not evidence about agent restart costs

@@ -11,7 +11,9 @@ A rule-based selector can load context for a specific case only when a rule-read
 
 When no rule-ready signal is available yet, the system has three moves instead: wait for or ask for one, [load a bounded superset](./always-loaded-context-mechanisms-in-agent-harnesses.md) so the case is present without being singled out, or infer relevance from the current task and candidate content — lexically or semantically. Inference can produce a targeted result without a predeclared route, but not without selection input: it derives a relevance relation from content instead of matching a distinction already encoded for the rule.
 
-Push and pull do not change this. Pull supplies selection input directly through a query, path, or tool call. A path may itself be rule-ready; a natural-language query may instead supply content from which relevance is inferred. Push must obtain equivalent input upstream through a task identifier, current object, workflow mode, event payload, or input to a relevance classifier. A coarse trigger such as session start or a bare `Write` event can deliver generic context, but by itself cannot choose among multiple live candidates. Push names a delivery direction, not a way of knowing what to deliver.
+Push and pull do not change this. Pull supplies selection input directly through a query, path, or tool call. A path may itself be rule-ready; a natural-language query may instead supply content from which relevance is inferred. Push must obtain equivalent input upstream through a task identifier, current object, workflow mode, event payload, or input to a relevance classifier. A coarse trigger such as session start or a bare `Write` event can deliver generic context, but by itself cannot choose among multiple live candidates. Push names a delivery direction, not a way of knowing what to deliver. In the [release checklist example](./whether-to-supply-a-reference-up-front-depends-on-the-task.md), opening the checklist identifies the document while leaving the selector unable to distinguish a release decision from a spelling correction.
+
+The [pre-action activation requirement](../notes/checklist-for-agentic-memory-systems.md#activate-behavior-changing-memory) applies this distinction to retained guidance: a typed signal can trigger known cases, while inferred relevance needs task content.
 
 The practical consequence inverts where the difficulty seems to lie. Storing a memory and injecting it are the easy parts; **the hard part is the selector — deciding which sessions are the relevant ones** — and that is exactly what needs the selection input. Having stored the `curl` lesson tells the system nothing about which sessions are about to run `curl`.
 
@@ -21,7 +23,6 @@ The bound is on selection, not presence: a bounded superset can hold the right i
 
 - [knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — grounds: the activation gap this sharpens into a constraint on rule-based selection
 
-- [whether to supply a reference up front depends on the task](./whether-to-supply-a-reference-up-front-depends-on-the-task.md) — example: opening a checklist identifies the document but does not distinguish a release decision from a spelling correction.
 
 - [codification](./definitions/codification.md) — defined-in: rule-based selection is the codified regime whose reach this bounds
 
@@ -29,6 +30,5 @@ The bound is on selection, not presence: a bounded superset can hold the right i
 
 - [agentic memory systems comparative review](../agent-memory-systems/agentic-memory-systems-comparative-review.md) — evidenced-by: the cross-system push/pull split this mechanism explains
 
-- [Activate Behavior-Changing Memory Before The Mistake](../notes/checklist-for-agentic-memory-systems.md#activate-behavior-changing-memory) — extends: applies the bound to pre-action activation and separates typed from inferred cues
 
 - [Promotion selects for unreliable activation, and the regress ends only at an external trigger](./promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md) — extends: absent a rule-ready signal, develops the delivery fork — always-loaded slot or classifier as one recognition judgment relocated, not removed

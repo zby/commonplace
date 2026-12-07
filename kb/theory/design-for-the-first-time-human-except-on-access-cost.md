@@ -59,7 +59,7 @@ declared conversion.
 Access cost is not the only boundary of the newcomer-human heuristic. Loaded
 text can act as instruction for an agent because [instructions and content
 share one token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md).
-An agent may also resolve an underspecified instruction where a maintainer would
+An agent may also [resolve an underspecified instruction](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) where a maintainer would
 ask for clarification. This note isolates access paths because they admit the
 structural response above, not because they are the only or most frequent
 difference.
@@ -72,5 +72,3 @@ Relevant Notes:
 - [Under sub-agent decomposition, feasibility is the heaviest fork's net load](./feasibility-is-the-heaviest-forks-net-load.md) — mechanism: a scoped query reduces the material loaded by the fork whose net load determines feasibility
 - [Human-LLM differences are load-bearing for knowledge system design](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md) — extends: sharpens one row of the broader comparison into an access-path boundary and a per-consumer materialization response
 - [Agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — mechanism: a pointer or query can select a target before the whole artifact enters context
-- [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — bounds: access is one difference; loaded text also lacks a program/data boundary in the model's token medium
-- [Prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — bounds: access is one difference; an agent may also choose an interpretation and proceed under ambiguity

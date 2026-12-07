@@ -51,6 +51,8 @@ Both directions are therefore on record: a change in the system forced a revisio
 
 One calibration retellings have needed: the split did not separate the two jobs at the artifact level. A README that declares `complete: true` still both introduces the tag and enumerates its members. What the change relocated is the *verification* of the completeness claim — out of the editing agent's unaided care and into a declared mark the validator falsifies. Read as an improvement episode, this is a revision of verification machinery, not a repair of the system's decomposition.
 
+The [improvement-loop reading](./tag-readme-trace-as-self-improving-loop.md) uses these same events to identify which actors proposed, evaluated, and adopted the change.
+
 ## Verified timeline
 
 Reconstructed from git history (verified 2026-07-30), recorded here because retellings of this episode have drifted on exactly these points.
@@ -73,7 +75,6 @@ Two negatives the timeline pins down. First, no size or completeness validator e
 Relevant Notes:
 
 - [Commonplace as a reflective self-improving system](./commonplace-as-a-reflective-system.md) — extends: classifies the system and actor allocation this trace supports
-- [The tag-readme trace read as a self-improving loop](./tag-readme-trace-as-self-improving-loop.md) — see-also: the same trace read as an improvement loop
 - [Where change candidates come from in Commonplace](../../reference/case-studies/where-change-candidates-come-from-in-commonplace.md) — see-also: surveys the wider set of candidate-forming mechanisms the agent's drafting work here is one instance of
 - [Reflective system](../definitions/reflective-system.md) — defined-in: the causal-connection obligation this trace instantiates
 - [Behavioral authority](../definitions/behavioral-authority.md) — defined-in: names each consumer, channel, and force in the trace

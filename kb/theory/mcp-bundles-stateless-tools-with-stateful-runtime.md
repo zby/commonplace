@@ -28,6 +28,8 @@ State genuinely earns its keep in some cases. The strongest is **authorisation**
 
 ## The economic argument
 
+[Context efficiency](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) adds a separate cost question when a tool layer changes what reaches the model. The runtime overhead discussed here can arise even when both integration paths give the model the same context.
+
 The useful storage analogy is narrower. [Schema timing and database authority are separate commitments](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md), and [choosing files or a database requires a concrete workload comparison](./many-to-many-edge-state-is-where-files-yield-to-a-database.md). At the tool layer, the corresponding question is whether a call needs persistent runtime capabilities. Most operations described above are independent calls, so the comparison is direct invocation versus server-mediated invocation, with stateful infrastructure justified by requirements the tool actually uses.
 
 The economic alternative: stateless tool invocation as the default, where the tool is a function call with no server process. State only where the tool genuinely requires it. This is what Claude Code's native tools already are — Read, Write, Grep, Bash are direct function calls with no intermediate server, no session, no lifecycle.
@@ -39,4 +41,3 @@ The pattern generalises: when an architecture bundles a simple common case with 
 Relevant Notes:
 
 - [canonical files may defer a shared schema while database authority remains a separate commitment](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md) — grounds: separates schema timing from database authority; this note imports only the requirement-driven comparison for tool-runtime state
-- [context efficiency is the central design concern](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — unnecessary intermediate layers add latency and failure modes without improving the agent's context

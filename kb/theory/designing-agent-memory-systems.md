@@ -108,6 +108,4 @@ Finally, learned memory-management policy is attractive but oracle-dependent. Wh
 Relevant Notes:
 
 - [Context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: the context-scarcity pressure behind selective loading and framing
-- [Checklist for Agentic Memory Systems](../notes/checklist-for-agentic-memory-systems.md) - operational checklist expanding the 11 derived requirements into failure modes, examples, and audit questions
-- [Adaptation taxonomies by optimization locus omit artifact governance](./adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md) - compares this requirements map with an external agentic-adaptation taxonomy
 - [Trace-learning techniques in related systems](../agent-memory-systems/trace-learning-techniques-in-related-systems.md) — see-also: surveys systems that mine traces into preferences, tips, rules, skills, playbooks, and policy updates

@@ -47,8 +47,8 @@ prose](./link-strength-is-encoded-in-position-and-prose.md).
 contextual link phrases, generated summaries, and full bodies can form a cost
 gradient. A reader first inspects a cheaper pointer and loads a more expensive
 view only when needed. The gradient is useful only when each pointer supports a
-sound next-read decision; [pointer types trade off specificity, cost,
-availability, and accuracy](./pointer-design-tradeoffs-in-progressive-disclosure.md).
+sound [decision to follow or skip it](./agents-navigate-by-deciding-what-to-read-next.md).
+[Pointer types trade off specificity, cost, availability, and accuracy](./pointer-design-tradeoffs-in-progressive-disclosure.md).
 
 ## The evaluative criterion
 
@@ -107,9 +107,7 @@ Relevant Notes:
 
 - [Title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — enables: titles expose assertions as a lower-cost view before a reader loads their full support
 - [Link-following and search impose different metadata requirements](./link-following-and-search-impose-different-metadata-requirements.md) — enables: supplies the two entry routes whose views can differ in scope and context
-- [Agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — operationalized-by: each transition depends on a follow-or-skip decision at the current pointer
 - [Link strength is encoded in position and prose](./link-strength-is-encoded-in-position-and-prose.md) — enables: contextual articulation preserves why a target matters across a transition
 - [Pointer design tradeoffs in progressive disclosure](./pointer-design-tradeoffs-in-progressive-disclosure.md) — grounds: supplies the pointer tiers and trade-offs that can form intermediate views
-- [Recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — bounds: movement can assemble candidate views but does not perform recognition
 - [Addressability grain sets a matched selective-read floor](./addressability-grain-sets-a-matched-selective-read-floor.md) — contrasts: grain prices the smallest retrievable matched unit, while resolution-switching evaluates transitions among views
 - [Knowledge-access architecture must be evaluated end to end, not by retrieval alone](./knowledge-access-architecture-must-be-evaluated-end-to-end.md) — extends: places resolution-switching inside a wider task-relative evaluation

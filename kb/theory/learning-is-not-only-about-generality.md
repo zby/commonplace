@@ -28,11 +28,15 @@ Fact accumulation is real and valuable — [AgeMem's](./memory-management-policy
 
 [Argyris's single- and double-loop distinction (snapshot required)](../sources/argyris-organizational-learning-and-mis-1977.ingest.md) separates error correction that leaves underlying objectives and policies unquestioned from inquiry that questions governing values. This note interprets that distinction as rough regions on the generality axis: single-loop changes tend to be narrower because they retain the governing commitments, while double-loop changes can be wider because those commitments enter the update space.
 
+A [task-facing methodology](./theory-and-methodology-form-a-two-layer-execution-system.md) can increase capacity by making an existing argument usable within the executor’s context budget.
+
 ## The compound — reliability, speed, cost
 
-Capacity has a second cluster of dimensions that tend to move together: **reliability** (how consistently it works), **speed** (how fast), and **cost** (how cheaply). These form a compound because they often improve simultaneously — [codification](./definitions/codification.md) is the clearest example, where moving from LLM to deterministic code improves all three at once. But the compound isn't exclusive to codification: conventions improve reliability, caching improves speed, derived skills reduce cost.
+Capacity has a second cluster of dimensions that tend to move together: **reliability** (how consistently it works), **speed** (how fast), and **cost** (how cheaply). These form a compound because they often improve simultaneously — [codification](./definitions/codification.md) is the clearest example, where moving from LLM to deterministic code improves all three at once. The [verifiability gradient](./verifiability-gradient.md) distinguishes changes that make behavior easier to check. The compound also includes mechanisms besides codification: conventions improve reliability, caching improves speed, derived skills reduce cost.
 
 The generality trade-off is the primary dynamic: [constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md). By this note's analogy, learning can occupy either rough region: codifying one check into a script resembles single-loop change, while changing what authors are expected to justify, as in the [earlier decision to distinguish evidence from reasoning in claim notes](https://github.com/zby/commonplace/blob/a8203ab20e1be7fa02ebebcf4a449476752bf67a/kb/theory/claim-notes-should-use-toulmin-derived-sections-for-structured.md), resembles double-loop change.
+
+When experience yields a retained change that improves later execution, [learning occurs at the deployed-system level](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md), even with fixed model weights.
 
 ## Other dimensions
 
@@ -50,10 +54,7 @@ Relevant Notes:
 
 - [constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md) — extends: the two mechanisms that operate on the generality trade-off defined here
 - [constraining](./definitions/constraining.md) — defined-in: constrains the interpretation space, trading generality for reliability, speed, and cost
-- [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — the other mechanism: working use-shaped artifacts out from reasoning under context budget constraints
 - [codification](./definitions/codification.md) — defined-in: the far end of constraining where the compound gain is largest
-- [the verifiability gradient](./verifiability-gradient.md) — structures the compound dimension
-- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — frames where the gradient-moving happens on the system-adaptation timescale
 - [first-principles reasoning selects for explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: Deutsch's reach criterion (registered here as explanatory-reach) distinguishes facts (adaptive, no explanatory-reach) from rules (explanatory, with explanatory-reach)
 - [recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — mechanism: converting facts into rules turns on recognizing what they share, which is where the cost falls
 - [memory management policy is learnable but oracle-dependent](./memory-management-policy-is-learnable-but-oracle-dependent.md) — exemplifies: AgeMem learns a policy for managing facts (when to store, retrieve, summarize) but operates entirely on facts, never producing rules or explanatory-reach

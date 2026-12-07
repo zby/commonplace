@@ -37,7 +37,7 @@ The temptation is to find 1:1 correspondences: training = education, in-context 
 
 3. **No LLM analogue for embodied procedural learning.** Humans learn through physical practice in ways that have no LLM counterpart. Riding a bicycle changes the cerebellum; no amount of text about bicycles produces an equivalent.
 
-The implication for knowledge system design: rather than mapping agent memory to human memory taxonomies (the [Tulving mapping](./three-space-agent-memory-echoes-tulvings-taxonomy-but-the-analogy.md) is a partial example), we should work from the actual properties of each LLM phase. The [human-LLM differences note](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md) already argues for evaluating each convention individually rather than wholesale adopting human analogies — the Amodei spectrum shows why this is necessary at the level of learning mechanisms themselves, not just at the level of document conventions.
+The implication for knowledge system design: rather than mapping agent memory to human memory taxonomies (the [Tulving mapping](./three-space-agent-memory-echoes-tulvings-taxonomy-but-the-analogy.md) is a suggestive resemblance whose structural force remains open), we should work from the actual properties of each LLM phase. The [human-LLM differences note](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md) already argues for evaluating each convention individually rather than wholesale adopting human analogies — the Amodei spectrum shows why this is necessary at the level of learning mechanisms themselves, not just at the level of document conventions.
 
 ## Open Questions
 
@@ -54,7 +54,5 @@ Sources:
 Relevant Notes:
 
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — extends: extends the comparison beyond the model to procedures a system retains across sessions
-- [human-LLM differences are load-bearing for knowledge system design](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md) — foundation: argues for evaluating each convention individually; this note extends the argument to learning mechanisms themselves
-- [three-space agent memory maps to Tulving's taxonomy](./three-space-agent-memory-echoes-tulvings-taxonomy-but-the-analogy.md) — tension: the Tulving mapping is a human-to-LLM analogy of exactly the kind this note warns about, though it may still be useful if taken as suggestive rather than structural
 - [learning is not only about generality](./learning-is-not-only-about-generality.md) — grounds: Simon's definition of learning as capacity change applies regardless of which human mode a phase maps to
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: a pretraining-distribution explanation requires evidence that distinguishes it from direct prompt effects

@@ -56,8 +56,7 @@ The distinction also creates a new transfer risk. Artifact borrowing can be revi
 
 Relevant Notes:
 
-- [Source-adoption policy](../reference/source-adoption-policy.md) — contrasts: governs which borrowed ideas become retained Commonplace commitments; weight activation can use external intellectual machinery without adopting it into retained theory
-- [A borrowed pattern transfers only as far as source and target share a mechanism](./borrowed-patterns-transfer-only-over-shared-mechanism.md) — constrains: explicit adoption still requires a target-side transfer argument; pretrained familiarity does not establish valid transfer
+- [A borrowed pattern transfers only as far as source and target share a mechanism](./borrowed-patterns-transfer-only-over-shared-mechanism.md) — grounds: explicit adoption requires a shared source and target mechanism, which pretrained familiarity does not establish
 - [A compact cue can activate a methodology already in model weights](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — mechanism: explains why the weight-mediated route can be much cheaper in context
-- [Only explicit retention is currently durable, writable, and addressable at once](./only-explicit-retention-is-durable-writable-and-addressable.md) — distinguishes: model competence can govern behavior without becoming retained, writable project theory
+- [Only explicit retention is currently durable, writable, and addressable at once](./only-explicit-retention-is-durable-writable-and-addressable.md) — extends: explains what selective revision gains when knowledge is retained as a writable, addressable project artifact
 - [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — mechanism: both retained and parametric knowledge still require activation before they affect behavior

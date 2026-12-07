@@ -7,7 +7,7 @@ tags: [learning-theory, context-engineering, continual-learning, self-improving-
 
 # In-context learning presupposes context engineering
 
-Amodei [argues](https://www.dwarkesh.com/p/dario-amodei-2) that continual learning may be unnecessary because pre-training + RL + in-context learning suffice. The claim treats in-context learning as a given capability — million-token windows can hold enough deployment-specific information within a session, so persistent cross-session adaptation adds little.
+Amodei [argues](../sources/dario-amodei-we-are-near-the-end-of-the-exponential.ingest.md) that continual learning may be unnecessary because pre-training + RL + in-context learning suffice. The claim treats in-context learning as a given capability — million-token windows can hold enough deployment-specific information within a session, so persistent cross-session adaptation adds little.
 
 But in-context learning doesn't happen by itself. It only works when the right knowledge is already in the window. Something has to decide what "right" means, find the relevant knowledge, organize it, and load it — all before the model sees a single token. That something is [context engineering](./definitions/context-engineering.md): routing, loading, scoping, and maintenance.
 
@@ -21,7 +21,5 @@ The distinction is [what survives the session](./llm-learning-phases-fall-betwee
 
 Relevant Notes:
 
-- [context engineering](./definitions/context-engineering.md) — foundation: the machinery (routing, loading, scoping, maintenance) that in-context learning presupposes
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — grounds: explains how a revised routing rule can affect later sessions without a weight update
 - [LLM learning phases fall between human learning modes](./llm-learning-phases-fall-between-human-learning-modes.md) — extends: distinguishes using the current context from revising what later sessions receive
-- [Dario Amodei ingest](https://www.dwarkesh.com/p/dario-amodei-2) — responds to: Amodei's claim that continual learning may be unnecessary

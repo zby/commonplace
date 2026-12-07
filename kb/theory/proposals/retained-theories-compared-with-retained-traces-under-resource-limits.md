@@ -109,7 +109,10 @@ untested behavior.
 
 The conjecture is that, for some demands, explanatory content preserves more
 of what later decisions need per unit of total cost than competing retained
-forms. [Structured shifts](../retained-theories-may-improve-sample-efficiency.md)
+forms. The [theory-builder research
+program](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)
+also treats the effect on sample efficiency as an empirical conjecture.
+[Structured shifts](../retained-theories-may-improve-sample-efficiency.md)
 may favor reusable explanations when relevant relations survive while other
 features change. Mistaken abstractions can instead cause negative transfer.
 An aggregate may preserve the information needed for a task exactly; derived
@@ -200,5 +203,4 @@ Relevant Notes:
 
 - [Theory builder](../definitions/theory-builder.md) — defined-in: membership, including reconstruction from retained criticism, is distinct from whether an arrangement learns
 - [Addressable theory](../definitions/addressable-theory.md) — defined-in: the graded structural property supporting targeted criticism
-- [Commonplace builds a theory builder and tests whether it learns](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — see-also: the independently stated efficiency conjecture
 - [Retaining episode evidence keeps a distilled rule open to re-examination](../retaining-episode-evidence-keeps-a-distilled-rule-open-to.md) — grounds: records remain evidence behind retained abstractions

@@ -16,6 +16,8 @@ Every line in always-loaded context competes for attention with the actual task.
 3. **Skill bodies** — loaded on demand when a `/slash` command is invoked. Each skill pulls in its own detailed instructions. Good container for task-specific guidance that doesn't belong in CLAUDE.md.
 4. **Task-specific docs** (WRITING.md, tasks/README.md) — read explicitly when the agent is about to do that kind of work. Referenced from CLAUDE.md so the agent knows they exist.
 
+[Lopopolo reports a similar routing choice](../sources/harness-engineering-leveraging-codex-agent-first-world.ingest.md) in a Codex project: a short `AGENTS.md` points agents to detailed repository documentation.
+
 The principle: **match instruction specificity to loading frequency.** Universal rules load always. Task-specific rules load when doing that task.
 
 CLAUDE.md should NOT contain detailed instructions for specific tasks (how to write notes, template catalogs, link conventions). Those belong in targeted files that are read when needed — e.g. `kb/instructions/WRITING.md` for note creation.
@@ -28,5 +30,4 @@ Sources:
 
 Relevant Notes:
 
-- [Harness Engineering (Lopopolo, 2026)](https://openai.com/index/harness-engineering/) — exemplifies: 100-line AGENTS.md as "a map with pointers" converges independently on the routing concept at production scale
 - [Always-loaded context has two surfaces with different affordances](./always-loaded-context-mechanisms-in-agent-harnesses.md) — extends: distinguishes the two always-loaded surfaces (CLAUDE.md vs skill descriptions) and their design tradeoffs

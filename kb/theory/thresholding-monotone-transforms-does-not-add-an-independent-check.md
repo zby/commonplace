@@ -47,4 +47,4 @@ A schema or allowed-tag check instead enforces specified structural or membershi
 
 Relevant Notes:
 
-- [Generation confidence does not by itself certify soundness](./generation-confidence-does-not-by-itself-certify-soundness.md) — the broader distinction between confidence and correctness; this note instead derives a dependency condition for multiple gates.
+- [Generation confidence does not by itself certify soundness](./generation-confidence-does-not-by-itself-certify-soundness.md) — extends: the dependence between two gates computed from one score adds a second problem to using confidence as a correctness check

@@ -54,13 +54,10 @@ Sources:
 
 Relevant Notes:
 
-- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — foundation: codification says knowledge hardens into repo artifacts; spec mining is the mechanism that produces those artifacts from observed behavior
+- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — exemplifies: retaining a verifier mined from observed runs lets later runs benefit with the model weights fixed
 - [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — grounds: local conformance and fitness for purpose need different checks.
 - [oracle-strength-spectrum](./oracle-strength-spectrum.md) — mechanism: spec mining moves components from soft/delayed oracle toward hard oracle; each mined spec is a new verification target
-- [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — amplification: mined specs create oracles with TPR > FPR that error correction can then boost through decorrelated repetition
 - [evaluation-automation-is-phase-gated-by-comprehension](./evaluation-automation-is-phase-gated-by-comprehension.md) — exemplifies: evaluation tuning requires manual failure analysis and judge calibration before optimization loops can safely amplify
-- [operational-signals-that-a-component-is-a-relaxing-candidate](./operational-signals-that-a-component-is-a-relaxing-candidate.md) — risk mitigation: relaxing signals detect when a mined spec encodes an accidental regularity rather than a genuine spec
-- [methodology-enforcement-is-constraining](./methodology-enforcement-is-constraining.md) — parallels: the maturation trajectory (instruction → script) is spec mining applied to methodology rather than system behavior
 - [inspectable-artifact-not-supervision-defeats-the-blackbox-problem](./inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) — enables: mined specs produce inspectable, testable, revertable artifacts — inspectability is what makes them falsifiable
-- [legal-drafting-solves-the-same-problem-as-context-engineering](./legal-drafting-solves-the-same-problem-as-context-engineering.md) — parallels: case law constraining (courts converging on one reading of a statute) is spec mining in a legal medium
-- [specification strategy should follow where understanding lives](./specification-strategy-should-follow-where-understanding-lives.md) — situates: spec mining is the late-phase strategy for rules that only become legible after repeated execution
+- [legal-drafting-solves-the-same-problem-as-context-engineering](./legal-drafting-solves-the-same-problem-as-context-engineering.md) — contrasts: a line of common-law rulings narrows future interpretation, while a mined executable check fixes the tested behavior
+- [specification strategy should follow where understanding lives](./specification-strategy-should-follow-where-understanding-lives.md) — exemplifies: mining fits the case where the rule becomes identifiable only after repeated execution

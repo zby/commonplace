@@ -46,8 +46,8 @@ These strategies are already standard practice in prompt and context engineering
 - **Front-load important information** (from journalism, technical writing) — system prompts go first; critical instructions lead
 - **Chunk related information** (from working memory) — group related context; don't interleave unrelated material
 - **Decompose into independent contexts** (from modular design / Parnas) — multi-agent architectures, tool-call isolation
-- **Progressive disclosure** (from pedagogy, technical writing) — load detail on demand rather than upfront
-- **Atomic composable units** (from Zettelkasten, modular design) — short notes, composable instructions
+- **Progressive disclosure** (from pedagogy, technical writing) — load detail on demand rather than upfront, as when a [short procedure keeps its source reasoning available](./theory-and-methodology-form-a-two-layer-execution-system.md)
+- **Atomic composable units** (from Zettelkasten, modular design) — short notes, composable instructions, and [claim titles that readers can evaluate before opening a note](./title-as-claim-enables-traversal-as-reasoning.md)
 
 ### Plausible but untested
 
@@ -88,7 +88,7 @@ The KB's framework draws directly on several of these traditions — [constraini
 
 - Which tradition has the most untapped potential for transfer? Working memory and technical writing have already transferred well. Gradual typing seems structurally closest (progressive formalization of a text-based medium), but the transfer is untested.
 - Can transfer conditions be formalized? Something like: "a strategy transfers if it doesn't depend on feedback from the processor, targets task completion rather than durable learning, and addresses dilution/complexity rather than forgetting."
-- For aspirational traditions (pedagogy, organizational learning), is transfer truly blocked or just harder? Multi-turn agents with external evaluation might satisfy the feedback requirement that single-turn agents lack.
+- For aspirational traditions (pedagogy, organizational learning), is transfer truly blocked or just harder? A [deployed system can update retained artifacts from feedback](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md). Could that supply the feedback these organizational strategies require?
 - Is the five-element family resemblance genuinely predictive (traditions with these elements will yield transferable strategies) or merely descriptive?
 
 ---
@@ -96,13 +96,6 @@ The KB's framework draws directly on several of these traditions — [constraini
 Relevant Notes:
 
 - [soft degradation often binds before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — grounds: establishes the soft-bound nature of agent context that justifies looking to these traditions
-- [constraining](./definitions/constraining.md) — instance: progressive narrowing of interpretation space; roots in gradual typing, formal specification
-- [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — instance: compression for a specific observer; roots in pedagogy, technical writing, knowledge management
-- [context efficiency is the central design concern](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — instance: attention scarcity made architectural; roots in Simon, working memory
-- [short composable notes maximize combinatorial discovery](./short-composable-notes-maximize-combinatorial-discovery.md) — instance: modularity under bounds; roots in Parnas, Ranganathan, Zettelkasten
-- [links index](../tags/links-README.md) — instance: typed relationships for bounded navigation; roots in hypertext theory, semantic web, library science
-- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — instance: system-level adaptation through artifacts; roots in organizational learning, knowledge creation
-- [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — instance: propositional titles for bounded scanners
 - [information value is observer-relative](./information-value-is-observer-relative.md) — grounds: observer-relativity that makes adaptation necessary
-- [first-principles reasoning selects for explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — test: if the shared structure has explanatory-reach, results transfer; if not, the pattern is superficial
+- [first-principles reasoning selects for explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: varying a premise and checking the resulting prediction gives a test for whether the shared structure explains transfer
 - [recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — exemplifies: cataloguing these traditions is the recognition step, naming what the borrowed strategies share

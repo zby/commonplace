@@ -131,9 +131,9 @@ Relevant Notes:
 
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: matches instruction specificity to loading frequency, the primary placement rule used here
 - [Human-LLM differences are load-bearing for knowledge system design](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md#what-goes-wrong-without-this-awareness) — grounds: test whether a fresh session can find the instructions without prior familiarity.
-- [periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in-routing](./periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in.md) — exemplifies exclusion: periodic operations should be external to routing docs
-- [capability-placement-should-follow-autonomy-readiness](./capability-placement-should-follow-autonomy-readiness.md) — isolates the separate decision rule for where capabilities belong (skills vs instructions vs notes)
-- [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — target form for mature procedures that do not need always-loaded routing
-- [methodology-enforcement-is-constraining](./methodology-enforcement-is-constraining.md) — lifecycle framing for how guidance hardens from notes into deterministic enforcement
+- [periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in-routing](./periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in.md) — extends: explains why periodic operations need an external trigger rather than standing routing text
+- [capability-placement-should-follow-autonomy-readiness](./capability-placement-should-follow-autonomy-readiness.md) — extends: gives a separate readiness criterion for placing capabilities in notes, instructions, or skills
+- [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — extends: explains how routing and execution policy let a mature procedure load on demand
+- [methodology-enforcement-is-constraining](./methodology-enforcement-is-constraining.md) — grounds: separates the decision to require a rule at a runtime boundary from the decision to enforce a specific response
 - [Context Engineering for AI Agents in OSS](https://arxiv.org/pdf/2510.21413) — validates: Table 1 shows 14 content categories practitioners actually put in context files, with no established structure — empirical evidence for why the control-plane model's normative layering is needed
 - [Harness Engineering (Lopopolo, 2026)](https://openai.com/index/harness-engineering/) — exemplifies: 100-line AGENTS.md with invariants, routing, and escalation is the control-plane model in production at 1M LOC scale

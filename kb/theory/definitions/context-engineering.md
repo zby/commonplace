@@ -66,13 +66,12 @@ Context engineering is not observability. Observability can inform context-engin
 Relevant Notes:
 
 - [context efficiency is the central design concern](../context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: if bounded context is the governing cost model, context engineering must be architectural rather than local to prompt assembly
-- [bounded-context orchestration model](../bounded-context-orchestration-model.md) — formalisation: the batched select/call loop that structures context engineering decisions
 - [instruction specificity should match loading frequency](../instruction-specificity-should-match-loading-frequency.md) — mechanism: the routing hierarchy (always-loaded → on-demand)
 - [LLM context is composed without scoping](../llm-context-is-composed-without-scoping.md) — mechanism: sub-agents as the scoping component
 - [agents navigate by deciding what to read next](../agents-navigate-by-deciding-what-to-read-next.md) — mechanism: routing through retrieval-oriented descriptions
 - [session history should not be the default next context](../session-history-should-not-be-the-default-next-context.md) — extends: session-boundary design determines whether context is inherited as transcript or reassembled per call
 - [frontloading spares execution context](../frontloading-spares-execution-context.md) — extends: interface and instruction design can move interpretive cost out of the live context window
-- [legal drafting solves the same problem as context engineering](../legal-drafting-solves-the-same-problem-as-context-engineering.md) — parallel: law's centuries of methodology for the same problem
+- [legal drafting solves the same problem as context engineering](../legal-drafting-solves-the-same-problem-as-context-engineering.md) — contrasts: legal drafting faces a similar problem of controlling interpretation under bounded attention, with different readers and failure costs
 - [in-context learning presupposes context engineering](../in-context-learning-presupposes-context-engineering.md) — extends: in-context learning only works when context engineering has selected the right knowledge; this makes context engineering a prerequisite, not just an optimization
 - [Temporary work needs to be distinguishable from lasting references](../a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) — extends: a relevant working copy can still be the wrong source to load for a later task.
-- [Agent-runtime analysis should separate scheduling, context assembly, and external state](../agent-runtime-analysis-should-separate-scheduling-context-state.md) — component view: per-call context assembly is the operational core inside the broader architectural discipline named here
+- [Agent-runtime analysis should separate scheduling, context assembly, and external state](../agent-runtime-analysis-should-separate-scheduling-context-state.md) — extends: separates per-call context assembly from scheduling and external state when analyzing a runtime

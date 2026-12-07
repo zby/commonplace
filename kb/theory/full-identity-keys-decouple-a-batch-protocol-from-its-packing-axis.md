@@ -19,6 +19,8 @@ Self-identifying batch elements are old wisdom in ordinary batch APIs — reques
 
 This is a claim about the **wire protocol** for batched call/response exchanges — what makes the grammar itself agnostic to grouping strategy. It says nothing about which axis, or which batch size, produces the best prompt quality or the most efficient context usage for a given task; that remains a separate, use-case-specific tradeoff to measure, not something the protocol choice resolves. Nor does it say the key encoding itself is free of coupling: a concatenated string key such as `note_path :: gate_id` reserves its delimiter and any structural sentinels out of every identity component's value space, and fixes the key's arity to the number of axes composed into it — real costs a caller adopting this pattern inherits, not degrees of freedom this note is asserting away.
 
+[Decomposition heuristics](./decomposition-heuristics-for-bounded-context-scheduling.md) address the separate choice of which work a scheduler exposes to a bounded call.
+
 ## Open Questions
 
 - Does the decoupling still hold when the *content* requested per block legitimately differs by axis — for example, a cross-item comparison field that only makes sense when grouping along one specific axis? A pure key-based grammar says nothing about whether the requested payload itself stays axis-invariant.
@@ -28,5 +30,4 @@ This is a claim about the **wire protocol** for batched call/response exchanges 
 Relevant Notes:
 
 - [029 - Review execution unified on (note, gate) pairs](../reference/adr/029-review-execution-unified-on-note-gate-pairs.md) — abstracted-from: the review-execution decision this note generalizes from, where a `note_path :: gate_id` key let note-packed and gate-packed jobs share one grammar, renderer, and parser
-- [Decomposition heuristics for bounded-context scheduling](./decomposition-heuristics-for-bounded-context-scheduling.md) — see-also: adjacent heuristics for what a scheduler exposes to a bounded call; this note is about the wire format for the response, not the content-selection choice
-- [Agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — see-also: the same "don't collapse independent axes into one taxonomy" move, applied to a batch protocol's grouping strategy instead of orchestration architecture
+- [Agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — exemplifies: batch grouping and response identity are independent choices in the design of agent orchestration

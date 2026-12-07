@@ -20,7 +20,7 @@ Typical knowledge-artifact uses include:
 - preserving a trace as audit evidence
 - loading examples as advisory cases
 
-Knowledge artifacts may be authoritative as **sources of truth**. That is lineage or source authority. It becomes behavioral authority only through a named consumption path.
+Knowledge artifacts may be authoritative as **sources of truth**. [Lineage](./lineage.md) records that source status. Behavioral authority depends on a named consumption path.
 
 ## Exclusions
 
@@ -38,6 +38,4 @@ The term does not mean "low value" or "non-behavioral." Knowledge artifacts can 
 
 Relevant Notes:
 
-- [behavioral authority](./behavioral-authority.md) - parent field: knowledge artifact is an authority-path family
 - [system-definition artifact](./system-definition-artifact.md) — contrasts: retained artifacts consumed with instruction, enforcement, routing, validation, configuration, evaluation, or learning force
-- [lineage](./lineage.md) - boundary: source-of-truth status is lineage, not automatically behavioral authority

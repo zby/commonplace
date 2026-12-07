@@ -20,5 +20,5 @@ Embedding operations in routing also collides with loading frequency — always-
 
 Relevant Notes:
 
-- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — the general principle this note applies: the trigger-source argument compounds the loading-frequency cost of always-loaded context
-- [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — defines the target artifact for procedures that mature beyond note-level catalogues
+- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: loading frequency determines how often periodic-maintenance instructions incur attention cost
+- [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — enables: identifies the routing and execution policy needed when a maintenance procedure is packaged as a skill

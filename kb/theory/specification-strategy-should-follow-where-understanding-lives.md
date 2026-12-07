@@ -75,6 +75,3 @@ Relevant Notes:
 
 - [Treat continual learning as representational-form coevolution](./treat-continual-learning-as-representational-form-coevolution.md) — extends: considers how changes to prose and code affect one another beyond the choice of when to write a specification
 - [changing-requirements-conflate-genuine-change-with-disambiguation-failure](./changing-requirements-conflate-genuine-change-with-disambiguation.md) — grounds: late-discovered "requirement changes" often indicate that understanding was not actually available upfront
-- [spec-mining-as-codification](./spec-mining-as-codification.md) — situates: this is the late-phase strategy for rules that only become visible after repeated execution
-- [The Spec Is the New Code — A Guide to Spec Driven Development](https://x.com/juliandeangeIis/status/2033303156340240481) — source: grounds the spec-first end of the strategy space and the maturity model from Spec-First to Spec-as-Source
-- [What spec-driven development gets wrong](https://x.com/augmentcode/status/2025993446633492725) — source: grounds the bidirectional-spec critique that upfront specs decay unless execution keeps updating them

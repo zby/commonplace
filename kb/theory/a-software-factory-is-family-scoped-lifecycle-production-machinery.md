@@ -102,4 +102,4 @@ Relevant Notes:
 
 - [Software factory](./definitions/software-factory.md) — defined-in: supplies the compact term boundary derived from this reconstruction
 - [Factory development](./definitions/factory-development.md) — defined-in: isolates the process that constructs or revises reusable family machinery
-- [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — compares: likewise treats behavior as determined by a configured arrangement of models, artifacts, tools, and runtime machinery
+- [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — contrasts: the factory concerns lifecycle production across a product family, while the learning note asks which deployed components can change with experience

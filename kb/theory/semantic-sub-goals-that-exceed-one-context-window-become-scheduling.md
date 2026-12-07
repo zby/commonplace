@@ -22,6 +22,5 @@ The canonical response is a runtime component that can spawn another tool loop �
 Relevant Notes:
 
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — exemplifies: this note is a direct instance of symbolic scheduling — code deciding what happens next — over bounded semantic calls under a context limit
-- [subtasks that need different tools force loop exposure in agent frameworks](./subtasks-that-need-different-tools-force-loop-exposure-in-agent.md) — related consequence: some fresh calls are needed because child tasks need different tool surfaces
-- [stateful tools recover control by becoming hidden schedulers](./stateful-tools-recover-control-by-becoming-hidden-schedulers.md) — counterposition: grants the strongest hidden-runtime recovery before locating this remaining problem
-- [cross-task transition policy remains scheduling behind a tool interface](./cross-task-transition-policy-remains-scheduling-behind-tools.md) — parallel classification: codified cross-task transition authority is scheduling wherever it is placed, while structural overflow separately forces decomposition
+- [subtasks that need different tools force loop exposure in agent frameworks](./subtasks-that-need-different-tools-force-loop-exposure-in-agent.md) — contrasts: a change in required tools and a sub-goal exceeding one context window are distinct reasons to construct fresh calls
+- [cross-task transition policy remains scheduling behind a tool interface](./cross-task-transition-policy-remains-scheduling-behind-tools.md) — grounds: control over transitions among independently steerable goals identifies the scheduler even when it runs behind a tool interface

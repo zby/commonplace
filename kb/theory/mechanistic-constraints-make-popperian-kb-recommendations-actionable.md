@@ -58,5 +58,3 @@ Relevant Notes:
 - [error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — enables: why falsifier blocks produce better criticism than re-reading
 - [constraining](./definitions/constraining.md) — mechanism: user corrections narrow interpretation space by changing instructions
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — mechanism: instruction refinements persist across sessions
-- [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — example: existing convention that already externalizes conjectures
-- [links](../tags/links-README.md) — example: existing relation semantics that already structure criticism

@@ -37,6 +37,8 @@ The stricter pass restored the relations in separate sentences or repeated them 
 
 This result supports simple writing as a prospective authoring target more strongly than it supports wholesale rewriting of existing notes. Fresh prose can start with direct structure before qualifications accumulate. Mature prose can already have load-bearing syntax, so a later simplification pass must treat grammatical relations as semantic content.
 
+A related [editing decision at section scale](../an-assumption-worth-disputing-is-worth-stating.md) restored ordinary prose in some notes so that readers could see evidence beside the reasoning it supported.
+
 ## Limits
 
 - The experiment rewrote one note twice. It does not establish a general effect size.
@@ -55,5 +57,4 @@ Operationalized into:
 Relevant Notes:
 
 - [Frontloading spares execution context](../frontloading-spares-execution-context.md) — evidenced-by: the retained second-pass artifact whose rewrite the experiment compares with its tracked baseline
-- [An assumption worth disputing is worth stating](../an-assumption-worth-disputing-is-worth-stating.md) — reports a related editing decision at section scale: some notes returned to ordinary prose so readers could see evidence beside the reasoning it supported.
 - [Short composable notes maximize combinatorial discovery](../short-composable-notes-maximize-combinatorial-discovery.md) — grounds: added words reduce the number of notes that can be co-loaded under bounded context

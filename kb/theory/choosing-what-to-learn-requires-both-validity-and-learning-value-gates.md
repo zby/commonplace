@@ -29,6 +29,6 @@ Relevant Notes:
 
 - [automating KB learning is an open problem](./questions/what-gaps-remain-in-our-learning-loop.md) — extends: gives the boiling-cauldron promotion loop a diagnosable acceptance interface, separating contamination control from clutter control
 - [oracle strength spectrum](./oracle-strength-spectrum.md) — grounds: both gates require oracles, but their oracle targets differ
-- [memory management policy is learnable but oracle-dependent](./memory-management-policy-is-learnable-but-oracle-dependent.md) — parallels: learned curation policies work only when the promotion signal is well defined
+- [memory management policy is learnable but oracle-dependent](./memory-management-policy-is-learnable-but-oracle-dependent.md) — extends: develops why a policy learning to promote or discard material depends on a well-defined reward for those decisions
 - [Self-training Large Language Models through Knowledge Detection](../sources/self-training-large-language-models-through-knowledge-detection.ingest.md) — evidenced-by: paper-level account of consistency filtering and knowledge filtering as separate stages
 - [Into the Unknown: Self-Learning Large Language Models](../sources/into-the-unknown-self-learning-large-language-models.ingest.md) — evidenced-by: treats “what to learn” as the main problem for its loop, but operationalizes value only as selecting hallucination-defined unknown factual knowledge

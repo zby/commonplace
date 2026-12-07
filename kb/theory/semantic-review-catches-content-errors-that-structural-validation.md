@@ -49,5 +49,5 @@ Relevant Notes:
 - [automated-tests-for-text](./automated-tests-for-text.md) — grounds: the three-level testing pyramid (deterministic / LLM rubric / corpus) that these semantic checks map to as the LLM-rubric layer
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: the four semantic checks are decorrelated weak oracles; combining them amplifies discriminative power
 - [quality-signals-for-kb-evaluation](./quality-signals-for-kb-evaluation.md) — extends: semantic review is the single-note complement to the corpus-level signals catalogued there
-- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — parallel: structural validation assumes the type system is trustworthy; semantic review checks whether the content lives up to its structural claims
-- [raw accumulation does not create usable memory](./raw-accumulation-does-not-create-usable-memory.md) — motivates: ingress controls need semantic review because structural validity does not prove content quality
+- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — contrasts: type checks establish structural properties, while semantic review tests the claims inside a structurally valid document
+- [raw accumulation does not create usable memory](./raw-accumulation-does-not-create-usable-memory.md) — extends: applies the quality question at ingress, where admitting structurally valid material can still leave memory unusable

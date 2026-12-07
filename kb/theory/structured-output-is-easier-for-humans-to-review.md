@@ -17,7 +17,7 @@ This argument doesn't depend on LLMs at all. It's purely about readability. Stru
 
 Relevant Notes:
 
-- [human-writing-structures-transfer-to-llms-because-failure-modes-overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — complementary: a first independent argument for structured types (failure-mode transfer)
+- [human-writing-structures-transfer-to-llms-because-failure-modes-overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — contrasts: the failure-mode argument concerns how structure helps a writer reason, while the review argument concerns what a reader can check separately
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: bounds a causal rationale that this note's reviewability argument does not need
-- [why-notes-have-types](./why-notes-have-types.md) — context: the overview that links all three arguments as supporting the quality role of types
+- [why-notes-have-types](./why-notes-have-types.md) — exemplifies: independent inspection of evidence and reasoning is one way a document type serves output quality
 - [Toulmin Argument (Purdue OWL)](https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html) — evidenced-by: Toulmin's separation of grounds from warrant is the theoretical basis for why Evidence/Reasoning sections make review easier — each targets a different verification question

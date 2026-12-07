@@ -44,14 +44,12 @@ Frontloading targets execution-context savings and may improve reliability. Thos
 
 Instructions and supplied results can both enter the [same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md). This makes textual insertion convenient. It supplies neither the static/dynamic distinction nor the equivalence required by the equation. Those are obligations of the specialization, whatever representation carries the program and its inputs.
 
-Breaking a task into stages describes its organization. Specializing instructions for known inputs describes a transformation and its preservation obligation. The two descriptions need not compete. Frontloading is useful even where equivalence has not been established; in that case, the partial-evaluation comparison guides the checks rather than certifying the transformation.
+The [bounded-context orchestration model](./bounded-context-orchestration-model.md) treats frontloading as the single-step case of scheduling work before a consuming call. Breaking a task into stages describes its organization. Specializing instructions for known inputs describes a transformation and its preservation obligation. The two descriptions need not compete. Frontloading is useful even where equivalence has not been established; in that case, the partial-evaluation comparison guides the checks rather than certifying the transformation.
 
 ---
 
 Relevant Notes:
 
 - [Frontloading spares execution context](./frontloading-spares-execution-context.md) — grounds: defines the frontloading operation and its context-saving rationale
-- [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — enabling property: the shared token medium allows textual insertion; it does not establish semantic equivalence
 - [Prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: the governing reference determines the comparison; inspection cost and evidence of preservation remain separate questions
 - [Model-resolved indirection adds interpretation work to LLM execution](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) — exemplifies: upstream variable resolution removes work from the consuming call; behavior preservation is a separate check
-- [Bounded-context orchestration model](./bounded-context-orchestration-model.md) — broader frame: the scheduling model treats frontloading as the single-step case

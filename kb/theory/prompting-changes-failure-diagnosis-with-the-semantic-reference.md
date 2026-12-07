@@ -98,9 +98,7 @@ The examples are conceptual cases. The reliability of an English-based abstracti
 
 Relevant Notes:
 
-- [epistemic stance](../reference/epistemic-stance.md) — grounds: meaning as the convergence of a designated reference set, which makes permission judgments relative to named referees and dated by their rulings
 - [Symbolic form holds consumers to a semantic reference](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes the governing semantics separately from adequacy and inspection cost
 - [English can approximate a model-defined prompt language](./english-can-approximate-a-model-defined-prompt-language.md) — mechanism: a coarse behavioral account supports local reasoning where its predictions hold
 - [Clear instructions can compose into an unsettled contract](./clear-instructions-can-compose-into-an-unsettled-contract.md) — grounds: the English account must assess the whole applicable instruction set
 - [Traditional software can bracket executor conformance; LLM systems cannot assume it](./traditional-software-can-bracket-executor-conformance-llm-systems.md) — extends: develops the conformance question under ordinary instruction interpretation
-- [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — defined-in: the inspection obstacle shared by the two accounts for a fixed prediction question

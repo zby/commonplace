@@ -51,7 +51,7 @@ Relevant Notes:
 - [oracle-strength-spectrum](./oracle-strength-spectrum.md) — grounds: the theoretical gradient this note claims is a general principle; provides the vocabulary (hard/soft/interactive/delayed/no oracle)
 - [the-augmentation-automation-boundary-is-discrimination-not-accuracy](./the-augmentation-automation-boundary-is-discrimination-not-accuracy.md) — grounds: identifies the mechanism (per-instance discrimination, not aggregate accuracy) that explains why the boundary exists
 - [automating-kb-learning-is-an-open-problem](./questions/what-gaps-remain-in-our-learning-loop.md) — exemplifies: KB curation stalls at the same boundary — judgment-heavy mutations lack oracles
-- [evaluation-automation-is-phase-gated-by-comprehension](./evaluation-automation-is-phase-gated-by-comprehension.md) — refines: inside one optimization loop, verifier construction is itself staged (comprehension -> specification -> generalization)
+- [evaluation-automation-is-phase-gated-by-comprehension](./evaluation-automation-is-phase-gated-by-comprehension.md) — mechanism: within an optimization loop, comprehension and specification determine whether the evaluator can discriminate useful changes
 - [spec-mining-as-codification](./spec-mining-as-codification.md) — enables: the manufacturing step for building oracles where none exist
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — enables: amplifying weak oracles into useful ones
 - [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — grounds: local conformance and fitness for purpose need different checks.

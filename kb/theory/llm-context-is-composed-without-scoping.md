@@ -7,7 +7,7 @@ tags: [computational-model, context-engineering]
 
 # LLM context is composed without scoping
 
-This note concerns flat context assembly: system prompts, skill bodies, user messages and tool outputs are combined without a separate mechanism enforcing each item's local scope. Role labels and delimiters may guide interpretation, but concatenation alone does not establish that one instruction applies only to one skill or document.
+This note concerns flat context assembly: system prompts, skill bodies, user messages and tool outputs are combined without a separate mechanism enforcing each item's local scope. Since [instructions and content share a token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md), role labels and delimiters may guide interpretation, but concatenation alone does not establish that one instruction applies only to one skill or document.
 
 A **frame** here is the complete context supplied to one model invocation. Summaries and tool results belong to that frame when supplied as input. A sub-agent that makes several model calls has a frame for each invocation.
 
@@ -45,11 +45,11 @@ Flat logs have a real upside: implicit communication. When a user says "use a mo
 
 ## The architectural response
 
-Scope is a usual feature of practical traditional programming languages, but it does not follow from [symbolic form](./definitions/representational-form.md) alone. A prompt can be symbolic under a path that adopts a model package as its reference without thereby acquiring scope. Whether a particular prompt language provides scope is a separate question.
+Scope is a usual feature of practical traditional programming languages, but it does not follow from [symbolic form](./definitions/representational-form.md) alone. A prompt can be symbolic under a path that adopts a model package as its reference without thereby acquiring scope. The same question arises for any content an invocation interprets, regardless of how its substrate, form, lineage, and authority are recorded in [the artifact analysis](./axes-of-artifact-analysis.md).
 
-An invocation can receive the accumulated parent context or a separately assembled set of inputs. Both are frames under this definition. Selecting inputs can reduce irrelevant material, at the cost of deciding what the new invocation needs and how results return.
+An invocation can receive the accumulated parent context or a separately assembled set of inputs. Both are frames under this definition. Selecting inputs can reduce irrelevant material, at the cost of deciding what the new invocation needs and how results return. For instance, [a release review and a copy edit can need different references for the same checklist](./whether-to-supply-a-reference-up-front-depends-on-the-task.md).
 
-**Sub-agents** provide a way to construct a separate frame with selected inputs. The model cannot read omitted material directly in that invocation. A summary of that material is a new input inside the frame, not an exception to the boundary. Frame construction selects what context is supplied; it does not by itself establish scope among the supplied instructions.
+**Sub-agents** provide a way to construct a separate frame with selected inputs. The model cannot read omitted material directly in that invocation. A summary of that material is a new input inside the frame, not an exception to the boundary. Frame construction selects which context the model can see. Scope among supplied instructions requires a separate mechanism. In [llm-do’s callable interface](./a-unified-interface-lets-programmers-choose-prompts-or-code.md), per-agent system prompts and explicit arguments supply inputs for an individual invocation.
 
 Code can select frame inputs without asking the model to interpret an exclusion instruction on each use. [Scheduler–LLM separation](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) explains this benefit of applying defined bookkeeping rules directly. The selection rule and its implementation still need checking.
 
@@ -65,17 +65,13 @@ Sources:
 
 Relevant Notes:
 
-- [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — amplifies: instructions and content share a token medium, making control of frame inputs relevant to contamination
 - [agent orchestration needs coordination guarantees, not just coordination channels](./agent-orchestration-needs-coordination-guarantees-not-just.md) — extends: scoping is one coordination guarantee family; without it, flat context fails by contamination rather than by inconsistency or amplification
 - [three-space memory separation predicts measurable failure modes](./flat-memory-predicts-specific-cross-contamination-failures-that-are.md) — exemplifies: the failure modes (search pollution, identity scatter, insight trapping) are symptoms of flat scoping applied to memory
 - [prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: choosing the semantic reference changes failure diagnosis without establishing scope guarantees
-- [Code and prompts can share a unified interface so programmers choose between them as systems evolve](./a-unified-interface-lets-programmers-choose-prompts-or-code.md) — existing approximation: llm-do's per-agent system prompts and explicit arguments give each callable frame-local context
 - [codification](./definitions/codification.md) — enables: frame boundaries are interface points where return values can be progressively typed
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: the loading hierarchy is a form of binding-time analysis for what's in scope
 - [instructions are typed callables](./instructions-are-typed-callables.md) — enables: type signatures on skills are frame interfaces — declaring what bindings a sub-agent receives
-- [whether to supply a reference up front depends on the task](./whether-to-supply-a-reference-up-front-depends-on-the-task.md) — example: the same checklist may need different supporting material in a release review and a copy edit.
 - [topology, isolation, and verification form a causal chain for reliable agent scaling](./topology-isolation-and-verification-form-a-causal-chain-for-reliable.md) — extends: argues that scope isolation is the second prerequisite in a dependency chain, manufacturing the atomic units that verification needs
-- [axes of artifact analysis](./axes-of-artifact-analysis.md) — refines: the flat/bounded invocation choice is orthogonal to the substrate/form/lineage/authority record and applies to any content a model call interprets, whatever its form label
 - [scheduler-llm-separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — grounds: code can apply defined input-selection rules without repeated model interpretation; the rules and implementation still need checking
 - [context contamination operates below an agent's compliance reasoning](./context-contamination-operates-below-an-agents-compliance-reasoning.md) — exemplifies: non-selective integration at agent dose — stance drift despite detection and refusal
 - [Local materialization should outperform distant natural-language declarations](./local-materialization-should-outperform-distant-declarations.md) — contrasts: this note explains how unscoped content can over-reach, while the linked statistical conjecture tests whether generated local views reduce a distant declaration's under-reach

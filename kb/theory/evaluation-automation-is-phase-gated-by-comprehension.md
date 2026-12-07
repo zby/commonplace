@@ -49,8 +49,8 @@ Relevant Notes:
 
 - [spec-mining-as-codification](./spec-mining-as-codification.md) — grounds: converting observed failures into reusable evaluators is spec mining
 - [specification-strategy-should-follow-where-understanding-lives](./specification-strategy-should-follow-where-understanding-lives.md) — extends: this is the evaluation-specific case where understanding emerges through observation, not upfront
-- [the-boundary-of-automation-is-the-boundary-of-verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) — narrows: identifies an intra-loop boundary where optimization depends on prior verifier construction
-- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — frames (provisional — target is speculative): the three phases can be read as a local oracle-hardening sequence before heavy automation
+- [the-boundary-of-automation-is-the-boundary-of-verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) — grounds: verification bounds automation; this note identifies the earlier work required to build a discriminative verifier
+- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — mechanism: the provisional oracle-hardening analysis distinguishes the stronger checks these phases aim to produce
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — enables: the stage gate requires measured discriminative signal before amplification
 - [Ingest: Improving AI Skills with autoresearch & evals-skills](../sources/improving-ai-skills-with-autoresearch-evals-skills-203525743436.ingest.md) — evidenced-by: one practitioner report of auto-generated criteria improving scores without improving the skill, followed by output reading, taxonomy design, judge validation, and another optimization run
 - [Ingest: Meta-Harness](../sources/meta-harness-end-to-end-optimization-of-model-harnesses.ingest.md) — evidenced-by: the trace-access ablation bounds the need for human-led comprehension in this hard-oracle setting; it does not establish that the proposer formed a causal failure model

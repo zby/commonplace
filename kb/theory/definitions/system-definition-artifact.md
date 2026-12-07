@@ -24,7 +24,7 @@ The artifact may be natural-language, symbolic, distributed-parametric, or mixed
 
 Declared intent is not enough. A policy document is not a system-definition artifact for a given system if no component reads, invokes, validates against, routes through, or learns from it.
 
-The term does not replace the four artifact-analysis fields. A precise record still names storage substrate, representational form, lineage, and behavioral authority.
+The term does not replace the four artifact-analysis fields. A precise record still names storage substrate, representational form, lineage, and behavioral authority. When a high-authority artifact is derived, its [lineage](./lineage.md) identifies source changes that can invalidate what later consumers rely on.
 
 ## Misuse Cases
 
@@ -36,6 +36,4 @@ The term does not replace the four artifact-analysis fields. A precise record st
 
 Relevant Notes:
 
-- [behavioral authority](./behavioral-authority.md) - parent field: system-definition artifact is an authority-path family
 - [knowledge artifact](./knowledge-artifact.md) — contrasts: retained artifacts consumed as evidence, reference, context, explanation, or advice
-- [lineage](./lineage.md) - interaction: high-authority derived artifacts need stronger invalidation discipline

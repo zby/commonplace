@@ -78,7 +78,7 @@ These attach to the consumption path. A note can be current as an artifact while
 
 ## Why the fields matter
 
-Each field blocks a different category mistake.
+Each field blocks a different category mistake. [A deployed system can respond to feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md), so identifying when an update occurs leaves open what form the updated component takes. The [trace-learning survey](../agent-memory-systems/trace-learning-techniques-in-related-systems.md) illustrates the further distinction between what gets promoted, such as a rule or procedure, and how the system uses it later.
 
 - **Substrate does not decide form, lineage, or authority.** [Canonical files may defer a shared schema while database authority remains a separate commitment](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md) uses file-backed state to analyze schema timing, then separates that timing choice from where state persists and which record governs. Moving a representation into a database neither changes its form automatically nor makes it canonical.
 - **Form, not storage label.** Comparing trajectory-informed memory tips to AgeMem policy weights is not "tips vs weights" but natural-language form vs distributed-parametric form. Tips are one natural-language package; weights are one distributed-parametric package.
@@ -115,13 +115,10 @@ Relevant Notes:
 - [codification](./definitions/codification.md) — defined-in: defines the phase transition from natural-language into symbolic form
 - [constraining](./definitions/constraining.md) — defined-in: mechanism that operates across natural-language artifacts and reaches symbolic artifacts at its far end
 - [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — mechanism: lets the same natural-language content function as a knowledge artifact or system-definition artifact depending on authority path
-- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) - applies: when an update happens does not determine whether it changes prose, code, or weights
 - [treat continual learning as representational-form coevolution](./treat-continual-learning-as-representational-form-coevolution.md) — extends: builds on the natural-language/symbolic/distributed-parametric split to ask how improvement loops should relate
 - [system-definition artifacts are crystallized reasoning under context scarcity](./system-definition-artifacts-are-crystallized-reasoning-under-context.md) — extends: system-definition artifacts split into heuristic crystallized reasoning and authority-bearing constraints
 - [Memory design adds operational axes to artifact analysis](./memory-design-adds-operational-axes-to-artifact-analysis.md) — extends: memory operational policies should attach to operative parts and consumption paths
-- [trace-learning techniques in related systems](../agent-memory-systems/trace-learning-techniques-in-related-systems.md) — grounds: surveyed systems distinguish promotion targets and future uses that span these fields
-- [Canonical files may defer a shared schema while database authority remains a separate commitment](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md) - sharpens: centralized-schema timing, storage substrate, lineage, and authority are separate decisions
+- [Canonical files may defer a shared schema while database authority remains a separate commitment](./files-defer-centralized-schema-commitment-until-invariants-stabilize.md) — extends: distinguishes the timing of a central schema from storage substrate, lineage, and authority
 - [inspectable artifact, not supervision, defeats the blackbox problem](./inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) — grounds: readable scripts and other inspectable artifacts support review without requiring a human reviewer; symbolic membership alone does not ensure that inspection route
 - [memory management policy is learnable but oracle-dependent](./memory-management-policy-is-learnable-but-oracle-dependent.md) — contrasts: AgeMem is a distributed-parametric policy case that makes form and authority visible
-- [Cognee](../agentic-system-analyses/retained/topoteretes--cognee/memory.md#mem-obj-graph-content) - counterexample: database-backed natural-language artifacts show that files are not the only substrate
 - [learning is not only about generality](./learning-is-not-only-about-generality.md) — grounds: Simon's capacity-change test catches both advice-like and high-authority uses

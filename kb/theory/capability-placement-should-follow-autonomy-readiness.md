@@ -25,7 +25,7 @@ AGENTS.md may still contain minimal routing pointers ("for X, read Y") when omis
 
 1. Capture an operation in notes/catalogues during exploration.
 2. Turn the stable procedure into an execution-oriented instruction in `kb/instructions/`.
-3. Promote to skill only after repeated successful autonomous execution.
+3. Promote to skill only after repeated successful autonomous execution. At promotion, add the [routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) the runtime needs to discover and invoke the procedure.
 4. Remove obsolete pointers once agent runtime discovery is sufficient.
 
 This sequence prevents premature automation while avoiding AGENTS.md bloat.
@@ -34,6 +34,5 @@ This sequence prevents premature automation while avoiding AGENTS.md bloat.
 
 Relevant Notes:
 
-- [agents-md-should-be-organized-as-a-control-plane](./agents-md-should-be-organized-as-a-control-plane.md) — parent framing: AGENTS.md is control-plane runtime context, not capability catalog space
-- [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — defines the intermediate form between notes and skills
+- [agents-md-should-be-organized-as-a-control-plane](./agents-md-should-be-organized-as-a-control-plane.md) — grounds: AGENTS.md is control-plane runtime context, not capability catalog space
 - [skills derive from methodology](./skills-derive-from-methodology.md) — grounds: theoretical basis for promotion from reasoning artifacts to execution artifacts

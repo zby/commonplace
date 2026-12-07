@@ -46,5 +46,4 @@ Relevant Notes:
 
 - [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — grounds: types mark affordances; this note extends the idea from data types to function types
 - [collections and types](../reference/collections-and-types.md) — see-also: the artifact type model whose contracts would appear in skill signatures
-- [codification](./definitions/codification.md) — the operations afforded by types can themselves codify from LLM to code
 - [Prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: separates the governing semantic reference from adequacy to an English requirement

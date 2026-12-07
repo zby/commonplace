@@ -37,7 +37,9 @@ This has the lowest expertise barrier among the probe types. Activation is weake
 
 ## Composing strategies: two-pass review
 
-The strategies compose into a review architecture. Pass 1: unconstrained self-review, which catches the issues the model activates on its own. Pass 2: mandatory probes from strategies 2–4 across dimensions the model systematically misses — scale, concurrency, failure cascades, second-order effects. The second pass constructs the oracle the first pass fails to be.
+The strategies compose into a review architecture. Pass 1: unconstrained self-review, which catches the issues the model activates on its own. Pass 2: mandatory probes from strategies 2–4 across dimensions the model systematically misses — scale, concurrency, failure cascades, second-order effects. The second pass constructs the oracle the first pass fails to be. Coverage of the relevant failures is a prerequisite for [per-instance discrimination](./the-augmentation-automation-boundary-is-discrimination-not-accuracy.md) between cases automation can handle and cases that need review.
+
+A [study of professional software developers](../sources/professional-software-developers-dont-vibe-they-control.ingest.md) documents how practitioners use explicit plans, narrow tasks, and supervision to limit what they need to check in agent output. That practice illustrates how task framing can make review more tractable.
 
 ## Beyond known failure families
 
@@ -59,7 +61,7 @@ This lifecycle is what distinguishes a maintained question-generation system fro
 
 ## Measurement
 
-To evaluate whether the system is working, track both the activation gap and the question system's health.
+To evaluate whether the system is working, track both the activation gap and the question system’s health. These measures isolate one mechanism within the broader [problem of measuring agent reliability](../sources/towards-a-science-of-ai-agent-reliability.ingest.md).
 
 **Activation gap measurement:** For any target insight class, evaluate under two conditions — probed (explicitly query for the insight) and open (broad task where the insight is valuable but unrequested). The gap between probed and open performance is the activation gap.
 
@@ -82,8 +84,5 @@ Relevant Notes:
 
 - [knowledge-storage-does-not-imply-contextual-activation](./knowledge-storage-does-not-imply-contextual-activation.md) — grounds: the activation gap and expertise gap that this note addresses
 - [oracle-strength-spectrum](./oracle-strength-spectrum.md) — enables: elicitation strategies are oracle-hardening moves for activation-limited settings
-- [the-augmentation-automation-boundary-is-discrimination-not-accuracy](./the-augmentation-automation-boundary-is-discrimination-not-accuracy.md) — complements: question coverage is a prerequisite for the per-instance discrimination that automation requires
 - [the-bug-that-shipped-2035319413474206122](https://x.com/KatanaLarp/status/2035319413474206122) — evidenced-by: deployment-failure insights retrievable on probe but absent in undirected review; motivates structured elicitation
 - [Ingest: ATAM: Method for Architecture Evaluation](../sources/kazman-2000-atam-architecture-evaluation.ingest.md) — evidenced-by: qualifies the claim with a worked case combining stakeholder-perspective elicitation, codified attribute question sets and adversarial exploratory scenarios, but no loop for maintaining the questions or data on what they miss
-- [professional-software-developers-dont-vibe-they-control](https://arxiv.org/html/2512.14012v1) — complement: expert practitioners compensate for activation limits through explicit planning, narrow tasking, and supervision — a human version of two-pass review
-- [towards-a-science-of-ai-agent-reliability](https://arxiv.org/pdf/2602.16666) — context: reliability dimensions motivate the measurement framework

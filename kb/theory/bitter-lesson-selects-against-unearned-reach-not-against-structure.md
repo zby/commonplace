@@ -71,7 +71,7 @@ Relevant Notes:
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: the loop whose gate must earn reach rather than confirm fit
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: the independent-oracle condition that makes an acceptance test reach-earning
 - [Parametric reproduction alone cannot replace an authoritative record](./parametric-reproduction-cannot-replace-an-authoritative-record.md) — contrasts: the carrier-persistence question this note leaves to the authority argument
-- [Oracle strength spectrum](./oracle-strength-spectrum.md) — see-also: the verification gradient that plausibly governs which claims can be earned
+- [Oracle strength spectrum](./oracle-strength-spectrum.md) — grounds: explains how the strength of the verification signal varies across claims
 - [Constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md) — grounds: why narrower artifacts survive when their reliability and cost gains dominate
 - [Sutton, The Bitter Lesson](../sources/wikipedia-bitter-lesson.ingest.md) — abstracted-from: the original argument, generalized here from human-versus-general-method to earned-versus-asserted reach
 - [In search of lost domain generalization](../sources/in-search-of-lost-domain-generalization.ingest.md) — evidenced-by: nine algorithms matched or beaten by tuned ERM under declared model selection; the reach-claim attribution is this note's

@@ -46,9 +46,13 @@ Commonplace separates explanations from procedures so a reader can consult the r
 
 The separation does not eliminate the tension. A methodology note might be loaded by an agent doing a design task. A skill description is read by humans deciding whether to invoke it. Within each tier, the question remains: who is the primary reader?
 
+A [study of AI context files in 466 open-source projects](../sources/context-engineering-ai-agents-oss.ingest.md) finds that projects use dedicated files to convey conventions to agents, with no established structure across those files. That documents the practice of writing for agents and leaves open how to meet both audiences’ needs.
+
+In one [Codex project report](../sources/harness-engineering-leveraging-codex-agent-first-world.ingest.md), the team prioritized making the repository legible to agents. That is one explicit choice of primary reader for a shared artifact.
+
 ## What goes wrong without this awareness
 
-**Assuming experience carries over.** A colleague may remember where they found a rule yesterday. By contrast, a fresh session cannot rely on an earlier lookup unless the system kept and uses something from it. Check whether the rule can be found from the task itself before relying on familiarity.
+**Assuming experience carries over.** A colleague may remember where they found a rule yesterday. By contrast, a fresh session cannot rely on an earlier lookup unless the system kept and uses something from it. Check whether the rule can be found from the task itself before relying on familiarity. When feedback changes what later sessions load, the [deployed system can learn despite fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md).
 
 **Naive mechanism-ism:** Treating the agent as "just a text processor" and ignoring human knowledge management traditions is equally wrong. Many human conventions *do* transfer — just not because the mechanisms are the same. [Model-resolved indirection adds interpretation work to LLM execution](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md), while indirection can burden humans through cognitive load. Both cases can favor resolving stable bindings before consumption, but for different reasons. The right approach evaluates each convention's specific arguments for transfer.
 
@@ -66,10 +70,5 @@ Relevant Notes:
 
 - [human writing structures transfer to LLMs because failure modes overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — exemplifies: the methodology of evaluating each human convention's specific arguments for LLM transfer
 - [Source-adoption policy](../reference/source-adoption-policy.md) — see-also: the adoption filter this note motivates; the policy says *how* to filter, this note says *why* filtering is necessary
-- [Model-resolved indirection adds interpretation work to LLM execution](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) — example: model-side binding work and human cognitive load can both favor resolving stable bindings before consumption, for different reasons
-- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — addresses the loading side of the dual-audience problem; this note identifies the writing side as a separate concern
-- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — context: the persistent adaptation path retained artifacts provide; agent statelessness reframes in-context as "loading" not "learning"
-- [Context Engineering for AI Agents in OSS](https://arxiv.org/pdf/2510.21413) — validates: empirical study of 466 OSS projects finds developers explicitly distinguish "README files for humans" from "AI context files for AI agents" — the dual-audience split observed at scale with no established conventions for resolving it
-- [Harness Engineering (Lopopolo, 2026)](https://openai.com/index/harness-engineering/) — extends: "codebase optimized for Codex's legibility first" is the extreme endpoint of dual-audience design — human readability as secondary to agent readability
 - [ADR 011 — notes must be accessible to external readers](../reference/adr/011-notes-must-be-accessible-to-external-readers.md) — see-also: GitHub Pages introduced a third audience (external readers with no KB context), requiring inline glosses for KB vocabulary
 - [design for the first-time human, except on access cost](./design-for-the-first-time-human-except-on-access-cost.md) — extends: sharpens the Navigation row of the dual-audience table into a single structural divider — access mode (sublinear vs linear) — and adds a per-consumer materialization fix

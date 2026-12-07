@@ -45,7 +45,6 @@ The KB's own CLAUDE.md illustrates this: universal rules are prescriptive ("No w
 Relevant Notes:
 
 - [constraining](./definitions/constraining.md) — grounds: the interpretation space these styles narrow, and the trade-off against relaxing it
-- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — applies: style choice interacts with loading tier — always-loaded favours prescriptive/prohibitive, on-demand can afford explanatory
-- [legal drafting solves the same problem as context engineering](./legal-drafting-solves-the-same-problem-as-context-engineering.md) — parallel: law's narrowing techniques (defined terms, enumeration, canons of interpretation) operate within instructions; writing styles describe how instructions are framed — two complementary taxonomies of the same activity
+- [legal drafting solves the same problem as context engineering](./legal-drafting-solves-the-same-problem-as-context-engineering.md) — contrasts: legal techniques narrow readings within an instruction, while writing styles change how the instruction is framed
 - [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — extends: prescriptive style is constraining within the instruction medium, short of extracting to code
 - [Toulmin Argument (Purdue OWL)](https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html) — evidenced-by: the "warrant" concept used in the explanatory style description originates from Toulmin's argumentation model

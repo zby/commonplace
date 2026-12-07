@@ -27,9 +27,9 @@ Each would require defining structure, adding validation, updating the type taxo
 
 The formal system didn't grow. A prompt absorbed the requirement.
 
-## The constraining spectrum
+## Activation and response
 
-Ad hoc prompts sit at the loosest end of the [enforcement gradient](./methodology-enforcement-is-constraining.md): instructions → skills → hooks → scripts. Maximally flexible, zero infrastructure cost, but also zero validation and zero reuse. [Typed callables](./instructions-are-typed-callables.md) sit at the other end — declared signatures, validated inputs, composable skills. Both are correct for different moments. Typed callables are right for operations that recur (`/connect`, `/validate`, `/ingest`). Ad hoc prompts are right for operations that might happen once, or whose shape isn't clear yet.
+An ad hoc prompt leaves both [enforcement decisions](./methodology-enforcement-is-constraining.md) to the current interaction. The caller decides when to use it, and the model interprets what counts as satisfying it. [Typed callables](./instructions-are-typed-callables.md) add declared signatures and input validation, while invocation can still be optional. Typed callables are right for operations that recur (`/connect`, `/validate`, `/ingest`). Ad hoc prompts are right for operations that might happen once, or whose shape isn't clear yet.
 
 The maturation trajectory is: write ad hoc prompts first, notice when you're writing the same kind repeatedly, extract a skill. The prompt equivalent of "write the code three times, then extract a function." This is [lowest-friction capture, then progressive refinement](./wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md) applied to the skill layer. Repetition reveals the stable procedure; skill extraction then reshapes that procedure for execution. The ad hoc prompt carries reasoning about what to do and why, while the extracted skill keeps the procedure and drops the justification.
 
@@ -55,7 +55,6 @@ Ad hoc extension without schema changes is possible because [instructions and co
 Relevant Notes:
 
 - [instructions-are-typed-callables](./instructions-are-typed-callables.md) — contrasts: skills should declare signatures. This note argues for the untyped end — ad hoc instructions that absorb requirements without schema changes. Both are correct for different moments.
-- [methodology-enforcement-is-constraining](./methodology-enforcement-is-constraining.md) — foundation: the gradient from instructions to scripts. Ad hoc instructions notes are the loosest point on this gradient.
 - [Programming practices for prompts need evidence matched to the question](./programming-practices-for-prompts-need-question-specific-evidence.md) — extends: this note adds a practice that goes the other direction — sometimes staying at the prompt level is the right choice, not a failure to compile
 - [Code and prompts can share a unified interface so programmers choose between them as systems evolve](./a-unified-interface-lets-programmers-choose-prompts-or-code.md) — enables: a unified interface makes it possible to start with a prompt and later extract to code without changing call sites
 - [a-functioning-kb-needs-a-workshop-layer-not-just-a-library](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) — extends: the workshop layer is where ad hoc instructions live; the library is where they constrain into skills

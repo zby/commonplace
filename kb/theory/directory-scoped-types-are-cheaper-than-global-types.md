@@ -72,5 +72,5 @@ Relevant Notes:
 
 - [collections and types](../reference/collections-and-types.md) — see-also: how Commonplace instantiates the thin-global, collection-local split and resolves both scopes by path
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: the loading economy argument applies to types the same way it applies to instructions
-- [why directories despite their costs](./why-directories-despite-their-costs.md) — directories already carry local conventions; this note proposes making that load-bearing for types
-- [document types should be verifiable](./document-types-should-be-verifiable.md) — the verifiability principle still applies, but verification becomes directory-scoped
+- [why directories despite their costs](./why-directories-despite-their-costs.md) — grounds: directory structure already carries local conventions, which makes the collection a usable boundary for specialized contracts
+- [document types should be verifiable](./document-types-should-be-verifiable.md) — grounds: verifiability gives types value in a consuming system; a local type still needs checkable claims

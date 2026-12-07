@@ -57,7 +57,7 @@ Giving the unresolved design judgment to an unconstrained model would change all
 
 ## What the classification does not claim
 
-The trace establishes neither whole-pathway computational closure nor improvement beyond the adopted criterion. Human inclusion makes membership cheap; comparison must use [the four-part pathway profile](../../tags/self-improving-systems-README.md), whose comparison across time or differently decomposed systems remains [an open measurement problem](../measuring-autonomy-well-enough-to-see-it-improve-is-an-open-problem.md). A broader [six-path Commonplace audit](../../reports/retained/six-commonplace-paths-establish-broad-addressability-not-completeness.md) establishes wide addressability without establishing complete coverage; separately, generic maintainer admission is its strongest gap in the broader revision affordance.
+The trace establishes neither whole-pathway computational closure nor improvement beyond the adopted criterion. Human inclusion makes membership cheap; comparison must keep reflective structure, improvement dynamics, governance, and actor allocation distinct, as in [the cross-system placements](./real-self-improving-systems-occupy-combinations-no-rung-captures.md). Comparing those dimensions across time or differently decomposed systems remains [an open measurement problem](../measuring-autonomy-well-enough-to-see-it-improve-is-an-open-problem.md). A broader [six-path Commonplace audit](../../reports/retained/six-commonplace-paths-establish-broad-addressability-not-completeness.md) establishes wide addressability without establishing complete coverage; separately, generic maintainer admission is its strongest gap in the broader revision affordance.
 
 ---
 
@@ -71,7 +71,6 @@ Relevant Notes:
 - [Reflective system](../definitions/reflective-system.md) — defined-in: the boundary-parametric causal self-representation criterion discharged here
 - [Self-improving system](../definitions/self-improving-system.md) — defined-in: the evidence-responsive operative self-change criterion and pathway-relative reflective distinction
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — grounds: why the human-inclusive reflective attribution is paired with a computational allocation profile
-- [Real self-improving systems occupy combinations no single rung captures](./real-self-improving-systems-occupy-combinations-no-rung-captures.md) — rests-on: why reflective structure, dynamics, governance, and allocation stay distinct in the classification
 - [Reflective coverage is graded across representational forms](../reflective-coverage-is-graded-across-representational-forms.md) — grounds: the coverage criterion this system meets unevenly, and whose open self-modeling questions autonomous diagnosis would need answered
 - [Warranted autonomy is bounded by oracle domain](../warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: why moving a function to a computational component does not by itself warrant the decision
 - [A methodology governs its own extension only as far as it settles the meta-decisions it raises](../a-methodology-governs-its-own-extension-only-as-far-as-it-settles.md) — grounds: the methodological-closure property assessed separately from reflectivity

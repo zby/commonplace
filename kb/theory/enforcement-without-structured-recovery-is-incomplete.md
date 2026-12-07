@@ -23,7 +23,7 @@ The gap is sharpest at the warning-hook level. Warning hooks target soft violati
 
 ## Recovery as a typed strategy
 
-The [ABC framework](https://arxiv.org/html/2602.22302v1) provides vocabulary for this missing layer. ABC distinguishes three recovery strategies for soft constraint violations, ordered by cost and human involvement:
+The [ABC framework](../sources/agent-behavioral-contracts-formal-specification-runtime.ingest.md) provides vocabulary for this missing layer. ABC distinguishes three recovery strategies for soft constraint violations, ordered by cost and human involvement:
 
 1. **Corrective action** — the agent fixes the violation directly. This requires knowing what "fixed" looks like — a hard oracle for the corrected state.
 2. **Fallback chain** — if direct correction fails, the agent falls back to a simpler, safer strategy. This requires pre-specified fallback options.
@@ -39,7 +39,7 @@ These three strategies extend the enforcement gradient with a recovery column:
 | Hook (block) | event fires, operation rejected (reliable) | corrective action (fix and retry); fallback (simpler approach); escalation (ask user) |
 | Script | deterministic check (reliable) | deterministic correction if possible; escalation if not |
 
-Reading the table top to bottom, a pattern emerges: the viable recovery strategy at each layer is constrained by how much the system knows about the correct state. Scripts can sometimes auto-correct because they operate on structured data with hard oracles. Warning hooks can teach the fix but cannot guarantee the agent applies it. Instructions cannot even guarantee the agent notices the problem. Recovery automation tracks oracle strength.
+Reading the table top to bottom, a pattern emerges: the viable recovery strategy at each layer is constrained by how much the system knows about the correct state. Scripts can sometimes auto-correct because they operate on structured data with hard oracles. Warning hooks can teach the fix but cannot guarantee the agent applies it. Instructions cannot even guarantee the agent notices the problem. Recovery automation tracks oracle strength. The [reliability account](./reliability-dimensions-map-to-oracle-hardening-stages.md) treats the ability to respond to failures as a safety dimension.
 
 ## Oracle strength constrains recovery automation
 
@@ -64,7 +64,4 @@ Relevant Notes:
 - [methodology-enforcement-is-constraining](./methodology-enforcement-is-constraining.md) — extends: adds the recovery column missing from the enforcement gradient; the gradient captures detection and blocking but not what happens after
 - [error-messages-that-teach-are-a-constraining-technique](./error-messages-that-teach-are-a-constraining-technique.md) — extends: teaching messages are the inform axis of recovery but stop at "teaches the fix" — this note adds the structured follow-through (corrective → fallback → escalation) that turns teaching into recovery
 - [final task success does not establish intended-path health](./final-task-success-does-not-establish-intended-path-health.md) — extends: fallback strategy also needs an independent path signal; terminal success alone cannot show that the prescribed mechanism stayed healthy
-- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — determines: oracle strength constrains which recovery strategies are viable; hard oracles enable auto-correction, soft oracles require agent interpretation, no-oracle means no structured recovery
-- [ABC: Agent Behavioral Contracts](https://arxiv.org/html/2602.22302v1) — provides framework: the corrective → fallback → escalation recovery vocabulary and Drift Bounds Theorem that formalise the missing layer
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — mechanism: error correction through repetition is one implementation of automated recovery for soft-oracle domains — amplification converts weak detection into reliable correction
-- [reliability-dimensions-map-to-oracle-hardening-stages](./reliability-dimensions-map-to-oracle-hardening-stages.md) — contextualises: the safety dimension ("what happens when it doesn't work?") is the recovery question stated as a reliability property

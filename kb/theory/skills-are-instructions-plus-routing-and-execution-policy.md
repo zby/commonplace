@@ -90,9 +90,8 @@ Summarizing portability:
 
 Relevant Notes:
 
-- [skills derive from methodology](./skills-derive-from-methodology.md) — foundation: the source-to-procedure relationship shared by skills and instructions
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: the loading hierarchy both participate in
-- [always-loaded context mechanisms in agent harnesses](./always-loaded-context-mechanisms-in-agent-harnesses.md) — context: the discovery surfaces through which both are found
-- [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — context: instructions sit on the constraining gradient between ad-hoc notes and skills
+- [always-loaded context mechanisms in agent harnesses](./always-loaded-context-mechanisms-in-agent-harnesses.md) — grounds: system prompt files and capability listings provide the discovery surfaces compared here
+- [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — contrasts: packaging governs how a procedure is invoked, while enforcement depends on what activates a rule and what happens on violation
 - [ad hoc prompts extend the system without schema changes](./ad-hoc-prompts-extend-the-system-without-schema-changes.md) — contrasts: ad hoc notes are one-off; instructions are reusable execution-oriented procedures
 - [instructions are typed callables](./instructions-are-typed-callables.md) — extends: instructions, like skills, have implicit type signatures

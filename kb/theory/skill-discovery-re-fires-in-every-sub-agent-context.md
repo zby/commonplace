@@ -11,7 +11,7 @@ Skill discovery and matching is per-agent-context and autonomous, not scoped to 
 
 ## Evidence
 
-The concrete case is the retired `write-agent-memory-system-review` skill, which delegated review-drafting to a fresh sub-agent worker.
+The concrete case is the [retired `write-agent-memory-system-review` skill](https://github.com/zby/commonplace/blob/70c0ff32c7d1c6be3eda4846d23bb22e843cd261/kb/instructions/write-agent-memory-system-review/SKILL.md), which delegated review-drafting to a fresh sub-agent worker.
 
 **First incident.** A worker was handed the whole skill file and read all of it, including steps addressed only to the parent. It misclassified itself as needing "local-fallback drafting authorization" — a decision the skill assigns to the parent only, made before any worker is ever spawned (`SKILL.md` step 8: "This is a parent-only decision, made before any worker exists"). The worker acted on a step that was never addressed to it.
 
@@ -54,4 +54,3 @@ Relevant Notes:
 - [topology, isolation, and verification form a causal chain for reliable agent scaling](./topology-isolation-and-verification-form-a-causal-chain-for-reliable.md) — extends: isolation is a named prerequisite, and this is a concrete way the isolation boundary is leakier than the parent-constructs-the-context model assumes
 - [an author should fix what the executor can't determine, not what it will](./fix-what-the-executor-cant-determine-not-what-it-will.md) — extends: the worker's task text is exactly "the task prompt an orchestrator hands a subagent" that note discusses; mitigation #2 here is a concrete instance of fixing a privileged fact the executor cannot reach on its own — that an auto-loaded skill resembling its brief is a trap
 - [session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — contrasts: a second, orthogonal default-context leak vector — session history flows in by conflating storage with loading; skill discovery flows in because the harness always-advertises the menu
-- [write-agent-memory-system-review skill](https://github.com/zby/commonplace/blob/70c0ff32c7d1c6be3eda4846d23bb22e843cd261/kb/instructions/write-agent-memory-system-review/SKILL.md) — see-also: the frozen historical skill whose delegated worker exhibited the leak and carried the reactive mitigation

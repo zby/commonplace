@@ -17,7 +17,9 @@ The comparison that matters is the *realized* execution context, not the instruc
 
 The saving matters before any hard token limit is reached. Frontloading can be constitutive because it shapes what fits in a consuming call's effective context: without the pre-step, the call may become less reliable through missed instructions, shallow reasoning, stale material treated as live, or budget spent interpreting setup. This follows from the broader point that [soft degradation can bind before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md). The cited evidence establishes that possibility across several task shapes, not its prevalence. Frontloading can mitigate volume, interference, or complexity costs in workloads where one of those pressures creates the soft boundary. It is also economic when one build-time, install-time, or session-start computation saves many runtime calls from repeating the same work.
 
-Discovery avoidance is the practical version of the same pattern. Pre-resolving paths, endpoints, or configuration means that the agent does not spend runtime context determining them. The resolution happens outside the consuming call. It replaces what the agent would otherwise have to determine with what is already known.
+For example, [resolving paths, endpoints, or configuration upstream](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) supplies values the consuming call would otherwise spend context discovering.
+
+The [instruction loading hierarchy](./instruction-specificity-should-match-loading-frequency.md) addresses the same context cost by controlling when the consumer sees an instruction.
 
 ## What to frontload
 
@@ -30,7 +32,7 @@ The basic test is whether the value is known before the consuming call runs.
 - Template expansion — a [generated skill stub](../reference/architecture.md#where-the-library-is-read) gives the agent the installed skill's path rather than asking it to discover the location
 - Caller-resolved inputs — what a parent agent has discovered, decided, or framed at runtime, packaged into instructions for a sub-agent that doesn't see the parent's conversation
 
-What counts as known-before-the-call depends on the consumer. State that is dynamic for a parent agent's LLM can be static for a sub-agent it spawns. This is possible because the parent can package its judgment as a self-contained instruction. Hybrid sub-procedures are common: frontload the known parts and instruct the rest.
+What counts as known-before-the-call depends on the consumer. State that is dynamic for a parent agent's LLM can be static for a sub-agent it spawns. This is possible because the parent can package its judgment as a self-contained instruction. Hybrid sub-procedures are common: frontload the known parts and instruct the rest. [Ad hoc prompts](./ad-hoc-prompts-extend-the-system-without-schema-changes.md) can package that judgment at a clean context boundary for one call.
 
 A frontloaded artifact also needs a validity window: the span during which its pre-computed inputs remain accurate. If inputs may change before the consuming call, include enough [lineage](./definitions/lineage.md) information to support refresh, enough timestamp information to support refresh, or enough detail in a regeneration instruction to support refresh. Here, lineage states what the artifact depends on and when it must be regenerated.
 
@@ -48,10 +50,7 @@ Inlining is the most common realization: it substitutes the pre-computed result 
 
 Relevant Notes:
 
-- [Model-resolved indirection adds interpretation work to LLM execution](./model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) — overlaps: upstream variable resolution can be frontloading and constraining; it becomes codification only when a formal mechanism consumes the resolved value
 - [Soft degradation can bind before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — grounds: frontloading can avoid degradation from volume, complexity, and interference in affected workloads rather than only avoiding hard token overflow
-- [Ad hoc prompts extend the system without schema changes](./ad-hoc-prompts-extend-the-system-without-schema-changes.md) — application: ad hoc instruction artifacts frontload caller judgment at a clean context boundary, but should not merely duplicate stable skill contracts
-- [Instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — motivates: the context loading hierarchy is one response to execution context being the bottleneck
 - [Frontloading can specialize instructions around known inputs](./frontloading-can-specialize-instructions-around-known-inputs.md) — extends: specialization identifies static inputs and the behavior-preservation obligation of replacing their computation
 - [An author should fix what the executor can't determine, not what it will](./fix-what-the-executor-cant-determine-not-what-it-will.md) — extends: a second cost the frontload-or-not decision must weigh — freezing a situation-dependent value forfeits the executor's runtime advantage even when it saves context
 - [Machine Studying](../sources/machine-studying.ingest.md) — evidenced-by: in preliminary Qwen3.5-9B Studying-DSPy runs, a repository cheatsheet improved low-budget performance and the unmodified agent caught up under forced 20-iteration search; reading this as frontloading is this note's bounded transfer, and the source reports no corresponding OpenClaw effect

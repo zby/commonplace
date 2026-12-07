@@ -19,6 +19,4 @@ That reframes the question. The hard problem is not whether hidden loops *can* r
 
 Relevant Notes:
 
-- [subtasks that need different tools force loop exposure in agent frameworks](./subtasks-that-need-different-tools-force-loop-exposure-in-agent.md) — consequence: changing the next step's capability surface is where hidden-scheduler recovery becomes awkward
-- [semantic sub-goals that exceed one context window become scheduling problems](./semantic-sub-goals-that-exceed-one-context-window-become-scheduling.md) — consequence: large semantic sub-goals require explicit orchestration over many smaller semantic calls
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: explains why orchestration is naturally modeled as symbolic scheduling over bounded calls

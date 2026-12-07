@@ -31,7 +31,7 @@ These are all things the agent can recognise without deep analysis — pattern-m
 
 The arscontexta note describes a bidirectional relationship: "The agent gets better at navigating the graph. And the graph gets better at being navigated." In our system this co-evolution is mediated by the log. The agent's traversal experience generates improvement signals; processing those signals improves the graph; the improved graph makes future traversals more productive.
 
-The key difference from Luhmann's Zettelkasten (and arscontexta's model) is that we explicitly defer the improvement rather than doing it in-place. Luhmann could scribble a correction on a card in seconds. An LLM agent improving a note requires loading writing methodology, which is expensive. The log is the mechanism that preserves the co-evolution pattern while respecting the cost structure of LLM agents.
+The key difference from Luhmann's Zettelkasten (and [Ars Contexta’s model](../agent-memory-systems/reviews/arscontexta.md)) is that we explicitly defer the improvement rather than doing it in-place. Luhmann could scribble a correction on a card in seconds. An LLM agent improving a note requires loading writing methodology, which is expensive. The log is the mechanism that preserves the co-evolution pattern while respecting the cost structure of LLM agents.
 
 ---
 
@@ -39,6 +39,5 @@ Relevant Notes:
 
 - [wikiwiki principle](./wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md) — grounds: the log is zero-friction capture; processing is progressive refinement
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: the agent shouldn't load writing methodology during traversal, which is why we defer
-- [Indexes lower recall when they suppress retrieval that would find more](./indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — the log can catch staleness before apparent completeness suppresses a broader discovery route
-- [Ars Contexta](../agent-memory-systems/reviews/arscontexta.md) — source: the incremental formalization insight that motivated this design
+- [Indexes lower recall when they suppress retrieval that would find more](./indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — grounds: when a stale index appears exhaustive it can suppress further retrieval, which makes the omission worth logging
 - [Context isolation for focus conflicts with global prioritization](./context-isolation-for-focus-conflicts-with-global-prioritization.md) — exemplifies: instantiates the narrow-deep execution versus wide-shallow triage split by logging noticed defects for a later pass instead of prioritizing them inside a focused reading context

@@ -9,7 +9,7 @@ tags: [learning-theory, computational-model, constraining]
 
 LLMs can generate code from a spec — spec in, code out. Generation alone does not establish the guarantees expected of a conformant compilation. The LLM produces one candidate implementation and may make choices the spec leaves unsettled. The output is a candidate [program refinement](./definitions/program-refinement.md), not evidence of conformance. Judging it requires an applicable interpretation of the spec; disputed permission boundaries must be settled or reported. The [two accounts of prompting](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) distinguish these questions.
 
-Adopting the generated code immediately is **one-shot constraining**: the operation is committed to the candidate's choices before they have been checked. Producing code alone does not make it authoritative. Once adopted, the implementation can exclude alternatives the English requirement allowed, or implement a reading whose permissibility remains disputed.
+Adopting the generated code immediately is **one-shot [constraining](./definitions/constraining.md)**: the operation is committed to the candidate's choices before they have been checked. Producing code alone does not make it authoritative. Once adopted, the implementation can exclude alternatives the English requirement allowed, or implement a reading whose permissibility remains disputed.
 
 The alternative is **progressive constraining**: don't freeze on one run. Observe the LLM's behavior across many runs, identify which interpretations it consistently favours, and check those stable patterns against the requirement before extracting them into deterministic code. Leave unresolved cases with an explicit route for judgment or clarification.
 
@@ -30,6 +30,4 @@ Relevant Notes:
 
 - [prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: the English account, under which an instruction permits several behaviors and the executor produces one
 - [program refinement](./definitions/program-refinement.md) — grounds: a generated implementation is a candidate refinement; observed runs show a pattern is stable, and the check against the applicable requirement is what makes the commitment a refinement step
-- [codification](./definitions/codification.md) — related: progressive constraining is codification applied only to patterns that stabilize across runs
-- [constraining](./definitions/constraining.md) — related: both modes are constraining moves; they differ in when commitment happens
 - [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md) — contrasts: selecting one generated artifact immediately fixes result identity, while progressive constraining waits for repeated evidence before narrowing semantics

@@ -12,7 +12,7 @@ assertion loses standing. It was wrong, and the fact that the system once held
 it makes nothing about the subject true. When a system supersedes a residual
 choice, the earlier prescription stops governing, but the choice event remains
 true: the system committed to X at t. At least one reliable witness to that
-event must survive when no other retained artifact can reconstruct it.
+event must survive when no other retained artifact can reconstruct it. The [memory checklist](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax) distinguishes retrieving what was true at a past date from selecting the rule that governs today.
 
 The asymmetry comes from the role that remains after displacement. A belief
 answers to evidence independent of what the system once thought. A choice event
@@ -110,5 +110,4 @@ Relevant Notes:
 - [History has one chance to become checkable](./history-has-one-chance-to-become-checkable.md) — grounds: why an unrecorded choice is not reconstructable later, which is what makes the retention obligation bite
 - [Artifact classification separates content kind, lineage, and authority](./artifact-classification-separates-content-kind-lineage-and-authority.md) — contrasts: assigns the maintenance operation to production relation, where this note asks which truth role and witness survive that operation
 - [A compact, refreshable whole-picture narrative can replace infeasible fragment reconciliation](./evolving-understanding-needs-holistic-rewrite-not-composition.md) — mechanism: describes the holistic-rewrite regime this note assigns to beliefs, including why appended pivot logs are the wrong shape for it
-- [Retire, redact, supersede, and relax memory](../notes/checklist-for-agentic-memory-systems.md#retire-redact-supersede-relax) — contrasts: lifecycle states answer "what is current?" while temporal memory answers "what was true then?", a second reason to retain history that is orthogonal to the standing question here
 - [ADR type specification](../reference/types/adr.md) — evidenced-by: the append-only decision-record contract preserves the choice event and alternatives even after its prescription loses current authority

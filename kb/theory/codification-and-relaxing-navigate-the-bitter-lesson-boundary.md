@@ -60,5 +60,5 @@ Relevant Notes:
 - [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — grounds: local conformance and fitness for purpose need different checks.
 - [the verifiability gradient](./verifiability-gradient.md) — grounds: available checks guide whether to extract a rule into a script or validator
 - [constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md) — grounds: the trade-off code-extraction codification can enact
-- [spec mining as codification](./spec-mining-as-codification.md) — the bottom-up extraction method that avoids the vision-feature failure mode
+- [spec mining as codification](./spec-mining-as-codification.md) — mechanism: describes how to extract rules from successful cases without fixing candidate features up front
 - [relaxing signals](./operational-signals-that-a-component-is-a-relaxing-candidate.md) — mechanism: detects when codified components are encoding vision features

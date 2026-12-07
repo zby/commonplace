@@ -15,7 +15,7 @@ This note argues for a different unit of analysis: start from concrete user stor
 
 The right unit isn't "read" or "write" — it's a complete user story with its full chain of agent actions.
 
-**Write a note.** A user asks to capture an insight. The agent must: find related notes → read them → read the applicable type definition → read the writing conventions → write the note → connect it to existing knowledge.
+**Write a note.** A user asks to capture an insight. The agent must: find related notes → read them → read the applicable type definition → read the writing conventions → write the note → connect it to existing knowledge. The [write-a-note scenario](../../tests/scenarios/write-a-note.md) includes an optional link-discovery step. The [evaluation procedure](../instructions/evaluate-scenarios/SKILL.md) measures the cost with and without that step.
 
 **Ingest a source.** A user provides a URL. The agent must: fetch the URL → read the source type definition → write a structured extraction → find related notes → write a source review → update connections.
 
@@ -79,8 +79,6 @@ It's less useful for a system with a single user story (the decomposition degene
 
 Relevant Notes:
 
-- [Write-a-note scenario](../../tests/scenarios/write-a-note.md) — exemplifies: the [evaluation procedure](../instructions/evaluate-scenarios/SKILL.md) measures writing alone separately from writing followed by link discovery
-- [Instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — confirms: the loading hierarchy (always-loaded → on-demand → methodology fallback) maps directly onto the step frequency patterns in the decomposition
 - [Always-loaded context mechanisms in agent harnesses](./always-loaded-context-mechanisms-in-agent-harnesses.md) — extends: different always-loaded surfaces have different affordances and map onto different scenario patterns
 - [agents-navigate-by-deciding-what-to-read-next](./agents-navigate-by-deciding-what-to-read-next.md) — grounds: the "find related notes" step works well precisely because navigation hints (descriptions, titles) are optimised for agent read/skip decisions
 - [skills derive from methodology](./skills-derive-from-methodology.md) — grounds: the escalation path is the coverage gap in action — when the procedure doesn't cover the case, the agent needs the source

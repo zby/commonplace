@@ -158,6 +158,7 @@ If that works, the next step would be a mutation-based KB experiment where the j
 
 - Does pairwise judgment improve discrimination itself, or mostly reduce prompt-interpretation noise?
 - Is round-robin the right aggregation method, or would partial tournaments / Swiss-style comparisons preserve most of the benefit at lower cost?
+- Could [Autocontext’s judge-guided revision loop](../../agentic-system-analyses/retained/greyhaven-ai--autocontext/runtime.md#rt-rte-task-revision) host the proposed pairwise-versus-scalar comparison?
 - Are there tasks where scalar scores are actually better because absolute thresholds matter more than local comparisons?
 - How much human agreement is required before this becomes a meaningful judge benchmark rather than a disagreement study?
 - Should the benchmark optimize for winner selection only, or for full ranking fidelity?
@@ -167,6 +168,5 @@ If that works, the next step would be a mutation-based KB experiment where the j
 Relevant Notes:
 
 - [oracle-strength-spectrum](../oracle-strength-spectrum.md) — **extends**: turns that note's abstract oracle-hardening question into a concrete experimental program
-- [error-correction-works-above-chance-oracles-with-decorrelated-checks](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — **qualifies**: asks whether pairwise comparison improves the base signal before amplification, rather than replacing amplification
-- [Autocontext](../../agentic-system-analyses/retained/greyhaven-ai--autocontext/runtime.md#rt-rte-task-revision) — **possible test site**: its judge-guided output-revision loop is implemented; comparing pairwise ranking with scalar judging there is a proposed experiment, not a reported result
-- [quality-signals-for-kb-evaluation](../quality-signals-for-kb-evaluation.md) — **parallel**: another brainstorming note about manufacturing better soft oracles, but at KB-wide rather than candidate-ranking scope
+- [error-correction-works-above-chance-oracles-with-decorrelated-checks](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — contrasts: this experiment changes the initial judgment signal; repeated decorrelated checks amplify a signal that already discriminates
+- [quality-signals-for-kb-evaluation](../quality-signals-for-kb-evaluation.md) — contrasts: the KB-wide proposal composes several quality signals; this experiment tests the input judgment used to rank individual candidates

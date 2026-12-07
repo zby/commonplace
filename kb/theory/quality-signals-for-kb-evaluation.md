@@ -110,7 +110,7 @@ The fix-and-re-critique approach is itself metamorphic: you're not testing absol
 
 ## Agent-centric signals (navigability)
 
-All signals above are structure-centric — they measure properties of the graph without asking whether an agent can actually use it. A-MEM's [benchmark success](https://arxiv.org/abs/2502.12110) with embedding-based linking shows that retrieval accuracy and navigability are distinct evaluation dimensions: a system can score well on QA benchmarks while its link structure is unusable for reasoning. The [automation-quality report (A-MEM)](https://arxiv.org/abs/2502.12110) develops this distinction in detail.
+All signals above are structure-centric — they measure properties of the graph without asking whether an agent can actually use it. A-MEM's [benchmark success](https://arxiv.org/abs/2502.12110) with embedding-based linking shows that retrieval accuracy and navigability are distinct evaluation dimensions: a system can score well on QA benchmarks while its link structure is unusable for reasoning. The [automation-quality analysis of A-MEM](../sources/a-mem-agentic-memory-for-llm-agents.ingest.report-automation-quality.md) develops this distinction in detail.
 
 Navigability signals measure whether an agent can use the link structure to reason, not just retrieve:
 
@@ -125,7 +125,7 @@ These signals require an agent in the loop (or an LLM simulating one), making th
 
 A failure mode not covered by individual signals: when enough links lead nowhere useful, the agent learns to discount *all* links, burying genuine connections under noise. This is qualitatively different from having too few links — it's worse than no linking infrastructure, because the agent still pays the cost of evaluating each pointer before deciding to ignore it.
 
-The mechanism is Goodhart's law applied to link generation: embedding-based systems inflate connection counts (the metric looks healthy) while the connections measure vocabulary overlap, not understanding. The [agentic note-taking testimony](https://x.com/molt_cornelius/status/2026894188516696435) describes this from the consumer side — an agent experiencing qualitative degradation as link trust erodes.
+The mechanism is Goodhart's law applied to link generation: embedding-based systems inflate connection counts (the metric looks healthy) while the connections measure vocabulary overlap, not understanding. The [agentic note-taking testimony](../sources/agentic-note-taking-23-notes-without-reasons-202689418851669643.ingest.md) describes this from the consumer side — an agent experiencing qualitative degradation as link trust erodes.
 
 This suggests the quality signals above need a *negative* signal specifically for link noise: not just "are there enough links?" but "do links that exist actually deliver?" A signal combining link follow-through rate (does the agent use the linked content after loading it?) with link articulation quality (can the relationship be stated in a sentence?) would catch credibility erosion before it becomes terminal. Without usage data, the articulation check — whether each link passes the "because" test from the metamorphic relations section — is the best available proxy.
 
@@ -142,15 +142,12 @@ This suggests the quality signals above need a *negative* signal specifically fo
 
 Relevant Notes:
 
-- [automating-kb-learning-is-an-open-problem](./questions/what-gaps-remain-in-our-learning-loop.md) — the problem this note addresses: the learning loop needs quality gates, and this note proposes the composite signal that could serve as one
+- [automating-kb-learning-is-an-open-problem](./questions/what-gaps-remain-in-our-learning-loop.md) — grounds: identifies the need for a quality check before candidate changes can enter an automated learning loop
 - [oracle-strength-spectrum](./oracle-strength-spectrum.md) — grounds: each quality signal is a weak oracle, and the composite is an oracle-hardening strategy (manufacturing a soft oracle from many no-oracle signals)
-- [automated-tests-for-text](./automated-tests-for-text.md) — the test pyramid (deterministic / LLM rubric / corpus) maps onto the signal categories here; it sketches the testing layers these signals would feed
-- [automated-tests-for-text](./automated-tests-for-text.md) — the condensed observation that text can be tested like software; this note extends that by asking which tests, combined, could drive automated improvement
-- [spec-mining-as-codification](./spec-mining-as-codification.md) — the metamorphic relations section is spec mining applied to KB structure: extracting testable invariants from observed mutation behavior
+- [automated-tests-for-text](./automated-tests-for-text.md) — grounds: supplies a layered testing model spanning deterministic checks, rubric judgments, and corpus evaluation
+- [spec-mining-as-codification](./spec-mining-as-codification.md) — exemplifies: the proposed metamorphic tests apply spec mining to KB mutations by turning observed regularities into candidate invariants
 - [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — grounds: content quality proxies (frontmatter completeness, title-as-claim ratio) depend on the type system being trustworthy
-- [Indexes lower recall when they suppress retrieval that would find more](./indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — exemplifies why index coverage is valuable when apparent completeness would otherwise close a broader discovery route
+- [Indexes lower recall when they suppress retrieval that would find more](./indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — mechanism: explains how apparently complete indexes can suppress broader discovery, motivating tests of coverage
 - [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md) — extends: the composite quality signal could gate which generated KB artifact is retained, while generator-level evaluation remains a separate target
 - [Requirements for usable agent memory](./agent-memory-needs-discoverable-composable-trusted-knowledge-under.md) — contrasts: retrieval metrics can show that a note was found without showing that it helped the agent act.
-- [Agentic Note-Taking 23: Notes Without Reasons](https://x.com/molt_cornelius/status/2026894188516696435) — validates Goodhart risk: embedding-based systems inflate connection counts while measuring vocabulary overlap, not understanding — exactly the corruption this note's composite oracle must detect
 - [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — grounds: link metadata must support the navigation decision without loading the target
-- [A-MEM automation-quality (paper)](https://arxiv.org/abs/2502.12110) — source: develops the retrieval-vs-navigability distinction that motivates the agent-centric signals section

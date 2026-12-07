@@ -68,7 +68,4 @@ Relevant Notes:
 
 - [009-link-relationship-semantics](../reference/adr/009-link-relationship-semantics.md) — see-also: defines link semantics (relationship types, context phrases); this note adds the strength dimension the ADR doesn't address
 - [Ranking link candidates under a fixed inspection budget](../reference/proposals/ranking-link-candidates-under-a-fixed-inspection-budget.md) — see-also: proposes testing whether citations that rely on a premise help select a useful link target.
-- [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — link strength is a traversal heuristic: strong links are worth following, weak links are maybes
-- [quality signals for KB evaluation](./quality-signals-for-kb-evaluation.md) — strong-to-weak link ratio is a graph health signal
 - [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — grounds: "since [claim-title]" is visibly a premise link
-- [Ars Contexta](../agent-memory-systems/reviews/arscontexta.md) — the credibility erosion problem: unweighted link counts let noise drown signal; link-weighted scoring prevents this

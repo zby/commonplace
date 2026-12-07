@@ -45,4 +45,4 @@ Execution changes the state against which both burdens are measured, so routing 
 Relevant Notes:
 
 - [Knowledge-access architecture must be evaluated end to end, not by retrieval alone](./knowledge-access-architecture-must-be-evaluated-end-to-end.md) — extends: uses this distinction as one checkpoint in a wider evaluation boundary
-- [soft degradation often binds before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — its account of task-dependent context costs bounds how both burdens appear within a model call
+- [soft degradation often binds before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — grounds: task-dependent context costs can limit both access and transformation within a single call

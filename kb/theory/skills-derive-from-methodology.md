@@ -32,7 +32,7 @@ The relationship is the one described in [theory and methodology form a two-laye
 Key properties:
 
 - **Same substance, different concentration.** Both remain natural language under the consumption path considered here — reorganization for use, not adoption of a semantic reference.
-- **The source stays live.** Codification can replace natural-language interpretation for an operation without making its source reasoning obsolete. Here the methodology remains the fallback layer — you return to it when the skill doesn't cover your case. A domain where claim-titles don't work well requires going back to the methodology to reason about what to change.
+- **The source stays live.** Codification can replace natural-language interpretation for an operation without making its source reasoning obsolete. Here the methodology remains the fallback layer — you return to it when the skill doesn't cover your case. A domain where [claim titles cannot serve as premises](./title-as-claim-enables-traversal-as-reasoning.md) requires going back to the methodology to reason about what to change.
 - **The process requires judgment.** Producing a skill isn't mechanical compilation. A different person reading the same methodology would produce a meaningfully different skill. What to extract, what to leave behind, what sequence to impose on ideas that aren't inherently sequential — these are the region and selection choices of the two-layer structure's coverage bet, and they encode a hypothesis about which cases the skill will actually face.
 - **The steps do not determine their rationale.** Someone reading only the `/connect` steps can follow them, but the steps alone need not explain why a particular check matters.
 - **Omission keeps the routine case short.** A skill can leave out an argument without making it unavailable. A link from a step to its rationale gives the reader a direct route; search may offer another.
@@ -75,8 +75,6 @@ Relevant Notes:
 - [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — contrasts: that note covers enforcement reliability (how reliably is methodology followed); this note covers derivation (how skill content relates to methodology content)
 - [codification](./definitions/codification.md) — contrasts: codification changes form under a consumption path, by rewriting or adoption; skill derivation alone does neither
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — enables: the loading hierarchy is the architectural consequence of the skill tier being worked out from the methodology tier
-- [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — example source: one of several methodology notes the /connect skill was worked out from
-- [Skill Synthesis (Cramer)](https://x.com/zeeg/status/2032179291031806408) — counterexample: skills produced directly from domain artifacts (commit history, patches) without an intermediate theory layer — abstracted lineage, not derivation from a retained generator
 
 Operationalized into:
 

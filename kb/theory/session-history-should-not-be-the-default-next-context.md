@@ -53,7 +53,7 @@ Compression at the boundary produces the artifact; the selection step decides wh
 
 Random Labs' Slate is the main tension case. From the [public description](https://randomlabs.ai/blog/slate), workers return **episodes** — compressed representations of what happened during a bounded action. These are not raw transcripts, so they fit the anti-transcript argument. But they are more trace-shaped than a narrow result like `yes/no` or `found X`.
 
-What we cannot tell from public evidence is the loading policy around episodes: how much is later loaded into context, whether episodes are further summarized before reuse, and whether full traces are kept elsewhere. Slate appears to prefer compressed handoff artifacts over raw transcript inheritance. Whether that compression boundary is the right one remains unknown.
+What we cannot tell from public evidence is the loading policy around episodes: how much is later loaded into context, whether episodes are further summarized before reuse, and whether full traces are kept elsewhere. Slate appears to prefer compressed handoff artifacts over raw transcript inheritance. Whether that compression boundary is the right one remains unknown. As with [committing to a fixed decomposition](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md), the risk of a narrow return format is that it may discard distinctions a later learner needs.
 
 ## The practical principle
 
@@ -76,14 +76,9 @@ Relevant Notes:
 - [llm-context-is-composed-without-scoping](./llm-context-is-composed-without-scoping.md) — grounds: frame boundaries only become real interfaces when the parent sees a return value rather than the internal conversation
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: `K` can store more artifacts than any one prompt should load; the real control point is `select(K)`
 - [the chat-history model trades context efficiency for implementation simplicity](./the-chat-history-model-trades-context-efficiency-for-implementation.md) — grounds: explains why transcript inheritance is attractive early and why it becomes costly as architectures mature
-- [computational-model](../tags/computational-model-README.md) — foundation: the trace problem appears when bounded calls are repackaged into framework-owned sessions that hide progression and make history inheritance the path of least resistance
-- [conversation-vs-prompt-refinement-in-agent-to-agent-coordination](./conversation-vs-prompt-refinement-in-agent-to-agent-coordination.md) — special case: conversation preserves trace, prompt refinement compresses it into a cleaner handoff artifact
 - [ad hoc prompts extend the system without schema changes](./ad-hoc-prompts-extend-the-system-without-schema-changes.md) — exemplifies: the caller does judgment-heavy selection before dispatch, creating a clean handoff boundary
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — mechanism: execution-boundary compression is selection plus reshaping targeted at the next stage's needs
 - [agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — extends: return artifact is a design dimension, and this note argues traces should usually not be that artifact
-- [codification and relaxing navigate the bitter lesson boundary](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — tension: compressed trace artifacts may preserve more reusable learning signal than narrow result artifacts, even when they are less minimal as interfaces
-- [Spacebot](../agentic-system-analyses/retained/spacedriveapp--spacebot/runtime.md) — exemplifies: copying history into a branch does not require merging that branch’s transcript back into the channel
-- [Ingest: Slate: Moving Beyond ReAct and RLM](https://randomlabs.ai/blog/slate) — exemplifies: episodes are compressed return artifacts, not tactical transcripts
 
 Abstracted into:
 

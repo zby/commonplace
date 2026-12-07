@@ -38,4 +38,3 @@ Relevant Notes:
 - [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — mechanism: separates commitments about activation from commitments about acceptable responses
 - [codification](./definitions/codification.md) — defined-in: the natural-language-to-symbolic crossing that supplies the compiled path
 - [system-definition artifact](./definitions/system-definition-artifact.md) — grounds: explains why methodology files can shape future behavior
-- [a methodology governs its own extension only as far as it settles the meta-decisions it raises](./a-methodology-governs-its-own-extension-only-as-far-as-it-settles.md) — scope: why self-hosting remains partial and closure-bounded

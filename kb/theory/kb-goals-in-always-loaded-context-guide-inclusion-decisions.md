@@ -34,6 +34,8 @@ The [control-plane model](./agents-md-should-be-organized-as-a-control-plane.md)
 
 Only the per-installation rows require human input. The default rows ship with the framework and can be updated mechanically on upgrade — but they are defaults, not universals: what is framework-fixed is the machinery (that collections declare contracts, that types and link labels exist), while the taxonomies themselves are collection-local and extendable, since [a universal knowledge framework demotes content taxonomies to defaults](./a-universal-knowledge-framework-demotes-content-taxonomies-to-defaults.md) (shipped instances: ADR 018 made the type set open and collection-local, ADR 019 made link vocabulary collection-owned).
 
+For example, the [Commonplace installation procedure](../../INSTALL.md#4-set-up-the-control-plane-files) asks the operator to fill in the KB goals in the repository instructions before the first commit.
+
 ## What makes each subsection work
 
 **Purpose** — Start from the users, not the domain. Who will use this KB? What are they trying to do better? A good purpose statement names the decisions or actions the KB supports: "supports the API team in making design decisions about the payment service" is actionable; "stores knowledge about payments" is not.
@@ -56,7 +58,6 @@ Goals are set at installation time but domains evolve. When a KB's scope shifts 
 
 Relevant Notes:
 
-- [Set up the control-plane files](../../INSTALL.md#4-set-up-the-control-plane-files) — current-state: the operator fills in the goals from `AGENTS.md.template` before the KB’s first commit
 - [AGENTS.md should be organized as a control plane](./agents-md-should-be-organized-as-a-control-plane.md) — extends: adds domain scope as a new invariant (Layer 1) in the control-plane model
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: goals must be always-loaded because the inclusion question arises every session
 - [raw accumulation does not create usable memory](./raw-accumulation-does-not-create-usable-memory.md) — grounds: goals complement artifact-quality and ingress constraints but do not replace them

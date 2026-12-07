@@ -25,7 +25,7 @@ Lampinen et al. report that chain-of-thought prompting can partly reduce content
 
 ## Epiplexity supplies an analogy, not a causal identification
 
-Finzi et al.'s epiplexity framework shows that data arrangement can change what a computationally bounded learner extracts. This result makes the distribution-selection hypothesis plausible: reorganizing a task may change which learned structure a bounded model can use. But the formal result concerns learning from ordered data, not inference-time prompting or selection among pretraining subsets. It motivates a test of the proposed prompting mechanism; it does not formalize that mechanism.
+Finzi et al.'s epiplexity framework shows that [data arrangement can change what a computationally bounded learner extracts](../notes/epiplexity-by-example-what-entropy-and-complexity-miss.md). This result makes the distribution-selection hypothesis plausible: reorganizing a task may change which learned structure a bounded model can use. But the formal result concerns learning from ordered data, not inference-time prompting or selection among pretraining subsets. It motivates a test of the proposed prompting mechanism; it does not formalize that mechanism.
 
 ## Design consequence
 
@@ -43,7 +43,6 @@ Sources:
 
 Relevant Notes:
 
-- [Epiplexity by example: what entropy and complexity miss](../notes/epiplexity-by-example-what-entropy-and-complexity-miss.md) — grounds: makes the arrangement-sensitive bounded-observer mechanism concrete.
 - [Human writing structures transfer to LLMs because failure modes overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — contrasts: supplies an independent justification for structure based on failure-mode transfer.
 - [Structured output is easier for humans to review](./structured-output-is-easier-for-humans-to-review.md) — contrasts: supplies an independent justification based on reviewability.
 - [Process structure and output structure are independent levers](./process-structure-and-output-structure-are-independent-levers.md) — mechanism: distinguishes two effects that the distribution-selection hypothesis must not conflate.

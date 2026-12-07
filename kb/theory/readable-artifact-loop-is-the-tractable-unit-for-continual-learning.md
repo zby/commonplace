@@ -42,10 +42,10 @@ The goal is to graduate from engineering to loops — first for the readable pai
 
 Relevant Notes:
 
-- [Treat continual learning as representational-form coevolution](./treat-continual-learning-as-representational-form-coevolution.md) — frame: coevolution across distributed-parametric, natural-language, and symbolic forms; this note argues the readable pair is the tractable first slice
+- [Treat continual learning as representational-form coevolution](./treat-continual-learning-as-representational-form-coevolution.md) — grounds: supplies the broader account of coevolution across distributed-parametric, natural-language, and symbolic forms that this note narrows to a first loop
 - [Axes of artifact analysis](./axes-of-artifact-analysis.md) — grounds: defines the natural-language/symbolic/distributed-parametric split; this loop selects affordable-to-inspect artifacts rather than the entire localized union
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — grounds: natural-language and symbolic artifacts as durable adaptation targets; this note treats the pair as a single coupled target
 - [Context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: the shared scarce resource that makes natural-language and symbolic artifacts a structurally coupled optimization target
-- [Codification and relaxing navigate the bitter lesson boundary](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — operators: codify, relax, constrain, and adapt are the update operators on the codification boundary
+- [Codification and relaxing navigate the bitter lesson boundary](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — mechanism: explains changes at the boundary between natural-language guidance and symbolic execution
 - [Parametric reproduction cannot replace an authoritative record](./parametric-reproduction-cannot-replace-an-authoritative-record.md) — extends: sets the scoped, attributable, regression-checked condition under which a parametric mechanism earns the role this note reserves for readable artifacts
 - [Ingest: Meta-Harness: End-to-End Optimization of Model Harnesses](https://yoonholee.com/meta-harness/paper.pdf) — evidenced-by: paper coverage and ablation showing raw execution traces outperform scores-only or summarized feedback in automated harness search

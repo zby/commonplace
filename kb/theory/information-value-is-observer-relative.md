@@ -20,7 +20,11 @@ Observer-relative information value is not a new idea. Several traditions have d
 
 Classical information theory (Shannon, Kolmogorov) is the exception — it deliberately abstracts away the observer. Shannon entropy measures surprise given a probability model; Kolmogorov complexity measures the shortest generating program. Neither depends on who is observing. This abstraction is powerful for communication engineering but misses what matters for knowledge systems: the same content in a different arrangement can teach more, even though nothing changed by classical measures.
 
+[Epiplexity](../sources/from-entropy-to-epiplexity-rethinking-information-computational.ingest.md) formalizes the structure a computationally bounded learner can extract from data. This note also concerns the value of individual facts to an observer with particular goals and prior knowledge.
+
 **TODO:** This literature survey is from the agent's training data, not systematic. Revisit with deep search once that capability is operational — there are likely more relevant traditions (philosophy of information, situated cognition) and specific results worth ingesting.
+
+[Examples using encryption, shuffled textbooks, and chess notation](../notes/epiplexity-by-example-what-entropy-and-complexity-miss.md) show how the same data can expose different structure depending on what the reader can decode.
 
 ## Why this matters for the KB
 
@@ -47,7 +51,7 @@ Several KB conventions are optimizations for the agent observer:
 - **[Short composable notes](./short-composable-notes-maximize-combinatorial-discovery.md)** — many short notes give more combinatorial coverage than few long ones for a reader with bounded context.
 - **[Progressive refinement](./definitions/constraining.md)** — each level (text → note → structured-claim) adds structure that makes the content more extractable. A structured claim with Evidence/Reasoning/Caveats is more accessible to an agent than the same argument in unstructured text.
 
-More broadly, reshaping knowledge for a specific observer creates value. In information-theoretic terms this is lossy compression — it discards information. But for the target reader, the reshaped view can be more valuable than the source because it makes previously unreachable structure accessible. Multiple observer-shaped views of the same source aren't redundant — each targets a different observer.
+More broadly, reshaping knowledge for a specific observer creates value. A [task-facing methodology](./theory-and-methodology-form-a-two-layer-execution-system.md) can make the structure of its source argument accessible to an agent with limited context. In information-theoretic terms this is lossy compression — it discards information. But for the target reader, the reshaped view can be more valuable than the source because it makes previously unreachable structure accessible. Multiple observer-shaped views of the same source aren't redundant — each targets a different observer.
 
 ### What observer-relativity doesn't help with
 
@@ -66,10 +70,5 @@ More broadly, reshaping knowledge for a specific observer creates value. In info
 Relevant Notes:
 
 - [a linked note's durable payload is what its consumption path cannot reliably supply](./linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) — extends: develops the resolution question for the framework-activation case, with the recognition rule and the behavioral boundary test
-- [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — instance: a task-facing layer can make source structure more accessible to a bounded observer
 - [recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — evidenced-by: recognition cost varies with the observer's vocabulary and tools, and with the depth of what must be recognized
-- [reverse-compression is the failure mode where LLM output expands without adding information](./reverse-compression-is-when-llm-output-expands-without-adding.md) — instance: expansion that adds tokens without making more structure accessible
-- [minimum viable vocabulary](./minimum-viable-vocabulary-is-the-naming-set-that-most-reduces.md) — instance: the vocabulary that maximally reduces extraction cost for a bounded observer
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: arrangement-sensitive extraction makes distribution selection plausible but does not identify it as the cause of a prompt gain
-- [Epiplexity paper](https://arxiv.org/html/2601.03220v1) — related formalization: epiplexity captures the pattern-extraction aspect (learnable structure a bounded model extracts from sequential data) but does not cover fact-level observer-relativity
-- [Epiplexity by example](../notes/epiplexity-by-example-what-entropy-and-complexity-miss.md) — examples: encrypted messages, shuffled textbooks, and chess notation illustrating observer-relative structure

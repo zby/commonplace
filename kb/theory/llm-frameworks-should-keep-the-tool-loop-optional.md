@@ -69,10 +69,8 @@ Shaped this way, the framework still serves the common case well: most users can
 Relevant Notes:
 
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: a conditional representation in which symbolic inter-call execution selects bounded calls; the framework-owned loop freezes that selection to one policy
-- [computational-model](../tags/computational-model-README.md) — prior framing: argues from expressivity loss; this draft restarts from why tool loops are a useful convenience layer in the first place
-- [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — consequence: hidden tool loops push bookkeeping and progression back into the bounded conversational medium
 - [session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — extends: once the framework owns progression it also tends to decide what later calls inherit
-- [final task success does not establish intended-path health](./final-task-success-does-not-establish-intended-path-health.md) — consequence: a framework-owned loop needs an independent path signal when its application-facing interface collapses primary and fallback success
+- [final task success does not establish intended-path health](./final-task-success-does-not-establish-intended-path-health.md) — extends: when both primary and fallback paths can yield the same result, the application needs a separate signal to check the health of its intended path
 - [Agent Harness for Large Language Model Agents: A Survey](https://www.preprints.org/manuscript/202604.0428) — evidenced-by: independently makes lifecycle hooks a first-class harness component, converging on the middle layer this note proposes
 - [How to build your own agent harness (iii)](https://x.com/mfpiccolo/status/2060069083878408689) — evidenced-by: production stack ships the loop as one swappable layer behind a uniform calling convention — thin-vs-thick as a slider, not a fork
 - [the practical scheduler is the host language](./the-practical-scheduler-is-the-host-language.md) — extends: sharpens "keep the loop optional" into a concrete minimal library surface (one returning primitive plus one hook) by declining to reify `select`/`K`

@@ -21,7 +21,7 @@ Three responses move different parts of scheduling out of conversational context
 
 2. **Externalisation.** Write intermediate state to files and re-read selectively. This makes scheduler state explicit outside the LLM context, but it does not by itself make the later transition logic symbolic.
 
-    The [Ralph Loop](https://x.com/Vtrivedy10/status/2031408954517971368) is a concrete pattern combining externalisation with extreme compaction: a hook intercepts the model's exit attempt and reinjects the original prompt in a clean context window, while the filesystem bridges iterations. Each loop cycle starts with zero accumulated context but reads state from the previous iteration — externalisation provides continuity, compaction (taken to its logical extreme of full context reset) prevents degradation.
+    The [Ralph Loop](../sources/the-anatomy-of-an-agent-harness-2031408954517971368.ingest.md) is a concrete pattern combining externalisation with extreme compaction: a hook intercepts the model's exit attempt and reinjects the original prompt in a clean context window, while the filesystem bridges iterations. Each loop cycle starts with zero accumulated context but reads state from the previous iteration — externalisation provides continuity, compaction (taken to its logical extreme of full context reset) prevents degradation.
 
 3. **Factoring into code.** Encode the bookkeeping and recursion as a program that runs outside the LLM conversation entirely. When code owns the transition logic and state is explicit, the workflow meets the normal form's conditions. The LLM is then called only for judgment steps; this does not by itself establish that the architecture is best for every objective.
 
@@ -34,4 +34,3 @@ Relevant Notes:
 - [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the closed-world symbolic-scheduling form that LLM-mediated scheduling falls outside
 - [session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — mechanism: compaction reshapes conversation state into a handoff artifact for the next stage
 - [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: the degradation is a context-efficiency problem within the scheduler itself
-- [The Anatomy of an Agent Harness (Vtrivedy10, 2026)](https://x.com/Vtrivedy10/status/2031408954517971368) — exemplifies: the Ralph Loop pattern combines externalisation and compaction to sustain long-horizon agent work across multiple clean context windows

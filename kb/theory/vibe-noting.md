@@ -15,7 +15,7 @@ Much organizational knowledge work is not retained in a form a stateless agent c
 
 A KB supplies the missing layer only when its artifacts are stable enough to cite, linked or routed by reader need, and maintained so superseded or low-quality material does not masquerade as current. Then notes can serve reasoning as code files serve implementation: explicit state an agent can inspect, parse, and use. This is the practical core of vibe-noting. A later session can continue from an accumulated argument instead of reconstructing it from the original exchange.
 
-Inspectability makes that recovery possible, not automatic. [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md): the system must still route relevant artifacts into context and bring them to bear on the task. Poorly written or incorrectly linked notes can instead compound negatively and make recovery worse than starting fresh. The weak oracles that make KB automation hard also make this degradation expensive to detect.
+Inspectability makes that recovery possible, not automatic. [The cost of a missed lookup](./whether-to-supply-a-reference-up-front-depends-on-the-task.md) helps determine when to supply a reference up front. [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md): the system must still route relevant artifacts into context and bring them to bear on the task. Poorly written or incorrectly linked notes can instead compound negatively and make recovery worse than starting fresh. The weak oracles that make KB automation hard also make this degradation expensive to detect.
 
 ## The reverse-compression failure mode
 
@@ -38,12 +38,9 @@ Code is strong on both axes. Unstructured knowledge work is weak on inspectabili
 
 Relevant Notes:
 
-- [the-boundary-of-automation-is-the-boundary-of-verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) — tension: code automates because it is verifiable; a KB improves augmentation because it is inspectable; these are independent axes
-- [whether to supply a reference up front depends on the task](./whether-to-supply-a-reference-up-front-depends-on-the-task.md) — complements: even when supporting material is easy to retrieve, the task determines whether showing it is useful.
 - [knowledge-storage-does-not-imply-contextual-activation](./knowledge-storage-does-not-imply-contextual-activation.md) — contrasts: inspectability makes recovery possible, while routing and activation determine whether stored knowledge changes action
 - [A vibe-noting trace shows persistence enables revision, not certification](./evidence/vibe-noting-trace-shows-persistence-enables-revision-not-certification.md) — evidenced-by: one Commonplace episode preserves the seed, candidate, review corrections, and later full-pass rewrite behind this note's weak claim
 - [The readable-artifact loop is the tractable unit for continual learning](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) — exemplifies: vibe-noting is the KB-specific augmentation case of the broader readable-artifact loop
 - [automating-kb-learning-is-an-open-problem](./questions/what-gaps-remain-in-our-learning-loop.md) — extends: vibe-noting is the augmentation path while full automation remains blocked on oracle construction
 - [a-functioning-kb-needs-a-workshop-layer-not-just-a-library](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) — enables: gives rough vibe-noting captures a path to be refined, promoted, or discarded before they enter the library
 - [Regenerable software splits continuity across durable carriers](./regenerable-software-splits-continuity-across-durable-carriers.md) — extends: separates behavioural continuity and rationale (carrier-cost choices) from historical evidence (information loss)
-- [The Flawed Ephemeral Software Hypothesis (Kirsch)](https://www.blackhc.net/essays/future_of_software/) — sharpens scope: distinguishes the weak claim (cheap disposable coding) from the stronger overreach that important systems become ephemeral

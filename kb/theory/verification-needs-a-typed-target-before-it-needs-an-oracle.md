@@ -60,5 +60,5 @@ Relevant Notes:
 - [Codification](./definitions/codification.md) — defined-in: the natural-language-to-symbolic crossing a class must make to be readable by a check
 - [Progressive constraining commits only after patterns stabilize](./progressive-constraining-commits-only-after-patterns-stabilize.md) — contrasts: guards the scope against reading logical priority as up-front ontology design
 - [Representational form](./definitions/representational-form.md) — defined-in: why form sets the default review method, so mixing forms in one layer mixes review regimes
-- [Oracle strength spectrum](./oracle-strength-spectrum.md) — see-also: the strength axis this claim is orthogonal to — a weak oracle over a declared class still has a domain
+- [Oracle strength spectrum](./oracle-strength-spectrum.md) — contrasts: target classification identifies what the check covers, while oracle strength concerns the cost and reliability of checking within that domain
 - [Exo](../agentic-systems/reviews/exo.md) — evidenced-by: verified code and unverified natural-language in one system, with the single typed natural-language class the only one carrying a check

@@ -6,7 +6,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Behavioral authority
 
-Behavioral authority records how a retained artifact becomes behavior-shaping: the consumer, the channel, and the force. The same stored object can have different authority in different consumption paths, so authority belongs to the use of an [operative part](./operative-part.md), not to bytes alone.
+Behavioral authority records how a [retained artifact](./retained-artifact.md) becomes behavior-shaping: the consumer, the channel, and the force. The same stored object can have different authority in different consumption paths, so authority belongs to the use of an [operative part](./operative-part.md), not to bytes alone.
 
 ## Scope
 
@@ -19,6 +19,8 @@ The **force** may be advice, instruction, enforcement, selection or ranking infl
 Authority paths compose. One consumer's act is often the next path's channel — a retriever is a consumer whose output enters another consumer's channel — so a full path is a chain, and a record names one link of it.
 
 Use the term behavioral authority to make the older knowledge/system-definition distinction precise. A [knowledge artifact](./knowledge-artifact.md) is consumed as evidence, reference, context, explanation, or advice. A [system-definition artifact](./system-definition-artifact.md) is consumed with instruction, enforcement, routing, validation, configuration, evaluation, or learning force. These are authority-path families, not intrinsic artifact classes; the field is more precise because it names the actual consumer, channel, and force.
+
+Changes to the source of a derived artifact can leave stale guidance in use. Its [lineage](./lineage.md) records what to invalidate or regenerate, and its authority determines how consequential a stale result may be.
 
 ## Exclusions
 
@@ -33,10 +35,5 @@ Declared intent is not enough. An advisory note may acquire high effective autho
 
 Relevant Notes:
 
-- [operative part](./operative-part.md) - unit: authority attaches to the behavior-shaping part and consumption path
-- [lineage](./lineage.md) - interaction: derived artifacts with high authority need stronger invalidation discipline
-- [retained artifact](./retained-artifact.md) - parent concept: the persisted state whose later use may shape behavior
-- [knowledge artifact](./knowledge-artifact.md) - authority family: evidence, reference, context, explanation, or advice
-- [system-definition artifact](./system-definition-artifact.md) - authority family: instruction, enforcement, routing, validation, configuration, evaluation, or learning input
-- [a consumption channel delivers force without the history that earned it](../a-consumption-channel-delivers-force-without-the-history-that.md) - failure surface: the path confers force on its occupant without reading how it got there
-- [consumer, channel and force can stay fixed while the governed use changes](../evidence/consumer-channel-and-force-can-stay-fixed-while-the-governed-use.md) - evidence boundary: scoped gates and validators expose applicability as an unresolved addition to the current record
+- [a consumption channel delivers force without the history that earned it](../a-consumption-channel-delivers-force-without-the-history-that.md) — extends: explains why a consumption path confers force without checking how its current occupant earned admission
+- [consumer, channel and force can stay fixed while the governed use changes](../evidence/consumer-channel-and-force-can-stay-fixed-while-the-governed-use.md) — evidenced-by: examines scoped gates and validators whose governed use varies while consumer, channel, and force stay fixed

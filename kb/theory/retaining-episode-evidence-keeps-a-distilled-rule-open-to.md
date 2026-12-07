@@ -104,7 +104,10 @@ assessed work. These are competing outcomes, not defects of the comparison.
 choices](./session-history-should-not-be-the-default-next-context.md).
 Keeping an episode does not require loading it on every decision. A rule may
 provide a cheaper default and linked evidence a targeted fallback, but the
-routing must be evaluated too.
+routing must be evaluated too. The [memory checklist’s evidence-retention
+rule](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history)
+applies this separation by retaining source material for later inspection
+while keeping routine activation selective.
 
 Both rules and episodes depend on their consumer. Pinning a model makes one
 comparison more interpretable; it does not ensure exact replay or complete
@@ -119,5 +122,4 @@ Relevant Notes:
 - [Methodology with incomplete coverage and its live theory fallback form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — contrasts: an episode can inform fallback but is not itself the generator
 - [Discovery lifecycle](./definitions/discovery-lifecycle.md) — defined-in: separates conjecture formation from acceptance
 - [Source changes should surface downstream review targets, while reverse lineage can remain searchable](./artifacts-produced-from-sources-need-lineage-recorded-at-the-source.md) — grounds: preserves the relation between a lesson and its evidence
-- [Preserve evidence without making history the next context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history) — extends: separates evidence capture from routine loading
 - [Open-domain memory retention needs a declared output spec](./open-domain-memory-retention-needs-a-declared-output-spec.md) — contrasts: concerns which material to retain, rather than only its form

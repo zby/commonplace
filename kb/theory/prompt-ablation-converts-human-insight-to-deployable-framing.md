@@ -61,4 +61,4 @@ Both include the oracle-strength question ("what could this achieve even if it w
 Relevant Notes:
 
 - [oracle-strength-spectrum](./oracle-strength-spectrum.md) — grounds: the experiment pattern uses a hard oracle (known finding) to evaluate a soft question (which framing works?)
-- [unit-testing-llm-instructions-requires-mocking-the-tool-boundary](./unit-testing-llm-instructions-requires-mocking-the-tool-boundary.md) — complements: tests skill execution via tool mocking; this note tests prompt framings via ablation against known targets
+- [unit-testing-llm-instructions-requires-mocking-the-tool-boundary](./unit-testing-llm-instructions-requires-mocking-the-tool-boundary.md) — contrasts: mocked tools test the execution of a skill, while ablation compares prompt framings against known targets

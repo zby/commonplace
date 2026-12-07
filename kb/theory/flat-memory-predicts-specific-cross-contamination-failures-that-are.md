@@ -50,6 +50,8 @@ Each observation gets a short log entry: date, which failure mode, what happened
 
 **The boring explanation:** If the only benefit is that `grep` scoped to `docs/notes/` doesn't hit operational files, the value is real but trivial — it's file hygiene, not cognitive architecture. The Tulving mapping adds no explanatory power beyond "keep your folders tidy."
 
+The test presupposes a reason to preserve knowledge across calls. The [verifiability gradient](./verifiability-gradient.md) helps explain why retaining checkable artifacts can make later work easier to verify.
+
 ## Open questions
 
 - At what scale do the failure modes become noticeable? We may need 50+ notes before search pollution is measurable.
@@ -60,6 +62,5 @@ Each observation gets a short log entry: date, which failure mode, what happened
 
 Relevant Notes:
 
-- [the verifiability gradient](./verifiability-gradient.md) — motivates durable knowledge in the first place
 - [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md) — grounds: promotion can select an artifact for the knowledge-graph path without making its content unambiguous; authority must be assigned separately
 - [Storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — contrasts: retrieved advice can go unused. To attribute that failure to flat storage, compare layouts on the same tasks rather than inferring the cause from non-use alone.

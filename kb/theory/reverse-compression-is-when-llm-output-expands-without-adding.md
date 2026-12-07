@@ -39,9 +39,7 @@ For the intended reader (an agent or human with access to this KB and general tr
 
 Relevant Notes:
 
-- [vibe-noting](./vibe-noting.md) — context: the inflation failure mode this note names and analyzes
 - [information value is observer-relative](./information-value-is-observer-relative.md) — grounds: separates compute-bounded structural extraction from this note's reader-relative relevance test
-- [Epiplexity paper](https://arxiv.org/html/2601.03220v1) — source: the formal measure of extractable structure for bounded observers
 - [SuperARC AIT benchmark](../sources/superarc-ait-benchmark-llm-compression-abstraction.ingest.md) — evidenced-by: reports direct-print programs classified as correct and their dominance under the paper's language and temperature variations; classifying this as reverse-compression is local analysis
 - [linking-theory](./linking-theory.md) — enables: the load-bearing vs decorative distinction is a core question for linking theory
 - [skills derive from methodology](./skills-derive-from-methodology.md) — contrasts: skill derivation is the productive inverse — compressing while preserving; reverse-compression is the failure mode — expanding while adding nothing

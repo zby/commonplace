@@ -27,7 +27,7 @@ Keeping them apart matters because they are violated by different mistakes and r
 
 *Antecedent under more than one objective.* A single pathway can be responsive to evidence bearing on several objectives at once — a gate that checks structural validity and prose quality supplies both. Indexing is then not bookkeeping: different declared objectives yield different, simultaneously true attributions about the same substrate, exactly as different declared boundaries do. This is why indexing cannot be discharged by simply reading the objective off the pathway.
 
-Neither condition requires the objective to be represented inside the system. Ashby's Homeostat has essential-variable bounds built into its wiring, [as the ultrastability account describes](../sources/ashby-design-for-a-brain-ultrastability.md); nothing in it declares or stores them, and they are still specifiable without reference to any particular reorganization. Antecedence is a condition on identifiability, not on retention.
+Neither condition requires the objective to be represented inside the system. Ashby's Homeostat has essential-variable bounds built into its wiring, [as Ashby describes in *Design for a Brain*](../sources/ashby-design-for-a-brain-1960.ingest.md); nothing in it declares or stores them, and they are still specifiable without reference to any particular reorganization. Antecedence is a condition on identifiability, not on retention.
 
 ## The causal clause does not close the post-hoc gap
 
@@ -62,4 +62,3 @@ Relevant Notes:
 - [Real self-improving systems occupy combinations no single rung captures](./evidence/real-self-improving-systems-occupy-combinations-no-rung-captures.md) — grounds: the combinations that actually occur, which is why no ordering follows from the profile
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: an existing objective-relative reading inside the cluster
 - [Measuring autonomy well enough to see it improve is an open problem](./measuring-autonomy-well-enough-to-see-it-improve-is-an-open-problem.md) — contrasts: comparison blocked by incommensurable decomposition, the obstacle that survives after indexing
-- [Ashby's Homeostat](../sources/ashby-design-for-a-brain-ultrastability.md) — evidenced-by: an antecedent objective that the system neither declares nor stores
