@@ -63,7 +63,7 @@ Splitting execution from triage relocates the trade-off to the boundary between 
 
 ## Open Questions
 
-- What minimal set of scale-bearing local facts lets a wide-shallow triage pass separate high-stakes exceptions from low-stakes ones without re-reading deep execution context?
+- What minimal set of scale-bearing local facts lets a wide-shallow triage pass separate high-stakes exceptions from low-stakes ones without re-reading deep execution context? Try the [fictional frontend blocker in the Sobiecki ingest](../sources/how-i-run-software-delivery-with-agents-december-2026.ingest.md#extractable-value): can the reader tell whether sending the agreed API contract is enough, or whether backend implementation must move ahead of a promised fix?
 - How much compressed global state (active bottlenecks, tolerances, budgets) can be injected into a focused worker's handoff—and what makes such signals locally calibratable—before context load degrades task solving?
 - Does selecting from compressed frontier summaries systematically skew global triage toward easily specified, legible tasks—as [weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) predicts—and if so, what summary fields counter that skew without re-introducing unbounded assessment cost?
 
