@@ -41,7 +41,7 @@ The `/connect` discovery found 7 connections to KB notes and 3 to other sources,
 
 **Notable tension:**
 
-- [Constraining during deployment can produce learning outside weights](../theory/constraining-during-deployment-can-produce-learning-outside-weights.md) — **contrasts**: Amodei asks whether models need to keep learning on the job. The note asks what a system can improve by revising a rule while its model stays fixed. Showing that a revision helps on some tasks does not show that it is necessary on every task.
+- [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — **contrasts**: Amodei asks whether models need to keep learning on the job. The note asks what a system can improve by revising a rule while its model stays fixed. Showing that a revision helps on some tasks does not show that it is necessary on every task.
 
 **Other connections:**
 

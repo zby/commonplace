@@ -24,7 +24,7 @@ Reviewed the revised argument, dependent notes, relevant tag heads and backlinks
 - The [specialization note](../../theory/frontloading-can-specialize-instructions-around-known-inputs.md) distinguishes text insertion, candidate specialization and equivalence evidence. Its filename now matches its revised claim.
 - The [verifiability note](../../theory/verifiability-gradient.md) compares concrete requirements and checks. Dependent prose no longer treats prompts, schemas, tests and code as an automatic ladder.
 - The methodology and typed-callable notes distinguish packaging, activation, interface compatibility, semantic reference and requirement adequacy.
-- [Retained constraints](../../theory/constraining-during-deployment-can-produce-learning-outside-weights.md) require evaluated operative use; persistence does not establish improvement or successful composition. Its filename now reflects the qualified claim.
+- [Retained constraints](https://github.com/zby/commonplace/blob/615fe482146abedc5f0d347b536bc2b09ad02f51/kb/theory/constraining-during-deployment-can-produce-learning-outside-weights.md) require evaluated operative use; persistence does not establish improvement or successful composition. Its filename now reflects the qualified claim.
 - Tag summaries and live link labels were aligned. The tool-testing summary no longer derives generator/artifact testing from nondeterminism, and the legal-drafting comparison is scoped to English requirements.
 - Three notes and the practices brief were relocated with the repository command. Published redirects preserve old library URLs. The temporary workshop receives no redirect under the workshop lifecycle contract.
 

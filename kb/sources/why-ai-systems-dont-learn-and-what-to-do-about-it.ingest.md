@@ -39,7 +39,7 @@ Five genuine note connections, all in the KB's learning-theory cluster, plus one
 
 - **Contrast with [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md).** A system can retain useful changes without updating weights. That does not settle the paper’s objection that people, rather than the system, make the update decisions.
 
-- [Constraining during deployment can produce learning outside weights](../theory/constraining-during-deployment-can-produce-learning-outside-weights.md) narrows the disagreement: a revised rule can improve later work. Whether the system selected the rule itself is a separate question.
+- [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) narrows the disagreement: a revised rule can improve later work. Whether the system selected the rule itself is a separate question.
 
 - **[in-context-learning-presupposes-context-engineering](../theory/in-context-learning-presupposes-context-engineering.md) provides the closest present-day analogue to System M:** a meta-layer that decides what to route, load, and maintain before inference can do useful work.
 
@@ -63,7 +63,7 @@ Five genuine note connections, all in the KB's learning-theory cluster, plus one
 
 ## Limitations (our opinion)
 
-A versioned prompt, test, or routing rule gives a deployed system somewhere other than the weights to retain a change. [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) and [Constraining during deployment can produce learning outside weights](../theory/constraining-during-deployment-can-produce-learning-outside-weights.md) explain when that change can improve later work. These cases qualify a broad claim about the absence of learning, but do not by themselves answer the paper’s narrower claim about autonomous learning.
+A versioned prompt, test, or routing rule gives a deployed system somewhere other than the weights to retain a change. [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) and [Constraining during deployment can produce learning outside weights](https://github.com/zby/commonplace/blob/615fe482146abedc5f0d347b536bc2b09ad02f51/kb/theory/constraining-during-deployment-can-produce-learning-outside-weights.md) explain when that change can improve later work. These cases qualify a broad claim about the absence of learning, but do not by themselves answer the paper’s narrower claim about autonomous learning.
 
 The cognitive-science framing does rhetorical rather than explanatory work. [llm-learning-phases-fall-between-human-learning-modes](../theory/llm-learning-phases-fall-between-human-learning-modes.md) makes the relevant objection: human and animal learning modes do not map cleanly onto LLM phases, so analogies to development, somatic signals, or child learning can illuminate possibilities without licensing structural inference. The paper's strongest claims survive after removing the biological framing — systems need a control layer for routing information and objectives — which suggests the analogy is ornamental.
 
@@ -73,4 +73,4 @@ The paper also omits comparison against partial implementations. It does not eng
 
 ## Recommended Next Action
 
-Compare [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md), [Constraining during deployment can produce learning outside weights](../theory/constraining-during-deployment-can-produce-learning-outside-weights.md), and [the comparison of human and LLM learning](../theory/llm-learning-phases-fall-between-human-learning-modes.md). Ask two questions of each example: what change carries over to the next task, and who decided to keep it? Only the second question addresses autonomy.
+Compare [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md), [Constraining during deployment can produce learning outside weights](https://github.com/zby/commonplace/blob/615fe482146abedc5f0d347b536bc2b09ad02f51/kb/theory/constraining-during-deployment-can-produce-learning-outside-weights.md), and [the comparison of human and LLM learning](../theory/llm-learning-phases-fall-between-human-learning-modes.md). Ask two questions of each example: what change carries over to the next task, and who decided to keep it? Only the second question addresses autonomy.
