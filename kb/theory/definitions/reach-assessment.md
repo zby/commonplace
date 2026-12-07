@@ -42,14 +42,17 @@ not automatically warrant the others. Proof reaches only across its
 axiomatized domain; observed predictive fit reaches only across the tested
 shift class.
 
-[Reflectivity](./reflective-system.md) supplies addressability, not this
-judgment. A reflective process may represent, match, reject, or rescope a
-commitment without being able to tell whether its stated scope is honest.
+A [reflective system](./reflective-system.md) can use a representation of
+selected aspects of itself. If those aspects include a rule’s stated scope,
+the system can consult that scope without being able to change it. Even a
+system that can rewrite the scope need not be able to judge whether the
+rule’s mechanism supports the new boundary.
 
 ## Exclusions
 
-- Reach-assessment is not boundary matching, metadata checking, confidence, or
-  the structural capacity to rewrite a commitment.
+- Matching a stated boundary, checking metadata, or reporting confidence does
+  not by itself assess reach. An evaluator can judge a rule’s scope without
+  having permission to edit the rule.
 - Empirical success on the fitting cases does not establish the mechanism or
   its reach beyond them.
 - Causal vocabulary, a proof engine, or a learned world model does not by
@@ -74,8 +77,8 @@ generator-side limit is **search range**.
 
 ## Misuse Cases
 
-- Assuming that a reflective system has reach-assessment because it can revise
-  a stored scope statement.
+- Treating a change to the routing threshold from 500 to 400 tokens as evidence
+  that the system tested whether length explains difficulty.
 - Treating a passing test suite or accurate predictor as evidence of reach
   without testing the claimed mechanism, intervention, or shift boundary.
 - Citing this definition to claim that reach-assessment is unique to LLMs;
@@ -85,7 +88,7 @@ generator-side limit is **search range**.
 
 Relevant Notes:
 
-- [Reflective system](./reflective-system.md) — contrasts: supplies the structural capacity to represent and rewrite scope; reach-assessment is the judgment that capacity does not supply
+- [Reflective system](./reflective-system.md) — contrasts: using a representation of a rule’s scope does not entail being able to revise it or judge whether it is warranted
 - [Representational form](./representational-form.md) — grounds: the form carrying the commitment determines which assessment route is available
 - [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](../formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — extends: develops the symbolic causal and proof routes and their formalization boundary
 - [World models assess explanatory-reach through action-conditioned prediction](../world-models-assess-explanatory-reach-through-action-conditioned.md) — extends: develops the distributed-parametric route and its shift boundary
