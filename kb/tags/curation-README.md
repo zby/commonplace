@@ -32,7 +32,6 @@ How the KB's indexes, tag heads, and body of notes stay usable as it grows: what
 
 ## Hygiene operations
 
-- [Maintenance operations catalogue should stage stable procedures for instructions](../theory/maintenance-operations-catalogue-should-stage-stable-procedures.md) — the staging catalogue of periodic operations before they become instructions
 - [Periodic KB hygiene should be externally triggered, not embedded in routing](../theory/periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in.md) — audits run on an external trigger, not from always-loaded routing docs
 - [Traversal improvements should be deferred via logging to avoid mid-task context switching](../theory/traversal-improvements-should-be-deferred-via-logging-to-avoid-mid.md) — log an improvement noticed while reading and fix it in a separate pass
 - [Periodic connect-report mining](../reference/proposals/periodic-connect-report-mining.md) — proposal to mine connect reports on a schedule, automating the triage step from noticed connection to candidate

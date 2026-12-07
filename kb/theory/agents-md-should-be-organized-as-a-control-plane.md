@@ -132,7 +132,6 @@ Relevant Notes:
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — foundation: matches instruction specificity to loading frequency, the primary placement rule used here
 - [Human-LLM differences are load-bearing for knowledge system design](./human-llm-differences-are-load-bearing-for-knowledge-system-design.md#what-goes-wrong-without-this-awareness) — grounds: test whether a fresh session can find the instructions without prior familiarity.
 - [periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in-routing](./periodic-kb-hygiene-should-be-externally-triggered-not-embedded-in.md) — exemplifies exclusion: periodic operations should be external to routing docs
-- [maintenance operations catalogue](./maintenance-operations-catalogue-should-stage-stable-procedures.md) — operational extension: where externally triggered operations are staged before becoming reusable instructions
 - [capability-placement-should-follow-autonomy-readiness](./capability-placement-should-follow-autonomy-readiness.md) — isolates the separate decision rule for where capabilities belong (skills vs instructions vs notes)
 - [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — target form for mature procedures that do not need always-loaded routing
 - [methodology-enforcement-is-constraining](./methodology-enforcement-is-constraining.md) — lifecycle framing for how guidance hardens from notes into deterministic enforcement
