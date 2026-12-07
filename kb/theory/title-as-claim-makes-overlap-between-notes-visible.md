@@ -22,5 +22,5 @@ The benefit compounds with index size. An index of 10 topical titles might hide 
 
 Relevant Notes:
 
-- [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — foundation: the convention this note adds a maintenance argument for
+- [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — grounds: the convention this note adds a maintenance argument for
 - [title as claim exposes commitments, enabling Popperian maintenance](./title-as-claim-exposes-commitments-enabling-popperian-maintenance.md) — sibling: a different maintenance benefit (falsifiability) from the same convention; that note asks "do I still believe this?", this one asks "is this already said elsewhere?"

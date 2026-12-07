@@ -70,7 +70,7 @@ Collections own their text and outbound-link conventions. Specialized types may 
 
 Relevant Notes:
 
-- [collections and types](../reference/collections-and-types.md) — current-state: how Commonplace instantiates the thin-global, collection-local split and resolves both scopes by path
-- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — foundation: the loading economy argument applies to types the same way it applies to instructions
+- [collections and types](../reference/collections-and-types.md) — see-also: how Commonplace instantiates the thin-global, collection-local split and resolves both scopes by path
+- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — grounds: the loading economy argument applies to types the same way it applies to instructions
 - [why directories despite their costs](./why-directories-despite-their-costs.md) — directories already carry local conventions; this note proposes making that load-bearing for types
 - [document types should be verifiable](./document-types-should-be-verifiable.md) — the verifiability principle still applies, but verification becomes directory-scoped

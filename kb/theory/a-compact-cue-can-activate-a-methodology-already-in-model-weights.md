@@ -56,6 +56,6 @@ rule](./productive-deferral-requires-option-evidence-and-convergence.md).
 Relevant Notes:
 
 - [A capable agent needs methodology selection, not just relevant knowledge](./capable-agents-need-methodology-selection.md) — grounds: explains why selecting a coherent methodology is a distinct control problem
-- [Context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — motivates: context savings are valuable because methodology text competes with task evidence and reasoning for the same bounded resource
+- [Context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: context savings are valuable because methodology text competes with task evidence and reasoning for the same bounded resource
 - [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — mechanism: weight-resident knowledge matters only when a cue makes it action-relevant
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — contrasts: model reconstruction can govern behavior without supplying the same revision targets as a retained method

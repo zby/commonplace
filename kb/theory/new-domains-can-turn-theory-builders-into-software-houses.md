@@ -19,7 +19,7 @@ The claim is conditional, not an impossibility theorem about fixed harnesses. A 
 
 Relevant Notes:
 
-- [Software house](./definitions/software-house.md) — defines: the complete persistent producer whose boundary follows internal production roles
+- [Software house](./definitions/software-house.md) — defined-in: the complete persistent producer whose boundary follows internal production roles
 - [Code complements the weight–prompt pair with independently executed symbolic operations](./code-complements-weight-prompt-with-symbolic-operations.md) — grounds: the division between open-ended semantic operations and exact installed transitions
 - [Scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — grounds: why exact state, checks, and bookkeeping remain software responsibilities
 - [Broad software demands create pressure for agentic factory development](./broad-software-demands-create-pressure-for-agentic-factory-development.md) — parallels: broad demand classes create practical pressure to acquire new production machinery without proving that a fixed universal substrate is impossible

@@ -35,5 +35,5 @@ Relevant Notes:
 - [Artifact classification separates content kind, lineage, and authority](../artifact-classification-separates-content-kind-lineage-and-authority.md) — grounds: maintenance follows actual lineage, dependency, and consumption paths rather than a whole-artifact category
 - [Current-task fit alone does not warrant costly structural entrenchment](../current-task-fit-alone-does-not-warrant-costly-entrenchment.md) — applies: coordination value is the third hardening warrant in its rule, alongside inherited constraint and discriminating transfer evidence
 - [A universal knowledge framework demotes content taxonomies to defaults](../a-universal-knowledge-framework-demotes-content-taxonomies-to-defaults.md) — contrasts: clone-once defaults lower creation cost but do not preserve coordination after local contracts diverge
-- [Behavioral authority](./behavioral-authority.md) — contrast: force exerted when consumed versus the warrant for committing
-- [Knowledge artifact](./knowledge-artifact.md) — contrast: value that informs without binding, judged by reach rather than shared adoption
+- [Behavioral authority](./behavioral-authority.md) — contrasts: force exerted when consumed versus the warrant for committing
+- [Knowledge artifact](./knowledge-artifact.md) — contrasts: value that informs without binding, judged by reach rather than shared adoption

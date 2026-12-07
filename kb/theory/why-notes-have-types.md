@@ -65,8 +65,8 @@ Type choice remains a fallible authoring judgment, but the selected contract is 
 
 Relevant Notes:
 
-- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — foundation: the verifiability principle that shapes what types can be
-- [collections and types](../reference/collections-and-types.md) — the current path-valued type model and examples
+- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — grounds: the verifiability principle that shapes what types can be
+- [collections and types](../reference/collections-and-types.md) — see-also: the current path-valued type model and examples
 - [directory-scoped-types-are-cheaper-than-global-types](./directory-scoped-types-are-cheaper-than-global-types.md) — the economic argument for thin global types and local extension
 - [Artifact classification separates content kind, lineage, and authority](./artifact-classification-separates-content-kind-lineage-and-authority.md) — explains the region- and path-level questions that collection and type contracts do not answer
 - [human-writing-structures-transfer-to-llms-because-failure-modes-overlap](./human-writing-structures-transfer-to-llms-because-failure-modes.md) — develops: the failure-mode transfer argument for output quality

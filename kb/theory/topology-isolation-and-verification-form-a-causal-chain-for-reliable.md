@@ -68,9 +68,9 @@ Sources:
 
 Relevant Notes:
 
-- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: the select/call loop provides the topology layer; this note argues topology is the first prerequisite in a dependency chain
-- [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — foundation: sub-agents-as-lexical-frames provides the isolation layer; this note argues isolation is the second prerequisite, dependent on topology
-- [error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — foundation: the verification layer; this note argues verification depends on isolation to maintain decorrelation
+- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the select/call loop provides the topology layer; this note argues topology is the first prerequisite in a dependency chain
+- [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — grounds: sub-agents-as-lexical-frames provides the isolation layer; this note argues isolation is the second prerequisite, dependent on topology
+- [error correction works with above-chance oracles and decorrelated checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: the verification layer; this note argues verification depends on isolation to maintain decorrelation
 - [agent orchestration needs coordination guarantees, not just coordination channels](./agent-orchestration-needs-coordination-guarantees-not-just.md) — extends: the four failure modes map to what goes wrong when elements of the chain are missing
 - [scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — extends: Tu's two-channel model provides an alternative decomposition that supports retaining the bounded conjecture while its precise boundary remains open
 - [decomposition heuristics for bounded-context scheduling](./decomposition-heuristics-for-bounded-context-scheduling.md) — exemplifies: "exploit clean frames recursively" implements the topology → isolation step

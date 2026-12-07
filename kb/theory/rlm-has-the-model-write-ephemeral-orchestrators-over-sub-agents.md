@@ -36,8 +36,8 @@ Relevant Notes:
 
 - [@neural_avb: Recursive Language Models — what finally gave me the 'aha' moment](https://x.com/neural_avb/status/2035040781074145412) — evidenced-by: concrete practitioner walkthrough of the REPL mechanism, symbolic variable return, and scaffold-level truncation that this note abstracts ([ingest](https://x.com/neural_avb/status/2035040781074145412))
 - Abstracted into: [RLM, Tendril, and llm-do place symbolic work at different persistence boundaries](./rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md)
-- [Bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: the select/call loop with explicit state update that RLM's code expresses
-- [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — contrast: what happens when the LLM is the scheduler instead of writing it
+- [Bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the select/call loop with explicit state update that RLM's code expresses
+- [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — contrasts: what happens when the LLM is the scheduler instead of writing it
 - [Rediscovery costs on recurring tasks can justify gated code reuse](./rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) — mechanism: states the rediscovery and regression bet when generated scheduler code is discarded without a gated promotion path
 - [computational-model](../tags/computational-model-README.md) — boundary case: RLM implements the full solution (symbolic orchestration over sub-agents) by having the model author it in a REPL tool
 - [agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — context: situates RLM as one combination of scheduler placement and persistence rather than as one point on a single ladder

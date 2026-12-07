@@ -37,5 +37,5 @@ The term does not replace the four artifact-analysis fields. A precise record st
 Relevant Notes:
 
 - [behavioral authority](./behavioral-authority.md) - parent field: system-definition artifact is an authority-path family
-- [knowledge artifact](./knowledge-artifact.md) - contrast: retained artifacts consumed as evidence, reference, context, explanation, or advice
+- [knowledge artifact](./knowledge-artifact.md) — contrasts: retained artifacts consumed as evidence, reference, context, explanation, or advice
 - [lineage](./lineage.md) - interaction: high-authority derived artifacts need stronger invalidation discipline

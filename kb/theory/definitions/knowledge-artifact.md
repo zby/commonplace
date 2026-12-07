@@ -39,5 +39,5 @@ The term does not mean "low value" or "non-behavioral." Knowledge artifacts can 
 Relevant Notes:
 
 - [behavioral authority](./behavioral-authority.md) - parent field: knowledge artifact is an authority-path family
-- [system-definition artifact](./system-definition-artifact.md) - contrast: retained artifacts consumed with instruction, enforcement, routing, validation, configuration, evaluation, or learning force
+- [system-definition artifact](./system-definition-artifact.md) — contrasts: retained artifacts consumed with instruction, enforcement, routing, validation, configuration, evaluation, or learning force
 - [lineage](./lineage.md) - boundary: source-of-truth status is lineage, not automatically behavioral authority

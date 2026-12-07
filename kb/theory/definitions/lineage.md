@@ -28,6 +28,6 @@ Do not use lineage as a synonym for storage history. Git history can help recons
 Relevant Notes:
 
 - [retained artifact](./retained-artifact.md) - scope: the state whose dependency obligations are being recorded
-- [storage substrate](./storage-substrate.md) - contrast: a derived artifact can share a substrate with its source
+- [storage substrate](./storage-substrate.md) — contrasts: lineage records what an artifact depends on; substrate records where it persists, which may be the same for source and derivative
 - [behavioral authority](./behavioral-authority.md) - interaction: stale lineage matters most when a derived artifact has high authority
 - [PROV-Overview](https://www.w3.org/TR/prov-overview/) - evidence: canonical full-provenance reference whose broader scope lineage deliberately narrows

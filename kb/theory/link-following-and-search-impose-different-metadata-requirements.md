@@ -50,7 +50,7 @@ Each navigation mode has its own metadata lever:
 
 Relevant Notes:
 
-- [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — foundation: the navigation-decision model that this note decomposes by mode
+- [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — grounds: the navigation-decision model that this note decomposes by mode
 - [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — extends: claim titles improve both local link-following (inline prose reads as reasoning) and long-range search (titles convey arguments without loading)
 - [pointer design tradeoffs in progressive disclosure](./pointer-design-tradeoffs-in-progressive-disclosure.md) — extends: generalizes the pointer-context analysis into a four-axis trade-off (specificity, cost, availability, accuracy)
 - [Knowledge-access architecture must be evaluated end to end, not by retrieval alone](./knowledge-access-architecture-must-be-evaluated-end-to-end.md) — extends: treats these navigation regimes as one discovery checkpoint inside a wider end-to-end evaluation

@@ -71,10 +71,10 @@ ABC's hard/soft constraint hierarchy answers the open question below about inter
 Relevant Notes:
 
 - [prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: the English account, under which a specification permits several readings and an interpreter chooses one, which legal drafting independently addresses
-- [Programming practices for prompts need evidence matched to the question](./programming-practices-for-prompts-need-question-specific-evidence.md) — parallel: the programming lens on the same problem; this note adds a second source discipline native to natural language
+- [Programming practices for prompts need evidence matched to the question](./programming-practices-for-prompts-need-question-specific-evidence.md) — contrasts: this note uses legal drafting to examine natural-language interpretation; the linked note assesses which programming practices transfer to prompts
 - [Source-adoption policy](../reference/source-adoption-policy.md) — see-also: the shipped policy that treats law as an eligible source alongside programming
 - [constraining](./definitions/constraining.md) — mapped: legal precedent is constraining — narrowing interpretation space through repeated consistent rulings
-- [codification](./definitions/codification.md) — contrast: statute-writing is NOT KB-codification — still natural language interpreted by judges; true legal codification would be algorithmic sentencing or automated compliance
+- [codification](./definitions/codification.md) — contrasts: statute-writing is NOT KB-codification — still natural language interpreted by judges; true legal codification would be algorithmic sentencing or automated compliance
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — mapped, loosely: legal commentary reorganizes source reasoning, while a legal brief is a tighter task-facing layer for one decision-maker and case
 - [writing styles are strategies for managing underspecification](./writing-styles-are-strategies-for-managing-underspecification.md) — complementary: legal techniques address what goes inside instructions; writing styles address how instructions are framed
 

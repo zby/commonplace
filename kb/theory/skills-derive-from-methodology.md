@@ -72,7 +72,7 @@ Give an agent a case the skill does not cover, without telling it which source t
 Relevant Notes:
 
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — grounds: the general structure this note instantiates one level down — generator layer, fast path, fallback, and the maintenance regimes for worked-out content
-- [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — distinguishes: that note covers enforcement reliability (how reliably is methodology followed); this note covers derivation (how skill content relates to methodology content)
+- [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — contrasts: that note covers enforcement reliability (how reliably is methodology followed); this note covers derivation (how skill content relates to methodology content)
 - [codification](./definitions/codification.md) — contrasts: codification changes form under a consumption path, by rewriting or adoption; skill derivation alone does neither
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — enables: the loading hierarchy is the architectural consequence of the skill tier being worked out from the methodology tier
 - [title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — example source: one of several methodology notes the /connect skill was worked out from

@@ -155,4 +155,4 @@ interactions:
 
 Relevant Notes:
 
-- [Borrowing can operate through retained artifacts or weight activation](./borrowing-can-operate-through-retained-artifacts-or-weight-activation.md) — see-also: selection and transfer remain separate from the later choice of activation route
+- [Borrowing can operate through retained artifacts or weight activation](./borrowing-can-operate-through-retained-artifacts-or-weight-activation.md) — contrasts: this note asks whether a method transfers; the linked note asks how an already selected idea is made available to the agent

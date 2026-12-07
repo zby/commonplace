@@ -22,6 +22,6 @@ The distinction is [what survives the session](./llm-learning-phases-fall-betwee
 Relevant Notes:
 
 - [context engineering](./definitions/context-engineering.md) — foundation: the machinery (routing, loading, scoping, maintenance) that in-context learning presupposes
-- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — foundation: explains how a revised routing rule can affect later sessions without a weight update
+- [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — grounds: explains how a revised routing rule can affect later sessions without a weight update
 - [LLM learning phases fall between human learning modes](./llm-learning-phases-fall-between-human-learning-modes.md) — extends: distinguishes using the current context from revising what later sessions receive
 - [Dario Amodei ingest](https://www.dwarkesh.com/p/dario-amodei-2) — responds to: Amodei's claim that continual learning may be unnecessary

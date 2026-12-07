@@ -73,8 +73,8 @@ The default mistake is to let a chat interface or framework-owned tool loop deci
 
 Relevant Notes:
 
-- [llm-context-is-composed-without-scoping](./llm-context-is-composed-without-scoping.md) — foundation: frame boundaries only become real interfaces when the parent sees a return value rather than the internal conversation
-- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: `K` can store more artifacts than any one prompt should load; the real control point is `select(K)`
+- [llm-context-is-composed-without-scoping](./llm-context-is-composed-without-scoping.md) — grounds: frame boundaries only become real interfaces when the parent sees a return value rather than the internal conversation
+- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: `K` can store more artifacts than any one prompt should load; the real control point is `select(K)`
 - [the chat-history model trades context efficiency for implementation simplicity](./the-chat-history-model-trades-context-efficiency-for-implementation.md) — grounds: explains why transcript inheritance is attractive early and why it becomes costly as architectures mature
 - [computational-model](../tags/computational-model-README.md) — foundation: the trace problem appears when bounded calls are repackaged into framework-owned sessions that hide progression and make history inheritance the path of least resistance
 - [conversation-vs-prompt-refinement-in-agent-to-agent-coordination](./conversation-vs-prompt-refinement-in-agent-to-agent-coordination.md) — special case: conversation preserves trace, prompt refinement compresses it into a cleaner handoff artifact

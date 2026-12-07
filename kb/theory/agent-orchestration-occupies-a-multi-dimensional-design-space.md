@@ -65,7 +65,7 @@ This should stay an open map, not a closed classification. The current dimension
 
 Relevant Notes:
 
-- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: identifies scheduler placement through the location of explicit state and symbolic progression
+- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: identifies scheduler placement through the location of explicit state and symbolic progression
 - [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — one region of the space: scheduling inside conversation
 - [RLM has the model write ephemeral orchestrators over sub-agents](./rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md) — boundary case: model-authored external scheduler with ephemeral persistence
 - [computational-model](../tags/computational-model-README.md) — consequence: framework design concerns one dimension of the larger space

@@ -87,7 +87,7 @@ Sources:
 
 Relevant Notes:
 
-- [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — cost model: context is the scarce resource these rules optimise over
+- [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: context is the scarce resource these rules optimise over
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — mechanism: saved intermediate items are often task-facing views worked out from fuller state for later reuse
 - [solve low-degree-of-freedom subproblems first to avoid blocking better designs](./solve-low-degree-of-freedom-subproblems-first-to-avoid-blocking.md) — extends: general ordering heuristic that explains why constraint-setting should happen before flexible synthesis choices
 - [topology, isolation, and verification form a causal chain for reliable agent scaling](./topology-isolation-and-verification-form-a-causal-chain-for-reliable.md) — extends: "exploit clean frames recursively" implements the topology → isolation step of a proposed causal chain

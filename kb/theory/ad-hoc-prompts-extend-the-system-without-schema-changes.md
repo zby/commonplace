@@ -54,7 +54,7 @@ Ad hoc extension without schema changes is possible because [instructions and co
 
 Relevant Notes:
 
-- [instructions-are-typed-callables](./instructions-are-typed-callables.md) — the typed end of the spectrum: skills should declare signatures. This note argues for the untyped end — ad hoc instructions that absorb requirements without schema changes. Both are correct for different moments.
+- [instructions-are-typed-callables](./instructions-are-typed-callables.md) — contrasts: skills should declare signatures. This note argues for the untyped end — ad hoc instructions that absorb requirements without schema changes. Both are correct for different moments.
 - [methodology-enforcement-is-constraining](./methodology-enforcement-is-constraining.md) — foundation: the gradient from instructions to scripts. Ad hoc instructions notes are the loosest point on this gradient.
 - [Programming practices for prompts need evidence matched to the question](./programming-practices-for-prompts-need-question-specific-evidence.md) — extends: this note adds a practice that goes the other direction — sometimes staying at the prompt level is the right choice, not a failure to compile
 - [Code and prompts can share a unified interface so programmers choose between them as systems evolve](./a-unified-interface-lets-programmers-choose-prompts-or-code.md) — enables: a unified interface makes it possible to start with a prompt and later extract to code without changing call sites

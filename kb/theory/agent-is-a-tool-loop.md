@@ -18,5 +18,5 @@ That simplicity pays off in framework design. If "agent" means "tool loop," then
 Relevant Notes:
 
 - [computational-model](../tags/computational-model-README.md) — context: the index whose argument this convention grounds — sub-agents as sub-loops
-- [Bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: each agent is one bounded call selected from explicit scheduler state
+- [Bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the closed-world model states the conditions under which an explicit scheduler selects bounded calls
 - [Subtasks that need different tools force loop exposure in agent frameworks](./subtasks-that-need-different-tools-force-loop-exposure-in-agent.md) — motivates: sub-agents are needed precisely because children need different capability surfaces

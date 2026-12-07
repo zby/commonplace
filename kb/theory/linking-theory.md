@@ -86,7 +86,7 @@ If link quality is decision-cost reduction, the theory predicts:
 
 Relevant Notes:
 
-- [ADR 009: Link relationship semantics](../reference/adr/009-link-relationship-semantics.md) — decision: the specific vocabulary this theory aims to ground
+- [ADR 009: Link relationship semantics](../reference/adr/009-link-relationship-semantics.md) — see-also: the specific vocabulary this theory aims to ground
 - [agents-navigate-by-deciding-what-to-read-next](./agents-navigate-by-deciding-what-to-read-next.md) — grounds: the navigation-decision model
 - [title-as-claim-enables-traversal-as-reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — grounds: claim titles as argument structure
 - [title-as-claim-exposes-commitments-enabling-popperian-maintenance](./title-as-claim-exposes-commitments-enabling-popperian-maintenance.md) — grounds: claim titles as maintenance surface

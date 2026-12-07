@@ -112,8 +112,8 @@ That shift explains why memory labels are too coarse. A retained lesson can beco
 
 Relevant Notes:
 
-- [codification](./definitions/codification.md) - defines the phase transition from natural-language into symbolic form
-- [constraining](./definitions/constraining.md) - mechanism that operates across natural-language artifacts and reaches symbolic artifacts at its far end
+- [codification](./definitions/codification.md) — defined-in: defines the phase transition from natural-language into symbolic form
+- [constraining](./definitions/constraining.md) — defined-in: mechanism that operates across natural-language artifacts and reaches symbolic artifacts at its far end
 - [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — mechanism: lets the same natural-language content function as a knowledge artifact or system-definition artifact depending on authority path
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) - applies: when an update happens does not determine whether it changes prose, code, or weights
 - [treat continual learning as representational-form coevolution](./treat-continual-learning-as-representational-form-coevolution.md) — extends: builds on the natural-language/symbolic/distributed-parametric split to ask how improvement loops should relate

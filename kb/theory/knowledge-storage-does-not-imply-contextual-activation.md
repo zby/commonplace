@@ -75,7 +75,7 @@ For memory and KB design, the implication is simple: storing more knowledge is n
 Relevant Notes:
 
 - [elicitation-requires-maintained-question-generation-systems](./elicitation-requires-maintained-question-generation-systems.md) — extends: strategies and systems for closing the activation gap described here
-- [Soft degradation can bind before the hard cap even when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — complements: soft degradation explains why adding more context can suppress activation through cue dilution and irrelevant-context interference
+- [Soft degradation can bind before the hard cap even when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — mechanism: soft degradation explains why adding more context can suppress activation through cue dilution and irrelevant-context interference
 - [process-structure-and-output-structure-are-independent-levers](./process-structure-and-output-structure-are-independent-levers.md) — enables: reflection and investigation prompts can improve context-to-action integration without changing output format
 - [silent-disambiguation-is-the-semantic-analogue-of-tool-fallback](./silent-disambiguation-is-the-semantic-analogue-of-tool-fallback.md) — see-also: both show how superficially successful output can hide a missing process signal; silent disambiguation does not establish an activation failure
 - [the-bug-that-shipped-2035319413474206122](https://x.com/KatanaLarp/status/2035319413474206122) — evidenced-by: deployment-failure insights retrievable on probe but often absent in undirected review

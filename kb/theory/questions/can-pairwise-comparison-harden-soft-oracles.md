@@ -53,6 +53,8 @@ Measures:
 - Position bias rate
 - Intransitivity rate (A > B, B > C, C > A)
 
+The pinned [Mazur position-bias benchmark](../../sources/position-bias.ingest.md) gives a baseline for the position bias measure. Among 27 judge models evaluating 193 sibling-edit story pairs in both display orders, the median model changed its choice in 44.8% of decisive swapped-order pairs. This measures order sensitivity on those story pairs, not on all open-ended comparisons.
+
 This is the first gate. If pairwise judgment does not beat scalar judgment here, there is no strong reason to spend more effort on ranking or loop-level tests.
 
 ## Test 2: ranking quality over candidate sets
@@ -168,4 +170,3 @@ Relevant Notes:
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — **qualifies**: asks whether pairwise comparison improves the base signal before amplification, rather than replacing amplification
 - [Autocontext](../../agentic-system-analyses/retained/greyhaven-ai--autocontext/runtime.md#rt-rte-task-revision) — **possible test site**: its judge-guided output-revision loop is implemented; comparing pairwise ranking with scalar judging there is a proposed experiment, not a reported result
 - [quality-signals-for-kb-evaluation](../quality-signals-for-kb-evaluation.md) — **parallel**: another brainstorming note about manufacturing better soft oracles, but at KB-wide rather than candidate-ranking scope
-- [Mazur position-bias benchmark](../../sources/position-bias.ingest.md) — **evidence**: concrete empirical baseline for the Test 1 “position bias rate” measure — in the pinned repository snapshot, 27 judge models evaluated 193 sibling-edit story pairs in both display orders, and the median model changed its canonical winner in 44.8% of decisive swapped-order pairs (repository snapshot; decisive-pair statistic; sibling-edit surface only)

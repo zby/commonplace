@@ -51,8 +51,8 @@ Refining a document's natural-language argument is not by itself [codification](
 
 Relevant Notes:
 
-- [collections and types](../reference/collections-and-types.md) — the artifact-contract model that supports the text → note → structured-claim ladder
+- [collections and types](../reference/collections-and-types.md) — see-also: the artifact-contract model that supports the text → note → structured-claim ladder
 - [codification](./definitions/codification.md) — contrasts: refinement can preserve natural-language form; validator-consumed fields or checks can separately cross into symbolic form
-- [constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md) — the theoretical backing: each rung on the ladder trades generality for reliability, speed, and cost
+- [constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md) — grounds: each rung on the ladder trades generality for reliability, speed, and cost
 - [Title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — a claim title lets readers see the point of a note without requiring a change of type.
 - [a functioning KB needs a workshop layer](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) — boundary: the refinement ladder is specifically a library pattern; workshop documents follow the opposite trajectory (consuming value, ending in archival)

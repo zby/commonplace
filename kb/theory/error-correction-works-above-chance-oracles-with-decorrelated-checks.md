@@ -89,8 +89,8 @@ The progression from [oracle hardening](./oracle-strength-spectrum.md) to error 
 
 Relevant Notes:
 
-- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — foundation: the spectrum of oracle strength this note extends with error correction as an amplification mechanism
-- [MAKER paper](https://arxiv.org/abs/2511.09030) — example: voting over a noisy per-step oracle achieves O(s ln s) scaling where each step has one correct move; this note generalises to softer oracles
+- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — grounds: the spectrum of oracle strength this note extends with error correction as an amplification mechanism
+- [MAKER paper](https://arxiv.org/abs/2511.09030) — evidenced-by: voting over a noisy per-step oracle achieves O(s ln s) scaling where each step has one correct move; this note generalises to softer oracles
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: bounds the distribution-selection explanation so this note's error-correction account rests on explicit constraints and checks
 - [reliability dimensions map to oracle hardening stages](./reliability-dimensions-map-to-oracle-hardening-stages.md) — extends: reliability dimensions are specific oracle-hardening moves; error correction amplifies whatever oracle strength they achieve
 - [codification](./definitions/codification.md) — parallel: codification moves toward harder oracles, making error correction cheaper; but error correction doesn't require hard oracles

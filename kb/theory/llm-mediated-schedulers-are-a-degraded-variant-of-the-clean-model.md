@@ -31,7 +31,7 @@ These are different placements of bookkeeping, recursion, and state management. 
 
 Relevant Notes:
 
-- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: the closed-world symbolic-scheduling form that LLM-mediated scheduling falls outside
+- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the closed-world symbolic-scheduling form that LLM-mediated scheduling falls outside
 - [session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — mechanism: compaction reshapes conversation state into a handoff artifact for the next stage
-- [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — cost model: the degradation is a context-efficiency problem within the scheduler itself
+- [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: the degradation is a context-efficiency problem within the scheduler itself
 - [The Anatomy of an Agent Harness (Vtrivedy10, 2026)](https://x.com/Vtrivedy10/status/2031408954517971368) — exemplifies: the Ralph Loop pattern combines externalisation and compaction to sustain long-horizon agent work across multiple clean context windows

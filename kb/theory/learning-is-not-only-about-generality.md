@@ -49,9 +49,9 @@ Generality and the compound don't exhaust what matters. A verified claim is more
 Relevant Notes:
 
 - [constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md) — extends: the two mechanisms that operate on the generality trade-off defined here
-- [constraining](./definitions/constraining.md) — one mechanism: constrains the interpretation space, trading generality for reliability, speed, and cost
+- [constraining](./definitions/constraining.md) — defined-in: constrains the interpretation space, trading generality for reliability, speed, and cost
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — the other mechanism: working use-shaped artifacts out from reasoning under context budget constraints
-- [codification](./definitions/codification.md) — the far end of constraining where the compound gain is largest
+- [codification](./definitions/codification.md) — defined-in: the far end of constraining where the compound gain is largest
 - [the verifiability gradient](./verifiability-gradient.md) — structures the compound dimension
 - [Deployed systems can learn from feedback with fixed model weights](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — frames where the gradient-moving happens on the system-adaptation timescale
 - [first-principles reasoning selects for explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: Deutsch's reach criterion (registered here as explanatory-reach) distinguishes facts (adaptive, no explanatory-reach) from rules (explanatory, with explanatory-reach)

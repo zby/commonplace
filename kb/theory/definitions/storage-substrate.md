@@ -26,5 +26,5 @@ Do not use storage substrate as a replacement for artifact type, form, or author
 Relevant Notes:
 
 - [retained artifact](./retained-artifact.md) - scope: the state whose persistence location is being recorded
-- [representational form](./representational-form.md) - contrast: how the operative part is encoded and consumed
-- [lineage](./lineage.md) - contrast: source dependencies and refresh or invalidation obligations
+- [representational form](./representational-form.md) — contrasts: how the operative part is encoded and consumed
+- [lineage](./lineage.md) — contrasts: source dependencies and refresh or invalidation obligations

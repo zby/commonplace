@@ -36,4 +36,4 @@ Relevant Notes:
 
 - [agents-md-should-be-organized-as-a-control-plane](./agents-md-should-be-organized-as-a-control-plane.md) — parent framing: AGENTS.md is control-plane runtime context, not capability catalog space
 - [skills are instructions plus routing and execution policy](./skills-are-instructions-plus-routing-and-execution-policy.md) — defines the intermediate form between notes and skills
-- [skills derive from methodology](./skills-derive-from-methodology.md) — theoretical basis for promotion from reasoning artifacts to execution artifacts
+- [skills derive from methodology](./skills-derive-from-methodology.md) — grounds: theoretical basis for promotion from reasoning artifacts to execution artifacts

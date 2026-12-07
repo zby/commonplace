@@ -63,7 +63,7 @@ The common meta-pattern is **controlled variation as an epistemic tool**. The ob
 
 Relevant Notes:
 
-- [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — foundation: prompt variation as a way to decorrelate weak oracles for verification
+- [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: prompt variation as a way to decorrelate weak oracles for verification
 - [operational-signals-that-a-component-is-a-relaxing-candidate](./operational-signals-that-a-component-is-a-relaxing-candidate.md) — foundation: prompt variation as a diagnostic for paraphrase brittleness and theory-like components
 - [first-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — contrasts: Deutsch's "vary" test changes the explanation to test mechanism and explanatory-reach, not the prompt to test model behavior
 - [prompt ablation converts human insight into deployable agent framing](./prompt-ablation-converts-human-insight-to-deployable-framing.md) — adjacent method: controlled prompt variation used for framing selection rather than diagnosis or decorrelation

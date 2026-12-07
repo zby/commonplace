@@ -45,4 +45,4 @@ Relevant Notes:
 - [Code and prompts can share a unified interface so programmers choose between them as systems evolve](./a-unified-interface-lets-programmers-choose-prompts-or-code.md) — applies: one interface can resolve names to prompt-backed agents or code functions
 - [Programming practices apply to prompting](./programming-practices-for-prompts-need-question-specific-evidence.md) — context: typing, testing and code extraction answer distinct questions about requirements and execution
 - [Methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — grounds: moving from instruction to script imposes interpreter-enforced boundaries
-- [Context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — intensified by: instructions and content compete within the same bounded context
+- [Context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: instructions and content compete within the same bounded context

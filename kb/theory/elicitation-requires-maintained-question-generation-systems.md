@@ -80,7 +80,7 @@ To evaluate whether the system is working, track both the activation gap and the
 
 Relevant Notes:
 
-- [knowledge-storage-does-not-imply-contextual-activation](./knowledge-storage-does-not-imply-contextual-activation.md) — foundation: the activation gap and expertise gap that this note addresses
+- [knowledge-storage-does-not-imply-contextual-activation](./knowledge-storage-does-not-imply-contextual-activation.md) — grounds: the activation gap and expertise gap that this note addresses
 - [oracle-strength-spectrum](./oracle-strength-spectrum.md) — enables: elicitation strategies are oracle-hardening moves for activation-limited settings
 - [the-augmentation-automation-boundary-is-discrimination-not-accuracy](./the-augmentation-automation-boundary-is-discrimination-not-accuracy.md) — complements: question coverage is a prerequisite for the per-instance discrimination that automation requires
 - [the-bug-that-shipped-2035319413474206122](https://x.com/KatanaLarp/status/2035319413474206122) — evidenced-by: deployment-failure insights retrievable on probe but absent in undirected review; motivates structured elicitation

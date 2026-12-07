@@ -54,10 +54,10 @@ But voooooogel's forking pattern adds a twist. The pattern is: spawn one sub-age
 
 Relevant Notes:
 
-- [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — foundation: sub-agents as lexically scoped frames is what makes prompt refinement produce cleaner context than conversation
+- [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — grounds: sub-agents as lexically scoped frames is what makes prompt refinement produce cleaner context than conversation
 - [session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — context: conversation, refinement, and forking are three different answers to whether execution history itself should be the unit later calls inherit
-- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — foundation: the scheduler already holds the coordination state that prompt refinement requires
-- [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — motivation: conversation adds volume (misframing and correction transcript) to the scarce context resource
+- [bounded-context orchestration model](./bounded-context-orchestration-model.md) — grounds: the scheduler already holds the coordination state that prompt refinement requires
+- [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: conversation adds volume (misframing and correction transcript) to the scarce context resource
 - [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — complicates: when the caller is also an LLM, the "push complexity to the scheduler" argument weakens
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — foundation: prompt refinement works out a focused handoff from the caller's knowledge and the sub-agent's task
 - [evolving understanding needs holistic rewriting](./evolving-understanding-needs-holistic-rewrite-not-composition.md) — parallel: an evolving narrative likewise needs to be rewritten as a whole rather than extended by composition

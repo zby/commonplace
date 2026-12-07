@@ -75,8 +75,8 @@ Relevant Notes:
 - [Commonplace as a reflective self-improving system](./commonplace-as-a-reflective-system.md) — extends: classifies the system and actor allocation this trace supports
 - [The tag-readme trace read as a self-improving loop](./tag-readme-trace-as-self-improving-loop.md) — see-also: the same trace read as an improvement loop
 - [Where change candidates come from in Commonplace](../../reference/case-studies/where-change-candidates-come-from-in-commonplace.md) — see-also: surveys the wider set of candidate-forming mechanisms the agent's drafting work here is one instance of
-- [Reflective system](../definitions/reflective-system.md) — rests-on: the causal-connection obligation this trace instantiates
+- [Reflective system](../definitions/reflective-system.md) — defined-in: the causal-connection obligation this trace instantiates
 - [Behavioral authority](../definitions/behavioral-authority.md) — defined-in: names each consumer, channel, and force in the trace
-- [Indexes lower recall when they suppress retrieval that would find more](../indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — rests-on: the retained claim the strain was read through
+- [Indexes lower recall when they suppress retrieval that would find more](../indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — grounds: the retained claim the strain was read through
 - [ADR 026: tag-readme type with completeness and coverage marks](../../reference/adr/026-tag-readme-type-with-completeness-and-coverage-marks.md) — evidenced-by: records the decision and implemented contract reconstructed by this trace
 - [Citing retained theory at the decision point is a mediation trace](../citing-retained-theory-at-the-decision-point-is-a-mediation-trace.md) — exemplifies: the general claim this trace instantiates: decision records naming the claim they were read through are the mediation evidence

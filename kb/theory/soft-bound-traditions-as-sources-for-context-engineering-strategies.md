@@ -95,7 +95,7 @@ The KB's framework draws directly on several of these traditions — [constraini
 
 Relevant Notes:
 
-- [soft degradation often binds before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — foundation: establishes the soft-bound nature of agent context that justifies looking to these traditions
+- [soft degradation often binds before the hard cap when required evidence fits](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — grounds: establishes the soft-bound nature of agent context that justifies looking to these traditions
 - [constraining](./definitions/constraining.md) — instance: progressive narrowing of interpretation space; roots in gradual typing, formal specification
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — instance: compression for a specific observer; roots in pedagogy, technical writing, knowledge management
 - [context efficiency is the central design concern](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — instance: attention scarcity made architectural; roots in Simon, working memory

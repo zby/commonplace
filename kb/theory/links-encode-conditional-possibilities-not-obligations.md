@@ -100,7 +100,7 @@ If the host cannot be understood without the target's content, state or gloss th
 
 Relevant Notes:
 
-- [ADR 019 — collection-owned link vocabulary](../reference/adr/019-collection-owned-link-vocabulary.md) — extends: the architecture that enforces the reader-need discipline per destination
-- [ADR 020 — theoretical-default additions (contrasts, mechanism)](../reference/adr/020-theoretical-default-contrasts-mechanism.md) — extends: applies the reader-need test to label proposals
+- [ADR 019 — collection-owned link vocabulary](../reference/adr/019-collection-owned-link-vocabulary.md) — see-also: the decision sets collection-owned rules for which footer labels can be used at each destination
+- [ADR 020 — theoretical-default additions (contrasts, mechanism)](../reference/adr/020-theoretical-default-contrasts-mechanism.md) — see-also: the decision applies the reader-need test to proposed theory labels
 - [Linking theory](./linking-theory.md) — grounds: the decision-cost model this note instantiates
 - [Inbound and outbound links serve asymmetric reader needs](./inbound-and-outbound-links-serve-asymmetric-reader-needs.md) — mechanism: the inverse view is computed rather than authored, which makes unidirectional link authoring workable

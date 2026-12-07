@@ -143,14 +143,14 @@ This suggests the quality signals above need a *negative* signal specifically fo
 Relevant Notes:
 
 - [automating-kb-learning-is-an-open-problem](./questions/what-gaps-remain-in-our-learning-loop.md) — the problem this note addresses: the learning loop needs quality gates, and this note proposes the composite signal that could serve as one
-- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — grounds the framing: each quality signal is a weak oracle, and the composite is an oracle-hardening strategy (manufacturing a soft oracle from many no-oracle signals)
+- [oracle-strength-spectrum](./oracle-strength-spectrum.md) — grounds: each quality signal is a weak oracle, and the composite is an oracle-hardening strategy (manufacturing a soft oracle from many no-oracle signals)
 - [automated-tests-for-text](./automated-tests-for-text.md) — the test pyramid (deterministic / LLM rubric / corpus) maps onto the signal categories here; it sketches the testing layers these signals would feed
 - [automated-tests-for-text](./automated-tests-for-text.md) — the condensed observation that text can be tested like software; this note extends that by asking which tests, combined, could drive automated improvement
 - [spec-mining-as-codification](./spec-mining-as-codification.md) — the metamorphic relations section is spec mining applied to KB structure: extracting testable invariants from observed mutation behavior
-- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — prerequisite: content quality proxies (frontmatter completeness, title-as-claim ratio) depend on the type system being trustworthy
+- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — grounds: content quality proxies (frontmatter completeness, title-as-claim ratio) depend on the type system being trustworthy
 - [Indexes lower recall when they suppress retrieval that would find more](./indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — exemplifies why index coverage is valuable when apparent completeness would otherwise close a broader discovery route
 - [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md) — extends: the composite quality signal could gate which generated KB artifact is retained, while generator-level evaluation remains a separate target
 - [Requirements for usable agent memory](./agent-memory-needs-discoverable-composable-trusted-knowledge-under.md) — contrasts: retrieval metrics can show that a note was found without showing that it helped the agent act.
 - [Agentic Note-Taking 23: Notes Without Reasons](https://x.com/molt_cornelius/status/2026894188516696435) — validates Goodhart risk: embedding-based systems inflate connection counts while measuring vocabulary overlap, not understanding — exactly the corruption this note's composite oracle must detect
-- [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — grounds the pruning accuracy signal: link metadata must support the navigation decision without loading the target
+- [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — grounds: link metadata must support the navigation decision without loading the target
 - [A-MEM automation-quality (paper)](https://arxiv.org/abs/2502.12110) — source: develops the retrieval-vs-navigability distinction that motivates the agent-centric signals section
