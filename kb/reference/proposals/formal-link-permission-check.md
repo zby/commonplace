@@ -85,7 +85,7 @@ The purpose is a deterministic permission verdict for every formal footer link, 
 5. **Remaining contracts.** Migrate the six other tables and the scaffold templates for new projects. Contracts with no table need an explicit declaration, including an explicit empty one, to become checkable.
 6. **Blocking.** Whether a violation fails validation, and how an existing project adopts that, is a separate decision.
 
-Stages 1 to 3 are reversible at low cost: the field is optional, one contract changes, and a warning blocks nothing. Stage 5 commits every writer-facing consumer to the field, and stage 6 commits consuming projects. Existing installations own their contracts; refreshing the library must not silently rewrite them, so an unmigrated project stays at *cannot check*.
+Stages 1 to 3 are reversible at low cost: the field is optional, and one contract changes. A warning does not fail validation, but it is not free: a revise candidate that adds a validation warning is held for operator publication. Stage 5 commits every writer-facing consumer to the field, and stage 6 commits consuming projects. Existing installations own their contracts; refreshing the library must not silently rewrite them, so an unmigrated project stays at *cannot check*.
 
 ## Adoption test and requested commitment
 
