@@ -46,7 +46,7 @@ are the machine-checked addition; they are not part of the inherited MOC
 premise.
 
 [Exact membership does not determine editorial
-orientation](./index-completeness-does-not-determine-editorial-orientation.md).
+orientation](./a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md).
 It does not choose the groups, priorities, tensions, role phrases, or reading
 order that make the page useful for a particular topic and task. Enumeration
 answers which items are members; orientation answers how a reader should

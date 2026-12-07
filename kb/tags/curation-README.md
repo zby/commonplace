@@ -12,7 +12,7 @@ How the KB's indexes, tag heads, and body of notes stay usable as it grows: what
 - [A retrieval miss is a local reflective-path failure](../theory/a-retrieval-miss-is-a-local-reflective-path-failure.md) — unchecked completeness claims can suppress a needed search; enforced membership and repaired retrieval recipes restore the missing path
 - [An enforced tag-README combines a MOC pattern with checked membership](../theory/an-enforced-tag-readme-is-a-moc-with-a-machine-checked-contract.md) — a tag head keeps the map-of-content pattern while validation checks only declared membership
 - [Indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — why a completeness claim must be enforced or omitted
-- [Index completeness does not determine editorial orientation](../theory/index-completeness-does-not-determine-editorial-orientation.md) — a complete listing gives membership, not grouping, role phrases, or reading order
+- [Index completeness does not determine editorial orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md) — a complete listing gives membership, not grouping, role phrases, or reading order
 - [Keyword tags without heads](../reference/proposals/keyword-tags-without-heads.md) — proposal for a weaker search-only tag with no head; set aside by ADR 089 until a need shows
 - [Tag maintenance and derived browsing](../reference/proposals/tag-maintenance-and-derived-browsing.md) — proposal to test temporary topic groupings and reviewed tag suggestions before changing the canonical tag structure
 
