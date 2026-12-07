@@ -48,7 +48,8 @@ One writer receives the commission, authorized sources, existing note, incoming 
 
 ### A1. Fix the commission with the user
 
-Read the note, its collection's `COLLECTION.md` and its type spec. When the
+Read the note, its collection's `COLLECTION.md` (its `outbound-links`
+frontmatter field, when present, governs footer labels) and its type spec. When the
 note declares a write brief (`brief: <stem>.brief.md`), read the brief. The
 brief is the one lasting statement of what the note must do, keep and
 exclude, and every worker receives it. The commission adds only what is
@@ -219,8 +220,10 @@ run and stop before reconstruction.
 ### B1. Commission one artifact
 
 Resolve one target, mode, collection, type, and acceptance condition. Read the
-target collection's `COLLECTION.md` and the applicable type contract in full.
-Stop if the collection has no local contract or the target identity is
+target collection's `COLLECTION.md` and the applicable type contract in full,
+frontmatter included: a contract's `outbound-links` field, when present, holds
+its permitted footer labels and governs them; a contract without it states
+them in the body. Stop if the collection has no local contract or the target identity is
 ambiguous.
 
 - **New:** resolve the requested collection and type. Use an explicit collection

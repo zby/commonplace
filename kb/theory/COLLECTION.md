@@ -1,6 +1,43 @@
 ---
 type: types/collection-contract.md
 unquoted-source-limit: 5
+outbound-links:
+  - label: extends
+    destinations: [theory]
+    reader-need: wants the argument developed further
+  - label: grounds
+    destinations: [theory]
+    reader-need: wants to verify the premise
+  - label: enables
+    destinations: [theory]
+    reader-need: wants the operational prerequisite
+  - label: exemplifies
+    destinations: [theory]
+    reader-need: wants the general claim this instance falls under
+  - label: mechanism
+    destinations: [theory]
+    reader-need: wants to understand how the claim operates
+  - label: contradicts
+    destinations: [theory]
+    reader-need: wants to resolve a disagreement
+  - label: contrasts
+    destinations: [theory]
+    reader-need: wants the neighbouring-shape distinction
+  - label: defined-in
+    destinations: [theory/definitions, reference/definitions]
+    reader-need: reader may not know the term
+  - label: evidenced-by
+    destinations: [theory, types, reference, reports/retained, agent-memory-systems, agentic-systems, sources, external]
+    reader-need: the target observation, case, or source corroborates, qualifies, or bounds this assertion
+  - label: derived-from
+    destinations: [reference, agent-memory-systems, agentic-systems, sources]
+    reader-need: claim is worked out from this source, adding nothing beyond it
+  - label: abstracted-from
+    destinations: [theory/evidence, reference, reports/retained, agent-memory-systems, agentic-systems, sources]
+    reader-need: claim generalizes beyond this source; the source is evidence, authority is earned by testing
+  - label: see-also
+    destinations: [reference, agent-memory-systems, agentic-systems, sources, instructions]
+    reader-need: adjacent companion
 ---
 
 # Writing conventions for kb/theory/
@@ -103,23 +140,7 @@ Scan `kb/theory/`, `kb/types/`, `kb/reference/`, `kb/agent-memory-systems/`, `kb
 
 **Origin is not corroboration.** Evidence corroborates a claim only when it reports an attempt to refute that claim which the claim could have failed ([Popper, *Logic of Scientific Discovery*, §82 and appendix \*ix](../sources/popper-logic-of-scientific-discovery.ingest.md)). The rule is the same for internal evidence (session traces, reports, ADRs) and external sources; what decides is how the evidence was produced, not where it came from. A case or source the claim was built from is linked `abstracted-from`, never as corroboration of that claim. An `evidenced-by` link that claims corroboration says in its context phrase what the claim risked, and whether the evidence was recorded after the claim or independently of how it was built; otherwise the phrase says the evidence qualifies or bounds the claim. A corroboration appraisal is dated: it holds relative to the evidence accepted when it was made (§84).
 
-**Labels:**
-
-| label | kind | destinations | reader-need |
-|---|---|---|---|
-| `extends` | asym | theory | wants the argument developed further |
-| `grounds` | asym | theory | wants to verify the premise |
-| `enables` | asym | theory | wants the operational prerequisite |
-| `exemplifies` | asym (instance→general) | theory | wants the general claim this instance falls under |
-| `mechanism` | asym | theory | wants to understand how the claim operates |
-| `contradicts` | sym | theory | wants to resolve a disagreement |
-| `contrasts` | sym | theory | wants the neighbouring-shape distinction |
-| `defined-in` | asym | theory/definitions, reference/definitions | reader may not know the term |
-| `evidenced-by` | asym | theory, types, reference, reports/retained, agent-memory-systems, agentic-systems, sources, external | the target observation, case, or source corroborates, qualifies, or bounds this assertion; corroboration requires a test the claim could have failed (see "Origin is not corroboration") |
-| `derived-from` | asym | reference, agent-memory-systems, agentic-systems, sources | claim is worked out from this source, adding nothing beyond it — see the lineage semantics in `kb/reference/link-vocabulary.md` |
-| `abstracted-from` | asym | theory/evidence, reference, reports/retained, agent-memory-systems, agentic-systems, sources | claim generalizes beyond this source; the source is evidence, authority is earned by testing |
-| `operationalized-from` | asym | instructions | procedure adds ordering, defaults, or stopping conditions this methodology note doesn't itself fix; not claim-preserving — see lineage semantics in `kb/reference/link-vocabulary.md` |
-| `see-also` | asym | reference, agent-memory-systems, agentic-systems, sources, instructions | adjacent companion; use sparingly |
+**Labels.** The `outbound-links` field in this contract's frontmatter lists each label permitted under the `Relevant Notes:` footer, the destinations where it is permitted and the reader need it serves; the published page shows it as a table, and `commonplace-validate` warns on a footer entry whose label is missing, undeclared or used at a destination its entry does not list. A footer link to `kb/sources/` is permitted only when it targets a tracked ingest. `exemplifies` points from the instance to the general claim. `evidenced-by` that claims corroboration meets the test in "Origin is not corroboration". `derived-from` and `abstracted-from` keep the lineage semantics in `kb/reference/link-vocabulary.md`: a derived claim adds nothing beyond its source, while an abstracted claim generalizes beyond it, so its source is evidence and its authority is earned by testing. Use `see-also` sparingly. `operationalized-from` is not a footer label here: it is recorded only under an `Operationalized into:` footer, as described above, and is not claim-preserving.
 
 ## Source grounding
 

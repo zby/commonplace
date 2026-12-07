@@ -166,7 +166,7 @@ This page documents 1 and 2. The third is not a lesser mechanism: **a type spec'
 | Source | Owner | Mechanism | Can dereference? |
 |---|---|---|---|
 | `base` | framework | imperative, applies to every typed note; repository-boundary, write-brief pairing, and collection-contract naming rules also cover bare text | yes — link health, archive boundary, tag heads, verbatim quotes |
-| `collection` | the collection | imperative, checks `unquoted-source-limit` where the nearest `COLLECTION.md` sets it (typed and bare text) | yes — resolves tracked-source links and verbatim quotes |
+| `collection` | the collection | imperative, checks `unquoted-source-limit` where the nearest `COLLECTION.md` sets it (typed and bare text), and `Relevant Notes` footer labels against its `outbound-links` field (typed only) | yes — resolves tracked-source links, verbatim quotes and footer link targets |
 | `type: <name>` | the type | imperative rules registered for that type | yes — type specs resolve their declared schemas |
 | `schema` | the type | declarative JSON Schema over the parsed document | **no** |
 
@@ -201,7 +201,7 @@ Every note **with frontmatter** is checked for the following, whatever its type.
 - **Ingest contract** — in a tracked ingest, the `## Quotes` block sits immediately before `## Connections Found`; the analysis outside Quotes does not link into `.snapshots/`, cite a `related-systems/` checkout or name a connect report; and frontmatter carries the snapshot's capture fields unchanged without copying its `type`, `description`, `genre` or `tags`. *Warns*; an ingest handoff (`commonplace-validate --handoff`) fails on the same findings.
 - **Snapshot links** — no file other than an ingest links into a `.snapshots/` directory. Git ignores snapshots, so such a link resolves only on the machine that holds the file; link the paired `.ingest.md`. A path in a code span is a mention, not a link. *Warns.*
 
-**Bare text opts out of structural checks.** A file with no frontmatter is typed `text` and gets no title, slug, link-health, quote, type, or schema requirements — deliberate, because `text` keeps capture friction at zero and may hold imported material whose relative links are broken by construction. Two exceptions apply. The proposal archive boundary is repository-level: bare library READMEs can otherwise make archived designs load-bearing just as readily as typed notes, and non-library output collections such as `kb/reports/` remain outside that rule. The [unquoted-source limit](#the-unquoted-source-limit) is set by a collection and binds every artifact in it, bare text included.
+**Bare text opts out of structural checks.** A file with no frontmatter is typed `text` and gets no title, slug, link-health, quote, type, or schema requirements — deliberate, because `text` keeps capture friction at zero and may hold imported material whose relative links are broken by construction. Two exceptions apply. The proposal archive boundary is repository-level: bare library READMEs can otherwise make archived designs load-bearing just as readily as typed notes, and non-library output collections such as `kb/reports/` remain outside that rule. The [unquoted-source limit](#the-unquoted-source-limit) is set by a collection and binds every artifact in it, bare text included. [Link permissions](#link-permissions) are not a third exception: a bare text file's footer is not checked, and a run says so when such a file has a `Relevant Notes` footer in a collection that declares the field.
 
 A `kb/sources` collection sweep also audits the retained local snapshot cache.
 It indexes exact ingest `source` URL values independently of checksums so legacy
@@ -253,6 +253,43 @@ Over the limit, validation **fails** and names the unquoted sources. The remedy
 is to quote the supporting passages or split the artifact by claim; a claim
 carried jointly by several sources is quoted together, not split. The
 collection's contract states any authoring conventions that go with the limit.
+
+## Link permissions
+
+A collection whose `COLLECTION.md` declares the `outbound-links` field
+([collection contract](../types/collection-contract.md#frontmatter)) has the
+`Relevant Notes` footer of each typed artifact checked against it. The footer
+starts at a `Relevant Notes:` line or a `## Relevant Notes` heading and ends at
+the next heading or the next line that is only a capitalised phrase followed by
+a colon, such as `Source:` or `Operationalized into:`. Fenced code, block
+quotes and prose outside the footer are never read.
+
+Every list item in the footer is an entry. An entry should be
+`- [title](target) — label: context`; a hyphen separator is also read. The
+check computes the link's destination from the resolved target: a URL or a file
+outside `kb/` is `external`; a file under `kb/` is its directory path, matched
+by whole components; a file under `kb/sources/` that is not a tracked ingest,
+such as a local snapshot, matches no destination. It **warns** on:
+
+- a **malformed footer entry**: the item does not start with a link, or has no label;
+- an **undeclared link label**: the label has no entry in the field;
+- a **link label not permitted**: the entry does not list the destination.
+
+Each warning names the label, the destination and the contract. An explicit
+empty list makes every label undeclared. The verdict covers permission only;
+whether the labelled relation holds is left to collection-conformance review,
+which stops reporting label permission only where this check gives a verdict.
+
+A collection whose contract has no field is skipped without a message. Where
+the field applies, what the check cannot judge is reported as **not checked**,
+never as a pass: an unreadable field (also reported
+at the contract, and as a collection warning in a collection run), a lineage
+footer such as `Operationalized into:`, whose heading supplies the relation,
+a target that does not resolve (link health reports it as well), and a bare
+text file with a footer. The compact output lists these reasons under
+`NOT CHECKED`, once per reason with its subject count; `--json` carries them in
+`unchecked`; `--full` shows them per artifact. The source label is
+`[collection]`. This repository declares the field only in `kb/theory/`.
 
 ## Open
 

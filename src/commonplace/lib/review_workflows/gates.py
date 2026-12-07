@@ -372,6 +372,12 @@ COLLECTION_WRAPPER = (
     "- WARN: the note conforms overall, but specific conventions go unmet; name each unmet convention as a finding.",
     "- FAIL: the note does not follow the collection's conventions: wrong placement, or its conventions are systematically unmet.",
     "Structural checks (frontmatter fields, schema conformance) are the deterministic validator's job; do not re-check them here.",
+    ("Footer label permission is the validator's job only where it gives a verdict: an entry under the note's"
+    " `Relevant Notes` footer, when the embedded contract's frontmatter declares a valid `outbound-links` field"
+    " and the entry's link target resolves. There, do not report a missing, undeclared or wrongly placed label."),
+    ("Keep reporting labels everywhere else: on lineage footers and other surfaces, for a contract without the"
+    " `outbound-links` field, and for a target that does not resolve. On every surface, keep judging whether a"
+    " permitted label's meaning fits the link."),
     "The note's conformance to its type spec is the type-conformance pair's job; judge only what the collection contract asks beyond the type contract.",
     TITLE_AND_DESCRIPTION,
 )

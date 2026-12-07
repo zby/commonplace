@@ -522,3 +522,19 @@ def test_role_report_runs_alone_on_collected_or_supplied_inbound_contexts(repo, 
         assert message in capsys.readouterr().err and repo[2].read_text() == before
     assert main(["status", "kb/notes/alpha.md", "--criteria", "role"], harnesses=harnesses) == 2
     assert "role has no current result" in capsys.readouterr().err
+
+
+def test_collection_prompt_hands_covered_footer_labels_to_the_validator_and_keeps_the_rest() -> None:
+    from commonplace.lib.review_workflows import criteria, gates
+
+    pair = gates.Pair("kb/theory/note.md", "kb/theory/COLLECTION.md", criteria.COLLECTION, "collection")
+    text = " ".join(gates.prompt(pair).split())
+
+    # Handover: only a covered use leaves review.
+    assert ("an entry under the note's `Relevant Notes` footer, when the embedded contract's frontmatter "
+            "declares a valid `outbound-links` field and the entry's link target resolves. There, do not "
+            "report a missing, undeclared or wrongly placed label.") in text
+    # Every other use, and the meaning of a permitted label, stays with review.
+    assert ("Keep reporting labels everywhere else: on lineage footers and other surfaces, for a contract "
+            "without the `outbound-links` field, and for a target that does not resolve.") in text
+    assert "keep judging whether a permitted label's meaning fits the link" in text

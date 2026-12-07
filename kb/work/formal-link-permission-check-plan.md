@@ -66,6 +66,45 @@ The field is a contract several kinds of consumer read. Follow [Change a contrac
 
 The packet's temporary-project probe applies: run `commonplace-init --root <scratch dir>` on a fresh directory and on one with a body-table contract, then validate both. Never run it in this checkout.
 
+## Change packet
+
+Written on 2026-12-07 before stage 1, from searches run with `rg` over the whole checkout (this plan excluded). The old form is a contract's labels held only in a body table or block that a writer finds by heading.
+
+1. **Authoritative declaration.** The schema `kb/types/collection-contract.schema.yaml` (field shape), the type spec `kb/types/collection-contract.md` (meaning), and the check in `src/commonplace/lib/validation.py` (what a verdict covers). The theory contract's field is the one live declaration. ADR 144 will record the decision.
+2. **Declared scope and its enforcement.** The check claims only `Relevant Notes` footer entries in typed artifacts of a collection whose contract has a readable field. The schema and a contract type rule enforce the field's shape; inside a declaring collection, every case it cannot judge is reported as *not checked*. A collection without the field is skipped without a message (operator decision, 2026-12-07: a line on every artifact repeated one fact about the contract). Lineage footers and bare text are named as not covered.
+3. **Consumer classes.**
+   - *Validators.* `unquoted-source-limit|unquoted_source_limit` (35 hits, 19 files) found the precedent; the new check sits beside it. Updated.
+   - *Schemas.* `kb/types/collection-contract.schema.yaml` (1 file). Updated. No derived `const` copy exists: `rg -n '^outbound-links:'` 1 hit, the proposal's illustration.
+   - *Emitters.* None write the field. `commonplace-init` copies contract templates once (field 7).
+   - *Migration scripts.* None; one contract is edited by hand.
+   - *Skills and procedures.* `outbound-linking section` (6 hits, 5 files: `cp-skill-write`, `cp-skill-connect` twice, ADR 019, ADR 020, the proposal); `labels table` (8 hits, 5 files, of which `cp-skill-write` and `cp-skill-connect` are consumers, the rest workshop records and one unrelated analysis); `per-destination block` (7 hits, 6 files, same two skills plus workshop records and the proposal). `cp-skill-write`, `cp-skill-connect` and `cp-skill-write-multistage` updated. `cp-skill-edit` says only "follow the collection's permitted link destinations and labels": unchanged. `cp-skill-add-collection` asks for labels in the "Outbound links" body section; the type spec keeps that form valid for a contract without the field, so it is unchanged until stage 5. The triage probe in `kb/instructions/triage-collection-for-maintenance.md` (1 hit for its label regex) copies theory's thirteen names; the set is unchanged, so it stays as it is (stage 4).
+   - *Contracts and type specs.* `^#+ *outbound links` in `COLLECTION.md` files: 16 in `kb/` (theory, reference, reports, sources, notes, instructions, work, tags, types, articles, agentic-systems, agentic-system-analyses, workflow-state, one workshop sample and two frozen trial-bundle copies). Only theory changes. `\| *label *\|` table headers: 17 hits in 12 files, of which seven live contracts, two templates, two frozen trial-bundle copies and two non-contract records. `usually a table` (1 hit, the type spec): updated.
+   - *Control-plane templates and root `AGENTS.md`.* No mention of the label table (`rg -c -i 'outbound|label table' AGENTS.md src/commonplace/_data/templates/CLAUDE.md.template`: 1 hit, about worker network access). Unchanged.
+   - *Reference pages and accepted ADRs.* ADR 019 states one body block per destination (2 hits for `per destination|per-destination` in its text); it is marked amended by ADR 144, not here. `kb/reference/validation-contract.md` lists the validator's checks and the two bare-text exceptions: updated. `kb/reference/link-vocabulary.md` links the type spec's `#authoring-outbound-link-rules` anchor (1 hit): the heading is kept.
+   - *Tests and fixtures.* New file `tests/commonplace/validation/test_validation_link_permissions.py`; `COLLECTION_WRAPPER` (2 hits, both in `gates.py`) gains a test in `tests/commonplace/review_workflows/test_gates.py`; the site hook test in `tests/commonplace/docs/test_properdocs_hooks.py`.
+   - *Published views.* `src/commonplace/docs/properdocs_hooks.py` renders the field as a table on a contract page. No generated index reads contract bodies.
+   - *Reviewers.* `Structural checks \(frontmatter fields` (2 hits in `gates.py`; the type wrapper and `COLLECTION_WRAPPER`). Only `COLLECTION_WRAPPER` changes.
+   - *Warning consumers.* `cp-skill-revise` holds a candidate that adds a validation warning (`held` branch). Unchanged; the new warnings reach it as ordinary warnings, and *not checked* reasons are not warnings.
+4. **Byte-pinned consumers.** Editing `kb/theory/COLLECTION.md` stales the stored theory collection-conformance results through their criterion hash (six exist). They are re-pinned by the next review sweep, not edited. No other pin covers the contract, the skills or the type spec.
+5. **Spellings of the old value.** Labels appear in body tables with or without backticks, in per-destination blocks and in prose. The new field has one spelling, `outbound-links:` as a YAML list; the check reads nothing else.
+6. **Generated and projected forms.** The site page is generated at build time by the hook. Skill projections under `.claude/skills/` and `.agents/skills/` are symlinks to the canonical files. The installed library is this checkout in an editable install.
+7. **Fresh install.** `commonplace-init` copies the scaffold templates, which keep their body tables (stage 5). A fresh project validates with no link-permission output. Probe below.
+8. **Existing installs and clones.** Init leaves existing contracts untouched, so an installed project keeps its body tables and stays unchecked, silently. Clones of this checkout receive the theory contract's field with the code that reads it.
+9. **Diagnostic promises.** The check promises three warnings and three *not checked* reasons (unreadable field, unsupported surface, unresolved target), plus bare text named as not covered. Each has a test in the new test file. The compact and JSON outputs both carry the reasons.
+10. **Acceptance probe.** `commonplace-init --root <scratch>/probe-fresh`, then `commonplace-validate notes` there: zero failures, no link-permission warning. The same on a second scratch project whose `kb/notes/COLLECTION.md` holds only a body table. Result recorded in [Probe results](#probe-results).
+11. **Drift guard.** The site hook test renders whatever entries the fixture field holds; the check reads labels from the field and hardcodes none. No test pins theory's label count.
+12. **Historical witnesses.** The two frozen trial-bundle contracts under `kb/reports/retained/agentic-analysis-reliability-20260927/trial-bundle/`, ADR 019's body-block description (marked amended by ADR 144) and the workshop records under `kb/work/linking-contract-consistency/` keep the old form as history.
+13. **Identity by convention.** The check identifies the surface by a `Relevant Notes:` line or `## Relevant Notes` heading and the contract by the nearest `COLLECTION.md` of type `types/collection-contract.md`. A review result named `COLLECTION.md` after its criterion matches the filename by accident; it is checked against the contract above it, which has no field.
+14. **Shared exclusions of a derived predicate.** "Covered" is answered by one function, `validate_link_permissions`; the review wrapper states the same condition in words. Real contracts are excluded; bare text is reported as not covered.
+15. **Side effects of relocation.** No artifact moves.
+
+### Probe results
+
+Run on 2026-12-07 after stage 3, against the editable install, in two fresh scratch directories outside this checkout.
+
+- **Fresh project.** `commonplace-init --root <scratch>/probe-fresh` wrote the scaffold contracts with their body tables. With one note added whose footer uses an undeclared label, `commonplace-validate notes` exited 0 with zero failures and listed `no outbound-links field in kb/notes/COLLECTION.md` under `NOT CHECKED`; `--json` carried the same reason in `unchecked`. That reason was removed afterwards on operator direction; the zero-failure result is what the probe still establishes.
+- **Existing body-table contract.** A scratch project whose `kb/notes/COLLECTION.md` held only a body label table was initialised; init left the contract byte-identical. The same note validated with zero failures and the same *not checked* reason.
+
 ## Stage 1: declaration
 
 Add the optional field to `kb/types/collection-contract.schema.yaml` and describe it in `kb/types/collection-contract.md`, replacing "usually a table under an 'Outbound links' heading" and the per-destination table guidance where they conflict. Each entry requires a label, at least one destination and a reader need, and rejects an unknown key.

@@ -63,6 +63,15 @@ class ValidationDiagnostic:
 
 
 @dataclass(frozen=True)
+class UncheckedItem:
+    """One reason a check could not judge, with every subject it applies to."""
+
+    diagnostic_id: str
+    reason: str
+    subjects: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class AnalysedArtifact:
     path: str
     note_type: str
@@ -82,6 +91,7 @@ class ValidationReport:
     analysed_artifacts: tuple[AnalysedArtifact, ...] = ()
     excluded_subtrees: tuple[str, ...] = ()
     requested_targets: tuple[str, ...] = ()
+    unchecked: tuple[UncheckedItem, ...] = ()
 
     @property
     def details_command(self) -> str:
@@ -196,6 +206,7 @@ def format_block(path: Path, results: CheckResults) -> str:
         ("WARN", results.warns),
         ("FAIL", results.fails),
         ("INFO", results.infos),
+        *((("UNCHECKED", results.unchecked),) if results.unchecked else ()),
     ):
         lines.append(f"{label}:")
         if items:
@@ -255,6 +266,23 @@ def _diagnostic(
         severity=severity,
         subject=_display_path(subject, repo_root=repo_root),
         reason=reason,
+    )
+
+
+def _unchecked_items(
+    items: list[tuple[Path, list[str]]], *, repo_root: Path
+) -> tuple[UncheckedItem, ...]:
+    """Group identical unchecked reasons so a collection-wide gap prints once."""
+    grouped: dict[str, list[str]] = {}
+    for path, reasons in items:
+        for reason in reasons:
+            subjects = grouped.setdefault(reason, [])
+            subject = _display_path(path, repo_root=repo_root)
+            if subject not in subjects:
+                subjects.append(subject)
+    return tuple(
+        UncheckedItem(_diagnostic_id(reason), reason, tuple(subjects))
+        for reason, subjects in grouped.items()
     )
 
 
@@ -356,6 +384,10 @@ def build_validation_report(
         excluded_subtrees=tuple(
             _display_path(path, repo_root=repo_root) for path in target.ignored_dirs
         ),
+        unchecked=_unchecked_items(
+            [(path, outcome.results[path].unchecked) for path in outcome.paths],
+            repo_root=repo_root,
+        ),
     )
 
 
@@ -411,6 +443,7 @@ def build_single_validation_report(
                 failures=len(results.fails),
             ),
         ),
+        unchecked=_unchecked_items([(path, results.unchecked)], repo_root=repo_root),
     )
 
 
@@ -476,6 +509,15 @@ def format_compact_report(report: ValidationReport) -> str:
             for item in selected
         )
 
+    if report.unchecked:
+        lines.extend(("", "NOT CHECKED:"))
+        lines.extend(
+            f"- {item.diagnostic_id} | "
+            f"{item.subjects[0] if len(item.subjects) == 1 else f'{len(item.subjects)} subjects'}"
+            f" | {item.reason}"
+            for item in report.unchecked
+        )
+
     lines.extend(("", f"Details: {report.details_command}"))
     return "\n".join(lines)
 
@@ -513,6 +555,10 @@ def format_json_report(report: ValidationReport) -> str:
             for item in report.analysed_artifacts
         ],
         "excluded_subtrees": list(report.excluded_subtrees),
+        "unchecked": [
+            {"id": item.diagnostic_id, "reason": item.reason, "subjects": list(item.subjects)}
+            for item in report.unchecked
+        ],
         "details_command": report.details_command,
     }
     if report.requested_targets:

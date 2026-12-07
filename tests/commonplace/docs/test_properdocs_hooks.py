@@ -321,3 +321,61 @@ def test_on_files_leaves_marked_subtrees_off_the_site(tmp_path: Path, collection
             assert "/captures/" not in file.src_uri
     if collection == "reports":
         assert not [uri for uri in inclusion if uri.startswith("reports/") and uri.endswith("dir-index.md")]
+
+
+CONTRACT_BODY = """# Theory
+
+## Outbound links
+
+Scan theory for targets.
+
+## Source grounding
+
+Quote sources.
+"""
+
+
+def test_on_page_markdown_renders_outbound_links_field_in_its_section(tmp_path: Path) -> None:
+    contract = write(tmp_path / "kb" / "theory" / "COLLECTION.md", CONTRACT_BODY)
+    page = SimpleNamespace(
+        meta={
+            "type": "types/collection-contract.md",
+            "outbound-links": [
+                {"label": "grounds", "destinations": ["theory"], "reader-need": "wants to verify the premise"},
+                {"label": "defined-in", "destinations": ["theory/definitions", "reference/definitions"],
+                 "reader-need": "reader may not know | the term"},
+            ],
+        },
+        file=SimpleNamespace(abs_src_path=str(contract)),
+    )
+
+    result = properdocs_hooks.on_page_markdown(CONTRACT_BODY, page)
+
+    section = result.split("## Outbound links", 1)[1].split("## Source grounding", 1)[0]
+    assert "Scan theory for targets." in section
+    assert "| label | destinations | reader need |" in section
+    assert "| `grounds` | theory | wants to verify the premise |" in section
+    assert "| `defined-in` | theory/definitions, reference/definitions | reader may not know \\| the term |" in section
+    assert "Quote sources." in result
+
+
+def test_on_page_markdown_leaves_a_body_table_contract_as_it_was(tmp_path: Path) -> None:
+    body = CONTRACT_BODY.replace("Scan theory for targets.", "| label | destinations |\n|---|---|\n| `grounds` | theory |")
+    contract = write(tmp_path / "kb" / "notes" / "COLLECTION.md", body)
+    page = SimpleNamespace(meta={"type": "types/collection-contract.md"}, file=SimpleNamespace(abs_src_path=str(contract)))
+
+    result = properdocs_hooks.on_page_markdown(body, page)
+
+    assert result.replace("\n**Type:** types/collection-contract.md\n", "", 1) == body
+
+
+def test_on_page_markdown_adds_an_outbound_links_section_when_the_body_has_none(tmp_path: Path) -> None:
+    contract = write(tmp_path / "kb" / "notes" / "COLLECTION.md", "# Notes\n\nBody\n")
+    page = SimpleNamespace(
+        meta={"type": "types/collection-contract.md", "outbound-links": []},
+        file=SimpleNamespace(abs_src_path=str(contract)),
+    )
+
+    result = properdocs_hooks.on_page_markdown("# Notes\n\nBody\n", page)
+
+    assert result.rstrip().endswith("## Outbound links\n\n*The `outbound-links` field permits no footer label.*")

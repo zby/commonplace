@@ -35,7 +35,10 @@ collection; collection-conformance reviews judge each artifact against it
    attribution or evidence requirements.
 3. **Linking.** It defines how artifacts in the collection link out: which
    link labels they may use, to which collections, and for what reader need.
-   This is usually a table under an "Outbound links" heading.
+   Search guidance and conventions sit in the body under an "Outbound links"
+   heading. Formal footer labels sit in the `outbound-links` frontmatter field
+   where the contract declares it (see [Frontmatter](#frontmatter)), and
+   otherwise in a table or per-destination blocks in that section.
 
 A contract may also state maintenance rules, such as how artifacts are
 revised, retired or moved. Rules about the shape of one kind of artifact
@@ -44,10 +47,10 @@ belong in that kind's type spec, not here
 
 ## Authoring outbound-link rules
 
-Organise outbound-link rules **per destination** — naming local collections by directory path (e.g. `kb/theory/` or `theory`, preserving subdirectory restrictions like `theory/definitions`) and using the reserved token `external` for targets outside the KB. For each destination, declare:
+Name destinations by directory path under `kb/` (e.g. `theory`, preserving subdirectory restrictions like `theory/definitions`) and use the reserved token `external` for targets outside the KB: a URL, or a repository file outside `kb/`. A destination matches whole path components, so `theory/definitions` authorises nothing beside that directory and `theory` does not match `theory-x`. Under `sources`, only a tracked ingest is the destination; a local snapshot never is. For each destination, declare:
 
-1. **Search guidance** — concrete triggers for when `cp-skill-connect` or an author should search that destination (specific enough to bound context, open enough to avoid missing adjacent finds).
-2. **Authorised links.** For formal links, list the labels allowed for this source and destination and the reader need each serves in this pairing. Check names against the [shared label catalogue](../reference/link-vocabulary.md#label-catalogue): a listed name keeps its meaning and direction. To express a different relation, define a local label under an unreserved name. A local declaration grants no permission in other collections. For `external`, a collection may also authorise inline citations by stating their permitted purpose and where they may appear. These citations need no formal label.
+1. **Search guidance** — concrete triggers for when `cp-skill-connect` or an author should search that destination (specific enough to bound context, open enough to avoid missing adjacent finds). This stays in the body.
+2. **Authorised links.** For formal links, list the labels allowed for this source and destination and the reader need each serves in this pairing. A contract that declares the `outbound-links` field lists its `Relevant Notes` footer labels there and only there, one entry per label; the body keeps the rules a one-line reader need cannot carry. A contract without the field states its labels in the body, as a table or per-destination blocks; writers read either form, but the validator cannot check footers against a body table. Check names against the [shared label catalogue](../reference/link-vocabulary.md#label-catalogue): a listed name keeps its meaning and direction. To express a different relation, define a local label under an unreserved name. A local declaration grants no permission in other collections. For `external`, a collection may also authorise inline citations by stating their permitted purpose and where they may appear. These citations need no formal label.
 
 Unlisted destinations are unauthorized. The wildcard `any` authorizes every destination including `external`; a named `external` entry scopes external links narrowly without making the open web a connect-search surface ([ADR 059](../reference/adr/059-external-is-a-reserved-outbound-destination.md)). State the collection's inline-vs-footer convention: authorised labels govern what a footer link may be called, while footer inclusion remains a separate, selective author judgment unless the contract explicitly declares a checked completeness rule.
 
@@ -65,6 +68,17 @@ Unlisted destinations are unauthorized. The wildcard `any` authorizes every dest
   The contract's prose states the authoring conventions that go with it; the
   [validation contract](../reference/validation-contract.md#the-unquoted-source-limit)
   describes what counts and how a source is discharged.
+- `outbound-links` (optional): the formal labels permitted under the
+  `Relevant Notes` footer. Each entry has exactly a `label`, a non-empty
+  `destinations` list and a one-line `reader-need`; a label appears in one
+  entry only. Where the field is present it governs and the body repeats no
+  label table; `commonplace-validate` warns on a footer entry with no label, an
+  undeclared label, or a label at a destination its entry does not list
+  ([link permissions](../reference/validation-contract.md#link-permissions)).
+  An explicit empty list permits no footer label. Without the field the
+  validator does not check the collection's footer labels and prints nothing about it. Labels for another surface,
+  such as a lineage footer whose heading supplies the relation, stay in body
+  prose. The published contract page renders the field as a table.
 
 The type does not yet require the three roles' sections by name, because
 existing contracts title them differently.

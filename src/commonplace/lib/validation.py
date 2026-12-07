@@ -40,6 +40,7 @@ from commonplace.lib.naming import (
 )
 from commonplace.lib.note_parser import (
     ParsedDocument,
+    blank_fenced_code_blocks,
     find_markdown_links,
     find_markdown_links_with_text,
     parse_document,
@@ -96,6 +97,13 @@ _UNQUOTED_SOURCES_FIX_HINT = (
     "quote the supporting passage verbatim via cp-skill-ground, or split the claim"
 )
 
+# Footer link permissions: a collection contract that declares this field
+# lists each label permitted under the `Relevant Notes` footer with the
+# destinations where it is permitted. Absent means the footers cannot be
+# checked; an empty list permits no label.
+OUTBOUND_LINKS_FIELD = "outbound-links"
+_OUTBOUND_LINK_KEYS = frozenset({"label", "destinations", "reader-need"})
+
 _OPERATIONAL_RESULT_TYPES = frozenset({"review-result", "edit-result"})
 
 # Generated connect reports preserve the complete source-artifact stem and add
@@ -126,6 +134,8 @@ class CheckResults:
     warns: list[str] = field(default_factory=list)
     fails: list[str] = field(default_factory=list)
     infos: list[str] = field(default_factory=list)
+    # What a check could not judge, so a clean result is not read as coverage.
+    unchecked: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -142,6 +152,36 @@ class LoadedDocument:
     content: str
     document: ParsedDocument | None
     error: str | None
+
+
+@dataclass(frozen=True)
+class OutboundLinks:
+    """The `outbound-links` declaration of the contract governing one artifact."""
+
+    contract: Path
+    # Label -> permitted destinations; None when the field is absent or unreadable.
+    permissions: dict[str, tuple[str, ...]] | None
+    error: str | None = None
+
+
+def parse_outbound_links(value: object) -> tuple[dict[str, tuple[str, ...]] | None, str | None]:
+    """Read an `outbound-links` value into label permissions, or say why it cannot be read."""
+    if not isinstance(value, list):
+        return None, "must be a list of entries"
+    permissions: dict[str, tuple[str, ...]] = {}
+    for index, entry in enumerate(value, 1):
+        if not isinstance(entry, dict) or set(entry) != _OUTBOUND_LINK_KEYS:
+            return None, f"entry {index} must have exactly the keys label, destinations, reader-need"
+        label, destinations, need = entry["label"], entry["destinations"], entry["reader-need"]
+        if not (isinstance(label, str) and label.strip() and isinstance(need, str) and need.strip()):
+            return None, f"entry {index} needs a non-empty label and reader-need"
+        if not (isinstance(destinations, list) and destinations
+                and all(isinstance(item, str) and item.strip() for item in destinations)):
+            return None, f"entry {index} ({label}) needs a non-empty list of destinations"
+        if label in permissions:
+            return None, f"label {label!r} is declared more than once"
+        permissions[label] = tuple(item.strip().removeprefix("kb/").strip("/") for item in destinations)
+    return permissions, None
 
 
 @dataclass
@@ -309,6 +349,29 @@ class ValidationRun:
         result = self.load_frontmatter(collection / "COLLECTION.md")
         limit = result.data.get(UNQUOTED_SOURCE_LIMIT_FIELD) if result.data else None
         return limit if isinstance(limit, int) and not isinstance(limit, bool) else None
+
+    def outbound_links(self, path: Path) -> OutboundLinks | None:
+        """The `outbound-links` declaration governing path, or None outside any collection.
+
+        The governing contract is the nearest `COLLECTION.md` of the contract
+        type other than path itself, so a review result named `COLLECTION.md`
+        after its criterion is governed by the state tree's contract.
+        """
+        boundary = kb_root(self.repo_root).resolve()
+        for directory in path.resolve().parents:
+            if directory == boundary or boundary not in directory.parents:
+                return None
+            contract = directory / "COLLECTION.md"
+            if contract == path.resolve() or not contract.is_file():
+                continue
+            data = self.load_frontmatter(contract).data or {}
+            if data.get("type") != COLLECTION_CONTRACT_TYPE:
+                continue
+            if OUTBOUND_LINKS_FIELD not in data:
+                return OutboundLinks(contract, None)
+            permissions, error = parse_outbound_links(data[OUTBOUND_LINKS_FIELD])
+            return OutboundLinks(contract, permissions, error)
+        return None
 
     def tag_catalog(self) -> TagCatalog:
         """Read collection roots and head filenames once; validation does not need member lists."""
@@ -569,6 +632,14 @@ class ValidationRun:
             if self.collection is not None
             else []
         )
+        if self.collection is not None:
+            # Any path inside the target directory reaches its governing contract.
+            declaration = self.outbound_links(self.collection / "_")
+            if declaration is not None and declaration.error is not None:
+                collection_warnings.append((
+                    declaration.contract,
+                    f"{OUTBOUND_LINKS_FIELD}: unreadable field, footer labels not checked: {declaration.error}",
+                ))
         return ValidationRunResults(
             paths=paths,
             results=results,
@@ -1360,6 +1431,191 @@ def validate_unquoted_sources(
         )
 
 
+# The formal footer surface: a `Relevant Notes:` line or a `## Relevant Notes`
+# heading. It ends at the next heading or at another `Capitalised phrase:` line,
+# such as a lineage footer (`Operationalized into:`) or `Source:`.
+_RELEVANT_NOTES_RE = re.compile(r"(?:Relevant Notes:|#{1,6}\s+Relevant Notes:?)\s*")
+_FOOTER_END_RE = re.compile(r"(?:#{1,6}\s.*|[A-Z][^:]*:)\s*")
+# A lineage footer is a formal surface whose heading supplies the relation;
+# the check does not cover it.
+_LINEAGE_FOOTER_RE = re.compile(r"[A-Z][a-z]+ into:\s*")
+_LIST_ITEM_RE = re.compile(r"(\s*)(?:[-*+]|\d+[.)])\s+(.*)")
+_LINK_AT_START_RE = re.compile(r"\[[^\]]+\]\((?P<angle><)?(?P<target>(?(angle)[^<>\r\n]*|[^)\s]+))(?(angle)>)\)")
+# The label is the short phrase before the first colon after the separator;
+# a longer run is context prose, so the entry has no label.
+_ENTRY_LABEL_RE = re.compile(r"\s*(?:—|–|--|-)\s*[*_`]*([^:*_`()\[\]]{1,40}?)[*_`]*\s*:(?!//)")
+
+
+def _footer_entries(body: str) -> tuple[list[tuple[int, str]], list[str]]:
+    """Each top-level list item in a `Relevant Notes` footer, with its line number,
+    and the lineage footers found. A wrapped item's continuation lines and its
+    nested list items are joined to it."""
+    lines = blank_fenced_code_blocks(body).splitlines()
+    entries: list[tuple[int, str]] = []
+    lineage: list[str] = []
+    inside = False
+    indent = 0
+    for number, line in enumerate(lines, 1):
+        if _RELEVANT_NOTES_RE.fullmatch(line):
+            inside = True
+            indent = -1
+            continue
+        if _FOOTER_END_RE.fullmatch(line):
+            inside = False
+            if _LINEAGE_FOOTER_RE.fullmatch(line):
+                lineage.append(line.strip())
+            continue
+        if not inside or not line.strip():
+            continue
+        item = _LIST_ITEM_RE.fullmatch(line)
+        if item is not None and (indent < 0 or len(item.group(1)) <= indent):
+            indent = len(item.group(1))
+            entries.append((number, item.group(2)))
+        elif indent >= 0 and line[:1].isspace():
+            entries[-1] = (entries[-1][0], f"{entries[-1][1]} {line.strip()}")
+    return entries, lineage
+
+
+def _link_destination(target: str, source: Path, kb: Path) -> tuple[str, tuple[str, ...] | None] | None:
+    """The destination a footer link reaches, or None when its target does not resolve.
+
+    Returns a display name and the path components under `kb/` that a declared
+    destination must prefix: ("external",) for a URL or a file outside `kb/`,
+    and None for a file under `sources/` that is not a tracked ingest, which no
+    destination names.
+    """
+    parsed = urlsplit(target)
+    if parsed.scheme or parsed.netloc:
+        return "external", ("external",)
+    resolved = source.resolve() if not unquote(parsed.path) else resolve_local_link_target(source, target)
+    if resolved is None or not resolved.exists():
+        return None
+    if not resolved.is_relative_to(kb):
+        return "external", ("external",)
+    parts = resolved.relative_to(kb).parts
+    directory = parts if resolved.is_dir() else parts[:-1]
+    if parts[:1] == ("sources",) and (
+        not resolved.name.endswith(".ingest.md") or any(part.startswith(".") for part in parts)
+    ):
+        return f"{'/'.join(directory)} (not a tracked ingest)", None
+    return "/".join(directory) or "kb", directory
+
+
+def _destination_permitted(declared: tuple[str, ...], components: tuple[str, ...] | None) -> bool:
+    if components is None:
+        return False
+    for destination in declared:
+        if destination == "any":
+            return True
+        if tuple(destination.split("/")) == components[: len(destination.split("/"))]:
+            return True
+    return False
+
+
+def validate_link_permissions(
+    results: CheckResults, parsed: ParsedNote, *, run: ValidationRun
+) -> None:
+    """Check `Relevant Notes` footer labels against the collection's `outbound-links`.
+
+    The verdict covers permission only: whether the label is declared and
+    permitted at the link's resolved destination. Whether the relation holds
+    stays with review. A collection without the field is skipped silently.
+    Where the field applies, what the check cannot judge is recorded as
+    unchecked rather than passed.
+    """
+    if canonical_type_identity(parsed.profile) == COLLECTION_CONTRACT_TYPE and is_collection_metadata(parsed.path):
+        return
+    declaration = run.outbound_links(parsed.path)
+    if declaration is None:
+        return
+    contract = _relative_display(declaration.contract, run.repo_root)
+    entries, lineage = _footer_entries(parsed.document.body)
+    if parsed.document.frontmatter is None:
+        if entries and declaration.permissions is not None:
+            results.unchecked.append(
+                "link permissions not checked: bare text file (no frontmatter) is not covered")
+        return
+    if declaration.error is not None:
+        results.unchecked.append(
+            f"link permissions not checked: unreadable {OUTBOUND_LINKS_FIELD} field in {contract}: "
+            f"{declaration.error}")
+        return
+    if declaration.permissions is None:
+        # A collection without the field has not opted in; saying so on every
+        # artifact would repeat one fact about the contract.
+        return
+    for heading in dict.fromkeys(lineage):
+        results.unchecked.append(f"link permissions not checked: unsupported surface `{heading}`")
+    kb = kb_root(run.repo_root).resolve()
+    # Report file line numbers, not body line numbers.
+    start = parsed.content.find(parsed.document.body)
+    offset = parsed.content.count("\n", 0, start) if start > 0 else 0
+    permitted = 0
+    for line, text in entries:
+        line += offset
+        link = _LINK_AT_START_RE.match(text)
+        if link is None:
+            results.warns.append(
+                f"malformed footer entry: line {line} does not start with a link "
+                f"(Relevant Notes in {contract} take `- [title](path) — label: context`)")
+            continue
+        target = link.group("target").strip()
+        label_match = _ENTRY_LABEL_RE.match(text, link.end())
+        destination = _link_destination(target, parsed.path, kb)
+        where = f"to {target} (destination {destination[0]})" if destination else f"to {target}"
+        if label_match is None:
+            results.warns.append(
+                f"malformed footer entry: line {line} has no label {where}; "
+                f"{contract} {OUTBOUND_LINKS_FIELD} lists the permitted labels")
+            continue
+        label = label_match.group(1).strip()
+        if destination is None:
+            results.unchecked.append(
+                f"link permissions not checked: unresolved target {target} (label `{label}`)")
+            continue
+        if label not in declaration.permissions:
+            results.warns.append(
+                f"undeclared link label: `{label}` {where} is not declared in "
+                f"{contract} {OUTBOUND_LINKS_FIELD}")
+            continue
+        allowed = declaration.permissions[label]
+        if not _destination_permitted(allowed, destination[1]):
+            results.warns.append(
+                f"link label not permitted: `{label}` {where}; {contract} permits it for "
+                f"{', '.join(allowed)}")
+            continue
+        permitted += 1
+    if entries and permitted == len(entries):
+        results.passes.append(f"link permissions: {permitted} footer entries permitted by {contract}")
+    elif not entries:
+        results.passes.append(f"link permissions: no Relevant Notes footer entries ({contract})")
+
+
+def _relative_display(path: Path, repo_root: Path) -> str:
+    try:
+        return path.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
+@type_rule(COLLECTION_CONTRACT_TYPE)
+def validate_outbound_links_declaration(
+    results: CheckResults, parsed: ParsedNote, *, run: ValidationRun  # noqa: ARG001 - type-rule signature
+) -> None:
+    """Report an `outbound-links` field the footer check cannot read, at the contract.
+
+    The schema rejects a wrong entry shape; it cannot reject a repeated label.
+    """
+    data = parsed.document.frontmatter or {}
+    if OUTBOUND_LINKS_FIELD not in data:
+        return
+    _, error = parse_outbound_links(data[OUTBOUND_LINKS_FIELD])
+    if error is not None:
+        results.fails.append(f"{OUTBOUND_LINKS_FIELD}: {error}")
+    else:
+        results.passes.append(f"{OUTBOUND_LINKS_FIELD}: {len(data[OUTBOUND_LINKS_FIELD])} labels declared")
+
+
 def _schema_error_message(error: ValidationError) -> tuple[str, str]:
     path = tuple(str(part) for part in error.absolute_path)
     location = ".".join(path) if path else "document"
@@ -1418,7 +1674,7 @@ def apply_schema_validation(results: CheckResults, parsed: ParsedNote) -> None:
 
 def _merge_labelled(dest: CheckResults, src: CheckResults, source: str) -> None:
     """Fold one check group's findings into the result, tagged with its source."""
-    for level in ("passes", "warns", "fails", "infos"):
+    for level in ("passes", "warns", "fails", "infos", "unchecked"):
         getattr(dest, level).extend(
             f"[{source}] {message}" for message in getattr(src, level)
         )
@@ -1654,6 +1910,7 @@ def _validate_parsed_note(parsed: ParsedNote, *, run: ValidationRun) -> CheckRes
         _merge_labelled(results, base, "base")
         collection_results = CheckResults(note_type="text")
         validate_unquoted_sources(collection_results, parsed, run=run)
+        validate_link_permissions(collection_results, parsed, run=run)
         _merge_labelled(results, collection_results, "collection")
         return results
 
@@ -1706,6 +1963,7 @@ def _validate_parsed_note(parsed: ParsedNote, *, run: ValidationRun) -> CheckRes
 
     collection_results = CheckResults(note_type=parsed.note_type)
     validate_unquoted_sources(collection_results, parsed, run=run)
+    validate_link_permissions(collection_results, parsed, run=run)
     _merge_labelled(results, collection_results, "collection")
 
     type_identity = canonical_type_identity(parsed.profile)

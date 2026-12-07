@@ -11,6 +11,7 @@ from properdocs.structure.files import File, InclusionLevel
 from commonplace.docs.site_links import install as install_site_links
 from commonplace.lib import index_directory, index_generated
 from commonplace.lib.index_directory import UNPUBLISHED_COLLECTIONS
+from commonplace.lib.naming import COLLECTION_CONTRACT_TYPE
 from commonplace.lib.note_parser import find_markdown_links, parse_document
 from commonplace.lib.project_paths import VALIDATION_IGNORE_MARKER
 
@@ -275,9 +276,41 @@ def _tag_link(tag: str, note_dir: Path, root: Path | None) -> str:
     return tag
 
 
+def _outbound_links_table(entries) -> str | None:
+    """A contract's `outbound-links` field as a Markdown table, or None if unreadable."""
+    if not isinstance(entries, list) or not all(isinstance(entry, dict) for entry in entries):
+        return None
+    rows = ["| label | destinations | reader need |", "|---|---|---|"]
+    for entry in entries:
+        destinations = entry.get("destinations")
+        if isinstance(destinations, list):
+            destinations = ", ".join(str(item) for item in destinations)
+        rows.append(f"| `{_cell(entry.get('label', ''))}` | {_cell(destinations or '')} "
+                    f"| {_cell(entry.get('reader-need', ''))} |")
+    return "\n".join(rows)
+
+
+def _with_outbound_links(markdown: str, entries) -> str:
+    """Show the declared labels where a body table used to be: at the end of the
+    "Outbound links" section, or in a new section at the end of the page."""
+    table = _outbound_links_table(entries)
+    if table is None:
+        return markdown
+    block = (f"\n*Permitted footer labels, from the `outbound-links` field:*\n\n{table}\n" if entries
+             else "\n*The `outbound-links` field permits no footer label.*\n")
+    section = re.search(r"^## +Outbound links.*$", markdown, flags=re.MULTILINE | re.IGNORECASE)
+    if section is None:
+        return f"{markdown.rstrip()}\n\n## Outbound links\n{block}"
+    following = re.compile(r"^## ", flags=re.MULTILINE).search(markdown, section.end())
+    end = following.start() if following else len(markdown)
+    return f"{markdown[:end].rstrip()}\n{block}\n{markdown[end:]}"
+
+
 def on_page_markdown(markdown: str, page, config=None, **kwargs) -> str:
     install_site_links(page, config, kwargs.get("files"))
     meta = page.meta or {}
+    if meta.get("type") == COLLECTION_CONTRACT_TYPE and "outbound-links" in meta:
+        markdown = _with_outbound_links(markdown, meta["outbound-links"])
 
     status = meta.get("status")
     user_verified = meta.get("user-verified") is True

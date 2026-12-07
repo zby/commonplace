@@ -61,7 +61,7 @@ Recognise uses by **declared position and syntax**, not by searching for a catal
 Return distinct findings:
 
 - **Unauthorised use:** identify the source location, label, resolved destination and governing declaration. The writer can change the link; a collection maintainer can instead change the permission if the use should be allowed.
-- **Cannot check:** identify the missing or unreadable declaration, unsupported formal surface, ambiguous type rule or unresolved destination. A collection that explicitly declares no formal links is checkable; a collection without a declaration is not. Show unchecked collections and surfaces in the run summary, even if no recognised links were found.
+- **Cannot check:** identify the missing or unreadable declaration, unsupported formal surface, ambiguous type rule or unresolved destination. A collection that explicitly declares no formal links is checkable; a collection without a declaration is not. Show unchecked surfaces inside a declaring collection in the run summary. A collection without a declaration is skipped without a message: the operator removed that line on 2026-12-07 because it repeated one fact about the contract on every artifact.
 
 The declaration warrants a verdict about **permission only**. An authorised `derived-from` link may still point to a source from which the claim cannot be reconstructed. Semantic review must judge that claim, a reversed assertion, or a local gloss that changes a reserved meaning. When registering a new shared name, the catalogue maintainer must also check earlier local uses; finding the spelling is mechanical, deciding compatibility is not.
 
