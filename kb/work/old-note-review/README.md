@@ -20,6 +20,10 @@ A useful finding outside the comparison: the [index orientation note](../../theo
 
 **Next test:** give unresolved maintenance decisions their own shortlist input: resolve each lead to a current path and record inspected, pending, or already executed before spending remaining reads on stale spellings. Keep an independent sample. Judge recovery of known decisions separately from new discoveries; this single run is not an estimate of collection-wide recall.
 
+### Repeat with open maintenance leads (2026-12-07)
+
+The revised procedure found and read both notes the first run missed. It also independently found the maintenance catalogue again. Adopted the tested instruction. The [retained comparison](../../reports/retained/collection-triage-open-leads-20261207/README.md) records the cases, inspection counts, limits and exact worker reports.
+
 ## Coverage and next decision
 
 Start with the oldest day examined in the pilot. [February 28 inventory](./february-28.tsv) lists **79 distinct historical paths**, not 79 surviving notes: every direct Markdown child of `kb/notes/` reported as added on 2026-02-28 in the history ending at `b03a3038e`. This includes navigation and files that may have been renamed, split or retired. The list can be regenerated from the repo root:

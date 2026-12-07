@@ -7,6 +7,8 @@ a library claim or system definition.
 
 Current retained sets:
 
+- [Collection triage with open maintenance leads, 2026-12-07](./collection-triage-open-leads-20261207/README.md) — the revised procedure found and read both previously missed notes.
+
 - [Collection prototype catalogue replay](./collection-prototype-catalogue-replay.md) — all 24 Sol reviewers recommended the retired catalogue; six described how authors could use the templates without it and still recommended linking to it.
 
 - [Revise and rewrite stops and operator decisions, 2026-11-30](./revise-stops-and-decisions-2026-11-30/README.md) — 12 starts, three item decisions, two held candidates, and the recorded reasons and publication outcomes.

@@ -64,6 +64,8 @@ Scan the description inventory in batches of 60–100 lines alongside Stage 1 ou
 
 Look for changes that could invalidate advice even when no old command is named. Search recent decisions and maintenance records for replaced choices or unresolved retirements concerning the scope. Follow a bounded set of leads to their current paths; discard completed retirements. Also sample a prescription or operational catalogue from the inventory independently of those records. In the scan trace distinguish prior leads rechecked from candidates found in this run; a prior recommendation is not evidence that the note should go.
 
+Use unresolved maintenance decisions as a separate shortlist input. Search open workshop recommendations and scope-relevant entries in `kb/log.md` for concrete proposed actions. In the scan trace identify the records searched and any search bounds. Resolve each lead found to its current path and check for execution. Shortlist each still-open in-scope target. Record its source and final status (inspected, pending, or already executed). Explain unresolved paths or out-of-scope leads separately.
+
 Shortlist a file when a change displaced its premise, it has a Stage 1 defect/hint, or its title, description, or sibling cluster indicates one of:
 
 1. **Retire:** claim appears subsumed by a stronger sibling, tied to a retired/unused feature, or a raw pattern observation without a mechanism.
@@ -75,9 +77,10 @@ Shortlist a file when a change displaced its premise, it has a Stage 1 defect/hi
 
 **Inspection cap:** Inspect at most **35 files in full** per run. When the inventory suggests overlapping siblings, reserve room within the cap to read at least one plausible pair together. State what could be combined and what would be lost, even if the answer is to keep both. If no pair is plausible, say so. Within the same cap, reserve reads for the strongest displaced-premise lead and an independently selected candidate if available, including their plausible successors. Allocate remaining reads in this order:
 1. Validator failures and missing-frontmatter files
-2. Stale-reference probe hits
-3. Very short notes (`< 180` words) and obvious misplacement/cluster candidates
-4. Remaining semantic shortlist items (shortest or least-connected first)
+2. Still-open maintenance leads
+3. Stale-reference probe hits
+4. Very short notes (`< 180` words) and obvious misplacement/cluster candidates
+5. Remaining semantic shortlist items (shortest or least-connected first)
 
 Record any unread shortlisted paths under `## Pending (capped)` and set `coverage: partial`. Set `coverage: complete` only when every shortlisted file was inspected.
 
