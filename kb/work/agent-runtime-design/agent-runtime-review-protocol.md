@@ -2,6 +2,8 @@
 
 ## Status and purpose
 
+**Status (2026-12-07): superseded as a production path.** Its procedure and evidence contract were absorbed into [`analyse-agentic-system`](../../agentic-system-analyses/instructions/analyse-agentic-system/SKILL.md) and its [runtime job](../../agentic-system-analyses/instructions/analyse-agentic-system/jobs/trace-runtime.md); it will not become a separate type or skill. It is kept as the record of how the workshop's pilots were run and as a source of candidate method changes.
+
 This is a workshop protocol for testing how to review agent runtimes, including systems that describe themselves as harnesses. It is not yet a type contract or a skill. Its purpose is to make pilot reviews comparable enough to reveal which questions recur, which are conditional, and which distinctions change an architectural assessment.
 
 The protocol inherits the `kb/agentic-systems/` quality goal: fidelity plus economy. It should produce a compact account of what a system actually wires, where its responsibilities end, and which work stories its guarantees support. It should not produce an exhaustive feature catalogue or a universal score.
@@ -194,9 +196,9 @@ Do not infer self-modification from either generatedness or durability alone. Re
 
 1. **Authorship:** Did a process inside the declared system boundary generate the concrete change?
 2. **Persistence:** Are only the bytes retained, or does a later run discover and exercise the accepted change?
-3. **Target:** Does it alter the bounded runtime's own [behavior-determining organization](../../theory/definitions/behavior-determining-organization.md), or only an external work product or project capability?
+3. **Target:** Does it alter the bounded runtime's own [behavior-determining organization](../../theory/definitions/behavior-determining-organization.md), or only an external work product or project capability that the runtime does not retain and consume in later operation? A work product with such a consumption path can count.
 
-For this workshop, call a pathway **runtime self-modification** only when the change is self-generated, durable across the relevant later-operation horizon, and directed at the runtime's own organization. Human approval of admission does not erase model authorship. Automatic installation does not establish improvement, adequate verification, or reflective coverage. [The RLM, Tendril, and llm-do comparison](../../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) supplies boundary cases in which generatedness and durability vary independently.
+For this workshop, call a pathway **runtime self-modification** only when the change is self-generated, durable across the relevant later-operation horizon, and directed at the runtime's own organization. Human approval of admission does not erase model authorship. Automatic installation does not establish improvement, adequate verification, or reflective coverage. Tendril's generated capabilities and hand-written llm-do agents supply boundary cases in which generatedness and durability vary independently; [RLM, λ-RLM, Tendril, and llm-do separate restriction from persistence](../../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) compares them on the related restriction-versus-persistence axis.
 
 For a durable extension, also record the later activation path. Persistence of source bytes without discovery, loading, or execution is archival retention, not an operative runtime change.
 

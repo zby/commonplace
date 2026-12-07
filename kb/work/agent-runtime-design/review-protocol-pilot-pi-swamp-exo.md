@@ -8,6 +8,8 @@ This pilot applies the [provisional review protocol](./agent-runtime-review-prot
 - **Swamp:** the existing [code-grounded Swamp analysis](../../agentic-systems/reviews/swamp.md), pinned to `cf38c4ec1068613bb7d3432eb74a1ad854156dd7` (2026-07-18). This pilot did not refresh its source checkout.
 - **Exo:** the existing [code-grounded Exo analysis](../../agentic-systems/reviews/exo.md), pinned to `ef4cfe057af02955a73c85beb6ab79e253253114` (2026-07-29). This pilot did not refresh its source checkout.
 
+Retained analyses at newer revisions now exist for [Swamp](../../agentic-system-analyses/retained/swamp-club--swamp/runtime.md) and [Exo](../../agentic-system-analyses/retained/exoharness--exo/runtime.md) (status review 2026-12-07 in the [workshop README](./README.md)). The Swamp analysis partly revises this pilot: Swamp now launches external agents itself and ships a review workflow that invokes Claude, and its approval gate suspends only the configured continuation while parallel siblings run. The Exo analysis contradicts this pilot's approval finding; see the dated note under "Approval and operator attention".
+
 The selection deliberately spans a small interactive coding runtime, a durable distributed automation control plane, and a reflective runtime whose agent generates durable changes to its own executor.
 
 ## Boundary summaries
@@ -86,6 +88,8 @@ Pi's core can await an asynchronous preflight hook before executing a tool. Its 
 Swamp models approval as a durable workflow gate. The run records a gate token and suspends until a human command or model method decides it, after which execution resumes. This is not a tool-call confirmation inside a child agent. It is an explicit state-machine step with runtime-owned provenance.
 
 The existing Exo review does not establish a general live user-approval protocol for agent effects. It establishes profiles, named control tools, operator-only commands, sandbox policy, and trust decisions around installed code. The correct pilot value is therefore **not established**, not an inference that Exo has no approval or that every action is automatically allowed.
+
+**Later evidence (2026-12-07).** The [retained Exo analysis](../../agentic-system-analyses/retained/exoharness--exo/runtime.md), at a newer revision (`423d7d0f`), finds approval statically wired: the Basic executor calls `permissions::authorize` before dispatch, pending approvals are resumed fail-closed after recovery, a Codex bridge maps native approvals to `authorizeTool`, and Exo refuses to reattach a turn whose approval was lost. It also traces Rust executors (Basic, RLM with subqueries, TypeScript) plus native Codex and Pi bridges, not only the rewritable TypeScript executor described above. The pilot's value stands for its pinned revision; current Exo is an approval case with durable pending decisions, and it bears directly on AP5 in the requirements map.
 
 The lens discriminates, but it is conditional. Approval may be an inline effect decision, a durable workflow state, a preconfigured authority envelope, or outside the reviewed boundary. Reviews should describe routing and attention consequences rather than treating prompt count as a security score.
 

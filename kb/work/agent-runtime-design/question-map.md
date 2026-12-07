@@ -27,7 +27,7 @@ No single system has to optimize every row. The eventual method needs to say whi
 
 ## A concrete demand already present in Commonplace
 
-The [agent-memory review-writing skill](../../instructions/write-agent-memory-system-review/SKILL.md) is one worked runtime-demand case. Its code-grounded drafting workflow assumes that the parent can:
+The agent-memory review-writing skill (retired in commit `6b550e269`; read it at `6b550e269^`) was one worked runtime-demand case. Its code-grounded drafting workflow assumed that the parent can:
 
 - discover whether a real sub-agent mechanism and an execution slot are available;
 - launch one worker with fresh, task-local context rather than an inherited conversation;
@@ -39,6 +39,8 @@ The [agent-memory review-writing skill](../../instructions/write-agent-memory-sy
 These expectations expose both runtime and client responsibilities. The runtime must implement fresh contexts, worker lifecycle, scoped actions, status, and safe cancellation. A client must show whether those capabilities exist, let the user authorize additional effects, and make timeout, cancellation, and partial completion visible. Does “fresh context” mean no inherited conversation, a clean filesystem view, or both? Is a worker's artifact boundary enforced or merely instructed? Can a worker bypass its granted authority through another execution channel?
 
 This one workflow should not define the general model. It is evidence that delegation quality is more than the ability to start another model call: context isolation, authority, lifecycle, and result semantics are part of the capability.
+
+Its successor, [`analyse-agentic-system`](../../agentic-system-analyses/instructions/analyse-agentic-system/SKILL.md), answers several of these questions by inverting the design. A command, not the parent agent, owns preparation, execution, integration and recovery; its [worker rules](../../agentic-system-analyses/instructions/analyse-agentic-system/jobs/follow-worker-rules.md) state "Code owns scheduling, acceptance, publication and recovery". Role workers run as headless worker CLIs in dedicated, commit-bound worktrees, so fresh context and a clean filesystem view come together, and the controller supports resume. This makes the case a second data point: the same delegation demands moved from an agent-scheduled workflow to a code-scheduled one, as [the practical scheduler is the host language](../../theory/the-practical-scheduler-is-the-host-language.md) predicts when the run must outlive one process.
 
 ## Initial pressure map
 
@@ -93,6 +95,8 @@ These tests should stop the eventual review type from becoming a feature checkli
 ### Dynamic extension
 
 - What symbolic execution surface lets the model express exact parts of a decomposition without becoming trapped in a fixed orchestration DSL?
+- Does the durable-capability horizon need one store for procedures in both representational forms, prose and code, so that a procedure can be codified when its pattern proves to be part of the task's specification, and relaxed back to prose when the codification fails? (Added 2026-12-07; see [codification and relaxing](../../theory/codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) and [a unified interface for prompts or code](../../theory/a-unified-interface-lets-programmers-choose-prompts-or-code.md).)
+- Which admission and retirement evidence keeps such a procedure store from growing without bound, and which part of it is protected runtime mechanism rather than replaceable policy?
 - Which runtime primitives must be compositionally complete for a model-authored guest program?
 - How are generated programs scoped, identified, versioned, observed, cancelled, and resumed?
 - Can generated code define new run-local callables without mutating a global registry?
@@ -144,7 +148,9 @@ These tests should stop the eventual review type from becoming a feature checkli
 
 ## Evidence already available
 
-The current corpus is useful because it is heterogeneous rather than standardized:
+Since 2026-10, [retained analyses](../../agentic-system-analyses/README.md) at newer revisions exist for Exo (`exoharness--exo`), Swamp (`swamp-club--swamp`), Fractal (`trampoline-ai--fractal`), Tendril (`serverless-dna--tendril`) and Agno (`agno-agi--agno`). They supersede the authored reviews below as current evidence; cite the reviews for what they observed at their pinned revisions. Agno's analysis bears on the approval-routing question: a team member's pause propagates its requirements to the parent run.
+
+The authored corpus was useful because it is heterogeneous rather than standardized:
 
 - [Claude Code dynamic workflows](../../agentic-systems/reviews/claude-code-dynamic-workflows.md) exposes model-authored orchestration over bounded sub-agents and makes the withheld runtime state visible by contrast.
 - [Fractal](../../agentic-systems/reviews/fractal.md) separates workspace turns, sandbox mounting, delegation, and session continuity.
@@ -162,6 +168,8 @@ The theory base supplies candidate explanations rather than a ready schema:
 - [Runtime structure determines governance control surfaces](../../theory/runtime-structure-determines-governance-control-surfaces.md) connects architecture to intervention and audit.
 - [Diagnostic richness constrains outer-loop learning quality](../../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md) separates outcome selection from evidence for the next improvement.
 - [Scenario decomposition drives architecture](../../theory/scenario-decomposition-drives-architecture.md) supplies the requirement-derivation method used here.
+- [Removing approval waits can leave required human evaluation in place](../../theory/removing-approval-waits-can-leave-required-human-evaluation-in-place.md) separates removing a wait from removing the evaluation behind it, which bears on deferral and admission.
+- [A unified interface lets programmers choose prompts or code](../../theory/a-unified-interface-lets-programmers-choose-prompts-or-code.md) warns that swaps leak strictness and runtime regime asymmetrically, a caution for one invocation protocol over tools, agents and generated functions.
 
 The source base also contains a direct forcing case for runtime durability:
 

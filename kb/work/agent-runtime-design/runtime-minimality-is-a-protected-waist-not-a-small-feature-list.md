@@ -14,7 +14,7 @@ The result is not a runtime that contains every useful feature. It is a runtime 
 
 ## Mechanism and policy must be separated inside the runtime decomposition
 
-The existing decomposition into [scheduler, context engine, and execution substrate](../../theory/agent-runtime-analysis-should-separate-scheduling-context-state.md) is still useful, but each component contains both mechanism and policy.
+The existing decomposition into [scheduling, context assembly, and external state and action services](../../theory/agent-runtime-analysis-should-separate-scheduling-context-state.md) is still useful, but each contains both mechanism and policy. That note treats the three as analytical responsibilities, not module boundaries. The table below keeps this workshop's older component names (scheduler, context engine, execution substrate) for those responsibilities; the mechanism/policy split does not require them to be separate modules.
 
 | Component | Protected mechanism | Extensible policy |
 |---|---|---|
@@ -77,14 +77,14 @@ The horizon table alone does not identify self-modification. A human-written plu
 
 | Case | Self-generated | Durable beyond generating run | Target | Classification |
 |---|---|---|---|---|
-| RLM task program | Yes | No | Current task's orchestration | Dynamic execution, not self-modification |
+| RLM task program | Yes | No, where the implementation tears down its REPL without a promotion path; the RLM sources leave this unspecified | Current task's orchestration | Dynamic execution, not self-modification |
 | Ordinary hand-written llm-do agent or tool | No | Yes | Durable callable namespace | Runtime extension, not self-modification |
 | Tendril generated capability | Yes | Yes | Workspace capability surface | Durable self-extension; whether it is runtime self-modification depends on the declared system boundary |
 | Exo agent rewrite of its executor | Yes | Yes | Runtime executor and capability machinery | Runtime self-modification |
 
 Generation and admission remain separate. A user may review or approve a model-generated change without becoming its author, while a runtime may automatically install a generated artifact without showing that the change deserved retention. **Self-modifying** describes the origin, persistence, and target of the change; it does not imply autonomous admission, improvement, or adequate verification.
 
-[RLM, Tendril, and llm-do place symbolic work at different persistence boundaries](../../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) already shows why these horizons matter. Ephemeral orchestration avoids maintenance and admission costs. Durable generated capabilities accumulate value but introduce provenance, testing, permission, dependency, and retirement obligations.
+[RLM, λ-RLM, Tendril, and llm-do separate restriction from persistence](../../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) already shows why these horizons matter. Ephemeral orchestration, where an implementation provides it, avoids maintenance and admission costs; [rediscovery costs on recurring tasks](../../theory/rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) state when giving that up pays. Durable generated capabilities accumulate value but introduce provenance, testing, permission, dependency, and retirement obligations.
 
 ## Approval clarifies the asynchronous execution model
 
@@ -139,6 +139,8 @@ This is stronger than saying the runtime supports plugins. It requires online au
 - Which guest-program state must be journaled to support approval, process loss, and distributed execution?
 - Can the same invocation protocol cover a tool, agent, generated function, and durable workflow without erasing their different lifecycle semantics?
 - What should execute before a batch of capability requests is resolved: independent pre-approved calls, nothing from that model turn, or a policy-selected subset?
-- What evidence is sufficient to promote a run-local program into a durable project capability?
+- What evidence is sufficient to promote a run-local program into a durable project capability? [Rediscovery costs on recurring tasks can justify gated code reuse](../../theory/rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) is a candidate answer.
+- Should the durable-capability horizon also admit prose procedures, with a path from prose to code and back? A procedure store that holds only code cannot relax a codification that turned out to capture an accidental pattern (added 2026-12-07).
+- Does the waist stay stable across model upgrades? [Why a harness function is external predicts its fate across upgrades](../../theory/why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md) predicts that it does when its functions sit outside the model for interface, independence or authority reasons rather than to compensate for a capability gap.
 - Which context-selection policies may generated code replace, and which provenance or scope rules must remain protected?
 - How can a runtime expose rich extension points without making every extension part of the trusted computing base?
