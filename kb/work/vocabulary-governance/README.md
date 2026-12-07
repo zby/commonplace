@@ -65,6 +65,17 @@ needs pending-entry semantics for the collision ledger, duplicate handling and
 coordinator-owned writes. None of those runtime or ledger changes is implemented
 by this draft. Detection performance has not been calibrated.
 
+## External prior art: terminology practice
+
+Posed 2026-12-06 as an agent's proposal awaiting adoption. The
+[terminology practice comparison](./terminology-practice-comparison.md) reads
+one institutional terminology course against this workshop. It proposes naming
+three outcomes for unification candidates, testing a status with a usage
+condition where one concept has several terms, and keeping the import of an
+external vocabulary as a separate, unbuilt procedure. It also finds that an
+"admitted" status would not simplify collision records. None of the three is
+adopted or tested.
+
 ## Question
 
 How should commonplace support both a shared baseline vocabulary and user- or collection-specific vocabularies without hardcoding this repo's terms into the shipped write machinery?
@@ -146,4 +157,5 @@ Close this workshop when we have a concrete policy proposal that answers:
 - [ADR-022: active vocabulary and write-path first mentions](../../reference/adr/022-active-vocabulary-and-write-path-first-mentions.md) — landed decision for KB-global active vocabulary in `AGENTS.md`.
 - [Writing skill](../../instructions/cp-skill-write/SKILL.md) — current generic write path.
 - [Link vocabulary](../../reference/link-vocabulary.md) — current relationship-label catalogue, including `defined-in`.
+- [Pavel Terminology Tutorial ingest](../../sources/pavel-terminology-tutorial.ingest.md) — external terminology practice read against this workshop's synonym, status and import questions.
 - [Terminology migration method candidate](./terminology-migration-method-candidate.md) — provisional procedure extracted from one fully verified migration and awaiting a second test.
