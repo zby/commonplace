@@ -57,7 +57,7 @@ The /connect discovery found 7 connections to KB notes and 1 to another source. 
 
 **Supporting connections:**
 - [context-efficiency-is-the-central-design-concern](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) (exemplifies): The entire architecture is driven by context scarcity.
-- [agent-orchestration-occupies-a-multi-dimensional-design-space](../theory/agent-orchestration-occupies-a-multi-dimensional-design-space.md) (exemplifies): The five-architecture comparison is a concrete worked example of the multi-dimensional design space.
+- [agent-orchestration-occupies-a-multi-dimensional-design-space](../theory/a-comparison-map-for-agent-orchestration.md) (exemplifies): The five-architecture comparison is a concrete worked example of the multi-dimensional design space.
 - [llm-mediated-schedulers-are-a-degraded-variant](../theory/llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) (contrasts): ReAct and CodeAct suffer the degraded-scheduler problem; RLM avoids it by moving bookkeeping into the REPL namespace.
 - [slate-moving-beyond-react-and-rlm.ingest.md](slate-moving-beyond-react-and-rlm.ingest.md) (extends): Slate explicitly critiques and extends the RLM architecture this source describes.
 
@@ -83,7 +83,7 @@ The /connect discovery found 7 connections to KB notes and 1 to another source. 
 
 - **Implementation costs are invisible.** The author mentions using Pyodide inside Deno.js for the REPL sandbox, and DSPy's approach, but does not discuss latency overhead, cost per query (each `recursive_llm()` call is a full LLM invocation), failure modes (what happens when REPL code errors?), or debugging difficulty. The [Slate ingest](slate-moving-beyond-react-and-rlm.ingest.md) explicitly identifies over-decomposition as an RLM failure mode — this source does not acknowledge it.
 
-- **Sample size of one architecture comparison.** The five-architecture comparison uses a single problem class. The progression feels definitive but is actually a demonstration on one axis of the design space. The KB note on [agent orchestration as a multi-dimensional design space](../theory/agent-orchestration-occupies-a-multi-dimensional-design-space.md) warns against treating architectures as points on a single ladder, which is exactly what this source's progression does.
+- **Sample size of one architecture comparison.** The five-architecture comparison uses a single problem class. The progression feels definitive but is actually a demonstration on one axis of the design space. The KB note on [agent orchestration as a multi-dimensional design space](../theory/a-comparison-map-for-agent-orchestration.md) warns against treating architectures as points on a single ladder, which is exactly what this source's progression does.
 
 - **"Distilling" is underspecified.** The source says the exploration stage "distills the complete prompt into smaller useful variables." Here the word appears to mean runtime data transformation. It does not say whether the transformation preserves claims, reshapes them for a consumer, or generalizes beyond them, so it does not identify a maintenance regime—exactly the ambiguity that [common-word vocabulary collisions create](../theory/vocabulary-collisions-prevented-at-write-time-not-read-time.md).
 

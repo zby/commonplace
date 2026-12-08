@@ -19,7 +19,7 @@ Instruction interpretation, scoping, state and orchestration of bounded LLM call
 
 ## Scheduling & Orchestration
 
-- [agent orchestration occupies a multi-dimensional design space](../theory/agent-orchestration-occupies-a-multi-dimensional-design-space.md) — scheduler placement, persistence, coordination form, guarantee, and return artifacts vary independently
+- [agent orchestration occupies a multi-dimensional design space](../theory/a-comparison-map-for-agent-orchestration.md) — scheduler placement, persistence, coordination form, guarantee, and return artifacts vary independently
 - [agent orchestration needs coordination guarantees, not just coordination channels](../theory/agent-orchestration-needs-coordination-guarantees-not-just.md) — contamination, inconsistency, and amplification arise from different missing guarantees
 - [Statecharts and programs differ in what they show, not in what they can compute](../theory/statecharts-and-programs-differ-in-what-they-show-not-compute.md) — control visibility: recursion and data-dependent fan-out read as code; fixed reactive control reads as a chart
 - [Decomposition heuristics](../theory/decomposition-heuristics-for-bounded-context-scheduling.md) — practical rules: separate selection from joint reasoning, choose representations not subsets, save reusable intermediates

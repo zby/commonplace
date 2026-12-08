@@ -48,7 +48,7 @@ This connects to [the boundary of automation is the boundary of verification](./
 
 ## The shared question
 
-This is why [agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) needs to distinguish **coordination form** from **coordination guarantee**. Labels like `conversation`, `forking`, and `shared-state` tell you the channel. They do not tell you which failure modes have been addressed.
+This is why [agent orchestration occupies a multi-dimensional design space](./a-comparison-map-for-agent-orchestration.md) needs to distinguish **coordination form** from **coordination guarantee**. Labels like `conversation`, `forking`, and `shared-state` tell you the channel. They do not tell you which failure modes have been addressed.
 
 The unification claim is limited but useful: these cases do not share one remedy, but they share one architectural question. Whenever multiple computations compose into one larger system, ask what coordination guarantee matches that composition mode.
 
@@ -56,7 +56,7 @@ The unification claim is limited but useful: these cases do not share one remedy
 
 Relevant Notes:
 
-- [agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — extends: splits coordination into form and guarantee because the same channel can support or omit very different protections
+- [agent orchestration occupies a multi-dimensional design space](./a-comparison-map-for-agent-orchestration.md) — extends: splits coordination into form and guarantee because the same channel can support or omit very different protections
 - [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — evidenced-by: flat inherited context fails by contamination when there is no isolation primitive
 - [synthesis is not error correction](./synthesis-is-not-error-correction.md) — evidenced-by: output aggregation fails by amplification when there is no adjudication primitive
 - [Ingest: Multi-Agent Memory from a Computer Architecture Perspective](https://arxiv.org/html/2603.10062v1) — evidenced-by: shared multi-agent memory fails by inconsistency when there is no consistency protocol

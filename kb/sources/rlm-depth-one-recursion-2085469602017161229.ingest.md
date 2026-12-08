@@ -57,4 +57,4 @@ The runtime statements in the replies are author claims rather than code-grounde
 
 ## Recommended Next Action
 
-Update [Agent orchestration occupies a multi-dimensional design space](../theory/agent-orchestration-occupies-a-multi-dimensional-design-space.md) with a recursion-topology dimension that separately records host-program recursion, language-model call nesting, saved-workflow nesting, and delegation depth, using this thread as the motivating witness and Claude Code dynamic workflows as the boundary case.
+Update [Agent orchestration occupies a multi-dimensional design space](../theory/a-comparison-map-for-agent-orchestration.md) with a recursion-topology dimension that separately records host-program recursion, language-model call nesting, saved-workflow nesting, and delegation depth, using this thread as the motivating witness and Claude Code dynamic workflows as the boundary case.

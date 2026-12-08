@@ -34,7 +34,7 @@ No source quotes have been retained yet.
 
 The paper gives [bounded-context scheduling heuristics](../theory/decomposition-heuristics-for-bounded-context-scheduling.md) a concrete test case. In the tested RLM, one OOLONG trace pair shows code splitting records into batches, fresh calls labeling each batch, and code counting the results. The longer example repeats the same strategy with more calls. In the tested Pi configuration, a similar root trace instead returns wrong counts on the longer task. Together these cases support checking local results independently of whether the orchestrator repeats its plan; they do not establish that open-ended synthesis admits the same split.
 
-The paper also adds an acquisition example to the [orchestration design space](../theory/agent-orchestration-occupies-a-multi-dimensional-design-space.md): synthetic traces change which scheduling programs the model generates in a fixed runtime, while code still executes those programs. This measures reuse of a strategy through model weights, not reuse of a saved executable.
+The paper also adds an acquisition example to the [orchestration design space](../theory/a-comparison-map-for-agent-orchestration.md): synthetic traces change which scheduling programs the model generates in a fixed runtime, while code still executes those programs. This measures reuse of a strategy through model weights, not reuse of a saved executable.
 
 ## Learning Claims (our opinion)
 
@@ -55,4 +55,4 @@ The chain experiment draws from tasks the trained model already solves much bett
 
 ## Recommended Next Action
 
-Add surrogate training as a measured strategy-acquisition example in the [orchestration design-space note](../theory/agent-orchestration-occupies-a-multi-dimensional-design-space.md#decomposition-policy-artifact), distinguishing changes to the learned policy from changes to the runtime.
+Add surrogate training as a measured strategy-acquisition example in the [orchestration design-space note](../theory/a-comparison-map-for-agent-orchestration.md#decomposition-policy-artifact), distinguishing changes to the learned policy from changes to the runtime.

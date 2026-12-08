@@ -53,7 +53,7 @@ Memory-system internals are covered by the memory members of the [retained analy
 - [Why a harness function is external predicts its fate across upgrades](../../theory/why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md) — argues that the protected waist should stay stable across model upgrades: its functions sit outside the model for reasons capability gains do not remove, while capability compensation belongs in replaceable strategy.
 - [Rediscovery costs on recurring tasks can justify gated code reuse](../../theory/rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) — conjecture on when promoting a run-local program into a durable capability pays.
 - [Workflow compatibility across implementation changes](../../theory/workflow-compatibility-across-implementation-changes.md) — options for unfinished work when guest or runtime code changes: pin, replay, migrate, or restart.
-- [Agent orchestration occupies a multi-dimensional design space](../../theory/agent-orchestration-occupies-a-multi-dimensional-design-space.md) — warning against ranking runtimes on one ladder.
+- [Agent orchestration occupies a multi-dimensional design space](../../theory/a-comparison-map-for-agent-orchestration.md) — warning against ranking runtimes on one ladder.
 - [Runtime structure determines governance control surfaces](../../theory/runtime-structure-determines-governance-control-surfaces.md) — starting account of how architecture constrains intervention and audit.
 - [Your Old Agent Architecture Is Dead… Meet Its Replacement](../../sources/jdegoes-recursive-agent-architecture-2081854216264392934.ingest.md) — argument that approval and irreversible work require durable suspension and effect guarantees from the execution substrate.
 

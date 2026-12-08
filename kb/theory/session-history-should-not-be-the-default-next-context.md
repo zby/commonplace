@@ -78,7 +78,7 @@ Relevant Notes:
 - [the chat-history model trades context efficiency for implementation simplicity](./the-chat-history-model-trades-context-efficiency-for-implementation.md) — grounds: explains why transcript inheritance is attractive early and why it becomes costly as architectures mature
 - [ad hoc prompts extend the system without schema changes](./ad-hoc-prompts-extend-the-system-without-schema-changes.md) — exemplifies: the caller does judgment-heavy selection before dispatch, creating a clean handoff boundary
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — mechanism: execution-boundary compression is selection plus reshaping targeted at the next stage's needs
-- [agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — extends: return artifact is a design dimension, and this note argues traces should usually not be that artifact
+- [agent orchestration occupies a multi-dimensional design space](./a-comparison-map-for-agent-orchestration.md) — extends: return artifact is a design dimension, and this note argues traces should usually not be that artifact
 
 Abstracted into:
 

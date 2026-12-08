@@ -24,7 +24,7 @@ The key move is that for the inner loop, the model *writes* the orchestrator rat
 
 The model-authored orchestrators are structurally similar to what a programmer would write by hand — the symbolic orchestration over sub-agents that the [computational-model](../tags/computational-model-README.md) argument calls for. The practical appeal of RLM is how it packs this into the tool-loop model: once the runtime supplies a REPL and recursive sub-call primitive, the task author can delegate per-query dispatch logic to model-written code rather than authoring custom per-task orchestration code.
 
-[Scheduler placement and persistence are independent design choices](./agent-orchestration-occupies-a-multi-dimensional-design-space.md). The two orchestration layers above establish where execution happens within a run. Reuse depends on what that implementation retains afterward.
+[Scheduler placement and persistence are independent design choices](./a-comparison-map-for-agent-orchestration.md). The two orchestration layers above establish where execution happens within a run. Reuse depends on what that implementation retains afterward.
 
 ## Ephemerality
 

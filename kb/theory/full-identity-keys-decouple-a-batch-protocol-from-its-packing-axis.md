@@ -30,4 +30,4 @@ This is a claim about the **wire protocol** for batched call/response exchanges 
 Relevant Notes:
 
 - [029 - Review execution unified on (note, gate) pairs](../reference/adr/029-review-execution-unified-on-note-gate-pairs.md) — abstracted-from: the review-execution decision this note generalizes from, where a `note_path :: gate_id` key let note-packed and gate-packed jobs share one grammar, renderer, and parser
-- [Agent orchestration occupies a multi-dimensional design space](./agent-orchestration-occupies-a-multi-dimensional-design-space.md) — exemplifies: batch grouping and response identity are independent choices in the design of agent orchestration
+- [Agent orchestration occupies a multi-dimensional design space](./a-comparison-map-for-agent-orchestration.md) — exemplifies: batch grouping and response identity are independent choices in the design of agent orchestration
