@@ -6,7 +6,7 @@ The central thread is [continual learning](./deployed-systems-can-learn-from-fee
 
 ## Navigation
 
-Start with **[tags](../tags/README.md)** to browse by topic (the main access path across the KB; each tag head recommends where to start and lists every member by collection), or start from a recurring problem in **[questions/](./questions/README.md)**. The build-time complete file listing linked at the bottom is an A–Z fallback rather than the primary browse view.
+Start with **[tags](../tags/README.md)** to browse by topic (the main access path across the KB; each tag head recommends where to start, while generated sibling listings enumerate every member by collection), or start from a recurring problem in **[questions/](./questions/README.md)**. The build-time complete file listing linked at the bottom is an A–Z fallback rather than the primary browse view.
 
 - [tags index](../tags/README.md) — primary topical browse path in `kb/tags/` linking every tag head (self-improving systems, learning theory, context engineering, evaluation, KB maintenance, and the rest).
 - [questions/](./questions/README.md) — recurring theoretical questions treated as first-class thinking starting points beside claims.

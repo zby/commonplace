@@ -26,13 +26,23 @@ A maintainer’s account of a deployed personal website, mixing implementation d
 
 ## Quotes
 
-No source quotes have been retained yet.
+> As it would be a bad idea to copy/symlink files around, a given URL (such as a file) can be tagged arbitrarily many times. This is tracked in the same metadata database as the annotations, and can be edited like any other part of the annotation.
+> --- `kb/sources/.snapshots/gwern-design-of-this-website.md` @ `sha256:2bf275ce666df339236617cd4a08a19699ffd334e1ec65de0801381151e92e10` — Tags, filesystem and annotation database
+
+> It is implemented as a [standalone batch process](https://gwern.net/static/build/app/generateDirectory.hs), which reads a list of directories, queries the annotation database for annotations which match each directory’s implied tag, and writes out a Markdown `index.md` file with a list of transclusions, which is then compiled normally.
+> --- `kb/sources/.snapshots/gwern-design-of-this-website.md` @ `sha256:2bf275ce666df339236617cd4a08a19699ffd334e1ec65de0801381151e92e10` — Tags, generated index pages
+
+> Tags can have introductions/discussions of the topic, for cases where the meaning of the tag might not be obvious
+> --- `kb/sources/.snapshots/gwern-design-of-this-website.md` @ `sha256:2bf275ce666df339236617cd4a08a19699ffd334e1ec65de0801381151e92e10` — Tags, “Properties,” item 1
+
+> as tags are on URLs/annotations, they treat different URLs+[anchor](https://en.wikipedia.org/wiki/HTML_element#Anchor) -fragments as different.Thus, you can create annotations for multiple anchors on a page or multiple pages inside a PDF, and annotate & tag them separately.
+> --- `kb/sources/.snapshots/gwern-design-of-this-website.md` @ `sha256:2bf275ce666df339236617cd4a08a19699ffd334e1ec65de0801381151e92e10` — Tags, “Properties,” item 3
 
 ## Connections Found
 
 For the tag-design question, the source is a concrete comparison for the [ADR 089](../reference/adr/089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md), which adopted the semantic-contract proposal,. Gwern allows a tag page to be tagged and displayed under another tag, while explicitly treating those assignments as nonrecursive cross-references that may cycle. Commonplace’s proposal instead excludes tag heads from membership and puts relationships in routing links or separate metadata. These are different representations of navigation relationships; Gwern’s example does not establish that head membership should be imported or that cross-references imply subtype relations.
 
-The source also compares with [checked tag heads](../notes/how-tag-heads-compare-to-maps-of-content.md): introductions plus generated annotation lists combine orientation with membership, but the account does not describe Commonplace’s validator-enforced completeness and coverage marks. Its clustering and ordering proposals illustrate possible assistance with curation while preserving the distinction that [membership alone does not determine editorial orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md).
+The source also compares with [How tag heads compare to Maps of Content](../notes/how-tag-heads-compare-to-maps-of-content.md): introductions plus generated annotation lists combine orientation with membership, differing from Commonplace’s artifact-level tags and from its retired validator-enforced completeness marks ([ADR 140](../reference/adr/140-tag-heads-are-selective.md)). Its clustering and ordering proposals illustrate possible assistance with curation while preserving the distinction that [membership alone does not determine editorial orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md).
 
 Nested previews and full tag pages provide practitioner evidence for the feasibility of [resolution-switching](../theory/a-knowledge-base-should-support-fluid-resolution-switching.md). Transfer is bounded by [Commonplace’s build-time index decision](../reference/adr/025-complete-generated-indexes-are-build-time-only.md): complete listings serve published human views, while agents use compact heads and scoped queries. A browser’s lazy rendering does not establish a reduction in the text an agent must load.
 
@@ -66,4 +76,4 @@ The capture retains article prose but omits interactive demonstrations and embed
 
 ## Recommended Next Action
 
-Update the [semantic contract for tags and tag heads proposal](../reference/proposals/semantic-contract-for-tags-and-tag-heads.md) with a bounded Gwern comparison that evaluates tag-page cross-references, reusable membership views, and compact routing previews against Commonplace’s agent access path, recording which existing mechanisms suffice and which remaining choice merits an agent navigation trial before implementation.
+The former semantic-contract proposal was adopted via [ADR 089](../reference/adr/089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) and later refined by [ADR 140](../reference/adr/140-tag-heads-are-selective.md) and [ADR 141](../reference/adr/141-list-tag-members-by-collection.md); keep this Gwern comparison as a bounded reference for tag-page cross-references, annotation-backed external membership, and compact routing previews if a later navigation trial revisits them.

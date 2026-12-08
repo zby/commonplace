@@ -3,6 +3,7 @@ description: "Comparison for knowledge-base design: starting from tags to build 
 type: types/note.md
 traits: [has-external-sources]
 tags: [kb-maintenance, document-system, curation]
+connected: "2026-12-08"
 ---
 
 # How tag heads compare to Maps of Content
@@ -23,7 +24,7 @@ Start with a flat, queryable tag namespace declared on artifacts, then attach on
 - Audit editorial picks against actual membership during periodic curation.
 - Optionally attach machine-checked coverage contracts when consumers genuinely rely on stopping at the map.
 
-**Worked example (Commonplace).** Commonplace pairs tags with curated heads (`kb/tags/<tag>-README.md`, [tag-readme contract](../types/tag-readme.md)). An earlier design ([ADR 090](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md)) let a head declare a validator-checked `complete: true` mark authorizing consumers to skip membership sweeps. [ADR 140](../reference/adr/140-tag-heads-are-selective.md) later retired that mark because readers still ran membership lookups anyway while keeping coverage current dragged on curation, leaving selective heads alongside separate canonical enumeration.
+**Worked example (Commonplace).** Commonplace pairs tags with curated heads (`kb/tags/<tag>-README.md`, [tag-readme contract](../types/tag-readme.md)). An earlier design ([ADR 090](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md)) let a head declare a validator-checked `complete: true` mark authorizing consumers to skip membership sweeps. [ADR 140](../reference/adr/140-tag-heads-are-selective.md) later retired that mark because readers still ran membership lookups anyway while keeping coverage current dragged on curation, leaving selective heads alongside separate generated membership listings by collection ([ADR 141](../reference/adr/141-list-tag-members-by-collection.md)) and periodic audits comparing exact membership against editorial picks ([maintain curated indexes](../instructions/maintain-curated-indexes.md)).
 
 **Unimplemented extensions on the tag-head side.** Even without mandatory completeness marks, canonical membership enables workflows that free-form MOCs cannot build cheaply:
 
@@ -53,22 +54,22 @@ Both paths converge on the same underlying separation:
 1. **An editorial orientation layer** — selective, grouped, and task-aware, answering where to start and how items relate ([a complete member list does not tell a reader what to open first](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md)).
 2. **A queryable membership layer** — canonical or derived, answering what exists without silently suppressing fallback search when stale ([indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md); [checking retained results trades cost against reliance risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md)).
 
-What still divides tag heads from augmented MOCs after tooling is added is **where membership is written and who pays the ceremony**:
+What still divides these designs after tooling is added is **where membership is written and who pays the ceremony** — including a third placement that sits between artifact-level tags and map-level links: **locally controlled annotation records keyed to target identity**. In [Gwern's website design](../sources/gwern-design-of-this-website.ingest.md), "Tags can have introductions/discussions of the topic, for cases where the meaning of the tag might not be obvious" ([Gwern](../sources/gwern-design-of-this-website.ingest.md), verbatim), while multi-tag assignments for files and external URLs are "tracked in the same metadata database as the annotations, and can be edited like any other part of the annotation" ([Gwern](../sources/gwern-design-of-this-website.ingest.md), verbatim) — allowing governed enumeration even over read-only URLs or anchor fragments, at the cost of maintaining external target identity when URLs or anchors drift.
 
-| Dimension | Tag-first (tag heads) | MOC-first (augmented MOCs) |
-|---|---|---|
-| **Where membership lives** | Uniform metadata slot on each member artifact | Links on the map (or typed upward pointers) |
-| **Namespace hygiene** | Governed inclusion criteria; low synonym drift | Low ceremony; prone to overlapping synonym maps |
-| **Target-file writes** | Required to add an artifact to a tag | None required; works over read-only or external targets |
-| **Enumeration & auditing** | Cheap, exact, KB-wide | Depends on typed edges, embedded queries, or orphan sweeps |
-| **Best fit** | Durable, recurring topics with stable boundaries | Exploratory, cross-cutting, or provisional sense-making |
+| Dimension | Artifact-level tag heads | Annotation-backed tag heads | Augmented MOCs |
+|---|---|---|---|
+| **Where membership lives** | Uniform metadata slot on each member artifact | Local sidecar or annotation database keyed to target ID/URL | Links on the map (or typed upward pointers) |
+| **Namespace hygiene** | Governed inclusion criteria; low synonym drift | Governed inclusion criteria; low synonym drift | Low ceremony; prone to overlapping synonym maps |
+| **Target-file writes** | Required to add an artifact to a tag | None required; supports read-only, external, or fragment targets | None required; works over read-only or external targets |
+| **Enumeration & auditing** | Cheap, exact, KB-wide | Exact over annotated targets; requires target-identity upkeep | Depends on typed edges, embedded queries, or orphan sweeps |
+| **Best fit** | Durable internal topics with stable boundaries | Governed curation spanning external URLs or read-only sources | Exploratory, cross-cutting, or provisional sense-making |
 
-A knowledge base does not need to force one pattern onto every stage of a topic's life. A practical synthesis uses **free-form MOCs (or temporary workshops)** when a cluster is still emerging, cross-cutting, or read-only, and promotes a recurring topic into a **governed tag + selective tag head** once its membership boundary stabilizes and readers or agents need reliable enumeration.
+A knowledge base does not need to force one pattern onto every stage of a topic's life. A practical synthesis uses **free-form MOCs (or temporary workshops)** when a cluster is still emerging, cross-cutting, or exploratory, **annotation-backed tags** if governed enumeration must span external or read-only targets, and **artifact-level governed tag heads** once an internal topic's membership boundary stabilizes and readers or agents need reliable enumeration.
 
 ## Scope and open questions
 
-- This comparison evaluates structural navigation trade-offs, not cognitive-authoring claims: [Nick Milo's essay](../sources/nick-milo-mocs-definition.ingest.md) claims MOCs extend cognition and generate insights without empirical tests, and [the Luhmann Archive note](../sources/luhmann-archive-schlagwortregister.ingest.md) documents only Luhmann's own keyword registers, not Zettelkasten or PKM practice generally.
-- Candidate claims to test or extract into `kb/theory/` later: whether unlinked-member triage queues outperform enforced coverage marks on curation upkeep, and what threshold of recurrence justifies promoting an exploratory MOC into a governed tag.
+- This comparison evaluates structural navigation trade-offs, not cognitive-authoring claims: [Nick Milo's essay](../sources/nick-milo-mocs-definition.ingest.md) claims MOCs extend cognition and generate insights without empirical tests, [the Luhmann Archive note](../sources/luhmann-archive-schlagwortregister.ingest.md) documents only Luhmann's own keyword registers, and [Gwern's design account](../sources/gwern-design-of-this-website.ingest.md) reports one heavily customized personal site rather than a controlled agent-navigation comparison.
+- Candidate claims to test or extract into `kb/theory/` later: whether unlinked-member triage queues outperform enforced coverage marks on curation upkeep, when external identity-key maintenance costs outweigh target-write avoidance in annotation-backed tags, and what threshold of recurrence justifies promoting an exploratory MOC into a governed tag.
 
 ---
 
@@ -77,7 +78,11 @@ Relevant Notes:
 - [A complete member list does not tell a reader what to open first](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md) — see-also: why canonical tag membership cannot substitute for editorial grouping and reading order
 - [Indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — see-also: why selective heads and MOCs stay safe when their partiality is explicit rather than treated as exhaustive
 - [Checking retained results trades cost against reliance risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — see-also: when maintaining a checked completeness claim on a head pays off versus relying on canonical lookup
+- [Link-following and search impose different metadata requirements](../theory/link-following-and-search-impose-different-metadata-requirements.md) — see-also: explains how section headings and link context help readers choose a next document after reaching either kind of curated map
+- [Maintain curated indexes](../instructions/maintain-curated-indexes.md) — evidenced-by: shows how Commonplace maintainers compare exact tag membership against editorial picks and decide which gaps warrant an edit
 - [ADR 140 — Tag heads are selective](../reference/adr/140-tag-heads-are-selective.md) — evidenced-by: Commonplace's decision retiring enforced coverage marks on tag heads in favor of selective heads plus separate enumeration
+- [ADR 141 — List tag members by collection](../reference/adr/141-list-tag-members-by-collection.md) — evidenced-by: records how Commonplace enumerates eligible tagged artifacts across collections in a generated sibling, separate from the selective head
 - [ADR 090 — One completeness mark reaches members in one hop](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md) — evidenced-by: the retired one-hop completeness mark used as the worked coverage-coupling example
+- [Gwern's design of this website](../sources/gwern-design-of-this-website.ingest.md) — evidenced-by: describes a working hybrid where authored tag introductions accompany lists generated from directory and URL annotation metadata, expressing membership for external or sub-document targets without editing them
 - [Nick Milo's definition of Maps of Content](../sources/nick-milo-mocs-definition.ingest.md) — evidenced-by: first-party definition of MOCs as contextual mapping through grouped links
 - [Niklas Luhmann Archive keyword registers](../sources/luhmann-archive-schlagwortregister.ingest.md) — evidenced-by: historical example of deliberately non-exhaustive entry-point registers

@@ -9,7 +9,7 @@ How the KB's indexes, tag heads, and body of notes stay usable as it grows: what
 
 ## Indexes and tag heads
 
-- [A retrieval miss is a local reflective-path failure](../theory/a-retrieval-miss-is-a-local-reflective-path-failure.md) — unchecked completeness claims can suppress a needed search; enforced membership and repaired retrieval recipes restore the missing path
+- [A retrieval miss is a local reflective-path failure](../theory/a-retrieval-miss-is-a-local-reflective-path-failure.md) — unchecked completeness claims can suppress a needed search; historical enforced membership and repaired retrieval recipes restored the missing path (Commonplace now keeps heads selective and separates canonical enumeration under ADR 140/141)
 - [How tag heads compare to Maps of Content](../notes/how-tag-heads-compare-to-maps-of-content.md) — compares tag-first curated heads with MOC-first augmented maps and the two-layer split they converge on
 - [Indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — why a completeness claim must be enforced or omitted
 - [Index completeness does not determine editorial orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md) — a complete listing gives membership, not grouping, role phrases, or reading order
