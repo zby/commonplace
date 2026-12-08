@@ -1,5 +1,5 @@
 ---
-description: "Curated head for the theory-builder tag — systems that apply conjecture and refutation to stated theories: addressable and tentative theory, criticism, theory fit, program theory, reach-assessment"
+description: "Curated head for the theory-builder tag — systems that apply conjecture and refutation to stated theories: addressable and tentative theory, criticism, theory fit, program theory, assessing explanatory-reach"
 type: types/tag-readme.md
 ---
 
@@ -14,7 +14,6 @@ Systems that apply Popper's conjecture and refutation to theories they state: th
 - [Theory builder](../theory/definitions/theory-builder.md) — localized theories guide action, meet criticism, and shape later rounds
 - [Tentative theory](../theory/definitions/tentative-theory.md) — all retained theories remain open to criticism
 - [Addressable theory](../theory/definitions/addressable-theory.md) — separately inspectable and revisable assumptions, scope, and parts
-- [Reach-assessment](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — judging generality across representational forms
 - [Commonplace's theory-builder program](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — membership and learning are separate claims
 - [Distinct theory-building precedents](../theory/theory-building-has-distinct-precedents.md) — epistemic, structural, and implementation comparisons
 - [Popperian KB practices](../theory/mechanistic-constraints-make-popperian-kb-recommendations-actionable.md) — falsifiers, contradiction checks, and rejected interpretations
@@ -29,8 +28,9 @@ Systems that apply Popper's conjecture and refutation to theories they state: th
 - [System use provides evidence of theory fit, not an independent test](../theory/system-use-provides-evidence-of-theory-fit-not-an-independent-test.md) — the limit of that selection: warrant still needs independent evidence
 - [Faithful rationale](../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) — a legible but misleading dependency can misdirect repair
 - [A theory's prototype standing is its revision cost](../theory/prototype-standing-is-revision-cost-binding-plus-lost-investment.md) — external binding plus lost investment, independent of representational form
-- [Causal and proof obligations assess explanatory-reach formally](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — reach-assessment in symbolic systems
-- [World models assess explanatory-reach through action-conditioned prediction](../theory/world-models-assess-explanatory-reach-through-action-conditioned.md) — reach-assessment in learned parametric models
+- [Assessing explanatory-reach](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — judging generality across representational forms
+- [Causal and proof obligations assess explanatory-reach formally](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — symbolic causal and proof routes
+- [World models assess explanatory-reach through action-conditioned prediction](../theory/world-models-assess-explanatory-reach-through-action-conditioned.md) — action-conditioned prediction in learned models
 - [Cost-sensitive formalisms for tentative theory search](../theory/cost-sensitive-formalisms-for-tentative-theory-search.md) — exploratory map of models that expose search budgets
 
 ## Program theory and use

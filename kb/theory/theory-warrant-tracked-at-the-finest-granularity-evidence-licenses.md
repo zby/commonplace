@@ -17,7 +17,7 @@ Naming a theory's parts gives critics useful targets only when the account also 
 
 Exposure is not support. Structure shows what evidence would count for or against each part; it does not supply that evidence. A stated boundary may track a correlate of the mechanism rather than the mechanism itself. A consumer who matches a new case to that boundary then inherits the error.
 
-A theory crosses the structural threshold by exposing its dependencies and possible failures. A claim, conjunction, or model crosses the epistemic threshold only when it acquires warrant over a stated scope. [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — judging whether a commitment works beyond the evidence that produced it — assesses the surplus scope. Evidence or proof must still warrant the cases or formal domain that it directly covers.
+A theory crosses the structural threshold by exposing its dependencies and possible failures. A claim, conjunction, or model crosses the epistemic threshold only when it acquires warrant over a stated scope. [Assessing explanatory-reach](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — judging whether a commitment's mechanism holds beyond the evidence that produced it — evaluates the surplus scope. Evidence or proof must still warrant the cases or formal domain that it directly covers.
 
 ## Support follows evidence before dependencies propagate it
 
@@ -46,6 +46,6 @@ The account that [soft degradation often binds before the hard cap when required
 
 Relevant Notes:
 
-- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — defined-in: the judgment that separates directly checked cases from claimed generalization beyond them
+- [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: separates directly checked cases from testing whether a claimed generalization holds beyond them
 - [Mixed epistemic status must be preserved below the document level](./mixed-epistemic-status-must-be-preserved-below-the-document-level.md) — extends: develops evidence-granular warrant into an authoring and review rule
 - [Domain pricing routes an exception to idealization assessment but does not decide it](./domain-pricing-routes-an-exception-to-idealization-assessment.md) — extends: develops the non-distribution rule into a two-stage review architecture where routing and adequacy evidence carry different authority

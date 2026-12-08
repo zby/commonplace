@@ -86,12 +86,12 @@ and a symbolic runtime can carry it into later operation. The effect can also
 persist through criticism from which a theory is reconstructed. Neither a
 single carrier nor retention of the assembled theory is required.
 
-## Interpretation is not reach-assessment
+## Interpretation does not assess explanatory-reach
 
 An interpreter can understand and apply a false theory. Deriving the
 consequences it claims does not establish that they hold or that its stated
 scope is sound. Interpretation makes content usable;
-[reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md)
+[assessing explanatory-reach](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md)
 judges whether the claimed generality is warranted. Collapsing them makes a
 model appear to warrant whatever it can explain.
 

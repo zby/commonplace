@@ -49,7 +49,7 @@ The proposed selection rule prefers [explanatory-reach](./first-principles-reaso
 among revisions that fit the evidence. This is an explicit choice under test,
 not a condition of being a theory builder or evidence that the selector works.
 
-[Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) is the
+[Assessing explanatory-reach](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) is the
 proposed capability behind the second hypothesis. A useful supplied theory
 can deliver the first benefit without being chosen by that selector. Neither
 retention nor a gain from the complete arrangement establishes the selector's
@@ -97,7 +97,7 @@ benchmarks measure adjacent behaviors.
 
 [DiscoverPhysics](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md) places agents in simulated worlds whose laws deliberately differ from our universe's physics, has them propose experiments and observe trajectory data, and collects both a natural-language explanation and a Python implementation of the discovered law. Its abstract-level capture reports that "Strong predictive accuracy doesn't guarantee quality conceptual explanations" ([DiscoverPhysics, Findings](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md), verbatim). The capture does not reveal how explanation quality was scored or quantify the dissociation. FalsifyBench runs a Wason-style rule-discovery game across twelve models. Its abstract reports that "The primary driver of success is the capacity for negative testing" ([FalsifyBench, abstract](../sources/falsifybench-inductive-reasoning-rule-discovery-games.ingest.md), verbatim): models that test to falsify a hypothesis outperform models that seek confirmation.
 
-Both readings need care. DiscoverPhysics's captured result separates two submitted outputs inside one benchmark, not theory search from reach-assessment in general. FalsifyBench's headline may be partly definitional: on 2-4-6, where the hidden rule is deliberately broader than the seed invites, probes outside the current hypothesis are also the only informative probes, so the correlation could be information gain rather than an epistemic disposition. Neither cited capture establishes reuse of a retained theory across a controlled shift — the gap the comparisons below would need to address — but together they show adjacent behaviors that such a test can separate from predictive fit.
+Both readings need care. DiscoverPhysics's captured result separates two submitted outputs inside one benchmark, not theory search from assessing explanatory-reach in general. FalsifyBench's headline may be partly definitional: on 2-4-6, where the hidden rule is deliberately broader than the seed invites, probes outside the current hypothesis are also the only informative probes, so the correlation could be information gain rather than an epistemic disposition. Neither cited capture establishes reuse of a retained theory across a controlled shift — the gap the comparisons below would need to address — but together they show adjacent behaviors that such a test can separate from predictive fit.
 
 ## Addressable parts supply an update interface
 
@@ -186,7 +186,7 @@ advantage. Parametric adaptation and formal causal-discovery or
 program-synthesis systems can remain additional comparisons, with training
 and search costs reported separately.
 
-**Selection comparison.** Give each selector the same candidate theories, source evidence, and selection budget. Compare a selector that prefers estimated explanatory-reach among comparably fitting candidates with selection by source fit alone, using a declared tie-break rule. Keep the downstream application and revision procedure fixed. The selector sees no held-out target outcomes; score its choices on controlled shifts afterward. Include candidate sets with similar source fit but different transfer behavior, so that source fit alone does not settle the choice. This tests whether an LLM's reach judgments add useful selection information beyond source fit. It does not assume that changing an instruction removes all implicit reach-assessment from the model.
+**Selection comparison.** Give each selector the same candidate theories, source evidence, and selection budget. Compare a selector that prefers estimated explanatory-reach among comparably fitting candidates with selection by source fit alone, using a declared tie-break rule. Keep the downstream application and revision procedure fixed. The selector sees no held-out target outcomes; score its choices on controlled shifts afterward. Include candidate sets with similar source fit but different transfer behavior, so that source fit alone does not settle the choice. This tests whether an LLM's reach judgments add useful selection information beyond source fit. It does not assume that changing an instruction removes all implicit assessment of explanatory-reach from the model.
 
 Apply controlled shifts of distinct kinds: surface change preserving the mechanism; intervention preserving some causal modules; change invalidating one applicability condition; change invalidating the theory entirely; and a deceptive correlation that held across every source observation. Measure target observations needed to recover performance, mechanism identification, scope calibration, collateral damage to unaffected cases, false transfer, and discovery and validation costs. Evaluate both comparisons over repeated task and candidate sets; a lucky theory choice cannot establish a selector's reliability.
 
@@ -215,7 +215,7 @@ retained-theory arrangement.
 ## Open Questions
 
 - Whether a task family with controlled structured shift can be exhibited where this pathway measurably reaches fixed performance on fewer target observations — and whether one can be exhibited where it measurably fails to.
-- Whether the declared selection policies produce measurably different choices, and how much implicit reach-assessment remains in the source-fit comparator or downstream revision procedure.
+- Whether the declared selection policies produce measurably different choices, and how much implicit assessment of explanatory-reach remains in the source-fit comparator or downstream revision procedure.
 - Whether hybrid pathways — parametric adaptation guided by retrieved explicit theories — dominate both pure pathways, turning the contest into an engineering question about composition.
 - Whether a theory's explanatory-reach can be estimated from its addressable form before any shift tests it, or whether legibility supplies only a handle on reach established some other way.
 - Whether validating a theory's reach against an informally specified shift is itself target-data-free, or quietly consumes the observations the conjecture claims to save.
@@ -228,11 +228,11 @@ Relevant Notes:
 
 - [Theory builder](./definitions/theory-builder.md) — defined-in: the arrangement studied; membership requires iteration, not high persistence or fine-grained addressability
 - [Addressable theory](./definitions/addressable-theory.md) — defined-in: the chosen structural property whose payoff is conjectured
-- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — defined-in: the capability that selects the theory whose reach could pay, and which retention does not supply
+- [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: the capability that selects the theory whose reach could pay, and which retention does not supply
 - [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: the property that carries the conjectured gain, and the negative test that judges it
 - [Recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — grounds: theory search turns on recognizing prior observations as instances of a proposed structure, the step that carries the cost
 - [Abstract an experience into a lesson only when you can state where the lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) — grounds: stating applicability conditions is a judgment, not a derivation from the evidence
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: the search/evaluation split that keeps theory generation distinct from reach-assessment
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: the search/evaluation split that keeps theory generation distinct from assessing explanatory-reach
 - [Representational form](./definitions/representational-form.md) — defined-in: the natural-language, symbolic, and distributed-parametric axis the parametric contrast runs along
 - [Codification](./definitions/codification.md) — defined-in: the natural-language-to-symbolic crossing the cost ledger names
 - [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — extends: develops the formal routes and their dependence on a supplied language

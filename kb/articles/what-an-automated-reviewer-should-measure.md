@@ -135,7 +135,7 @@ with substantial drift. The explanation should constrain the expected
 failures in both. Finding more long experiments that failed would not
 distinguish the proposed mechanism from a correlation.
 
-This is [reach-assessment](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md).
+This is [assessing explanatory reach](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md).
 The model can propose contrasting cases, but inventing their outcomes would
 not test the claim. Without evidence, a consequence remains untested.
 
@@ -275,7 +275,7 @@ whether that measurement matters.
 observer-relative](../theory/information-value-is-observer-relative.md)
 develops the reader-relative baseline.
 [Explanatory reach](../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md)
-and [reach-assessment](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) develop the
+and [how explanatory reach is assessed](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) develop the
 property and its assessment.
 [Can a Theory Builder Running on
 Fixed-Weight LLMs Learn?](./what-does-a-learning-system-gain-by-retaining-a-theory.md) develops the
