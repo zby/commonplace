@@ -34,6 +34,18 @@ The strongest advance over reconstruction error alone is that two equally accura
 > The parts W can be thought of as the intrinsic language of the representation, in the sense that this language enables optimal compression. In C L (Z), however, the language W L is externally defined
 > --- `kb/sources/.snapshots/complexity-based-theory-of-compositionality.md:399-401` @ `sha256:7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734` — Definition 3 discussion, intrinsic vs. externally defined language
 
+> Like Kolmogorov complexity, then, C(Z) is intractable to compute because it requires an exponentially-large search over all possible tuples (pw , W, f ).
+> --- `kb/sources/.snapshots/complexity-based-theory-of-compositionality.md:376-377` @ `sha256:7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734` — Section 3, Definition 2 discussion, intractability of finding intrinsic parts
+
+> Compositional representations are those that are compressible in principle as simple functions of constituent parts, regardless of whether or not we know what that optimal compression scheme is.
+> --- `kb/sources/.snapshots/complexity-based-theory-of-compositionality.md:431-432` @ `sha256:7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734` — Section 3, Constituent "parts" are intrinsic to Z
+
+> When a computer program is written in such a way that it can be refactored into a small number of functions and classes that are reused several times, the total length of the program decreases substantially. Programs that are not written with modularity in mind tend to be much longer and complex. Modular functions therefore tend to have far lower complexity because the modules only need to be defined once, but can then be reused many times inside the function.
+> --- `kb/sources/.snapshots/complexity-based-theory-of-compositionality.md:640-644` @ `sha256:7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734` — Section 4, Example 5, modular functions in computer programs
+
+> The difference in the function’s behaviour for two different inputs, w and g(w), can therefore be compactly described by a single vector, whereas in the general non-equivariant case the change in the function’s behaviour can be arbitrarily complex.
+> --- `kb/sources/.snapshots/complexity-based-theory-of-compositionality.md:658-660` @ `sha256:7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734` — Section 4, Example 6, equivariance and describing input changes
+
 ## Connections Found
 
 The paper supplies a worked comparison for [fixing the unit vocabulary before comparing explanation lengths](../theory/comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md). If an inspector is handed a vocabulary, the question is what it takes to account for the observations *given* those units. Choosing the units is a different problem: a short account may rely on an expensive dictionary. The paper makes that distinction precise for decoding representation samples, not for the time a reader spends finding or checking an explanation.
