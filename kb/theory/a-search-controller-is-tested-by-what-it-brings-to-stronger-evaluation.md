@@ -30,6 +30,17 @@ but the predictor assigned lower likelihood to held-out function values.
 The comparison tests what the selected observations contribute to prediction,
 not whether they change a later decision.
 
+In that experiment the policy chooses where to measure. A Commonplace agent
+might instead choose what comparison to run. Suppose an agent credits a new
+retrieval rule for finding the right source. A reviewer notices that the task
+prompt named the source: the agent could have found it without the rule.
+The reviewer writes the objection and a proposed test in the note: remove the
+source name from the prompt, then compare how often fresh agents find the
+source with the rule enabled and disabled, keeping the search budget fixed.
+A later agent inherits both the comparison and the reason to run it. Saving
+the note makes the test available; it does not show that the later agent ran
+a better investigation than it would have without the note.
+
 Two refinements follow from the decision-theoretic account of the value of
 computation ([Russell and Wefald](../sources/russell-wefald-principles-of-metareasoning.ingest.md)).
 A routed branch or probe earns credit only when it changes a later
