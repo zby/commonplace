@@ -46,6 +46,9 @@ The paper argues that mean task success rate is an inadequate measure for deploy
 > Safety evaluation relies on LLM-based judging for scalability, which introduces its own reliability concerns.
 > --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 6, “Limitations”
 
+> Evaluating 14 models across two complementary benchmarks, we find that recent capability gains have only yielded small improvements in reliability.
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Abstract
+
 ## Connections Found
 
 The source connects deeply into the KB's learning theory and oracle verification stack. The primary synthesis note -- [reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-map-to-oracle-hardening-stages.md) -- was written in direct response to this paper and maps the four reliability dimensions onto oracle-hardening moves. That note is the main hub connecting this source into the knowledge graph.

@@ -1,5 +1,5 @@
 ---
-description: "Flat context concatenation lacks local scope and produces name collision, contamination, and spooky action at a distance; selected invocation inputs limit direct access without establishing scope within the supplied context"
+description: "Flat context concatenation lacks local scope and permits name collision, contamination, and spooky action at a distance; selected invocation inputs limit direct access without establishing scope within the supplied context"
 type: types/note.md
 traits: [has-external-sources, title-as-claim]
 tags: [computational-model, context-engineering]
@@ -64,8 +64,8 @@ Relevant Notes:
 - [prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — contrasts: distinguishes adopting a model package as the semantic reference from establishing scope boundaries inside a supplied frame
 - [codification](./definitions/codification.md) — extends: frame boundaries provide interface points where return values can be progressively moved into symbolic form
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — extends: uses loading frequency to govern which instructions enter a frame at each tier, limiting flat-context competition without establishing local scope
-- [instructions are typed callables](./instructions-are-typed-callables.md) — extends: treats skill type signatures as frame interfaces declaring which inputs a sub-agent invocation receives
+- [instructions are typed callables](./instructions-are-typed-callables.md) — extends: treats skill type signatures as frame interfaces checking declared document inputs and outputs at a skill boundary
 - [topology, isolation, and verification form a causal chain for reliable agent scaling](./topology-isolation-and-verification-form-a-causal-chain-for-reliable.md) — extends: argues that scope isolation is the second prerequisite in a dependency chain, manufacturing the atomic units that verification needs
 - [scheduler-llm-separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — grounds: code can apply defined input-selection rules without repeated model interpretation; the rules and implementation still need checking
 - [context contamination operates below an agent's compliance reasoning](./context-contamination-operates-below-an-agents-compliance-reasoning.md) — evidenced-by: qualifies the within-frame hygiene limit with a controlled agent-dose test showing stance drift despite expressed refusal, without establishing a general failure rate
-- [Local materialization should outperform distant natural-language declarations](./local-materialization-should-outperform-distant-declarations.md) — contrasts: this note explains how unscoped content can over-reach, while the linked statistical conjecture tests whether generated local views reduce a distant declaration's under-reach
+- [Local materialization should outperform distant natural-language declarations](./local-materialization-should-outperform-distant-declarations.md) — contrasts: this note explains how unscoped content can over-reach, while the linked statistical conjecture predicts that generated local views will reduce a distant declaration's under-reach and specifies a test
