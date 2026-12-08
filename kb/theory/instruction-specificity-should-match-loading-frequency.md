@@ -11,16 +11,16 @@ Every line in always-loaded context competes for attention with the actual task.
 
 ## The loading hierarchy
 
-1. **CLAUDE.md** — always loaded. Slim. Routes to everything else. Contains universal instructions (coding conventions, git rules, guardrails), routing tables, search patterns, and links to task-specific docs.
-2. **Skill descriptions** — always loaded as a list of available `/slash` commands with short descriptions. A second always-loaded surface with [different affordances](./always-loaded-context-mechanisms-in-agent-harnesses.md).
-3. **Skill bodies** — loaded on demand when a `/slash` command is invoked. Each skill pulls in its own detailed instructions. Good container for task-specific guidance that doesn't belong in CLAUDE.md.
-4. **Task-specific docs** (WRITING.md, tasks/README.md) — read explicitly when the agent is about to do that kind of work. Referenced from CLAUDE.md so the agent knows they exist.
+In Commonplace, a note-writing task can encounter instructions on four surfaces:
+
+1. **Repository instructions.** When the harness loads `AGENTS.md` (also available as `CLAUDE.md`), every task receives the shared rules and the route for writing a note.
+2. **Skill descriptions.** A harness that lists available skills can show when to use a writing skill before loading its procedure. A short description makes the skill [discoverable](./always-loaded-context-mechanisms-in-agent-harnesses.md).
+3. **Skill bodies.** When note creation is requested, the agent loads the [writing procedure](../instructions/cp-skill-write/SKILL.md).
+4. **Task documents.** Once the destination and document type are known, the writer reads the applicable collection contract and type specification.
 
 [Lopopolo reports a similar routing choice](../sources/harness-engineering-leveraging-codex-agent-first-world.ingest.md) in a Codex project: a short `AGENTS.md` points agents to detailed repository documentation.
 
-The principle: **match instruction specificity to loading frequency.** Universal rules load always. Task-specific rules load when doing that task.
-
-CLAUDE.md should NOT contain detailed instructions for specific tasks (how to write notes, template catalogs, link conventions). Those belong in targeted files that are read when needed — e.g. `kb/instructions/WRITING.md` for note creation.
+Put the route where the agent can find it before choosing how to act. Keeping the detailed authoring rules behind that route spares unrelated tasks the cost of loading them.
 
 ---
 

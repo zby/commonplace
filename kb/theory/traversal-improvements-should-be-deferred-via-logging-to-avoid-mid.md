@@ -7,13 +7,13 @@ tags: [kb-maintenance, curation, goal-prioritization]
 
 # Traversal improvements should be deferred via logging to avoid mid-task context switching
 
-Every time an agent traverses a note — following a link, searching for context, reading during `/connect` — it may notice something worth improving: a weak description, a missing link, a title that's a topic instead of a claim, a stale reference. The insight from arscontexta's [incremental formalization](https://raw.githubusercontent.com/agenticnotetaking/arscontexta/refs/heads/main/methodology/incremental%20formalization%20happens%20through%20repeated%20touching%20of%20old%20notes.md) is that these traversals are not just reads — they're opportunities for the graph to improve through use.
+Every time an agent traverses a note — following a link, searching for context, looking for connections — it may notice something worth improving: a weak description, a missing link, a title that's a topic instead of a claim, a stale reference. The insight from arscontexta's [incremental formalization](https://raw.githubusercontent.com/agenticnotetaking/arscontexta/refs/heads/main/methodology/incremental%20formalization%20happens%20through%20repeated%20touching%20of%20old%20notes.md) is that these traversals are not just reads — they're opportunities for the graph to improve through use.
 
-But fixing things on the spot is wrong for our system. The agent is mid-task — answering a question, writing a note, connecting documents. Context-switching to improve a traversed note means loading WRITING.md, reading the type template, understanding what "good" looks like for that specific document. The improvement costs more attention than the original task.
+But fixing things on the spot is wrong for our system. The agent is mid-task — answering a question, writing a note, connecting documents. Editing a note encountered along the way may require opening the [editing procedure](../instructions/cp-skill-edit/SKILL.md) and its collection and type contracts. That work competes with the task that brought the agent to the note.
 
 ## The log as deferred improvement
 
-The solution is to separate noticing from fixing. The agent appends one line to `kb/log.md` and stays on task. A separate pass — manual review, a future skill, or a recurring task — processes the log entries.
+The solution is to separate noticing from fixing. The agent appends one line to `kb/log.md` and stays on task. During [collection triage](../instructions/triage-collection-for-maintenance.md), the agent can compare leads from the log with other maintenance work under the same reading budget.
 
 This matches the [wikiwiki principle](./wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md): capture with zero friction, refine later. The log entry is the lowest-friction capture possible — one line, no frontmatter, no filename to choose, no methodology to consult.
 
@@ -23,7 +23,7 @@ This matches the [wikiwiki principle](./wikiwiki-principle-lowest-friction-captu
 - **Missing links** — "this note should reference X but doesn't"
 - **Topic-as-title** — titles that label a subject instead of making a claim
 - **Stale references** — paths that don't exist, outdated directory names
-- **Missing index membership** — a note that belongs in an area index but isn't listed
+- **Missing tag membership** — a note meets a tag’s inclusion condition but lacks the tag. Check the note’s metadata or the generated membership list. A selective tag head can omit a member.
 
 These are all things the agent can recognise without deep analysis — pattern-matching during normal reading.
 

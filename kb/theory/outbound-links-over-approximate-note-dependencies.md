@@ -7,7 +7,7 @@ tags: [kb-maintenance, observability, curation]
 
 # A note's outbound links are a cheap over-approximation of its dependencies
 
-Notes that reference current design state go stale when that state changes. A note proposing changes to WRITING.md becomes misleading once WRITING.md adopts those changes. Currently there is no mechanism to detect this — staleness is discovered only when someone happens to re-read the note.
+A proposal can keep recommending a step after the procedure it cites has adopted it. Commonplace already checks whether review inputs have changed. For a [type-conformance review](../reference/adr/038-type-conformance-reviews-use-the-type-spec-as-the-gate.md), the type specification is the criterion, and the [review result](../reference/adr/127-review-runs-as-workflows-over-result-files.md) records the inputs used. An ordinary citation carries no equivalent record of which passage its author relied on. A change to the cited file gives the maintainer a reason to check whether the proposal still applies.
 
 ## The make analogy
 
@@ -25,7 +25,7 @@ The "rebuild" is not automatic rewriting — it's a review prompt. A human or ag
 
 ## False positives and filtering
 
-Not every change to a target invalidates the linking note. WRITING.md might get a typo fix that doesn't affect any note referencing it. This is the same tradeoff `make` accepts — it rebuilds targets that may not need rebuilding because the cost of a redundant rebuild is lower than the cost of a missed one.
+Not every change to a target invalidates the linking note. A typo fix in the cited procedure can leave every recommendation about it intact. This is the same tradeoff `make` accepts — it rebuilds targets that may not need rebuilding because the cost of a redundant rebuild is lower than the cost of a missed one.
 
 For a KB, the cost of a false positive is "agent re-reads a note unnecessarily." That's cheap. A false negative can leave an apparently complete navigation artifact suppressing fallback discovery — the problem [indexes lower recall when they suppress retrieval that would find more](./indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) identifies.
 
