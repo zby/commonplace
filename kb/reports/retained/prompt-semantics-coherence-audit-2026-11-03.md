@@ -31,7 +31,7 @@ Method: inspect the chain and definitions; search across `kb/` for opacity, Engl
 
 ## Governing distinction
 
-[Representational form](../../theory/definitions/representational-form.md), the classification of content under its consumption path, now separates localization from whether a reference fixes consequences. [Codification](../../theory/definitions/codification.md), the move into symbolic form, can occur by adopting a model package without rewriting the prompt. [Opacity](../../theory/opacity-depends-on-the-inspection-question-and-budget.md) separately asks whether a behavior or change can be established at acceptable inspection cost.
+[Representational form](../../theory/definitions/representational-form.md), the classification of content under its consumption path, now separates localization from whether a reference fixes consequences. [Codification](../../theory/definitions/codification.md), the move into symbolic form, can occur by adopting a model package without rewriting the prompt. [Opacity](../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) separately asks whether a behavior or change can be established at acceptable inspection cost.
 
 The audit's counterexample is a prompt executed against a complete model package adopted as the operation's reference, with runtime conditions and decoding specified. Its semantics need not be English semantics. Making that reference authoritative does not make the behavior easy to understand, make outputs adequate to the task, or make prompt edits easy to assess. A deterministic instance also removes randomness without removing those difficulties.
 

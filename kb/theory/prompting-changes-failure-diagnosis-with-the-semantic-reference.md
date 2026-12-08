@@ -18,7 +18,7 @@ Consider a language whose expressions use English surface forms and whose semant
 
 Under this stipulated reference, writing a prompt is programming in the language the package defines. A system that adopts the package as the governing reference for an operation makes its prompts [symbolic under that consumption path](./definitions/representational-form.md): localized content whose consequences are fixed by the reference. Describing this possible language does not establish that every prompting system has adopted it. Nor does adoption make the package authoritative over English generally.
 
-The package's semantics may be precise while too complex to inspect for a particular question. [Opacity](./opacity-depends-on-the-inspection-question-and-budget.md) means that establishing the behavior or the effect of a change exceeds an acceptable inspection cost. A short prompt can have that problem even when every word is familiar. Conversely, some properties of a prompt can be easy to understand, and conventional code can be opaque for a difficult system-wide question.
+The package's semantics may be precise while too complex to inspect for a particular question. [Opacity](./symbolic-specification-does-not-guarantee-affordable-inspection.md) means that establishing the behavior or the effect of a change exceeds an acceptable inspection cost. A short prompt can have that problem even when every word is familiar. Conversely, some properties of a prompt can be easy to understand, and conventional code can be opaque for a difficult system-wide question.
 
 ## English makes a coarse behavioral account available
 

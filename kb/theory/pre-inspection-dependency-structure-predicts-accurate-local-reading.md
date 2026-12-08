@@ -25,7 +25,7 @@ The conjecture is refuted by a specified artifact and question class where pre-i
 
 ## A classification of opacity obstacles and predicted remedies
 
-Applied to the three sources of [opacity](./opacity-depends-on-the-inspection-question-and-budget.md), the block-and-interface framing classifies three obstacles to affordable local inspection:
+Applied to the three sources of [opacity](./symbolic-specification-does-not-guarantee-affordable-inspection.md), the block-and-interface framing classifies three obstacles to affordable local inspection:
 
 - **Scale (known partition, still too expensive).** A block-and-interface decomposition is known, yet the target block exceeds the inspector's budget or a shared-state hub couples it to the rest. *Predicted remedy:* further hierarchical subdivision or tighter interface encapsulation.
 - **The reference's form (partition unaligned or unknown).** The units exposed by the consumption path do not align with the question: runtime kernels and tensor operands expose numerical operations without supplying a readable instruction-level rule. A coarse semantic description of a prompt may still answer the question, as [the English approximation account](./english-can-approximate-a-model-defined-prompt-language.md) explains; opacity persists where that description fails tolerance and cannot be refined affordably. *Predicted remedy:* switch to a different unit vocabulary or consumption path (such as a semantic abstraction or mechanistic features).
@@ -52,7 +52,7 @@ Relevant Notes:
 - [An inspector reading less than an artifact needs non-reading warrant for the rest](./an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md) — extends: separates the analytic budget lemma from the deterministic necessity conjecture and probabilistic counterexamples
 - [Comparing explanation lengths requires fixing the unit vocabulary first](./comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md) — extends: supplies the qualitative MDL explanation-length proxy and its fixed-vocabulary rule
 - [Locating an intervention point does not establish safe repair](./locating-an-intervention-point-does-not-establish-safe-repair.md) — extends: applies question-relative tolerance from reading an artifact to checking whether a localized edit preserves required invariants
-- [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines the three sources of opacity that this note classifies by block-and-interface obstacle and predicted remedy
+- [Opacity depends on the inspection question and budget](./symbolic-specification-does-not-guarantee-affordable-inspection.md) — grounds: defines the three sources of opacity that this note classifies by block-and-interface obstacle and predicted remedy
 - [Representational form](./definitions/representational-form.md) — defined-in: defines the opaque modifier and consumption-path localization
 - [Localized retention pays when sparse changes have bounded impact in a matching decomposition](./localized-retention-pays-where-change-is-sparse-in-a-matching.md) — contrasts: change locality after Parnas against interaction locality inspired by Simon; its impact closure is an interaction condition stated in change terms
 - [Simon, The Architecture of Complexity](../sources/herbert-simon-architecture-of-complexity.ingest.md) — abstracted-from: the matrix definition of near-decomposability and its two propositions, from which this transfer conjecture is drawn

@@ -30,7 +30,7 @@ These are not members. They supply the general mechanisms the members apply to p
 
 - [Symbolic form holds consumers to a semantic reference](../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md) — what adopting a reference fixes, and why adopting a pinned model does not formalize English
 - [Implementations do not establish shared semantics](../theory/implementations-do-not-establish-shared-semantics.md) — a formal model of one consumer does not settle a language's meaning
-- [Opacity depends on the inspection question and budget](../theory/opacity-depends-on-the-inspection-question-and-budget.md) — why a precise semantics can still be unusable for a given question
+- [Opacity depends on the inspection question and budget](../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) — why a precise semantics can still be unusable for a given question
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — the proposed block-and-interface condition under which reasoning clause by clause stays accurate
 - [LLM output deviation requires three-way diagnosis](../theory/llm-output-deviation-requires-three-way-diagnosis.md) — the diagnostic questions that follow once a reference is named
 

@@ -41,7 +41,7 @@ Elmoznino and colleagues mark the analogous split for symbolic representations, 
 Relevant Notes:
 
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — extends: supplies the qualitative explanation-length proxy for the block-plus-interface material examined during local inspection
-- [Opacity depends on the inspection question and budget](./opacity-depends-on-the-inspection-question-and-budget.md) — grounds: defines inspection cost relative to question, consumption path, and budget
+- [Opacity depends on the inspection question and budget](./symbolic-specification-does-not-guarantee-affordable-inspection.md) — grounds: defines inspection cost relative to question, consumption path, and budget
 - [Representational form](./definitions/representational-form.md) — defined-in: defines the consumption path that fixes which vocabulary of units an inspector addresses
 - [Addressability grain, not compression ratio, sets a matched selective-read floor](./addressability-grain-sets-a-matched-selective-read-floor.md) — contrasts: contrasts whole-account explanation length (`L(H) + L(D|H)`) across block-and-interface partitions against raw addressed-unit read volume for one matched selective unit, both requiring a fixed common comparison basis
 - [An inspector reading less than an artifact needs non-reading warrant for the rest](./an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md) — contrasts: sibling split note separating the shared-reading-unit budget lemma and deterministic necessity conjecture from this qualitative explanation-length proxy

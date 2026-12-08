@@ -35,7 +35,7 @@ Symbolic content is **opaque** under a consumption path, relative to a behavior 
 
 Three sources produce opacity: the artifact's **scale** (a large program readable line by line yet hard to trace as a whole), **the reference's form** (the reference is readable only on a path other than the one the question is asked on, as with a prompt under an adopted model package; see below), and **deliberate obfuscation** (a transformation arranged to obstruct understanding).
 
-Opacity does not change what the reference specifies, including declared variation and failure outputs; it removes an affordable inspection route for the question at hand. It is an inspection property, not a fourth form; [opacity depends on the inspection question and budget](../opacity-depends-on-the-inspection-question-and-budget.md) develops the mechanisms and obfuscation evidence. Write the modifier only where inspection cost is at issue — unmodified *"symbolic"* says nothing about readability.
+Opacity does not change what the reference specifies, including declared variation and failure outputs; it removes an affordable inspection route for the question at hand. It is an inspection property, not a fourth form; [opacity depends on the inspection question and budget](../symbolic-specification-does-not-guarantee-affordable-inspection.md) develops the mechanisms and obfuscation evidence. Write the modifier only where inspection cost is at issue — unmodified *"symbolic"* says nothing about readability.
 
 ### Addressability, commitments, and moves between forms
 
@@ -86,7 +86,7 @@ Relevant Notes:
 - [codification](./codification.md) — defined-in: the move from natural-language into symbolic form, by rewriting or by adoption
 - [storage substrate](./storage-substrate.md) — contrasts: where content is stored, separate from how it is encoded
 - [behavioral authority](./behavioral-authority.md) — contrasts: which consumer applies content, through which channel, and with what force
-- [opacity depends on the inspection question and budget](../opacity-depends-on-the-inspection-question-and-budget.md) — extends: develops the three sources of opacity (scale, the reference's form, deliberate obfuscation) and the obfuscation evidence
+- [opacity depends on the inspection question and budget](../symbolic-specification-does-not-guarantee-affordable-inspection.md) — extends: develops the three sources of opacity (scale, the reference's form, deliberate obfuscation) and the obfuscation evidence
 - [addressable theory](./addressable-theory.md) — extends: the localized side supplies parts for inspection and separate revision; the assigned-consequences question fixes whether a contradiction is computed or interpreted
 - [codification and relaxing navigate the bitter-lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: when to relax a symbolic commitment
 - [Symbolic form holds consumers to a semantic reference](../symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: the held-to-reference criterion separates membership, inspection cost and requirement adequacy
