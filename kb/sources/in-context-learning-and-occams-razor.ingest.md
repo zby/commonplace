@@ -33,6 +33,15 @@ The paper gives a testable answer to why next-token training can reward rapid in
 > for a small context length (15) train-risk ICL overfits the data by fitting complex models with high polynomial order, whereas prequential ICL fits simple functions that are more robust to noise.
 > --- `kb/sources/.snapshots/in-context-learning-and-occams-razor.md` @ `sha256:9af56780ec5bf999b39b7e1fd9a56dfa155b7531df459de4410a696ce0ccc4f6` — Figure 3 discussion
 
+> The total number of bits that it takes to compress D using prequential coding is the sum of how many bits it takes to compress each datapoint using a model that was trained on all previous ones.
+> --- `kb/sources/.snapshots/in-context-learning-and-occams-razor.md` @ `sha256:9af56780ec5bf999b39b7e1fd9a56dfa155b7531df459de4410a696ce0ccc4f6` — §2.2, sequential code
+
+> The prequential code length given by Equation (4) conditions on the choice of a learner T .
+> --- `kb/sources/.snapshots/in-context-learning-and-occams-razor.md` @ `sha256:9af56780ec5bf999b39b7e1fd9a56dfa155b7531df459de4410a696ce0ccc4f6` — §2.2, shared learner
+
+> the next-token prediction loss used to train in-context learners is directly equivalent to a data compression technique called prequential coding, and that minimizing this loss amounts to jointly minimizing both the training error and the complexity of the model that was implicitly learned from context.
+> --- `kb/sources/.snapshots/in-context-learning-and-occams-razor.md` @ `sha256:9af56780ec5bf999b39b7e1fd9a56dfa155b7531df459de4410a696ce0ccc4f6` — abstract, authors’ interpretation
+
 ## Connections Found
 
 This paper gives an experimental counterpart to [Grünwald’s tutorial on minimum description length](./grunwald-mdl-tutorial.ingest.md). A two-part code charges explicitly for a model and for the data encoded with it. Here the reader can measure the price of slow adaptation from successive predictions without specifying a code for the fitted model itself. [Von Oswald and colleagues’ regression study](./transformers-learn-in-context-by-gradient-descent.ingest.md) addresses a complementary question. It identifies an update attention can implement, while the matched query experiment here isolates a training objective that rewards effective updates.

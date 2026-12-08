@@ -73,11 +73,27 @@ includes files reachable through includes, while preserving the connection
 between executable consumption and checking. It changes the predicted checks
 for other snippets that have never failed.
 
-This hypothetical revision changes a claim, rather than merely deciding
-whether an unchanged condition applies. The retained theory supplies a
-candidate diagnosis; whether it saves observations compared with discovering
-that dependency from a rule such as "documentation files are safe", or
-reconstructing the explanation, remains the conjecture.
+Prequential coding gives this example a quantitative prediction. For each
+edit, both learners predict the probability that a manifest check is needed
+before seeing the outcome. An outcome assigned probability one half costs
+one bit to encode. An outcome assigned one quarter costs two. Summing these
+costs gives the ideal code length for communicating the outcomes to someone
+using the same learner. Elmoznino and colleagues identify this sum with
+cumulative next-token log loss. They argue that training to minimize it
+across tasks favors simple rules that predict well from few examples. That
+simplicity incentive is their interpretation. The coding identity holds
+even for a learner that predicts well by exploiting a shortcut.
+[In-Context Learning and Occam’s Razor](../sources/in-context-learning-and-occams-razor.ingest.md)
+
+In the exporter example, one failed check can expose the mistaken premise
+about the input list. If the learner repairs that premise, every later
+included snippet gives it a chance to predict correctly before another
+failure teaches the same lesson. Retaining the theory saves target bits
+only insofar as the revised predictions give the observed outcomes higher
+probability overall than reconstruction would. A learner that reconstructs
+the same rule before the first target prediction could match every prediction
+while spending more computation. The target code length is conditional on
+what each learner already has. It does not charge for obtaining the theory.
 
 This is also the central risk. A broad but wrong theory produces broader negative transfer than a local association does, because it is wrong just as widely as it would have been useful — and [stating where a lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) is a judgment, not something the evidence hands over.
 
@@ -186,14 +202,42 @@ advantage. Parametric adaptation and formal causal-discovery or
 program-synthesis systems can remain additional comparisons, with training
 and search costs reported separately.
 
-**Selection comparison.** Give each selector the same candidate theories, source evidence, and selection budget. Compare a selector that prefers estimated explanatory-reach among comparably fitting candidates with selection by source fit alone, using a declared tie-break rule. Keep the downstream application and revision procedure fixed. The selector sees no held-out target outcomes; score its choices on controlled shifts afterward. Include candidate sets with similar source fit but different transfer behavior, so that source fit alone does not settle the choice. This tests whether an LLM's reach judgments add useful selection information beyond source fit. It does not assume that changing an instruction removes all implicit assessment of explanatory-reach from the model.
+Give the reuse and reconstruction arms the same ordered target cases. Count
+how many observations each needs to recover a specified performance level.
+Also record cumulative log loss in bits over a common number of cases. Two
+arms can reach the threshold on the same observation yet differ in how costly
+their early errors were.
+
+**Selection comparison.** Give each selector the same candidate theories,
+source evidence and selection budget. Among candidates with comparable final
+source fit, compare three choices: best final fit, shortest source prequential
+code, and greatest estimated explanatory-reach. Declare how ties are broken.
+Hold subsequent application and revision fixed, and withhold all target
+outcomes until selection is complete.
+
+For the coding comparison, construct the candidates from an initial source
+sample and reserve fresh source cases in a common order. Use the same
+procedure to turn each candidate and the cases seen so far into a probability
+for the next outcome. Record that probability before revealing the outcome,
+then allow the same opportunities to update each predictor. The shortest
+code rewards a candidate that supports good predictions early. If the
+predictors ignore new observations, the score measures predictive fit on
+the reserved cases and says nothing about speed of adaptation.
+
+Suppose the exporter reads no documentation files during the source trials. “Documentation files are safe” could earn as short a source code as
+the rule based on which files the exporter reads. An included document
+separates their predictions. Across such shifts, better transfer from
+selection by explanatory-reach would show what the mechanism judgment adds
+beyond both final fit and early predictive success. Record which candidates
+the selectors actually choose. Identical choices leave their relative merits
+unresolved on those trials.
 
 Apply controlled shifts of distinct kinds: surface change preserving the mechanism; intervention preserving some causal modules; change invalidating one applicability condition; change invalidating the theory entirely; and a deceptive correlation that held across every source observation. Measure target observations needed to recover performance, mechanism identification, scope calibration, collateral damage to unaffected cases, false transfer, and discovery and validation costs. Evaluate both comparisons over repeated task and candidate sets; a lucky theory choice cannot establish a selector's reliability.
 
 The predictions differ:
 
 - **Reuse and revision:** a useful retained theory should reduce target observations relative to reconstruction from inputs and outcomes on shifts that preserve its structure. Its advantage over reconstruction from retained criticism is a separate question. Where a scope condition changes, permitting revision should improve adaptation relative to freezing that same theory. Incorrect or invalidated theories test the risk of negative transfer; they need not defeat every repair procedure.
-- **Selection:** reach-based selection should choose theories with better held-out transfer, or less harmful overgeneralization, than source-fit selection under the matched conditions. A null or negative result would count against this selector's proposed benefit in the tested setting, even if useful theories still help once supplied.
+- **Selection:** reach-based selection should choose theories with better held-out transfer, or less harmful overgeneralization, than selection by final source fit. An advantage over selection by source prequential code length would also show a gain beyond early predictive success. A null or negative result would count against this selector's proposed benefit in the tested setting, even if useful theories still help once supplied.
 
 Removing the explicit reach-based selector therefore need not erase the reuse benefit. A generic accuracy gain from the full pathway would establish neither contribution separately.
 
