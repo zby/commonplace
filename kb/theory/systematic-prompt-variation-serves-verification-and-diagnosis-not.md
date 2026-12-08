@@ -44,7 +44,7 @@ All three use controlled variation to learn something invisible from a single ru
 
 ## Prompt ablation is adjacent but distinct
 
-[Prompt ablation converts human insight into deployable agent framing](./prompt-ablation-converts-human-insight-to-deployable-framing.md) is a fourth nearby use: vary prompt framing against a known target to find which framing reliably elicits the desired reasoning. This is closest to **optimization/search**. It uses a hard target like verification, but the goal is not decorrelation. It measures behavioral robustness like diagnosis, but only relative to one human-verified finding. Prompt ablation selects a framing — it is not testing explanatory-reach or classifying brittleness.
+[Prompt ablation converts human insight into deployable agent framing](./a-known-review-miss-makes-prompt-framings-comparable-on-that-case.md) is a fourth nearby use: vary prompt framing against a known target to find which framing reliably elicits the desired reasoning. This is closest to **optimization/search**. It uses a hard target like verification, but the goal is not decorrelation. It measures behavioral robustness like diagnosis, but only relative to one human-verified finding. Prompt ablation selects a framing — it is not testing explanatory-reach or classifying brittleness.
 
 ## Why the distinction matters
 

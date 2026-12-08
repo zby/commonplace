@@ -73,7 +73,7 @@ The `/connect` discovery identified 11 candidate connections (4 strong, 7 modera
 
 - [bitter-lesson-boundary](../theory/exact-implementation-does-not-validate-a-requirement.md) — **extends**: the non-monotonic scaling finding (smaller Qwen-1.5B more stable than larger models) raises a question for the fixed-artifact distinction, but does not test it. The observed ranking does not identify whether scale, training, architecture, or distillation explains the differences; explicit optimization remains a hypothesis.
 
-- [prompt-ablation-converts-human-insight-to-deployable-framing](../theory/prompt-ablation-converts-human-insight-to-deployable-framing.md) — **complements methodology**: both involve controlled prompt variation with fixed inputs. The ablation note varies framing to find which cognitive moves agents can execute reliably; this paper varies emotional/personality framing to measure stability. Methodological parallel: controlled variation as a diagnostic technique.
+- [prompt-ablation-converts-human-insight-to-deployable-framing](../theory/a-known-review-miss-makes-prompt-framings-comparable-on-that-case.md) — **complements methodology**: both involve controlled prompt variation with fixed inputs. The ablation note varies framing to find which cognitive moves agents can execute reliably; this paper varies emotional/personality framing to measure stability. Methodological parallel: controlled variation as a diagnostic technique.
 
 **Synthesis opportunities flagged:**
 

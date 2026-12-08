@@ -122,7 +122,7 @@ rg -ni '^#{1,6}[[:space:]]+.*open questions' kb/theory --glob '*.md' | sort
 - [theory/program-theory-sustains-search-under-delayed-feedback.md](../../theory/program-theory-sustains-search-under-delayed-feedback.md) — line 171: `## Open Questions`
 - [theory/project-theory-relates-new-demands-to-existing-organization.md](../../theory/project-theory-relates-new-demands-to-existing-organization.md) — line 55: `## Open Questions`
 - [theory/promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md](../../theory/promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md) — line 76: `## Open Questions`
-- [theory/prompt-ablation-converts-human-insight-to-deployable-framing.md](../../theory/prompt-ablation-converts-human-insight-to-deployable-framing.md) — line 53: `## Open questions`
+- [theory/prompt-ablation-converts-human-insight-to-deployable-framing.md](../../theory/a-known-review-miss-makes-prompt-framings-comparable-on-that-case.md) — line 53: `## Open questions`
 - [theory/proposals/retained-theories-compared-with-retained-traces-under-resource-limits.md](../../theory/proposals/retained-theories-compared-with-retained-traces-under-resource-limits.md) — line 174: `## Open questions`
 - [theory/prototype-standing-is-revision-cost-binding-plus-lost-investment.md](../../theory/prototype-standing-is-revision-cost-binding-plus-lost-investment.md) — line 35: `## Open Questions`
 - [theory/psychology-to-agent-transfer-needs-per-principle-failure-mode-testing.md](../../theory/psychology-to-agent-transfer-needs-per-principle-failure-mode-testing.md) — line 88: `## Open questions`

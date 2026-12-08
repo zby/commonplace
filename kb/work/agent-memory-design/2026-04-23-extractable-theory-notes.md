@@ -98,7 +98,7 @@ Existing overlaps:
 - [Continual learning requires governing behaviour-changing writes, not just storing content](https://github.com/zby/commonplace/blob/9eaac81a243a255e6bbd5dc43b5c737e02a54c8f/kb/theory/continual-learning-requires-governing-behaviour-changing-writes.md) grounds the behavior-change criterion.
 - [The readable-artifact loop is the tractable unit for continual learning](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) grounds readable cues as a practical learning substrate.
 - [Oracle strength spectrum](../../theory/oracle-strength-spectrum.md) grounds why cue evaluation needs a stronger behavioral oracle.
-- [Prompt ablation converts human insight into deployable agent framing](../../theory/prompt-ablation-converts-human-insight-to-deployable-framing.md) gives a method for testing framing.
+- [Prompt ablation converts human insight into deployable agent framing](../../theory/a-known-review-miss-makes-prompt-framings-comparable-on-that-case.md) gives a method for testing framing.
 - [Unit testing LLM instructions requires mocking the tool boundary](../../theory/unit-testing-llm-instructions-requires-mocking-the-tool-boundary.md) gives a testing route for instructions.
 - The proposed note would connect those into a memory-specific criterion: fired cues must be behaviorally faithful.
 
@@ -108,7 +108,7 @@ Suggested links:
 - `grounds`: [Continual learning requires governing behaviour-changing writes, not just storing content](https://github.com/zby/commonplace/blob/9eaac81a243a255e6bbd5dc43b5c737e02a54c8f/kb/theory/continual-learning-requires-governing-behaviour-changing-writes.md)
 - `grounds`: [The readable-artifact loop is the tractable unit for continual learning](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md)
 - `grounds`: [Oracle strength spectrum](../../theory/oracle-strength-spectrum.md)
-- `mechanism`: [Prompt ablation converts human insight into deployable agent framing](../../theory/prompt-ablation-converts-human-insight-to-deployable-framing.md)
+- `mechanism`: [Prompt ablation converts human insight into deployable agent framing](../../theory/a-known-review-miss-makes-prompt-framings-comparable-on-that-case.md)
 - `mechanism`: [Unit testing LLM instructions requires mocking the tool boundary](../../theory/unit-testing-llm-instructions-requires-mocking-the-tool-boundary.md)
 - `evidence`: [Large Language Model Agents are not Always Faithful Self-Evolvers](../../sources/large-language-model-agents-are-not-always-faithful-self.ingest.md)
 
