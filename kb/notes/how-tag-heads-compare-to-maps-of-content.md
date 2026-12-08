@@ -1,83 +1,83 @@
 ---
-description: "A Commonplace tag-README can inherit Milo's contextual mapping pattern while validation checks only its declared membership relations, not editorial quality."
+description: "Comparison for knowledge-base design: starting from tags to build curated tag heads versus starting from Maps of Content to add tag-like membership, and the two-layer synthesis both converge on."
 type: types/note.md
-traits: [title-as-claim, has-external-sources]
+traits: [has-external-sources]
 tags: [kb-maintenance, document-system, curation]
 ---
 
-# An enforced tag-README combines a MOC pattern with checked membership
+# How tag heads compare to Maps of Content
 
-The example below describes the design before [ADR 140](../reference/adr/140-tag-heads-are-selective.md) retired the mark. In that design, an **enforced tag-README** is a tag-README carrying at least
-one validator-enforced membership mark. It combines two distinct layers. Its
-curated orientation inherits Nick Milo's MOC pattern of contextual mapping. Its
-declared `complete` relation adds a separate membership contract
-whose truth the validator re-derives and whose success authorizes a bounded
-stopping shortcut. This is a local design synthesis and a component-level
-analogy, not a genealogy, an exact equivalence between tag-READMEs and MOCs, or
-a machine judgment about editorial quality.
+People designing markdown or agent-operated knowledge bases often treat **tags** and **Maps of Content (MOCs)** as rival organizing schemes. Bare tags provide a canonical, machine-queryable membership set without editorial structure. Free-form MOCs — defined by [Nick Milo](../sources/nick-milo-mocs-definition.ingest.md) as "An M—O—C is a cluster of information that maps “things” in context with other “things”." ([Nick Milo](../sources/nick-milo-mocs-definition.ingest.md), verbatim), illustrated by "A digital note with a bunch of links to other notes clustered into groups." ([Nick Milo](../sources/nick-milo-mocs-definition.ingest.md), verbatim) — provide curated orientation without a canonical membership set outside the map itself.
 
-## The inherited mapping pattern
+Because each scheme lacks what the other makes easy, both can be extended toward the other. Comparing the two directions — **tags + curated heads** versus **MOCs + membership machinery** — clarifies what they converge on, what stays different, and where a hybrid fits.
 
-In [Milo's account](../sources/nick-milo-mocs-definition.ingest.md), an MOC is a
-cluster of information that maps things in context with other things, and a
-note whose links are clustered into groups is one example. The definition
-supplies the comparison criterion, and the example shows one possible
-realization. Neither establishes grouping, annotation, or selectivity as a
-necessary property of every MOC, nor do they characterize LYT practice as a
-whole.
+## Thesis: starting from tags and adding curated heads
 
-Under Commonplace's [tag-README contract](../types/tag-readme.md), a tag's
-curated head gives a short orientation. Its groupings and topic-relative
-context phrases explain why destinations matter in this map. Those choices
-relate the destinations rather than merely enumerate them. A bare membership
-list would not provide the same orientation, so the tag-README realizes Milo's
-contextual-map pattern without being asserted to be identical to every MOC.
+Start with a flat, queryable tag namespace declared on artifacts, then attach one curated head page per tag (*a tag head*).
 
-## The checked membership contract
+**What this recreates from MOCs.** A tag head is an ordinary prose-and-links document. It groups links into subthemes, sequences entry points, notes tensions, and explains why destinations matter in context — supplying the editorial orientation that [a complete member list cannot provide alone](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md). Like [Niklas Luhmann's keyword registers](../sources/luhmann-archive-schlagwortregister.ingest.md), which explicitly made no claim to list every occurrence of a term and instead named relevant entry points into the collection, a selective tag head guides navigation without pretending to enumerate every member.
 
-Selection is the default. `complete: true` asserts that every artifact carrying
-the tag is linked from the README or carries a tag whose head the README links,
-so the parent's membership is contained in the union of its direct links and
-the linked children's memberships: the README reaches every member in one hop.
-The validator re-derives the relation, and the [local
-contract](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md) permits completeness to be claimed only
-through the enforced mark. These exact assertions
-are the machine-checked addition; they are not part of the inherited MOC
-premise.
+**What canonical tag membership adds.** Because membership lives in a uniform slot on the artifacts themselves, tooling can:
 
-[Exact membership does not determine editorial
-orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md).
-It does not choose the groups, priorities, tensions, role phrases, or reading
-order that make the page useful for a particular topic and task. Enumeration
-answers which items are members; orientation answers how a reader should
-approach and relate them. Validation checks the first answer and therefore does
-not certify the relevance or quality of the second.
+- Generate complete, up-to-date membership listings on demand without hand-editing the map.
+- Audit editorial picks against actual membership during periodic curation.
+- Optionally attach machine-checked coverage contracts when consumers genuinely rely on stopping at the map.
 
-A valid `complete` mark permits a consumer to skip the by-tag membership sweep
-and to trust the README's routing through its linked child heads. Without the
-mark, the scoped membership query remains the fallback. The mark is a retained
-claim that authorizes a particular shortcut rather than replacing canonical
-membership. [Checking retained results trades cost against reliance
-risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md): the
-validator checks this claim when the head is validated, and later reads reuse
-that result rather than repeating the membership derivation.
-A false trusted copy can hide missing members when it [suppresses the retrieval
-that would expose
-them](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md);
-checking the exact relation on which stopping depends turns such drift into a
-visible failure at the next validation. The mark may be false between checks. This is a conditional control-flow mechanism, not evidence
-that every agent needs these marks or that consumers always stop at an index.
+**Worked example (Commonplace).** Commonplace pairs tags with curated heads (`kb/tags/<tag>-README.md`, [tag-readme contract](../types/tag-readme.md)). An earlier design ([ADR 090](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md)) let a head declare a validator-checked `complete: true` mark authorizing consumers to skip membership sweeps. [ADR 140](../reference/adr/140-tag-heads-are-selective.md) later retired that mark because readers still ran membership lookups anyway while keeping coverage current dragged on curation, leaving selective heads alongside separate canonical enumeration.
 
-## Scope
+**Unimplemented extensions on the tag-head side.** Even without mandatory completeness marks, canonical membership enables workflows that free-form MOCs cannot build cheaply:
 
-The [Luhmann
-Archive](../sources/luhmann-archive-schlagwortregister.ingest.md) separately
-reports that Luhmann's own keyword registers made no claim to completeness
-concerning the locations of the respective terms and instead named only the
-relevant entry points into the collection. This is a bounded analogue for
-useful selective navigation, which Commonplace contrasts with its optional
-checked completeness or coverage claims. It does not identify the registers as
-MOCs, establish lineage between Luhmann and Milo, or characterize Zettelkasten
-or PKM practice generally. The commissioned evidence also does not answer
-whether other MOC practitioners state completeness or canonical-entry-point
-policies.
+- **Unlinked-member triage queues:** automatically surface artifacts tagged since a head's last edit that are not yet linked on the head, so maintainers periodically decide whether to integrate them without being forced to list every minor note.
+- **Role-typed orientation slots:** separate canonical starting points, standing questions, and superseded notes inside the head while keeping the underlying tag membership flat.
+- **Intersection heads:** author a curated orientation page for a recurring two-tag intersection (for example, evaluation + reliability) without minting a third tag for every cross-cutting theme.
+
+**Where tag-first still chafes.** Governance has real ceremony: adding a tag requires defining its inclusion boundary and guarding against synonym drift. Assigning a tag also requires writing to the target artifact — awkward for external links, read-only documents, or tentative explorations that have not earned a permanent topic name.
+
+## Antithesis: starting from MOCs and adding tag functionality
+
+Start with free-form Maps of Content — zero namespace ceremony, no edits to target notes, and effortless creation of cross-cutting or disposable sense-making pages — then bolt on tag-like membership and queryability.
+
+**Ways to add tag functionality to MOCs:**
+
+- **Backlinks and typed upward pointers:** treat incoming links from MOCs, or explicit upward fields on notes (such as `moc:` or `up::` properties in graph-note tools), as a derived membership set. Distinguishing *"belongs to topic X"* from *"incidentally mentions topic X"* still requires typing those edges rather than relying on raw backlinks.
+- **Embedded live queries inside the MOC:** keep a hand-curated orientation section at the top and pair it with an automatically populated query block (filtering by directory, frontmatter predicate, or link neighborhood) to catch newly added notes before anyone hand-places them.
+- **Graph orphan and clustering sweeps:** run periodic audits that flag notes unreachable from any MOC, or use co-citation and lexical similarity to suggest which existing MOC an unlinked note should join.
+- **Graduated promotion:** mark exploratory MOCs as personal or provisional until link density justifies formal inclusion criteria.
+
+**Where MOC-first still chafes.** Without a single governed namespace, overlapping synonym MOCs quietly split membership across separate pages. A new artifact can sit outside every MOC without violating any local check, and enforcing collection-wide membership or routing rules is harder when topic boundaries live inside prose links rather than in a uniform metadata slot.
+
+## Synthesis: a shared two-layer architecture with different write boundaries
+
+Both paths converge on the same underlying separation:
+
+1. **An editorial orientation layer** — selective, grouped, and task-aware, answering where to start and how items relate ([a complete member list does not tell a reader what to open first](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md)).
+2. **A queryable membership layer** — canonical or derived, answering what exists without silently suppressing fallback search when stale ([indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md); [checking retained results trades cost against reliance risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md)).
+
+What still divides tag heads from augmented MOCs after tooling is added is **where membership is written and who pays the ceremony**:
+
+| Dimension | Tag-first (tag heads) | MOC-first (augmented MOCs) |
+|---|---|---|
+| **Where membership lives** | Uniform metadata slot on each member artifact | Links on the map (or typed upward pointers) |
+| **Namespace hygiene** | Governed inclusion criteria; low synonym drift | Low ceremony; prone to overlapping synonym maps |
+| **Target-file writes** | Required to add an artifact to a tag | None required; works over read-only or external targets |
+| **Enumeration & auditing** | Cheap, exact, KB-wide | Depends on typed edges, embedded queries, or orphan sweeps |
+| **Best fit** | Durable, recurring topics with stable boundaries | Exploratory, cross-cutting, or provisional sense-making |
+
+A knowledge base does not need to force one pattern onto every stage of a topic's life. A practical synthesis uses **free-form MOCs (or temporary workshops)** when a cluster is still emerging, cross-cutting, or read-only, and promotes a recurring topic into a **governed tag + selective tag head** once its membership boundary stabilizes and readers or agents need reliable enumeration.
+
+## Scope and open questions
+
+- This comparison evaluates structural navigation trade-offs, not cognitive-authoring claims: [Nick Milo's essay](../sources/nick-milo-mocs-definition.ingest.md) claims MOCs extend cognition and generate insights without empirical tests, and [the Luhmann Archive note](../sources/luhmann-archive-schlagwortregister.ingest.md) documents only Luhmann's own keyword registers, not Zettelkasten or PKM practice generally.
+- Candidate claims to test or extract into `kb/theory/` later: whether unlinked-member triage queues outperform enforced coverage marks on curation upkeep, and what threshold of recurrence justifies promoting an exploratory MOC into a governed tag.
+
+---
+
+Relevant Notes:
+
+- [A complete member list does not tell a reader what to open first](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md) — see-also: why canonical tag membership cannot substitute for editorial grouping and reading order
+- [Indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — see-also: why selective heads and MOCs stay safe when their partiality is explicit rather than treated as exhaustive
+- [Checking retained results trades cost against reliance risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — see-also: when maintaining a checked completeness claim on a head pays off versus relying on canonical lookup
+- [ADR 140 — Tag heads are selective](../reference/adr/140-tag-heads-are-selective.md) — evidenced-by: Commonplace's decision retiring enforced coverage marks on tag heads in favor of selective heads plus separate enumeration
+- [ADR 090 — One completeness mark reaches members in one hop](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md) — evidenced-by: the retired one-hop completeness mark used as the worked coverage-coupling example
+- [Nick Milo's definition of Maps of Content](../sources/nick-milo-mocs-definition.ingest.md) — evidenced-by: first-party definition of MOCs as contextual mapping through grouped links
+- [Niklas Luhmann Archive keyword registers](../sources/luhmann-archive-schlagwortregister.ingest.md) — evidenced-by: historical example of deliberately non-exhaustive entry-point registers

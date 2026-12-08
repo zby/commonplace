@@ -56,5 +56,4 @@ These conditions make a check possible and worth relying on, not free or current
 Relevant Notes:
 
 - [LLM recompute cost shifts the store-vs-recompute balance](./llm-recompute-cost-inverts-the-store-vs-recompute-default.md) — grounds: why costly model-side recomputation can make a retained result worth keeping, when its total expected cost beats the alternatives
-- [An enforced tag-README is a MOC with a machine-checked contract](../notes/how-tag-heads-compare-to-maps-of-content.md) — extends: develops the completeness-mark example
 - [History has one chance to become checkable](./history-has-one-chance-to-become-checkable.md) — contrasts: content with no later source to check against, where condition 3 fails
