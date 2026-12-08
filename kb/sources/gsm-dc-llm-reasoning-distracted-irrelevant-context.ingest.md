@@ -91,6 +91,12 @@ but they do not undermine the benchmark contribution.
 > A lower ratio indicates a larger gap — arithmetic errors occurring even when the reasoning path is correct.
 > --- `kb/sources/.snapshots/gsm-dc-llm-reasoning-distracted-irrelevant-context.md` @ `sha256:4ca8f78f9c59c7ae2b4d95be21b2e9d42c7ae1458b4947452f60940ba07f3dea` — Section 4.3, Finding IV
 
+> Hard-IC yields the best SAcc across all in-distribution and OOD settings, regardless of IC presence or difficulty.
+> --- `kb/sources/.snapshots/gsm-dc-llm-reasoning-distracted-irrelevant-context.md` @ `sha256:4ca8f78f9c59c7ae2b4d95be21b2e9d42c7ae1458b4947452f60940ba07f3dea` — Section 4.3, Finding V
+
+> While we benchmark six models — Grok-3-Beta, GPT-4.1, GPT-4o-mini, LLaMA-3.3-70B, LLaMA-3.1-8B, and LLaMA-3.2-1B — all training experiments are conducted solely on LLaMA-3.2-1B using a 30K-sample dataset due to computational constraints.
+> --- `kb/sources/.snapshots/gsm-dc-llm-reasoning-distracted-irrelevant-context.md` @ `sha256:4ca8f78f9c59c7ae2b4d95be21b2e9d42c7ae1458b4947452f60940ba07f3dea` — Limitations
+
 ## Connections Found
 
 This source is the KB's controlled anchor for interference from semantically

@@ -39,6 +39,15 @@ The paper introduces ConvexBench, a benchmark testing whether LLMs can determine
 > Testing on frontier models (GPT-5, Gemini-2.5-Pro, Qwen3-8B/30B):
 > --- `kb/sources/.snapshots/convexbench-can-llms-recognize-convex-functions.md` @ `sha256:b117dd8714594cf9a885735797f55ea99d555cc3a575f7619f73118149bda03d` — “Experimental Results”
 
+> The authors propose agentic divide-and-conquer frameworks that employ external parsing tools and recursive reasoning with focused context, achieving F1=1.0 at depth 100.
+> --- `kb/sources/.snapshots/convexbench-can-llms-recognize-convex-functions.md` @ `sha256:b117dd8714594cf9a885735797f55ea99d555cc3a575f7619f73118149bda03d` — Abstract
+
+> 3. **Agentic Reasoning with Focused Context**: Prunes irrelevant historical context, keeping only direct dependencies for each sub-task
+> --- `kb/sources/.snapshots/convexbench-can-llms-recognize-convex-functions.md` @ `sha256:b117dd8714594cf9a885735797f55ea99d555cc3a575f7619f73118149bda03d` — “Proposed Solutions”
+
+> "Models condition on an expanding history of intermediate sub-functions," creating a reasoning-horizon bottleneck beyond token-level effects.
+> --- `kb/sources/.snapshots/convexbench-can-llms-recognize-convex-functions.md` @ `sha256:b117dd8714594cf9a885735797f55ea99d555cc3a575f7619f73118149bda03d` — “Conclusion”
+
 ## Connections Found
 
 The `/connect` discovery run (2026-03-09) found **10 genuine connections** to KB notes and **3 source-to-source connections**, substantially expanding the original 5-note analysis.

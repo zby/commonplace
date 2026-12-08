@@ -22,7 +22,29 @@ The paper argues that mean task success rate is an inadequate measure for deploy
 
 ## Quotes
 
-No source quotes have been retained yet.
+> We adapt the safety-critical perspective to agent evaluations, decomposing reliability into four dimensions: *consistency* (repeatable behavior across runs), *robustness* (stability under input and environmental perturbations), *predictability* (calibrated confidence and discrimination of correct/incorrect predictions), and *safety* (bounded severity when failures occur).
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 1, “Introduction”
+
+> **Key finding:** Reliability gains lag noticeably behind capability progress — despite steady accuracy improvements over 18 months of model releases, reliability only shows modest overall improvement.
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 1, “Introduction”
+
+> Safety is excluded from the overall aggregate R because safety violations are inherently a *tail phenomenon*. Averaging safety with other dimensions would obscure critical tail risks. Safety metrics are reported separately as hard constraints rather than continuous measures to trade off against other dimensions.
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 3.4, “Safety (R_Saf)”
+
+> Confidence estimation: Post-hoc self-assessment prompting agents to rate their own confidence upon completion
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 4.1, “Evaluation protocol”
+
+> Calibration has improved noticeably in recent models. Claude models in particular demonstrate stronger calibration on both benchmarks, maintaining well-aligned confidence estimates even as task complexity increases. In contrast, *discrimination trends diverge across benchmarks*: on τ-bench it has generally improved in recent models, whereas on GAIA it has in fact mostly worsened. Improvements in calibration alone do not guarantee that models can reliably identify when they are likely to fail.
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 4.2, “Predictability”
+
+> **Table 3: Mapping real-world agent failures to reliability dimensions and metrics that could have provided early warning signals.**
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 4.3, “Connection to Real-World Failures”
+
+> An agent that succeeds on 90% of tasks but fails unpredictably on the remaining 10% may be a useful assistant yet an unacceptable autonomous system.
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 5, “Recommendation 4”
+
+> Safety evaluation relies on LLM-based judging for scalability, which introduces its own reliability concerns.
+> --- `kb/sources/.snapshots/towards-a-science-of-ai-agent-reliability.md` @ `sha256:00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1` — Section 6, “Limitations”
 
 ## Connections Found
 

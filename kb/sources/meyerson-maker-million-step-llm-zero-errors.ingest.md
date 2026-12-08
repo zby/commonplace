@@ -45,6 +45,9 @@ MAKER introduces "massively decomposed agentic processes" (MDAPs), a framework t
 > With `gpt-4.1-mini` as the base model, the maximum output token threshold was set to 750, and a red-flagging output parser was used to enforce the basic formatting requirements. Since k_min = 3, at least three responses were generated in parallel for each step.
 > --- `kb/sources/.snapshots/meyerson-maker-million-step-llm-zero-errors.md` @ `sha256:fc2a9e63f8202af628d850c8985764699da2a85bdbde1edc63823755cf52f646` — Section 4.4, experiment configuration
 
+> MAKER involves three main ingredients: (1) Decomposing a task into the smallest possible subtasks; (2) exploiting the modularity of such a decomposition to implement efficient error correction; and (3) "red-flagging" LLM outputs, i.e., discarding outputs whose structure suggests increased risk of errors, particularly correlated errors.
+> --- `kb/sources/.snapshots/meyerson-maker-million-step-llm-zero-errors.md` @ `sha256:fc2a9e63f8202af628d850c8985764699da2a85bdbde1edc63823755cf52f646` — Section 3, “Methods”
+
 ## Connections Found
 
 `/connect` identified 11 connections total — 2 already linked from KB notes, 9 new.

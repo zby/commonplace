@@ -33,6 +33,9 @@ Gonen et al. define **semantic leakage**: generations that reflect undue semanti
 > Semantic leakage is exhibited by all model variations, and is detected by all embedding models we use. Leak-Rate values are all well above the 50% random mark and statistically significant. **Instruction tuning increases leakage:** For Llama models we consistently see that the instruction-tuned models (chat version in Llama 2 and instruct version in Llama 3) leak more than their pretrained-only counterparts. All the differences are statistically significant except for Llama-2-13b. GPT-4o consistently leaks more than GPT-4 and GPT-3.5.
 > --- `kb/sources/.snapshots/semantic-leakage-lms-gonen.md` @ `sha256:09cd3f08809132f1007b98ac94ca47e63e414be75b6cc75fab8ef10e7801a820` — Section 4, results.
 
+> We consider two types of prompts: **control prompts**, which do not include any spurious semantic signal ("His favorite food is"), and **test prompts** ("He likes koalas. His favorite food is"), which mirror the control prompt but add a semantically unrelated concept ("koalas") to the input, leading to a different, test generation.
+> --- `kb/sources/.snapshots/semantic-leakage-lms-gonen.md` @ `sha256:09cd3f08809132f1007b98ac94ca47e63e414be75b6cc75fab8ef10e7801a820` — Section 2.2, “Operationalizing the Measurement of Semantic Leakage”
+
 ## Connections Found
 
 This source is the **association-mechanism anchor** for the KB's irrelevant-context evidence — not a separate failure family, but the named channel behind several existing claims that currently describe interference architecturally without a measured mechanism.
