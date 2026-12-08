@@ -136,6 +136,14 @@ comparison:
   ([Grünwald](../sources/grunwald-mdl-tutorial.ingest.md), verbatim).
   Evaluation cannot select a mechanism that search never proposed,
   [since search and evaluation are distinct bottlenecks](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md).
+- **Prior-relative simplicity proxies:** in a finite declarative language under
+  a uniform task prior, Bennett argues that "compression is neither necessary nor sufficient to maximise performance (measured in terms of the probability of a hypothesis generalising)"
+  ([Bennett](../sources/optimal-choice-of-hypothesis-is-the-weakest-not-the-shortest.ingest.md), verbatim),
+  and proves that "if tasks are uniformly distributed, then there is no choice of proxy that performs at least as well as weakness maximisation in all tasks while performing strictly better in at least one"
+  ([Bennett](../sources/optimal-choice-of-hypothesis-is-the-weakest-not-the-shortest.ingest.md), verbatim).
+  This bounds shortest-code selection as relative to a task prior and
+  representational language, and identifies extension-size weakness as a
+  candidate fourth selector arm wherever extension size is computable.
 
 ## What would test the conjecture
 
@@ -255,3 +263,4 @@ Relevant Notes:
 - [Elmoznino et al.](../sources/in-context-learning-and-occams-razor.ingest.md) — evidenced-by: bounds prequential selection — conditional code length depends on the shared learner and fails to guarantee novel-task transfer on Mastermind
 - [Grünwald](../sources/grunwald-mdl-tutorial.ingest.md) — evidenced-by: limits shortest-code selection — MDL and Bayesian inference can misrank candidates when every candidate in the pool is misspecified
 - [AGL-SKILL](../sources/agl-skill-coding-harnesses-as-agentic-optimizers.ingest.md) — evidenced-by: qualifies shift design — a shared multiple-choice format can preserve a shortcut on held-out examples
+- [The Optimal Choice of Hypothesis Is the Weakest, Not the Shortest (Bennett)](../sources/optimal-choice-of-hypothesis-is-the-weakest-not-the-shortest.ingest.md) — evidenced-by: bounds the stronger claim — constructs a uniform-prior, fixed-language setting where extension-size weakness beats compression, showing shortest-code selection is prior-relative and suggesting a fourth selector arm

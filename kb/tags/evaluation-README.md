@@ -38,6 +38,7 @@ Evaluation asks what a check, judge, or experiment establishes about a claim, ch
 - [A benchmark that holds the client fixed exports the least-warrantable decisions](../theory/holding-the-client-fixed-exports-the-least-warrantable-decisions.md) — fixed-client benchmarks measure worker capability and leave closure untested
 - [Prompt ablation converts human insight into deployable framing](../theory/a-known-review-miss-makes-prompt-framings-comparable-on-that-case.md) — controlled variation against a human-verified finding picks the framing agents can execute
 - [Systematic prompt variation serves verification and diagnosis](../theory/systematic-prompt-variation-serves-verification-and-diagnosis-not.md) — varying prompts decorrelates checks or measures brittleness; it does not test explanatory-reach
+- [Selecting theories by explanatory-reach](../theory/selecting-theories-by-explanatory-reach-should-beat-source-fit.md) — compares explanatory-reach with fit and prequential code
 - [Ablation baselines for the declared objective](../reference/proposals/ablation-baselines-for-the-declared-objective.md) — proposal: matched repository tasks with curated theory, review, or episodes removed
 - [Trajectory-aware evaluation of transforming agent workflows](../reference/proposals/trajectory-aware-evaluation-of-transforming-agent-workflows.md) — proposal: compare blinded output-only and trajectory-aware judges before adding trajectory checks
 

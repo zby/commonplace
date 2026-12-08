@@ -31,6 +31,7 @@ Systems that apply Popper's conjecture and refutation to theories they state: th
 - [Assessing explanatory-reach](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — judging generality across representational forms
 - [Causal and proof obligations assess explanatory-reach formally](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — symbolic causal and proof routes
 - [World models assess explanatory-reach through action-conditioned prediction](../theory/world-models-assess-explanatory-reach-through-action-conditioned.md) — action-conditioned prediction in learned models
+- [Selecting theories by explanatory-reach](../theory/selecting-theories-by-explanatory-reach-should-beat-source-fit.md) — conjecture comparing explanatory-reach with fit and coding
 - [Cost-sensitive formalisms for tentative theory search](../theory/cost-sensitive-formalisms-for-tentative-theory-search.md) — exploratory map of models that expose search budgets
 
 ## Program theory and use
@@ -45,7 +46,7 @@ Systems that apply Popper's conjecture and refutation to theories they state: th
 - [Natural-language project state may specialize weight-resident search heuristics](../theory/natural-language-project-state-specializes-search-heuristics.md) — stated theory and history steer heuristics the model already holds
 - [Methodology and its live theory fallback form a two-layer execution system](../theory/theory-and-methodology-form-a-two-layer-execution-system.md) — where theory still executes once methodology exists
 - [Theory building and capacity building make the same kind of fallible commitment](../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md) — explanatory and constructive commitments differ in how they are retracted
-- [Retained theories may improve sample efficiency under structured shifts](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — the open payoff conjecture for retaining theories
+- [Under structured shifts, revising a theory should take fewer observations than reconstructing it](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — the open payoff conjecture for retaining theories
 - [Citing retained theory at the decision point is a mediation trace](../theory/citing-retained-theory-at-the-decision-point-is-a-mediation-trace.md) — cheap evidence a theory was consumed, not that it was used well
 - [A retained-theory intervention isolates one surface](../theory/retained-theory-intervention-isolates-one-explicit-surface.md) — what an ablation can show, and what it cannot
 - [The 2026-08-30 Commonplace revision used retained theory to guide computational search](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md) — observed episode; the operator selected for global fit

@@ -23,7 +23,8 @@ Bennett defines a finite implementable language whose statements denote sets of 
 
 ## Quotes
 
-No source quotes have been retained yet.
+> We show that compression is neither necessary nor sufficient to maximise performance (measured in terms of the probability of a hypothesis generalising). We formulate a proxy unrelated to length or simplicity, called weakness. We show that if tasks are uniformly distributed, then there is no choice of proxy that performs at least as well as weakness maximisation in all tasks while performing strictly better in at least one.
+> --- `kb/sources/.snapshots/optimal-choice-of-hypothesis-is-the-weakest-not-the-shortest.md:18-18` @ `sha256:f59b9422f2ac403deef153800dde408e06fbbf1c303756887ef97fe0e030e585` — Abstract
 
 ## Connections Found
 

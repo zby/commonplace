@@ -42,7 +42,7 @@ This gives the property an operational test: edit the rationale's stated premise
 
 Relevant Notes:
 
-- [Retained theories may improve sample efficiency under structured shifts](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — grounds: the selective-revision payoff whose rationale-guided realization this note examines
+- [Under structured shifts, revising a theory should take fewer observations than reconstructing it](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — grounds: the selective-revision payoff whose rationale-guided realization this note examines
 - [Reflection makes retained lessons second-order: a lesson can reject or rescope a prior commitment](./reflection-makes-retained-lessons-second-order.md) — mechanism: the reject/rescope/revise operations a rationale can help guide
 - [Abstract an experience into a lesson only when you can state where the lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) — grounds: the applicability conditions a rationale has to record for rescoping to have a target
 - [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — contrasts: judges whether a theory's mechanism supports its claimed scope, a separate question from whether a recorded rationale tracks the theory's basis
