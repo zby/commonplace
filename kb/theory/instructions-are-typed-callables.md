@@ -7,7 +7,7 @@ tags: [computational-model, document-system, type-system]
 
 # Instructions are typed callables with document type signatures
 
-[Document types mark affordances](./document-types-should-be-verifiable.md): a structured claim can be reviewed for evidential support, while an index can be used for navigation. Instructions that operate on these documents can declare their input and output types. This makes their interfaces checkable before an agent follows the procedure.
+[Document types state checkable invariants that procedures rely on](./document-types-state-value-invariants-for-procedure-parameters.md): a structured claim supplies evidence that can be reviewed for support, while an index can be used for navigation. Instructions that operate on these documents can declare their input and output types. This makes their interfaces checkable before an agent follows the procedure.
 
 Skills, tasks and workflows are callable in this limited sense: a caller supplies inputs and asks an executor to perform an operation. Their bodies may remain natural-language procedures. Declaring a signature does not turn those procedures into conventional functions or establish their correctness.
 
@@ -44,6 +44,6 @@ The implementation can change while the interface stays fixed. Rewriting a check
 
 Relevant Notes:
 
-- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — grounds: types mark affordances; this note extends the idea from data types to function types
+- [Document types state value invariants for procedure parameters](./document-types-state-value-invariants-for-procedure-parameters.md) — extends: develops what a document type in such a signature states — a checkable value invariant, distinct from directory placement, subject tags and call preconditions
 - [collections and types](../reference/collections-and-types.md) — see-also: the artifact type model whose contracts would appear in skill signatures
 - [Prompting changes failure diagnosis with the semantic reference](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: separates the governing semantic reference from adequacy to an English requirement

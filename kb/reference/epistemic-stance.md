@@ -24,7 +24,7 @@ how the KB tests claims, chooses rules, defines terms and interprets instruction
 3. **Anti-essentialism** (*Open Society*, ch. 11; *Poverty of Historicism*,
    §10). A Commonplace definition assigns a name to what the definition
    describes; it does not claim to discover the term’s true meaning. See
-   [verifiable document types](../theory/document-types-should-be-verifiable.md)
+   [document types as checkable invariants](../theory/document-types-state-value-invariants-for-procedure-parameters.md)
    and [taxonomies as defaults](../theory/a-universal-knowledge-framework-demotes-content-taxonomies-to-defaults.md).
    Commonplace takes the meaning of an instruction to be the reading that a
    designated reference set of interpreters converges on, under a stated rule

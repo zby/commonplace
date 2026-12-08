@@ -23,7 +23,7 @@ That is what makes the resulting failure easy to misdiagnose. Facing an unverifi
 
 ## The classification has to be readable by the check
 
-An ontology held only in the maintainers' heads, or described in prose *about* the layer, does not do this work. To dispatch a check, the class must be legible in the artifact itself — frontmatter, path, declared type — which is the natural-language-to-symbolic crossing [codification](./definitions/codification.md) names. And the class must assert something structural, [since document types should be verifiable](./document-types-should-be-verifiable.md): a label that adds no checkable information is decoration, and restores the undefined domain under a more confident name.
+An ontology held only in the maintainers' heads, or described in prose *about* the layer, does not do this work. To dispatch a check, the class must be legible in the artifact itself — frontmatter, path, declared type — which is the natural-language-to-symbolic crossing [codification](./definitions/codification.md) names. And the class must assert something checkable, [since a document type does work only when its invariant can be checked](./document-types-state-value-invariants-for-procedure-parameters.md): a label that adds no checkable information is decoration, and restores the undefined domain under a more confident name.
 
 ## Heterogeneity is what makes the claim bite
 
@@ -56,7 +56,7 @@ Relevant Notes:
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: the oracle-domain concept the argument turns on, and why an undefined domain cannot bound anything
 - [The boundary of automation is the boundary of verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) — extends: verification cost determines what automates; this adds that part of that cost is ontological and falls due before oracle construction
 - [Axes of artifact analysis](./axes-of-artifact-analysis.md) — mechanism: the four-field record is one such ontology, and supplies the consumption-path unit that heterogeneity mixes
-- [Document types should be verifiable](./document-types-should-be-verifiable.md) — extends: constrains which classifications serve a check, once a classification exists
+- [Document types state value invariants for procedure parameters](./document-types-state-value-invariants-for-procedure-parameters.md) — grounds: a classification serves a check only when it states a checkable invariant on the document
 - [Codification](./definitions/codification.md) — defined-in: the natural-language-to-symbolic crossing a class must make to be readable by a check
 - [Progressive constraining commits only after patterns stabilize](./progressive-constraining-commits-only-after-patterns-stabilize.md) — contrasts: guards the scope against reading logical priority as up-front ontology design
 - [Representational form](./definitions/representational-form.md) — defined-in: why form sets the default review method, so mixing forms in one layer mixes review regimes

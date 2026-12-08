@@ -8,7 +8,7 @@ traits: [has-comparison]
 
 **Historical snapshot.** Retained from Commonplace commit `3c5590c2a0e8ce65a6da46257469a33c70961287`. System findings, counts and Commonplace comparisons describe the evidence and framework at that revision. Current analysis uses the [main agentic-system method](../agentic-system-analyses/instructions/analyse-agentic-system/SKILL.md); this snapshot is not updated from new runs.
 
-Both systems define types with structural expectations. Thalo commits to types upfront via a grammar; we [discover ours through practice](../theory/document-types-should-be-verifiable.md). This comparison is a reference for borrowing — when we encounter a recurring note shape, we can check whether Thalo already has a useful structure for it.
+Both systems define types with structural expectations. Thalo commits to types upfront via a grammar; we [discover ours through practice](../theory/document-types-state-value-invariants-for-procedure-parameters.md). This comparison is a reference for borrowing — when we encounter a recurring note shape, we can check whether Thalo already has a useful structure for it.
 
 ## Type system mechanisms
 
@@ -157,7 +157,7 @@ When we encounter:
 Relevant Notes:
 
 - [collections and types](../reference/collections-and-types.md) — Commonplace's current type system being compared
-- [document-types-should-be-verifiable](../theory/document-types-should-be-verifiable.md) — the design principle both systems share
+- [document-types-state-value-invariants-for-procedure-parameters](../theory/document-types-state-value-invariants-for-procedure-parameters.md) — the design principle both systems share
 - [claim-notes-should-use-toulmin-derived-sections](../theory/an-assumption-worth-disputing-is-worth-stating.md) — resolves the gap this comparison originally flagged: `structured-claim` with Evidence/Reasoning/Caveats sections
 - [codification](../theory/definitions/codification.md) — the validation split (script vs skill) is codification applied to the validation process itself
 - [oracle-strength-spectrum](../theory/oracle-strength-spectrum.md) — determines which checks can be deterministic (hard oracle) vs must stay LLM-judged (soft oracle)

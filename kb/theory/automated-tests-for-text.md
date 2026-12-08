@@ -13,7 +13,7 @@ Text artifacts can be tested like software once contracts are declared per docum
 - **Semantic rubric checks** (soft oracle, judgment-based) — clarity, single clear thesis, grounding alignment, internal consistency, and claim-scope boundaries. Even a single paragraph can require an LLM or human reviewer when the property cannot be checked mechanically.
 - **Cross-document corpus checks** — contradiction detection against neighboring claims, terminology consistency, and duplicate detection. Scope alone does not fix cost: link resolution is corpus-wide yet deterministic, while contradiction detection requires semantic comparison.
 
-Since [document types should be verifiable](./document-types-should-be-verifiable.md), each type and trait asserts a checkable property—and those properties are what testing contracts verify. The type system and the testing stack are two sides of the same coin: types define what to check, and validators and review gates do the checking.
+Since [document types state checkable value invariants](./document-types-state-value-invariants-for-procedure-parameters.md), each type asserts checkable properties—and those properties are what testing contracts verify. The type system and the testing stack are two sides of the same coin: types define what to check, and validators and review gates do the checking.
 
 Build contracts from observed failures rather than from an abstract taxonomy of possible checks: add a check when a recurring failure would have been caught by it, not before.
 
@@ -23,7 +23,7 @@ A knowledge base retains LLM-generated notes selected for reuse. [Selecting an L
 
 Relevant Notes:
 
-- [Document types should be verifiable](./document-types-should-be-verifiable.md) — grounds: types and traits declare the checkable structural and semantic properties this pyramid enforces
+- [Document types state value invariants for procedure parameters](./document-types-state-value-invariants-for-procedure-parameters.md) — grounds: types declare the checkable symbolic and natural-language invariants this pyramid enforces
 - [Oracle strength spectrum](./oracle-strength-spectrum.md) — grounds: separates hard-oracle deterministic scripts from soft-oracle semantic reviewers
 - [Semantic review catches content errors that structural validation cannot](./semantic-review-catches-content-errors-that-structural-validation.md) — extends: applies the semantic-rubric layer to structurally valid documents
 - [The verifiability gradient](./verifiability-gradient.md) — extends: compares verification by requirement, reset condition, retry cost, and feedback strength

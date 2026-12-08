@@ -18,7 +18,7 @@ Navigation depends on metadata existing reliably, and metadata does not appear s
 
 ## Verification
 
-Types must assert [verifiable structural properties, not subject matter](./document-types-should-be-verifiable.md). "This is a design note" is not verifiable — every note in a design KB is about design. "This has Evidence and Reasoning sections" is verifiable. The verification gradient means types can be checked at different levels of cost — from deterministic (does the frontmatter have a description?) through LLM rubric (is the description discriminating?) to corpus-level (does this contradict existing claims?).
+Types must assert [checkable properties of the document, not its subject matter](./document-types-state-value-invariants-for-procedure-parameters.md). "This is a design note" asserts nothing checkable — every note in a design KB is about design, so the label belongs in tags. "This has Evidence and Reasoning sections" is verifiable. The verification gradient means types can be checked at different levels of cost — from deterministic (does the frontmatter have a description?) through LLM rubric (is the description discriminating?) to corpus-level (does this contradict existing claims?).
 
 ## Extensibility
 
@@ -65,6 +65,6 @@ Type choice remains a fallible authoring judgment, but the selected contract is 
 
 Relevant Notes:
 
-- [document-types-should-be-verifiable](./document-types-should-be-verifiable.md) — grounds: the verifiability principle that shapes what types can be
+- [Document types state value invariants for procedure parameters](./document-types-state-value-invariants-for-procedure-parameters.md) — grounds: the checkability principle that shapes what types can be
 - [collections and types](../reference/collections-and-types.md) — see-also: the current path-valued type model and examples
 - [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: limits what prompt-performance evidence establishes about the mechanism behind output quality
