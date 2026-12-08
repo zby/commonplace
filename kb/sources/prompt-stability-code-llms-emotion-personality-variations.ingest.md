@@ -61,7 +61,7 @@ The `/connect` discovery identified 11 candidate connections (4 strong, 7 modera
 
 **Moderate connections:**
 
-- [reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-map-to-oracle-hardening-stages.md) — **extends**: AUC-E is a concrete operationalization of the Robustness dimension (R_Rob), and the calibration analysis (ECE) maps to Predictability. The study did not find a statistically significant model-level correlation between Pass@1 and AUC-E in its sample; that result does not establish independent optimization axes. **The note now cites this ingest for its AUC-E measurement.**
+- [reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-identify-different-verification-questions.md) — **extends**: AUC-E is a concrete operationalization of the Robustness dimension (R_Rob), and the calibration analysis (ECE) maps to Predictability. The study did not find a statistically significant model-level correlation between Pass@1 and AUC-E in its sample; that result does not establish independent optimization axes. **The note now cites this ingest for its AUC-E measurement.**
 
 - [writing-styles-are-strategies-for-managing-underspecification](../theory/writing-styles-are-strategies-for-managing-underspecification.md) — **complements**: complementary taxonomy viewed from opposite directions. The writing-styles note focuses on instruction-author strategies for narrowing the interpretation space; this paper demonstrates that user-side expression variation also functionally alters model behavior even when functional requirements are held constant. Both show stylistic register is functionally consequential, not cosmetic.
 

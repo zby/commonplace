@@ -39,7 +39,7 @@ These three strategies extend the enforcement gradient with a recovery column:
 | Hook (block) | event fires, operation rejected (reliable) | corrective action (fix and retry); fallback (simpler approach); escalation (ask user) |
 | Script | deterministic check (reliable) | deterministic correction if possible; escalation if not |
 
-Reading the table top to bottom, a pattern emerges: the viable recovery strategy at each layer is constrained by how much the system knows about the correct state. Scripts can sometimes auto-correct because they operate on structured data with hard oracles. Warning hooks can teach the fix but cannot guarantee the agent applies it. Instructions cannot even guarantee the agent notices the problem. Recovery automation tracks oracle strength. The [reliability account](./reliability-dimensions-map-to-oracle-hardening-stages.md) treats the ability to respond to failures as a safety dimension.
+Reading the table top to bottom, a pattern emerges: the viable recovery strategy at each layer is constrained by how much the system knows about the correct state. Scripts can sometimes auto-correct because they operate on structured data with hard oracles. Warning hooks can teach the fix but cannot guarantee the agent applies it. Instructions cannot even guarantee the agent notices the problem. Recovery automation tracks oracle strength. The [reliability account](./reliability-dimensions-identify-different-verification-questions.md) treats the ability to respond to failures as a safety dimension.
 
 ## Oracle strength constrains recovery automation
 

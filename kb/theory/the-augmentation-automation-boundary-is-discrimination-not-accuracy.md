@@ -51,7 +51,7 @@ The practical consequence follows from the asymmetry. Discrimination is stagnant
 
 Relevant Notes:
 
-- [reliability-dimensions-map-to-oracle-hardening-stages](./reliability-dimensions-map-to-oracle-hardening-stages.md) — extends: develops the predictability gap into a criterion for deciding when a human still needs to judge a result
+- [reliability-dimensions-map-to-oracle-hardening-stages](./reliability-dimensions-identify-different-verification-questions.md) — extends: develops the predictability gap into a criterion for deciding when a human still needs to judge a result
 - [oracle-strength-spectrum](./oracle-strength-spectrum.md) — grounds: discrimination is oracle strength applied to self-assessment; the spectrum explains why narrow automation works (hard external oracles) while general automation stalls (no self-assessment oracle)
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — mechanism: the TPR > FPR condition for amplification depends on discrimination, not calibration; stagnant discrimination means a plateau for confidence-based voting
 - [Rabanser et al. reliability study](https://arxiv.org/pdf/2602.16666) — evidenced-by: calibration improves but discrimination does not across 14 models and 18 months; the empirical basis for the stagnation claim

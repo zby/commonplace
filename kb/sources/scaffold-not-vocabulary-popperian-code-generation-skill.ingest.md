@@ -31,7 +31,7 @@ No source quotes have been retained yet.
 
 For reconsidering the learning paradigm, this source is a boundary case: it evaluates supplying a fixed procedure, rather than an agent revising and retaining its own learning machinery. It supplies concrete evidence for [an experiment identifying only its actual contrast](../theory/an-experiment-identifies-only-the-contrast-it-actually-runs.md). Full versus labels-only varies procedure, density, and length together; low-tier labels and placebo controls do not resolve single-sample benefits. The best-of-eight gain therefore cannot establish that Popperian reasoning causes improvement, nor can non-separation refute that broader methodology.
 
-The judge sentinel is a counterpoint to [reliability dimensions as oracle-hardening stages](../theory/reliability-dimensions-map-to-oracle-hardening-stages.md): intra-rater ICC of 0.959 coexists with a 10/20 substance score for an output containing labels but no code or procedure. Repetition establishes consistency without establishing that the instrument measures the intended property. This distinction matters when Commonplace uses a repeatable model judgment as evidence for learning.
+The judge sentinel is a counterpoint to [reliability dimensions as oracle-hardening stages](../theory/reliability-dimensions-identify-different-verification-questions.md): intra-rater ICC of 0.959 coexists with a 10/20 substance score for an output containing labels but no code or procedure. Repetition establishes consistency without establishing that the instrument measures the intended property. This distinction matters when Commonplace uses a repeatable model judgment as evidence for learning.
 
 ## Learning Claims (our opinion)
 

@@ -56,7 +56,7 @@ MAKER introduces "massively decomposed agentic processes" (MDAPs), a framework t
 
 1. **[error-correction-works-above-chance-oracles-with-decorrelated-checks](../theory/error-correction-works-above-chance-oracles-with-decorrelated-checks.md)** — grounds: MAKER is the primary empirical grounding for this note. The note generalizes MAKER's voting to soft oracles with TPR > FPR; the O(s ln s) scaling law is referenced as the cost baseline.
 
-2. **[reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-map-to-oracle-hardening-stages.md)** — exemplifies: MAKER's voting is consistency hardening; red-flagging is predictability hardening. The note identifies MAKER as "architectural oracle hardening."
+2. **[reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-identify-different-verification-questions.md)** — exemplifies: MAKER's voting is consistency hardening; red-flagging is predictability hardening. The note identifies MAKER as "architectural oracle hardening."
 
 **New connections (not yet linked from any note):**
 

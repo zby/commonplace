@@ -25,7 +25,7 @@ How LLM outputs depart from intended requirements, and how to prevent, detect or
 ## Oracle Theory
 
 - [oracle-strength-spectrum](../theory/oracle-strength-spectrum.md) — oracle strength as a gradient from hard (deterministic) to no oracle (vibes); the engineering move is to harden oracles progressively
-- [reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-map-to-oracle-hardening-stages.md) — Rabanser et al.'s four reliability dimensions each target a different oracle question; each can be hardened independently
+- [reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-identify-different-verification-questions.md) — Rabanser et al.'s four reliability dimensions each target a different oracle question; each can be hardened independently
 - [the-augmentation-automation-boundary-is-discrimination-not-accuracy](../theory/the-augmentation-automation-boundary-is-discrimination-not-accuracy.md) — crossing from augmentation to automation requires per-instance discrimination, which is empirically stagnant; external oracle construction is the practical path
 - [knowledge-storage-does-not-imply-contextual-activation](../theory/knowledge-storage-does-not-imply-contextual-activation.md) — relevant knowledge can be present but remain unelicited; activation failure appears when probe retrievability is high but spontaneous emergence is low
 - [elicitation-requires-maintained-question-generation-systems](../theory/elicitation-requires-maintained-question-generation-systems.md) — strategies for closing the activation gap, ordered by expertise required; composes probes into maintained review architectures

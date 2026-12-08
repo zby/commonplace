@@ -23,7 +23,7 @@ Anti-correlation is therefore a separate statistical hypothesis. For a declared 
 
 ## Validated confidence can support triage
 
-When task-specific evaluation establishes adequate calibration and discrimination, confidence can prioritize review or trigger abstention. Aggregate calibration alone does not show that confidence distinguishes which individual outputs are wrong, as [reliability dimensions map to oracle-hardening stages](./reliability-dimensions-map-to-oracle-hardening-stages.md) explains. Any use of confidence as a correctness signal inherits the scope and limits of that validation.
+When task-specific evaluation establishes adequate calibration and discrimination, confidence can prioritize review or trigger abstention. Aggregate calibration alone does not show that confidence distinguishes which individual outputs are wrong, as [reliability dimensions map to oracle-hardening stages](./reliability-dimensions-identify-different-verification-questions.md) explains. Any use of confidence as a correctness signal inherits the scope and limits of that validation.
 
 ## High-assurance acceptance needs another operation
 
