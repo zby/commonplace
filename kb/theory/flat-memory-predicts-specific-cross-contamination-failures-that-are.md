@@ -7,11 +7,11 @@ traits: [title-as-claim]
 
 # Flat memory predicts specific cross-contamination failures that are empirically testable
 
-A single flat memory store is simpler and cheaper to build than a multi-space architecture. But flat memory makes specific predictions: if knowledge, self-knowledge, and operational artifacts share one store, cross-contamination should produce observable failure modes. The [living memory article](https://x.com/molt_cornelius/status/2025408304957018363) (Cornelius, Agentic Note-Taking #19) names three, and they're concrete enough to test.
+A single flat memory store is simpler and cheaper to build than a multi-space architecture. But flat memory makes specific predictions: if knowledge, self-knowledge, and operational artifacts share one store, cross-contamination should produce observable failure modes. The predictions below take their starting point from [Cornelius’s Living Memory essay](../sources/agentic-note-taking-19-living-memory-2025408304957018363.ingest.md).
 
 ## The predicted failure modes
 
-The article lists three categories of cross-contamination when memory is flat:
+Cornelius refers to six failure modes and names three in the passage motivating separate spaces. The descriptions below turn those three into predictions:
 
 1. **Operational debris pollutes search.** Session observations, processing notes, and transient friction reports appear alongside durable knowledge when the agent searches for a concept. Signal-to-noise degrades as operational volume grows.
 
@@ -19,7 +19,7 @@ The article lists three categories of cross-contamination when memory is flat:
 
 3. **Insights trapped in session state.** Genuine discoveries made during processing never graduate to the knowledge graph because there is no explicit boundary between "working memory" and "permanent memory." The insight lives and dies in the session that produced it.
 
-These are concrete enough to observe. We don't need to build a flat-memory alternative — we already run a system with partial separation (`kb/theory/` for knowledge, `kb/tasks/` for operational artifacts, session state in context). The validation is observational: watch for evidence of the failure modes during normal use and record what we find.
+These are concrete enough to observe. A system with partial separation can provide initial observations. Compare what happens in parts of the system that keep durable notes apart from operational artifacts and parts that do not.
 
 ## Observation protocol
 
@@ -44,11 +44,11 @@ Each observation gets a short log entry: date, which failure mode, what happened
 
 ## What counts as evidence
 
-**For the claim (separation helps):** Failure modes are rare or absent in the spaces that are well-separated, but appear where separation is weakest. For example, if `kb/theory/` stays clean but task artifacts leak into knowledge searches, that's evidence the boundary matters.
+**For the claim (separation helps):** Failure modes are rare or absent in the spaces that are well-separated, but appear where separation is weakest. For example, operational artifacts might displace relevant durable notes in unscoped knowledge searches.
 
 **Against the claim (separation is decorative):** Failure modes don't manifest at our current scale, or they manifest equally regardless of separation. If 30 notes in a flat directory are just as navigable as 30 notes in three directories, the overhead isn't justified yet.
 
-**The boring explanation:** If the only benefit is that `grep` scoped to `docs/notes/` doesn't hit operational files, the value is real but trivial — it's file hygiene, not cognitive architecture. The Tulving mapping adds no explanatory power beyond "keep your folders tidy."
+**A simpler explanation:** If limiting search to durable notes accounts for the benefit, directory-level search scoping is enough to explain that result.
 
 The test presupposes a reason to preserve knowledge across calls. The [verifiability gradient](./verifiability-gradient.md) helps explain why retaining checkable artifacts can make later work easier to verify.
 
@@ -62,5 +62,6 @@ The test presupposes a reason to preserve knowledge across calls. The [verifiabi
 
 Relevant Notes:
 
-- [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md) — grounds: promotion can select an artifact for the knowledge-graph path without making its content unambiguous; authority must be assigned separately
+- [Cornelius, Agentic Note-Taking #19: Living Memory](../sources/agentic-note-taking-19-living-memory-2025408304957018363.ingest.md) — abstracted-from: the essay names the failures; this note turns them into predictions to test
+- [Selecting an LLM output fixes a result, not its interpretation](./selecting-an-llm-output-fixes-a-result-not-its-interpretation.md) — contrasts: promotion selects an artifact for reuse without resolving its interpretation or giving it authority
 - [Storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — contrasts: retrieved advice can go unused. To attribute that failure to flat storage, compare layouts on the same tasks rather than inferring the cause from non-use alone.
