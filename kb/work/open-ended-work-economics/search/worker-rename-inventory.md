@@ -142,7 +142,7 @@ here, probably because the row came from a narrower search.
 
 - The mechanism sense in the theory notes above: an isolated frame, with no
   packet or authority claim.
-- RLM's model-written orchestrators "over sub-agents" ([rlm note](../../../theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md)).
+- RLM's model-written orchestrators "over sub-agents" ([rlm note](../../../theory/rlm-can-run-model-written-orchestrators-without-keeping-them-for-reuse.md)).
   The children are spawned by model-authored code, not commissioned by a
   handoff in AGENTS.md's sense.
 - External systems' subagents (for example, oh-my-pi "Subagent result" in

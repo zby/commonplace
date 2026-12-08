@@ -28,7 +28,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-This source is the strongest empirical basis currently found for [RLM's model-authored REPL orchestration](../theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md): it ties symbolic state and programmatic sub-calls to measured length and cross-domain transfer, rather than only explaining the mechanism. It also operationalizes [soft context degradation](../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) as a positive harness objective—shape every individual call to remain locally in-distribution. The evidence strengthens the RLM placement in the KB's [symbolic-work persistence comparison](../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md), while leaving that note's cross-run accumulation question untouched. [Fractal](../agentic-systems/reviews/fractal.md) is the closest code-grounded system instance already covered.
+This source is the strongest empirical basis currently found for [RLM's model-authored REPL orchestration](../theory/rlm-can-run-model-written-orchestrators-without-keeping-them-for-reuse.md): it ties symbolic state and programmatic sub-calls to measured length and cross-domain transfer, rather than only explaining the mechanism. It also operationalizes [soft context degradation](../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) as a positive harness objective—shape every individual call to remain locally in-distribution. The evidence strengthens the RLM placement in the KB's [symbolic-work persistence comparison](../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md), while leaving that note's cross-run accumulation question untouched. [Fractal](../agentic-systems/reviews/fractal.md) is the closest code-grounded system instance already covered.
 
 ## Extractable Value
 
@@ -45,4 +45,4 @@ The authors evaluate their own harness and report benchmark suites selected to s
 
 ## Recommended Next Action
 
-Update [RLM has the model write ephemeral orchestrators over sub-agents](../theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md) with this snapshot as `evidenced-by`, adding a short empirical-evidence paragraph that distinguishes demonstrated length/domain transfer from the still-open durable-accumulation question.
+Update [RLM has the model write ephemeral orchestrators over sub-agents](../theory/rlm-can-run-model-written-orchestrators-without-keeping-them-for-reuse.md) with this snapshot as `evidenced-by`, adding a short empirical-evidence paragraph that distinguishes demonstrated length/domain transfer from the still-open durable-accumulation question.

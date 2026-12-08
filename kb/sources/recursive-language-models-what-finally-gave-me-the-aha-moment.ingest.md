@@ -50,7 +50,7 @@ The thread walks through a progressively more capable set of agent architectures
 The /connect discovery found 7 connections to KB notes and 1 to another source. The source is remarkably well-connected — it provides primary evidence for several core KB notes about agent architecture.
 
 **Strongest connections:**
-- **[rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents](../theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md)** (grounds): This source is the detailed walkthrough that the note formalizes. The REPL mechanism, symbolic variable return, and scaffold truncation described here are exactly what the note abstracts into "the model writes the orchestrator rather than being it." Critically, the note does not currently cite this source.
+- **[rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents](../theory/rlm-can-run-model-written-orchestrators-without-keeping-them-for-reuse.md)** (grounds): This source is the detailed walkthrough that the note formalizes. The REPL mechanism, symbolic variable return, and scaffold truncation described here are exactly what the note abstracts into "the model writes the orchestrator rather than being it." Critically, the note does not currently cite this source.
 - **[ephemeral-computation-prevents-accumulation](../theory/rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md)** (exemplifies): The source demonstrates ephemerality in action — code is generated, executed in the REPL, and discarded. The note already uses RLM as its lead example.
 - **[llm-context-is-composed-without-scoping](../theory/llm-context-is-composed-without-scoping.md)** (exemplifies): Subagent results as REPL variables demonstrate lexically scoped frames in practice — the parent never sees the subagent's internal reasoning.
 - **[bounded-context-orchestration-model](../theory/bounded-context-orchestration-model.md)** (exemplifies): The REPL namespace maps to state K, `recursive_llm()` to bounded calls, and LLM-written code to the `select` function.
@@ -91,7 +91,7 @@ The /connect discovery found 7 connections to KB notes and 1 to another source. 
 
 ## Recommended Next Action
 
-Update [rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md](../theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md): add this source as a citation under Relevant Notes — it is primary evidence for the note's claims and currently uncited. The citation should note that it grounds the note's analysis with a concrete walkthrough of the REPL mechanism, symbolic variable return, and scaffold-level truncation.
+Update [rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md](../theory/rlm-can-run-model-written-orchestrators-without-keeping-them-for-reuse.md): add this source as a citation under Relevant Notes — it is primary evidence for the note's claims and currently uncited. The citation should note that it grounds the note's analysis with a concrete walkthrough of the REPL mechanism, symbolic variable return, and scaffold-level truncation.
 
 ---
 

@@ -43,7 +43,7 @@ The `/connect` discovery identified 9 genuine connections, mapping deeply into t
 
 **Exemplification connections**:
 - [bounded-context-orchestration-model](../theory/bounded-context-orchestration-model.md) — hierarchical MAS is a concrete instantiation of the select/call loop; the paper adds error bounds rather than just architecture description.
-- [rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents](../theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md) — RLM is explicitly named as a practical instantiation (functional recursion); the paper maps it against the three mechanisms: strong on topology and scope isolation, weak on verification.
+- [rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents](../theory/rlm-can-run-model-written-orchestrators-without-keeping-them-for-reuse.md) — RLM is explicitly named as a practical instantiation (functional recursion); the paper maps it against the three mechanisms: strong on topology and scope isolation, weak on verification.
 
 **Key synthesis opportunity**: The KB has topology/decomposition, scope isolation, and verification spread across separate notes. No note yet names the causal chain between them as a unified principle. This is the source's primary contribution to the KB.
 
