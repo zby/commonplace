@@ -1,5 +1,5 @@
 ---
-description: "Conjecture: discovery-verification asymmetry means discriminating, boundary-exposing examples can retain value across model upgrades even as stronger models absorb familiar abstract principles."
+description: "Conjectured statistical tendency: across model upgrades, hard-to-discover, cheap-to-verify discriminating examples retain a larger share of their marginal lift than standalone restatements of familiar abstract principles."
 type: types/note.md
 traits: [title-as-claim, has-comparison]
 tags: [learning-theory, document-system, curation]
@@ -7,9 +7,11 @@ tags: [learning-theory, document-system, curation]
 
 # Discriminating examples may outlast principles across upgrades
 
-*Conjecture expanding the preserved-search-work thread in [model upgrades obsolete notes by function rather than uniformly](./model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md).*
+*Conjectured statistical tendency, expanding the preserved-search-work thread in [model upgrades obsolete notes by function rather than uniformly](./model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md).*
 
-Across model upgrades, well-chosen concrete examples may retain their value better than standalone abstract principles. Stronger models can often reproduce and apply familiar principles unaided, eroding the marginal value of prose restating those principles. By contrast, a discriminating example can preserve substantial search work that an upgrade does not automatically nullify.
+Across successive model upgrades on matched tasks, high-asymmetry discriminating examples usually retain a larger share of their initial marginal lift than standalone restatements of familiar abstract principles. Stronger models increasingly supply and apply familiar principles unaided, eroding the marginal value of prose restating those principles. By contrast, a discriminating example preserves substantial search work that an upgrade does not automatically nullify.
+
+**Refuting comparison (statistical mode):** Tested across a matched cohort of boundary pairs — each pairing a familiar abstract principle with a hard-to-discover, cheap-to-verify discriminating example for the same boundary — on fresh tasks across at least one capability upgrade with contamination controlled (`no note`, `principle alone`, `example alone`, `both`), this tendency is refuted if standalone principle notes retain equal or greater relative marginal lift than their paired discriminating examples on at least half (≥ 50%) of tested boundaries, or if withholding the discriminating example causes no greater drop in boundary-handling accuracy than withholding the standalone principle at matched token budget.
 
 ## Discovery–verification asymmetry resists model upgrades
 
@@ -47,7 +49,7 @@ If this conjecture holds, it shifts both how notes are valued and how important 
 
 ## Scope
 
-- This claim is a conjecture, not an established cross-generation trend. Its survival advantage depends on the discovery–verification gap remaining wide enough under stronger models that retaining a case beats rediscovering it in-session.
+- This claim is a **conjectured statistical tendency**, not a universal law or an established cross-generation trend. Individual familiar principles may outlast individual examples; the claim predicts prevalence across matched boundaries under the refuting comparison stated above, and depends on the discovery–verification gap remaining wide enough under stronger models that retaining a case beats rediscovering it in-session.
 - The conjecture does not argue for example-only notes. The strongest durable unit is often a concise named claim paired with a checkable discriminating example.
 - Guiding examples and held-out test cases play different roles. An example embedded in a note or prompt orients the reader, which spends it as an independent detection test; regression checking across upgrades needs non-leaking held-out fixtures ([calibrating semantic gates against labelled fixtures](../reference/proposals/calibrating-semantic-gates-against-labelled-fixtures.md)).
 - A concrete example that fails to state its scope or assumptions can mislead just as easily as an over-general principle.
@@ -66,11 +68,11 @@ Relevant Notes:
 - [Model upgrades obsolete notes by function rather than uniformly](./model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) — extends: expands the preserved-search-work thread of what survives across model upgrades
 - [Retaining episode evidence keeps a distilled rule open to re-examination](./retaining-episode-evidence-keeps-a-distilled-rule-open-to.md) — grounds: explains why retained cases survive revision of the abstracted rule and supports rule-versus-case ablation comparisons
 - [Generality bought to avoid counterexamples is paid for in precision](./generality-bought-to-avoid-counterexamples-is-paid-for-in.md) — grounds: argues for stating the general form once and letting scope lines and worked instances carry the range
-- [A linked note's durable payload is what its consumption path cannot reliably supply](./linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) — extends: supplies the behavioral ablation test for measuring durable payload across consumer generations
+- [A linked note's durable payload is what its consumption path cannot reliably supply](./linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) — enables: supplies the behavioral ablation test for measuring durable payload across consumer generations
 - [Warranted reader update is the objective of substantive writing](./warranted-reader-update-is-the-objective-of-substantive-writing.md) — grounds: defines note value relative to what the intended reader already supplies
-- [A checked outcome licenses retaining an episode, not abstracting its explanation](./checked-outcome-licenses-episode-retention-not-abstraction.md) — contrasts: shows why an opaque episode without faithful process premises fails cheap verification
-- [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — contrasts: explains the transfer and premise-variation work that abstract claims supply and bare examples cannot replace
-- [ADR 091: Refutation needs a checkable counterexample, and corroboration needs a test](../reference/adr/091-refutation-needs-a-checkable-counterexample-corroboration-a-test.md) — evidenced-by: treats a specified counterexample as reproducible because any reader can re-derive the conflict
+- [A checked outcome licenses retaining an episode, not abstracting its explanation](./checked-outcome-licenses-episode-retention-not-abstraction.md) — grounds: shows why an opaque episode without faithful process premises fails cheap verification
+- [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: explains the transfer and premise-variation work that abstract claims supply and bare examples cannot replace
+- [ADR 091: Refutation needs a checkable counterexample, and corroboration needs a test](../reference/adr/091-refutation-needs-a-checkable-counterexample-corroboration-a-test.md) — see-also: applies the same cheap-verification property by treating a specified counterexample as reproducible because any reader can re-derive the conflict
 - [Detail overhang](../instructions/compression-bundle/detail-overhang.md) — see-also: compression gate separating load-bearing boundary examples from illustrative over-elaboration
 - [Information value is observer-relative](./information-value-is-observer-relative.md) — grounds: note value depends on what the consuming model already supplies from priors and compute, explaining why stronger models absorb familiar principles while still gaining from high-asymmetry examples
 - [Choosing what to learn requires both validity and learning-value gates](./choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md) — grounds: separates trustworthiness from model-relative learning value, supplying the gate that ranking by preserved search cost and rejecting stock illustrations operationalize
