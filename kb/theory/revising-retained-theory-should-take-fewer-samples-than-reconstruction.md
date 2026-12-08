@@ -1,5 +1,5 @@
 ---
-description: "Conjecture: retained theories may reduce target observations under structured shifts; a useful theory's reuse benefit is separate from selecting it by estimated explanatory-reach"
+description: "Statistical conjecture: revising a retained addressable theory beats reconstructing it from input-outcome records under structured shifts; reuse is separate from reach-based vs. fit or prequential-code selection"
 type: types/note.md
 traits: [title-as-claim, has-external-sources, has-comparison]
 tags: [learning-theory, discovery, self-improving-systems, theory-builder]
@@ -40,12 +40,15 @@ The conjectured pathway is:
 
 > **observations → theory search → assessment of explanatory-reach → retained addressable theory → reuse or revision**
 
-It contains two separable hypotheses:
+It contains two separable statistical hypotheses:
 
-- **Reuse and revision:** retaining a useful theory and revising it in response
-  to criticism may reduce target observations under structured shifts.
-- **Selection:** among candidates with comparable source fit, preferring
-  estimated explanatory-reach may select theories that transfer better.
+- **Reuse and revision:** across structured shifts, retaining and revising a
+  source-derived theory should, on average, require fewer target observations
+  than reconstructing it from input and outcome records.
+- **Selection:** among candidates with comparable final source fit, preferring
+  estimated explanatory-reach should, on average, select theories with better
+  held-out transfer than selecting by final source fit or source prequential
+  code length.
 
 The selector estimates [explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md)
 by asking which consequences should survive a change in premises.
@@ -57,7 +60,7 @@ tests the roles of criticism, addressability and persistence.
 
 A theory has [explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md) when it captures structure that supports correct conclusions beyond the observations that produced it. That structure may be a causal mechanism, invariant, modular decomposition, compositional rule, or reusable program.
 
-A **structured shift** changes a parameter, dependency or applicability condition of the task while preserving a specified causal or compositional relation. Specify both from the task design before observing either learner. A shift qualifies even if both learners miss the surviving relation. The learner may then need to identify only which premise, parameter, component, or applicability condition changed, rather than infer each target behavior independently. One theory-level revision can change many downstream predictions at once.
+A **structured shift** changes a parameter, dependency or applicability condition of the task while preserving a specified causal or compositional relation. Both must be specified from the task design before observing either learner. A shift qualifies even if both learners miss the surviving relation. The learner may then need to identify only which premise, parameter, component, or applicability condition changed, rather than infer each target behavior independently. One theory-level revision can change many downstream predictions at once.
 
 Consider a release exporter whose retained theory says that edits need a
 manifest check when the exporter reads the file, and that its configured input
@@ -78,7 +81,7 @@ using the same learner. Elmoznino and colleagues identify this sum with
 cumulative next-token log loss. They argue that training to minimize it
 across tasks favors simple rules that predict well from few examples. That
 simplicity incentive is their interpretation. The coding identity holds
-even for a learner that exploits a shortcut. As the authors put it, prequential code length "conditions on the choice of a learner T" ([Elmoznino et al.](../sources/in-context-learning-and-occams-razor.ingest.md), verbatim). A shared pretrained model can already encode much of the task structure.
+even for a learner that exploits a shortcut. As the authors put it, prequential code length "conditions on the choice of a learner" ([Elmoznino et al.](../sources/in-context-learning-and-occams-razor.ingest.md), verbatim). A shared pretrained model can already encode much of the task structure.
 
 In the exporter example, one failed check can expose the mistaken premise
 about the input list. If the learner repairs that premise, every later
@@ -88,7 +91,8 @@ only insofar as the revised predictions give the observed outcomes higher
 probability overall than reconstruction would. A learner that reconstructs
 the same rule before the first target prediction could match every prediction
 while spending more computation. The target code length is conditional on
-what each learner already has. Charge for obtaining that knowledge separately on both sides, as when [comparing description lengths across vocabularies](./comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md).
+what each learner already has. The cost of obtaining that knowledge therefore
+needs separate accounting on both sides, as when [comparing description lengths across vocabularies](./comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md).
 
 This is also the central risk. A broad but wrong theory produces broader negative transfer than a local association does, because it is wrong just as widely as it would have been useful — and [stating where a lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) is a judgment, not something the evidence hands over.
 
@@ -109,7 +113,9 @@ benchmarks measure adjacent behaviors.
 [DiscoverPhysics](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md) places agents in simulated worlds whose laws deliberately differ from our universe's physics, has them propose experiments and observe trajectory data, and collects both a natural-language explanation and a Python implementation of the discovered law. Its abstract-level capture reports that "Strong predictive accuracy doesn't guarantee quality conceptual explanations" ([DiscoverPhysics, Findings](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md), verbatim). The capture does not reveal how explanation quality was scored or quantify the dissociation.
 
 FalsifyBench deliberately drew its opening WordNet examples from a category
-nested inside the hidden rule. As a result, "players typically began with a hypothesis that was more specific than the true rule" ([FalsifyBench](../sources/falsifybench-rule-discovery-games-full-text.ingest.md), verbatim). Testing outside that hypothesis could expose its missing cases. Across models, reliance on positive tests correlated negatively with success (Spearman ρ = −0.779). When a hypothesis is too broad, a positive test can instead expose an exception. Each model served as its own stateless oracle in a separate call. The comparison observes strategies within games. It neither assigns the strategy experimentally nor tests retention across games.
+nested inside the hidden rule. As a result, "players typically began with a hypothesis that was more specific than the true rule" ([FalsifyBench](../sources/falsifybench-rule-discovery-games-full-text.ingest.md), verbatim). Testing outside that hypothesis could expose its missing cases. Across models, reliance on positive tests correlated negatively with success (Spearman ρ = −0.779). When a hypothesis is too broad, a positive test can instead expose an exception. Each model served as its own stateless oracle in a separate call, and the comparison observes strategies within games without assigning them experimentally.
+
+Neither benchmark tests retaining and revising a theory across a controlled shift: DiscoverPhysics separates two submitted outputs inside one benchmark, and FalsifyBench measures within-game probe strategies without cross-game persistence.
 
 ## Addressable parts supply an update interface
 
@@ -154,7 +160,7 @@ Generic "off-distribution" predicts nothing, since some shifts destroy every reg
 
 Generalization under shift is hard and assumption-dependent for every method. Under the benchmarks and model-selection procedures studied in [DomainBed](../sources/in-search-of-lost-domain-generalization.ingest.md), the evaluated domain-generalization methods did not consistently beat carefully implemented empirical risk minimization. [Rosenfeld, Ravikumar, and Risteski](../sources/rosenfeld-risks-of-invariant-risk-minimization.ingest.md) bound invariant risk minimization specifically: in their linear Gaussian setting it needs more environments than the environmental-feature dimension, and with nonlinear featurizers the objective *permits* a predictor that is near-identical to the invariant one on the training distribution and reverts to ERM on most sufficiently shifted test points, with an exponentially small penalty. That second result is a formal existence construction. The paper also reports confirming synthetic fits from its own model, but not how often practical optimization reaches the constructed failure outside that setting. This keeps the result compatible with invariance-as-hypothesis-test rather than contradicting it.
 
-The [Mastermind experiments](../sources/in-context-learning-and-occams-razor.ingest.md) also bound transfer from prequential training. On Mastermind, gradient descent overtook the in-context learner with enough examples. On a novel variant, the tested GPT-4 incurred greater cumulative loss than a predictor using observed label frequencies. A different failure is possible when a shift makes every candidate inadequate. Grünwald observes that under misspecification, "both MDL and Bayesian inference may sometimes do a bad job in finding the ‘best’ approximation within this class of not-so-good hypotheses" ([Grünwald](../sources/grunwald-mdl-tutorial.ingest.md), verbatim). Include trials where every source candidate needs revision.
+The [Mastermind experiments](../sources/in-context-learning-and-occams-razor.ingest.md) also bound transfer from prequential training. On Mastermind, gradient descent overtook the in-context learner with enough examples. On a novel variant, the tested GPT-4 incurred greater cumulative loss than a predictor using observed label frequencies. A different failure is possible when a shift makes every candidate inadequate. Grünwald observes that under misspecification, "both MDL and Bayesian inference may sometimes do a bad job in finding the ‘best’ approximation within this class of not-so-good hypotheses" ([Grünwald](../sources/grunwald-mdl-tutorial.ingest.md), verbatim). This motivates trials where every source candidate needs revision.
 
 The [Bitter Lesson comparison](./bitter-lesson-selects-against-unearned-reach-not-against-structure.md)
 does not guarantee that assessed structure survives scaling. Searching theory
@@ -169,12 +175,24 @@ Nothing here establishes its permanent advantage.
 
 The sample-efficiency hypothesis concerns new target observations only. Distinct from it is whether the advantage survives full accounting: theory discovery, [codification](./definitions/codification.md), retrieval, applicability checking, validation, application, maintenance, and correction on one side; pretraining, adaptation data, optimization, and evaluation on the other. Folding every entry into "sample efficiency" conflates the two.
 
-Count the historical evidence available to both learners. Report discovery,
-validation and optimization costs separately from the cost of using the result.
-Even a correct rule incurs a cost whenever the system checks whether it applies.
-Minton describes the admission decision: "PRODIGY compares the cost of matching the rule against the savings that the rule would have produced had it been in the system" ([Minton](../sources/minton-utility-of-ebl-aaai88.ingest.md), verbatim). A rule's average saving when applicable must be weighted by how often it applies. Measure the cost of consulting unsuccessful matches as well as successful uses. Record failures to retrieve a relevant theory as well. If a check depends on interpreting prose, its result warrants automation only within the [domain that the check can assess](./warranted-autonomy-is-bounded-by-oracle-domain.md).
+Fair accounting counts the historical evidence available to both learners and
+separates discovery, validation, and optimization costs from the operating
+cost of using the result. Even a correct rule incurs a cost whenever the
+system checks whether it applies. Minton describes the admission decision:
+"PRODIGY compares the cost of matching the rule against the savings that the rule would have produced had it been in the system" ([Minton](../sources/minton-utility-of-ebl-aaai88.ingest.md), verbatim).
+A rule's average saving when applicable must be weighted by how often it
+applies, so unsuccessful match checks and failed retrievals belong on the
+same ledger as successful uses. If a check depends on interpreting prose,
+its result warrants automation only within the
+[domain that the check can assess](./warranted-autonomy-is-bounded-by-oracle-domain.md).
 
-When per-step computation or context is scarce and nearby tasks share demands, a third strategy is tracking. It keeps what matters now and discards it when demand changes. The authors describe the strategy as "Learning things when they are needed and discarding them when they are not" ([Big World Hypothesis](../sources/big-world-hypothesis.ingest.md), verbatim). Compare tracking with persistent reuse under the same resource limit. Record target observations and operating cost separately so that cheaper forgetting remains visible.
+When per-step computation or context is scarce and nearby tasks share
+demands, a third strategy is tracking: keeping what matters now and
+discarding it when demand changes, or
+"Learning things when they are needed and discarding them when they are not" ([Big World Hypothesis](../sources/big-world-hypothesis.ingest.md), verbatim).
+Under a tight resource limit, cheaper forgetting can beat persistent reuse
+even if persistent reuse needs fewer target observations, so target
+observations and operating cost must be tracked separately.
 
 ## What would test the conjecture
 
@@ -233,11 +251,14 @@ Apply controlled shifts of distinct kinds: surface change preserving the mechani
 - **Reuse and revision:** estimate the average saving against reconstruction from input and outcome records. Report the comparison with reconstruction from retained criticisms separately. Where a scope condition changes, permitting revision should improve adaptation relative to freezing that same theory. Incorrect or invalidated theories test the risk of negative transfer; they need not defeat every repair procedure.
 - **Selection:** reach-based selection should choose theories with better held-out transfer, or less harmful overgeneralization, than selection by final source fit. An advantage over selection by source prequential code length would also show a gain beyond early predictive success.
 
-Before testing, specify the family weights, recovery criterion, target observation budget and treatment of runs that never recover. Compare paired outcomes within families and average across families using those weights. A reproducible zero or reversed mean saving counts against reuse in that population. Test selection on a prespecified held-out transfer score with the same weighting. A reproducible zero or reversed gain over final-fit selection counts against the selection conjecture there.
+Before testing, specify the family weights, recovery criterion, target observation budget, and treatment of runs that never recover, retaining trials where a surviving relation was absent from the source theory, where a false premise spreads error to many cases, or where the shift invalidates the theory completely. Separate recovery after the shift from initial harm and collateral damage to unaffected cases, and assess predictive capacity directly rather than requiring a text edit. Compare paired outcomes within families and average across families using those weights. A reproducible zero or reversed mean saving counts against reuse in that population. Test selection on a prespecified held-out transfer score with the same weighting. A reproducible zero or reversed gain over final-fit selection counts against the selection conjecture there; a reproducible zero or reversed gain over source prequential code length counts against the stronger claim that explicit mechanism judgment adds transfer value beyond early predictive success.
 
 ## Scope
 
-Retain trials where a surviving relation was absent from the source theory or a false premise spreads error to many cases. Also test complete invalidation as a boundary case. Separate recovery after the shift from initial harm and damage to unaffected cases. A theory can guide later action without a text edit. Assess the change in predictive capacity directly.
+- The reuse conjecture applies to structured shifts that preserve a specified causal or compositional relation; under complete invalidation or unstructured shifts, a retained broad theory can worsen recovery and cost more to repair than starting over.
+- Neither explicit representation nor local editability establishes explanatory-reach, and a surviving theory can alter reliance and predictive capacity without any text edit.
+- Fewer target observations is a separate claim from lower total cost and from outperforming tracking under tight per-step compute or context limits.
+- None of the cited external studies directly tests retaining and revising a source-derived theory across a controlled structured shift; they bound parts of the comparison rather than corroborating either conjecture.
 
 ## Open Questions
 
@@ -265,19 +286,19 @@ Relevant Notes:
 - [Causal and proof obligations are two formal routes to assessing explanatory-reach](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — extends: develops the formal routes and their dependence on a supplied language
 - [World models assess explanatory-reach through action-conditioned prediction](./world-models-assess-explanatory-reach-through-action-conditioned.md) — contrasts: a distributed-parametric route to the same assessment
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — mechanism: why validation warrants conclusions only within the domain its checks cover
-- [DiscoverPhysics](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md) — evidenced-by: prediction accuracy alone cannot stand in for the quality of the explanation being selected
-- [FalsifyBench](../sources/falsifybench-rule-discovery-games-full-text.ingest.md) — evidenced-by: the direction of informative tests depends on how the source hypothesis is wrong
+- [DiscoverPhysics](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md) — evidenced-by: bounds the selection claim — prediction accuracy alone cannot stand in for the quality of the explanation being selected
+- [FalsifyBench](../sources/falsifybench-rule-discovery-games-full-text.ingest.md) — evidenced-by: qualifies negative-testing claims — the direction of informative tests depends on how the source hypothesis is wrong, without testing cross-game retention
 - [ROME](../sources/rome-locating-and-editing-factual-associations-in-gpt.ingest.md) — evidenced-by: editing one factual association bounds the contrast with parametric updates to cases requiring an editable scope condition
-- [Concept bottleneck models](../sources/concept-bottleneck-models-paper-v3.ingest.md) — evidenced-by: per-inference concept correction separates access to an editable part from persistent revision
-- [DreamCoder](../sources/dreamcoder-wake-sleep-full-paper.ingest.md) — evidenced-by: library scoring supplies a formal reuse comparison whose within-domain tests leave premise-breaking shifts open
-- [Towards causal representation learning](../sources/towards-causal-representation-learning.ingest.md) — evidenced-by: reusable causal modules narrow which shifts could reward retaining a mechanism
-- [Invariant prediction](../sources/causal-inference-using-invariant-prediction.ingest.md) — evidenced-by: stability across observed interventions constrains which source predictors merit a transfer test
-- [DomainBed](../sources/in-search-of-lost-domain-generalization.ingest.md) — evidenced-by: tuned empirical risk minimization supplies a competitive comparator for gains attributed to a special transfer method
-- [Risks of invariant risk minimization](../sources/rosenfeld-risks-of-invariant-risk-minimization.ingest.md) — evidenced-by: an invariance objective can admit predictors that diverge after a shift despite similar source penalties
+- [Concept bottleneck models](../sources/concept-bottleneck-models-paper-v3.ingest.md) — evidenced-by: bounds the addressability contrast — per-inference concept correction separates access to an editable part from persistent revision
+- [DreamCoder](../sources/dreamcoder-wake-sleep-full-paper.ingest.md) — evidenced-by: bounds formal reuse — library scoring supplies a formal reuse comparison whose within-domain tests leave premise-breaking shifts open
+- [Towards causal representation learning](../sources/towards-causal-representation-learning.ingest.md) — evidenced-by: bounds the shift premise — reusable causal modules narrow which shifts could reward retaining a mechanism
+- [Invariant prediction](../sources/causal-inference-using-invariant-prediction.ingest.md) — evidenced-by: bounds source-side invariance — stability across observed interventions constrains which source predictors merit a transfer test
+- [DomainBed](../sources/in-search-of-lost-domain-generalization.ingest.md) — evidenced-by: bounds transfer claims — tuned empirical risk minimization supplies a competitive comparator for gains attributed to a special transfer method
+- [Risks of invariant risk minimization](../sources/rosenfeld-risks-of-invariant-risk-minimization.ingest.md) — evidenced-by: bounds formal invariance — an invariance objective can admit predictors that diverge after a shift despite similar source penalties
 - [Elmoznino et al.](../sources/in-context-learning-and-occams-razor.ingest.md) — evidenced-by: conditional predictive cost bounds what early success establishes about simplicity or reach
 - [Grünwald](../sources/grunwald-mdl-tutorial.ingest.md) — evidenced-by: misspecification limits claims for the shortest-code selector when the target requires a new candidate
-- [Minton](../sources/minton-utility-of-ebl-aaai88.ingest.md) — evidenced-by: recurring matching costs can reverse the operating advantage of keeping a correct rule
-- [Big World Hypothesis](../sources/big-world-hypothesis.ingest.md) — evidenced-by: tracking supplies a resource-limited alternative when demand is temporally coherent
-- [Waiting for Gödel](../sources/waiting-for-godel-self-improving-agents.ingest.md) — evidenced-by: unequal directions to available evidence can inflate an apparent retention advantage
-- [Hatchery](../sources/the-bitter-lesson-for-agent-memory.ingest.md) — evidenced-by: the model-specific wiki increment makes searchable reconstruction a necessary comparator
-- [AGL-SKILL](../sources/agl-skill-coding-harnesses-as-agentic-optimizers.ingest.md) — evidenced-by: a shared answer format can preserve a shortcut on held-out examples
+- [Minton](../sources/minton-utility-of-ebl-aaai88.ingest.md) — evidenced-by: qualifies operating-cost claims — recurring matching costs can reverse the operating advantage of keeping a correct rule
+- [Big World Hypothesis](../sources/big-world-hypothesis.ingest.md) — evidenced-by: bounds persistent reuse — tracking supplies a resource-limited alternative when demand is temporally coherent
+- [Waiting for Gödel](../sources/waiting-for-godel-self-improving-agents.ingest.md) — evidenced-by: qualifies baseline design — unequal directions to available evidence can inflate an apparent retention advantage
+- [Hatchery](../sources/the-bitter-lesson-for-agent-memory.ingest.md) — evidenced-by: qualifies the reconstruction baseline — the model-specific wiki increment makes searchable reconstruction across model tiers a necessary comparator
+- [AGL-SKILL](../sources/agl-skill-coding-harnesses-as-agentic-optimizers.ingest.md) — evidenced-by: qualifies shift design — a shared answer format can preserve a shortcut on held-out examples
