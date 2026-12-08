@@ -63,7 +63,7 @@ The prediction, stated as a tendency: among superseded components, the ones repl
 Relevant Notes:
 
 - [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: the adaptive-fit/reach distinction this note applies to scaling
-- [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: judging whether claimed generality holds beyond local fit earns a reach claim, and its absence is what scale punishes
+- [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: what a test must examine for a reach claim to count as earned rather than asserted
 - [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — grounds: why exact operators are not a second category, and which link above them is exposed
 - [The bitter lesson selects production methods, not representational forms](./the-bitter-lesson-selects-production-methods-not-representational.md) — extends: the form axis this criterion is indifferent to; that note carries the empirical burden this one does not discharge
 - [Codification and relaxing navigate the bitter lesson boundary](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: supplies the mechanism behind the decision procedure, without restoring the foresight that note denies

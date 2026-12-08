@@ -29,7 +29,7 @@ Relevant Notes:
 
 - [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: the representational-form dispatch to which this note supplies the distributed-parametric route
 - [Representational form](./definitions/representational-form.md) — grounds: the natural-language/symbolic/distributed-parametric split that decides which assessment route is available
-- [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — contrasts: symbolic route through explicit causal/proof obligations rather than learned latent prediction
+- [Causal and proof obligations are two formal routes to assessing explanatory-reach](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — contrasts: symbolic route through explicit causal/proof obligations rather than learned latent prediction
 - [Addressable theory](./definitions/addressable-theory.md) — contrasts: the model-based case whose object has parts available for separate inspection and revision; a non-addressable world model has none
 - [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — extends: stakes the measurable payoff of reusable structure surviving a shift
 - [Meta V-JEPA world-model framing](../sources/meta-v-jepa-world-model.ingest.md) — evidenced-by: LeCun/JEPA framing of latent predictive world models while planning remains future work
