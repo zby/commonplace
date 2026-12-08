@@ -7,7 +7,7 @@ status: superseded
 
 # 006-two-tree-installation-layout
 
-**Status:** superseded by [ADR-014](./014-scripts-as-python-package-one-tree-model.md)
+**Status:** superseded by [ADR-014](../014-scripts-as-python-package-one-tree-model.md)
 **Date:** 2026-03-23
 
 ## Context
@@ -61,4 +61,4 @@ This ADR is retained as superseded design history, not current setup guidance.
 
 Relevant Notes:
 
-- [014-scripts-as-python-package-one-tree-model](./014-scripts-as-python-package-one-tree-model.md) — the accepted decision that superseded this layout
+- [014-scripts-as-python-package-one-tree-model](../014-scripts-as-python-package-one-tree-model.md) — the accepted decision that superseded this layout

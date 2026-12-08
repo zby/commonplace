@@ -64,4 +64,4 @@ Commonplace still owns local logic for:
 
 Relevant Notes:
 
-- [ADR-012: types for structure, traits for review](./012-types-for-structure-traits-for-review.md) — refined: keeps the structural role of types, but changes how type definitions are authored
+- [ADR-012: types for structure, traits for review](./superseded/012-types-for-structure-traits-for-review.md) — refined: keeps the structural role of types, but changes how type definitions are authored

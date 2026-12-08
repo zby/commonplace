@@ -7,7 +7,7 @@ status: superseded
 
 # 052-General freshness store, review-first migration
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): the general freshness store, its review adapter and its commands are deleted; review freshness is a hash comparison over result files, and no freshness exists for non-review targets.  
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): the general freshness store, its review adapter and its commands are deleted; review freshness is a hash comparison over result files, and no freshness exists for non-review targets.  
 **Date:** 2026-07-13  
 **Supersedes in part:** [ADR 032](./032-review-freshness-uses-db-snapshots-not-git.md), [ADR 051](./051-full-pass-packets-own-guarded-captures-and-resolutions.md)
 
@@ -52,6 +52,6 @@ Harder:
 
 ## See also
 
-- [Review system architecture](../review-architecture.md)
+- [Review system architecture](../../review-architecture.md)
 - [ADR 065: Publish only supported freshness transitions](./065-publish-only-supported-freshness-transitions.md)
-- [Proposal: collection-as-artifact freshness](../proposals/collection-as-artifact-freshness.md)
+- [Proposal: collection-as-artifact freshness](../../proposals/collection-as-artifact-freshness.md)

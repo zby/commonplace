@@ -6,13 +6,13 @@ tags: [kb-maintenance, observability, review-system]
 
 # Collection-as-artifact freshness
 
-Epistack maintenance must detect when a source collection gains, loses, or changes a member without a pre-existing per-file dependency edge. Until November 2026, v1 freshness registered only `file-text` inputs on `review-pair` targets in `commonplace-store.sqlite` ([ADR 052](../adr/052-general-freshness-store-review-first-migration.md)); its successor tracks only (note, criterion) review pairs. Per-file registration cannot see new members until something explicitly accepts them.
+Epistack maintenance must detect when a source collection gains, loses, or changes a member without a pre-existing per-file dependency edge. Until November 2026, v1 freshness registered only `file-text` inputs on `review-pair` targets in `commonplace-store.sqlite` ([ADR 052](../adr/superseded/052-general-freshness-store-review-first-migration.md)); its successor tracks only (note, criterion) review pairs. Per-file registration cannot see new members until something explicitly accepts them.
 
 ## Current state (as of 2026-08-19)
 
 - (2026-11-10) [ADR 127](../adr/127-review-runs-as-workflows-over-result-files.md) deleted the store, its freshness tables and the `commonplace-freshness-{status,ack,retire}` commands, and dropped the generic freshness store for non-review targets without replacement. Review freshness is now one result file per (note, criterion) pair that records both inputs' hashes. The planned approach below has no substrate to register on; the remaining bullets describe the state before that decision.
 - General freshness substrate is shipped: `artifact_snapshots`, `freshness_baselines`, `freshness_inputs`, and `commonplace-freshness-{status,ack,retire}` over registered targets.
-- v1 admits `file-text` only and `review-pair` targets only. Generic initial acceptance is deliberately absent because review finalization owns registration of the only supported target kind ([ADR 065](../adr/065-publish-only-supported-freshness-transitions.md)).
+- v1 admits `file-text` only and `review-pair` targets only. Generic initial acceptance is deliberately absent because review finalization owns registration of the only supported target kind ([ADR 065](../adr/superseded/065-publish-only-supported-freshness-transitions.md)).
 - Review parity (selector discovery, capture finalization, observation ack, pruning) is an adapter over the generic tables.
 - Epistack casebook maintenance still relies on per-file `file-text` edges plus semantic workflows; no `collection-text` encoder or `collection-maintenance` targets are registered.
 - Workshop exploration lives at `kb/work/artifact-freshness-and-referential-checks/future-work-collection-freshness.md`.
@@ -84,7 +84,7 @@ Set-level dependencies are uncommon. When they matter enough to automate, invest
 - **Encoding cost.** `collection-text` needs golden tests and a documented exclusion policy before registration is trustworthy.
 - **Blast radius.** Collection snapshots stale whole casebooks; operators need diffs and ack surfaces that scale to multi-input targets.
 - **Supersession risk.** A standing document-set spec with member→source lineage gives finer refresh targets than whole-collection hashing; `collection-maintenance` targets may become redundant once that lands.
-- **v1 deferral was deliberate.** Review migration and global status over file paths had to land first ([ADR 052](../adr/052-general-freshness-store-review-first-migration.md)).
+- **v1 deferral was deliberate.** Review migration and global status over file paths had to land first ([ADR 052](../adr/superseded/052-general-freshness-store-review-first-migration.md)).
 
 ## Free choices
 

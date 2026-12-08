@@ -7,12 +7,12 @@ status: superseded
 
 # 062-Drafts may circulate at the root behind a draft banner
 
-**Status:** superseded by [ADR 063](./063-all-article-drafts-circulate-behind-a-banner.md)
+**Status:** superseded by [ADR 063](../063-all-article-drafts-circulate-behind-a-banner.md)
 **Date:** 2026-08-04
 
 ## Context
 
-[ADR 057](./057-articles-use-an-editorial-profile-and-excluded-drafts.md) made placement the exclusion mechanism: relocating a draft to the collection root is publication. [ADR 061](./061-articles-may-circulate-as-revisable-working-papers.md) added the working paper for circulating an article whose claims are open, and rejected circulating a `draft` because the status would then describe neither visibility nor revisability.
+[ADR 057](../057-articles-use-an-editorial-profile-and-excluded-drafts.md) made placement the exclusion mechanism: relocating a draft to the collection root is publication. [ADR 061](../061-articles-may-circulate-as-revisable-working-papers.md) added the working paper for circulating an article whose claims are open, and rejected circulating a `draft` because the status would then describe neither visibility nor revisability.
 
 Operating the first two articles surfaced a need neither state serves. The operator wants outside comments while an article's central thesis is still moving — the reflective self-improvement article changed its thesis several times within days. The working-paper contract is wrong for that text twice over: its `version`/`revised` handles advertise a stability the text does not have, and its framing invites reference to claims the collection is not yet willing to stand behind. What was missing is a public state that promises nothing: visible, commentable, and free to pivot silently.
 
@@ -56,8 +56,8 @@ Harder / accepted costs:
 
 Relevant Notes:
 
-- [ADR 057 — Articles use an editorial profile and excluded drafts](./057-articles-use-an-editorial-profile-and-excluded-drafts.md) — extends: revises its placement-is-publication rule into placement-governs-visibility, status-governs-the-reader-contract
-- [ADR 061 — Articles may circulate as revisable working papers](./061-articles-may-circulate-as-revisable-working-papers.md) — extends: adds the no-promise public state below the working paper, answering its objection to circulated drafts with the banner
-- [Publish an article](../../instructions/publish-an-article.md) — implemented-by: gains the draft-circulation transition alongside the existing ones
-- [Documentation site](../documentation-site.md) — part-of: rendering channel that surfaces status and banner to readers
-- [ADR 063 — All article drafts circulate behind a banner](./063-all-article-drafts-circulate-behind-a-banner.md) — superseded-by: removes the excluded-draft state and makes circulation the only draft mode
+- [ADR 057 — Articles use an editorial profile and excluded drafts](../057-articles-use-an-editorial-profile-and-excluded-drafts.md) — extends: revises its placement-is-publication rule into placement-governs-visibility, status-governs-the-reader-contract
+- [ADR 061 — Articles may circulate as revisable working papers](../061-articles-may-circulate-as-revisable-working-papers.md) — extends: adds the no-promise public state below the working paper, answering its objection to circulated drafts with the banner
+- [Publish an article](../../../instructions/publish-an-article.md) — implemented-by: gains the draft-circulation transition alongside the existing ones
+- [Documentation site](../../documentation-site.md) — part-of: rendering channel that surfaces status and banner to readers
+- [ADR 063 — All article drafts circulate behind a banner](../063-all-article-drafts-circulate-behind-a-banner.md) — superseded-by: removes the excluded-draft state and makes circulation the only draft mode

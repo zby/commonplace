@@ -37,9 +37,9 @@ Out of scope:
 - [review system](../../reference/REVIEW-SYSTEM.md) - current workflow contract.
 - [run review batches](../../instructions/run-review-batches.md) - live-agent review flow for selector-created batches.
 - [review-architecture.md](../../reference/review-architecture.md) - current execution architecture.
-- [ADR 029](../../reference/adr/029-review-execution-unified-on-note-gate-pairs.md) - decision to share one pair protocol across packing shapes.
-- [ADR 030](../../reference/adr/030-harness-facing-seams-batch-endpoints-and-runner-adapters.md) - batch prepare/ingest endpoints and runner adapter boundary.
-- [ADR 031](../../reference/adr/031-review-state-uses-run-owned-review-pairs.md) - gate-native persistent review state.
+- [ADR 029](../../reference/adr/superseded/029-review-execution-unified-on-note-gate-pairs.md) - decision to share one pair protocol across packing shapes.
+- [ADR 030](../../reference/adr/superseded/030-harness-facing-seams-batch-endpoints-and-runner-adapters.md) - batch prepare/ingest endpoints and runner adapter boundary.
+- [ADR 031](../../reference/adr/superseded/031-review-state-uses-run-owned-review-pairs.md) - gate-native persistent review state.
 
 ## Working hypotheses
 

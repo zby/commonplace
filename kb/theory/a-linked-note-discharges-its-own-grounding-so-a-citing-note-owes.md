@@ -111,4 +111,4 @@ Relevant Notes:
 
 - [A note is an atomic step relative to the check that reads it](./a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md) — extends: the artifact-side bound whose source-counting unit this exemption makes affordable
 - [A five-link cap missed four grounding findings in twelve reviews](../reports/retained/a-five-link-cap-missed-four-grounding-findings-in-twelve-reviews.md) — evidenced-by: supplies the misattribution FAIL that shows a representation failure no link count catches
-- [079-Grounding reviews budget sixteen distinct linked artifacts](../reference/adr/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md) — evidenced-by: records the corpus measurement — median seven distinct artifacts over 337 targets — that makes the source-versus-artifact counting difference load-bearing
+- [079-Grounding reviews budget sixteen distinct linked artifacts](../reference/adr/superseded/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md) — evidenced-by: records the corpus measurement — median seven distinct artifacts over 337 targets — that makes the source-versus-artifact counting difference load-bearing

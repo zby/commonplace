@@ -9,15 +9,15 @@ status: accepted
 
 **Status:** accepted  
 **Date:** 2026-12-08  
-**Supersedes:** [ADR 012 — types for structure, traits for review](./012-types-for-structure-traits-for-review.md)
+**Supersedes:** [ADR 012 — types for structure, traits for review](./superseded/012-types-for-structure-traits-for-review.md)
 
 ## Context
 
-[ADR 012](./012-types-for-structure-traits-for-review.md) drew the type boundary around deterministic structure: a distinction earned a type only if it changed required structure beyond `note`, while semantic expectations lived in `traits:`. Subsequent shipped decisions broke both halves of that boundary and left ADR 012's `Decision` section unreadable on its own:
+[ADR 012](./superseded/012-types-for-structure-traits-for-review.md) drew the type boundary around deterministic structure: a distinction earned a type only if it changed required structure beyond `note`, while semantic expectations lived in `traits:`. Subsequent shipped decisions broke both halves of that boundary and left ADR 012's `Decision` section unreadable on its own:
 
 - **Type specs already enforce natural-language contracts.** [ADR 038](./038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) reviews every typed artifact against its type spec's prose contract as a conformance gate, and [ADR 084](./084-kind-rules-live-in-type-specs-and-operations-in-instructions.md) requires sub-collection kind rules to live in type specs rather than subdirectory READMEs. Shipped [`types/definition.md`](../../types/definition.md) adds no required fields or headings in [`definition.schema.yaml`](../../types/definition.schema.yaml) beyond `note.schema.yaml`, yet binds cross-collection explication authoring, its ADR 038 conformance cohort, and `requires_type: types/definition.md` on [`explication-quality.md`](../../instructions/review-gates/semantic/explication-quality.md). Under a strict structural-only rule, `definition` was an undocumented violation and ADR 084 sub-collection types such as [`theory-proposal.md`](../../theory/types/theory-proposal.md) looked justified only by thin schema deltas.
 - **Traits did not become the general semantic carrier.** In shipped Commonplace, `title-as-claim` is the only trait consumed by `requires_trait` review gates; other documented traits (`has-comparison`, `has-external-sources`, `has-implementation`) carry no gate enforcement and do not supply a write-time authoring contract.
-- **ADR 012's body conflicted with shipped type mechanics.** Its `Decision` text still stated bare type names and two-file `{type}.template.md` + `{type}.instructions.md` bundles under an `Amended by` notice, whereas shipped Commonplace uses single-file path-valued type specs with JSON Schema sidecars ([ADR 015](./015-standardize-authored-type-definitions-on-json-schema.md), [ADR 018](./018-types-are-path-references-to-instruction-docs.md), [ADR 086](./086-projects-read-the-library-from-the-installed-package.md)).
+- **ADR 012's body conflicted with shipped type mechanics.** Its `Decision` text still stated bare type names and two-file `{type}.template.md` + `{type}.instructions.md` bundles under an `Amended by` notice, whereas shipped Commonplace uses single-file path-valued type specs with JSON Schema sidecars ([ADR 015](./015-standardize-authored-type-definitions-on-json-schema.md), [ADR 018](./superseded/018-types-are-path-references-to-instruction-docs.md), [ADR 086](./086-projects-read-the-library-from-the-installed-package.md)).
 
 ## Decision
 
@@ -32,7 +32,7 @@ status: accepted
 
 **Retained boundaries from ADR 012, restated so this record stands alone:**
 
-- **Frontmatter `type:` is authoritative for typed artifact identity.** Moving a file between directories does not silently change its type. Path-valued spelling, two-root resolution, and collection eligibility follow [collections and types](../collections-and-types.md) ([ADR 018](./018-types-are-path-references-to-instruction-docs.md), [ADR 068](./068-collection-contracts-stop-enumerating-available-types.md), [ADR 086](./086-projects-read-the-library-from-the-installed-package.md)).
+- **Frontmatter `type:` is authoritative for typed artifact identity.** Moving a file between directories does not silently change its type. Path-valued spelling, two-root resolution, and collection eligibility follow [collections and types](../collections-and-types.md) ([ADR 018](./superseded/018-types-are-path-references-to-instruction-docs.md), [ADR 068](./068-collection-contracts-stop-enumerating-available-types.md), [ADR 086](./086-projects-read-the-library-from-the-installed-package.md)).
 - **Deterministic validation and semantic review stay separated.** `commonplace-validate` checks only symbolic schema, base, and registered type rules; natural-language clauses in the type spec are checked by type-conformance review ([ADR 038](./038-type-conformance-reviews-use-the-type-spec-as-the-gate.md)) and applicable catalog gates.
 - **Traits remain explicit opt-in markers for gate routing.** Authors declare traits explicitly in frontmatter; types do not imply traits automatically.
 - **Scope follows reuse.** Artifact kinds shared across collections live under global `types/`; kinds specific to one collection live under `<collection>/types/` ([ADR 084](./084-kind-rules-live-in-type-specs-and-operations-in-instructions.md)).
@@ -61,7 +61,7 @@ status: accepted
 
 Relevant Notes:
 
-- [ADR 012 — types for structure, traits for review](./012-types-for-structure-traits-for-review.md) — supersedes: replaces the structural-only type admission rule and outdated bare-name and two-file definition rules while restating surviving identity and validation boundaries
+- [ADR 012 — types for structure, traits for review](./superseded/012-types-for-structure-traits-for-review.md) — supersedes: replaces the structural-only type admission rule and outdated bare-name and two-file definition rules while restating surviving identity and validation boundaries
 - [Document types state value invariants for procedure parameters](../../theory/document-types-state-value-invariants-for-procedure-parameters.md) — rests-on: supplies the theoretical separation between portable value invariants (`type:`), location containers, subject tags, and invocation-time call checks
 - [ADR 038 — Type-conformance reviews use the type spec as the gate](./038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) — part-of: makes a type spec's natural-language authoring contract reviewable as a conformance gate
 - [ADR 084 — Kind rules live in type specs and operations in instructions](./084-kind-rules-live-in-type-specs-and-operations-in-instructions.md) — part-of: assigns kind rules to type specs and placement rules to `COLLECTION.md`

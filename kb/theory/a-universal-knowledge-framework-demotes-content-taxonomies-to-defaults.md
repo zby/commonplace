@@ -54,7 +54,7 @@ Relevant Notes:
 - [Text contract](../reference/definitions/collection.md#text-contract) — defined-in: the binding local declaration that replaces inference from a closed taxonomy
 - [Coordination value](./definitions/coordination-value.md) — defined-in: names the interoperability benefit that clone-once defaults cannot preserve without continuing shared authority
 - [Answerability](../reference/definitions/answerability.md) — defined-in: the stipulated domain invariant for admission as knowledge, extracted from this note's former invariant section
-- [018-Types are path references to instruction docs](../reference/adr/018-types-are-path-references-to-instruction-docs.md) — evidenced-by: shipped instance of the demotion — an open, collection-local type set
+- [018-Types are path references to instruction docs](../reference/adr/superseded/018-types-are-path-references-to-instruction-docs.md) — evidenced-by: shipped instance of the demotion — an open, collection-local type set
 - [019-Collection-owned link vocabulary with per-destination outbound rules](../reference/adr/019-collection-owned-link-vocabulary.md) — evidenced-by: analogous semantic-vocabulary demotion — collection-owned selections from a shared catalogue
 - [042-Register becomes a default profile under open-ended text contracts](../reference/adr/042-register-becomes-a-default-profile-under-open-ended-text-contracts.md) — evidenced-by: historical first demotion of the closed taxonomy, backed by a worked counterexample
 - [069-Collection contract bundles become one-time prototypes](../reference/adr/069-collection-contract-bundles-become-one-time-prototypes.md) — evidenced-by: shipped correction from shared labels to clone-once starting contracts after the binding-path audit

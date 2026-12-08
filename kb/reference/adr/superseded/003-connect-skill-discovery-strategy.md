@@ -7,7 +7,7 @@ status: superseded
 
 # 003-connect-skill-discovery-strategy
 
-**Status:** superseded by [025-complete-generated-indexes-are-build-time-only](./025-complete-generated-indexes-are-build-time-only.md)
+**Status:** superseded by [025-complete-generated-indexes-are-build-time-only](../025-complete-generated-indexes-are-build-time-only.md)
 **Date:** 2026-03-05
 
 ## Context

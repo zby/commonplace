@@ -12,7 +12,7 @@ type: reference/types/design-proposal.md
 - The ingest-report type required one repository-relative `source_snapshot`
   string. The paired tracked snapshot supplied the canonical source URL,
   capture metadata, and genre; the ingest carried no primary checksum.
-- [ADR 045](../../adr/045-source-genre-is-a-single-open-field-on-the-snapshot.md)
+- [ADR 045](../../adr/superseded/045-source-genre-is-a-single-open-field-on-the-snapshot.md)
   made the snapshot the single genre authority and required ingestion to edit
   that value when closer reading changed the classification.
 - The ingest type optionally accepted `code_revisions`, an array of immutable

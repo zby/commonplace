@@ -100,7 +100,7 @@ to keep it "as small as possible, because it is the part expected to be
 discarded"; it was built at about 3,000 lines serving its state model
 against 1,000 of domain logic and retired ten days later on the condition
 the proposal had named
-([ADR 113](../reference/adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md),
+([ADR 113](../reference/adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md),
 [ADR 118](../reference/adr/118-analyses-run-as-a-workflow-over-headless-harnesses.md)).
 The repetition comparison alone does not catch this, because the costs it
 compares are all conditional on the routine holding.
@@ -110,7 +110,7 @@ routine costs before its failure is noticed, beyond the cost of removing it.
 It is bounded by what depends on the routine, and that bound can be set
 independently of stability. That is how a low-stability conversion can
 still pay: the `complete` mark of
-[ADR 026](../reference/adr/026-tag-readme-type-with-completeness-and-coverage-marks.md)
+[ADR 026](../reference/adr/superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md)
 was expected to drift and was made "an accelerator, never a load-bearing
 wall", so no consumer's correctness depended on it. Its exposure was
 bounded rather than zero: a stale mark suppresses the by-tag search in
@@ -177,5 +177,5 @@ Relevant Notes:
 - [A fixed-model house must retain missing procedures for theory use](./a-fixed-model-house-must-retain-missing-procedures-for-theory-use.md) — extends: connects the allocation decision to learning new theory-use capacity
 - [Current-task fit alone does not warrant costly entrenchment](./current-task-fit-alone-does-not-warrant-costly-entrenchment.md) — grounds: supplies the carrying-cost side of the stake, where adoption raises later removal cost
 - [Progressive constraining commits only after patterns stabilize](./progressive-constraining-commits-only-after-patterns-stabilize.md) — extends: observation across runs as the way the stability forecast is improved before construction
-- [ADR 026: tag-readme type with completeness and coverage marks](../reference/adr/026-tag-readme-type-with-completeness-and-coverage-marks.md) — evidenced-by: a bounded-exposure conversion that held under expected drift, and a built-ahead-of-need mark that was retired
+- [ADR 026: tag-readme type with completeness and coverage marks](../reference/adr/superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md) — evidenced-by: a bounded-exposure conversion that held under expected drift, and a built-ahead-of-need mark that was retired
 - [ADR 118: analyses run as a workflow over headless harnesses](../reference/adr/118-analyses-run-as-a-workflow-over-headless-harnesses.md) — evidenced-by: a conversion whose construction exceeded its stated odds and was retired on the condition its proposal named

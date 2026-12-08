@@ -10,7 +10,7 @@ status: accepted
 **Status:** accepted
 **Date:** 2026-04-13
 **Terminology:** [ADR 069](./069-collection-contract-bundles-become-one-time-prototypes.md) retires the register/profile vocabulary; the operative boundary — the nearest `COLLECTION.md` is the complete local authoring contract — remains accepted.
-**Supersedes:** [ADR-002](./002-inline-global-types-in-writing-guide.md)'s global writing guide (`WRITING.md` is removed) and [ADR-016](./016-custom-types-use-template-instruction-pairs.md)'s assumption that `WRITING.md` is the always-loaded guide; ADR-016's template/instructions pair remains accepted.
+**Supersedes:** [ADR-002](./superseded/002-inline-global-types-in-writing-guide.md)'s global writing guide (`WRITING.md` is removed) and [ADR-016](./superseded/016-custom-types-use-template-instruction-pairs.md)'s assumption that `WRITING.md` is the always-loaded guide; ADR-016's template/instructions pair remains accepted.
 
 ## Context
 
@@ -23,7 +23,7 @@ Commonplace had a global writing guide (`kb/instructions/WRITING.md`) plus type 
 
 The pressure was not that register intrinsically belongs to a collection. Register could have been encoded in types, an explicit `register:` frontmatter field, subdirectories, or convention alone. But the existing collection boundary already carried related operational meaning: it owned indexes, scoped tags, gave the agent a search boundary, and already participated in collection-local type lookup.
 
-Types were a poor fit for this job because they describe structural contracts. A `note` in `kb/notes/` and a `note` in `kb/reference/` can share the same frontmatter and body structure while needing different title style, quality goal, and linking rules. Making types carry register would blur the type/trait/placement split from [ADR-012](./012-types-for-structure-traits-for-review.md).
+Types were a poor fit for this job because they describe structural contracts. A `note` in `kb/notes/` and a `note` in `kb/reference/` can share the same frontmatter and body structure while needing different title style, quality goal, and linking rules. Making types carry register would blur the type/trait/placement split from [ADR-012](./superseded/012-types-for-structure-traits-for-review.md).
 
 Frontmatter was more flexible, but it would require another field on every structured artifact and would be easy to set incorrectly. Convention alone was lighter, but invisible to tools and too easy for agents to skip.
 
@@ -67,5 +67,5 @@ Relevant Notes:
 - [ADR 042: Register becomes a default profile under open-ended text contracts](./042-register-becomes-a-default-profile-under-open-ended-text-contracts.md) - superseded-by: retires register as current vocabulary while retaining the nearest-`COLLECTION.md` convention boundary
 - [Artifact classification separates content kind, lineage, and authority](../../theory/artifact-classification-separates-content-kind-lineage-and-authority.md) - see-also: current classification account separating content kind, lineage, and behavioral authority from the local writing contract
 - [Collections and types](../collections-and-types.md) - describes how authoring and validation resolve structural type contracts after the collection convention boundary is selected
-- [ADR-012: types for structure, traits for review](./012-types-for-structure-traits-for-review.md) - foundation: keeps structural type identity separate from semantic review and placement conventions
-- [ADR-016: custom types use template/instruction pairs](./016-custom-types-use-template-instruction-pairs.md) - preserved for specialized type packaging, but its `WRITING.md` loading assumption is superseded here
+- [ADR-012: types for structure, traits for review](./superseded/012-types-for-structure-traits-for-review.md) - foundation: keeps structural type identity separate from semantic review and placement conventions
+- [ADR-016: custom types use template/instruction pairs](./superseded/016-custom-types-use-template-instruction-pairs.md) - preserved for specialized type packaging, but its `WRITING.md` loading assumption is superseded here

@@ -30,5 +30,5 @@ Relevant Notes:
 - [029-review execution unified on (note, gate) pairs](./029-review-execution-unified-on-note-gate-pairs.md) — see-also: the protocol decision whose pair unit this storage model made persistent.
 - [034-Queued review jobs and execution provenance](./034-queued-review-jobs-and-execution-provenance.md) — supersedes: current job/pair schema and command surface.
 - [035-Review jobs finalize all-or-nothing with derived artifacts](./035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md) — supersedes: current all-or-nothing finalization and derived artifact paths.
-- [review system architecture](../review-architecture.md) — part-of: the subsystem whose data model centers on `review_jobs` and `review_pairs`.
-- [storage architecture](../storage-architecture.md) — part-of: the broader storage boundary that treats review state as the SQLite-backed exception.
+- [review system architecture](../../review-architecture.md) — part-of: the subsystem whose data model centers on `review_jobs` and `review_pairs`.
+- [storage architecture](../../storage-architecture.md) — part-of: the broader storage boundary that treats review state as the SQLite-backed exception.

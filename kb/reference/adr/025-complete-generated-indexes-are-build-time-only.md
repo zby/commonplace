@@ -12,7 +12,7 @@ status: accepted
 
 ## Context
 
-- Generated navigation is committed and read whole by agents: the per-collection `dir-index.md` and the per-tag `## Other tagged notes` tail. `cp-skill-connect` (per [003-connect-skill-discovery-strategy](./003-connect-skill-discovery-strategy.md)) reads `kb/notes/dir-index.md` first. A full index read costs tens of KB before any candidate body is selected; under sub-agent decomposition, per-fork load then grows with total collection size rather than with the task.
+- Generated navigation is committed and read whole by agents: the per-collection `dir-index.md` and the per-tag `## Other tagged notes` tail. `cp-skill-connect` (per [003-connect-skill-discovery-strategy](./superseded/003-connect-skill-discovery-strategy.md)) reads `kb/notes/dir-index.md` first. A full index read costs tens of KB before any candidate body is selected; under sub-agent decomposition, per-fork load then grows with total collection size rather than with the task.
 - These complete listings are pure denormalization: every title and description already lives in the note's own frontmatter.
 - The root cause is an access-mode asymmetry: an agent reads an index whole (linear cost into bounded context, every byte counted), while a human skims, scrolls, and Ctrl-Fs (sublinear). The same complete listing is context debt for the agent and a convenience for the human — which is why we design for the first-time human except where [access cost dominates](../../theory/design-for-the-first-time-human-except-on-access-cost.md).
 - ADR 003 bet that index-first discovery would stay viable by keeping the collection curated and loading the index in portions. Collection growth has made the complete-index read the dominant per-fork cost, so that bet no longer holds.
@@ -25,7 +25,7 @@ Complete generated listings are build-time-only; the agent read path is curated 
 2. Regenerate them at ProperDocs build time for human readers, where browser scroll and find restore sublinear access. One source of truth (note frontmatter), two materializations.
 3. Keep curated heads committed at every scope: directory `README.md` / `COLLECTION.md`, and the editorial body of each tag index. The tag index is the tag's README; its generated tail is the detachable part.
 4. Agents discover via curated heads plus scoped `rg` (by tag, listing the matching files' descriptions; by keyword, over a scoped path); add no new query command, because scoped rg recovers the operative part of the retired index. Codifying the recipes into a `commonplace-*` command is deferred until a recurring failure justifies it.
-5. Colocation is conditional on weight: a small tag keeps its short generated list colocated under the curated head; a popular tag detaches it, because a curated index is an agent read surface and must stay context-feasible. *(Refined by [ADR 026](./026-tag-readme-type-with-completeness-and-coverage-marks.md): nothing generated is committed at any size.)*
+5. Colocation is conditional on weight: a small tag keeps its short generated list colocated under the curated head; a popular tag detaches it, because a curated index is an agent read surface and must stay context-feasible. *(Refined by [ADR 026](./superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md): nothing generated is committed at any size.)*
 
 This supersedes ADR 003's primary-discovery decision (read `dir-index.md` first). 003's surviving element — curated focused indexes as a discovery surface — is retained as the curated-heads path; complete-index reads are removed from standard connect discovery.
 
@@ -60,7 +60,7 @@ Deferred (mechanism, not direction):
 
 ## Links
 
-- [003-connect-skill-discovery-strategy](./003-connect-skill-discovery-strategy.md) — supersedes: this replaces 003's index-first primary discovery while retaining its curated-focused-index surface
+- [003-connect-skill-discovery-strategy](./superseded/003-connect-skill-discovery-strategy.md) — supersedes: this replaces 003's index-first primary discovery while retaining its curated-focused-index surface
 - [context-efficiency-is-the-central-design-concern-in-agent-systems](../../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) — rests-on: the per-fork cost of a whole-index read is what makes retiring it worthwhile
 - [feasibility-is-the-heaviest-forks-net-load](../../theory/feasibility-is-the-heaviest-forks-net-load.md) — rests-on: feasibility is set by the heaviest fork's net load, which the complete-index read inflates
 - [index completeness does not determine editorial orientation](../../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md) — rests-on: why curated heads stay committed while generated listings move to build time

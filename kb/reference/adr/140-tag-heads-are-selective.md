@@ -9,7 +9,7 @@ status: accepted
 
 **Status:** accepted
 **Date:** 2026-11-23
-**Supersedes:** [ADR 090](./090-one-completeness-mark-reaches-members-in-one-hop.md). Amends the completeness rules of [ADR 026](./026-tag-readme-type-with-completeness-and-coverage-marks.md) and [ADR 089](./089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md).
+**Supersedes:** [ADR 090](./superseded/090-one-completeness-mark-reaches-members-in-one-hop.md). Amends the completeness rules of [ADR 026](./superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md) and [ADR 089](./089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md).
 
 ## Context
 

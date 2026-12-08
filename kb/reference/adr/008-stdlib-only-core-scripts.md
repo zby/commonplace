@@ -49,5 +49,5 @@ Amended by [ADR-014](./014-scripts-as-python-package-one-tree-model.md): scripts
 Relevant Notes:
 
 - [commonplace-architecture](../architecture.md) — overall shipped system structure
-- [006-two-tree-installation-layout](./006-two-tree-installation-layout.md) — the installation layout that motivates portable scripts
+- [006-two-tree-installation-layout](./superseded/006-two-tree-installation-layout.md) — the installation layout that motivates portable scripts
 - [014-scripts-as-python-package-one-tree-model](./014-scripts-as-python-package-one-tree-model.md) — the later packaging change that kept the stdlib-only runtime constraint while changing delivery

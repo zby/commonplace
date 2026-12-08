@@ -11,7 +11,7 @@ The [one improvement procedure](./one-improvement-procedure-over-atomic-instruct
 ## Current state (as of 2026-11-13)
 
 - The operator-decision record is shipped as `commonplace-review decisions` under [ADR 130](../adr/130-the-operator-decision-record-is-a-query-over-the-state-tree.md). It tells operator from agent judgment and item from bundle decisions, and computes no statistic. Procedures for reading it are deferred to the [unresolved frontier](../definitions/unresolved-frontier.md) work.
-- [ADR 080](../adr/080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) keeps every claim-level change with the author. No edit operation changes a title, thesis or title-as-claim.
+- [ADR 080](../adr/superseded/080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) keeps every claim-level change with the author. No edit operation changes a title, thesis or title-as-claim.
 - A strike on a plain-wording or abstractions list carries the operator's required reason since 2026-11-13. The stops are declared temporary procedure-development points whose removal needs rule changes evaluated on retained and fresh examples.
 - Full improvement pass closure (retired by ADR 135) states as policy: do not build trust-dial automation or reduced audit sampling from the closing calibration.
 - The [review system](../README-REVIEW-SYSTEM.md) asks that each operation be evaluated alone before its composition is trusted.
@@ -112,4 +112,4 @@ Relevant Notes:
 - [One improvement procedure over atomic instructions](./one-improvement-procedure-over-atomic-instructions.md) — rests-on: the atoms, variants and run records this proposal grades and learns from
 - [Gate learning from accepted edits](./gate-learning-from-accepted-edits.md) — compares-with: mines new gates from accepted edits, where this proposal moves authority grades on existing atoms; both rest on the same instance-versus-rule oracle limit
 - [ADR 130](../adr/130-the-operator-decision-record-is-a-query-over-the-state-tree.md) — decided-by: the operator-decision record whose entries a grade decision would read
-- [ADR 080](../adr/080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) — decided-by: the hand-back ceiling no grade can cross
+- [ADR 080](../adr/superseded/080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) — decided-by: the hand-back ceiling no grade can cross

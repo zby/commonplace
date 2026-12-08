@@ -21,7 +21,7 @@ In scope:
 
 Out of scope:
 
-- current review Git decoupling, DB snapshots, selector-vs-runner boundary, current-state acceptance, and `model_partition` decision — accepted in [ADR 032](../../reference/adr/032-review-freshness-uses-db-snapshots-not-git.md), refined through [ADR 035](../../reference/adr/035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md), and described in the [review system](../../reference/README-REVIEW-SYSTEM.md);
+- current review Git decoupling, DB snapshots, selector-vs-runner boundary, current-state acceptance, and `model_partition` decision — accepted in [ADR 032](../../reference/adr/superseded/032-review-freshness-uses-db-snapshots-not-git.md), refined through [ADR 035](../../reference/adr/superseded/035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md), and described in the [review system](../../reference/README-REVIEW-SYSTEM.md);
 - review store source-of-truth alternatives, append-only review logs, and pure file review stores — owned by [src-architecture-alternatives](../src-architecture-alternatives/README.md);
 - local connect-report cleanup queues — owned by [connect-maintenance-observations](../connect-maintenance-observations/README.md);
 - generic code architecture cleanup outside lineage.

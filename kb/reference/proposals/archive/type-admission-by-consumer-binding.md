@@ -12,7 +12,7 @@ When proposing a new `type:`, name a consumer and ask: **what does it require of
 
 ## Current state (as of 2026-12-08)
 
-[ADR 012](../../adr/012-types-for-structure-traits-for-review.md) requires a structural difference beyond `note`. Yet [`definition`](../../../types/definition.md) adds no required fields or headings. [ADR 142](../../adr/142-questions-are-first-class-objects-in-kb-theory-questions.md) keeps standing questions as notes until enough examples exist to judge whether their structure warrants a type.
+[ADR 012](../../adr/superseded/012-types-for-structure-traits-for-review.md) requires a structural difference beyond `note`. Yet [`definition`](../../../types/definition.md) adds no required fields or headings. [ADR 142](../../adr/142-questions-are-first-class-objects-in-kb-theory-questions.md) keeps standing questions as notes until enough examples exist to judge whether their structure warrants a type.
 
 ## How the proposed rule sorts the cases
 

@@ -7,7 +7,7 @@ status: superseded
 
 # 067-Review workers read one prompt and write one output
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): a reviewer is a headless worker given captured inputs that writes only its output files; the model comes from the harness's record, and the self-reported model and the shared transport output are gone.
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): a reviewer is a headless worker given captured inputs that writes only its output files; the model comes from the harness's record, and the self-reported model and the shared transport output are gone.
 **Date:** 2026-08-20
 
 ## Context
@@ -68,7 +68,7 @@ Review job ids remain parent-facing state and are not shown to the worker; they
 do not change the judgment or distinguish pairs inside a job.
 
 This decision is operative through the generated prompt renderer and the binding
-[`run-review-batches`](../../instructions/run-review-batches.md) procedure.
+[`run-review-batches`](../../../instructions/run-review-batches.md) procedure.
 
 ## Considered alternatives
 
@@ -116,6 +116,6 @@ remains parent-owned.
 Relevant Notes:
 
 - [035-Review jobs finalize all-or-nothing with derived artifacts](./035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md) — part-of: retains its parent-owned dispatch and deterministic finalization boundary while narrowing the worker-facing contract
-- [Review system architecture](../review-architecture.md) — implemented-by: the prompt renderer and finalization path that enforce the decision
-- [Harness sub-agent model selection regression](../../reports/retained/harness-sub-agent-model-selection-regression.md) — evidenced-by: shows why a worker claim can be useful contradiction evidence while remaining distinct from harness-observed execution provenance
-- [Run review batches](../../instructions/run-review-batches.md) — procedure: the binding orchestration procedure that dispatches the generated prompt
+- [Review system architecture](../../review-architecture.md) — implemented-by: the prompt renderer and finalization path that enforce the decision
+- [Harness sub-agent model selection regression](../../../reports/retained/harness-sub-agent-model-selection-regression.md) — evidenced-by: shows why a worker claim can be useful contradiction evidence while remaining distinct from harness-observed execution provenance
+- [Run review batches](../../../instructions/run-review-batches.md) — procedure: the binding orchestration procedure that dispatches the generated prompt

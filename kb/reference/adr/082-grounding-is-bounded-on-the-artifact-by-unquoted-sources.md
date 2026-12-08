@@ -185,6 +185,6 @@ Relevant Notes:
 - [Grounding alignment gate](../../instructions/review-gates/semantic/grounding-alignment.md) — procedure: carries the three reading routes and the removal of the artifact budget
 - [Misleading link text gate](../../instructions/review-gates/sentence/misleading-link-text.md) — procedure: carries the every-link head check
 - [Concept attribution gate](../../instructions/review-gates/sentence/concept-attribution.md) — procedure: carries the every-identity-claim head-first ladder and the tolerated paraphrased-interior case
-- [079-Grounding reviews budget sixteen distinct linked artifacts](./079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md) — supersedes: the review-side ceiling this decision replaces
+- [079-Grounding reviews budget sixteen distinct linked artifacts](./superseded/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md) — supersedes: the review-side ceiling this decision replaces
 - [046-Verbatim quotes are validated against their cited source](./046-verbatim-quotes-are-validated-against-their-cited-source.md) — see-also: the validator that moves the finding step into code and lets a quoted source be discharged
 - [073-Untracked source snapshots require ingest grounding](./073-untracked-source-snapshots-require-ingest-grounding.md) — see-also: the rule that an ingest's analysis is not source support, which the `## Quotes` confinement enforces

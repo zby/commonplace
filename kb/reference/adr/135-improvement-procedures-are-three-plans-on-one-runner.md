@@ -8,7 +8,7 @@ status: accepted
 
 **Status:** accepted; implemented under the operator's approval of the grouping design, in three steps.
 **Date:** 2026-11-16
-**Supersedes:** [ADR 051](./051-full-pass-packets-own-guarded-captures-and-resolutions.md) (packets own captures and resolutions) and [ADR 080](./080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) (full passes hand claim changes back as a pending revise).
+**Supersedes:** [ADR 051](./superseded/051-full-pass-packets-own-guarded-captures-and-resolutions.md) (packets own captures and resolutions) and [ADR 080](./superseded/080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) (full passes hand claim changes back as a pending revise).
 **Extends:** [ADR 133](./133-edit-operations-run-alone-through-one-typed-route.md) and [ADR 134](./134-stops-record-the-operators-answers-in-one-typed-file.md): the runner uses their edit route, bounds, answers stops and publication unchanged.
 
 **Layout amendment (2026-11-23):** [ADR 128](./128-one-ignored-operational-tree-under-kb-reports-state.md) places new workflow records in `kb/workflow-state/data/current/`. Paths below describe the layout at the time of this decision.

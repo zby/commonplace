@@ -7,11 +7,11 @@ status: superseded
 
 # 018-Types are path references to instruction docs
 
-**Status:** superseded by [ADR 068](./068-collection-contracts-stop-enumerating-available-types.md) and [ADR 088](./088-type-values-are-paths-on-a-two-root-search-path.md) (2026-12-08): two-root KB-relative path resolution replaced file-relative paths, validator collection eligibility replaced per-collection type listings, and single-file type specs are now governed by [ADR 047](./047-type-specifications-use-normal-deterministic-validation.md) and [type-spec.md](../../types/type-spec.md).
+**Status:** superseded by [ADR 068](../068-collection-contracts-stop-enumerating-available-types.md) and [ADR 088](../088-type-values-are-paths-on-a-two-root-search-path.md) (2026-12-08): two-root KB-relative path resolution replaced file-relative paths, validator collection eligibility replaced per-collection type listings, and single-file type specs are now governed by [ADR 047](../047-type-specifications-use-normal-deterministic-validation.md) and [type-spec.md](../../../types/type-spec.md).
 **Date:** 2026-04-19
 **Supersedes (in part):** [ADR 016 — custom types use template/instruction pairs](./016-custom-types-use-template-instruction-pairs.md); retires the `note` inlining from [ADR 002](./002-inline-global-types-in-writing-guide.md).
-**Superseded (in part) by:** [ADR 068](./068-collection-contracts-stop-enumerating-available-types.md) (removes per-collection type listings; collection eligibility becomes a validator rule).
-**Related:** [ADR 009](./009-link-relationship-semantics.md).
+**Superseded (in part) by:** [ADR 068](../068-collection-contracts-stop-enumerating-available-types.md) (removes per-collection type listings; collection eligibility becomes a validator rule).
+**Related:** [ADR 009](../009-link-relationship-semantics.md).
 
 ## Context
 
@@ -114,9 +114,9 @@ The decision landed as a whole-KB migration rather than an `adr` pilot or per-ty
 
 Relevant Notes:
 
-- [ADR 068 — Collection contracts stop enumerating available types](./068-collection-contracts-stop-enumerating-available-types.md) — superseded-by: moved collection type eligibility from `COLLECTION.md` listings to the validator
-- [ADR 088 — Type values are paths on a two-root search path](./088-type-values-are-paths-on-a-two-root-search-path.md) — superseded-by: restored path-valued types using KB-root-relative paths on a two-root search path instead of file-relative paths
-- [ADR 009 — link relationship semantics](../../reference/adr/009-link-relationship-semantics.md) — evidenced-by: the linking vocabulary embedded in `cp-skill-write/SKILL.md`; unchanged by this ADR.
+- [ADR 068 — Collection contracts stop enumerating available types](../068-collection-contracts-stop-enumerating-available-types.md) — superseded-by: moved collection type eligibility from `COLLECTION.md` listings to the validator
+- [ADR 088 — Type values are paths on a two-root search path](../088-type-values-are-paths-on-a-two-root-search-path.md) — superseded-by: restored path-valued types using KB-root-relative paths on a two-root search path instead of file-relative paths
+- [ADR 009 — link relationship semantics](../009-link-relationship-semantics.md) — evidenced-by: the linking vocabulary embedded in `cp-skill-write/SKILL.md`; unchanged by this ADR.
 - [ADR 016 — custom types use template/instruction pairs](./016-custom-types-use-template-instruction-pairs.md) — partially superseded: the three-file split fuses to one authoring file plus a sibling schema.
 - [ADR 002 — inline global types in writing guide](./002-inline-global-types-in-writing-guide.md) — affected at `note` migration.
-- [linking-theory](../../theory/linking-theory.md) — rests-on: decision-cost model for keeping context reads cheap.
+- [linking-theory](../../../theory/linking-theory.md) — rests-on: decision-cost model for keeping context reads cheap.

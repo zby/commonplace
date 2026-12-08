@@ -24,7 +24,7 @@ path, so an ingest could not be identified without that path. Code-grounded
 ingests needed a second special representation for implementation
 repositories, with no stated relation to the primary source.
 
-[ADR 045](./045-source-genre-is-a-single-open-field-on-the-snapshot.md) also
+[ADR 045](./superseded/045-source-genre-is-a-single-open-field-on-the-snapshot.md) also
 made the snapshot's `genre` authoritative and allowed ingestion to correct that
 field in place. That exception conflicted with the source collection's
 immutable-capture contract. It became untenable once snapshots moved to an
@@ -149,7 +149,7 @@ same source differently without changing the captured evidence.
 Relevant Notes:
 
 - [ADR 073: Untracked source snapshots require ingest grounding](./073-untracked-source-snapshots-require-ingest-grounding.md) — superseded-by: replaces checksum-first lookup for grounding and mutation-bearing ingest paths while retaining this decision's source-authority and cache boundary
-- [ADR 045: source genre is a single open field on the snapshot](./045-source-genre-is-a-single-open-field-on-the-snapshot.md) — supersedes: replaces snapshot genre authority and its mutation exception while retaining the open vocabulary
+- [ADR 045: source genre is a single open field on the snapshot](./superseded/045-source-genre-is-a-single-open-field-on-the-snapshot.md) — supersedes: replaces snapshot genre authority and its mutation exception while retaining the open vocabulary
 - [Ingest-report type](../../types/ingest-report.md) — implemented-by: durable primary, capture, genre, checksum, and secondary-source contract
 - [Snapshot type](../../types/snapshot.md) — implemented-by: ignored local reading-copy boundary and provisional capture metadata
 - [Source collection contract](../../sources/COLLECTION.md) — implemented-by: tracked-ingest versus local-snapshot ownership and link boundary

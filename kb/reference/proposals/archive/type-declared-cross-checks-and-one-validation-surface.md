@@ -6,7 +6,7 @@ tags: [type-system, kb-maintenance]
 
 # Document validation in working-set context
 
-> **Archived** (see [archive README](./README.md)). Adopted by [ADR 113](../../adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md) in stage one: `commonplace-validate <draft> --artifact <directory> --member <slot>` checks a draft at its member path, and the shared check and self-check call the same path. Stage two was not adopted and has no trigger. The 2026-10-06 state with the separate analyst check command and the workflow-private context helper remains here — design texture only.
+> **Archived** (see [archive README](./README.md)). Adopted by [ADR 113](../../adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md) in stage one: `commonplace-validate <draft> --artifact <directory> --member <slot>` checks a draft at its member path, and the shared check and self-check call the same path. Stage two was not adopted and has no trigger. The 2026-10-06 state with the separate analyst check command and the workflow-private context helper remains here — design texture only.
 
 The directory-type mechanism from ADR 095 validates a set as a whole, and
 the declared layout of

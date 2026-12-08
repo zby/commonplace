@@ -146,4 +146,4 @@ Relevant documentation:
 - [What would `status: current` assert?](./case-studies/what-would-status-current-assert.md) — see-also: a case where a file-only reader could not distinguish endorsement from accurate attribution
 - [Architecture](./architecture.md) — part-of: where global and installed collection-local types sit in the shipped layout
 - [Type system](../tags/type-system-README.md) — see-also: theory explaining why document types exist and what they enable
-- [ADR 018](./adr/018-types-are-path-references-to-instruction-docs.md) — decided-by: the decision establishing path-valued type identity, restored for every type by the two-root search path
+- [ADR 018](./adr/superseded/018-types-are-path-references-to-instruction-docs.md) — decided-by: the decision establishing path-valued type identity, restored for every type by the two-root search path

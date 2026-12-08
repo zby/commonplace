@@ -145,7 +145,7 @@ cost does not record which resolutions are bets.
 
 The prediction was abstracted from one pair in Commonplace's record; the
 pair is its origin, not a test. The proposal behind the artifact-run engine
-([ADR 113](../reference/adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md))
+([ADR 113](../reference/adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md))
 called its premise, that harnesses would bring their own code scheduling,
 "the operator's expectation, not an observed fact", and marked the
 machinery that existed only because code could not launch sub-agents as
@@ -154,10 +154,10 @@ workflows", which ADR 113 adopted).
 [ADR 118](../reference/adr/118-analyses-run-as-a-workflow-over-headless-harnesses.md)
 retired the engine when headless modes let code launch workers. The
 `covered_by` tag mark
-([ADR 026](../reference/adr/026-tag-readme-type-with-completeness-and-coverage-marks.md))
+([ADR 026](../reference/adr/superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md))
 deferred adoption and named no condition for removal; the one head that
 declared it dropped it twice, and
-[ADR 090](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md)
+[ADR 090](../reference/adr/superseded/090-one-completeness-mark-reaches-members-in-one-hop.md)
 retired it because nothing consumed the relation. A test needs conversions
 recorded after this note, with their classification made at conversion.
 
@@ -198,6 +198,6 @@ Relevant Notes:
 - [weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) — mechanism: how role 4's failure operates under named selection conditions
 - [revising an improvement objective is licensed from outside it](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: the weak point, goal change licensed from outside the work
 - [commonplace builds a theory builder and tests whether it learns](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — extends: role 6's worked case
-- [ADR 113](../reference/adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md) — abstracted-from: the conversion whose recorded premise named its retiring condition
-- [ADR 090](../reference/adr/090-one-completeness-mark-reaches-members-in-one-hop.md) — abstracted-from: the conversion that named no condition and was retired by attrition
+- [ADR 113](../reference/adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md) — abstracted-from: the conversion whose recorded premise named its retiring condition
+- [ADR 090](../reference/adr/superseded/090-one-completeness-mark-reaches-members-in-one-hop.md) — abstracted-from: the conversion that named no condition and was retired by attrition
 - [reusable commitment support across kinds of knowledge work](../reference/proposals/reusable-commitment-support-across-kinds-of-knowledge-work.md) — see-also: the architecture-level conjecture this note leaves out

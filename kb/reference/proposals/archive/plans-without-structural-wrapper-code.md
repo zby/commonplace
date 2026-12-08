@@ -9,7 +9,7 @@ type: reference/types/design-proposal.md
 
 The engine runs a typed directory artifact through a plan: model jobs
 write candidates, code jobs check and judge them, and a coverage gate
-releases publication ([ADR 113](../../adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md)).
+releases publication ([ADR 113](../../adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md)).
 A consumer supplies a plan, a type and any handlers. The first consumer,
 the agentic-system analysis, needed a package of handlers beside a plan of
 498 lines. This proposal removes the wrapper code that restates the

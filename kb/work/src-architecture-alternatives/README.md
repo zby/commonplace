@@ -16,7 +16,7 @@ In scope:
 
 Out of scope:
 
-- freshness/execution *semantics* and the selector-vs-runner boundary — accepted in [ADR 032](../../reference/adr/032-review-freshness-uses-db-snapshots-not-git.md);
+- freshness/execution *semantics* and the selector-vs-runner boundary — accepted in [ADR 032](../../reference/adr/superseded/032-review-freshness-uses-db-snapshots-not-git.md);
 - the files-vs-relational *justification* — settled in [files-vs-db-churn](../files-vs-db-churn/files-vs-db.md);
 - generic cross-artifact lineage tables — owned by [lineage-mechanisms](../lineage-mechanisms/README.md);
 - runner adapters and the pair protocol grammar (these are the clean parts; leave them).
@@ -26,7 +26,7 @@ Out of scope:
 These workshops agree on the destination and differ on one axis this workshop has to resolve:
 
 - [files-vs-db-churn](../files-vs-db-churn/files-vs-db.md) argues a *keyed, queryable* store earns its place for review verdicts (cache invalidation over a many-to-many relation).
-- [ADR 032](../../reference/adr/032-review-freshness-uses-db-snapshots-not-git.md) commits accepted input snapshots **to SQLite** and decouples freshness from Git.
+- [ADR 032](../../reference/adr/superseded/032-review-freshness-uses-db-snapshots-not-git.md) commits accepted input snapshots **to SQLite** and decouples freshness from Git.
 
 This workshop asks whether the *source of truth* should be SQLite at all, or an append-only event log with SQLite as a derived index rebuilt from it. Decision baseline: review state — including the log and its snapshots — lives **outside Git** (continuous with ADR-010). That makes Git-churn and Git-survivability non-factors, so the log can't ride in on them; it competes with SQLite-as-store purely on being a plain-text, rebuildable-from-events source of truth. The Git-decoupling goal itself is reachable without a log, so the log-vs-SQLite call is a separate, deliberate decision — not a settled premise.
 

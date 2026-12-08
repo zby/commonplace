@@ -7,7 +7,7 @@ status: superseded
 
 # 029-Review execution unified on (note, gate) pairs
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): one worker call reviews one pair or one bundle of catalog gates on one note, and code checks each review; the shared packing protocol and its parser are gone.
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): one worker call reviews one pair or one bundle of catalog gates on one note, and code checks each review; the shared packing protocol and its parser are gone.
 **Date:** 2026-06-12
 
 ## Context
@@ -42,7 +42,7 @@ Harder / accepted costs:
 
 Relevant Notes:
 
-- [review architecture](../review-architecture.md) — part-of: the subsystem this decision restructures
-- [gate learning from accepted edits](../proposals/gate-learning-from-accepted-edits.md) — see-also: adjacent undecided extension; per-gate accounting interacts with the packing axis
+- [review architecture](../../review-architecture.md) — part-of: the subsystem this decision restructures
+- [gate learning from accepted edits](../../proposals/gate-learning-from-accepted-edits.md) — see-also: adjacent undecided extension; per-gate accounting interacts with the packing axis
 - [031-review state uses run-owned review pairs](./031-review-state-uses-run-owned-review-pairs.md) — see-also: the storage refinement that makes this protocol's pair unit the persistent row
 - [035-review jobs finalize all-or-nothing with derived artifacts](./035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md) — supersedes-in-part: removes partial salvage from live finalization

@@ -17,7 +17,7 @@ A note is bound by two authored contracts: its type spec and its collection's `C
 
 The asymmetry is not just a coverage gap; it distorts contract design. When the type surface is the only natural-language contract with enforcement, clauses migrate to where the machinery is rather than where their scope says they belong — a convention that binds *everything in a collection* gets pushed into a type spec so that something checks it. Symmetric enforcement is what lets the collection/type split be decided by scope (what set of artifacts a clause binds) instead of by which surface happens to have teeth.
 
-The snapshot table is role-neutral ([ADR 032](./032-review-freshness-uses-db-snapshots-not-git.md)), so any repo document can sit on the gate side with no storage change; ADR 038's consequences name `COLLECTION.md`-as-gate as the generalization path.
+The snapshot table is role-neutral ([ADR 032](./superseded/032-review-freshness-uses-db-snapshots-not-git.md)), so any repo document can sit on the gate side with no storage change; ADR 038's consequences name `COLLECTION.md`-as-gate as the generalization path.
 
 ## Decision
 
@@ -52,7 +52,7 @@ Relevant Notes:
 
 - [038-type-conformance reviews use the type spec as the gate](./038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) — extends: the factored-pair mechanism this ADR instantiates for the second contract surface
 - [017-COLLECTION.md is the register convention boundary](./017-collection-md-is-the-register-convention-boundary.md) — extends: the collection contract this ADR makes reviewable; its deferred register-correctness check now exists
-- [012-types for structure, traits for review](./012-types-for-structure-traits-for-review.md) — extends: with both conformance pairs shipped, semantic enforcement attaches to contract surfaces generally, not to traits alone
+- [012-types for structure, traits for review](./superseded/012-types-for-structure-traits-for-review.md) — extends: with both conformance pairs shipped, semantic enforcement attaches to contract surfaces generally, not to traits alone
 - [factored dependency pairs for review freshness](../proposals/factored-dependency-pairs-for-review-freshness.md) — part-of: the proposal whose COLLECTION.md-as-gate item this ADR adopts
 - [Checking retained results trades cost against reliance risk](../../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — rests-on: frames the choice to use COLLECTION.md directly, avoiding restatement drift while reusing the existing freshness machinery
 - [review architecture](../review-architecture.md) — part-of: the code architecture carrying the collection gate source and the shared wrapper rules

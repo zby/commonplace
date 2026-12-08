@@ -11,7 +11,7 @@ tags: []
 Commonplace currently places its grounding reading limit on the review. The
 `semantic/grounding-alignment` criterion lets a pass inspect at most sixteen
 distinct linked artifacts, and sixteen was chosen because it is the corpus p90
-offer ([ADR 079](../../adr/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md)).
+offer ([ADR 079](../../adr/superseded/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md)).
 Two costs follow from that placement. The number is calibrated to a corpus, so
 it has to be recalibrated whenever the corpus's evidence needs move. And when it
 lags, the failure is silent: a reviewer that stops at its limit and returns a
@@ -199,5 +199,5 @@ Relevant Notes:
 
 - [A note is an atomic step relative to the check that reads it](../../../theory/a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md) — rests-on: supplies the artifact-side placement, the unquoted source as the grounding check's unit, and what kind of number N is
 - [A linked note discharges its own grounding, so a citing note owes representation, not re-grounding](../../../theory/a-linked-note-discharges-its-own-grounding-so-a-citing-note-owes.md) — rests-on: supplies the note-link exemption without which the bound would put over half the corpus in violation
-- [079-Grounding reviews budget sixteen distinct linked artifacts](../../adr/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md) — evidenced-by: the interim ceiling and the corpus measurement this option would leave in place as a non-binding ceiling
+- [079-Grounding reviews budget sixteen distinct linked artifacts](../../adr/superseded/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md) — evidenced-by: the interim ceiling and the corpus measurement this option would leave in place as a non-binding ceiling
 - [Grounding alignment gate](../../../instructions/review-gates/semantic/grounding-alignment.md) — procedure: the criterion that carries the review-side budget today and would be unchanged

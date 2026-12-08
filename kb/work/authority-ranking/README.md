@@ -1,6 +1,6 @@
 # Authority ranking
 
-Workshop for designing how sources get ranked by authority — and first, for testing whether "rank" is even the right shape. Opened 2026-07-12 on the maintainer's direction after the genre unification shipped ([ADR 045](../../reference/adr/045-source-genre-is-a-single-open-field-on-the-snapshot.md)): genre is one entry point into authority, authors carry additional impact, and authority is suspected to be **more complicated than a linear rank**.
+Workshop for designing how sources get ranked by authority — and first, for testing whether "rank" is even the right shape. Opened 2026-07-12 on the maintainer's direction after the genre unification shipped ([ADR 045](../../reference/adr/superseded/045-source-genre-is-a-single-open-field-on-the-snapshot.md)): genre is one entry point into authority, authors carry additional impact, and authority is suspected to be **more complicated than a linear rank**.
 
 ## What this workshop is for
 

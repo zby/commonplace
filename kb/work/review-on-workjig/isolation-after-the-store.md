@@ -10,8 +10,8 @@ re-derived. It commissions no build.
 
 Evidence: the write paths in `src/commonplace/lib/review_workflows/` as read
 on 2026-11-11, and the store's guarantees as stated in
-[ADR 035](../../reference/adr/035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md)
-and [ADR 052](../../reference/adr/052-general-freshness-store-review-first-migration.md).
+[ADR 035](../../reference/adr/superseded/035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md)
+and [ADR 052](../../reference/adr/superseded/052-general-freshness-store-review-first-migration.md).
 The store's code is deleted and was not inspected. No concurrent runs were
 executed; every collision below is read from the code, not observed.
 

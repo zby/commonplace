@@ -98,7 +98,7 @@ The atomic instructions, where they live and who uses them:
 
 Shipped constraints this proposal must respect:
 
-- [ADR 080](../adr/080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) keeps every claim-level change with the author. No edit operation changes a title, thesis or title-as-claim.
+- [ADR 080](../adr/superseded/080-full-passes-hand-claim-changes-back-as-a-pending-revise.md) keeps every claim-level change with the author. No edit operation changes a title, thesis or title-as-claim.
 - The [review system](../README-REVIEW-SYSTEM.md) asks that each operation be evaluated alone before its composition is trusted.
 - The operator-decision record is `commonplace-review decisions` under [ADR 130](../adr/130-the-operator-decision-record-is-a-query-over-the-state-tree.md). It reads what runs leave in the state tree.
 - A rejection or deferral carries the operator's reason, and a deferral its revisit condition; the validator enforces both for every answers file.

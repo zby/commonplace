@@ -7,7 +7,7 @@ status: superseded
 
 # 032-Review freshness uses DB snapshots, not Git
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): freshness is still independent of Git, but it compares hashes recorded in each result file with the current files; SQLite snapshots and the model partition are gone.
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): freshness is still independent of Git, but it compares hashes recorded in each result file with the current files; SQLite snapshots and the model partition are gone.
 **Date:** 2026-06-24
 
 ## Context
@@ -85,4 +85,4 @@ Relevant Notes:
 - [033-honest review state behind a versioned migration substrate](./033-honest-review-run-state.md) — see-also: the next review-store refinement, adding queued state
 - [035-review jobs finalize all-or-nothing with derived artifacts](./035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md) — extends: derives artifact paths and guards accepted evidence through completed jobs
 - [030-Harness-facing seams: batch prepare/ingest endpoints and runner adapters](./030-harness-facing-seams-batch-endpoints-and-runner-adapters.md) — historical: an intermediate execution seam that remained a consumer of freshness rather than part of freshness state
-- [storage](../storage-architecture.md) — part-of: the broader storage boundary for authored markdown, derived reports, and SQLite-backed review state
+- [storage](../../storage-architecture.md) — part-of: the broader storage boundary for authored markdown, derived reports, and SQLite-backed review state

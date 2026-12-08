@@ -7,10 +7,10 @@ status: superseded
 
 # 012-types-for-structure-traits-for-review
 
-**Status:** superseded by [ADR 144](./144-types-carry-portable-value-contracts-for-procedures.md) (2026-12-08)
+**Status:** superseded by [ADR 144](../144-types-carry-portable-value-contracts-for-procedures.md) (2026-12-08)
 **Date:** 2026-04-08
 
-Amended by [ADR-038](./038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) and [ADR-041](./041-collection-conformance-reviews-use-collection-md-as-the-gate.md): type specs and `COLLECTION.md` contracts are also semantically reviewed through conformance pairs, so types carry semantic value alongside structure and traits are an additional opt-in semantic axis rather than the only one. The boundary test below still decides where a *new distinction* lives.
+Amended by [ADR-038](../038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) and [ADR-041](../041-collection-conformance-reviews-use-collection-md-as-the-gate.md): type specs and `COLLECTION.md` contracts are also semantically reviewed through conformance pairs, so types carry semantic value alongside structure and traits are an additional opt-in semantic axis rather than the only one. The boundary test below still decides where a *new distinction* lives.
 
 ## Context
 
@@ -57,7 +57,7 @@ That made it unclear whether moving a file between directories changed its type 
 
 Relevant Notes:
 
-- [ADR 144 — Types carry portable value contracts for procedures](./144-types-carry-portable-value-contracts-for-procedures.md) — superseded-by: replaces the structural-only type admission rule and outdated bare-name and two-file definition rules while restating surviving identity and validation boundaries
-- [Collections and types](../collections-and-types.md) — implemented-by: the shipped model that applies structural types through path-valued contracts
-- [ADR-038: type-conformance reviews use the type spec as the gate](./038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) — amended-by: makes the type contract itself semantically reviewable
-- [ADR-041: collection-conformance reviews use COLLECTION.md as the gate](./041-collection-conformance-reviews-use-collection-md-as-the-gate.md) — amended-by: extends the same enforcement to the collection contract surface
+- [ADR 144 — Types carry portable value contracts for procedures](../144-types-carry-portable-value-contracts-for-procedures.md) — superseded-by: replaces the structural-only type admission rule and outdated bare-name and two-file definition rules while restating surviving identity and validation boundaries
+- [Collections and types](../../collections-and-types.md) — implemented-by: the shipped model that applies structural types through path-valued contracts
+- [ADR-038: type-conformance reviews use the type spec as the gate](../038-type-conformance-reviews-use-the-type-spec-as-the-gate.md) — amended-by: makes the type contract itself semantically reviewable
+- [ADR-041: collection-conformance reviews use COLLECTION.md as the gate](../041-collection-conformance-reviews-use-collection-md-as-the-gate.md) — amended-by: extends the same enforcement to the collection contract surface

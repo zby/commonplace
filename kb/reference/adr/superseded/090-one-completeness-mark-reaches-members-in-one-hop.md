@@ -7,9 +7,9 @@ status: superseded
 
 # 090-One completeness mark reaches members in one hop
 
-**Status:** superseded by [ADR 140](./140-tag-heads-are-selective.md); the one-hop mark below describes the former contract.
+**Status:** superseded by [ADR 140](../140-tag-heads-are-selective.md); the one-hop mark below describes the former contract.
 **Date:** 2026-09-26
-**Amends:** [ADR 026](./026-tag-readme-type-with-completeness-and-coverage-marks.md) (retires `covered_by`, redefines `complete`) and [ADR 089](./089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) (point 6, which kept both marks)
+**Amends:** [ADR 026](./026-tag-readme-type-with-completeness-and-coverage-marks.md) (retires `covered_by`, redefines `complete`) and [ADR 089](../089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) (point 6, which kept both marks)
 
 ## Context
 

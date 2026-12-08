@@ -7,7 +7,7 @@ status: superseded
 
 # 035-Review jobs finalize all-or-nothing with derived artifacts
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): jobs, finalization and derived job artifacts are gone; a worker call's reviews are checked together, and only an accepted call writes result files.
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): jobs, finalization and derived job artifacts are gone; a worker call's reviews are checked together, and only an accepted call writes result files.
 **Date:** 2026-07-01
 
 ## Context
@@ -48,7 +48,7 @@ Deferred:
 
 ## Considered alternatives
 
-The later proposal **Harness-orchestrated review sweeps** supplied the operating-procedure option space for this decision's parent-owned dispatch seam. Its adopted outcome is the harness-neutral [`run-review-batches`](../../instructions/run-review-batches.md) instruction: the parent selects and creates jobs, schedules one hermetic review worker per returned job within the harness concurrency limit, finalizes each output, and verifies freshness. This procedure has now been exercised through both supported agent harnesses, so the proposal's portability trigger is met.
+The later proposal **Harness-orchestrated review sweeps** supplied the operating-procedure option space for this decision's parent-owned dispatch seam. Its adopted outcome is the harness-neutral [`run-review-batches`](../../../instructions/run-review-batches.md) instruction: the parent selects and creates jobs, schedules one hermetic review worker per returned job within the harness concurrency limit, finalizes each output, and verifies freshness. This procedure has now been exercised through both supported agent harnesses, so the proposal's portability trigger is met.
 
 - **A package-owned scheduler or runner adapter** was rejected. Concurrency, budgets, retries, and model calls are harness capabilities; duplicating them in Commonplace would add a weaker orchestration layer around deterministic endpoints that already compose.
 - **A saved vendor-specific workflow script** was rejected as the framework form. It would bind the procedure to one proprietary orchestration API and its argument, sandbox, and telemetry behavior. The instruction states roles and invariants that either harness can execute through its native worker surface.
@@ -80,4 +80,4 @@ Relevant Notes:
 - [033-Honest review state behind a versioned migration substrate](./033-honest-review-run-state.md) — supersedes-in-part: keeps honest queued work but removes running/start state.
 - [032-Review freshness uses DB snapshots, not Git](./032-review-freshness-uses-db-snapshots-not-git.md) — extends: reinforces DB-owned accepted baselines through the guarded current-acceptance view.
 - [029-review execution unified on (note, gate) pairs](./029-review-execution-unified-on-note-gate-pairs.md) — supersedes-in-part: keeps the pair grammar and packing model while removing partial salvage from live finalization.
-- [review system](../README-REVIEW-SYSTEM.md) — implemented-by: current operator-facing workflow.
+- [review system](../../README-REVIEW-SYSTEM.md) — implemented-by: current operator-facing workflow.

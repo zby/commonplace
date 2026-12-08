@@ -7,7 +7,7 @@ status: superseded
 
 # 043-Review state separates completion, outcomes, and freshness baselines
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): completion, outcome and baseline rows are gone; a result file carries the outcome (`pass`, `warn`, `fail` or `report`) and the hashes freshness compares; a worker that cannot judge writes a problem file instead of `ERROR`.  
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): completion, outcome and baseline rows are gone; a result file carries the outcome (`pass`, `warn`, `fail` or `report`) and the hashes freshness compares; a worker that cannot judge writes a problem file instead of `ERROR`.  
 **Date:** 2026-07-11  
 **Supersedes in part:** [ADR-035](./035-review-jobs-finalize-all-or-nothing-with-derived-artifacts.md), [ADR-036](./036-review-acceptance-is-current-state-not-append-only-history.md)
 
@@ -47,6 +47,6 @@ The stronger invariants cost stricter writes: every baseline snapshot is non-nul
 
 Relevant Notes:
 
-- [Review system](../README-REVIEW-SYSTEM.md) — implemented-by: operator vocabulary and protocol
-- [Review system architecture](../review-architecture.md) — implemented-by: canonical-state, finalization, and freshness boundaries
-- [Storage architecture](../storage-architecture.md) — part-of: current SQLite storage boundary
+- [Review system](../../README-REVIEW-SYSTEM.md) — implemented-by: operator vocabulary and protocol
+- [Review system architecture](../../review-architecture.md) — implemented-by: canonical-state, finalization, and freshness boundaries
+- [Storage architecture](../../storage-architecture.md) — part-of: current SQLite storage boundary

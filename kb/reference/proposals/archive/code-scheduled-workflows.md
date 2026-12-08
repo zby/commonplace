@@ -5,7 +5,7 @@ type: reference/types/design-proposal.md
 
 # Code-scheduled workflows
 
-> **Archived** (see [archive README](./README.md)). Adopted by [ADR 113](../../adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md): the engine in `commonplace.artifactrun` with the `commonplace-run` and `commonplace-analysis` commands carries the live design; this proposal's first implementation was replaced on 2026-10-07. The 2026-09-29 prose-schedule state, the `step`/`report`/`agent()` vocabulary and the open choices on recovery, core placement and rerun timing remain here — design texture only.
+> **Archived** (see [archive README](./README.md)). Adopted by [ADR 113](../../adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md): the engine in `commonplace.artifactrun` with the `commonplace-run` and `commonplace-analysis` commands carries the live design; this proposal's first implementation was replaced on 2026-10-07. The 2026-09-29 prose-schedule state, the `step`/`report`/`agent()` vocabulary and the open choices on recovery, core placement and rerun timing remain here — design texture only.
 
 [`analyse-agentic-system`](../../../agentic-system-analyses/instructions/analyse-agentic-system/SKILL.md) is a multi-step workflow whose schedule lives in prose. The coordinating agent reads the skill, decides what runs next, launches workers, checks their outputs and carries values between steps. Claude Code's [dynamic workflows](../../../agentic-systems/reviews/claude-code-dynamic-workflows.md) move that schedule into a script, but the script runs only in Claude Code and cannot read files or run commands. This proposal gets as close to a code scheduler as a harness without one permits. A Commonplace program runs the workflow, keeps all run state on disk, and stops only where it needs a sub-agent. The parent agent launches the sub-agents the program names and runs the program again.
 
@@ -18,7 +18,7 @@ type: reference/types/design-proposal.md
   and required route fields were separate proposals; their implemented choices
   are now [workflow-owned opening](../../adr/101-open-analysis-runs-through-workflow-start.md)
   and [route-field acceptance](../../adr/100-check-required-route-fields-at-member-acceptance.md).
-- Review jobs already use the worker contract this proposal reuses: code generates each job's `prompt.md`, and the worker reads only that prompt and writes one output ([ADR 067](../../adr/067-review-workers-read-one-prompt-and-write-one-output.md)). The parent dispatches through [run review batches](../../../instructions/run-review-batches.md), which needs only the ability to launch a sub-agent with a prompt.
+- Review jobs already use the worker contract this proposal reuses: code generates each job's `prompt.md`, and the worker reads only that prompt and writes one output ([ADR 067](../../adr/superseded/067-review-workers-read-one-prompt-and-write-one-output.md)). The parent dispatches through [run review batches](../../../instructions/run-review-batches.md), which needs only the ability to launch a sub-agent with a prompt.
 - Claude Code dynamic workflows exist only in Claude Code. The script sandbox has no filesystem or shell, the resume journal is session-local, and a run takes no mid-run user input.
 
 ## The problem
@@ -238,5 +238,5 @@ Relevant Notes:
 - [bounded-context orchestration model](../../../theory/bounded-context-orchestration-model.md) — rests-on: the select/call form whose `call_all` is the one element left to the agent orchestrator
 - [scheduler-LLM separation exploits an error-correction asymmetry](../../../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — rests-on: why moving exact schedule state from the coordinator's context into code is expected to remove a class of errors
 - [the practical scheduler is the host language](../../../theory/the-practical-scheduler-is-the-host-language.md) — rests-on: the definition is host-language code, and run state is reified on disk because the run outlives each process
-- [067-Review workers read one prompt and write one output](../../adr/067-review-workers-read-one-prompt-and-write-one-output.md) — see-also: the worker contract every job record reuses
+- [067-Review workers read one prompt and write one output](../../adr/superseded/067-review-workers-read-one-prompt-and-write-one-output.md) — see-also: the worker contract every job record reuses
 - [Open analysis runs through workflow start](../../adr/101-open-analysis-runs-through-workflow-start.md) — see-also: the analysis definition's implemented opening operation

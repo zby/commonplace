@@ -8,7 +8,7 @@ No artifact class is intrinsically a source or a derivative. A source snapshot, 
 
 ## Current phase (v1 — shipped)
 
-v1 landed in [ADR 052](../../reference/adr/052-general-freshness-store-review-first-migration.md) and freshness architecture (`kb/reference/freshness-architecture.md`). [ADR 065](../../reference/adr/065-publish-only-supported-freshness-transitions.md) later withdrew the generic accept placeholder because v1 has no non-review target. This workshop may close after operators confirm migration on external copies.
+v1 landed in [ADR 052](../../reference/adr/superseded/052-general-freshness-store-review-first-migration.md) and freshness architecture (`kb/reference/freshness-architecture.md`). [ADR 065](../../reference/adr/superseded/065-publish-only-supported-freshness-transitions.md) later withdrew the generic accept placeholder because v1 has no non-review target. This workshop may close after operators confirm migration on external copies.
 
 Shipped scope — **review-first migration** onto a general operational store:
 
@@ -33,7 +33,7 @@ Referential-check class design (general cross-artifact prose validation, positio
 
 ## Implemented foundation
 
-[ADR 051](../../reference/adr/051-full-pass-packets-own-guarded-captures-and-resolutions.md) shipped the first non-review artifact-version case: packet-owned captures, shared UTF-8 SHA-256 hashing, guarded comparison, and report-resolution validation. Full-pass owns its persistence and guard command; this workshop adds the **operational-store** baseline mesh for targets whose state has no natural owner artifact.
+[ADR 051](../../reference/adr/superseded/051-full-pass-packets-own-guarded-captures-and-resolutions.md) shipped the first non-review artifact-version case: packet-owned captures, shared UTF-8 SHA-256 hashing, guarded comparison, and report-resolution validation. Full-pass owns its persistence and guard command; this workshop adds the **operational-store** baseline mesh for targets whose state has no natural owner artifact.
 
 Review freshness baselines now live in `commonplace-store.sqlite` as `review-pair` targets over generic tables; `review-store.sqlite` remains the schema-v7 backup.
 
@@ -52,7 +52,7 @@ Freshness selection compares registered accepted versions with current versions 
 
 | adjacent work | relationship |
 |---|---|
-| [ADR 051](../../reference/adr/051-full-pass-packets-own-guarded-captures-and-resolutions.md) | consumes shipped guard/capture; may share diff helpers |
+| [ADR 051](../../reference/adr/superseded/051-full-pass-packets-own-guarded-captures-and-resolutions.md) | consumes shipped guard/capture; may share diff helpers |
 | [lineage-mechanisms](../lineage-mechanisms/README.md) | vocabulary and storage-weight theory |
 | [kb-graph-loader](../kb-graph-loader/README.md) | shared indexes for deterministic referential checks |
 | [bulk-operations](../bulk-operations/README.md) | executes selected refresh at scale |

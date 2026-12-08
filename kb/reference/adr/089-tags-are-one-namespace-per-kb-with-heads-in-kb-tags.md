@@ -9,7 +9,7 @@ status: accepted
 
 **Status:** accepted
 **Date:** 2026-09-25
-**Refines:** [ADR 026](./026-tag-readme-type-with-completeness-and-coverage-marks.md) (keeps the `tag-readme` type, weight gates, and marks; retires its hub binding and fixes the scope its marks range over)
+**Refines:** [ADR 026](./superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md) (keeps the `tag-readme` type, weight gates, and marks; retires its hub binding and fixes the scope its marks range over)
 
 **Amended by:** [ADR 140](./140-tag-heads-are-selective.md) retires completeness marks and the search shortcut. [ADR 141](./141-list-tag-members-by-collection.md) subsequently retires the participation declaration and includes tagged sources. The namespace and heads remain.
 
@@ -37,7 +37,7 @@ Usage evidence bounds how much machinery the decision may carry. A survey of abo
 
 5. **No cross-KB membership.** A host artifact cannot be a member of a library tag, because the library is read-only. A host may reuse a library tag string; it is then the host's own tag, with the host's own head or none. A query that unions two KBs' sweeps is an explicit query and asserts nothing about either KB's marks.
 
-6. **Marks keep ADR 026's semantics at the declared scope, and are never forced.** `complete` and `covered_by` remain validated caches of exact membership, enforced-or-omitted. (*Amended by [ADR 090](./090-one-completeness-mark-reaches-members-in-one-hop.md): one mark, `complete`, meaning one-hop reach; `covered_by` retired.*) When a mark cannot be made true without a weak child tag or a tag created to hold a few notes, the mark is dropped and the head lists the uncovered members by hand.
+6. **Marks keep ADR 026's semantics at the declared scope, and are never forced.** `complete` and `covered_by` remain validated caches of exact membership, enforced-or-omitted. (*Amended by [ADR 090](./superseded/090-one-completeness-mark-reaches-members-in-one-hop.md): one mark, `complete`, meaning one-hop reach; `covered_by` retired.*) When a mark cannot be made true without a weak child tag or a tag created to hold a few notes, the mark is dropped and the head lists the uncovered members by hand.
 
 7. **No exact resolver and no new tag relations.** The collector that scans participating collections, and the validator and site build that consume it, are the whole membership machinery. `covered_by` remains the only typed tag-to-tag relation.
 

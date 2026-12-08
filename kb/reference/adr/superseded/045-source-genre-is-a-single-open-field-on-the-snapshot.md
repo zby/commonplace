@@ -7,7 +7,7 @@ status: superseded
 
 # 045-Source genre is a single open field on the snapshot
 
-**Status:** superseded by [ADR 072](./072-ingests-own-source-authority-and-snapshots-are-local.md)
+**Status:** superseded by [ADR 072](../072-ingests-own-source-authority-and-snapshots-are-local.md)
 
 **Date:** 2026-07-12
 
@@ -19,7 +19,7 @@ The closed enum also forced downstream KBs to extend the framework schema by PR 
 
 ## Decision
 
-The snapshot schema requires a `genre` field. Its known values are the former `source_type` vocabulary, expressed as an enum with `severity: warn` (the per-constraint severity machinery of [ADR 024](./024-schema-severity-is-per-constraint-fail-by-default.md)): a missing field fails validation, an off-list value warns. The vocabulary and value meanings live in the snapshot type spec; extension is deliberate and framework-schema-free.
+The snapshot schema requires a `genre` field. Its known values are the former `source_type` vocabulary, expressed as an enum with `severity: warn` (the per-constraint severity machinery of [ADR 024](../024-schema-severity-is-per-constraint-fail-by-default.md)): a missing field fails validation, an off-list value warns. The vocabulary and value meanings live in the snapshot type spec; extension is deliberate and framework-schema-free.
 
 The ingest-report schema drops `source_type` from its required fields and explicitly rejects it. The report reads the paired snapshot's `genre` for lens selection and restates it only in Classification prose. If ingestion's closer reading contradicts the capture-time classification, the agent corrects the snapshot's `genre` in place — the snapshot is the single ground truth, and the type spec reframes this one field as capture metadata rather than analysis.
 
@@ -50,6 +50,6 @@ The change is breaking: `source_type` in ingest-report frontmatter is rejected r
 Relevant Notes:
 
 - [Collections never own frontmatter semantics](https://github.com/zby/commonplace/blob/fe5e96c25123a520029a8623fa1043d62674a152/kb/reference/collections-never-own-frontmatter-semantics.md) — implements: values extend, meanings stay type-owned — the boundary this mechanism respects
-- [ADR 024: schema severity is per-constraint, fail by default](./024-schema-severity-is-per-constraint-fail-by-default.md) — implemented-by: the existing machinery that makes the enum warn instead of fail
-- [Snapshot type](../../types/snapshot.md) — implemented-by: the field, vocabulary, and correction contract
-- [Ingest-report type](../../types/ingest-report.md) — implemented-by: lens selection from the snapshot's genre and the field's removal
+- [ADR 024: schema severity is per-constraint, fail by default](../024-schema-severity-is-per-constraint-fail-by-default.md) — implemented-by: the existing machinery that makes the enum warn instead of fail
+- [Snapshot type](../../../types/snapshot.md) — implemented-by: the field, vocabulary, and correction contract
+- [Ingest-report type](../../../types/ingest-report.md) — implemented-by: lens selection from the snapshot's genre and the field's removal

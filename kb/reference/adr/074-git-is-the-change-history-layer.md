@@ -29,7 +29,7 @@ system-definition force only through a consumption path
 Applied to documentation, this says: a reference passage is justified by
 naming the change operation that must read it before acting.
 
-Git's position was underspecified in the other direction. [ADR 032](./032-review-freshness-uses-db-snapshots-not-git.md)
+Git's position was underspecified in the other direction. [ADR 032](./superseded/032-review-freshness-uses-db-snapshots-not-git.md)
 and [ADR 039](./039-tool-visibility-is-package-owned-and-git-is-never-invoked.md)
 removed git from tool correctness. [ADR 056](./056-adopted-and-retired-proposals-archive-out-of-the-frontier.md)
 established that git history is not the archive for deleted content, because

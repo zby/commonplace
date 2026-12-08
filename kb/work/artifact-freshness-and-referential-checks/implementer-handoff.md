@@ -3,7 +3,7 @@
 > **Historical implementation handoff (2026-07-13).** The generic accept
 > portion of this plan did not become an operable capability and was withdrawn
 > on 2026-08-19 by
-> [ADR 065](../../reference/adr/065-publish-only-supported-freshness-transitions.md).
+> [ADR 065](../../reference/adr/superseded/065-publish-only-supported-freshness-transitions.md).
 > Its mentions below are retained as dated design evidence, not current
 > instructions.
 

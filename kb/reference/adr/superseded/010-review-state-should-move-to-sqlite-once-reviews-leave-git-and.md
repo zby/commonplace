@@ -7,7 +7,7 @@ status: superseded
 
 # 010-review state should move to sqlite once reviews leave git and accumulate operational metadata
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): review state lives in one result file per (note, criterion) pair under `kb/reports/state/review/results/`, not in SQLite.
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): review state lives in one result file per (note, criterion) pair under `kb/reports/state/review/results/`, not in SQLite.
 **Date:** 2026-04-01
 
 ## Context
@@ -54,6 +54,6 @@ The boundary is: files remain the right default for authored knowledge under git
 
 Relevant Notes:
 
-- [007-reports-directory-for-generated-snapshots](./007-reports-directory-for-generated-snapshots.md) — enables: review artifacts had already moved into `kb/reports/`, which clarified that they were generated operational outputs rather than core notes
-- [review system](../README-REVIEW-SYSTEM.md) — implements: the current DB-backed review workflow and command surface that followed from this decision
+- [007-reports-directory-for-generated-snapshots](../007-reports-directory-for-generated-snapshots.md) — enables: review artifacts had already moved into `kb/reports/`, which clarified that they were generated operational outputs rather than core notes
+- [review system](../../README-REVIEW-SYSTEM.md) — implements: the current DB-backed review workflow and command surface that followed from this decision
 - [031-review state uses run-owned review pairs](./031-review-state-uses-run-owned-review-pairs.md) — superseded-by: refines the concrete schema while preserving this ADR's SQLite boundary

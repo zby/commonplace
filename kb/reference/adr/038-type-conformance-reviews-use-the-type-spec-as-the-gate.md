@@ -16,7 +16,7 @@ status: accepted
 
 A note's type binds it twice: structurally through the schema, which the deterministic validator checks, and semantically through the type spec's authoring instructions, which nothing checked. Editing a type's authoring bar could silently invalidate every note of that type with no mechanism that noticed.
 
-The check could not be an ordinary review gate. A gate that restates the type contract is a derived copy that drifts; a gate that leans on the type spec carries a dependency the freshness hash never sees — review freshness compares exactly two snapshots, note text and gate text ([ADR 032](./032-review-freshness-uses-db-snapshots-not-git.md)), so a type edit changes neither and every acceptance stays falsely fresh.
+The check could not be an ordinary review gate. A gate that restates the type contract is a derived copy that drifts; a gate that leans on the type spec carries a dependency the freshness hash never sees — review freshness compares exactly two snapshots, note text and gate text ([ADR 032](./superseded/032-review-freshness-uses-db-snapshots-not-git.md)), so a type edit changes neither and every acceptance stays falsely fresh.
 
 The rejected alternative — watching the type spec as a third input on other gates' pairs — required a third acceptance column, taught ack a new input shape, and left the trivial-ack path to be rebuilt. The factored-pairs generalization and a cohort-scoped ack remain open in [factored dependency pairs for review freshness](../proposals/factored-dependency-pairs-for-review-freshness.md).
 
@@ -53,8 +53,8 @@ Harder / accepted costs:
 
 Relevant Notes:
 
-- [032-review freshness uses DB snapshots, not Git](./032-review-freshness-uses-db-snapshots-not-git.md) — extends: the role-neutral snapshot substrate that lets a type spec sit on the gate side without schema change
-- [012-types for structure, traits for review](./012-types-for-structure-traits-for-review.md) — extends: the type/trait boundary, making the type contract itself reviewable
+- [032-review freshness uses DB snapshots, not Git](./superseded/032-review-freshness-uses-db-snapshots-not-git.md) — extends: the role-neutral snapshot substrate that lets a type spec sit on the gate side without schema change
+- [012-types for structure, traits for review](./superseded/012-types-for-structure-traits-for-review.md) — extends: the type/trait boundary, making the type contract itself reviewable
 - [Checking retained results trades cost against reliance risk](../../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — rests-on: frames the choice to use the type spec directly, avoiding restatement drift while reusing the two-input freshness machinery
 - [a note's outbound links are a cheap over-approximation of its dependencies](../../theory/outbound-links-over-approximate-note-dependencies.md) — rests-on: the build-product/prerequisite model; factored two-input pairs are its cheapest review-side realization
 - [review system](../README-REVIEW-SYSTEM.md) — part-of: the operator-facing concepts the conformance pair reuses unchanged

@@ -6,10 +6,10 @@ status: superseded
 
 # 113 — Artifact runs execute declared plans with pinned judgments
 
-**Status:** superseded by [ADR 118](./118-analyses-run-as-a-workflow-over-headless-harnesses.md) (2026-10-19): the engine, its plan model, hand-outs, judgments, coverage and run state are retired; `commonplace-validate <draft> --artifact <dir> --role <role>` stays.
+**Status:** superseded by [ADR 118](../118-analyses-run-as-a-workflow-over-headless-harnesses.md) (2026-10-19): the engine, its plan model, hand-outs, judgments, coverage and run state are retired; `commonplace-validate <draft> --artifact <dir> --role <role>` stays.
 **Date:** 2026-10-09
 
-**Amended by:** [ADR 117](./117-plans-derive-their-structural-jobs-from-the-type.md). The two open items below, standard handlers and plan compaction, are decided there; the consequence that every check job needs a handler no longer holds; the analysis command's `report` subcommand is `inspect` (ADR 116).
+**Amended by:** [ADR 117](../117-plans-derive-their-structural-jobs-from-the-type.md). The two open items below, standard handlers and plan compaction, are decided there; the consequence that every check job needs a handler no longer holds; the analysis command's `report` subcommand is `inspect` (ADR 116).
 
 ## Context
 
@@ -62,7 +62,7 @@ library file, a member by role, a job's latest completed output, its
 latest completed attempt record, a version that record was handed, a
 judgment by role, relation and outcome, a producer's current refusal, or
 the artifact's coverage. Roles, relations and required members come from
-the type's layout ([ADR 111](./111-directory-types-declare-their-layout.md));
+the type's layout ([ADR 111](../111-directory-types-declare-their-layout.md));
 the plan adds only who produces what from what. Starting a run fixes the
 plan and the type for that run.
 

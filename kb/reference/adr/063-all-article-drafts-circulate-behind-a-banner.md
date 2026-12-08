@@ -12,7 +12,7 @@ status: accepted
 
 ## Context
 
-[ADR 057](./057-articles-use-an-editorial-profile-and-excluded-drafts.md) put unfinished articles in a site-excluded subtree; [ADR 062](./062-drafts-may-circulate-at-the-root-behind-a-draft-banner.md) added a second kind of draft at the collection root for comments. The distinction made authors decide placement, visibility, approval, and discovery path before writing or circulating, and made publication relocate the file and repair its links, yet it has no useful case: article drafts are meant to circulate for comments, and the banner already tells readers that claims, structure, and thesis may change without notice. The excluded subtree adds ceremony without strengthening the reader contract.
+[ADR 057](./057-articles-use-an-editorial-profile-and-excluded-drafts.md) put unfinished articles in a site-excluded subtree; [ADR 062](./superseded/062-drafts-may-circulate-at-the-root-behind-a-draft-banner.md) added a second kind of draft at the collection root for comments. The distinction made authors decide placement, visibility, approval, and discovery path before writing or circulating, and made publication relocate the file and repair its links, yet it has no useful case: article drafts are meant to circulate for comments, and the banner already tells readers that claims, structure, and thesis may change without notice. The excluded subtree adds ceremony without strengthening the reader contract.
 
 ## Decision
 
@@ -54,6 +54,6 @@ Harder / accepted costs:
 Relevant Notes:
 
 - [ADR 057 — Articles use an editorial profile and excluded drafts](./057-articles-use-an-editorial-profile-and-excluded-drafts.md) — supersedes: removes its excluded-draft placement while retaining the local article contract and published-body lifecycle
-- [ADR 062 — Drafts may circulate at the root behind a draft banner](./062-drafts-may-circulate-at-the-root-behind-a-draft-banner.md) — supersedes: makes its optional circulating mode the only draft mode and removes its approval and discovery-path gates
+- [ADR 062 — Drafts may circulate at the root behind a draft banner](./superseded/062-drafts-may-circulate-at-the-root-behind-a-draft-banner.md) — supersedes: makes its optional circulating mode the only draft mode and removes its approval and discovery-path gates
 - [Publish an article](../../instructions/publish-an-article.md) — implemented-by: executes the stable-path promotion this decision defines
 - [Documentation site](../documentation-site.md) — part-of: circulation channel that now renders every article draft

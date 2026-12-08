@@ -246,7 +246,7 @@ overclaim; replacements at 1240 and commit result 1252 (`34cb6d431`) correct it.
 The inspected correction sequence does not show a new ADR-body read after the
 addition. It cannot establish late consultation.
 
-Independent reading of [ADR 026](../../reference/adr/026-tag-readme-type-with-completeness-and-coverage-marks.md)
+Independent reading of [ADR 026](../../reference/adr/superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md)
 shows both the accelerator language and the consumer's skipped-search behavior.
 That makes broader reading a plausible preventive hypothesis, but the trace
 supports **insufficient inference from already available material**, not a

@@ -57,7 +57,7 @@ The engine's and the analysis's words are registered in one place: the
 workshop glossary while the workshop is open, then a reference vocabulary
 page it extracts into at closure. The register lists the word and its
 definition; the API column goes, since the identifier is derivable from
-the word. [ADR 113](./113-artifact-runs-execute-declared-plans-with-pinned-judgments.md)'s
+the word. [ADR 113](./superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md)'s
 word list is the seed of that page.
 
 ## Considered alternatives

@@ -136,4 +136,4 @@ Relevant Notes:
 - [Storage](../storage-architecture.md) — implemented-by: distinguishes reconstructable views, retained judgment evidence, stateful packets, and canonical database state
 - [Content routing](../content-routing.md) — rests-on: routes by regeneration source and consumer rather than output name
 - [ADR 039](./039-tool-visibility-is-package-owned-and-git-is-never-invoked.md) — rests-on: validation markers do not make ignored report payloads invisible
-- [ADR 051](./051-full-pass-packets-own-guarded-captures-and-resolutions.md) — example: generated local packets whose actionable state prevents cache treatment
+- [ADR 051](./superseded/051-full-pass-packets-own-guarded-captures-and-resolutions.md) — example: generated local packets whose actionable state prevents cache treatment

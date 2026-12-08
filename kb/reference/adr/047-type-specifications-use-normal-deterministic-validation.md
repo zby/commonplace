@@ -12,7 +12,7 @@ status: accepted
 
 ## Context
 
-[ADR 018](./018-types-are-path-references-to-instruction-docs.md) made each type definition a Markdown note whose own `type:` is `kb/types/type-spec.md`. The deterministic validator nevertheless excluded `types/` directories from collection targets and compensated with a workspace-wide batch pass.
+[ADR 018](./superseded/018-types-are-path-references-to-instruction-docs.md) made each type definition a Markdown note whose own `type:` is `kb/types/type-spec.md`. The deterministic validator nevertheless excluded `types/` directories from collection targets and compensated with a workspace-wide batch pass.
 
 That pass did not validate a candidate as a type-spec note: it resolved the type named by the candidate's `type:` field, without applying the type-spec schema to the candidate or resolving the candidate's own `schema:` declaration. Used types received stronger incidental checking when an instance resolved them, while unused types could remain malformed.
 

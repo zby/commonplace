@@ -173,7 +173,7 @@ Relevant Notes:
 
 - [Document types state value invariants for procedure parameters](../../theory/document-types-state-value-invariants-for-procedure-parameters.md) — rests-on: whole-artifact function should not become a family of types unless each distinction entails a checkable artifact contract
 - [What would `status: current` assert?](../case-studies/what-would-status-current-assert.md) — see-also: the earlier status design illustrates the ambiguity a routing consumer would face if it lacked the collection context
-- [ADR 012: types for structure, traits for review](../adr/012-types-for-structure-traits-for-review.md) — compares-with: the existing type and trait routing surfaces that a dedicated function axis would supplement or reuse
+- [ADR 012: types for structure, traits for review](../adr/superseded/012-types-for-structure-traits-for-review.md) — compares-with: the existing type and trait routing surfaces that a dedicated function axis would supplement or reuse
 - [ADR 092: Write briefs are optional sidecars named by a validated pointer](../adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md) — compares-with: the adopted optional brief is one possible carrier for retained function intent but cannot be assumed for every artifact
 - [Deterministic write-context assembly](./deterministic-write-context-assembly.md) — see-also: the proposed closed assembly path required if function intent is loaded from a separate artifact
 - Run a full improvement pass on one note (retired by ADR 135) — procedure: the first intended consumer whose artifact-level methods currently couple claim function with atomic composition

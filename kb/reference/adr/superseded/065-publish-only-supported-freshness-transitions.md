@@ -7,7 +7,7 @@ status: superseded
 
 # 065-Publish only supported freshness transitions
 
-**Status:** superseded by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): the store and every transition it published are deleted.  
+**Status:** superseded by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): the store and every transition it published are deleted.  
 **Date:** 2026-08-19  
 **Amends:** [ADR 052](./052-general-freshness-store-review-first-migration.md)
 
@@ -75,5 +75,5 @@ complete dependency set and acknowledging a displayed change.
 
 Relevant Notes:
 
-- Freshness architecture, retired with the store by [ADR 127](./127-review-runs-as-workflows-over-result-files.md) — implemented-by: the retained transition and command surfaces
-- [Collection-as-artifact freshness](../proposals/collection-as-artifact-freshness.md) — future-work: a possible first non-review target
+- Freshness architecture, retired with the store by [ADR 127](../127-review-runs-as-workflows-over-result-files.md) — implemented-by: the retained transition and command surfaces
+- [Collection-as-artifact freshness](../../proposals/collection-as-artifact-freshness.md) — future-work: a possible first non-review target

@@ -7,9 +7,9 @@ status: superseded
 
 # 080-Full passes hand claim changes back as a pending revise
 
-**Status:** superseded by [ADR 135](./135-improvement-procedures-are-three-plans-on-one-runner.md) (2026-11-16): the full-pass workflow, its dispositions, hand-backs and bounded closing are retired; a full revise run stops on a depth 1 proposal instead, with no typed states.
+**Status:** superseded by [ADR 135](../135-improvement-procedures-are-three-plans-on-one-runner.md) (2026-11-16): the full-pass workflow, its dispositions, hand-backs and bounded closing are retired; a full revise run stops on a depth 1 proposal instead, with no typed states.
 **Date:** 2026-08-26
-**Amended by:** [ADR 127](./127-review-runs-as-workflows-over-result-files.md) (2026-11-10): the five dispositions, the revise brief, routed attention and the bounded closing (one repair, otherwise restore the start text) stay. `phase` and the final capture are gone; code writes each accepted edit only from the text it expects and records it in the run, and `repaired` records the spent repair. The copyeditor's candidate is an output that code checks and writes.
+**Amended by:** [ADR 127](../127-review-runs-as-workflows-over-result-files.md) (2026-11-10): the five dispositions, the revise brief, routed attention and the bounded closing (one repair, otherwise restore the start text) stay. `phase` and the final capture are gone; code writes each accepted edit only from the text it expects and records it in the run, and `repaired` records the spent repair. The copyeditor's candidate is an output that code checks and writes.
 
 ## Context
 
@@ -17,7 +17,7 @@ The full improvement pass reconciles six method families into a packet and then 
 
 The forces recur under any repair the pass applies on its own: the pass reads the text, not the author's theory of it; in-pass repair optimizes defensibility; and every added guard is a rule the next counterexample can equivocate on.
 
-An instrumented run immediately exposed a second boundary at closing. Pass `20260826T214434Z-8272bf` reached schema-valid `phase: complete` while its final capture contained the sentence “Search results and thematic fit Peter Pirolli's account of proximal information scent as prior art for an agent-navigation note.” Closing sentence review correctly failed it because the edit had dropped the finite verb `nominated`; closing also found two misleading link texts and a title/body mismatch. The procedure recorded those findings as Open items but still declared completion. Structural validity and a matching capture had therefore certified retention of a defect the pass itself introduced. The retained [closing-completion failure evidence](../../work/full-pass-instruction-coherence-audit/closing-completion-failure-evidence.md) fixes the exact evidence boundary.
+An instrumented run immediately exposed a second boundary at closing. Pass `20260826T214434Z-8272bf` reached schema-valid `phase: complete` while its final capture contained the sentence “Search results and thematic fit Peter Pirolli's account of proximal information scent as prior art for an agent-navigation note.” Closing sentence review correctly failed it because the edit had dropped the finite verb `nominated`; closing also found two misleading link texts and a title/body mismatch. The procedure recorded those findings as Open items but still declared completion. Structural validity and a matching capture had therefore certified retention of a defect the pass itself introduced. The retained [closing-completion failure evidence](../../../work/full-pass-instruction-coherence-audit/closing-completion-failure-evidence.md) fixes the exact evidence boundary.
 
 ## Decision
 
@@ -51,8 +51,8 @@ Limits: decided for `kb/notes/` passes on this installation's review machinery. 
 ## Links
 
 - [ADR 051 — Full-pass packets own guarded captures and resolutions](./051-full-pass-packets-own-guarded-captures-and-resolutions.md) — amends: adds `revise`, `phase`, and the final capture to the packet contract
-- [ADR 066 — Claims declare modality in text, and passes repair mode mismatch](./066-claims-declare-modality-in-text-and-passes-repair-mode-mismatch.md) — amends: decision 4; mode mismatch becomes a revise brief rather than an in-pass conversion
+- [ADR 066 — Claims declare modality in text, and passes repair mode mismatch](../066-claims-declare-modality-in-text-and-passes-repair-mode-mismatch.md) — amends: decision 4; mode mismatch becomes a revise brief rather than an in-pass conversion
 - Run a full improvement pass (retired by ADR 135) — procedure: the decision table and state machine
 - Resolve a full-pass disposition (retired by ADR 135) — procedure: executes hand-backs
-- Full-pass report type (`kb/types/full-pass-report.md`, deleted after [ADR 135](./135-improvement-procedures-are-three-plans-on-one-runner.md) retired the full pass) — implemented-by: packet fields
-- [Narrowing bought to survive review is paid for in content](../../theory/narrowing-bought-to-survive-review-is-paid-for-in-content.md) — rests-on: the drift mechanism this decision removes from the pass
+- Full-pass report type (`kb/types/full-pass-report.md`, deleted after [ADR 135](../135-improvement-procedures-are-three-plans-on-one-runner.md) retired the full pass) — implemented-by: packet fields
+- [Narrowing bought to survive review is paid for in content](../../../theory/narrowing-bought-to-survive-review-is-paid-for-in-content.md) — rests-on: the drift mechanism this decision removes from the pass

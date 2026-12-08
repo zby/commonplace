@@ -6,7 +6,7 @@ traits: [has-external-sources]
 
 # Record acceptance reads and judged versions
 
-> **Archived** (see [archive README](./README.md)). Retired by [ADR 113](../../adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md): judgments record their basis from pinned inputs and a verifier's handed versions resolve from its attempt record, so the untracked validator read and the role-only verification this proposal repaired no longer exist. The 2026-10-07 replay-recheck engine, its reachable mismatch and the build-systems classification of that engine remain here — design texture only.
+> **Archived** (see [archive README](./README.md)). Retired by [ADR 113](../../adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md): judgments record their basis from pinned inputs and a verifier's handed versions resolve from its attempt record, so the untracked validator read and the role-only verification this proposal repaired no longer exist. The 2026-10-07 replay-recheck engine, its reachable mismatch and the build-systems classification of that engine remain here — design texture only.
 
 Make two additions to the analysis workflow's existing trace model, and no
 new storage or commit protocol. First, what a job's acceptance validator

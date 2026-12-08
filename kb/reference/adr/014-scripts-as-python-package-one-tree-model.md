@@ -10,12 +10,12 @@ status: accepted
 **Status:** accepted
 **Amended by:** [ADR 086](./086-projects-read-the-library-from-the-installed-package.md) — skills are no longer copied at init; init writes stubs that point into the installed library, so a skill change reaches projects on upgrade without rerunning init.
 **Date:** 2026-04-08
-**Supersedes:** [ADR-006 (two-tree installation layout)](./006-two-tree-installation-layout.md) — the `commonplace/` subtree no longer exists in consuming projects.
-**Refines:** [ADR-008 (stdlib-only core scripts)](./008-stdlib-only-core-scripts.md) — scripts are invoked as installed commands rather than by path; "no venv needed" becomes "standard pip install". [ADR-013 (skills-first delivery)](./013-skills-first-delivery-with-core-local-type-split.md) — skills-first remains; only the backend packaging changes.
+**Supersedes:** [ADR-006 (two-tree installation layout)](./superseded/006-two-tree-installation-layout.md) — the `commonplace/` subtree no longer exists in consuming projects.
+**Refines:** [ADR-008 (stdlib-only core scripts)](./008-stdlib-only-core-scripts.md) — scripts are invoked as installed commands rather than by path; "no venv needed" becomes "standard pip install". [ADR-013 (skills-first delivery)](./superseded/013-skills-first-delivery-with-core-local-type-split.md) — skills-first remains; only the backend packaging changes.
 
 ## Context
 
-The two-tree installation model ([ADR-006](./006-two-tree-installation-layout.md)) required a vendored `commonplace/` subtree in every consuming project — either as a submodule or gitignored clone. Skills invoked scripts by path (`python3 commonplace/scripts/validate_notes.py`), which coupled skill definitions to filesystem layout and required the framework checkout to be present at runtime.
+The two-tree installation model ([ADR-006](./superseded/006-two-tree-installation-layout.md)) required a vendored `commonplace/` subtree in every consuming project — either as a submodule or gitignored clone. Skills invoked scripts by path (`python3 commonplace/scripts/validate_notes.py`), which coupled skill definitions to filesystem layout and required the framework checkout to be present at runtime.
 
 This created several problems:
 
@@ -26,7 +26,7 @@ This created several problems:
 
 The review system — with its DB helpers, schema loading, metadata models, and multi-script pipelines — was the forcing function. It could not be reliably invoked from a sibling-import script layout across project boundaries.
 
-Beyond the two-tree problems, the plugin-based skill delivery model ([ADR-013](./013-skills-first-delivery-with-core-local-type-split.md)) had its own friction:
+Beyond the two-tree problems, the plugin-based skill delivery model ([ADR-013](./superseded/013-skills-first-delivery-with-core-local-type-split.md)) had its own friction:
 
 5. **Plugin installation differs per runtime.** Claude Code uses `claude plugin install <path>`, Codex uses a marketplace JSON file. Two manifests to maintain (`.claude-plugin/`, `.codex-plugin/`), two install procedures to document.
 6. **Plugins still require a local path.** There is no pip-installable plugin delivery. The Python package eliminates the checkout dependency for operational code, but plugins reintroduce it for skills.
@@ -98,6 +98,6 @@ Templates with manual placeholders are a common source of setup errors — users
 
 Relevant Notes:
 
-- [ADR-006: two-tree installation layout](./006-two-tree-installation-layout.md) — superseded: the two-tree model this replaces
+- [ADR-006: two-tree installation layout](./superseded/006-two-tree-installation-layout.md) — superseded: the two-tree model this replaces
 - [ADR-008: stdlib-only core scripts](./008-stdlib-only-core-scripts.md) — refined: scripts are still stdlib-only but now installed as a package
-- [ADR-013: skills-first delivery](./013-skills-first-delivery-with-core-local-type-split.md) — refined: skills-first model unchanged, backend packaging updated
+- [ADR-013: skills-first delivery](./superseded/013-skills-first-delivery-with-core-local-type-split.md) — refined: skills-first model unchanged, backend packaging updated

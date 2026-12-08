@@ -52,7 +52,7 @@ The important moving boundary is horizon. Online gradient descent and the Homeos
 
 ### Frame
 
-[ADR 018](../../reference/adr/018-types-are-path-references-to-instruction-docs.md) changed Commonplace's type-contract architecture in one whole-KB migration. The target is the architecture, not one renamed file. Compare the source epoch immediately before the migration with the installed result.
+[ADR 018](../../reference/adr/superseded/018-types-are-path-references-to-instruction-docs.md) changed Commonplace's type-contract architecture in one whole-KB migration. The target is the architecture, not one renamed file. Compare the source epoch immediately before the migration with the installed result.
 
 ```text
 Before: artifact + enum + collection
@@ -94,7 +94,7 @@ Let `I₀` and `I₁` be the inventory obligations at the two epochs. Architectu
 5. every changed producer–consumer edge is revalidated;
 6. the migration record transports correspondence only; every derived coverage claim—determination, installation, effective reach, control, warrant, bounded exposure, operativity, or freeze—needs its own evidence-transport rule or reassessment.
 
-ADR 018 did unusually well at declared migration closure: it inventoried live type values, sidecars, writers, readers, skills, schema constants, and fixtures; migrated them atomically; and rejected a compatibility period. That supports source-checkout coverage at the migration horizon. It does not establish unrestricted inheritance. Template-to-schema consistency was explicitly deferred, and [ADR 021](../../reference/adr/021-ship-library-content-under-kb-commonplace.md)'s installed-library boundary later exposed non-portable repository-relative local-type pointers. [ADR 048](../../reference/adr/048-imperative-type-rules-dispatch-by-canonical-path.md) added a later obligation around canonical path identity. Those are epoch and boundary changes, not proof that one flat inventory was always incomplete.
+ADR 018 did unusually well at declared migration closure: it inventoried live type values, sidecars, writers, readers, skills, schema constants, and fixtures; migrated them atomically; and rejected a compatibility period. That supports source-checkout coverage at the migration horizon. It does not establish unrestricted inheritance. Template-to-schema consistency was explicitly deferred, and [ADR 021](../../reference/adr/superseded/021-ship-library-content-under-kb-commonplace.md)'s installed-library boundary later exposed non-portable repository-relative local-type pointers. [ADR 048](../../reference/adr/048-imperative-type-rules-dispatch-by-canonical-path.md) added a later obligation around canonical path identity. Those are epoch and boundary changes, not proof that one flat inventory was always incomplete.
 
 ### Verdict
 

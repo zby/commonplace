@@ -42,7 +42,7 @@ Review jobs 6677–6717 were created under the `luna` partition for seven notes:
 
 The stored provenance therefore contradicts the execution traces. Those results may be read as Sol judgments, but they are not Luna review evidence and must not satisfy a Luna freshness claim. Snapshot freshness cannot repair incorrect execution provenance.
 
-The incident exposed the parent-trust boundary described by [ADR 034](../../reference/adr/034-queued-review-jobs-and-execution-provenance.md): finalization validates the model string supplied by the parent against the selected partition, but it does not establish that the worker actually ran that model.
+The incident exposed the parent-trust boundary described by [ADR 034](../../reference/adr/superseded/034-queued-review-jobs-and-execution-provenance.md): finalization validates the model string supplied by the parent against the selected partition, but it does not establish that the worker actually ran that model.
 
 ## Operational consequence
 

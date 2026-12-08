@@ -7,7 +7,7 @@ status: superseded
 
 # 013-skills-first-delivery-with-core-local-type-split
 
-**Status:** superseded by [ADR-014](./014-scripts-as-python-package-one-tree-model.md)
+**Status:** superseded by [ADR-014](../014-scripts-as-python-package-one-tree-model.md)
 **Date:** 2026-04-08
 
 ## Context
@@ -27,4 +27,4 @@ Embedded KBs pay roughly a third of the previous always-loaded context, and prac
 Relevant Notes:
 
 - [ADR-006: two-tree installation layout](./006-two-tree-installation-layout.md) — foundation: establishes `kb/` as user content and `commonplace/` as framework
-- [014-scripts-as-python-package-one-tree-model](./014-scripts-as-python-package-one-tree-model.md) — the later accepted packaging model that refined this delivery approach
+- [014-scripts-as-python-package-one-tree-model](../014-scripts-as-python-package-one-tree-model.md) — the later accepted packaging model that refined this delivery approach

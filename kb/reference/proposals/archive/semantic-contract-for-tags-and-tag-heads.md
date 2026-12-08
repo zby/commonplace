@@ -7,7 +7,7 @@ traits: [has-external-sources]
 
 # Semantic contract for tags and tag heads
 
-> **Archived** (see [archive README](./README.md)). Adopted by [ADR 089](../../adr/089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) and [ADR 090](../../adr/090-one-completeness-mark-reaches-members-in-one-hop.md): one namespace per KB, heads at `kb/tags/<tag>-README.md` identified by filename, one `complete` mark meaning one-hop reach, and no exact resolver. What remains here — the 2026-07 option space for what a tag assertion means, the head template fields, and the resolver-versus-head-traversal distinction — is design texture only.
+> **Archived** (see [archive README](./README.md)). Adopted by [ADR 089](../../adr/089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) and [ADR 090](../../adr/superseded/090-one-completeness-mark-reaches-members-in-one-hop.md): one namespace per KB, heads at `kb/tags/<tag>-README.md` identified by filename, one `complete` mark meaning one-hop reach, and no exact resolver. What remains here — the 2026-07 option space for what a tag assertion means, the head template fields, and the resolver-versus-head-traversal distinction — is design texture only.
 
 Commonplace has machinery for tag membership and routing, but no single
 semantic contract that tells writers what assigning a tag asserts, how a tag
@@ -18,7 +18,7 @@ rather than presenting the contract as shipped behavior.
 
 ## Current state (as of 2026-08-27)
 
-The shared `tags` field accepts free-form strings. [ADR 026](../../adr/026-tag-readme-type-with-completeness-and-coverage-marks.md)
+The shared `tags` field accepts free-form strings. [ADR 026](../../adr/superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md)
 defines curated tag heads and the `complete` and `covered_by` marks, but it
 deliberately leaves tag selection out of the write path. Membership checks are
 collection-scoped, and no binding surface defines tag membership as a semantic

@@ -3,7 +3,7 @@
 > **Historical implementation plan (2026-07-13).** The store migration and
 > review-first substrate shipped, but the proposed generic accept surface had
 > no admissible target and was withdrawn on 2026-08-19 by
-> [ADR 065](../../reference/adr/065-publish-only-supported-freshness-transitions.md).
+> [ADR 065](../../reference/adr/superseded/065-publish-only-supported-freshness-transitions.md).
 > References below to generic accept or observation refresh record the original
 > plan; they are not current system authority.
 

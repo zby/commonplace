@@ -58,7 +58,7 @@ A quality check's placement depends on three properties:
 - The "lightweight version" of a check (WRITING.md) may drift from the "full version" (experimental review system/recurring task). Need to track which notes distill from which.
 - Judgment calls remain on borderline checks — the routing criteria help but don't eliminate ambiguity.
 
-See [ADR 010](./010-review-state-should-move-to-sqlite-once-reviews-leave-git-and.md) for why review execution became a scoped DB-backed exception to the repo's files-first design.
+See [ADR 010](./superseded/010-review-state-should-move-to-sqlite-once-reviews-leave-git-and.md) for why review execution became a scoped DB-backed exception to the repo's files-first design.
 
 ---
 

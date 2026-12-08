@@ -8,7 +8,7 @@ The active thread from [alternatives-survey.md](./alternatives-survey.md) Axis 1
 
 Why this is forced now, not optional:
 
-- The previous review system leaned on Git as a retrieval store for committed files (`git show <commit>:<path>`, `git cat-file`). [ADR 032](../../reference/adr/032-review-freshness-uses-db-snapshots-not-git.md) removed that dependency.
+- The previous review system leaned on Git as a retrieval store for committed files (`git show <commit>:<path>`, `git cat-file`). [ADR 032](../../reference/adr/superseded/032-review-freshness-uses-db-snapshots-not-git.md) removed that dependency.
 - The dirty-file case already exposes the gap: a dirty baseline records a blob-shaped fingerprint but `git hash-object` (without `-w`) never stores the blob, so prior content is *not* retrievable. Committed and dirty baselines sit in the same fields and hide the difference.
 - Once Git is gone as the oracle, the only thing that can answer "what bytes did this OK actually describe?" is the event itself. So the snapshot stops being an optimization and becomes part of the event's identity.
 
@@ -48,7 +48,7 @@ Staleness then is a pure inequality: recompute `sha256` of the current file, com
 
 The "outside Git" decision forces a clean split between two things this thread had bundled:
 
-1. **Git-decoupling (required).** Reviews must not depend on Git as a content oracle, and the store lives outside Git. **This is satisfied within the current SQLite-as-store design** — `review_file_snapshots.content_text` holds the reviewed bytes, freshness hashes canonical bytes with SHA-256, and selectors trust the stored snapshot text. That is exactly the [ADR 032](../../reference/adr/032-review-freshness-uses-db-snapshots-not-git.md) fix. It needs **no event log**.
+1. **Git-decoupling (required).** Reviews must not depend on Git as a content oracle, and the store lives outside Git. **This is satisfied within the current SQLite-as-store design** — `review_file_snapshots.content_text` holds the reviewed bytes, freshness hashes canonical bytes with SHA-256, and selectors trust the stored snapshot text. That is exactly the [ADR 032](../../reference/adr/superseded/032-review-freshness-uses-db-snapshots-not-git.md) fix. It needs **no event log**.
 
 2. **Event-log + derived index (optional refinement).** A separate bet, to be judged on its own merits now that Git-survivability is off the table. The reasons that survive being outside Git:
    - **Plain-text source of truth.** A JSONL log + `blobs/` is readable with `rg`/`grep` and writable by an agent without SQLite tooling — the llm-wiki "files as dual human/LLM interface" property, which a binary `.sqlite` source of truth gives up. (Holds even when gitignored.)

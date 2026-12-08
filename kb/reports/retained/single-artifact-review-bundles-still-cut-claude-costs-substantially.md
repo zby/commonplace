@@ -71,4 +71,4 @@ Relevant Notes:
 - [quality-signals-for-kb-evaluation](../../theory/quality-signals-for-kb-evaluation.md) — is-evidence-for: review telemetry is a concrete operational signal rather than a purely theoretical oracle candidate
 - [oracle-strength-spectrum](../../theory/oracle-strength-spectrum.md) — see-also: investing in telemetry before capability only helps if the telemetry is interpreted with the right cost model
 - [Gate learning from accepted edits](../../reference/proposals/gate-learning-from-accepted-edits.md) — is-evidence-for: slimmer review harnesses reduce both context load and follow-up request churn
-- [010-review state should move to sqlite once reviews leave git and accumulate operational metadata](../../reference/adr/010-review-state-should-move-to-sqlite-once-reviews-leave-git-and.md) — see-also: the SQLite review store made this measurement possible
+- [010-review state should move to sqlite once reviews leave git and accumulate operational metadata](../../reference/adr/superseded/010-review-state-should-move-to-sqlite-once-reviews-leave-git-and.md) — see-also: the SQLite review store made this measurement possible

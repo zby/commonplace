@@ -46,7 +46,7 @@ The article does not need one episode to support every distinction. Use simple c
 - [Darwin Gödel Machine](../../sources/darwin-godel-machine-open-ended-evolution-self-improving-agents.ingest.md) — exposes horizon and boundary sensitivity: archive admission is viability-gated, benchmark score shapes reproductive selection over later generations, and broad code mutation can reach decomposition while diagnostician, controller, or objective remain outside the target.
 - [Gödel machine](../../theory/goedel-machines-are-a-proof-governed-case-of-self-modification.md) — exposes the difference between broad syntactic writability, narrow provably reachable change, transition-relative authorization, and permanent hardware exclusions. It is a theoretical capability case, not an observed revision episode.
 
-Technically richer reserves remain [path-valued type contracts](../../reference/adr/018-types-are-path-references-to-instruction-docs.md) and the [general freshness store](../../reference/adr/052-general-freshness-store-review-first-migration.md). They are useful when interface revision, migration closure, transactionality, or subsystem extraction is the target; they are too expensive for a first illustration.
+Technically richer reserves remain [path-valued type contracts](../../reference/adr/superseded/018-types-are-path-references-to-instruction-docs.md) and the [general freshness store](../../reference/adr/superseded/052-general-freshness-store-review-first-migration.md). They are useful when interface revision, migration closure, transactionality, or subsystem extraction is the target; they are too expensive for a first illustration.
 
 ## Hard boundary cases
 

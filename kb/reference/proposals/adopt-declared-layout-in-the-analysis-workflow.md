@@ -19,7 +19,7 @@ implementer's judgment. It does not prescribe the sequence of work. The
 operator selected this direction on 2026-10-06. It is not shipped behavior.
 
 Its validator side, draft validation in a role, shipped under
-[ADR 113](../adr/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md);
+[ADR 113](../adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md);
 this plan had decided it in place of the measurement runs the earlier version
 of this proposal gated it on.
 
