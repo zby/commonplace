@@ -3,6 +3,7 @@ description: "Statistical conjecture: among comparably fitting candidate theorie
 type: types/note.md
 traits: [title-as-claim, has-external-sources, has-comparison]
 tags: [learning-theory, discovery, evaluation, theory-builder]
+connected: "2026-12-08"
 ---
 
 # Selecting theories by explanatory-reach should beat source fit under structured shifts
@@ -241,6 +242,13 @@ Relevant Notes:
 - [Causal and proof obligations are two formal routes to assessing explanatory-reach](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — extends: supplies the formal invariance and IRM bounds
 - [The bitter lesson selects against unearned reach, not against structure](./bitter-lesson-selects-against-unearned-reach-not-against-structure.md) — extends: keeps prospective pre-shift estimation of explanatory-reach open and houses the DomainBed comparison
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: explains why format-preserving held-out splits can leave shortcuts undetected
+- [Learned world models can assess explanatory-reach through action-conditioned prediction](./world-models-assess-explanatory-reach-through-action-conditioned.md) — extends: supplies the distributed-parametric route for estimating explanatory-reach (applicable as a selector only when shift tests use source-side environments rather than withheld target outcomes)
+- [Use tests a decomposition locally; retained rationale is what makes transfer testable](./use-tests-a-decomposition-locally-rationale-makes-transfer-testable.md) — extends: worked fit-tied case (Parnas KWIC) whose claim about retained rationale bears on whether explanatory-reach can be estimated before a shift
+- [Known-target discovery benchmarks show reachability, not discovery closure](./known-target-discovery-benchmarks-show-reachability-not-discovery.md) — extends: identifies prospective candidate selection as what known-target reachability benchmarks leave untested
+- [Systematic prompt variation serves verification and diagnosis, not explanatory-reach testing](./systematic-prompt-variation-serves-verification-and-diagnosis-not.md) — contrasts: separates surface variation probing interpreter brittleness from premise or mechanism variation probing explanatory-reach
+- [Compounding is tested in later improvement, not by the accepting metric](./compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) — grounds: states the general rule that the accepting metric cannot evidence downstream benefit, matching scoring selectors on held-out shift transfer rather than source fit
+- [Selection-based learning needs only a local comparison](./selection-based-learning-needs-only-a-local-comparison.md) — grounds: justifies framing each selector as a local comparison among fixed candidates rather than a global value function
+- [A borrowed pattern transfers only as far as source and target share a mechanism](./borrowed-patterns-transfer-only-over-shared-mechanism.md) — grounds: explains why transfer warrant extends only across the shared-mechanism layer preserved by a structured shift
 - [DiscoverPhysics](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md) — evidenced-by: bounds the selection claim — abstract-level report that predictive accuracy alone does not guarantee conceptual explanation quality
 - [FalsifyBench](../sources/falsifybench-rule-discovery-games-full-text.ingest.md) — evidenced-by: qualifies negative-testing claims — informative test direction depends on whether the hypothesis is narrower or broader than the rule, without testing cross-shift selection
 - [Invariant prediction](../sources/causal-inference-using-invariant-prediction.ingest.md) — evidenced-by: bounds source-side invariance — stability across observed interventions constrains which predictors merit a transfer test

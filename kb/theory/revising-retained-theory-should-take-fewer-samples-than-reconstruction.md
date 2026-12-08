@@ -3,6 +3,7 @@ description: "Statistical conjecture: under structured shifts, revising a retain
 type: types/note.md
 traits: [title-as-claim, has-external-sources, has-comparison]
 tags: [learning-theory, discovery, self-improving-systems, theory-builder]
+connected: "2026-12-08"
 ---
 
 # Under structured shifts, revising a theory should take fewer observations than reconstructing it
@@ -260,6 +261,12 @@ Relevant Notes:
 - [Causal and proof obligations are two formal routes to assessing explanatory-reach](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — extends: develops the formal routes and their dependence on a supplied language
 - [World models assess explanatory-reach through action-conditioned prediction](./world-models-assess-explanatory-reach-through-action-conditioned.md) — contrasts: a distributed-parametric route to the same assessment
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — mechanism: why validation warrants conclusions only within the domain its checks cover
+- [Localized retention pays when sparse changes have bounded impact in a matching decomposition](./localized-retention-pays-where-change-is-sparse-in-a-matching.md) — mechanism: specifies when one premise repair stays cheap rather than spreading — matching decomposition and explicit, bounded impact closure
+- [Reflection makes retained lessons second-order: a lesson can reject or rescope a prior commitment](./reflection-makes-retained-lessons-second-order.md) — mechanism: supplies the second-order reject, rescope, and revise operations the revision arm relies on
+- [Revision guided by rationale needs faithfulness, not just legibility](./revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) — extends: develops the diagnosis hazard where misleading recorded rationale directs revision to the wrong premise
+- [Retaining episode evidence keeps a distilled rule open to re-examination](./retaining-episode-evidence-keeps-a-distilled-rule-open-to.md) — grounds: backs the reconstruction-baseline analysis from the records side — evidence for reconstruction is not reconstruction itself, while conceding cases alone can win when reconstruction succeeds
+- [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — grounds: separates durability, writability, and addressability to anchor the update-interface contrast
+- [Rediscovery costs on recurring tasks can justify gated code reuse](./rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) — contrasts: neighboring retain-versus-regenerate conjecture on total work rather than target observations, sharing the reliable-reconstructor refuter
 - [ROME](../sources/rome-locating-and-editing-factual-associations-in-gpt.ingest.md) — evidenced-by: editing one factual association bounds the contrast with parametric updates to cases requiring an editable scope condition
 - [Concept bottleneck models](../sources/concept-bottleneck-models-paper-v3.ingest.md) — evidenced-by: bounds the addressability contrast — per-inference concept correction separates access to an editable part from persistent revision
 - [DreamCoder](../sources/dreamcoder-wake-sleep-full-paper.ingest.md) — evidenced-by: bounds formal reuse — library scoring supplies a formal reuse comparison whose within-domain tests leave premise-breaking shifts open
