@@ -45,7 +45,7 @@ Relevant Notes:
 - [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — grounds: the selective-revision payoff whose rationale-guided realization this note examines
 - [Reflection makes retained lessons second-order: a lesson can reject or rescope a prior commitment](./reflection-makes-retained-lessons-second-order.md) — mechanism: the reject/rescope/revise operations a rationale can help guide
 - [Abstract an experience into a lesson only when you can state where the lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) — grounds: the applicability conditions a rationale has to record for rescoping to have a target
-- [Reach-assessment](./definitions/reach-assessment.md) — grounds: the capability that tells a sound rationale from a plausible one, which reading does not supply
+- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: the capability that tells a sound rationale from a plausible one, which reading does not supply
 - [Reasoning production is not reasoning evaluation](./reasoning-production-is-not-reasoning-evaluation.md) — grounds: producing a rationale and validating it are separate capabilities
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: the domain over which the intervention test can be run bounds where the advantage is real
 - [False-positive generation is filtered; false-positive acceptance becomes operative](./false-positive-generation-is-filtered-before-retention.md) — mechanism: revising on an unassessed rationale is false-positive acceptance wearing an explanation

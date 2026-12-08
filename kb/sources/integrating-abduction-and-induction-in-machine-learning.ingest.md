@@ -28,7 +28,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-The source supplies a concrete technical comparison for [candidacy evidence versus acceptance evidence](../theory/candidacy-evidence-licenses-escalation-not-acceptance.md): an assumption that explains one failed case nominates a repair, while checks across positive and negative cases discriminate revisions. This illustrates a separation of roles without establishing the note's general prohibition. It also provides a useful boundary for [reach-assessment](../theory/definitions/reach-assessment.md): the paper evaluates consistency, simplicity, and predictive accuracy, but does not assess whether a proposed mechanism supports its claimed scope beyond the tested cases.
+The source supplies a concrete technical comparison for [candidacy evidence versus acceptance evidence](../theory/candidacy-evidence-licenses-escalation-not-acceptance.md): an assumption that explains one failed case nominates a repair, while checks across positive and negative cases discriminate revisions. This illustrates a separation of roles without establishing the note's general prohibition. It also provides a useful boundary for [reach-assessment](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md): the paper evaluates consistency, simplicity, and predictive accuracy, but does not assess whether a proposed mechanism supports its claimed scope beyond the tested cases.
 
 ## Extractable Value
 

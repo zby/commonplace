@@ -91,7 +91,7 @@ single carrier nor retention of the assembled theory is required.
 An interpreter can understand and apply a false theory. Deriving the
 consequences it claims does not establish that they hold or that its stated
 scope is sound. Interpretation makes content usable;
-[reach-assessment](./definitions/reach-assessment.md)
+[reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md)
 judges whether the claimed generality is warranted. Collapsing them makes a
 model appear to warrant whatever it can explain.
 

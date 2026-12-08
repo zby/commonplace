@@ -49,7 +49,7 @@ The proposed selection rule prefers [explanatory-reach](./first-principles-reaso
 among revisions that fit the evidence. This is an explicit choice under test,
 not a condition of being a theory builder or evidence that the selector works.
 
-[Reach-assessment](./definitions/reach-assessment.md) is the
+[Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) is the
 proposed capability behind the second hypothesis. A useful supplied theory
 can deliver the first benefit without being chosen by that selector. Neither
 retention nor a gain from the complete arrangement establishes the selector's
@@ -228,7 +228,7 @@ Relevant Notes:
 
 - [Theory builder](./definitions/theory-builder.md) — defined-in: the arrangement studied; membership requires iteration, not high persistence or fine-grained addressability
 - [Addressable theory](./definitions/addressable-theory.md) — defined-in: the chosen structural property whose payoff is conjectured
-- [Reach-assessment](./definitions/reach-assessment.md) — defined-in: the capability that selects the theory whose reach could pay, and which retention does not supply
+- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — defined-in: the capability that selects the theory whose reach could pay, and which retention does not supply
 - [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: the property that carries the conjectured gain, and the negative test that judges it
 - [Recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — grounds: theory search turns on recognizing prior observations as instances of a proposed structure, the step that carries the cost
 - [Abstract an experience into a lesson only when you can state where the lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) — grounds: stating applicability conditions is a judgment, not a derivation from the evidence

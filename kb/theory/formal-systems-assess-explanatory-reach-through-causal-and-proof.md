@@ -7,7 +7,7 @@ tags: [self-improving-systems, theory-builder, evaluation, discovery, learning-t
 
 # Causal and proof obligations are two formal routes to assessing explanatory-reach
 
-[Reach-assessment](./definitions/reach-assessment.md) is not intrinsically an LLM-only or natural-language-only capability. Two demonstrated formal routes translate a candidate commitment's claimed generality into an obligation a symbolic system can check: a causal mechanism that should survive interventions or environment shifts, an identifiable causal effect under stated assumptions, or a theorem over a formally specified domain. These examples do not establish an exhaustive taxonomy of formal routes.
+[Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) is not intrinsically an LLM-only or natural-language-only capability. Two demonstrated formal routes translate a candidate commitment's claimed generality into an obligation a symbolic system can check: a causal mechanism that should survive interventions or environment shifts, an identifiable causal effect under stated assumptions, or a theorem over a formally specified domain. These examples do not establish an exhaustive taxonomy of formal routes.
 
 The shift is from asking "does this sentence sound like a good generalization?" to asking "what formal consequence must hold if this generalization is genuine?" What such a check establishes is bounded by the translation that produced it, which the last section takes up.
 
@@ -47,7 +47,7 @@ The natural-language case remains different. A natural-language claim whose reac
 
 Relevant Notes:
 
-- [Reach-assessment](./definitions/reach-assessment.md) — defined-in: vocabulary this note develops into causal and proof obligations
+- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — defined-in: vocabulary this note develops into causal and proof obligations
 - [Representational form](./definitions/representational-form.md) — grounds: explains why natural-language, symbolic, and parametric commitments expose different review methods
 - [Gödel machines are a proof-governed case of reflective self-modification](./goedel-machines-are-a-proof-governed-case-of-self-modification.md) — exemplifies: proof-gated acceptance of a symbolic self-rewrite
 - [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — extends: puts the formal routes developed here alongside the natural-language route, as two ways of discharging the same assessment

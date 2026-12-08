@@ -33,7 +33,7 @@ One dependency from the aspect-bounded nature of reflection: rejection requires 
 
 ## Scope
 
-- The claim is about available operations, not outcomes. A second-order lesson is itself a commitment and can be wrong: a mistaken rejection discards a good theory with all its explanatory-reach, so the same lever that makes correction cheap makes damage cheap. Nothing here says second-order changes are more often correct — acceptance remains an improvement claim, not evidence of improvement. What would make them more often correct is [reach-assessment](./definitions/reach-assessment.md) on the evaluator's part, which reflection's structural operations do not supply by themselves.
+- The claim is about available operations, not outcomes. A second-order lesson is itself a commitment and can be wrong: a mistaken rejection discards a good theory with all its explanatory-reach, so the same lever that makes correction cheap makes damage cheap. Nothing here says second-order changes are more often correct — acceptance remains an improvement claim, not evidence of improvement. What would make them more often correct is [reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) on the evaluator's part, which reflection's structural operations do not supply by themselves.
 - Parametric pathways can produce analogous behavioral effects through machine unlearning, targeted fine-tuning, activation steering, or model editing. The distinction claimed here is whether the system's own retained lesson targets a represented commitment, not whether non-reflective machinery can achieve the same outcome.
 
 ## Open Questions
@@ -47,7 +47,7 @@ One dependency from the aspect-bounded nature of reflection: rejection requires 
 Relevant Notes:
 
 - [Reflection buys addressability](./reflection-buys-addressability.md) — grounds: addressable retention is what makes a prior commitment an operable object; this note develops the selective-revision advantage into the first-order/second-order distinction
-- [Reach-assessment](./definitions/reach-assessment.md) — extends: the evaluator capability that would make second-order operations more often correct, not just cheaper
+- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — extends: the evaluator capability that would make second-order operations more often correct, not just cheaper
 - [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — extends: stakes the statistical payoff for which this note supplies a selective-revision mechanism
 - [A complete theory path does not establish improved capacity](./a-complete-theory-path-does-not-establish-improved-capacity.md) — extends: separates the interpretation, criticism, persistence, and later-use functions whose connected use supports a recurrence claim from the improved-capacity claim
 - [Reflective system](./definitions/reflective-system.md) — defined-in: the causally connected, aspect-bounded self-representation whose represented aspects determine which second-order operations are available

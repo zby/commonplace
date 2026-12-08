@@ -45,7 +45,7 @@ Relevant Notes:
 - [Self-improving system](./definitions/self-improving-system.md) — extends: distinguishes bare autonomy from warranted autonomy
 - [False-positive generation is filtered; false-positive acceptance becomes operative](./false-positive-generation-is-filtered-before-retention.md) — extends: why unattended evaluation has the more consequential false-positive failure
 - [Gödel machines are a proof-governed case of reflective self-modification](./goedel-machines-are-a-proof-governed-case-of-self-modification.md) — exemplifies: warranted autonomy bounded by a proof requirement
-- [Reach-assessment](./definitions/reach-assessment.md) — contrasts: oracle domain bounds what unattended acceptance can establish; reach-assessment judges whether a candidate's claimed generalization is genuine
+- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — contrasts: oracle domain bounds what unattended acceptance can establish; reach-assessment judges whether a candidate's claimed generalization is genuine
 - [Oracle-strength spectrum](./oracle-strength-spectrum.md) — extends: grades the verification surfaces that determine oracle domain
 - [Commonplace as a reflective system](./evidence/commonplace-as-a-reflective-system.md) — evidenced-by: a pathway-mixed system whose autonomy profile aligns with heterogeneous oracle domain
 - [Computationally directed self-improvement is a fixed-boundary reallocation ending in contraction](./computationally-directed-self-improvement-is-a-reallocation.md) — contrasts: the completion test a contracted pathway can pass while its acceptances remain outside any oracle's warranted domain

@@ -14,7 +14,7 @@ Systems that apply Popper's conjecture and refutation to theories they state: th
 - [Theory builder](../theory/definitions/theory-builder.md) — localized theories guide action, meet criticism, and shape later rounds
 - [Tentative theory](../theory/definitions/tentative-theory.md) — all retained theories remain open to criticism
 - [Addressable theory](../theory/definitions/addressable-theory.md) — separately inspectable and revisable assumptions, scope, and parts
-- [Reach-assessment](../theory/definitions/reach-assessment.md) — judging generality across representational forms
+- [Reach-assessment](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — judging generality across representational forms
 - [Commonplace's theory-builder program](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — membership and learning are separate claims
 - [Distinct theory-building precedents](../theory/theory-building-has-distinct-precedents.md) — epistemic, structural, and implementation comparisons
 - [Popperian KB practices](../theory/mechanistic-constraints-make-popperian-kb-recommendations-actionable.md) — falsifiers, contradiction checks, and rejected interpretations

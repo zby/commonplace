@@ -8,7 +8,7 @@ tags: [self-improving-systems, theory-builder, evaluation, learning-theory]
 
 **Reach-assessment** is the capability of an evaluation process to judge
 whether a candidate commitment's claimed
-[explanatory-reach](../first-principles-reasoning-selects-for-explanatory-reach-over.md)
+[explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md)
 is genuine rather than adaptive fit presented as explanation. It evaluates the
 content of the claim: whether the proposed mechanism or invariant supports the
 generality claimed. Checking that a new case matches the commitment's stated
@@ -23,26 +23,26 @@ in the fitting cases, such as by varying complexity while holding length fixed.
 ## Scope
 
 The assessment route must match the
-[representational form](./representational-form.md) carrying the commitment:
+[representational form](./definitions/representational-form.md) carrying the commitment:
 
 - Natural-language commitments require semantic judgment of their mechanism,
   alternatives, scope, and observed fit, such as the
-  [four-part explanatory-reach test](../first-principles-reasoning-selects-for-explanatory-reach-over.md).
+  [four-part explanatory-reach test](./first-principles-reasoning-selects-for-explanatory-reach-over.md).
 - Symbolic commitments can be assessed through intervention, invariance, or
   proof obligations when the relevant causal structure or domain has been
   formalized. The developed boundary is
-  [formal symbolic systems assess explanatory-reach only through causal and proof obligations](../formal-systems-assess-explanatory-reach-through-causal-and-proof.md).
+  [formal symbolic systems assess explanatory-reach only through causal and proof obligations](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md).
 - Distributed-parametric commitments can be assessed through
   action-conditioned predictions tested over the interventions or shifts the
   commitment claims to cover. The developed route is
-  [world models assess explanatory-reach through action-conditioned prediction](../world-models-assess-explanatory-reach-through-action-conditioned.md).
+  [world models assess explanatory-reach through action-conditioned prediction](./world-models-assess-explanatory-reach-through-action-conditioned.md).
 
 Mixed artifacts may compose these routes, but an assessment of one form does
 not automatically warrant the others. Proof reaches only across its
 axiomatized domain; observed predictive fit reaches only across the tested
 shift class.
 
-A [reflective system](./reflective-system.md) can use a representation of
+A [reflective system](./definitions/reflective-system.md) can use a representation of
 selected aspects of itself. If those aspects include a rule’s stated scope,
 the system can consult that scope without being able to change it. Even a
 system that can rewrite the scope need not be able to judge whether the
@@ -88,15 +88,15 @@ generator-side limit is **search range**.
 
 Relevant Notes:
 
-- [Reflective system](./reflective-system.md) — contrasts: using a representation of a rule’s scope does not entail being able to revise it or judge whether it is warranted
-- [Representational form](./representational-form.md) — grounds: the form carrying the commitment determines which assessment route is available
-- [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](../formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — extends: develops the symbolic causal and proof routes and their formalization boundary
-- [World models assess explanatory-reach through action-conditioned prediction](../world-models-assess-explanatory-reach-through-action-conditioned.md) — extends: develops the distributed-parametric route and its shift boundary
-- [First-principles reasoning selects for explanatory-reach over adaptive fit](../first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: supplies the four-part negative test for natural-language commitments
-- [Abstract an experience into a lesson only when you can state where the lesson stops](../abstract-an-experience-only-when-you-can-state-the-boundary.md) — grounds: identifies boundary selection as judgment rather than mechanical derivation
-- [Retained theories may improve sample efficiency under structured shifts](../retained-theories-may-improve-sample-efficiency.md) — extends: separates the reuse benefit of a supplied useful theory from the selector conjecture that reach-assessment can find such theories efficiently
+- [Reflective system](./definitions/reflective-system.md) — contrasts: using a representation of a rule’s scope does not entail being able to revise it or judge whether it is warranted
+- [Representational form](./definitions/representational-form.md) — grounds: the form carrying the commitment determines which assessment route is available
+- [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — extends: develops the symbolic causal and proof routes and their formalization boundary
+- [World models assess explanatory-reach through action-conditioned prediction](./world-models-assess-explanatory-reach-through-action-conditioned.md) — extends: develops the distributed-parametric route and its shift boundary
+- [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: supplies the four-part negative test for natural-language commitments
+- [Abstract an experience into a lesson only when you can state where the lesson stops](./abstract-an-experience-only-when-you-can-state-the-boundary.md) — grounds: identifies boundary selection as judgment rather than mechanical derivation
+- [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — extends: separates the reuse benefit of a supplied useful theory from the selector conjecture that reach-assessment can find such theories efficiently
 
 Derived into:
 
-- [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](../formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — the causal and proof routes worked out from this definition's representational-form split
-- [World models assess explanatory-reach through action-conditioned prediction](../world-models-assess-explanatory-reach-through-action-conditioned.md) — the distributed-parametric route worked out from this definition's representational-form split
+- [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — the causal and proof routes worked out from this definition's representational-form split
+- [World models assess explanatory-reach through action-conditioned prediction](./world-models-assess-explanatory-reach-through-action-conditioned.md) — the distributed-parametric route worked out from this definition's representational-form split

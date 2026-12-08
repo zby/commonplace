@@ -7,7 +7,7 @@ tags: [self-improving-systems, theory-builder, learning-theory, discovery]
 
 # World models assess explanatory-reach through action-conditioned prediction
 
-[Reach-assessment](./definitions/reach-assessment.md) is not limited to natural-language judgment or formal symbolic proof. A learned predictive world model can assess explanatory-reach when a candidate commitment's claimed generality is represented as predicted consequences under actions, interventions, or environment shifts, and those predictions are tested against the class of changes the commitment claims to cover.
+[Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) is not limited to natural-language judgment or formal symbolic proof. A learned predictive world model can assess explanatory-reach when a candidate commitment's claimed generality is represented as predicted consequences under actions, interventions, or environment shifts, and those predictions are tested against the class of changes the commitment claims to cover.
 
 This is a distributed-parametric route. The retained artifact is not a theorem, causal graph, or natural-language explanation; it is a learned representation plus predictor. Its explanatory-reach is visible when the predictor continues to support correct anticipation or control outside the exact observations that fitted it.
 
@@ -27,7 +27,7 @@ A learned world model and a retained theory are both model-based learning: an in
 
 Relevant Notes:
 
-- [Reach-assessment](./definitions/reach-assessment.md) — extends: adds the distributed-parametric route through learned predictors
+- [Reach-assessment](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — extends: adds the distributed-parametric route through learned predictors
 - [Representational form](./definitions/representational-form.md) — grounds: the natural-language/symbolic/distributed-parametric split that decides which assessment route is available
 - [Formal symbolic systems assess explanatory-reach only through causal and proof obligations](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — contrasts: symbolic route through explicit causal/proof obligations rather than learned latent prediction
 - [Addressable theory](./definitions/addressable-theory.md) — contrasts: the model-based case whose object has parts available for separate inspection and revision; a non-addressable world model has none
