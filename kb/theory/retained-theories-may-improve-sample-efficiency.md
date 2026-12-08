@@ -5,7 +5,7 @@ traits: [title-as-claim, has-external-sources, has-comparison]
 tags: [learning-theory, discovery, self-improving-systems, theory-builder]
 ---
 
-# Retained theories may improve sample efficiency under structured shifts
+# Under structured shifts, revising a theory should take fewer observations than reconstructing it
 
 The conjecture is statistical. Across a prespecified set of task families,
 retaining and revising a source-derived theory should, on average, require
