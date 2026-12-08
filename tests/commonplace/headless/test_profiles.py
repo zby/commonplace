@@ -1,5 +1,6 @@
 """The model name is shared, but the grant is selected by the workflow."""
 
+import json
 import tomllib
 from itertools import pairwise
 from pathlib import Path
@@ -40,6 +41,18 @@ def test_missing_grant_refuses_and_identity_cannot_supply_flags():
     config["profiles"]["opus"]["flags"] = {"permission-mode": "acceptEdits"}
     with pytest.raises(ValueError, match="needs only"):
         resolve_profile(yaml.safe_dump(config).encode(), "opus", "sub-worker")
+
+
+def test_antigravity_search_grant_is_scoped_to_sub_workers(tmp_path):
+    def command(workflow):
+        profile = resolve_profile(ROSTER.read_bytes(), "neon", workflow)[1]
+        return HARNESSES[profile.harness].worker(profile).command({"prompt": tmp_path / "prompt.txt"})
+
+    argv = command("sub-worker")
+    assert "--sandbox" in argv and "--dangerously-skip-permissions" not in argv
+    assert json.loads(argv[argv.index("--settings") + 1]) == {
+        "permissions": {"allow": ["command(rg -n --)", "command(rg -l --)"]}}
+    assert "--settings" not in command("review")
 
 
 def test_codex_sub_worker_grants_only_the_workjig_writable_directory(tmp_path):

@@ -57,5 +57,9 @@ workflows:
           - 'default_permissions="commonplace-sub-worker"'
           - 'permissions.commonplace-sub-worker.filesystem={":root"="read",{writable_dir:toml}="write"}'
           - 'approval_policy="never"'
-      antigravity: {mode: accept-edits, sandbox: true}
+      antigravity:
+        mode: accept-edits
+        sandbox: true
+        # End option parsing before the search pattern; do not grant arbitrary rg options.
+        allowed-commands: ["rg -n --", "rg -l --"]
       pi: {tools: "read,grep,find,ls,write"}

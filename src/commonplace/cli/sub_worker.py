@@ -35,7 +35,12 @@ def launch(root, brief, profile, timeout, *, harnesses=HARNESSES):
     report = {"run_dir": str(directory), "model": None}
     try:
         with Run(root / directory, root, profile, timeout=timeout, harnesses=harnesses) as run:
-            answer = run.ask("check", FRAME, ["answer"], inputs={"brief": brief})
+            frame = FRAME
+            if profile.flags.get("allowed-commands"):
+                forms = ", ".join(f"`{prefix} PATTERN PATH`" for prefix in profile.flags["allowed-commands"])
+                frame += (f" Use native file tools. For shell searches the approved forms are {forms}. "
+                          "Include the literal `--` before the pattern, including when searching for backlinks.")
+            answer = run.ask("check", frame, ["answer"], inputs={"brief": brief})
             report["model"] = answer.record["model"]
             if answer.problem is not None:
                 report.update(status="problem", problem=answer.problem)

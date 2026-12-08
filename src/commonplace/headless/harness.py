@@ -152,14 +152,22 @@ class Antigravity:
     @staticmethod
     def worker(profile: Profile) -> CommandWorker:
         flags = profile.flags
-        unknown = flags.keys() - {"mode", "sandbox", "_env", "_track_native_session"}
+        unknown = flags.keys() - {"mode", "sandbox", "allowed-commands", "_env", "_track_native_session"}
         if unknown:
             raise ValueError(f"unsupported Antigravity profile flags: {', '.join(sorted(unknown))}")
         suffix = f"-{profile.effort}"
         model = profile.launch_model.removesuffix(suffix) + suffix
         worker = agy_worker(model, mode=flags.get("mode"), sandbox=flags.get("sandbox", True),
                             effort=profile.effort, track_native_session=flags.get("_track_native_session", False))
-        return replace(worker, name=profile.harness, env={str(k): str(v) for k, v in flags.get("_env", {}).items()})
+        argv = worker.argv
+        if "allowed-commands" in flags:
+            commands = flags["allowed-commands"]
+            if not isinstance(commands, list) or not all(isinstance(c, str) and c for c in commands):
+                raise ValueError("allowed-commands requires a list of command prefixes")
+            settings = {"permissions": {"allow": [f"command({c})" for c in commands]}}
+            argv = (argv[0], "--settings", json.dumps(settings), *argv[1:])
+        return replace(worker, argv=argv, name=profile.harness,
+                       env={str(k): str(v) for k, v in flags.get("_env", {}).items()})
 
     @staticmethod
     def model_used(launch: LaunchRecord) -> str | None:
