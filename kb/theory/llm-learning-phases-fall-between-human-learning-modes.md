@@ -23,6 +23,8 @@ Human long-term learning produces durable changes — you remember how to ride a
 
 In-context learning splits the difference. It can handle surprisingly complex adaptation within a session (few-shot learning, instruction following, extended reasoning chains), which is more than short-term human learning typically achieves. But it's ephemeral — nothing persists across sessions. A human who spent hours working through a problem retains something. An LLM retains nothing once the context window closes.
 
+[Elmoznino and colleagues’ polynomial regression experiment](../sources/in-context-learning-and-occams-razor.ingest.md) illustrates adaptation within a session. Given 15 examples, the model trained to predict fresh observations inferred a simple curve, while the model trained to predict examples already in context overfit the noise.
+
 ## What persists outside the model
 
 A session can leave no change in the model yet still change the system. If an agent revises a procedure after a failure and later agents use that revision, [what persists is the procedure](./deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md). The closer human analogy is knowledge accumulated in books, tools, or institutions: someone else can use what was learned without sharing the first learner's memory.
