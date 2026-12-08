@@ -930,6 +930,7 @@ plugins:
         'reference/proposals/source-claim-grounding-skill-and-evidence-retention.md': 'reference/proposals/archive/source-claim-grounding-skill-and-evidence-retention.md'
         'reference/proposals/source-genre-is-one-open-field-on-the-snapshot.md': 'reference/proposals/archive/source-genre-is-one-open-field-on-the-snapshot.md'
         'reference/proposals/tag-scope-is-declared-where-membership-claims-are-made.md': 'reference/proposals/archive/tag-scope-is-declared-where-membership-claims-are-made.md'
+        'reference/proposals/type-admission-by-consumer-binding.md': 'reference/proposals/archive/type-admission-by-consumer-binding.md'
         'reference/proposals/type-declared-cross-checks-and-one-validation-surface.md': 'reference/proposals/archive/type-declared-cross-checks-and-one-validation-surface.md'
         'reference/proposals/user-level-uv-tool-installation-for-commonplace-commands.md': 'reference/proposals/archive/user-level-uv-tool-installation-for-commonplace-commands.md'
         'reference/proposals/where-subtree-scoped-write-time-contracts-live.md': 'reference/proposals/archive/where-subtree-scoped-write-time-contracts-live.md'
