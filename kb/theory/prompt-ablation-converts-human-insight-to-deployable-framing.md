@@ -5,7 +5,7 @@ traits: [title-as-claim]
 tags: [evaluation]
 ---
 
-# Prompt ablation converts human insight into deployable agent framing
+# A known review miss makes prompt framings comparable on that case
 
 When a human reviewer catches a specific defect that an agent missed, that finding is checkable on the case at hand but not yet reusable as an agent habit. **Prompt ablation** turns the missed finding into a local scoring target to compare candidate prompt framings while holding input, tools, and model fixed.
 
