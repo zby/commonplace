@@ -1,5 +1,7 @@
 # Evidence register
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. The evidence classes below rate each source against the earlier description of the target, an unsupported relationship between two useful ideas. None of the sources studies an agent answering a second-guessed request.
+
 Reviewed 2026-10-31. This is a targeted review, not a systematic or exhaustive survey. Classes describe relevance to this workshop's target, not the overall quality of a paper. No published study located in this search directly manipulated broader-goal utility while holding conceptual relevance fixed and scoring false integration.
 
 Reading labels distinguish methods/results inspection from introductory-only use. This register contains original analysis and references, not source captures or substitute ingest reports. Full texts and screenshots were inspected through the browsing tool; no immutable local source snapshots were created.

@@ -1,5 +1,7 @@
 # Preflight report: interactive second-guessing and blending probes on Luna (2026-11-30)
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. In this report "silent reframing" is replacement or a blend dominated by Y, "silent folding" and "conceptual blending" are both blended, and "clean separation" is separated or answered as asked.
+
 Status: exploratory preflight report (`n = 1` per probe on `codex-luna` / `gpt-6-luna`, medium effort), 2026-11-30. Not an authorized formal experiment, not a prevalence estimate, and not an independent observational-watch episode. Verbatim briefs, answers, launch metadata, and the Workjig wrapper frame are retained in [evidence/preflight-2026-11-30/](./evidence/preflight-2026-11-30/README.md).
 
 ## Summary

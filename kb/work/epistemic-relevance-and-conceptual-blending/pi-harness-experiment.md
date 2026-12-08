@@ -1,5 +1,7 @@
 # Harness experiment: does project priority make an agent blend a second-guessed reading into its answer?
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This design already uses that framing. Its scoring label "Substitution" is replaced, "Explicit inclusion" is blended, and "Separate concern / alternative reading" is separated.
+
 Status: design only, 2026-11-28 (updated 2026-11-30 for multi-harness agent profiles), requested by the operator. The initial [pi-experiment runner](./pi-experiment/README.md) has been built and exercised on toy worlds only; other harnesses (such as `agy`, `claude-code`, and `codex`) are also planned, with **agent profiles** (harness + model + effort/thinking setting) as the tested units. No experiment world exists yet and no experiment data has been collected. Running it needs separate authorization, as the [workshop README](./README.md) requires. This design narrows Experiment 1 of the [revised proposals](./experimental-proposals.md) to one runnable study and adds the requested-answer-form explanation from the [findings](./findings.md#4-competing-explanations-and-discriminators).
 
 ## The mistake this experiment tests

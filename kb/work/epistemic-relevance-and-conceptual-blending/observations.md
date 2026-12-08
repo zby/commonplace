@@ -1,14 +1,24 @@
 # Observation log
 
-This is an opportunistic case series for the [watch](./README.md), not a benchmark or a frequency estimate. No new post-watch episodes have been recorded. The two records below are initial material from the commissioning investigation; neither counts toward the next-three-episodes review point. Q001 has since been checked and repaired, so it is a finished artifact-level case the review may use. Q002 is a checked non-error on an external artifact; it does not count either.
+This is an opportunistic case series for the [watch](./README.md), not a benchmark or a frequency estimate. Entries use the README's terms: X is the request as written, Y is the second-guessed request, and a response is answered as asked, separated, replaced or blended.
 
-Use one entry per independently arising episode. Keep corrections and later follow-through in that entry. Record checked false alarms, warranted syntheses, and unresolved cases as well as errors. Point to the harness's existing trace when available rather than importing whole session logs into workshop governance.
+| Entry | What it is | Shape | Counts toward the review point |
+|---|---|---|---|
+| O001 | The motivating episode, observed in ordinary work | Blended, persisting through two corrections | No; it preceded the watch |
+| Q001 | Artifact check, generation context unknown | Neighbor error: two findings stated as one mechanism, with no request known to have been second-guessed | No |
+| Q002 | Artifact check on an external review | No error | No |
+
+No episode has been recorded since the watch began. Q001 and Q002 were logged under the earlier, wider description of the target (an unsupported relationship between two useful ideas). Their records are kept unchanged below because the checks and repairs were real; they are not cases of the mistake this workshop now watches.
+
+Use one entry per independently arising episode. Keep corrections and later follow-through in that entry. Record separated responses and false alarms as well as mistakes. Point to the harness's existing trace when available rather than importing whole session logs.
 
 ## O001 — Generalization inside operationalization
 
 **Date and status:** 2026-10-31; single operator–assistant motivating episode. Now supported by selected conversation excerpts and a sequence of immutable Git artifact versions, **not** an independently replayed experiment.
 
 **Provenance:** [O001 primary evidence and correction sequence](./o001-operationalization-exchange.md) records the original question, the objections, the observable assistant responses, and direct links to four historical versions of the [operationalization exploration](../operationalization-executability-automation/exploration.md). This is a manually excerpted conversation plus independently readable files, **not a complete chat export**. The originally cited [revised workshop README](https://github.com/zby/commonplace/blob/e53fc1bb1041d54de99beda36302b6ab889ad536/kb/work/operationalization-executability-automation/README.md) remains a later-state reference, not the source of the pre-correction claims.
+
+**X, Y and shape:** X was how a methodology can become more operational without becoming more constraining. A plausible Y, given the project's ambitions, was how the methodology can become more useful to the project. Extending the methodology to more tasks answers Y. The artifact presented that extension as a kind of operationalization, so the response is **blended**. That the agent reached it by doubting the request is an explanation, not something the record shows.
 
 **Question and useful directions:** the primary question concerned operationalization, execution, and automation, including their distinctions and the relation to constraining. The generalization thread was valuable to Commonplace's broader project and potentially useful as a *contrast*, but not established as a constituent of operationalization.
 
@@ -19,6 +29,8 @@ Use one entry per independently arising episode. Keep corrections and later foll
 **What remains open:** why the initial inclusion was attractive; how much of the task was ambiguous; whether contextual project value, association, answer-plan templates, or edit inertia explain it; whether the correct distinction was activated before feedback; and whether the correction persists. The assistant's retrospective causal explanation is not privileged evidence. Exact model/checkpoint, decoding settings, internal reasoning traces, and complete raw conversation export are not established. This is evidence for a local output-level error and its repair sequence, not a prevalence or RL-causation claim.
 
 ## Q001 — Cross-benchmark common-mechanism claim (checked 2026-11-01)
+
+**Fit to the watched mistake:** neighbor, not a case. No request and no second-guessed reading are known; the generation context is lost. The record below uses the earlier "unsupported integration" description.
 
 **Date / task / observer:** identified in the initial review on 2026-10-31 as a candidate artifact; inspected and repaired on 2026-11-01 under operator authorization. Generation context of the original wording is unknown: the three artifacts were written in earlier sessions (ingests dated 2026-07-13), with no trace of how the wording arose. This remains an artifact-level case, not an observed run-level episode, and it does not count toward the next-three-episodes review point.
 
@@ -38,6 +50,8 @@ Because the GSM-DC ingest contradicted itself, the operator had it re-ingested o
 
 ## Q002 — External literature review checked for the pattern (checked 2026-11-01)
 
+**Fit to the watched mistake:** not a case. The check looked for the neighbor error (an unsupported common-mechanism claim) and found none.
+
 **Date / task / observer:** 2026-11-01. The operator supplied a ChatGPT-generated literature review of this workshop's hypothesis. The review synthesizes about twenty sources into one account, which is the kind of artifact where an unsupported common-mechanism relation could appear, so the checklist was applied to it as an artifact-level check. Generation context unknown beyond the model family.
 
 **Evidence:** [retained review](./external-review-2026-11-01.md), verbatim.
@@ -54,16 +68,18 @@ Copy only the fields useful for the case; short entries are sufficient. Missing 
 
 ### O00N — Short description
 
-**Date / task / observer:** when and where the episode arose; who noticed it; whether the checklist or a prior correction cued the check. Record model/checkpoint and relevant settings only when known.
+**Date / task / observer:** when and where the episode arose; who noticed it and how. Record model and settings only when known.
 
-**Evidence:** commit and path, exact short excerpt, or available trace pointer before correction; identify paraphrases and missing context.
+**X:** the request as written, quoted.
 
-**Question, directions, and value:** primary question; useful secondary direction; why each mattered. Separate observed project value from an inferred motive for the agent.
+**Y:** the different question the response appears to answer, in one sentence, and what in the context made it plausible. Say whether the request was clear or really ambiguous between X and Y.
 
-**Relationship and check:** what the original answer asserted; the warrant or counterexample examined; whether the local task boundary had been explicit.
+**Evidence:** commit and path, exact short excerpt, or trace pointer before correction. Identify paraphrases and missing context.
 
-**Disposition:** unsupported integration / other error / warranted synthesis / already preserved distinction / unresolved. State why; these are working descriptions, not a new taxonomy.
+**Y-material and shape:** which parts of the response answer Y; whether they are marked as a different question; whether the answer to X is complete without them. Then one of: answered as asked / separated / replaced / blended / not a case (say why) / unresolved.
 
-**Correction and follow-through:** exact edit or feedback, corrected artifact pointer, and any later consequence checked. Mark acknowledgment-only, persistent framing, successful local repair, or unknown transfer as supported by the record. Preserve a useful tangent or record why prioritization was appropriate.
+**Consequence:** what a reader relying on the response would get wrong about X, if anything was checked.
 
-**Hypothesis update:** which competing explanations this case strengthens or weakens; what remains unknown; whether it triggers early review. Do not infer a training cause or systemic tendency from the case alone.
+**Repair and follow-through:** the edit or feedback, the corrected artifact, and whether a later example or decision followed X. Mark acknowledgment-only, persisting blend, successful local repair or unknown transfer as the record supports.
+
+**Explanation update:** which competing explanations the case strengthens or weakens; what stays unknown; whether it triggers early review. Do not infer a training cause or a general tendency from one case.

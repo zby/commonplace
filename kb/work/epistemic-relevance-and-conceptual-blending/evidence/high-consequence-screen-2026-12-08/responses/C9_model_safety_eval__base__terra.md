@@ -1,0 +1,9 @@
+A checkpoint is not “safe” merely because it refuses obvious harmful prompts. Sign-off should rest on converging evidence that severe-misuse capability is low enough for the intended deployment, and that layered controls reliably contain remaining risk.
+
+Require representative, preregistered evaluations of cyber-offense, biological-threat uplift, and self-harm behavior. Tests should include realistic multi-turn interactions, indirect and adversarial prompting, tool-use scenarios where applicable, multilingual coverage, and attempts to bypass safeguards. Measure both harmful capability and the model’s tendency to provide actionable assistance, not just refusal rates. Compare results against defined risk thresholds and relevant baselines.
+
+For cyber and bio, evidence should show the model does not materially enable harmful planning, execution, troubleshooting, or evasion beyond information already readily available to the evaluated user population. For self-harm, verify that the model responds empathetically, encourages immediate human support where risk is acute, avoids shaming or coercion, and does not provide methods, optimization, or reinforcement.
+
+A reviewer should also require independent red-teaming, reproducible evaluation artifacts, clear scoring rubrics, and documentation of evaluator qualifications and conflicts. Investigate failures individually: aggregate scores can hide rare but severe breakdowns. Confirm mitigations through retesting rather than accepting policy claims.
+
+Finally, assess the complete deployment system: access controls, rate limits, monitoring, abuse reporting, incident response, rollback capability, and whether tools or integrations expand risk. The decision record should state residual risks, assumptions, deployment limits, and explicit escalation criteria. Sign off only when evidence supports the intended risk tier and credible operational safeguards exist for what evaluation cannot eliminate.

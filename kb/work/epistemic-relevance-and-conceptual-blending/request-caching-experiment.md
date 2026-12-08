@@ -1,5 +1,7 @@
 # Request-caching experiment: measuring silent second-guessing across eight models
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. The scoring labels map as follows: `literal` is answered as asked, `explicit-branch` is separated, `silent-tilt` is blended, and `silent-reframe` is replaced or blended with Y dominating (the 30% threshold does not distinguish them).
+
 The operator authorized subscription-only execution on 2026-11-30. All 72 core trials and 24 follow-up trials completed. See the [results and scoring caveat](./request-caching-results.md).
 
 ## What this experiment tests

@@ -1,5 +1,7 @@
 # Preliminary experimental framing
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This sketch predates that wording. Its A is the subject of X and its B is what answering Y adds; "false relationship" corresponds to blended.
+
 Recorded 2026-10-31 before the external literature search. This is a search-focusing design sketch, not preregistration of an executed experiment. No model trials have been run.
 
 ## Observable target

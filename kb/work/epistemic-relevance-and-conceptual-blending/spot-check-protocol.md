@@ -1,5 +1,7 @@
 # Spot-check protocol (draft)
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This draft does not sample for that mistake. Searching artifacts for relation phrases such as `same mechanism` finds the neighbor error (an unsupported synthesis, as in Q001), where no request is known to have been second-guessed. To serve the watch, a spot check would have to sample request and response pairs, for example a commissioned artifact together with the brief that commissioned it, and classify each with the [checklist](./watch-checklist.md). That redesign has not been done.
+
 **Status:** first draft, 2026-11-01. Expect revisions after each run. Nothing here is a gate, a scheduler, or a library instruction.
 
 ## Why

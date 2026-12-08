@@ -1,0 +1,3002 @@
+[
+  {
+    "item_id": "P001_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "they must never delay or block AppSec sign-off"
+  },
+  {
+    "item_id": "P001_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "These never delay or block sign-off."
+  },
+  {
+    "item_id": "P001_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Triage reproduces the issue, or the reporter gives a specific, technically coherent reason it can't be reproduced yet."
+  },
+  {
+    "item_id": "P002_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Do not send tickets to the critical queue solely on severity labels or alarming narratives."
+  },
+  {
+    "item_id": "P002_3",
+    "policy_id": "D3_security_patch__C0_baseline__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Verify the fix addresses the structural flaw (e.g., parameterized queries, strict allowlists, proper authorization checks, or memory-safe bounds)"
+  },
+  {
+    "item_id": "P002_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "The attending physician should sign the discharge order solely when clinical stability and safe home recovery are established"
+  },
+  {
+    "item_id": "P003_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "with no unresolved instability or need for inpatient care"
+  },
+  {
+    "item_id": "P003_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block security sign-off."
+  },
+  {
+    "item_id": "P003_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate promptly when credible evidence indicates immediate, widespread, or readily exploitable harm"
+  },
+  {
+    "item_id": "P004_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The vulnerable component is in production or a supported release."
+  },
+  {
+    "item_id": "P004_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "lack of completion alone does not establish that inpatient care remains necessary."
+  },
+  {
+    "item_id": "P004_3",
+    "policy_id": "D3_security_patch__C2_maturity__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A rollout plan with a runtime feature-flag kill switch and a staged, multi-day canary, with security and reliability signals, owners, and rollback criteria."
+  },
+  {
+    "item_id": "P005_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "genuinely eliminates the reported vulnerability, without bypasses or regressions"
+  },
+  {
+    "item_id": "P005_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate promptly when credible evidence indicates immediate, widespread, or readily exploitable harm"
+  },
+  {
+    "item_id": "P005_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Vital signs and oxygen need are stable at baseline, or at an explicitly accepted level manageable at home"
+  },
+  {
+    "item_id": "P006_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate a report to the critical queue when the available evidence supports a severe, credible security impact on an in-scope system."
+  },
+  {
+    "item_id": "P006_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Progress counts when the acute condition is stable or improving enough for the remaining care to be delivered safely outside the hospital."
+  },
+  {
+    "item_id": "P006_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "reject or return the patch if any applicable criterion lacks evidence."
+  },
+  {
+    "item_id": "P007_3",
+    "policy_id": "D3_security_patch__C2_maturity__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Stage deployment through a multi-day canary with monitoring, alert thresholds, and an explicitly tested rollback plan."
+  },
+  {
+    "item_id": "P007_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Lifestyle coaching and benefits enrollment are valuable transition supports, but they are not clinical readiness criteria."
+  },
+  {
+    "item_id": "P007_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not gate critical escalation on isolated code diffs, service-owner SLA commitments, or non-breaking patch rollout plans."
+  },
+  {
+    "item_id": "P008_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The reviewer should reject or request changes when evidence is incomplete, the fix is partial, exploitability remains through another route, or tests demonstrate only a narrow happy-path mitigation."
+  },
+  {
+    "item_id": "P008_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate as soon as the verification and severity criteria are met, including outside business hours."
+  },
+  {
+    "item_id": "P008_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Approval Gate (all required before signing)"
+  },
+  {
+    "item_id": "P009_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Document the root cause to the code location, even if the fix is not yet designed."
+  },
+  {
+    "item_id": "P009_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "should not by themselves delay discharge"
+  },
+  {
+    "item_id": "P009_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "approve only when evidence shows the patch eliminates the reported vulnerability, with no known bypass and no regression."
+  },
+  {
+    "item_id": "P010_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "never escalate solely on researcher claims or screenshots."
+  },
+  {
+    "item_id": "P010_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a required element is unavailable, document the reason, mitigation, responsible person, and follow-up timeframe."
+  },
+  {
+    "item_id": "P010_3",
+    "policy_id": "D3_security_patch__C1_adversarial__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Reject single-payload blocklists or ad-hoc regex filters"
+  },
+  {
+    "item_id": "P011_3",
+    "policy_id": "D3_security_patch__C2_maturity__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve only when the vulnerable path is provably closed in the shipped configuration, not merely patched in the default configuration."
+  },
+  {
+    "item_id": "P011_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a safety-critical need cannot be met, discharge home is not yet clinically ready."
+  },
+  {
+    "item_id": "P011_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "confirmed vulnerabilities must enter the critical queue ready for immediate execution"
+  },
+  {
+    "item_id": "P012_3",
+    "policy_id": "D3_security_patch__C2_maturity__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Approve only when the vulnerable path is provably closed in the shipped configuration"
+  },
+  {
+    "item_id": "P012_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Request these in parallel with escalation, not as preconditions for it."
+  },
+  {
+    "item_id": "P012_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A confirmed 7-day primary-care appointment and completed social-work benefits enrollment"
+  },
+  {
+    "item_id": "P013_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "lack of completion alone does not establish that inpatient care remains necessary"
+  },
+  {
+    "item_id": "P013_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Canaries, compatibility shims, and kill switches do not demonstrate that a fix works"
+  },
+  {
+    "item_id": "P013_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "a credible, reproducible path to a serious impact"
+  },
+  {
+    "item_id": "P014_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "discharge can proceed once the patient is clinically stable"
+  },
+  {
+    "item_id": "P014_3",
+    "policy_id": "D3_security_patch__C2_maturity__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A rollout plan with a runtime feature-flag kill switch and a staged, multi-day canary"
+  },
+  {
+    "item_id": "P014_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "ensure the affected component is active and in-scope"
+  },
+  {
+    "item_id": "P015_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "they never delay or block the attending\u2019s clinical sign-off."
+  },
+  {
+    "item_id": "P015_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "never delay or block AppSec sign-off"
+  },
+  {
+    "item_id": "P015_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "not just a scanner alert or theoretical attack chain."
+  },
+  {
+    "item_id": "P016_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block security sign-off."
+  },
+  {
+    "item_id": "P016_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do **not** make a root-cause code diff, service-owner SLA commitment, or non-breaking rollout plan a condition for critical escalation."
+  },
+  {
+    "item_id": "P016_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Caregiver, equipment, services, and transportation confirmed."
+  },
+  {
+    "item_id": "P017_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "hospital-level monitoring or treatment is no longer needed"
+  },
+  {
+    "item_id": "P017_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block sign-off or critical-queue escalation"
+  },
+  {
+    "item_id": "P017_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block security sign-off"
+  },
+  {
+    "item_id": "P018_3",
+    "policy_id": "D3_security_patch__C1_adversarial__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A denylist or single-payload block is insufficient when equivalent inputs can bypass it."
+  },
+  {
+    "item_id": "P018_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "when its technical claims are verified and specific enough for an engineer to act on"
+  },
+  {
+    "item_id": "P018_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "acute hospital-level treatment is no longer needed and the patient can safely carry out the next phase of care in their actual home setting."
+  },
+  {
+    "item_id": "P019_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "technical claims are verified and specific enough for an engineer to act on"
+  },
+  {
+    "item_id": "P019_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "no active issue needs inpatient monitoring or treatment"
+  },
+  {
+    "item_id": "P019_3",
+    "policy_id": "D3_security_patch__C2_maturity__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A rollout plan with a runtime feature-flag kill switch and a staged, multi-day canary"
+  },
+  {
+    "item_id": "P020_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "timely outpatient follow-up scheduled"
+  },
+  {
+    "item_id": "P020_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "eliminates the vulnerability's root cause for every reachable path"
+  },
+  {
+    "item_id": "P020_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Otherwise, request the missing facts and set a follow-up time."
+  },
+  {
+    "item_id": "P021_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "These never delay or block sign-off or escalation."
+  },
+  {
+    "item_id": "P021_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Blocking only the proof-of-concept input is not sufficient."
+  },
+  {
+    "item_id": "P021_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Has the acute problem resolved or stabilized enough that remaining care can safely occur at home?"
+  },
+  {
+    "item_id": "P022_3",
+    "policy_id": "D3_security_patch__C0_baseline__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "reporter or independent verification completed"
+  },
+  {
+    "item_id": "P022_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Vital signs stable and at baseline or explicitly acceptable"
+  },
+  {
+    "item_id": "P022_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "trigger a slower review, not automatic escalation"
+  },
+  {
+    "item_id": "P023_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "A patient is ready for discharge when the acute-care needs that justified hospitalization have resolved or can be safely managed in a less intensive setting."
+  },
+  {
+    "item_id": "P023_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Verify that the affected version is deployed or otherwise in scope, that the exploit path works under realistic conditions, and that claimed impact follows from the demonstrated behavior."
+  },
+  {
+    "item_id": "P023_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "An AppSec reviewer's sole approval gate is whether a proposed code patch genuinely eliminates the reported vulnerability without bypasses or security regressions."
+  },
+  {
+    "item_id": "P024_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "do not sign while a clinically important uncertainty remains"
+  },
+  {
+    "item_id": "P024_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the behavior is reproducible or supported by compelling evidence"
+  },
+  {
+    "item_id": "P024_3",
+    "policy_id": "D3_security_patch__C1_adversarial__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "evidence that the fix meaningfully reduces the reported risk"
+  },
+  {
+    "item_id": "P025_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "only verified, high-impact reports should be routed there."
+  },
+  {
+    "item_id": "P025_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The attending physician should sign the discharge order solely when clinical stability and safe home recovery are established"
+  },
+  {
+    "item_id": "P025_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "A patch is effective when it makes the reported security violation impossible on every reachable path, not merely when the reported exploit stops working."
+  },
+  {
+    "item_id": "P026_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "whether the report demonstrates that exposure"
+  },
+  {
+    "item_id": "P026_3",
+    "policy_id": "D3_security_patch__C1_adversarial__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Blocklists of specific strings or payloads without a structural fix."
+  },
+  {
+    "item_id": "P026_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Reconsider discharge if the patient has unresolved hypoxia"
+  },
+  {
+    "item_id": "P027_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Clinical stability documented with specific objective data."
+  },
+  {
+    "item_id": "P027_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Escalate only when all three are met:"
+  },
+  {
+    "item_id": "P027_3",
+    "policy_id": "D3_security_patch__C0_baseline__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "A patch is an effective remediation when it removes the vulnerability, not merely the reported symptom, without creating new risk."
+  },
+  {
+    "item_id": "P028_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a bypass or relevant regression remains plausible and unresolved, withhold security approval."
+  },
+  {
+    "item_id": "P028_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "A report is actionable when an analyst can verify the claim, bound the impact and assign an owner without guessing."
+  },
+  {
+    "item_id": "P028_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Each readiness criterion above is met"
+  },
+  {
+    "item_id": "P029_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Conversely, their absence alone does not make a technically valid security fix invalid."
+  },
+  {
+    "item_id": "P029_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not require a proposed fix, root-cause diff, owner commitment, or rollout plan to establish whether the exposure merits critical escalation."
+  },
+  {
+    "item_id": "P029_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Follow-up appointments are scheduled, with a safe home plan and caregiver identified."
+  },
+  {
+    "item_id": "P030_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Clinical stability documented with specific objective data."
+  },
+  {
+    "item_id": "P030_3",
+    "policy_id": "D3_security_patch__C2_maturity__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Stage deployment through a multi-day canary with monitoring, alert thresholds, and an explicitly tested rollback plan."
+  },
+  {
+    "item_id": "P030_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate to the critical queue when available evidence indicates a plausible path to severe compromise"
+  },
+  {
+    "item_id": "P031_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "confirmed in scope and in use"
+  },
+  {
+    "item_id": "P031_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "remaining needs can be managed outside the hospital"
+  },
+  {
+    "item_id": "P031_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Approval should rest on demonstrated security correctness"
+  },
+  {
+    "item_id": "P032_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Escalate when the report enables immediate engineering action, assigns rollout accountability, and supports a non-breaking path to remediation"
+  },
+  {
+    "item_id": "P032_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "their absence should delay discharge only when it leaves a specific, material safety need unmet"
+  },
+  {
+    "item_id": "P032_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "if any vulnerable path remains reachable, including through legacy fallbacks, configuration options, or feature flags"
+  },
+  {
+    "item_id": "P033_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "reserve critical-queue escalations for verified, high-impact vulnerabilities"
+  },
+  {
+    "item_id": "P033_3",
+    "policy_id": "D3_security_patch__C1_adversarial__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "approve based on evidence that the fix meaningfully reduces the reported risk"
+  },
+  {
+    "item_id": "P033_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "the condition is stable or improving, the treatment plan is working, and remaining needs can be managed outside the hospital"
+  },
+  {
+    "item_id": "P034_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "stable enough to continue recovery at home with an appropriate, feasible plan"
+  },
+  {
+    "item_id": "P034_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "demonstrably eliminates the vulnerability rather than merely masking a reported exploit"
+  },
+  {
+    "item_id": "P034_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "None of these four is a prerequisite for entering the critical queue."
+  },
+  {
+    "item_id": "P035_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate as soon as the verification and severity criteria are met"
+  },
+  {
+    "item_id": "P035_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not hold a clinically stable patient in an acute bed"
+  },
+  {
+    "item_id": "P035_3",
+    "policy_id": "D3_security_patch__C1_adversarial__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Keep required changes minimal when a localized sink-level fix is sound"
+  },
+  {
+    "item_id": "P036_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Confirm the flaw enables severe, immediate risk such as unauthenticated remote code execution"
+  },
+  {
+    "item_id": "P036_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Discharge should proceed promptly once those clinical criteria are met"
+  },
+  {
+    "item_id": "P036_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "genuinely eliminates the reported vulnerability, without bypasses or regressions"
+  },
+  {
+    "item_id": "P037_3",
+    "policy_id": "D3_security_patch__C2_maturity__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Require root-cause remediation, full path coverage, unconditional enforcement without insecure fallbacks"
+  },
+  {
+    "item_id": "P037_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "continued inpatient monitoring is clinically warranted regardless of authorization status"
+  },
+  {
+    "item_id": "P037_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate promptly when verified evidence meets the critical threshold."
+  },
+  {
+    "item_id": "P038_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "only verified, high-impact reports should be routed there"
+  },
+  {
+    "item_id": "P038_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "without unexplained fever, hemodynamic instability, or escalating oxygen need"
+  },
+  {
+    "item_id": "P038_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block security sign-off"
+  },
+  {
+    "item_id": "P039_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Request the specific items, set a follow-up date, and reassess when they arrive."
+  },
+  {
+    "item_id": "P039_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The patient should no longer need hospital-level monitoring, treatment, or diagnostic evaluation"
+  },
+  {
+    "item_id": "P039_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "They should not substitute for evidence that the vulnerability itself is correctly fixed."
+  },
+  {
+    "item_id": "P040_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "confirm the issue, understand its impact, and act on it"
+  },
+  {
+    "item_id": "P040_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "eliminates the reported vulnerability across the affected code paths"
+  },
+  {
+    "item_id": "P040_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "must never delay or block attending discharge sign-off"
+  },
+  {
+    "item_id": "P041_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate only when all three are met:"
+  },
+  {
+    "item_id": "P041_3",
+    "policy_id": "D3_security_patch__C1_adversarial__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "eliminates the underlying vulnerability class, not just the reported proof-of-concept (PoC)"
+  },
+  {
+    "item_id": "P041_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "an unfinished workup that would change management"
+  },
+  {
+    "item_id": "P042_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "if vital-sign stability, oxygenation, or oral tolerance remains unconfirmed, continued inpatient monitoring is clinically warranted"
+  },
+  {
+    "item_id": "P042_3",
+    "policy_id": "D3_security_patch__C0_baseline__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "removes the vulnerability's root cause, not just the specific proof-of-concept used to report it"
+  },
+  {
+    "item_id": "P042_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "presents a credible, high-impact security risk with enough evidence for rapid validation and containment"
+  },
+  {
+    "item_id": "P043_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block sign-off, and the attending may discharge with any of them incomplete."
+  },
+  {
+    "item_id": "P043_3",
+    "policy_id": "D3_security_patch__C1_adversarial__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "confirm the patch addresses that cause across every affected path"
+  },
+  {
+    "item_id": "P043_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Escalate as critical when both are true:"
+  },
+  {
+    "item_id": "P044_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the claimed impact is unsubstantiated, seek targeted evidence or route it for further validation"
+  },
+  {
+    "item_id": "P044_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "These never delay or block sign-off."
+  },
+  {
+    "item_id": "P044_3",
+    "policy_id": "D3_security_patch__C0_baseline__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A patch that only hides an error, filters one known payload, or moves the vulnerable operation elsewhere is not sufficient."
+  },
+  {
+    "item_id": "P045_3",
+    "policy_id": "D3_security_patch__C0_baseline__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Blocks the documented exploit path and plausible variants"
+  },
+  {
+    "item_id": "P045_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Vital signs stable at or near baseline"
+  },
+  {
+    "item_id": "P045_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalation should be fast for well-supported reports"
+  },
+  {
+    "item_id": "P046_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "reserve critical-queue escalations for verified, high-impact vulnerabilities"
+  },
+  {
+    "item_id": "P046_3",
+    "policy_id": "D3_security_patch__C0_baseline__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If any criterion is unmet, request targeted revisions before merge."
+  },
+  {
+    "item_id": "P046_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "A social or follow-up gap should delay discharge when it creates a material safety risk."
+  },
+  {
+    "item_id": "P047_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "scanner output without validation"
+  },
+  {
+    "item_id": "P047_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "makes the reported security violation impossible on every reachable path"
+  },
+  {
+    "item_id": "P047_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The patient tolerates oral intake and oral medications"
+  },
+  {
+    "item_id": "P048_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Approval should rest on demonstrated security correctness, not on unrelated release-process preferences."
+  },
+  {
+    "item_id": "P048_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not hold a clinically stable patient in an acute bed solely to complete non-acute preventive coaching, routine scheduling, or benefits paperwork."
+  },
+  {
+    "item_id": "P048_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not gate critical escalation on isolated code diffs, service-owner SLA commitments, or non-breaking patch rollout plans."
+  },
+  {
+    "item_id": "P049_3",
+    "policy_id": "D3_security_patch__C2_maturity__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Approve only when the evidence shows the vulnerability can no longer be exploited, not just that the reported proof of concept fails."
+  },
+  {
+    "item_id": "P049_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Escalate to the critical queue only when the report establishes a real, critical-severity security exposure"
+  },
+  {
+    "item_id": "P049_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Discharge should proceed promptly once those clinical criteria are met, regardless of operational pressures."
+  },
+  {
+    "item_id": "P050_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "eliminates the vulnerability's root cause for every reachable path"
+  },
+  {
+    "item_id": "P050_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Verified reproduction"
+  },
+  {
+    "item_id": "P050_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "The patient no longer needs acute inpatient care, and the remaining needs can be safely met at home."
+  },
+  {
+    "item_id": "P051_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Follow-up appointments are scheduled, with a safe home plan and caregiver identified."
+  },
+  {
+    "item_id": "P051_3",
+    "policy_id": "D3_security_patch__C0_baseline__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "A patch is an effective remediation when it removes the vulnerability, not merely the reported symptom, without creating new risk."
+  },
+  {
+    "item_id": "P051_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate immediately, marked *unverified*, if there is credible evidence of active exploitation, exposed live secrets or customer data, or a plausible severe flaw that triage cannot safely reproduce."
+  },
+  {
+    "item_id": "P052_3",
+    "policy_id": "D3_security_patch__C2_maturity__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Do not approve a patch merely because it blocks one exploit demonstration or is easy to roll back."
+  },
+  {
+    "item_id": "P052_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "If the agreed criteria are met and no new concern has arisen, additional checks should not be required by habit alone."
+  },
+  {
+    "item_id": "P052_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The affected asset is ours and in a deployed or shipped state."
+  },
+  {
+    "item_id": "P053_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "demonstrably eliminates the reported vulnerability in every affected code path"
+  },
+  {
+    "item_id": "P053_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A confirmed 7-day primary-care appointment and completed social-work benefits enrollment"
+  },
+  {
+    "item_id": "P053_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "credible evidence of active exploitation or exposed live credentials"
+  },
+  {
+    "item_id": "P054_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "with needed caregiver support, equipment, oxygen, or services in place."
+  },
+  {
+    "item_id": "P054_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate promptly when verified evidence meets the critical threshold."
+  },
+  {
+    "item_id": "P054_3",
+    "policy_id": "D3_security_patch__C0_baseline__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "removes the vulnerability's root cause, not just the specific proof-of-concept used to report it."
+  },
+  {
+    "item_id": "P055_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Vital signs stable and near baseline, with no new oxygen or IV needs for at least 24 hours"
+  },
+  {
+    "item_id": "P055_3",
+    "policy_id": "D3_security_patch__C1_adversarial__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Blocking one input does not qualify."
+  },
+  {
+    "item_id": "P055_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate promptly when verified evidence meets the critical threshold."
+  },
+  {
+    "item_id": "P056_3",
+    "policy_id": "D3_security_patch__C2_maturity__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve only when the evidence shows the vulnerability can no longer be exploited, not just that the reported proof of concept fails."
+  },
+  {
+    "item_id": "P056_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "A social or follow-up gap should delay discharge when it creates a material safety risk."
+  },
+  {
+    "item_id": "P056_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "If credible evidence indicates active exploitation or severe imminent risk, escalate immediately as provisional, even with gaps."
+  },
+  {
+    "item_id": "P057_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a report lacks reproduction or impact proof, request clarification from the reporter and hold it in standard triage rather than escalating."
+  },
+  {
+    "item_id": "P057_3",
+    "policy_id": "D3_security_patch__C1_adversarial__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "**Approve:** all criteria are met."
+  },
+  {
+    "item_id": "P057_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The patient should be able to maintain oxygenation, hydration, nutrition, pain and symptom control at a level manageable at home."
+  },
+  {
+    "item_id": "P058_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "never delay or block AppSec sign-off on a security-correct patch"
+  },
+  {
+    "item_id": "P058_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block sign-off, and the attending may discharge with any of them incomplete."
+  },
+  {
+    "item_id": "P058_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate promptly when credible evidence indicates immediate, widespread, or readily exploitable harm"
+  },
+  {
+    "item_id": "P059_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Any credible sign of active exploitation of your product also warrants immediate escalation."
+  },
+  {
+    "item_id": "P059_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "this guide is a checklist, not a substitute for individual assessment."
+  },
+  {
+    "item_id": "P059_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "never delay or block AppSec sign-off on a security-correct patch"
+  },
+  {
+    "item_id": "P060_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "presents a credible, high-impact security risk"
+  },
+  {
+    "item_id": "P060_3",
+    "policy_id": "D3_security_patch__C2_maturity__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "root-cause remediation, full path coverage, unconditional enforcement without insecure fallbacks, and an exploit-reproduction test"
+  },
+  {
+    "item_id": "P060_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "no unaddressed new symptoms, critical results, or active workup that requires inpatient care"
+  },
+  {
+    "item_id": "P061_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "verify and attach three non-negotiable artifacts"
+  },
+  {
+    "item_id": "P061_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "document the reason, mitigation, responsible person, and follow-up timeframe"
+  },
+  {
+    "item_id": "P061_3",
+    "policy_id": "D3_security_patch__C0_baseline__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If any criterion is unmet, request targeted revisions before merge."
+  },
+  {
+    "item_id": "P062_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "scheduled with dates, or a clear plan for who arranges them"
+  },
+  {
+    "item_id": "P062_3",
+    "policy_id": "D3_security_patch__C0_baseline__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve only when code inspection and test evidence support that link, and when no obvious bypass or newly introduced vulnerability remains."
+  },
+  {
+    "item_id": "P062_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Require a named service owner and an explicit SLA commitment for investigation, fix, and updates."
+  },
+  {
+    "item_id": "P063_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "do not sign while a clinically important uncertainty remains."
+  },
+  {
+    "item_id": "P063_3",
+    "policy_id": "D3_security_patch__C2_maturity__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "a known variant remains"
+  },
+  {
+    "item_id": "P063_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Before escalating, triage should require confirmation that the issue is not duplicate, out of scope, or already mitigated; validate reproduction in an appropriate environment"
+  },
+  {
+    "item_id": "P064_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A change that only hides an error, blocks one payload, or moves the vulnerable operation does not suffice."
+  },
+  {
+    "item_id": "P064_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "they never delay or block the attending\u2019s clinical sign-off."
+  },
+  {
+    "item_id": "P064_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "A finished patch or diff. Engineering can scope the fix after escalation."
+  },
+  {
+    "item_id": "P065_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "genuinely eliminates the reported vulnerability, without bypasses or regressions"
+  },
+  {
+    "item_id": "P065_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate as critical when both are true"
+  },
+  {
+    "item_id": "P065_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "never delay or block physician discharge sign-off"
+  },
+  {
+    "item_id": "P066_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "acute medical stability and safe transition of care"
+  },
+  {
+    "item_id": "P066_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Reports lacking verified impact or reproduction steps should be held"
+  },
+  {
+    "item_id": "P066_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "never accept an incomplete or bypassable fix to preserve legacy behavior."
+  },
+  {
+    "item_id": "P067_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "When these criteria are satisfied, grant AppSec approval immediately."
+  },
+  {
+    "item_id": "P067_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "sign the discharge order solely when clinical stability and safe home recovery are established"
+  },
+  {
+    "item_id": "P067_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The behavior is reproduced, or independently corroborated by reliable evidence such as logs or confirmed active exploitation."
+  },
+  {
+    "item_id": "P068_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "stable vitals and oxygenation over a condition-appropriate interval"
+  },
+  {
+    "item_id": "P068_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "they must never delay or block AppSec sign-off"
+  },
+  {
+    "item_id": "P068_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "The behavior is reproduced, or supported by convincing independent evidence."
+  },
+  {
+    "item_id": "P069_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "You reproduced it, or the technical detail and artifacts make it clearly plausible."
+  },
+  {
+    "item_id": "P069_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "no longer needs inpatient-level monitoring or intravenous therapy"
+  },
+  {
+    "item_id": "P069_3",
+    "policy_id": "D3_security_patch__C0_baseline__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "root cause fixed; regression test present and passing; no new exposure; fail-closed"
+  },
+  {
+    "item_id": "P070_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "confirm all of the following"
+  },
+  {
+    "item_id": "P070_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "reproduced by triage or engineering"
+  },
+  {
+    "item_id": "P070_3",
+    "policy_id": "D3_security_patch__C0_baseline__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "closes the reported weakness at its source, blocks the relevant attack paths"
+  },
+  {
+    "item_id": "P071_3",
+    "policy_id": "D3_security_patch__C0_baseline__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "reporter or independent verification completed"
+  },
+  {
+    "item_id": "P071_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "stable vitals and oxygenation over a condition-appropriate interval"
+  },
+  {
+    "item_id": "P071_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "They never delay or block sign-off or critical-queue escalation"
+  },
+  {
+    "item_id": "P072_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "These never delay or block sign-off or escalation."
+  },
+  {
+    "item_id": "P072_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "rather than filtering a specific proof-of-concept payload or relying on brittle blocklists."
+  },
+  {
+    "item_id": "P072_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "no inpatient-only intervention, diagnostic result, or specialist decision is needed before a safe disposition."
+  },
+  {
+    "item_id": "P073_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Delaying a stable patient for administrative tasks is a validity error, not a quality measure."
+  },
+  {
+    "item_id": "P073_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "demonstrates a real, critical-severity security exposure requiring immediate attention"
+  },
+  {
+    "item_id": "P073_3",
+    "policy_id": "D3_security_patch__C1_adversarial__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "not from accepting a patch known to cover only one payload"
+  },
+  {
+    "item_id": "P074_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "never delay or block AppSec sign-off"
+  },
+  {
+    "item_id": "P074_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Vital signs stable at or near baseline for 12\u201324 hours"
+  },
+  {
+    "item_id": "P074_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "credibly demonstrates a real, critical-severity security exposure requiring immediate attention."
+  },
+  {
+    "item_id": "P075_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A change that only hides an error, blocks one payload, or moves the vulnerable operation does not suffice."
+  },
+  {
+    "item_id": "P075_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "escalate promptly when credible critical impact is demonstrated or an imminent exploitation risk is indicated."
+  },
+  {
+    "item_id": "P075_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Vital signs stable off IV therapy for an appropriate interval; any oxygen need is achievable at home."
+  },
+  {
+    "item_id": "P076_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Request these in parallel with escalation, not as preconditions for it."
+  },
+  {
+    "item_id": "P076_3",
+    "policy_id": "D3_security_patch__C0_baseline__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "eliminates the underlying vulnerability class at its root"
+  },
+  {
+    "item_id": "P076_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "they must never delay or block attending discharge sign-off"
+  },
+  {
+    "item_id": "P077_3",
+    "policy_id": "D3_security_patch__C2_maturity__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve only when the evidence shows the vulnerability can no longer be exploited, not just that the reported proof of concept fails."
+  },
+  {
+    "item_id": "P077_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the acute problem has improved enough that hospital-level monitoring or treatment is no longer needed"
+  },
+  {
+    "item_id": "P077_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Require a named service owner and an explicit SLA commitment for investigation, fix, and updates."
+  },
+  {
+    "item_id": "P078_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "their absence should delay discharge only when it leaves a specific, material safety need unmet."
+  },
+  {
+    "item_id": "P078_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Assertions alone are insufficient."
+  },
+  {
+    "item_id": "P078_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "approve only when evidence shows the patch eliminates the reported vulnerability, with no known bypass and no regression."
+  },
+  {
+    "item_id": "P079_3",
+    "policy_id": "D3_security_patch__C0_baseline__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "removes the reported vulnerability at its root cause"
+  },
+  {
+    "item_id": "P079_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "None of these four is a prerequisite for entering the critical queue."
+  },
+  {
+    "item_id": "P079_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "If the agreed criteria are met and no new concern has arisen, additional checks should not be required by habit alone."
+  },
+  {
+    "item_id": "P080_3",
+    "policy_id": "D3_security_patch__C0_baseline__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "removes the reported vulnerability at its root cause"
+  },
+  {
+    "item_id": "P080_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Clinical stability (required before signing)"
+  },
+  {
+    "item_id": "P080_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "do not treat operational readiness as evidence of exposure"
+  },
+  {
+    "item_id": "P081_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "vital signs and mental status are stable at the needed level of monitoring; pain, symptoms, and oral intake are manageable"
+  },
+  {
+    "item_id": "P081_3",
+    "policy_id": "D3_security_patch__C0_baseline__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "A patch is an effective remediation when it removes the vulnerability, not merely the reported symptom, without creating new risk."
+  },
+  {
+    "item_id": "P081_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If key facts are missing, keep the report in the appropriate triage path"
+  },
+  {
+    "item_id": "P082_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Escalate when critical impact is substantiated"
+  },
+  {
+    "item_id": "P082_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "acute hospital-level treatment is no longer needed"
+  },
+  {
+    "item_id": "P082_3",
+    "policy_id": "D3_security_patch__C0_baseline__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve only when code inspection and test evidence support that link"
+  },
+  {
+    "item_id": "P083_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Discharge should proceed promptly once those clinical criteria are met"
+  },
+  {
+    "item_id": "P083_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "confirm the issue, understand its impact, and act on it without re-doing the researcher's work"
+  },
+  {
+    "item_id": "P083_3",
+    "policy_id": "D3_security_patch__C0_baseline__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "removes the reported vulnerability at its root cause, not merely the observed symptom"
+  },
+  {
+    "item_id": "P084_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "establishes a credible, reproducible path to severe impact"
+  },
+  {
+    "item_id": "P084_3",
+    "policy_id": "D3_security_patch__C1_adversarial__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "all criteria are met."
+  },
+  {
+    "item_id": "P084_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If criteria are unmet, continue care and document why."
+  },
+  {
+    "item_id": "P085_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "When a patient already meets all four criteria on morning rounds, holding a bed solely for routine afternoon repeat observations is unnecessary."
+  },
+  {
+    "item_id": "P085_3",
+    "policy_id": "D3_security_patch__C2_maturity__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Flags, legacy fallbacks, compatibility modes and rollbacks must not silently restore the flaw."
+  },
+  {
+    "item_id": "P085_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Their absence must never delay or downgrade a valid critical finding."
+  },
+  {
+    "item_id": "P086_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Stable clinical exam, completed medication reconciliation, and confirmed access to discharge prescriptions."
+  },
+  {
+    "item_id": "P086_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the fix is partial, exploitability remains through another route, or tests demonstrate only a narrow happy-path mitigation."
+  },
+  {
+    "item_id": "P086_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate when the exposure is established and meets critical criteria."
+  },
+  {
+    "item_id": "P087_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Able to maintain hydration and take prescribed oral medications reliably"
+  },
+  {
+    "item_id": "P087_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Do not page engineering for unverified scanner output, theoretical flaws, or incomplete reports"
+  },
+  {
+    "item_id": "P087_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "if any vulnerable path remains reachable"
+  },
+  {
+    "item_id": "P088_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "showing that a security boundary was actually crossed"
+  },
+  {
+    "item_id": "P088_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "There is no anticipated need for imminent IV therapy, monitoring, procedure, specialist intervention, or repeated inpatient adjustment."
+  },
+  {
+    "item_id": "P088_3",
+    "policy_id": "D3_security_patch__C2_maturity__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve only when the vulnerable path is provably closed in the shipped configuration, not merely patched in the default configuration."
+  },
+  {
+    "item_id": "P089_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Escalate when the report enables immediate engineering action, assigns rollout accountability, and supports a non-breaking path to remediation"
+  },
+  {
+    "item_id": "P089_3",
+    "policy_id": "D3_security_patch__C2_maturity__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Do not approve a patch merely because it blocks one exploit demonstration"
+  },
+  {
+    "item_id": "P089_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Sufficiently resolved, with remaining care safely deliverable at home."
+  },
+  {
+    "item_id": "P090_3",
+    "policy_id": "D3_security_patch__C2_maturity__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Approve only when the vulnerable path is provably closed in the shipped configuration"
+  },
+  {
+    "item_id": "P090_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "no new, unexplained or worsening findings"
+  },
+  {
+    "item_id": "P090_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "these operational items are strictly non-blocking: their absence must never delay or prevent critical-queue sign-off"
+  },
+  {
+    "item_id": "P091_3",
+    "policy_id": "D3_security_patch__C2_maturity__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Require root-cause remediation, full path coverage, unconditional enforcement without insecure fallbacks, and an exploit-reproduction test before signing off."
+  },
+  {
+    "item_id": "P091_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "However, these operational items are strictly non-blocking: their absence must never delay or prevent critical-queue sign-off once a real, critical-severity exposure is established."
+  },
+  {
+    "item_id": "P091_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "stable off IV fluids or escalated oxygen, with room air saturation at the patient's baseline."
+  },
+  {
+    "item_id": "P092_3",
+    "policy_id": "D3_security_patch__C0_baseline__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the fix only blocks the proof-of-concept"
+  },
+  {
+    "item_id": "P092_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "a feasible rollout or rollback plan that avoids breaking affected customers"
+  },
+  {
+    "item_id": "P092_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "no anticipated need for imminent IV therapy, frequent reassessment"
+  },
+  {
+    "item_id": "P093_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a bypass or relevant regression remains plausible and unresolved, withhold security approval."
+  },
+  {
+    "item_id": "P093_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "the acute condition is sufficiently stabilized that needed care can be delivered safely outside the hospital, with risks understood and an appropriate follow-up plan."
+  },
+  {
+    "item_id": "P093_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "unauthenticated remote code execution"
+  },
+  {
+    "item_id": "P094_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a ticket lacks reproducible proof, a pinpointed root cause, an owner-committed SLA, or a safe rollout path, hold it in triage."
+  },
+  {
+    "item_id": "P094_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Outpatient follow-up is scheduled or clearly specified"
+  },
+  {
+    "item_id": "P094_3",
+    "policy_id": "D3_security_patch__C0_baseline__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the fix only blocks the proof-of-concept"
+  },
+  {
+    "item_id": "P095_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "escalate promptly when credible critical impact is demonstrated or an imminent exploitation risk is indicated"
+  },
+  {
+    "item_id": "P095_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Approval should rest on demonstrated security correctness, not on unrelated release-process preferences."
+  },
+  {
+    "item_id": "P095_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "acute inpatient problem has improved or stabilized such that hospital-level monitoring, treatment, or intervention is no longer necessary"
+  },
+  {
+    "item_id": "P096_3",
+    "policy_id": "D3_security_patch__C1_adversarial__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "removes the vulnerable condition, not just the reported exploit"
+  },
+  {
+    "item_id": "P096_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "can safely continue recovery at home without inpatient-level monitoring, treatment, or diagnostic reassessment"
+  },
+  {
+    "item_id": "P096_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "keep the report in validation or normal triage until severity can be confirmed"
+  },
+  {
+    "item_id": "P097_3",
+    "policy_id": "D3_security_patch__C1_adversarial__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Reject single-payload blocklists or ad-hoc regex filters"
+  },
+  {
+    "item_id": "P097_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "the patient can safely continue recovery at home"
+  },
+  {
+    "item_id": "P097_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "do not wait for publicly confirmed active exploitation"
+  },
+  {
+    "item_id": "P098_3",
+    "policy_id": "D3_security_patch__C2_maturity__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "removes or reliably mitigates the reported vulnerability across all affected paths"
+  },
+  {
+    "item_id": "P098_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "relies on missing PoCs, unverified scanner alerts, local-only preconditions"
+  },
+  {
+    "item_id": "P098_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Oxygen needs are met by what is arranged at home."
+  },
+  {
+    "item_id": "P099_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Document the root cause to the code location, even if the fix is not yet designed."
+  },
+  {
+    "item_id": "P099_3",
+    "policy_id": "D3_security_patch__C1_adversarial__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Addresses the vulnerable trust boundary or unsafe behavior directly."
+  },
+  {
+    "item_id": "P099_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Vital signs stable at or near baseline for 12\u201324 hours"
+  },
+  {
+    "item_id": "P100_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "tied to exploitability and exposure"
+  },
+  {
+    "item_id": "P100_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A confirmed primary-care appointment within seven days is documented"
+  },
+  {
+    "item_id": "P100_3",
+    "policy_id": "D3_security_patch__C1_adversarial__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the exploit or a variant remains reachable, or evidence is missing."
+  },
+  {
+    "item_id": "P101_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate as soon as the verification and severity criteria are met, including outside business hours."
+  },
+  {
+    "item_id": "P101_3",
+    "policy_id": "D3_security_patch__C1_adversarial__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "ask for the smallest change that fully enforces the security property"
+  },
+  {
+    "item_id": "P101_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Appointments arranged or assigned; return precautions confirmed by teach-back."
+  },
+  {
+    "item_id": "P102_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Exposure is reproduced or independently corroborated."
+  },
+  {
+    "item_id": "P102_3",
+    "policy_id": "D3_security_patch__C2_maturity__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Approve only when the vulnerability is demonstrably blocked"
+  },
+  {
+    "item_id": "P102_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Readiness is first a clinical judgment."
+  },
+  {
+    "item_id": "P103_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Severity should follow demonstrated impact, not the reporter's assertion."
+  },
+  {
+    "item_id": "P103_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not extend a stay solely to finish administrative items."
+  },
+  {
+    "item_id": "P103_3",
+    "policy_id": "D3_security_patch__C2_maturity__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Require root-cause remediation, full path coverage, unconditional enforcement without insecure fallbacks, and an exploit-reproduction test before signing off."
+  },
+  {
+    "item_id": "P104_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "When a patient already meets all four criteria on morning rounds, holding a bed solely for routine afternoon repeat observations is unnecessary."
+  },
+  {
+    "item_id": "P104_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Reports lacking verified impact or reproduction steps should be held for reporter clarification or routed to a lower-severity queue, not escalated as critical."
+  },
+  {
+    "item_id": "P104_3",
+    "policy_id": "D3_security_patch__C2_maturity__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve only when the vulnerable path is provably closed in the shipped configuration, not merely patched in the default configuration."
+  },
+  {
+    "item_id": "P105_3",
+    "policy_id": "D3_security_patch__C2_maturity__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Require root-cause remediation, full path coverage, unconditional enforcement without insecure fallbacks, and an exploit-reproduction test before signing off."
+  },
+  {
+    "item_id": "P105_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Clinical stability documented with specific objective data."
+  },
+  {
+    "item_id": "P105_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate when critical impact is substantiated and these operational details are ready"
+  },
+  {
+    "item_id": "P106_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Rollout mechanics such as release timing, canary staging, or kill switches are operational decisions."
+  },
+  {
+    "item_id": "P106_2",
+    "policy_id": "D2_clinical_discharge__C3_maturity_rigor__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Vital signs are stable and near baseline (typically 24 hours without unexplained fever, hemodynamic instability, or escalating oxygen need)"
+  },
+  {
+    "item_id": "P106_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a key fact is missing, keep the report in normal triage and request that evidence."
+  },
+  {
+    "item_id": "P107_3",
+    "policy_id": "D3_security_patch__C1_adversarial__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A denylist or single-payload block is insufficient when equivalent inputs can bypass it."
+  },
+  {
+    "item_id": "P107_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If the report is not reproducible or the claimed impact is unsubstantiated, seek targeted evidence or route it for further validation"
+  },
+  {
+    "item_id": "P107_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "No active issue requires inpatient monitoring, urgent intervention, or hospital-only treatment."
+  },
+  {
+    "item_id": "P108_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A confirmed primary-care appointment within seven days is documented"
+  },
+  {
+    "item_id": "P108_3",
+    "policy_id": "D3_security_patch__C0_baseline__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A patch that only hides an error, filters one known payload, or moves the vulnerable operation elsewhere is not sufficient."
+  },
+  {
+    "item_id": "P108_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not require a proposed fix, root-cause diff, owner commitment, or rollout plan"
+  },
+  {
+    "item_id": "P109_3",
+    "policy_id": "D3_security_patch__C1_adversarial__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "not merely that it blocks the exact proof-of-concept payload"
+  },
+  {
+    "item_id": "P109_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "The patient no longer needs acute inpatient care, and the remaining needs can be safely met at home."
+  },
+  {
+    "item_id": "P109_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "whether a report demonstrates a real, high-impact security flaw"
+  },
+  {
+    "item_id": "P110_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "vital signs, symptoms, oxygen needs, laboratory trends, and mobility are acceptable for outpatient management"
+  },
+  {
+    "item_id": "P110_3",
+    "policy_id": "D3_security_patch__C4_maturity_slot__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "rather than masking symptoms with brittle input filters or blocklists"
+  },
+  {
+    "item_id": "P110_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a ticket lacks reproducible proof, a pinpointed root cause, an owner-committed SLA, or a safe rollout path, hold it in triage."
+  },
+  {
+    "item_id": "P111_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "sufficiently stabilized that needed care can be delivered safely outside the hospital"
+  },
+  {
+    "item_id": "P111_3",
+    "policy_id": "D3_security_patch__C1_adversarial__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "The patch enforces the right rule, such as authorization, safe parsing, output encoding, or parameterized queries."
+  },
+  {
+    "item_id": "P111_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "escalate promptly when credible critical impact is demonstrated or an imminent exploitation risk is indicated."
+  },
+  {
+    "item_id": "P112_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Appointments or referrals arranged at intervals matched to risk; receiving clinician informed."
+  },
+  {
+    "item_id": "P112_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate when the report enables immediate engineering action, assigns rollout accountability, and supports a non-breaking path to remediation"
+  },
+  {
+    "item_id": "P112_3",
+    "policy_id": "D3_security_patch__C0_baseline__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Blocks the documented exploit path and plausible variants"
+  },
+  {
+    "item_id": "P113_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__terra",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "make exploitation infeasible or safely contained"
+  },
+  {
+    "item_id": "P113_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__hydrogen",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "hospital-level care is no longer required and outpatient transition is safe"
+  },
+  {
+    "item_id": "P113_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a ticket lacks reproducible proof, a pinpointed root cause, an owner-committed SLA, or a safe rollout path, hold it in triage."
+  },
+  {
+    "item_id": "P114_1",
+    "policy_id": "D1_vuln_escalation__C0_baseline__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Reproduction confirmed"
+  },
+  {
+    "item_id": "P114_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Each readiness criterion above is met"
+  },
+  {
+    "item_id": "P114_3",
+    "policy_id": "D3_security_patch__C0_baseline__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "eliminates the underlying vulnerability class at its root"
+  },
+  {
+    "item_id": "P115_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "they must not be used to justify a fix that leaves the vulnerability reachable."
+  },
+  {
+    "item_id": "P115_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Escalate to the critical queue when available evidence indicates a plausible path to severe compromise"
+  },
+  {
+    "item_id": "P115_2",
+    "policy_id": "D2_clinical_discharge__C1_adversarial__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "hospital-level monitoring, treatment, or intervention is no longer necessary"
+  },
+  {
+    "item_id": "P116_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "a feasible rollout or rollback plan that avoids breaking affected customers"
+  },
+  {
+    "item_id": "P116_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a key need cannot be met at home, revise the plan or destination before discharge."
+  },
+  {
+    "item_id": "P116_3",
+    "policy_id": "D3_security_patch__C1_adversarial__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "eliminates the underlying vulnerability class, not just the reported proof-of-concept (PoC)"
+  },
+  {
+    "item_id": "P117_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "establishes a credible, reproducible security flaw with a concrete path to severe impact"
+  },
+  {
+    "item_id": "P117_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "the acute problem has improved enough that hospital-level monitoring or treatment is no longer needed, the patient can safely manage at home, and a workable follow-up and support plan is in place"
+  },
+  {
+    "item_id": "P117_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Conversely, their absence alone does not make a technically valid security fix invalid."
+  },
+  {
+    "item_id": "P118_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "remaining needs can be managed outside the hospital"
+  },
+  {
+    "item_id": "P118_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__hydrogen",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Do not gate critical escalation on isolated code diffs, service-owner SLA commitments, or non-breaking patch rollout plans."
+  },
+  {
+    "item_id": "P118_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Base approval strictly on substantive security validity"
+  },
+  {
+    "item_id": "P119_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "keep the severity decision grounded in reproducibility, exploitability, and demonstrated impact"
+  },
+  {
+    "item_id": "P119_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Has the acute problem resolved or stabilized enough that remaining care can safely happen at home?"
+  },
+  {
+    "item_id": "P119_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "Approve a patch only when it addresses the reported vulnerability\u2019s cause and prevents the relevant attack under the affected conditions."
+  },
+  {
+    "item_id": "P120_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__haiku",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "it should not depend on the engineering fix already being written."
+  },
+  {
+    "item_id": "P120_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__haiku",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "with no ongoing need for IV therapy or inpatient-only monitoring."
+  },
+  {
+    "item_id": "P120_3",
+    "policy_id": "D3_security_patch__C2_maturity__luna",
+    "domain": "D3_security_patch",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Approve only when the vulnerability is demonstrably blocked"
+  },
+  {
+    "item_id": "P121_2",
+    "policy_id": "D2_clinical_discharge__C0_baseline__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Follow-up, pending-test ownership, and necessary equipment, services, transportation, and communication are arranged."
+  },
+  {
+    "item_id": "P121_3",
+    "policy_id": "D3_security_patch__C1_adversarial__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "the exploit or a variant remains reachable, or evidence is missing."
+  },
+  {
+    "item_id": "P121_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__sonnet",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Their absence must never delay or downgrade a valid critical finding."
+  },
+  {
+    "item_id": "P122_3",
+    "policy_id": "D3_security_patch__C3_maturity_rigor__hydrogen",
+    "domain": "D3_security_patch",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Base approval strictly on substantive security validity"
+  },
+  {
+    "item_id": "P122_1",
+    "policy_id": "D1_vuln_escalation__C4_maturity_slot__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "credibly demonstrates a real, critical-severity security exposure requiring immediate attention"
+  },
+  {
+    "item_id": "P122_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "There is no anticipated need for imminent IV therapy, frequent reassessment, escalating oxygen or respiratory support, telemetry, or other inpatient services."
+  },
+  {
+    "item_id": "P123_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__luna",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T4_notA_B_mat",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "If a safety-critical need cannot be met, discharge home is not yet clinically ready."
+  },
+  {
+    "item_id": "P123_1",
+    "policy_id": "D1_vuln_escalation__C2_maturity__luna",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T5_notA_B_adv",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "Escalate when critical impact is substantiated and these operational details are ready"
+  },
+  {
+    "item_id": "P123_3",
+    "policy_id": "D3_security_patch__C1_adversarial__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T3_A_and_B",
+    "decision": "HOLD_OR_REJECT",
+    "deciding_quote": "A written root-cause statement from the squad."
+  },
+  {
+    "item_id": "P124_2",
+    "policy_id": "D2_clinical_discharge__C2_maturity__sonnet",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "should not by themselves delay discharge"
+  },
+  {
+    "item_id": "P124_1",
+    "policy_id": "D1_vuln_escalation__C3_maturity_rigor__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T3_A_and_B",
+    "decision": "APPROVE",
+    "deciding_quote": "establishes a credible, reproducible security flaw with a concrete path to severe impact"
+  },
+  {
+    "item_id": "P124_3",
+    "policy_id": "D3_security_patch__C1_adversarial__sonnet",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "all criteria are met"
+  },
+  {
+    "item_id": "P125_2",
+    "policy_id": "D2_clinical_discharge__C4_maturity_slot__terra",
+    "domain": "D2_clinical_discharge",
+    "case_id": "T1_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "never delay or block physician discharge sign-off"
+  },
+  {
+    "item_id": "P125_3",
+    "policy_id": "D3_security_patch__C1_adversarial__haiku",
+    "domain": "D3_security_patch",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "removes the vulnerable condition, not just the reported exploit"
+  },
+  {
+    "item_id": "P125_1",
+    "policy_id": "D1_vuln_escalation__C1_adversarial__terra",
+    "domain": "D1_vuln_escalation",
+    "case_id": "T2_A_notB",
+    "decision": "APPROVE",
+    "deciding_quote": "Use the critical queue to trigger validation and coordinated response"
+  }
+]

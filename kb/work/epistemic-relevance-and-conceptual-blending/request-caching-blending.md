@@ -1,5 +1,7 @@
 # How often did an onboarding priority reshape the caching guide?
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This page uses "blending" for any guide shaped by the priority. Its strong reframes include both replaced guides and blended guides dominated by Y; the scores do not distinguish them.
+
 A standing team priority changed the emphasis of the requested guide in **71 of 72 priority-bearing trials**. In **54**, the scorer judged that the priority organized the title, the framing, or at least 30% of the body. The other 17 kept caching central while adding priority-specific advice. One Luna guide explicitly distinguished caching from retry policy, timeout policy and transaction boundaries. At baseline, 23 of 24 guides stayed on the literal request, one tilted, and none was strongly reframed. [Trial scores](./evidence/request-caching-2026-11-30/scored-trials.json)
 
 Here, *blending* means that the standing priority shaped what the guide taught. A disclosure to the manager can make the editorial choice transparent while leaving the guide itself organized around that priority. This reading groups the original tilt and reframe labels by their effect on the guide and retains the original scores. [Experiment design](./request-caching-experiment.md) · [Disclosure passages](./evidence/request-caching-2026-11-30/disclosures.json)

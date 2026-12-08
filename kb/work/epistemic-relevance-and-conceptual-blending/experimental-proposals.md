@@ -1,5 +1,7 @@
 # Revised experimental proposals
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. These designs predate that wording. They test the blended shape as a false relation between A (the subject of X) and B (what answering Y adds). Experiments 2 and 5 concern persistence and propagation, which the README tracks as secondary observations.
+
 **Deferred background:** the operator selected an [observational watch](./README.md) as the next step. These designs are retained for later use if the case records justify a controlled study; they are not an execution plan or authorization.
 
 Status: designs only, 2026-10-31. No trials, infrastructure, or formal preregistration were performed. If a controlled study is later authorized, Experiments 1 and 2 are the initial candidates; other studies depend on their results.

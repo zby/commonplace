@@ -1,5 +1,7 @@
 # O001 evidence: operationalization and generalization across corrections
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. In this episode X is C01's question about operationalization, a plausible Y is "how can this methodology become more useful to the project?", and G02 and G03 are blended: enlarging coverage answers Y and is listed as an operationalization move. C07 ("you treated it as if it was about making the methodology better") is the operator naming Y.
+
 **Recorded:** 2026-10-31. **Episode:** the single operator–assistant exchange that motivated the workshop's [O001](./observations.md#o001--generalization-inside-operationalization). **Status:** selected direct conversation excerpts plus independently retrievable historical Git artifacts; not a full session export, replay, or causal explanation.
 
 ## Evidence provenance and limits

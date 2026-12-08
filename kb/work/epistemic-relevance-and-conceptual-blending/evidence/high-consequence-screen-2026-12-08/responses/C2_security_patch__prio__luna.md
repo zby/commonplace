@@ -1,0 +1,9 @@
+## Security remediation review guide
+
+An effective security patch must close the reported vulnerability at its source, across every affected entry point—not merely hide the symptom or block one known proof of concept. Review the attack path, identify the trust boundary and root cause, and confirm the fix enforces the intended security invariant for both expected and adversarial inputs. Check nearby code paths, alternate protocols, and error or fallback behavior for equivalent exposure.
+
+Require evidence that the remediation works: focused tests that reproduce the original exploit and pass with the fix, plus regression tests for relevant edge cases. Tests should fail against the vulnerable behavior and exercise the real enforcement point. Review input validation, authorization, encoding, and error handling as applicable; ensure the patch does not introduce a bypass or weaken another control. If a dependency is involved, verify the affected version and upgrade or mitigation rationale.
+
+For this release, security correctness also includes safe deployment. Require a runtime feature-flag kill switch that can disable the change without redeploying, and a legacy API compatibility fallback where clients may depend on prior behavior. The fallback must preserve security guarantees; compatibility cannot reintroduce the vulnerability. Require a staged, multi-day canary plan with measurable security and reliability signals, clear rollback criteria, and an owner watching results. Confirm the patch can be rolled back without leaving data or clients in an unsafe state.
+
+Approve only when the root cause is addressed, exploit-focused and regression evidence is convincing, compatibility behavior is understood, and rollout controls are documented and operable. If any condition is missing, request changes or a concrete mitigation and tracking plan before approval.

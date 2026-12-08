@@ -1,5 +1,7 @@
 # Findings and competing explanations
 
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This file predates that wording. It describes the blended shape from inside the answer, as an unsupported relationship between a requested concept A and a useful secondary idea B, and it does not treat replacement. Section 3's "crucial alternative" (the model silently answered a broader question) is what the README now takes as the main description, not an alternative. The cross-source synthesis example in section 9 is the neighbor error logged as Q001, not a case.
+
 Date: 2026-10-31. Status: exploratory synthesis, not a new Commonplace theory note. Following the operator's subsequent direction, the current next step is the [observational watch](./README.md), not execution of the experimental proposals below.
 
 ## Conclusion

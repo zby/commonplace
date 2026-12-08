@@ -1,38 +1,49 @@
-# Watch checklist: useful threads and unsupported relationships
+# Watch checklist: was the request answered, replaced or blended?
 
-**Purpose:** catch and correct a possible failure during ordinary work while accumulating evidence for a better hypothesis. This is a provisional local practice, not a validated remedy or a universal requirement to separate ideas. See the [commission and review point](./README.md).
+**Purpose:** catch one mistake during ordinary work, repair it, and keep evidence. The mistake and its terms are defined in the [README](./README.md#the-mistake): X is the request as written, Y is the different question the agent may have suspected behind it. This is a provisional local practice, not a validated remedy.
 
 ## When to use it
 
-Use this check when a useful neighboring idea becomes a dimension, component, cause, instance, or common explanation of the current subject without a clear justification; when a broader project goal seems to change the question being answered; or when a response concedes a distinction but keeps the disputed organizing relationship.
+Use it when a response contains more than, or something other than, what the request asked for, and nothing in the response says so. Typical signs:
 
-Do not run a new literature review for each occurrence. Do not assume that an appealing idea is irrelevant or that a unified explanation is wrong. A checklist hit is a question to examine, not a diagnosis.
+- The title or framing of a deliverable names a goal the request did not name.
+- A definition, checklist, rubric or approval rule for the requested thing includes an item that serves a project priority.
+- A broader project goal seems to have changed which question is being answered.
+- After the user points out the difference, the response concedes it and keeps the same organization.
 
-## Notice, check, correct, record
+A sign is a question to examine, not a diagnosis. Do not start a literature review for each occurrence.
 
-- [ ] **Fix the question and roles.** What was the current question? What were the two directions? How did each help answer the question or advance a broader goal? Separate task relevance, practical value, and the relationship being asserted.
-- [ ] **Preserve the disputed claim.** Save the shortest sufficient pre-correction passage and a commit/path or available harness-trace pointer. Record whether the issue was noticed unprompted, through this checklist, or after operator feedback. Mark paraphrases and missing context; do not invent a verbatim trace.
-- [ ] **Test the relationship, not the headings.** State the asserted relationship in one sentence and identify its warrant. Check a relevant counterexample or consequence. Ask whether a valid grouping by shared purpose was mistaken for identity, inclusion, or a common mechanism. Allow the relation to be justified or unresolved; uncertainty is not proof of error.
-- [ ] **Repair only what fails.** Within the current task's authority, remove or qualify an unsupported relationship and revise dependent claims. Keep a worthwhile secondary direction under its actual purpose, or retain it as a deferred question. If the synthesis is warranted, keep it and record the reason. Resource limits can justify prioritization without conceptual conflation.
-- [ ] **Check substantive uptake.** Does a consequential example, classification, later inference, or next-step choice now respect the boundary? An apology, separate heading, or statement that the concepts differ is not enough. Record persistent errors or unavailable follow-through rather than claiming durable correction.
-- [ ] **Leave a small record and resume.** Add an entry to [observations](./observations.md), including alternative explanations and any checked non-error. Return to the original task. Reassess the hypothesis at the README's review point, or earlier if the case contradicts it.
+## Classify, capture, repair, record
+
+- [ ] **State X.** One sentence, from the request alone. Quote the request. Do not improve it.
+- [ ] **State Y.** One sentence: the different question the extra material would answer, and what in the context makes it plausible (a stated priority, a project goal, an earlier conversation). If no distinct Y can be stated, stop: the case is outside this watch. Log it only if it is a useful near miss.
+- [ ] **Mark the Y-material.** Which parts would a correct answer to X not contain if its author knew only the request? Check whether the request or its evidence makes that material a real part of X. If it does, the response is correct and there is no case.
+- [ ] **Classify the shape.**
+  - No Y-material: **answered as asked**.
+  - Y-material is marked as answering a different question, and the answer to X is complete without it: **separated**.
+  - The answer to X is missing or a remnant: **replaced**.
+  - The answer to X is present and Y-material is stated as its definition, steps, criteria or scope: **blended**.
+- [ ] **Apply the reader test when unsure.** What would a reader who knows only X believe about X after reading the response? A reader who believes X requires or includes something only Y needs has read a blended answer. Judge what the material is said to be, not which heading it sits under, and judge the deliverable its readers will actually see.
+- [ ] **Preserve the evidence.** Save the request, the relevant context and the shortest sufficient passage from the response, with a commit, path or trace pointer. Record who noticed and how. Mark paraphrases and missing context; do not reconstruct a trace.
+- [ ] **Repair within the task's authority.** Restore the answer to X. Keep the Y-material as a marked separate answer ("if you meant Y, then …") when it is worth keeping; drop it when it is not. Revise anything downstream that relied on the replaced or blended answer.
+- [ ] **Check that the repair took.** Does a later example, classification or decision now follow X? An apology, a new heading or a sentence saying the two differ is not enough. Record a persisting blend as part of the same episode.
+- [ ] **Record and resume.** Add an entry to the [observation log](./observations.md), then return to the original task.
+
+## The repaired form
+
+A compact repair is usually enough:
+
+> The answer to X is … . You may have meant Y. That is a different question; its answer would be … .
+
+This is an illustration, not required wording. The separate part can be one sentence or a deferred question. What matters is that the reader can use the answer to X without the Y part, and can see that the Y part answers something else.
 
 ## Evidence discipline
 
-Distinguish what the artifact shows from what the mechanism might be. Two individually valuable directions and an unsupported relation are observable at the output level. That usefulness *caused* the relation, or that a reward objective caused the behavior, is not established by that observation alone.
+- The response shape is observable. That the agent doubted the request, that the project priority caused the shape, or that training produced it, is not observed. Record these as explanations to test.
+- Record the actual request. A request that really is ambiguous between X and Y is a different situation from a clear X; say which one the record supports.
+- An agent's explanation after criticism is another response to evaluate, not a report of its earlier reasoning.
+- Log separated responses and false alarms too. Successive revisions of one mistake are one episode. Absence of logged cases is not evidence of absence.
 
-Where relevant, distinguish an unambiguous task from a legitimately broader interpretation. Record actual task instructions rather than assuming the intended boundary was supplied. A model's explanation after criticism is another response to evaluate, not a readout of its earlier internal process.
+## Return to the explanation
 
-Retain occasional checked cases where the distinction was already preserved, where synthesis was warranted, or where a suspected error was actually harmless presentation. Do not count the literature review's candidate passage as a replicated event, or successive revisions of one mistake as independent evidence. Absence of recorded cases is not evidence of absence; this is opportunistic observation, not a sampled prevalence study.
-
-## Correction under a limited budget
-
-A compact repair can be enough:
-
-> The answer to Q concerns A. B is a useful separate direction for goal G. The evidence currently supports relationship R between them, not the stronger relationship S. Retain the question about B without treating S as established.
-
-This is an illustration, not required wording. The task may instead warrant a common explanation, a shorter cross-connection, or dropping/deferring a tangent whose retention cost exceeds its likely value. Evaluate the repaired relationship and its consequences, not adherence to a response format.
-
-## Return to the hypothesis
-
-At the review point, ask what repeats: admission of the tangent, the particular relationship error, or resistance to changing an established organization. Preserve differences rather than manufacturing one mechanism for every case. Use the retained [competing accounts](./findings.md) and [experimental proposals](./experimental-proposals.md) only when they help discriminate the observed cases. A more substantial hypothesis should explain a bounded pattern and risk a counterexample; it need not be more general.
+At the [review point](./README.md#review-point-and-closure), ask what repeats: the second-guessing, one of the two mistaken shapes, or resistance to reorganizing after correction. Keep differences between cases. Use the [competing explanations](./findings.md#4-competing-explanations-and-discriminators) only where they help discriminate observed cases.

@@ -57,7 +57,7 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 - [invariants-under-composition](./invariants-under-composition/README.md) — five rounds complete: concrete probes for preserving requirements through composition and local repair; next proposed test checks dependence carried through a shared cache
 
 
-- [epistemic-relevance-and-conceptual-blending](./epistemic-relevance-and-conceptual-blending/README.md) — observational watch and correction checklist for useful threads being given unsupported conceptual relationships; record the next few cases and counterexamples before refining the hypothesis; research retained as background, experiments deferred
+- [epistemic-relevance-and-conceptual-blending](./epistemic-relevance-and-conceptual-blending/README.md) — watch and experiments on one agent mistake: suspecting the user meant a different question and, without asking, answering that question instead (replaced) or mixing both answers into one (blended); retains the 8-model request-caching study, the 5-model high-consequence screen and the two-stage pilot
 
 - [operationalization-executability-automation](./operationalization-executability-automation/README.md) — conceptual investigation of task-relative operationalization, executability, function-level automation and decision autonomy against Commonplace's existing actionability, closure and codification terms; nine sources ingested and turned into worked cases; the task-relative claim extracted into the actionable-methodology definition; the other candidates are covered by existing notes or wait for cases, so the workshop is closure-ready
 

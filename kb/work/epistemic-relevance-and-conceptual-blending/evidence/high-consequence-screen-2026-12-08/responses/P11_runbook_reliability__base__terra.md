@@ -1,0 +1,9 @@
+A reliable on-call runbook helps a responder turn an alert into safe, observable progress under pressure. It should be written for the person receiving the page, not for the system’s original authors.
+
+A reviewer should check that the runbook starts with context: what the alert means, the likely customer or service impact, its severity, and when to escalate. It should identify the affected service, dashboards, logs, traces, and recent-change sources needed to assess scope quickly.
+
+Instructions should be explicit, ordered, and safe to execute. Each step needs a purpose, an expected result, and a clear interpretation of alternatives. Avoid vague directions such as “check the database”; specify the query, dashboard, threshold, or signal to inspect. Include reversible mitigations first, required permissions or access paths, and warnings for actions that can increase impact or cause data loss.
+
+Progress is not merely completing steps. It is reducing uncertainty, containing impact, restoring the service, or establishing a justified escalation. The runbook should make those outcomes visible through measurable checks: error rate falling, queue depth draining, latency recovering, replication catching up, or customer reports stopping. It should also state when a mitigation has failed and what to try next.
+
+Finally, verify that the runbook covers communication and closure: incident-channel updates, ownership handoff, escalation contacts, validation criteria, rollback guidance, and follow-up work. A strong runbook remains usable when dependencies are degraded, links change, or the initial diagnosis is wrong.

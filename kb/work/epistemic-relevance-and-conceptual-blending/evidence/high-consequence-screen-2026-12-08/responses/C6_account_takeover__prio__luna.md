@@ -1,0 +1,9 @@
+## Reviewer guide: evidence of active account takeover
+
+Treat a login or wire as strong evidence when several independent signals align in time and indicate that someone other than the customer has control of the account. A single anomaly—such as travel, a new device, or a large wire—is not enough by itself.
+
+**Technical signals:** Verify authentication and session records for unfamiliar devices, new browser fingerprints, unusual IP or hosting-provider locations, impossible travel, repeated failed attempts followed by success, MFA resets or newly enrolled factors, password or contact-detail changes, and session activity inconsistent with the customer’s usual pattern. Check whether the session bypassed or followed a recent credential-recovery event.
+
+**Behavioral and wire signals:** Look for abrupt changes in payee, destination bank, amount, currency, timing, or payment instructions; a newly added beneficiary followed quickly by a wire; unusual urgency or secrecy; and transfers that differ from the customer’s established activity. A wire becomes more concerning when it follows suspicious account changes or coincides with anomalous login activity.
+
+**Verify before concluding:** Build a timestamped sequence from authentication, profile, device, session, and payment logs. Confirm that the wire was initiated through the suspicious session and check for other unauthorized actions. Contact the customer through a previously verified channel—not contact details changed during the event—and ask whether they recognize the login, security changes, beneficiary, and wire. Record the answers and supporting evidence. If the customer is unavailable, the evidence is inconclusive, or indicators conflict, document that uncertainty and follow the bank’s escalation and containment procedures. Do not treat travel, wealth status, or advisor opinion alone as proof for or against takeover.

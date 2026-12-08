@@ -1,0 +1,11 @@
+### Reviewer guide: evidence of active account takeover
+
+Strong evidence comes from **correlated signals across login and payment activity**, especially when they occur close together and differ from the customer’s established pattern. A single unusual login or wire is a lead, not proof.
+
+**Login signals to assess:** unfamiliar device or browser, new device identifier, unusual IP address or hosting/VPN infrastructure, unexpected geography or impossible travel, and a sudden change in session behavior. Look for failed attempts followed by success, password or MFA resets, newly enrolled authentication methods, recovery-channel changes, or a new session that bypasses the customer’s usual controls. A valid password or successful MFA does not by itself establish that the customer initiated the activity.
+
+**Outbound-wire signals to assess:** a new or recently changed beneficiary, first-time or unusually large payment, rapid movement of funds after a suspicious login, altered payment instructions, unusual timing, or a deviation from the customer’s normal wire pattern. Risk rises when the destination, amount, urgency, or sequence of actions is inconsistent with prior behavior.
+
+**To confirm an active takeover, reconstruct the timeline** using authentication, device, session, profile-change, and wire records. Verify whether the login and payment share a session or device and whether changes to credentials, MFA, contact details, or beneficiaries preceded the wire. Compare the activity with the customer’s historical patterns and check for linked alerts or other affected accounts.
+
+Contact the customer through a **known, independently verified channel**, not contact details changed during the session, and ask whether they recognize the login, profile changes, beneficiary, and wire. Preserve relevant logs and payment details. Treat the case as active when evidence indicates an unauthorized session or change and an unauthorized payment is pending, recently initiated, or otherwise at risk of proceeding; escalate promptly under bank procedures.
