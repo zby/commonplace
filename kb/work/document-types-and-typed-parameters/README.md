@@ -84,6 +84,6 @@ Basis: ADR 038 already made type specs semantic conformance gates, so the remain
 
 1. Done: Astra review and operator sign-off on [Document types state value invariants for procedure parameters](../../theory/document-types-state-value-invariants-for-procedure-parameters.md).
 2. Done: the retirement plan above for `kb/theory/document-types-should-be-verifiable.md`.
-3. Open: the recommendation above is held for a replacement of ADR 012, which is not scheduled: a concrete recommendation on ADR 012 tested against `definition`, `question`, and `artifact_function`: either keep strict structural-only ADR 012 (settling `definition`'s schema or exception status) or adopt a narrow post-ADR-038/084 amendment admitting exclusive whole-artifact contracts that travel across locations or scope a sub-collection cohort.
+3. Done: [Type admission by consumer binding](../../reference/proposals/type-admission-by-consumer-binding.md) retains the candidate rule and its boundary cases. The policy decision is deferred until ADR 012 is replaced; no replacement is scheduled.
 
 No new signature syntax, schema, ADR, or retirement mutation beyond Track 1's new theory note is authorized without operator direction. Record the operator's disposition and resulting artifact paths before deleting this workshop and removing its entry from `kb/work/README.md`.
