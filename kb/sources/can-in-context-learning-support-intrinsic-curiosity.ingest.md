@@ -49,6 +49,18 @@ The strongest result is a limit on what the predictor’s outputs can tell us, n
 > Thus rsum is an asymptotically unbiased BIG estimator in BED.
 > --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:368-368` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 4.3, Corollary 3.1
 
+> Our goal is to train a policy πϕ(at | ht,st) under a “meta-RL” setting (Duan et al., 2016) in which episodes are rolled out from environments sampled from p(θ). Crucially, there is no notion of “task” or “extrinsic” reward.
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:86-88` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 2, intrinsic curiosity objective
+
+> We assume that ρ has been pretrained offline to perform next-state predictions on trajectories of BAMDPs sampled from prior p(θ) with uniform action selection — ρ is then frozen when training the policy.
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:101-103` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 2, frozen in-context learner
+
+> We retain the BAMDP setup of Section 2 and additionally write ht′ \t for the history ht′ with st replaced by a “mask” token — a counterfactual manipulation of ρ’s context used by learning-progress-style rewards.
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:170-171` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 4.1, context masking
+
+> Corollary 3.1 (Decomposition of rsum in BED). Under (i)–(v), E[rtsum |ht,at:T −1] = I(st;θ |ht) − I(st;θ |ht,at:T −1,st+1:T ), i.e., the abductive of Theorem 3 vanishes structurally. As T →∞, E[rtsum]→I(st;θ |ht).
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:365-367` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 4.3, Corollary 3.1
+
 ## Connections Found
 
 The noisy Gaussian function experiment gives a controlled comparison for [testing a search controller by what it brings to stronger evaluation](../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md). Every policy’s observations went to the same Bayesian predictor for evaluation on held-out function values. As the surprise-seeking policy earned more reward, its validation score fell: it sought noisy locations. This separates the score for choosing a query from the usefulness of its answer for prediction. It does not measure whether the answer changes a KB decision.

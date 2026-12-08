@@ -192,15 +192,16 @@ burden are acceptable. Distinguish answered questions from merely promising
 opportunities; do not reward the number of new questions generated. A few
 examples can justify a bounded follow-up, not a general effectiveness claim.
 
-Watch specifically for the "noisy TV" failure mode recorded in
-[open-ended work economics](../open-ended-work-economics/README.md#note-on-curiosity-driven-search-2026-12-08)
-(from [Elmoznino et al.](../../sources/can-in-context-learning-support-intrinsic-curiosity.ingest.md)):
-open or surprising frontier items whose uncertainty is not reducible by the
-currently available actor and tools, so selecting them produces activity without
-changing any downstream decision. Prefer items at the current actor's resolvable
-edge — where one bounded step can separate live alternatives or unblock later
-work — and judge the selection procedure by downstream decisions changed on
-independent follow-up work rather than by selection activity or shortlist size.
+As an additional diagnostic from
+[open-ended work economics](../open-ended-work-economics/README.md#note-on-curiosity-driven-search-2026-12-08),
+watch for a "noisy TV" pattern: repeated selection of an open item after the
+actor already knows what evidence, tool or decision is missing and another pass
+has no plausible route to obtain it or change the next action. A single
+selection that identifies a missing input can still be useful when it leads to
+commissioning acquisition, escalation, preliminary clarification or justified
+parking; treat independently observed downstream decisions as additional
+evidence when available rather than as a replacement for the closure criteria
+above.
 
 Close when a bounded pilot supports adopting, revising or rejecting a concrete
 reconsideration procedure, with evidence and limits retained; the discovery

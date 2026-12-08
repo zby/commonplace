@@ -102,37 +102,46 @@ This is a proposed comparison, not a commissioned trial or an adopted rule.
 
 ## Note on curiosity-driven search (2026-12-08)
 
+[Schmidhuber](../../sources/schmidhuber-formal-theory-creativity.ingest.md)
+tracks improvement in a particular predictor or compressor, while
 [Elmoznino et al.](../../sources/can-in-context-learning-support-intrinsic-curiosity.ingest.md)
-and [Schmidhuber](../../sources/schmidhuber-formal-theory-creativity.ingest.md)
-share the same core notion of curiosity — seeking observations that improve a
-world model rather than observations that merely surprise it — addressing part
-of the ungrounded information-gain versus compression-progress lead left open in
-[curiosity-exploration](./curiosity-exploration/turn-05/integration.md). What
-Elmoznino et al. add is a sharp test of implementing that objective with a
-frozen in-context learner via counterfactual context masking ($r_{\text{sum}}$),
-which contributes two diagnostic bounds and one clear limit for automatic search
-here:
+target Bayesian information gain about hidden environment dynamics under a fixed
+prior $p(\theta)$ with no extrinsic task reward. Both reject raw predictive
+surprisal because persistent prediction error rewards unlearnable noise, while
+leaving the broader equivalence between compression progress and information
+gain open (as in
+[curiosity-exploration](./curiosity-exploration/turn-05/integration.md)).
+Elmoznino et al. test whether a frozen pretrained sequence model $\rho$ can
+supply information-gain rewards through counterfactual context masking
+($r_{\text{sum}}$) to train an exploration policy across environments sampled
+from $p(\theta)$. That analysis adds two diagnostics and an economic boundary
+for this workshop:
 
-- **Noisy-TV trap and the compressible edge.** Ranking work by raw surprise or
-  openness rewards irreducible uncertainty — in the paper, surprisal reward rose
-  while held-out validation quality fell
+- **Repeated noisy-TV selection as a pilot diagnostic.** In the paper's noisy
+  Gaussian experiment, a surprisal-seeking policy's reward rose while held-out
+  validation quality fell
   ([controller evaluation guidance](../../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md)).
-  Paired with Schmidhuber's observer-relative progress, this gives a coarse
-  exploratory triage split for the currently available actor: already settled,
-  currently incompressible (missing evidence, tool or human judgment — defer),
-  and the compressible edge (one bounded step can separate live hypotheses).
-- **Independent-trial boundary on counterfactual evaluation.** Withholding an
-  observation from a frozen predictor isolates reusable rule learning only in
-  conditionally independent trials (Bayesian experimental design); in stateful
-  trajectories it retains a persistent coupling bias between consecutive states.
-- **Why curiosity does not replace economic guidance.** Both papers assume pure
-  exploration with no extrinsic stakes (weighting every bit of information
-  equally), omit a separate validity gate
-  ([validity and learning-value gates](../../theory/choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md)),
-  and — in Elmoznino et al. — train the query policy across many cheap episodes
-  drawn from a fixed environment prior $p(\theta)$. Open-ended KB search lacks a
-  fixed prior and cheap throwaway episodes, and still needs decision-weighted
-  returns and cost accounting.
+  In KB triage, missing evidence, tools or authorization does not by itself make
+  selecting an item wasteful: as noted above, selecting it can justify
+  commissioning acquisition, escalation, preliminary clarification (per turn 5) or
+  explicit parking. The noisy-TV failure to watch for is **repeated selection**
+  after the actor already knows what is missing and another pass has no
+  plausible route to obtain it or change the next action.
+- **Bounds on counterfactual masking scores.** Under the paper's assumptions,
+  conditional independence of trials given the hidden environment and actions
+  (Bayesian experimental design) removes the one-step coupling term from
+  expected $r_{\text{sum}}$ while leaving a finite-horizon residual; stateful
+  trajectories can retain a coupling term between consecutive observations
+  beyond their shared dependence on the hidden rules.
+- **Open gap for economic search guidance.** Neither Schmidhuber's
+  reward-per-time compression progress (Section III-D accounts for action costs
+  without a task-value model) nor Elmoznino et al.'s task-free information gain
+  tells a KB controller how to relate learning gain to the decision value and
+  cost of a particular KB choice. Elmoznino et al.'s policy-training setup also
+  assumes an environment distribution $p(\theta)$ and trial budget that this
+  open-ended KB evaluation does not currently establish. Separately, any result
+  proposed for durable retention still requires a validity check
+  ([validity and learning-value gates](../../theory/choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md)).
 
 ## Delivered background
 
