@@ -136,8 +136,14 @@ assumptions and scope conditions available for revision, and comes in degrees.
 A theory that can only be replaced whole can still be criticized and can
 support learning. Separately editable parts make candidate repairs easier to
 name; they do not guarantee correct diagnosis or preservation of other
-behavior. Shared premises can affect many conclusions, so regression checks
-remain necessary.
+behavior. Addressability alone also does not supply cross-case leverage: a
+case-by-case lookup table can achieve zero source error and fine-grained
+editability with no collateral damage, yet editing one entry never updates
+unseen cases (the same zero-residual lookup-table limit noted when
+[comparing explanation lengths](./comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md)).
+Cross-case leverage comes from shared premises reused across cases, which is
+the same coupling that makes regression checks necessary when a shared premise
+changes.
 
 Two lines of work show this is a claim about a default rather than an impossibility, and the shape of their shortfall is more informative than the fact that they exist. [ROME](../sources/rome-locating-and-editing-factual-associations-in-gpt.ingest.md) applies a rank-one update to transformer weights to change a selected factual association — "factual associations correspond to localized, directly-editable computations" ([ROME, Overview](../sources/rome-locating-and-editing-factual-associations-in-gpt.ingest.md), verbatim) — and reports specificity and counterfactual-generalization tests. Calling this content-addressability without scope-addressability is the comparison here: the edit target is addressable, but the edited artifact exposes no premise or applicability boundary to rescope. Concept bottleneck models take the other route, supervising a legible concept layer during training: "By construction, we can intervene on these concept bottleneck models by editing their predicted concept values and propagating these changes to the final prediction" ([Concept bottleneck models, abstract](../sources/concept-bottleneck-models-paper-v3.ingest.md), verbatim). The correction is per-inference rather than a persistent theory revision. In the paper's OAI oracle-correction experiments, a linear downstream predictor benefited less from correction than its nonlinear counterpart despite similar initial task and concept accuracies. Separately, correction slightly increased error in a joint control model with low concept-loss weight and poorer concept alignment. These are limits on correction within a supplied concept vocabulary, not tests of persistent theory revision.
 
@@ -236,8 +242,14 @@ code rewards a candidate that supports good predictions early. If the
 predictors ignore new observations, the score measures predictive fit on
 the reserved cases and says nothing about speed of adaptation.
 
-Suppose the exporter reads no documentation files during the source trials. “Documentation files are safe” could earn as short a source code as
-the rule based on which files the exporter reads. An included document
+This separates what each selector rules out. Final source fit cannot
+distinguish a case-by-case lookup table, a compact source-domain shortcut, and
+a causal mechanism when all three fit the source cases. Source prequential
+coding already penalizes a lookup table that fails to predict fresh reserved
+cases early, leaving the narrower contest between compact shortcuts and
+mechanisms. Suppose the exporter reads no documentation files during the
+source trials. “Documentation files are safe” could earn as short a source
+code as the rule based on which files the exporter reads. An included document
 separates their predictions. Across such shifts, better transfer from
 selection by explanatory-reach would show what the mechanism judgment adds
 beyond both final fit and early predictive success. Record which candidates

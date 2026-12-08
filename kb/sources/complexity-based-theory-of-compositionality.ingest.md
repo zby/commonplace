@@ -28,7 +28,11 @@ The strongest advance over reconstruction error alone is that two equally accura
 
 ## Quotes
 
-No source quotes have been retained yet.
+> In such a case, the semantics function f would identify each centroid with a unique sentence and the resulting error K(Z|W, f ) would be low. However, because these centroids lack any structure, f would have to define an arbitrary mapping from each sentence to its corresponding centroid. In other words, f would function as a lookup table from w to z that does not leverage the internal structure (i.e., words and their ordering) in the sentence to achieve a more compressed mapping. The resulting description length of f would be equal to the size of the lookup table, which would grow exponentially with the sentence size.
+> --- `kb/sources/.snapshots/complexity-based-theory-of-compositionality.md:590-595` @ `sha256:7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734` — Example 1, lookup-table semantics
+
+> The parts W can be thought of as the intrinsic language of the representation, in the sense that this language enables optimal compression. In C L (Z), however, the language W L is externally defined
+> --- `kb/sources/.snapshots/complexity-based-theory-of-compositionality.md:399-401` @ `sha256:7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734` — Definition 3 discussion, intrinsic vs. externally defined language
 
 ## Connections Found
 

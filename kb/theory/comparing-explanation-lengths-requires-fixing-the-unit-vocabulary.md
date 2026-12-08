@@ -12,6 +12,8 @@ When estimating how much material an inspector must explain to answer a question
 
 Mapped onto local inspection, the data D is the question-relevant behavior or observations the inspector must account for, the hypothesis H is the examined block together with its interface summaries, and the residual L(D|H) is the question-relevant behavior left unexplained by that block-and-interface account (unsummarized cross-block effects and exceptions). In [the English prompt-approximation case](./english-can-approximate-a-model-defined-prompt-language.md), H is the coarse English account of the prompt's clauses and the residual records observed model behavior that the English account misses.
 
+Both terms in `L(H) + L(D|H)` do necessary work. An account that leaves no exceptions (`L(D|H) = 0`) can still be maximally expensive to describe when it lists each case separately instead of reusing shared structure. In Elmoznino and colleagues' complexity-based account of compositionality, a decoding mapping `f` over unstructured cases can keep prediction error low yet act as a lookup table that "does not leverage the internal structure (i.e., words and their ordering) in the sentence to achieve a more compressed mapping. The resulting description length of f would be equal to the size of the lookup table, which would grow exponentially with the sentence size" ([Elmoznino et al., 2024](../sources/complexity-based-theory-of-compositionality.ingest.md), verbatim). Zero residual therefore does not establish a compact or reusable explanation on its own.
+
 ## Within one vocabulary versus across vocabularies
 
 Practical MDL is always defined relative to a chosen description method C. Grünwald requires C to be "restrictive enough so that for any data sequence D, we can always compute the length of the shortest description of D that is attainable using method C" ([Grünwald, 2004](../sources/grunwald-mdl-tutorial.ingest.md), verbatim), often guided by prior knowledge of the domain. For artifact inspection, C corresponds to the vocabulary of units exposed by a consumption path (source statements, prompt clauses, runtime kernels). Because different paths expose different units, the same artifact carries different explanation lengths under different paths — matching [representational form](./definitions/representational-form.md)'s rule that opacity is path-relative.
@@ -20,6 +22,8 @@ Grünwald cautions that an ad hoc hypothesis code is easily skewed because the l
 
 - **Within one unit vocabulary:** Fixing the unit vocabulary beforehand prevents moving the goalposts mid-comparison, so the comparison is consistent *relative to that chosen vocabulary* (it does not remove the underlying choice of vocabulary).
 - **Across different unit vocabularies** (for example, when comparing a low-level runtime path against a coarse semantic abstraction): a direct comparison is undefined unless both sides are expressed under a common code fixed in advance that also charges for describing each vocabulary — such as the dictionary or abstraction mapping that defines its units.
+
+The same split separates accounting for observations given a supplied vocabulary of parts from choosing the vocabulary itself, where an apparently short rule can hide its cost inside an expensive dictionary.
 
 ## Limits of the proxy
 
@@ -43,3 +47,4 @@ Relevant Notes:
 - [An inspector reading less than an artifact needs non-reading warrant for the rest](./an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md) — contrasts: sibling split note separating the shared-reading-unit budget lemma and deterministic necessity conjecture from this qualitative explanation-length proxy
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — extends: develops why holding a unit vocabulary `C` fixed leaves omissions and ranking flips induced by `C` itself outside what internal comparison can test or repair
 - [Grünwald, A tutorial introduction to the minimum description length principle](../sources/grunwald-mdl-tutorial.ingest.md) — abstracted-from: crude two-part MDL, restricted computable description methods, and the arbitrary-L(H) warning
+- [Elmoznino et al., A Complexity-Based Theory of Compositionality](../sources/complexity-based-theory-of-compositionality.ingest.md) — evidenced-by: bounds zero-residual accounts — a lookup table achieves low prediction error while incurring maximal description length because it reuses no internal structure
