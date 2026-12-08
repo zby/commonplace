@@ -2,12 +2,12 @@
 description: "Creates the committed tag-readme type with byte-weight gates and validator-derived complete/covered_by marks, separating meaning, enforcement, and maintenance across their operative surfaces"
 type: reference/types/adr.md
 tags: []
-status: accepted
+status: superseded
 ---
 
 # 026-Split index into a committed tag-readme type with enforced marks
 
-**Status:** accepted
+**Status:** superseded by [ADR 089](./089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) and [ADR 140](./140-tag-heads-are-selective.md) (2026-12-08): heads live in `kb/tags/`, `index_source`/`index_key` and both `covered_by` and `complete` marks are retired; the `tag-readme` head type and weight gates remain.
 **Date:** 2026-06-10
 **Amended by:** [ADR 090](./090-one-completeness-mark-reaches-members-in-one-hop.md) — `covered_by` retired; `complete` now means every member is reached in one hop, directly or through a linked head. [ADR 089](./089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) — heads moved to `kb/tags/`, `index_source`/`index_key` retired, marks range over the participating collections, the `tags-README.md` hub replaced by `kb/tags/README.md`.
 
@@ -60,6 +60,8 @@ Risks / watch:
 
 ## Links
 
+- [ADR 089 — Tags are one namespace per KB with heads in kb/tags](./089-tags-are-one-namespace-per-kb-with-heads-in-kb-tags.md) — superseded-by: moved tag heads to `kb/tags/` and retired `index_source`/`index_key`
+- [ADR 140 — Tag heads are selective](./140-tag-heads-are-selective.md) — superseded-by: retired the remaining `complete` mark while keeping the `tag-readme` head type and weight gates
 - [025-complete-generated-indexes-are-build-time-only](./025-complete-generated-indexes-are-build-time-only.md) — part-of: extends 025 and refines its decision point 5 (colocation-by-weight is replaced — nothing generated is committed at any size)
 - [004-replace-areas-with-tags](./004-replace-areas-with-tags.md) — part-of: `covered_by` keeps the area tripwire while fixing the invisible-hierarchy failure, and children keep the parent tag because tags overlap per 004
 - [024-schema-severity-is-per-constraint-fail-by-default](./024-schema-severity-is-per-constraint-fail-by-default.md) — part-of: the global-no-override gate and audit-before-flipping sequencing follow 024's pattern

@@ -9,21 +9,18 @@ status: accepted
 
 **Status:** accepted
 **Date:** 2026-07-13
-**Partly reversed by:** [086-projects-read-the-library-from-the-installed-package](./086-projects-read-the-library-from-the-installed-package.md) — global types are named by bare name
 
 ## Context
 
-Commonplace type identity is path-valued: `kb/types/tag-readme.md` and `kb/notes/types/tag-readme.md` are different types even if both specifications declare `name: tag-readme`. The imperative type-rule registry instead keyed registrations and dispatch on that bare name. A same-named collection-local type could therefore inherit framework behavior it did not declare.
-
-Installed Commonplace content adds one wrinkle. A framework type shipped at `kb/types/x.md` lives at `kb/commonplace/types/x.md` in a reader project, but schemas already treat those paths as the same portable framework identity.
+Commonplace type identity is path-valued: `types/tag-readme.md` and `notes/types/tag-readme.md` are different types even if both specifications declare `name: tag-readme`. The imperative type-rule registry instead keyed registrations and dispatch on that bare name. A same-named collection-local type could therefore inherit framework behavior it did not declare.
 
 ## Decision
 
-Imperative type rules register and dispatch by canonical path-valued type identity.
+Imperative type rules register and dispatch by canonical path-valued type identity — the spec's path under its KB root as resolved on the two-root search path ([ADR 088](./088-type-values-are-paths-on-a-two-root-search-path.md)).
 
-- Registrations name complete source identities such as `kb/types/tag-readme.md`.
-- Dispatch uses the resolved type profile, not its display `name`.
-- One shared normalization maps an installed `kb/commonplace/...` framework path to its source `kb/...` identity; ordinary collection-local paths remain unchanged.
+- Registrations name canonical type identities such as `types/tag-readme.md`.
+- Dispatch uses the resolved type profile's canonical path identity, not its display `name`.
+- Global library types share one `types/<name>.md` identity in both the source checkout and installed reader repositories, so no install-path normalization is needed; collection-local paths stay `<collection>/types/<name>.md`.
 - Finding labels continue to show the concise type name. Reporting vocabulary is not identity.
 
 ## Consequences

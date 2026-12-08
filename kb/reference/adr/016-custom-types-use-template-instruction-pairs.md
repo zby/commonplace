@@ -1,13 +1,13 @@
 ---
-description: Accepted decision that specialized and practitioner-defined types use separate template and instructions files; the former WRITING.md loading assumption is superseded by ADR-017
+description: Superseded historical decision that specialized and practitioner-defined types use separate template and instructions files; WRITING.md was replaced by ADR 017 and the template/instructions split by ADR 018
 type: reference/types/adr.md
 tags: []
-status: accepted
+status: superseded
 ---
 
 # 016-custom-types-use-template-instruction-pairs
 
-**Status:** accepted
+**Status:** superseded by [ADR 017](./017-collection-md-is-the-register-convention-boundary.md) and [ADR 018](./018-types-are-path-references-to-instruction-docs.md)
 **Date:** 2026-04-10
 **Refines:** [ADR-002](./002-inline-global-types-in-writing-guide.md) (single-hop optimization limited to the default `note` path) and operationalizes the type-surface split in [ADR-012](./012-types-for-structure-traits-for-review.md).
 **Superseded in part by:** [ADR-017](./017-collection-md-is-the-register-convention-boundary.md) — the parts describing `WRITING.md` as the generic always-loaded writing guide; the template/instructions pair decision remains current.
@@ -57,4 +57,6 @@ The write flow loads `WRITING.md`, then for a specialized or practitioner-define
 
 Relevant Notes:
 
+- [ADR 017 — COLLECTION.md is the register convention boundary](./017-collection-md-is-the-register-convention-boundary.md) — superseded-by: replaced `WRITING.md` with per-collection `COLLECTION.md` contracts
+- [ADR 018 — Types are path references to instruction docs](./018-types-are-path-references-to-instruction-docs.md) — superseded-by: replaced separate `.template.md` and `.instructions.md` pairs with a single type-spec doc plus sibling schema
 - [002-inline-global-types-in-writing-guide](./002-inline-global-types-in-writing-guide.md) — the companion decision for the always-loaded `note` path
