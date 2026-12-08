@@ -21,7 +21,7 @@ Use an ADR for a concrete architectural decision that has been made and implemen
 | `status` | No | Decision lifecycle: `accepted`, `superseded`, or `deprecated`. |
 | `connected` | No | Date of an attested decision about what to incorporate from a connect report. |
 
-- The title should start with the numeric ADR prefix used in this collection, then a short decision label.
+- The title should start with the numeric ADR prefix used in this collection, then a short decision label. The label states the decision, not only its topic, and names the subsystem it decides, because the filename is derived from the title and one listing of `kb/reference/adr/` is the index of ADRs. When that listing no longer returns whole in one tool call, decide which further navigation helper to add.
 - `Status` records the decision lifecycle, not the note-writing status.
 - `Date` is the decision date.
 - `Context` explains the pressure or problem that forces a choice.
