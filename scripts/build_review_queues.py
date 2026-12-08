@@ -1,15 +1,13 @@
-"""Sort stored collection-review findings for one collection into repair queues.
+"""Sort fresh collection and claim-strength findings into repair queues.
 
-Reads the current collection review result of every note in a collection and
-writes one TSV per queue under
+Reads stored results via `commonplace-review status` (no workers) and
+writes one TSV per nonempty queue under
 `kb/workflow-state/data/current/review-queues/<collection>/<date>-<sha>/`.
 
 A queue groups findings that one repair brief can handle. Each warn or fail
-finding goes to exactly one queue, chosen by the first matching pattern in
-`RULES`. The patterns read the reviewer's prose, because a finding carries no
-rule key; `unsorted.tsv` holds what no pattern matched. A note with at least
-`--heavy` warn or fail findings goes to `heavy.tsv` alone, since piecemeal
-repair of such a note is likely wasted before a whole-note decision.
+finding goes to exactly one queue. Claim-strength findings are identified by
+the gate; collection findings use the original prose-based triage. The heavy
+threshold counts both criteria; relocation findings keep their own queue.
 
 Usage: python3 scripts/build_review_queues.py [--collection theory] [--heavy 5]
 """
@@ -19,6 +17,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime
+import json
 import re
 import subprocess
 from collections import Counter, defaultdict
@@ -68,19 +67,27 @@ def main() -> None:
     parser.add_argument("--heavy", type=int, default=5, help="warn or fail findings that make a note heavy")
     args = parser.parse_args()
 
-    results = STATE / "review" / "results" / "kb" / args.collection
-    criterion = Path("kb") / args.collection / "COLLECTION.md"
+    collection = Path("kb") / args.collection
+    claim_gate = "frontmatter/claim-strength"
+    criteria = {str(collection / "COLLECTION.md"): "collection",
+                f"kb/instructions/review-gates/{claim_gate}.md": "claim-strength"}
+    status = subprocess.run(["commonplace-review", "status", "--fresh", "--json"], cwd=ROOT,
+                            stdout=subprocess.PIPE, text=True, check=True)
     findings: dict[str, list[tuple[int, str, str, str, str]]] = defaultdict(list)
-    outcomes: Counter[str] = Counter()
-    for path in sorted(results.rglob(str(criterion))):
+    outcomes: dict[str, Counter[str]] = {name: Counter() for name in criteria.values()}
+    for pair in json.loads(status.stdout)["pairs"]:
+        source = criteria.get(pair["criterion"])
+        if source is None or not Path(pair["note"]).is_relative_to(collection):
+            continue
+        path = ROOT / pair["result"]
         front = yaml.safe_load(path.read_text().split("---", 2)[1])
-        outcomes[front["outcome"]] += 1
+        outcomes[source][front["outcome"]] += 1
         for index, finding in enumerate(front.get("findings") or []):
             if finding["level"] == "info":
                 continue
             reason = " ".join(finding["reason"].split())
-            findings[front["note"]].append(
-                (index, finding["level"], queue_for(finding["level"], reason), str(path.relative_to(ROOT)), reason))
+            kind = "claim-strength" if source == "claim-strength" else queue_for(finding["level"], reason)
+            findings[front["note"]].append((index, finding["level"], kind, pair["result"], reason))
 
     sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
                          check=True).stdout.strip()
@@ -102,17 +109,22 @@ def main() -> None:
             writer.writerow(["note", "note-findings", "finding-index", "level", "kind", "result", "reason"])
             writer.writerows(lines)
 
+    # The date and HEAD can stay fixed while stored results change.
+    for name in {name for name, _ in RULES} | {"heavy", "unsorted", "claim-strength"}:
+        if name not in rows:
+            (out / f"{name}.tsv").unlink(missing_ok=True)
+
     summary = [
         (f"Review queues for kb/{args.collection}, built {today} at {sha} by "
          "scripts/build_review_queues.py."),
         "",
-        f"Input: the current collection review result of each note ({sum(outcomes.values())} results: "
-        + ", ".join(f"{count} {name}" for name, count in sorted(outcomes.items())) + ").",
+        "Input: fresh stored results only. Missing, stale and orphaned results are not repairs or passes.",
+        *(f"{source}: {sum(counts.values())} fresh ({', '.join(f'{n} {k}' for k, n in sorted(counts.items()))})."
+          for source, counts in outcomes.items()),
         "One row per warn or fail finding; `finding-index` is its position in the result's `findings` list.",
-        ("Each finding is in exactly one file. `kind` is the queue its wording matched; the match reads the "
-         "reviewer's prose and is approximate."),
-        (f"A note with {args.heavy} or more warn or fail findings is listed only in heavy.tsv, apart from a "
-         "failing finding, which is in relocate.tsv."),
+        "Claim-strength findings use kind claim-strength; collection kinds use approximate prose matching.",
+        (f"At {args.heavy} warn or fail findings across both criteria, a note goes to heavy.tsv, "
+         "except findings of kind relocate, which stay in relocate.tsv."),
         "A queue goes stale when its notes or the contract change; rebuild instead of editing these files.",
         "",
         "queue\tnotes\tfindings",
