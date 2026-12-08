@@ -31,7 +31,11 @@ The problem matters. It is a general hazard for any system that keeps knowledge 
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Utility = (AvrSavings x ApplisFreq) - AvrMatshCost where AvrSaviaPgsis the average savings when the rule is applicable, Applicfreq is the fraction of times that the rule is applicable when it is tested, and AvrMatchCostis the average cost of matching the rule.
+> --- `kb/sources/.snapshots/minton-utility-of-ebl-aaai88.md` @ `sha256:46caf63898799cd0e79b318130126706c00e910ed719c772197ad6973b5ec9f2` — §4.3, OCR of utility formula
+
+> PRODIGY compares the cost of matching the rule against the savings that the rule would have produced had it been in the system. Only if the new rule appears useful is it included in the active set of control rules.
+> --- `kb/sources/.snapshots/minton-utility-of-ebl-aaai88.md` @ `sha256:46caf63898799cd0e79b318130126706c00e910ed719c772197ad6973b5ec9f2` — §4.3
 
 ## Connections Found
 

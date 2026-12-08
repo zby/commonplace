@@ -25,7 +25,14 @@ DreamCoder jointly learns two forms of domain expertise across repeated program-
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Ease of expression translates into a preference for libraries that best compress programs found during waking, and the abstraction sleep objective (Eq. 1) is equivalent to minimizing the description length of the Plibrary (− log P[D]) plus the description lengths of refactorings of programs
+> --- `kb/sources/.snapshots/dreamcoder-wake-sleep-full-paper.md` @ `sha256:1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d409` — abstraction phase
+
+> Higher-level library routines allow tasks to be solved with fewer function calls, effectively reducing the depth of search. The neural recognition model down-weights unlikely trajectories through the search space of all programs, effectively reducing the breadth of search.
+> --- `kb/sources/.snapshots/dreamcoder-wake-sleep-full-paper.md` @ `sha256:1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d409` — search
+
+> Across domains, our model always solves the most held-out tasks
+> --- `kb/sources/.snapshots/dreamcoder-wake-sleep-full-paper.md` @ `sha256:1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d409` — evaluation
 
 ## Connections Found
 

@@ -25,7 +25,20 @@ Scientific paper by Leonardo Bertolazzi, Katya Tentori, and Raffaella Bernardi, 
 
 ## Quotes
 
-No source quotes have been retained yet.
+> players typically began with a hypothesis that was more specific than the true rule.
+> --- `kb/sources/.snapshots/falsifybench-rule-discovery-games-full-text.md` @ `sha256:ac87797ef2269f2d680f80de6eb941c1e1b445955e7c80e50ef091061b25c090` — WordNet sampling
+
+> models that predominantly used positive testing consistently underperformed those that actively tested outside their current hypothesis (Spearman ρ = −0.779, p = 0.003).
+> --- `kb/sources/.snapshots/falsifybench-rule-discovery-games-full-text.md` @ `sha256:ac87797ef2269f2d680f80de6eb941c1e1b445955e7c80e50ef091061b25c090` — correlation across models
+
+> testing within H is the only way to a falsification.
+> --- `kb/sources/.snapshots/falsifybench-rule-discovery-games-full-text.md` @ `sha256:ac87797ef2269f2d680f80de6eb941c1e1b445955e7c80e50ef091061b25c090` — Appendix, overly broad hypotheses
+
+> LLM served in both roles (i.e., as player and as oracle)
+> --- `kb/sources/.snapshots/falsifybench-rule-discovery-games-full-text.md` @ `sha256:ac87797ef2269f2d680f80de6eb941c1e1b445955e7c80e50ef091061b25c090` — oracle identity
+
+> the oracle was stateless: each call to the oracle was performed using a newly initialized prompt
+> --- `kb/sources/.snapshots/falsifybench-rule-discovery-games-full-text.md` @ `sha256:ac87797ef2269f2d680f80de6eb941c1e1b445955e7c80e50ef091061b25c090` — oracle procedure
 
 ## Connections Found
 

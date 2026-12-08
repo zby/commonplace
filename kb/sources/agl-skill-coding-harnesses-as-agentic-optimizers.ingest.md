@@ -28,7 +28,8 @@ The strongest contribution is a practical baseline: before crediting a specializ
 
 ## Quotes
 
-No source quotes have been retained yet.
+> On LiveMath most runs answer a subset of the test set from the answer selection structure alone and call the model only for the rest
+> --- `kb/sources/.snapshots/agl-skill-coding-harnesses-as-agentic-optimizers.md` @ `sha256:47bee8d1ad84671a0cb46af380e6eabbb4c66b32ba3be65a996b674a1d3d692f` — held-out answer choices
 
 ## Connections Found
 

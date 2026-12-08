@@ -24,7 +24,11 @@ Rather than predict at write time which facts a future task will need, Tardigrad
 
 ## Quotes
 
-No source quotes have been retained yet.
+> CL-Bench database_exploration mean reward. Opus 5.5: stateless 0.422, raw logs 0.768, raw logs plus wiki 0.757.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — figure accessible description
+
+> Sonnet 5.5: stateless 0.350, raw logs 0.407, raw logs plus wiki 0.634.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — same figure, Sonnet
 
 ## Connections Found
 

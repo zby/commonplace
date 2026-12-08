@@ -67,6 +67,9 @@ The problem, model selection from limited data without assuming that a candidate
 > another, our procedure is in danger of becoming arbitrary.
 > --- `kb/sources/.snapshots/grunwald-mdl-tutorial.md` @ `sha256:667ec67af72404f9ee9fca80005a1d0c11014895991ad04f6f3f301e367c05de` — §1.4, the L(H) problem for crude MDL
 
+> if none of the distributions under consideration represents the data generating machinery very well, then both MDL and Bayesian inference may sometimes do a bad job in finding the ‘best’ approximation within this class of not-so-good hypotheses.
+> --- `kb/sources/.snapshots/grunwald-mdl-tutorial.md` @ `sha256:667ec67af72404f9ee9fca80005a1d0c11014895991ad04f6f3f301e367c05de` — MDL and Misspecification
+
 ## Connections Found
 
 For the occasion, this source serves as the **technical basis**. It is the KB's first primary MDL source. It states the distinction the occasion needs: Kolmogorov complexity uses a universal language and is uncomputable, while practical MDL uses a chosen, restricted description method whose minimum is computable by construction. It also says where choosing that description method remains arbitrary.

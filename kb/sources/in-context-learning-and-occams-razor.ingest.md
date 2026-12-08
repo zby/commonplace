@@ -42,6 +42,12 @@ The paper gives a testable answer to why next-token training can reward rapid in
 > the next-token prediction loss used to train in-context learners is directly equivalent to a data compression technique called prequential coding, and that minimizing this loss amounts to jointly minimizing both the training error and the complexity of the model that was implicitly learned from context.
 > --- `kb/sources/.snapshots/in-context-learning-and-occams-razor.md` @ `sha256:9af56780ec5bf999b39b7e1fd9a56dfa155b7531df459de4410a696ce0ccc4f6` — abstract, authors’ interpretation
 
+> on the Mastermind task, SGD performs better in large-data regimes.
+> --- `kb/sources/.snapshots/in-context-learning-and-occams-razor.md` @ `sha256:9af56780ec5bf999b39b7e1fd9a56dfa155b7531df459de4410a696ce0ccc4f6` — SGD comparison
+
+> GPT-4 (gray) performs far worse than small ICL models trained on a distribution of Mastermind tasks (blue) and a naive baseline that predicts the marginal class distribution over the context (purple).
+> --- `kb/sources/.snapshots/in-context-learning-and-occams-razor.md` @ `sha256:9af56780ec5bf999b39b7e1fd9a56dfa155b7531df459de4410a696ce0ccc4f6` — Figure 5
+
 ## Connections Found
 
 This paper gives an experimental counterpart to [Grünwald’s tutorial on minimum description length](./grunwald-mdl-tutorial.ingest.md). A two-part code charges explicitly for a model and for the data encoded with it. Here the reader can measure the price of slow adaptation from successive predictions without specifying a code for the fitted model itself. [Von Oswald and colleagues’ regression study](./transformers-learn-in-context-by-gradient-descent.ingest.md) addresses a complementary question. It identifies an update attention can implement, while the matched query experiment here isolates a training objective that rewards effective updates.
