@@ -23,6 +23,13 @@ resources, and downstream evaluation. This does not require knowing the best
 branch in the full counterfactual search space, which is normally unavailable
 in the open-ended setting.
 
+In a [noisy function-estimation experiment](../sources/can-in-context-learning-support-intrinsic-curiosity.ingest.md),
+the researchers gave each policy’s observations to the same Bayesian predictor.
+As one policy learned to select more surprising observations, its reward rose,
+but the predictor assigned lower likelihood to held-out function values.
+The comparison tests what the selected observations contribute to prediction,
+not whether they change a later decision.
+
 Two refinements follow from the decision-theoretic account of the value of
 computation ([Russell and Wefald](../sources/russell-wefald-principles-of-metareasoning.ingest.md)).
 A routed branch or probe earns credit only when it changes a later
