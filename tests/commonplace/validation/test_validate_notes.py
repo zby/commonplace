@@ -1119,3 +1119,57 @@ def test_collection_validation_checks_pairs_across_files(tmp_path: Path) -> None
         if result.fails and path.parent == notes
     }
     assert failing == {stray.name}
+
+
+def test_adr_superseded_placement_warns_only_for_mismatched_directory(tmp_path: Path) -> None:
+    copy_repo_file(tmp_path, "kb/types/note-base.schema.yaml")
+    copy_repo_file(tmp_path, "kb/reference/COLLECTION.md")
+    copy_repo_file(tmp_path, "kb/reference/types/adr.md")
+    copy_repo_file(tmp_path, "kb/reference/types/adr.schema.yaml")
+
+    def make_adr(rel: str, status: str) -> Path:
+        return write(
+            tmp_path / rel,
+            f"""---
+description: "Decision record for testing superseded ADR placement warnings in validation"
+type: reference/types/adr.md
+tags: []
+status: {status}
+---
+
+# 001-Test ADR
+
+## Context
+
+Context.
+
+## Decision
+
+Decision.
+
+## Consequences
+
+Consequences.
+""",
+        )
+
+    superseded_in_root = make_adr("kb/reference/adr/001-old.md", "superseded")
+    superseded_moved = make_adr("kb/reference/adr/superseded/002-old.md", "superseded")
+    accepted_in_root = make_adr("kb/reference/adr/003-live.md", "accepted")
+    accepted_in_superseded = make_adr("kb/reference/adr/superseded/004-wrong.md", "accepted")
+
+    r_root_sup = validation.validate_note(superseded_in_root, repo_root=tmp_path)
+    assert r_root_sup.fails == []
+    assert any("adr placement: status is `superseded` in kb/reference/adr/" in w for w in r_root_sup.warns)
+
+    r_moved_sup = validation.validate_note(superseded_moved, repo_root=tmp_path)
+    assert r_moved_sup.fails == []
+    assert not any("adr placement:" in w for w in r_moved_sup.warns)
+
+    r_root_acc = validation.validate_note(accepted_in_root, repo_root=tmp_path)
+    assert r_root_acc.fails == []
+    assert not any("adr placement:" in w for w in r_root_acc.warns)
+
+    r_wrong_acc = validation.validate_note(accepted_in_superseded, repo_root=tmp_path)
+    assert r_wrong_acc.fails == []
+    assert any("adr placement: status is `accepted` under kb/reference/adr/superseded/" in w for w in r_wrong_acc.warns)

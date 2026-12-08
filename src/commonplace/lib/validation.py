@@ -116,6 +116,9 @@ _OPERATIONAL_RESULT_TYPES = frozenset({"review-result", "edit-result"})
 _NOTE_SLUG_LIMIT_EXEMPT_TYPES = frozenset({"connect-report", "write-brief"})
 
 _PROPOSAL_ARCHIVE_RELATIVE_PATH = Path("kb/reference/proposals/archive")
+_ADR_ROOT_RELATIVE_PATH = Path("kb/reference/adr")
+ADR_TYPE = "reference/types/adr.md"
+_ADR_SUPERSEDED_STATUSES = frozenset({"superseded", "deprecated"})
 
 
 # A schema violation fails by default — the schema is the contract, so breaking a
@@ -1770,6 +1773,30 @@ def validate_answers(results: CheckResults, parsed: ParsedNote, *, run: Validati
         results.fails.append(f"question: cannot be read: {error}")
         return
     results.fails.extend(answers.problems(data, content))
+
+
+@type_rule(ADR_TYPE)
+def validate_adr_superseded_placement(
+    results: CheckResults,
+    parsed: ParsedNote,
+    *,
+    run: ValidationRun,
+) -> None:
+    """Warn when a superseded or deprecated ADR remains in kb/reference/adr/ root (ADR 145)."""
+    fm = parsed.document.frontmatter or {}
+    status = fm.get("status")
+    adr_root = (run.repo_root / _ADR_ROOT_RELATIVE_PATH).resolve()
+    parent = parsed.path.resolve().parent
+    if status in _ADR_SUPERSEDED_STATUSES and parent == adr_root:
+        results.warns.append(
+            f"adr placement: status is `{status}` in kb/reference/adr/; "
+            "move to kb/reference/adr/superseded/ via commonplace-relocate-note"
+        )
+    elif status == "accepted" and parent == adr_root / "superseded":
+        results.warns.append(
+            "adr placement: status is `accepted` under kb/reference/adr/superseded/; "
+            "keep accepted ADRs in kb/reference/adr/"
+        )
 
 
 def validate_collection_contract_name(results: CheckResults, parsed: ParsedNote) -> None:

@@ -61,7 +61,7 @@ class Linking:
 def _kind(kb_rel: Path) -> str:
     """Classify a kb-relative path as a live dependent, dated source record, or frozen historical/archived record."""
     parts = kb_rel.parts
-    if parts[0] in HISTORICAL_COLLECTIONS or "archive" in parts[:-1]:
+    if parts[0] in HISTORICAL_COLLECTIONS or any(part in {"archive", "superseded"} for part in parts[:-1]):
         return "historical"
     if parts[0] == "sources":
         return "source"

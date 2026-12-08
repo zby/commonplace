@@ -57,6 +57,8 @@ def test_caps_cut_files_passages_and_long_passages_and_say_so(root, monkeypatch)
 
 def test_prioritizes_live_dependents_and_labels_source_and_historical_records(root, monkeypatch):
     write(root, "kb/agent-memory-systems/legacy.md", "# Legacy\n\nOld link to [alpha](../theory/alpha.md).\n")
+    write(root, "kb/reference/adr/superseded/012-old.md",
+          "# 012 Old\n\nSuperseded link to [alpha](../../../theory/alpha.md).\n")
     write(root, "kb/reference/proposals/archive/retired.md",
           "# Retired\n\nArchived link to [alpha](../../../theory/alpha.md).\n")
     write(root, "kb/sources/paper.ingest.md", "# Paper\n\nRecommends updating [alpha](../theory/alpha.md).\n")
@@ -67,6 +69,7 @@ def test_prioritizes_live_dependents_and_labels_source_and_historical_records(ro
         ("kb/theory/beta.md", "live"),
         ("kb/sources/paper.ingest.md", "source"),
         ("kb/agent-memory-systems/legacy.md", "historical"),
+        ("kb/reference/adr/superseded/012-old.md", "historical"),
         ("kb/reference/proposals/archive/retired.md", "historical"),
     ]
 
@@ -79,5 +82,6 @@ def test_prioritizes_live_dependents_and_labels_source_and_historical_records(ro
     capped = inbound.collect(root, NOTE)
     assert "kb/theory/beta.md" in capped and "kb/sources/paper.ingest.md" in capped
     assert "kb/agent-memory-systems/legacy.md" not in capped
+    assert "kb/reference/adr/superseded/012-old.md" not in capped
     assert "kb/reference/proposals/archive/retired.md" not in capped
-    assert "2 more were cut" in capped
+    assert "3 more were cut" in capped

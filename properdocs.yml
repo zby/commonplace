@@ -885,6 +885,7 @@ plugins:
         'reference/lib-modules.md': 'reference/README.md'
         'reference/navigation.md': 'tags/README.md'
         'reference/proposals/anchored-validation-checks-with-declared-dependencies.md': 'reference/adr/050-validation-runs-share-parsed-artifacts-and-collection-indexes.md'
+        'reference/proposals/archive-superseded-adrs.md': 'reference/proposals/archive/archive-superseded-adrs.md'
         'reference/proposals/artifact-anchored-validation-over-a-run-scoped-context.md': 'reference/adr/050-validation-runs-share-parsed-artifacts-and-collection-indexes.md'
         'reference/proposals/assertion-force-separate-from-lifecycle-status.md': 'reference/proposals/archive/assertion-force-separate-from-lifecycle-status.md'
         'reference/proposals/atomic-step-grounding-bounds-unquoted-sources-per-note.md': 'reference/adr/082-grounding-is-bounded-on-the-artifact-by-unquoted-sources.md'

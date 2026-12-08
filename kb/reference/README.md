@@ -67,7 +67,7 @@ Commonplace develops its methodology by running on itself. The notes below recor
 
 ## Decision history
 
-Architecture decision records live under [adr/](./adr/). Each ADR records a decision at its date (later ADRs amend or supersede earlier clauses). List them with `ls kb/reference/adr/`: each filename states its decision, so the listing is the index. It does not show `status`; check that field before relying on an ADR. To narrow by description, use `rg "^description:" kb/reference/adr/ --glob "*.md"`.
+Architecture decision records live under [adr/](./adr/). Each ADR records a decision at its date (later ADRs amend or supersede earlier clauses). List accepted decisions with `ls kb/reference/adr/`: each filename states its decision, so the root listing is the index of accepted ADRs; superseded and deprecated ADRs live under `adr/superseded/` ([ADR 145](./adr/145-superseded-adrs-move-to-adr-superseded.md)). To narrow by description, use `rg "^description:" kb/reference/adr/ --glob "*.md"`.
 
 ## Collection boundary
 

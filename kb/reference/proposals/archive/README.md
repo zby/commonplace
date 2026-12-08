@@ -14,6 +14,7 @@ This README is navigation only; it states no rules ([ADR 084](../../adr/084-kind
 
 ## Contents
 
+- [Archive superseded ADRs](./archive-superseded-adrs.md) — adopted by ADR 145, 2026-12-08. The 2026-12-08 143-ADR / 8,098-byte listing measurements, the 126-file link count, and the option comparison behind `kb/reference/adr/superseded/`.
 - [Type admission by consumer binding](./type-admission-by-consumer-binding.md) — adopted by ADR 144, 2026-12-08. The 2026-12-08 case-sorting sketch (`definition`, `question`, `artifact_function`), the ADR 084 author-only open question, and the pre-adoption deferral note behind replacing ADR 012.
 - [Connected incorporation mark and connect-report freshness](./connected-incorporation-mark-and-connect-report-freshness.md) — adopted by ADR 143, 2026-12-02. The 2026-12-02 893-report connect-report inventory, 14-schema `note-base` inheritance baseline, and `commonplace-task` write-scope state before `cc4ef8bce`.
 - [Mode-separated writing skill with reusable orientation](./mode-separated-writing-skill-with-reusable-orientation.md) — adopted by ADR 143, 2026-12-02. The 2026-11-24 Case 5 miss, `785ffc64a` replay rates (4/5 notes, 0/5 baseline, 10/10 rule), and 2026-12-01 collection-scale bytes behind pre-write orientation.
