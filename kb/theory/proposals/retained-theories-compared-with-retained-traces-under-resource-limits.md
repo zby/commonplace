@@ -112,7 +112,7 @@ of what later decisions need per unit of total cost than competing retained
 forms. The [theory-builder research
 program](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)
 also treats the effect on sample efficiency as an empirical conjecture.
-[Structured shifts](../retained-theories-may-improve-sample-efficiency.md)
+[Structured shifts](../revising-retained-theory-should-take-fewer-samples-than-reconstruction.md)
 may favor reusable explanations when relevant relations survive while other
 features change. Mistaken abstractions can instead cause negative transfer.
 An aggregate may preserve the information needed for a task exactly; derived

@@ -154,5 +154,5 @@ Relevant Notes:
 - [Holding a program theory means sustaining coherent search under delayed feedback](./program-theory-sustains-search-under-delayed-feedback.md) — grounds: explains why a partial and tentative theory can guide search, backtracking, and revision
 - [Factory-learning mechanisms should be compared on the same causal job](./factory-learning-mechanisms-should-be-compared-on-the-same-causal-job.md) — grounds: separates the minimal update relation from the stronger coherent-modification target
 - [A complete theory path does not establish improved capacity](./a-complete-theory-path-does-not-establish-improved-capacity.md) — grounds: supplies the causal mediation requirements for the retained path studied here
-- [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — extends: states the structured-transfer conjecture
+- [Retained theories may improve sample efficiency under structured shifts](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — extends: states the structured-transfer conjecture
 - [Natural-language project state specializes search heuristics](./natural-language-project-state-specializes-search-heuristics.md) — mechanism: explains one way explicit theory can alter an LLM's proposal distribution

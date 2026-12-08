@@ -70,7 +70,7 @@ The paper reviews why causal models matter for machine learning: they add the no
 
 ## Connections Found
 
-The source connects to [reach assessment](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) and [Formal symbolic systems assess reach only through causal and proof obligations](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) as the broad causal-model grounding for intervention and counterfactual reach. It also supports [Retained theories may improve sample efficiency under structured shifts](../theory/retained-theories-may-improve-sample-efficiency.md), because the note's transfer mechanism depends on reusable causal mechanisms that survive structured shifts.
+The source connects to [reach assessment](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) and [Formal symbolic systems assess reach only through causal and proof obligations](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) as the broad causal-model grounding for intervention and counterfactual reach. It also supports [Retained theories may improve sample efficiency under structured shifts](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md), because the note's transfer mechanism depends on reusable causal mechanisms that survive structured shifts.
 
 ## Extractable Value
 

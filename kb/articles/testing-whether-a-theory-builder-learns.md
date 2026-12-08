@@ -10,7 +10,7 @@ source_notes:
   - kb/theory/a-complete-theory-path-does-not-establish-improved-capacity.md
   - kb/theory/an-action-model-matters-only-through-its-consumption-path.md
   - kb/theory/retained-theory-intervention-isolates-one-explicit-surface.md
-  - kb/theory/retained-theories-may-improve-sample-efficiency.md
+  - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
   - kb/theory/a-claim-without-external-assessment-carries-three-obligations.md
   - kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md
   - kb/theory/improvements-can-accumulate-without-compounding.md
@@ -93,7 +93,7 @@ causal effect each need their own evidence: a retained revision
   [persistence conjecture](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md#three-conjectures)
   in testable form.
 - **transfer** — does the revision help on new cases? This is the
-  [sample-efficiency conjecture](../theory/retained-theories-may-improve-sample-efficiency.md)
+  [sample-efficiency conjecture](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md)
   in testable form.
 - **revision** — can later evidence change the revision when it turns out
   to be wrong?

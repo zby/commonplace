@@ -65,7 +65,7 @@ reliability or causal result.
 
 The five-aspect assessment table discussed earlier is not an adopted
 contract. Likewise, retained theories improving sample efficiency remains
-a [conjecture](../../theory/retained-theories-may-improve-sample-efficiency.md),
+a [conjecture](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md),
 not a demonstrated advantage of the proposed record.
 
 ## Storage direction to examine

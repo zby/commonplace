@@ -128,7 +128,7 @@ successful repair establishes the net benefit of continued revision.
 
 Even a whole-loop gain does not establish that more computation buys more
 gain. That requires varying the compute budget. Nor does it establish that
-[retained hypotheses save observations](../theory/retained-theories-may-improve-sample-efficiency.md): compare how many new cases each system needs after a task shift, with the same model and history but without the retained hypothesis in the comparison system. To test an explanation of a decision, intervene on the rule it names and check whether behavior changes as predicted.
+[retained hypotheses save observations](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md): compare how many new cases each system needs after a task shift, with the same model and history but without the retained hypothesis in the comparison system. To test an explanation of a decision, intervene on the rule it names and check whether behavior changes as predicted.
 
 ## A first experiment: repairing a misleading routing check
 

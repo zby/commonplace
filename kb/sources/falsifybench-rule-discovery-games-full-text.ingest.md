@@ -42,7 +42,7 @@ Scientific paper by Leonardo Bertolazzi, Katya Tentori, and Raffaella Bernardi, 
 
 ## Connections Found
 
-For the Popper-grounded learning question, this source supplies a bounded empirical case of explicit conjectures, self-selected probes, and feedback-driven revision. It sharpens the existing caution in [the sample-efficiency conjecture](../theory/retained-theories-may-improve-sample-efficiency.md): the full methods establish that the benchmark deliberately encourages hypotheses narrower than the target, so the negative-testing association concerns informative exploration under that construction. It does not test retained-theory reuse across a shift, nor establish that an epistemic commitment caused better performance.
+For the Popper-grounded learning question, this source supplies a bounded empirical case of explicit conjectures, self-selected probes, and feedback-driven revision. It sharpens the existing caution in [the sample-efficiency conjecture](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md): the full methods establish that the benchmark deliberately encourages hypotheses narrower than the target, so the negative-testing association concerns informative exploration under that construction. It does not test retained-theory reuse across a shift, nor establish that an epistemic commitment caused better performance.
 
 The paper also supplies a process-level example for [known-target discovery benchmarks](../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). Hypothesis-target relations and conclusive falsifications reveal more than final recovery alone, while the authored target and semantic-equivalence oracle still determine success. The result therefore adds evidence about reaching a known target without closing the problem of judging unknown scientific contributions.
 
@@ -72,4 +72,4 @@ The five curated, English-centric semantic categories and deliberately narrow in
 
 ## Recommended Next Action
 
-Update the FALSIFYBENCH discussion in [the sample-efficiency conjecture](../theory/retained-theories-may-improve-sample-efficiency.md) using this full-text observation, replacing uncertainty about construction with the explicit narrow-hypothesis design while preserving the distinction from causal strategy interventions and retained-theory reuse.
+Update the FALSIFYBENCH discussion in [the sample-efficiency conjecture](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) using this full-text observation, replacing uncertainty about construction with the explicit narrow-hypothesis design while preserving the distinction from causal strategy interventions and retained-theory reuse.

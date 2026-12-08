@@ -8,7 +8,7 @@ source_notes:
   - kb/theory/definitions/theory-builder.md
   - kb/theory/definitions/addressable-theory.md
   - kb/theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md
-  - kb/theory/retained-theories-may-improve-sample-efficiency.md
+  - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
 ---
 
 # What Does a Learning System Gain by Retaining a Theory Rather Than Just the Fix?
@@ -102,7 +102,7 @@ quality, including retrieval, checking whether the account applies, and
 maintaining it.
 
 The two measures can diverge. A
-[retained theory may reduce new observations after a shift that preserves its structure](../theory/retained-theories-may-improve-sample-efficiency.md),
+[retained theory may reduce new observations after a shift that preserves its structure](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md),
 but that is a separate claim from lower cost. A mixed result is plausible:
 the retaining system skips rebuilding the account, so it diagnoses faster,
 yet both systems need one failing build before they learn the new client's

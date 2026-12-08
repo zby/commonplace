@@ -251,7 +251,7 @@ Relevant Notes:
 - [Theory-builder checks](./definitions/theory-builder-checks.md) — grounds: the baseline cases the addressability and persistence conjectures compare against
 - [Addressable theory](./definitions/addressable-theory.md) — defined-in: the graded property whose high end is chosen for this research
 - [Learning is not only about generality](./learning-is-not-only-about-generality.md) — grounds: the sense of learning the program tests
-- [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — extends: states a separate hypothesis about the effect of retained theory on sample efficiency under structured shifts
+- [Retained theories may improve sample efficiency under structured shifts](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — extends: states a separate hypothesis about the effect of retained theory on sample efficiency under structured shifts
 - [An optimal long-run learning strategy invests in its own machinery](./an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md) — grounds: why a working system's stream of episodes makes machinery improvements pay from the first day
 - [A hand-crafted bootstrap fits the Bitter Lesson only if learning can outgrow it](./a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md) — grounds: the bootstrap is the running system, with people supplying functions not yet automated
 - [System use selects theory fit without a fixed oracle](./system-use-selects-theory-fit-without-a-fixed-oracle.md) — grounds: use as the selection environment that a system people want to use can sustain

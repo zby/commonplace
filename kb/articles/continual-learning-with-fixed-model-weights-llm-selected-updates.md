@@ -22,7 +22,7 @@ source_notes:
   - kb/theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md
   - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
   - kb/theory/the-bitter-lesson-applies-compute-to-design-not-execution.md
-  - kb/theory/retained-theories-may-improve-sample-efficiency.md
+  - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
   - kb/theory/definitions/addressable-theory.md
   - kb/theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md
 ---
@@ -326,7 +326,7 @@ one by one. This works because the hypothesis is
 and scope can be inspected and revised one at a time.
 
 The conditional payoff is
-[sample efficiency](../theory/retained-theories-may-improve-sample-efficiency.md).
+[sample efficiency](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md).
 Under a task shift that preserves structure, a system with retained hypotheses
 may need fewer new target observations to reach comparable performance than
 the same model working from the same history kept only as case records. This

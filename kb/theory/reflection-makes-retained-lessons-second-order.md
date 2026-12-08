@@ -23,7 +23,7 @@ Route retention through a [causally connected self-representation](./definitions
 
 A worked instance: a system retains the commitment "skip integration tests when only documentation files changed," formed after several doc-only PRs proved harmless without them. Rejection discards the commitment outright the first time a doc-only PR breaks a build that reads one of those files as config — every future doc-only PR goes back through the full suite. Rescoping narrows the boundary instead: "skip integration tests when only documentation files changed, except files under build-tooling paths." Revision leaves the boundary alone and corrects the prescription itself: "skip integration tests, but still run the docs-lint check." Same retained artifact, three different single-step operations on it — a first-order pathway has none of them; it can only accumulate more evidence about when doc-only changes are safe.
 
-These operations can change behavior across the commitment's explanatory-reach in one explicit revision. That supplies a mechanism for selective correction and targeted rollback; whether it improves target-data efficiency is the downstream, conditional conjecture in [retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md).
+These operations can change behavior across the commitment's explanatory-reach in one explicit revision. That supplies a mechanism for selective correction and targeted rollback; whether it improves target-data efficiency is the downstream, conditional conjecture in [retained theories may improve sample efficiency under structured shifts](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md).
 
 ## Rescoping requires represented scope
 
@@ -48,7 +48,7 @@ Relevant Notes:
 
 - [Reflection buys addressability](./reflection-buys-addressability.md) — grounds: addressable retention is what makes a prior commitment an operable object; this note develops the selective-revision advantage into the first-order/second-order distinction
 - [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — extends: the evaluator capability that would make second-order operations more often correct, not just cheaper
-- [Retained theories may improve sample efficiency under structured shifts](./retained-theories-may-improve-sample-efficiency.md) — extends: stakes the statistical payoff for which this note supplies a selective-revision mechanism
+- [Retained theories may improve sample efficiency under structured shifts](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — extends: stakes the statistical payoff for which this note supplies a selective-revision mechanism
 - [A complete theory path does not establish improved capacity](./a-complete-theory-path-does-not-establish-improved-capacity.md) — extends: separates the interpretation, criticism, persistence, and later-use functions whose connected use supports a recurrence claim from the improved-capacity claim
 - [Reflective system](./definitions/reflective-system.md) — defined-in: the causally connected, aspect-bounded self-representation whose represented aspects determine which second-order operations are available
 - [A retrieval miss is a local reflective-path failure](./a-retrieval-miss-is-a-local-reflective-path-failure.md) — mechanism: the task-local retrieval wire through which represented applicability conditions reach later operation
