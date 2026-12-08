@@ -28,7 +28,7 @@ The Archive says its digital keyword-register presentation is still being assemb
 
 ## Connections Found
 
-This page is an archival anchor for the narrow Luhmann-side claim in [An enforced tag-README is a MOC with a machine-checked contract](../theory/an-enforced-tag-readme-is-a-moc-with-a-machine-checked-contract.md): Luhmann's keyword registers deliberately exposed relevant entry points without claiming exhaustive term locations. It is also a historical comparison for [Index completeness does not determine editorial orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md) and [Indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md), but only for the distinction between a visibly partial entry-point index and an exhaustive membership view. It does not establish Commonplace's generated-versus-curated mechanism or any effect on reader recall.
+This page is an archival anchor for the narrow Luhmann-side claim in [An enforced tag-README is a MOC with a machine-checked contract](../notes/how-tag-heads-compare-to-maps-of-content.md): Luhmann's keyword registers deliberately exposed relevant entry points without claiming exhaustive term locations. It is also a historical comparison for [Index completeness does not determine editorial orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md) and [Indexes lower recall when they suppress retrieval that would find more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md), but only for the distinction between a visibly partial entry-point index and an exhaustive membership view. It does not establish Commonplace's generated-versus-curated mechanism or any effect on reader recall.
 
 ## Extractable Value
 
@@ -42,4 +42,4 @@ This short institutional page gives the Archive's own description, not scans of 
 
 ## Recommended Next Action
 
-Revise [An enforced tag-README is a MOC with a machine-checked contract](../theory/an-enforced-tag-readme-is-a-moc-with-a-machine-checked-contract.md) to replace its universal claim about Zettelkasten and LYT practitioners with the supported Luhmann-specific claim, using a normal link to this ingest.
+Revise [An enforced tag-README is a MOC with a machine-checked contract](../notes/how-tag-heads-compare-to-maps-of-content.md) to replace its universal claim about Zettelkasten and LYT practitioners with the supported Luhmann-specific claim, using a normal link to this ingest.

@@ -46,7 +46,7 @@ are the machine-checked addition; they are not part of the inherited MOC
 premise.
 
 [Exact membership does not determine editorial
-orientation](./a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md).
+orientation](../theory/a-complete-member-list-does-not-tell-a-reader-what-to-open-first.md).
 It does not choose the groups, priorities, tensions, role phrases, or reading
 order that make the page useful for a particular topic and task. Enumeration
 answers which items are members; orientation answers how a reader should
@@ -58,12 +58,12 @@ and to trust the README's routing through its linked child heads. Without the
 mark, the scoped membership query remains the fallback. The mark is a retained
 claim that authorizes a particular shortcut rather than replacing canonical
 membership. [Checking retained results trades cost against reliance
-risk](./checking-retained-results-trades-cost-against-reliance-risk.md): the
+risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md): the
 validator checks this claim when the head is validated, and later reads reuse
 that result rather than repeating the membership derivation.
 A false trusted copy can hide missing members when it [suppresses the retrieval
 that would expose
-them](./indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md);
+them](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md);
 checking the exact relation on which stopping depends turns such drift into a
 visible failure at the next validation. The mark may be false between checks. This is a conditional control-flow mechanism, not evidence
 that every agent needs these marks or that consumers always stop at an index.
