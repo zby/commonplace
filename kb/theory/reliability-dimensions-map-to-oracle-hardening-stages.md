@@ -5,7 +5,7 @@ traits: [has-external-sources, title-as-claim]
 tags: [llm-reliability, evaluation, learning-theory]
 ---
 
-# Reliability dimensions map to oracle-hardening stages
+# Reliability dimensions identify different verification questions
 
 The [oracle-strength spectrum](./oracle-strength-spectrum.md) describes a gradient from hard oracles (cheap deterministic checks) to no oracle (vibes). The engineering move is to harden oracles — convert no-oracle into some-oracle, then tighten. But *which* oracle are you hardening? Agent reliability separates into four distinct verification questions — repeatability across runs, stability under perturbations, per-instance anticipation of failure, and bounded harm severity — and each targets a different hardening move. This mapping abstracts from the four-dimension taxonomy that [Rabanser et al.](../sources/towards-a-science-of-ai-agent-reliability.ingest.md) adapt from safety-critical engineering, though the separation of verification questions does not depend on one paper's specific metric formulas:
 
