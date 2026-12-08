@@ -37,6 +37,18 @@ The strongest result is a limit on what the predictor’s outputs can tell us, n
 > Since the environment contains aleatoric noise, we observe a stark divergence in performance between the rewards. As shown in Figure 2, both the random baseline and the policy trained with rsur perform significantly worse than those trained with rdl and rsum. We note that the validation log-likelihood steadily decreases over training, despite rsur increasing (Figure E.2).
 > --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371`
 
+> The abductive term captures kernel-mediated coupling between st and the next observation st+1 that is not explained by their common dependence on θ.
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:330-331` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 4.2, Theorem 3
+
+> Among ρ-implementable rewards in F, no finite-horizon estimator identifies BIG (Theorem 1); rsur and rsum exemplify the bias structure, the former acquiring an aleatoric “noisy TV” offset (Theorem 2) and the latter a persistent one-step abductive (Theorem 3).
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:346-348` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 4.2 summary
+
+> We now consider Bayesian Experimental Design (BED) environments, where the transition kernel satisfies p(st |st−1,at−1,θ)=p(st |at−1,θ) — the effect of action at depends on θ but not on the current state. This covers any sequential experiment with trials conditionally independent given θ and the action sequence, such as active learning. Aleatoric biases remain, and rsur’s decomposition is unchanged (Theorem 2). But, any abductive bias of the form seen in Theorem 3 vanishes structurally, simplifying rsum:
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:360-364` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 4.3, BED setting
+
+> Thus rsum is an asymptotically unbiased BIG estimator in BED.
+> --- `kb/sources/.snapshots/can-in-context-learning-support-intrinsic-curiosity.md:368-368` @ `sha256:a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371` — Section 4.3, Corollary 3.1
+
 ## Connections Found
 
 The noisy Gaussian function experiment gives a controlled comparison for [testing a search controller by what it brings to stronger evaluation](../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md). Every policy’s observations went to the same Bayesian predictor for evaluation on held-out function values. As the surprise-seeking policy earned more reward, its validation score fell: it sought noisy locations. This separates the score for choosing a query from the usefulness of its answer for prediction. It does not measure whether the answer changes a KB decision.

@@ -100,6 +100,40 @@ afterwards. Fewer recommendations alone would not show better prioritisation;
 the comparison must also account for missed decisions and the effort of triage.
 This is a proposed comparison, not a commissioned trial or an adopted rule.
 
+## Note on curiosity-driven search (2026-12-08)
+
+[Elmoznino et al.](../../sources/can-in-context-learning-support-intrinsic-curiosity.ingest.md)
+and [Schmidhuber](../../sources/schmidhuber-formal-theory-creativity.ingest.md)
+share the same core notion of curiosity — seeking observations that improve a
+world model rather than observations that merely surprise it — addressing part
+of the ungrounded information-gain versus compression-progress lead left open in
+[curiosity-exploration](./curiosity-exploration/turn-05/integration.md). What
+Elmoznino et al. add is a sharp test of implementing that objective with a
+frozen in-context learner via counterfactual context masking ($r_{\text{sum}}$),
+which contributes two diagnostic bounds and one clear limit for automatic search
+here:
+
+- **Noisy-TV trap and the compressible edge.** Ranking work by raw surprise or
+  openness rewards irreducible uncertainty — in the paper, surprisal reward rose
+  while held-out validation quality fell
+  ([controller evaluation guidance](../../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md)).
+  Paired with Schmidhuber's observer-relative progress, this gives a coarse
+  exploratory triage split for the currently available actor: already settled,
+  currently incompressible (missing evidence, tool or human judgment — defer),
+  and the compressible edge (one bounded step can separate live hypotheses).
+- **Independent-trial boundary on counterfactual evaluation.** Withholding an
+  observation from a frozen predictor isolates reusable rule learning only in
+  conditionally independent trials (Bayesian experimental design); in stateful
+  trajectories it retains a persistent coupling bias between consecutive states.
+- **Why curiosity does not replace economic guidance.** Both papers assume pure
+  exploration with no extrinsic stakes (weighting every bit of information
+  equally), omit a separate validity gate
+  ([validity and learning-value gates](../../theory/choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md)),
+  and — in Elmoznino et al. — train the query policy across many cheap episodes
+  drawn from a fixed environment prior $p(\theta)$. Open-ended KB search lacks a
+  fixed prior and cheap throwaway episodes, and still needs decision-weighted
+  returns and cost accounting.
+
 ## Delivered background
 
 The original investigation mapped the six directions in
