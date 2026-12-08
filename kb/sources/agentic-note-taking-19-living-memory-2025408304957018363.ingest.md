@@ -66,7 +66,7 @@ The captured essay calls the failures documented and gives a count of six, but n
 
 ## Recommended Next Action
 
-Apply the [flat-memory failure protocol](../theory/flat-memory-predicts-specific-cross-contamination-failures-that-are.md#observation-protocol) to comparable KB sessions with and without function-specific search, retention, and promotion rules in the same store.
+Apply the [flat-memory failure comparison](../theory/flat-memory-predicts-specific-cross-contamination-failures-that-are.md#testable-comparison-and-refuter-statistical-mode) to comparable KB sessions with and without function-specific search, retention, and promotion rules in the same store.
 
 ---
 
