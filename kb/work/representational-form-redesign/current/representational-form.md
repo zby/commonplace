@@ -20,7 +20,7 @@ Commonplace uses three labels by convention for common cases:
 
 **The three labels are neither exhaustive nor mutually exclusive.** Describe notations outside them directly—a photograph as an image, or a freehand sketch as a drawing (their stored sample arrays are a separate layer). Medium does not decide form: a schematic drawn under an explicit grammar, such as a gate netlist, is `formal-symbolic`. Labels are assigned at a stated grain and can overlap: restricted English with an explicit grammar passes both the `formal-symbolic` and `natural-language` tests, and is labeled `formal-symbolic` by convention. Split a mixed artifact by operative part when its parts need different review evidence, invalidation or rollback.
 
-**Boundaries are fuzzy, and nothing rests on a boundary label.** The three labels are informal, and there is no strict line between `formal-symbolic` and `distributed-parametric`. Both have syntax; the difference is how much distinguishes one artifact from another by the choice and arrangement of symbols versus the sizes of numbers. Editing a machine instruction and editing a weight are both local changes to a number at a position whose effect depends on the rest of the artifact, and quantized weights, lookup tables and instruction constants sit between the two descriptions. For a boundary case, name the notation directly—for example, "x86 machine code, stripped"—and do not argue over the label. Precision belongs to the [decomposition class](./decomposition-class.md).
+**Boundaries are fuzzy, and nothing rests on a boundary label.** The three labels are informal, and there is no strict line between `formal-symbolic` and `distributed-parametric`. Both have syntax; the difference is how much distinguishes one artifact from another by the choice and arrangement of symbols versus the sizes of numbers. Editing a machine instruction and editing a weight are both local changes to a number at a position whose effect depends on the rest of the artifact, and quantized weights, lookup tables and instruction constants sit between the two descriptions. For a boundary case, name the notation directly—for example, "x86 machine code, stripped"—and do not argue over the label. Precision belongs to the [decomposition class](../../../theory/definitions/decomposition-class.md).
 
 ## What the form tells you
 
@@ -28,11 +28,11 @@ Because form is syntax only, what it directly tells you is how to edit an artifa
 
 It does **not** tell you what the edit will do, or whether its effect can be predicted. Changing a weight in a 4-weight linear model has a directly calculable effect, whereas changing a weight in a large trained network usually does not. Editing a Python statement and patching an instruction in a stripped binary are likewise both syntactically valid `formal-symbolic` edits with very different predictability. An index identifies a weight that can be changed. [Addressable theory](../../../theory/definitions/addressable-theory.md) requires more: the unit must carry an identifiable commitment.
 
-Notation suggests where to look for rules. Source code exposes statements an interpreter executes; prompt clauses offer candidate rules whose combined effects need evidence. Whether those rules settle the question within budget determines the [decomposition class](./decomposition-class.md).
+Notation suggests where to look for rules. Source code exposes statements an interpreter executes; prompt clauses offer candidate rules whose combined effects need evidence. Whether those rules settle the question within budget determines the [decomposition class](../../../theory/definitions/decomposition-class.md).
 
 ## Exclusions
 
-- **Not the [decomposition class](./decomposition-class.md).** The class states what an inspector can establish for a given consumer, question and budget. Python source stays `formal-symbolic` whether an interpreter runs it or a model reads it.
+- **Not the [decomposition class](../../../theory/definitions/decomposition-class.md).** The class states what an inspector can establish for a given consumer, question and budget. Python source stays `formal-symbolic` whether an interpreter runs it or a model reads it.
 - **Not the [governing reference](../../../theory/definitions/governing-reference.md).** What a consumer is held to does not change the notation. A prompt keeps its `natural-language` form even under a pinned, adopted model package whose outputs repeat.
 - **Not [storage substrate](../../../theory/definitions/storage-substrate.md).** Markdown or a database record can be `natural-language`, `formal-symbolic`, or mixed by operative part. A vector store can expose `natural-language` text while it ranks by `distributed-parametric` embeddings.
 - **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact on a consumption path.
@@ -52,7 +52,7 @@ When writing about model input, name the concrete artifact when the category add
 Relevant Notes:
 
 - [operative part](../../../theory/definitions/operative-part.md) — defined-in: the unit for splitting a mixed artifact
-- [decomposition class](./decomposition-class.md) — contrasts: the verdict on what an inspector can establish; notation suggests units, not their predictive warrant
+- [decomposition class](../../../theory/definitions/decomposition-class.md) — contrasts: the verdict on what an inspector can establish; notation suggests units, not their predictive warrant
 - [addressable theory](../../../theory/definitions/addressable-theory.md) — contrasts: an edit location need not identify a theory commitment
 - [codification](../../../theory/definitions/codification.md) — contrasts: rewriting an operation for a mechanical consumer, in the redesign's narrowed sense
 - [storage substrate](../../../theory/definitions/storage-substrate.md) — contrasts: where retained state persists

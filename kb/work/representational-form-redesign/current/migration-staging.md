@@ -1,6 +1,6 @@
 # Staging the move to decomposition class
 
-The operator selected Option E on 2026-12-09 ([considered solutions](../considered-solutions.md)). A prediction comes from rules warranted for the artifact under its consumer. The [decomposition class](./decomposition-class.md) reports whether those rules settle the question exactly, answer within tolerance, or yield neither answer within the inspector's budget.
+The operator selected Option E on 2026-12-09 ([considered solutions](../considered-solutions.md)). A prediction comes from rules warranted for the artifact under its consumer. The [decomposition class](../../../theory/definitions/decomposition-class.md) reports whether those rules settle the question exactly, answer within tolerance, or yield neither answer within the inspector's budget.
 
 *Representational form* is kept. Notation identifies what can be edited directly and suggests units to inspect. To assign a class, identify what the inspector can derive from those units or other warranted rules for the case. An earlier version of this plan retired the term. The operator reversed that the same day.
 

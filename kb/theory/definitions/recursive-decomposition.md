@@ -27,7 +27,7 @@ When a detailed exact decomposition is too costly to work with, there are two wa
 
 A decomposition fixes the parts and how they combine, which is separate from the cost of using it to answer a question. A neural network's primitive operations, weights and wiring describe its computation exactly, yet tracing them for a behavioral question can still exceed any practical budget.
 
-Whether an inspector can afford to use a decomposition depends on both per-step limits—such as [how many rules fit in view at once](../feasibility-is-the-heaviest-forks-net-load.md)—and [total effort](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md) across the parts the question touches. Whether an available decomposition settles a question within a given budget is recorded by the [decomposition class](../../work/representational-form-redesign/current/decomposition-class.md).
+Whether an inspector can afford to use a decomposition depends on both per-step limits—such as [how many rules fit in view at once](../feasibility-is-the-heaviest-forks-net-load.md)—and [total effort](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md) across the parts the question touches. Whether an available decomposition settles a question within a given budget is recorded by the [decomposition class](./decomposition-class.md).
 
 ## Where a decomposition comes from
 
@@ -45,13 +45,13 @@ A [checked proof certificate](../an-inspector-reading-less-than-an-artifact-need
 
 - Calling a list of components a decomposition when it supplies no local rules or account of how the parts combine.
 - Assuming that having an exact decomposition means it answers a particular question, or answers it affordably.
-- Using this term for the verdict on what an inspector can establish within a budget; that belongs to [decomposition class](../../work/representational-form-redesign/current/decomposition-class.md).
+- Using this term for the verdict on what an inspector can establish within a budget; that belongs to [decomposition class](./decomposition-class.md).
 
 ---
 
 Relevant Notes:
 
-- [decomposition class](../../work/representational-form-redesign/current/decomposition-class.md) — extends: sorts a case by which warranted grade of decomposition is available
+- [decomposition class](./decomposition-class.md) — extends: sorts a case by which warranted grade of decomposition is available
 - [sound abstractions withhold answers while idealizations accept bounded errors](../../work/representational-form-redesign/current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why sound abstractions withhold answers while idealizations accept bounded errors
 - [probe decodability does not establish a causal part in weights](../../work/representational-form-redesign/current/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass
 - [domain pricing routes an exception to idealization assessment but does not decide it](../domain-pricing-routes-an-exception-to-idealization-assessment.md) — grounds: the warrant an idealized decomposition needs
