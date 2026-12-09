@@ -8,7 +8,7 @@ doi: "10.1111/j.1551-6708.1987.tb00863.x"
 genre: scientific-paper
 snapshot_sha256: 7ff7e05807a3ef24e8afa73ee4bf3539100910ce58313f20ffea7b8d22818060
 ingested: "2026-12-09"
-occasion: "What does this paper contribute to the representational-form-redesign workshop?"
+occasion: "How can a change in layout make the same inference cheaper?"
 type: types/ingest-report.md
 domains: [diagrammatic reasoning, computational equivalence, perceptual inference]
 ---
@@ -34,7 +34,7 @@ The strongest contribution is a way to challenge an explanation of diagram use: 
 
 ## Connections Found
 
-For the redesign workshop, this paper supplies a comparison method, not another category of [representational form](../theory/definitions/representational-form.md). Both models can use formal expressions; what changes is how the solver finds and recognizes premises. This sharpens the conjecture that [rendering a fact where it is used can help a model apply it](../theory/local-materialization-should-outperform-distant-declarations.md). In the pulley model the weight's location indexes *all* its supports, so a local inspection can establish that none is missing. Putting a declaration next to an instruction does not by itself tell a language model that the declaration applies or that the set of declarations is complete.
+The paper supplies a comparison method, not another category of [representational form](../theory/definitions/representational-form.md). Both models can use formal expressions; what changes is how the solver finds and recognizes premises. This sharpens the conjecture that [rendering a fact where it is used can help a model apply it](../theory/local-materialization-should-outperform-distant-declarations.md). In the pulley model the weight's location indexes *all* its supports, so a local inspection can establish that none is missing. Putting a declaration next to an instruction does not by itself tell a language model that the declaration applies or that the set of declarations is complete.
 
 ## Extractable Value
 
@@ -47,4 +47,4 @@ The 138 element inspections in the pulley example belong to a specified linear s
 
 ## Recommended Next Action
 
-Add a paired case to the representational-form-redesign workshop: compare a distant declaration with the same declaration rendered at its use site, scoring whether the agent can locate the fact separately from whether it applies the fact correctly.
+Compare a distant declaration with the same declaration rendered at its use site, scoring whether the agent can locate the fact separately from whether it applies the fact correctly.

@@ -7,7 +7,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 20830e480493be6c4d424b7ac311d3767c690010f196e584e8d553c01c891b5a
 ingested: "2026-12-09"
-occasion: "What does this paper contribute to the representational-form-redesign workshop?"
+occasion: "What evidence distinguishes an encoded relation from one the model uses?"
 type: types/ingest-report.md
 learning_claims: true
 domains: [causal abstraction, interchange interventions, natural language inference]
@@ -40,7 +40,7 @@ The advance over probing is a prediction that can be wrong even when the probe i
 
 ## Connections Found
 
-For the redesign workshop, this is a worked example of a [checkable causal obligation](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md): name the intermediate value, predict the replacement answer, then test the prediction. Unlike [concept bottleneck models](./concept-bottleneck-models-paper-v3.ingest.md), the classifier has no installed concept slot to correct. The researchers look for a counterpart after training. Success means the answer changed as predicted when a change was due, not that the new answer is better. This puts a useful boundary on [what locating an intervention point establishes](../theory/locating-an-intervention-point-does-not-establish-safe-repair.md): the object-phrase result concerns swaps within the identified subset, not a persistent change to the computation.
+The object-phrase swap is a worked example of a [checkable causal obligation](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md): name the intermediate value, predict the replacement answer, then test the prediction. Unlike [concept bottleneck models](./concept-bottleneck-models-paper-v3.ingest.md), the classifier has no installed concept slot to correct. The researchers look for a counterpart after training. Success means the answer changed as predicted when a change was due, not that the new answer is better. This puts a useful boundary on [what locating an intervention point establishes](../theory/locating-an-intervention-point-does-not-establish-safe-repair.md): the object-phrase result concerns swaps within the identified subset, not a persistent change to the computation.
 
 ## Learning Claims (our opinion)
 
@@ -59,4 +59,4 @@ The labeling algorithm supplied the candidate variables, and the alignment searc
 
 ## Recommended Next Action
 
-Add the object-phrase swap as a worked case in the representational-form-redesign workshop, distinguishing what can be read from a state, what its replacement makes the consumer do, and what remains unknown about lasting repair.
+Use the object-phrase swap to distinguish what can be read from a state, what its replacement makes the consumer do, and what remains unknown about lasting repair.

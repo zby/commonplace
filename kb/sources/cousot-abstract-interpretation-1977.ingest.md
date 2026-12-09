@@ -8,7 +8,7 @@ doi: "10.1145/512950.512973"
 genre: scientific-paper
 snapshot_sha256: 8d77d9b384656fcde0df1ced2193dd14b7e93bcb03d1ec0d6cddc93bb66227f1
 ingested: "2026-12-09"
-occasion: "What does this paper contribute to the representational-form-redesign workshop?"
+occasion: "Which questions can a coarser abstraction still answer exactly?"
 type: types/ingest-report.md
 domains: [abstract interpretation, static semantics, fixpoint approximation, interval analysis]
 ---
@@ -43,7 +43,7 @@ The strongest contribution seems to be a reusable correctness argument across an
 
 ## Connections Found
 
-For the redesign workshop, the paper gives a formal comparison case for [the distinction between generality and precision](../theory/generality-bought-to-avoid-counterexamples-is-paid-for-in.md). An interval can admit impossible values and still answer a bounds question correctly. What earns that loss is a stated guarantee: no reachable value was excluded. Broader wording earns no corresponding guarantee merely by covering more examples. The paper also supplies the starting point for [Amato et al.’s change to the solver schedule](./efficiently-intertwining-widening-narrowing.ingest.md): the 1977 interval example narrows *after* widening, whereas the later solver can narrow before a coarse result propagates further. That is a change in how the representation is used, not in what an interval means.
+The paper gives a formal comparison case for [the distinction between generality and precision](../theory/generality-bought-to-avoid-counterexamples-is-paid-for-in.md). An interval can admit impossible values and still answer a bounds question correctly. What earns that loss is a stated guarantee: no reachable value was excluded. Broader wording earns no corresponding guarantee merely by covering more examples. The paper also supplies the starting point for [Amato et al.’s change to the solver schedule](./efficiently-intertwining-widening-narrowing.ingest.md): the 1977 interval example narrows *after* widening, whereas the later solver can narrow before a coarse result propagates further. That is a change in how the representation is used, not in what an interval means.
 
 ## Extractable Value
 
@@ -56,4 +56,4 @@ The soundness result relates specified interpretations of the same program. It r
 
 ## Recommended Next Action
 
-Add one worked comparison to the representational-form-redesign workshop: take two cases that a proposed form treats alike and show whether the intended decision requires different answers.
+Compare two cases that an abstraction treats alike. Does the intended decision require different answers?
