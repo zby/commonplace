@@ -15,7 +15,7 @@ Define `representational form` as the notation an operative part is written in, 
 - The three forms `formal-symbolic` / `symbolic`, `natural-language` and `distributed-parametric` / `parametric`, stated as the common cases and not as an exhaustive classification. The labels are informal and their boundaries fuzzy (operator, 2026-12-09): no conclusion rests on the label of a boundary case, and precision belongs to the decomposition class.
 - The two jobs form still has: it says what an author edits in each form (every form can be edited; whether an edit is meaningful, in the sense that its effect can be predicted, is a decomposition-class question; "the localized forms" is dropped as a form-level distinction, operator 2026-12-09), and it is the first input to the decomposition class.
 - Mixed artifacts split by operative part.
-- The exclusions against storage substrate, behavioral authority, consumption path (prompt is not a fourth form) and deployment scope.
+- The exclusions against storage substrate, behavioral authority and consumption path (prompt is not a fourth form). The deployment-scope exclusion went with "the localized forms", which it qualified.
 
 ## Must exclude
 

@@ -12,11 +12,14 @@ Give agents and maintainers a short, self-standing definition of **recursive dec
 ## Must keep
 
 - Recursive decomposition as an analysis toward a question: parts, a local rule for each, composition, and recursion down to atoms.
-- Atom as a part whose whole rule fits the budget for the question.
+- Atom as a part whose whole rule fits the budget.
 - The budget's costs, binding per step and in total.
-- The two grades, exact and idealized, with the idealization assessment an idealized decomposition must pass.
-- Sound coarsening: an exact decomposition can be silent and is never wrong.
+- The budget is part of the definition (operator, 2026-12-09): a decomposition is for a question and a budget, and a split that does not fit is not a decomposition for that budget. Otherwise the weights of a model would count as its exact decomposition. Warrant gives the grade: exact, idealized or candidate. The definition must make this departure from the ordinary sense of "decomposition" evident at the top (operator, 2026-12-09).
+- The idealization assessment an idealized decomposition must pass.
+- Sound coarsening: an exact decomposition can be silent and does not give a false answer, relative to what its proof trusts.
 - One evidence threshold for recovered, constructed or claimed decompositions.
+
+- The definition operates on models (operator, 2026-12-09): an exact answer is deduced within a model of the system, and whether the physical system matches the model is left aside. The definition does not rest on any epistemological stance.
 
 ## Must exclude
 
