@@ -17,6 +17,7 @@ Under [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-t
 - [Considered solutions](./considered-solutions.md) — compares the status quo against four redesign options and records why the selected option lets the governing reference and opacity carry the predictions, with form naming the decomposition a notation supplies.
 - [Candidate definition](./candidate-definition.md) — self-standing draft of the replacement model, with all pre-migration design choices locked in on 2026-12-09: the governing reference as a separate question with three values, opacity relative to question, budget and tolerance, recursive decomposition with exact and idealized warrants, and the three forms as supplied decompositions. It includes the idealization of part-by-part reading, why semantic leakage threatens it, and how the definition divides content with `english-can-approximate-a-model-defined-prompt-language.md`. It adds one technical term, *recursive decomposition*.
 - [Consequences and migration map](./consequences.md) — inventory of affected ADRs, definitions, hubs and downstream notes for the revised candidate.
+- [Test cases from three sources](./source-test-cases.md) — tests the candidate against interval analysis (Cousot and Cousot) and a hidden-state swap (Geiger et al.), lists five proposed wording changes that are not yet applied, and keeps one minor note from Larkin and Simon.
 
 ## Evaluation boundary and constraints
 
