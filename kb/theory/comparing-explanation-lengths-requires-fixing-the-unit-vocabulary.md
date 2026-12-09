@@ -25,6 +25,8 @@ Grünwald cautions that an ad hoc hypothesis code is easily skewed because the l
 
 Elmoznino and colleagues mark the analogous split for symbolic representations, distinguishing an "intrinsic language of the representation, in the sense that this language enables optimal compression" ([Elmoznino et al., 2024](../sources/complexity-based-theory-of-compositionality.ingest.md), verbatim) from an "externally defined" ([Elmoznino et al., 2024](../sources/complexity-based-theory-of-compositionality.ingest.md), verbatim) symbolic vocabulary: accounting for observations given supplied units differs from choosing the vocabulary itself, where an apparently short rule can hide its cost inside an expensive dictionary.
 
+In practice, this separates prepaid vocabularies from newly constructed ones. A reader who already knows a notation's syntax gets its unit boundaries without discovery work, while conventional meanings and execution behavior are separate holdings. By contrast, constructing a new feature dictionary over weights must be paid for in full up front, though once validated for an input domain that obtaining cost can be reused across questions on that domain.
+
 ## Limits of the proxy
 
 - **Relative to the chosen vocabulary.** Even when held fixed, an ad hoc unit vocabulary remains an arbitrary choice; a ranking that holds under one unit vocabulary can flip under another.
