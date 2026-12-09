@@ -7,7 +7,7 @@ tags: [computational-model, prompt-semantics, artifact-analysis, learning-theory
 
 # English can approximate a model-defined prompt language
 
-A prompt can expose meaningful parts while its precise execution semantics remains expensive to inspect. Consider a system that adopts a fixed LLM package as the reference for an operation, including inference, decoding and the relevant execution conditions. As the [semantic-reference account](./symbolic-form-holds-consumers-to-a-semantic-reference.md) explains, the package defines what the prompt permits under that path. The resulting semantics can be formal and precise, including specified variation, while its computational description is very complex.
+A prompt can expose meaningful parts while its precise execution semantics remains expensive to inspect. Consider a system that adopts a fixed LLM package as the reference for an operation, including inference, decoding and the relevant execution conditions. As the [semantic-reference account](./a-governing-reference-fixes-conformance-not-notation.md) explains, the package defines what the prompt permits under that path. The resulting semantics can be formal and precise, including specified variation, while its computational description is very complex.
 
 Here ordinary English supplies a candidate coarse description of what the adopted package does. Its role is predictive: how faithfully does the description capture execution for the question at hand? This reverses the comparison used when English governs execution: there we assess the machine against the instruction; here we assess the English description against the machine-defined behavior.
 
@@ -45,6 +45,6 @@ English is a candidate approximation for the named package and questions, not a 
 
 Relevant Notes:
 
-- [A governing reference fixes conformance, not notation](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes model-defined semantics without establishing their adequacy to English requirements
+- [A governing reference fixes conformance, not notation](./a-governing-reference-fixes-conformance-not-notation.md) — grounds: adoption fixes model-defined semantics without establishing their adequacy to English requirements
 - [Clear instructions can compose into an unsettled contract](./clear-instructions-can-compose-into-an-unsettled-contract.md) — contrasts: English as a governing requirement can itself leave instruction interactions unsettled
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — mechanism: proposes when block-and-interface structure could support local reasoning through an abstraction

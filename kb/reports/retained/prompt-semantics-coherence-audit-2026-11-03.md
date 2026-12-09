@@ -103,7 +103,7 @@ These are concrete follow-up targets, with different repair needs:
 
 ## What remains useful
 
-[Implementations do not establish shared semantics](../../theory/implementations-do-not-establish-shared-semantics.md) and [symbolic form holds consumers to a semantic reference](../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md) supply the distinction this audit uses. The latter already says the classification is architectural rather than a theory of language.
+[Implementations do not establish shared semantics](../../theory/implementations-do-not-establish-shared-semantics.md) and [symbolic form holds consumers to a semantic reference](../../theory/a-governing-reference-fixes-conformance-not-notation.md) supply the distinction this audit uses. The latter already says the classification is architectural rather than a theory of language.
 
 [Traditional software can bracket executor conformance](../../theory/traditional-software-can-bracket-executor-conformance-llm-systems.md) explicitly scopes itself to ordinary prompt interpretation and separates the adopted-reference case. It can remain as a scoped account; it should not stand in for the whole programming comparison. [Natural-language meaning](../../theory/natural-language-meaning-is-coordination-among-learned-approximations.md) can remain a hypothesis about language rather than a prerequisite for the architecture.
 

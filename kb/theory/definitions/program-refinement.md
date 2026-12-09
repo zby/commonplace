@@ -42,7 +42,7 @@ For English requirements, the permitted-set model is a simplification. Satisfact
 
 - **Iterative improvement.** Prompt refinement, note refinement and in-place refinement in this KB mean editing toward a better artifact. They may narrow or widen a permitted set. The bare word keeps that ordinary sense.
 - **Theory refinement.** The EITHER and FORTE line that [addressable theory](./addressable-theory.md) cites repairs a rule set against cases. It is revision, not a narrowing within a permitted set.
-- **Adequacy.** A refinement of a wrong specification is a wrong program. Refinement preserves what the specification requires and says nothing about whether the requirement was the right one, the separation the [semantic-reference account](../symbolic-form-holds-consumers-to-a-semantic-reference.md) keeps.
+- **Adequacy.** A refinement of a wrong specification is a wrong program. Refinement preserves what the specification requires and says nothing about whether the requirement was the right one, the separation the [semantic-reference account](../a-governing-reference-fixes-conformance-not-notation.md) keeps.
 - **Projection.** Earlier notes called the executor's collapse of a permitted set to one behavior a projection. The word is ordinary language here, fitting a silent and unrecorded choice, and carries no technical properties. The [collision ledger](../../reference/vocabulary-collision-ledger.md) records the decision.
 
 ## Misuse Cases
@@ -64,7 +64,7 @@ Relevant Notes:
 - [Out-of-spec output is a failure of the interpreter, not the spec](../out-of-spec-output-is-a-failure-of-the-interpreter-not-the-spec.md) — contrasts: an output outside the permitted set is a violation
 - [Progressive constraining commits only after patterns stabilize](../progressive-constraining-commits-only-after-patterns-stabilize.md) — extends: when a candidate becomes a checked refinement step
 - [Clear instructions can compose into an unsettled contract](../clear-instructions-can-compose-into-an-unsettled-contract.md) — extends: unsettled composition can leave no agreed combined permitted set against which to judge refinement
-- [A governing reference fixes conformance, not notation](../symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: conformance to a reference is separate from adequacy to the requirement
+- [A governing reference fixes conformance, not notation](../a-governing-reference-fixes-conformance-not-notation.md) — grounds: conformance to a reference is separate from adequacy to the requirement
 - [Morgan, The specification statement](../../sources/morgan-the-specification-statement.ingest.md) — evidenced-by: bounds the behavior-set reading through termination guarantees, miracles and constructor-specific monotonicity
 - [Dijkstra, Guarded commands](../../sources/ewd472-guarded-commands.ingest.md) — evidenced-by: specified nondeterministic choice with weakest-precondition guarantees of proper termination and acceptable final states
 - [WG14 N1570 behavior definitions](../../sources/wg14-n1570-behavior-definitions.ingest.md) — evidenced-by: unspecified, implementation-defined and undefined behavior as grades of an open choice

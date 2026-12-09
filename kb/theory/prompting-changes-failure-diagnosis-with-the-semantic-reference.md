@@ -32,7 +32,7 @@ If the account captures the interactions relevant to a question, it supports loc
 
 A caller can instead treat the English instructions as the governing specification and ask the LLM to carry them out. Execution can then violate the instruction even when it follows the model package exactly. It can also select an unwanted outcome that the instruction permits. Under an applicable interpretation, the instruction permits a set of behaviors and the executor produces one. That output is a candidate [program refinement](./definitions/program-refinement.md) of the instruction, not evidence that it conforms. The permitted-set model is a simplification: English membership judgments can be graded, disputed or unresolved. Inside/outside diagnoses apply only where the relevant interpretation makes membership sufficiently definite.
 
-Specified latitude and an unsettled permission boundary are different. “Return either JSON or CSV” can settle that both formats are allowed without selecting one. “Return a suitable machine-readable format” can leave readers disagreeing about whether a Markdown table qualifies. The disagreement is about what is permitted, not merely which permitted result will occur. Likewise, a formal reference can explicitly exclude a guarantee for a designated case without leaving that exclusion ambiguous; the [semantic-reference account](./symbolic-form-holds-consumers-to-a-semantic-reference.md#what-the-reference-leaves-open) distinguishes these cases.
+Specified latitude and an unsettled permission boundary are different. “Return either JSON or CSV” can settle that both formats are allowed without selecting one. “Return a suitable machine-readable format” can leave readers disagreeing about whether a Markdown table qualifies. The disagreement is about what is permitted, not merely which permitted result will occur. Likewise, a formal reference can explicitly exclude a guarantee for a designated case without leaving that exclusion ambiguous; the [semantic-reference account](./a-governing-reference-fixes-conformance-not-notation.md#what-the-reference-leaves-open) distinguishes these cases.
 
 Three limits on English membership judgments should not be conflated:
 
@@ -98,7 +98,7 @@ The examples are conceptual cases. The reliability of an English-based abstracti
 
 Relevant Notes:
 
-- [A governing reference fixes conformance, not notation](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes the governing semantics separately from adequacy and inspection cost
+- [A governing reference fixes conformance, not notation](./a-governing-reference-fixes-conformance-not-notation.md) — grounds: adoption fixes the governing semantics separately from adequacy and inspection cost
 - [English can approximate a model-defined prompt language](./english-can-approximate-a-model-defined-prompt-language.md) — mechanism: a coarse behavioral account supports local reasoning where its predictions hold
 - [Clear instructions can compose into an unsettled contract](./clear-instructions-can-compose-into-an-unsettled-contract.md) — grounds: the English account must assess the whole applicable instruction set
 - [Traditional software can bracket executor conformance; LLM systems cannot assume it](./traditional-software-can-bracket-executor-conformance-llm-systems.md) — extends: develops the conformance question under ordinary instruction interpretation

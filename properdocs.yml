@@ -1068,6 +1068,7 @@ plugins:
         'theory/reversibility-can-favour-a-change-by-limiting-future-loss.md': 'theory/reversibility-can-favor-a-change-by-limiting-future-loss.md'
         'theory/rlm-has-the-model-write-ephemeral-orchestrators-over-sub-agents.md': 'theory/rlm-can-run-model-written-orchestrators-without-keeping-them-for-reuse.md'
         'theory/selection-based-learning-requires-five-base-llm-competences.md': 'theory/base-llm-competences-for-autonomous-selection-based-learning.md'
+        'theory/symbolic-form-holds-consumers-to-a-semantic-reference.md': 'theory/a-governing-reference-fixes-conformance-not-notation.md'
         'theory/system-use-provides-evidence-of-theory-fit-not-independent-warrant.md': 'theory/system-use-provides-evidence-of-theory-fit-not-an-independent-test.md'
         'theory/text-testing-framework.md': 'theory/automated-tests-for-text.md'
         'theory/two-context-boundaries-govern-collection-operations.md': 'theory/areas-exist-because-useful-operations-require-reading-notes-together.md'

@@ -49,7 +49,7 @@ Do not apply these piecemeal: land the ADR and Tier 1–3 library edits together
 
 ## Tier 2: Artifact-analysis and opacity hub notes in `kb/theory/` (7 files)
 
-1. **[symbolic-form-holds-consumers-to-a-semantic-reference.md](../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md)** *(largest rewrite + probable `commonplace-relocate-note` retitle, e.g. `Holding consumers to a governing reference fixes conformance, not form`)*:
+1. **[symbolic-form-holds-consumers-to-a-semantic-reference.md](../../theory/a-governing-reference-fixes-conformance-not-notation.md)** *(largest rewrite + probable `commonplace-relocate-note` retitle, e.g. `Holding consumers to a governing reference fixes conformance, not form`)*:
    - Preserve the Tarski / Turing's-clerk derivability criterion, the C11 `N1570` four-way open-case taxonomy (permitted variation, external selection, excluded guarantee, reference defect), and the GCC-vs.-C argument (formalizing a consumer ≠ establishing shared language semantics).
    - Reframe the boundary around whether the consumer is reference-governed (by a specification or by an adopted implementation) rather than around `formal-symbolic` notation membership, so adopting a frozen model changes a `natural-language` prompt's governing reference rather than reclassifying its notation as `formal-symbolic`.
    - Update the 22-row boundary table (lines 124–148) to separate `Form (notation)` from `Governing reference` and available decomposition (exact, idealized, or none).

@@ -35,7 +35,7 @@ The diagnosis therefore depends on the whole applicable contract. A Markdown wra
 
 The uncertainty is about how requirements combine. **Scope** determines the cases a rule governs. **Precedence** determines which rule controls when requirements conflict. **Exception handling** determines how a special case changes the ordinary obligations. Uncertainty in any of these can leave the boundary between permitted behavior and violation unsettled.
 
-This differs from a reference explicitly withholding a guarantee in a designated case. The [semantic-reference account](./symbolic-form-holds-consumers-to-a-semantic-reference.md) separates permitted variation, excluded guarantees and defects in the reference. If a rule precisely identifies a case where no guarantee applies, the absence of the guarantee is itself specified. In the example here, whether the format guarantee applies to an exception is the unresolved question. Actual formal specifications can also leave such relationships ambiguous; the comparison concerns what the governing rules settle.
+This differs from a reference explicitly withholding a guarantee in a designated case. The [semantic-reference account](./a-governing-reference-fixes-conformance-not-notation.md) separates permitted variation, excluded guarantees and defects in the reference. If a rule precisely identifies a case where no guarantee applies, the absence of the guarantee is itself specified. In the example here, whether the format guarantee applies to an exception is the unresolved question. Actual formal specifications can also leave such relationships ambiguous; the comparison concerns what the governing rules settle.
 
 One way to settle the example is to state that successful results are JSON and failures use a separate exception channel. Another is to require every response, including an error record, to be JSON and to prohibit a separate exception channel. These are different contracts. Choosing between them requires the caller's needs and the runtime's capabilities; polishing either original sentence does not supply that choice automatically.
 
@@ -64,6 +64,6 @@ Whether missing or unreliable composition rules explain most prompting failures 
 Relevant Notes:
 
 - [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — contrasts: architectural influence boundaries differ from rules settling the combined instruction contract
-- [A governing reference fixes conformance, not notation](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: distinguishes a declared absence of guarantees from a reference that does not settle a case
+- [A governing reference fixes conformance, not notation](./a-governing-reference-fixes-conformance-not-notation.md) — grounds: distinguishes a declared absence of guarantees from a reference that does not settle a case
 - [English can approximate a model-defined prompt language](./english-can-approximate-a-model-defined-prompt-language.md) — contrasts: English used to predict model behavior has a fidelity question separate from what the instructions require
 - [Silent disambiguation is the semantic analogue of tool fallback](./silent-disambiguation-is-the-semantic-analogue-of-tool-fallback.md) — extends: successful execution can hide a composition choice that the instructions left unsettled

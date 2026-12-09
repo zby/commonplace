@@ -15,7 +15,7 @@ type: types/tag-readme.md
 - [Memory design adds operational axes](../theory/memory-design-adds-operational-axes-to-artifact-analysis.md) — write and read policies supplement artifact classification
 - [Symbolic specification does not guarantee affordable inspection](../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) — question-relative opacity across scale, missing intermediate parts, and obfuscation; [a proposed condition](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) behind its sources
 - [Implementations do not establish shared semantics](../theory/implementations-do-not-establish-shared-semantics.md) — modeling a consumer does not establish conformance
-- [A governing reference fixes conformance, not notation](../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md) — adoption fixes permitted behavior, not adequacy
+- [A governing reference fixes conformance, not notation](../theory/a-governing-reference-fixes-conformance-not-notation.md) — adoption fixes permitted behavior, not adequacy
 
 - [English can approximate a model-defined prompt language](../theory/english-can-approximate-a-model-defined-prompt-language.md) — clause meanings support inspection without parameter blocks
 

@@ -83,7 +83,7 @@ When opacity blocks white-box inspection — and no checked proxy or sublinear r
 Relevant Notes:
 
 - [Representational form](./definitions/representational-form.md) — defined-in: notation identifies units to inspect, not the cost of deriving their consequences
-- [A governing reference fixes conformance, not notation](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes conformance to a reference without supplying an affordable reading route
+- [A governing reference fixes conformance, not notation](./a-governing-reference-fixes-conformance-not-notation.md) — grounds: adoption fixes conformance to a reference without supplying an affordable reading route
 - [Axes of artifact analysis](./axes-of-artifact-analysis.md) — grounds: representational form and consumption path fix what an inspector examines
 - [Inspectable artifact, not supervision, defeats the blackbox problem](./inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) — contrasts: readable code offers an inspection opportunity through intermediate rules, not a guarantee for every question and budget
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — mechanism: develops the block-and-interface conjecture and classifies remedies across scale, missing aligned parts, and obfuscation
