@@ -98,80 +98,77 @@ Without it, Option D has only two verdicts for a prompt under an adopted model: 
 
 ---
 
-## Option E (proposed by the operator, 2026-12-09): classify by the supplied decomposition; keep the notation labels as a convenience
+## Option E (proposed by the operator, 2026-12-09): classify by the available decomposition; drop opacity as a separate question
 
-Option E was raised after Option D was drafted. It is not yet the candidate. `representational-form.md` still states Option D.
+Option E was raised after Option D was drafted and was revised in conversation the same day. It is not yet the candidate. `representational-form.md` still states Option D.
 
 ### The problem it answers
 
 Option D classifies a stripped binary as `formal-symbolic` and a checkpoint as `distributed-parametric`. Its stated criterion does not separate them. `formal-symbolic` supplies "exact compositional meaning for each unit, at the level of the notation", and `distributed-parametric` supplies "nothing above arithmetic". A weight under its runtime also has an exact rule for each unit, a multiply and an add. A stripped binary also supplies nothing above its elementary level. Option D separates the two only by provenance (the binary was compiled from source) and by an unstated difference in the kind of unit.
 
+Option D also answers three questions about one artifact: its form, its governing reference, and its opacity. Form predicts little after the redesign, and opacity carries most of the predictions.
+
 ### The classification
 
-Option E classifies an artifact under a consumer by the decomposition it supplies before any inspection work. Two questions decide the class:
+Option E asks one question in place of form and opacity. For an artifact under a consumer, a question Q and a budget B: which decomposition is available that answers Q within B?
 
-1. Does the artifact supply units above the elementary level the consumer executes?
-2. If it does, does a mechanism built to apply the units' rules consume them, or does a reader, human or model, interpret them?
-
-| Supplied decomposition | Answer to the two questions | Examples |
+| Available decomposition | Meaning | Examples, for a class-wide behavioral question at a modest budget |
 |---|---|---|
-| **Exact** | Higher-level units, applied by a mechanism | Source code under its interpreter or compiler; a schema under its validator |
-| **Idealized** | Higher-level units, interpreted by a reader | A prompt under a model, adopted or not; code or YAML read by a model; exact English steps followed by a real clerk |
-| **None** | Elementary rules only | A checkpoint; a stripped binary; a flattened netlist |
+| **Exact** | A decomposition answers Q, and its rules are the ones the consumer applies | A Python validator under its interpreter; a schema under its validator; a 4-weight model |
+| **Idealized** | A decomposition answers Q, and its rules are a first-order model of what the consumer does, with exceptions conceded and bounded | A prompt under a model, adopted or not; code or YAML read by a model; steps followed by a real clerk |
+| **None** | No decomposition answers Q within B. The system is probed | A checkpoint; a stripped binary; a 5M-line coupled codebase |
 
-The first question is needed because warrant alone gives no third class. Every artifact under a mechanical consumer has exact elementary rules, so by warrant alone a checkpoint would be exact.
+*Available* has the meaning it already has in Option D's definition of opacity. It covers the artifact's own structure, a recovered or constructed decomposition, and a checked proxy, and it depends on the budget.
 
-The class is separate from opacity, as form is in Option D. A 5M-line codebase supplies an exact decomposition and is opaque for a global question because of scale. A 4-weight model supplies none and is not opaque, because it is an atom.
+The decomposition is **exact** when the consumer is a mechanism built to apply its rules, such as an interpreter or a validator. It is **idealized** when the consumer works from what the units mean and departs from the rules from time to time, as a human or a model does. The rules then describe the consumer to first order.
 
-The working name is **supplied decomposition**, with the values exact, idealized and none. It reuses *recursive decomposition* and its two warrants, and adds no other term.
+### What happens to Option D's terms
 
-### The notation labels
-
-`formal-symbolic`, `natural-language` and `distributed-parametric` stay as labels for the notation. They are a convenience and predict nothing by themselves. In the common case they map onto the classes:
-
-| Notation label | Usual class | Cases where the two differ |
-|---|---|---|
-| `formal-symbolic` | Exact | A stripped binary is none. Code read by a model is idealized |
-| `natural-language` | Idealized | No case found (see the clerk below) |
-| `distributed-parametric` | None | No case found |
-
-Where the two differ, the class is the more precise statement.
+- **Opacity is no longer a separate question.** *Opaque for Q and B* is the third class: no available decomposition. The word can stay as the name for that class, so notes that use it remain valid.
+- **Exact and idealized become the class names.** In Option D these were the two warrants of a decomposition. With *available* as the criterion, the class and the warrant are the same thing, so one pair of words serves both. The operator considered *strict* and *fuzzy* and returned to exact and idealized on 2026-12-09: they no longer clash with anything, and *idealized* says more, because it points to the four commitments by which such a decomposition is assessed.
+- **The notation labels stay.** `formal-symbolic`, `natural-language` and `distributed-parametric` describe what the artifact is written in. This is the one fact that does not depend on the question, the budget or the consumer. The labels are a convenience and predict nothing by themselves. They say which decomposition is usually available: exact, idealized, none.
+- **The governing reference is unchanged.**
+- **Recursive decomposition, atom, the budget's costs and coarsening are unchanged.** A proved sound abstraction is an exact decomposition that can be silent on Q.
 
 ### Test cases
+
+Each verdict is for a class-wide behavioral question at a modest budget, unless stated.
 
 | Case | Option D | Option E |
 |---|---|---|
 | Python validator | `formal-symbolic`; exact decomposition | Exact |
-| 5M-line coupled codebase | `formal-symbolic`; opaque by scale | Exact; opaque by scale |
-| Stripped binary, obfuscated circuit | `formal-symbolic`; opaque, separated from weights only by provenance | None; same class as weights |
-| Prompt under an adopted model package | `natural-language`; idealized | Idealized, before and after adoption |
-| Trained weights | `distributed-parametric`; none supplied | None |
+| 5M-line coupled codebase | `formal-symbolic`; opaque by scale | None for a global question. Exact for a question about one module |
+| Stripped binary, obfuscated circuit | `formal-symbolic`; opaque, separated from weights only by provenance | None. Exact or idealized for questions a recovery answers at a higher budget |
+| Prompt under an adopted model package | `natural-language`; idealized | Idealized, before and after adoption. None for a question that tolerates no exceptions |
+| Trained weights | `distributed-parametric`; opaque | None. Idealized only for a narrow behavior where interpretability work has built and tested a decomposition |
 | Python or YAML read by a model | `formal-symbolic` that "drops to idealized" | Idealized |
 | Exact English steps followed by a clerk | `natural-language` under a specification, with an exact decomposition | Two cases. A real clerk: idealized. The rules as a program for an ideal executor: exact, and the rules are then a formal notation |
-| 4-weight model | `distributed-parametric`; not opaque | None; not opaque, because it is an atom |
+| 4-weight model | `distributed-parametric`; not opaque | Exact, because it is an atom |
 
 ### What it gains
 
-- A stripped binary and a checkpoint share a class, and the criterion says why.
+- One classification carries the predictions. It tells an evaluator what to do: answer from the decomposition, probe the parts to bound the exceptions and then compose, or probe the whole.
+- A stripped binary, a checkpoint and a large coupled codebase share a class at a low budget. This was the operator's first observation in this workshop, and Option E states it directly.
 - Adopting a model package still changes nothing. The prompt is idealized before and after.
-- Moves that the notation labels could not name become moves between classes. Codification moves an operation from idealized to exact. Training moves content into none. Stripping, compiling without symbols, and obfuscating move an artifact from exact to none. Decompiling moves it back, to exact where the recovery is checked and to idealized where it is a heuristic lift.
-- Option D's exceptions become plain cases. `formal-symbolic` that "drops to idealized" under a model is idealized. The clerk case splits in two (operator, 2026-12-09). A real clerk departs from the rules from time to time, so the rules predict the clerk's behavior with exceptions, and the class is idealized. The rules taken with an ideal executor are a Turing machine. That is the exact class, and the rules are then functioning as a formal notation whatever words they use.
-- Being held to the rules does not make a consumer exact. It decides who is at fault when the consumer departs. Whether departures occur depends on the consumer: a mechanism built to apply the rules, or a reader.
+- Moves become moves between classes. Codification moves an operation from idealized to exact. Stripping or obfuscating moves an artifact from exact to none. Decompiling, or building an interpretability dictionary, moves it from none to exact or idealized for the questions the result answers.
+- The clerk case splits in two (operator, 2026-12-09). A real clerk departs from the rules from time to time, so the class is idealized. The rules taken with an ideal executor are a Turing machine. That is the exact class, and the rules are then functioning as a formal notation whatever words they use.
+- Being held to the rules does not make a decomposition exact. It decides who is at fault when the consumer departs. Whether departures occur depends on the consumer.
 
 ### What it costs
 
-- **It classifies an artifact under a consumer, not an artifact.** One Python file is exact under an interpreter and idealized when a model reads it. The operator accepted this on 2026-12-09: a model reading code has the kind of decomposition a human reader has. The language semantics tells either reader what the code should do, and nothing holds the reader to it. A reading consumer also has an inspector's difficulties. It works out what the code does by decomposing it, so the costs that make code opaque to an inspector (scale, coupling, long composition) are where its behavior departs from the semantics. The exceptions of this idealization therefore grow with the same costs. ADR 124 was also relative to the consumer, and that produced the two anomalies this workshop started from. Option E avoids both: adoption does not move a prompt, and a tensor runtime does not move weights out of none.
-- **The first question is graded.** A binary with partial symbols supplies some higher-level units. "The elementary level the consumer executes" also needs a statement for each consumer.
-- **Shipped aids are undecided.** Debug symbols, or a validated dictionary shipped with a checkpoint, might count as supplied.
-- **It reopens locked decisions 1, 2 and 4** in the workshop README: the three forms as the classification, representational form as Field 2 of the four-field record, and the treatment of clerk-followed English.
-- **Migration grows.** Citers that use the notation labels stay valid because the labels are kept. Every place that draws a prediction from a label must change to the class, and Field 2 would record a value for each consumer.
+- **A class statement needs a question and a budget.** "A prompt is idealized" is shorthand for "for most behavioral questions at a modest budget". The boundary table in Option D already states its verdicts this way.
+- **It depends on the consumer.** One Python file is exact under an interpreter and idealized when a model reads it. The operator accepted this on 2026-12-09: a model reading code has the kind of decomposition a human reader has. A reading consumer also has an inspector's difficulties. It works out what the code does by decomposing it, so the costs that defeat an inspector (scale, coupling, long composition) are where its behavior departs from the semantics.
+- **It is close to Option C, and must answer Option C's weakness.** Option C replaced form with operational verdicts and was rejected because a 5M-line codebase and a checkpoint landed in one cell, although the codebase still exposes functions an author can point at and edit. Option E answers this in two ways. The class is per question, so the codebase is exact for a local question and the checkpoint is not. The notation label and [addressability](../../theory/definitions/addressable-theory.md) still record that the codebase has units to edit.
+- **The class changes when a tool appears.** A published decompiler or dictionary makes a decomposition available. The class is a fact about what an inspector can do now, not about the artifact alone.
+- **It reopens locked decisions 1, 2 and 4** in the workshop README, and the constraint that opacity stays a separately defined term. Field 2 of the four-field record would need a decision: the notation label, the class for a stated question, or both.
+- **Migration grows.** Citers that use the notation labels or the word opaque stay valid. Every place that draws a prediction from a notation label, must change.
 
 ### Note: exact assumes a working mechanism
 
-The exact class assumes an interpreter or processor with no bugs and no hardware faults. Strictly, that is also an idealization. People make it automatically, and the definition makes it too: it treats exact and idealized as two classes and does not qualify "exact" each time. A definition that carried the qualification everywhere would be very hard to state precisely (operator, 2026-12-09). The assumption matters only for unusually strict uses, such as security work that must price induced memory faults.
+The exact class assumes an interpreter or processor with no bugs and no hardware faults. Taken literally, that is also an idealization. People make it automatically, and the definition makes it too: it treats exact and idealized as two classes and does not qualify "exact" each time. A definition that carried the qualification everywhere would be very hard to state precisely (operator, 2026-12-09). The assumption matters only for unusually strict uses, such as security work that must price induced memory faults.
 
 ### Open before adoption
 
-- The name. *Supplied decomposition* is a working name.
+- The name of the classification. *Available decomposition* is the working name.
 - Whether the four-field record keeps the notation label, the class, or both.
-- A rule for graded cases and for shipped aids.
+- Whether *opaque* stays as the name of the third class or is replaced by *none*.
