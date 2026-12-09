@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [Redesigning representational form](./representational-form-redesign/README.md) — posed 2026-12-09: replace the path-relative form definition. The governing reference becomes a separate question that no longer determines form; opacity is defined by recursive decomposition, with exact and idealized warrants; and form names the decomposition a notation supplies. Candidate definition, considered options and migration map are drafted; the migration and its ADR are not started.
+
 - [Closing the learning-loop gaps](./closing-learning-loop-gaps/README.md) — posed 2026-11-28: empirical probes and lightweight instrumentation targeting the unsettled gaps in `what-gaps-remain-in-our-learning-loop.md` beyond weak-oracle amplification (single-call `TPR − FPR` and 3-arm inquiry, routing-check criterion revision, orthogonal/metamorphic checks, active-slice withholding sweeps, and decision-attribution logging).
 
 - [Which old notes still earn their place?](./old-note-review/README.md) — posed 2026-11-27: trace the oldest notes, check their present use and placement, and distinguish material worth moving from material worth retiring.
