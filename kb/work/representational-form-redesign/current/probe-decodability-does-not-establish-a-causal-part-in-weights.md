@@ -7,7 +7,9 @@ tags: [learning-theory, artifact-analysis, evaluation]
 
 # Probe decodability does not establish a causal part in weights
 
-The `distributed-parametric` weights of a large trained model come with no task-level units in their notation ([representational form](./representational-form.md)). For a class-wide behavioral question, a checkpoint's operations and wiring may be too costly to trace. Its [decomposition class](./decomposition-class.md) is opaque if no other warranted rules answer the question within budget. Interfaces that the architecture specifies are the exception (see Scope). Any higher-level decomposition — whether a causal-abstraction alignment, a sparse-autoencoder dictionary, or a circuit account — must be constructed and validated against the network. Interpretability discussions routinely run four distinct claims together under "finding a representation": observational decodability, single-part interventional replacement, multi-part composition, and safe lasting parameter repair. Each of the first three requires stronger evidence than the one before it. The fourth is a separate question: showing that one edit preserves a stated invariant does not establish a multi-part account of forward behavior, and such an account does not show that an edit is safe.
+The `distributed-parametric` weights of a large trained model come with no task-level units in their notation ([representational form](./representational-form.md)). For a class-wide behavioral question, tracing the network's primitive operations and wiring is usually too costly, leaving its [decomposition class](./decomposition-class.md) opaque unless a higher-level decomposition—such as a causal-abstraction alignment, sparse-autoencoder dictionary, or circuit account—is constructed and validated against the network.
+
+Interpretability discussions routinely run four distinct claims together under "finding a representation": observational decodability, single-part interventional replacement, multi-part composition, and safe lasting parameter repair. Each of the first three requires stronger evidence than the one before it. The fourth is a separate question: showing that one edit preserves a stated invariant does not establish a multi-part account of forward behavior, and a forward-behavior account does not show that a permanent weight edit is safe.
 
 ## Four distinct claims about an internal state
 
@@ -24,11 +26,11 @@ For Rungs 1 and 2, the paper's contrast is direct: "Probes tell us that informat
 
 ## Why probing fails the part-rule test
 
-A [recursive decomposition](./recursive-decomposition.md) assigns a part a local rule so an inspector can compose that rule with downstream rules to predict system behavior ([causal layer and claim modality jointly determine which tests bear](../../../theory/causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md)). Observational decodability sits at the wrong causal layer: residual streams and lower transformer layers preserve upstream token information that a probe can decode with near-perfect accuracy and high selectivity even at positions the network never consults when computing its decision.
+A [recursive decomposition](./recursive-decomposition.md) describes what each part does and how the parts combine, so an inspector can derive system behavior from them ([causal layer and claim modality jointly determine which tests bear](../../../theory/causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md)). Observational decodability sits at the wrong causal layer: residual streams and lower transformer layers preserve upstream token information that a probe can decode with near-perfect accuracy and high selectivity even at positions the network never consults when computing its decision.
 
 Interventional replacement supplies the missing counterfactual test:
 
-1. Name the candidate part and its proposed symbolic rule before running the swap.
+1. Name the proposed part and its rule before running the swap.
 2. Substitute the internal state across input pairs, requiring a subset where "if a clique has at least one impactful edge, that guarantees the high-level variable is being used." ([Geiger et al. 2021](../../../sources/geiger-causal-abstractions-of-neural-networks.ingest.md), verbatim) so trivial no-op agreement cannot pass.
 3. Report the compatible input domain explicitly — distinguishing a post-hoc compatible clique (such as the 383-example subset, which proves existence on that subset rather than estimating a 38.3% out-of-sample success rate) from an out-of-sample exception bound on a deployment stream ([domain pricing routes an exception to idealization assessment but does not decide it](../../../theory/domain-pricing-routes-an-exception-to-idealization-assessment.md)).
 

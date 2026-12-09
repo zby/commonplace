@@ -6,41 +6,39 @@ tags: [learning-theory, artifact-analysis]
 
 # Governing reference
 
-A **governing reference** fixes the criterion for correct execution of an operation without relying on a reader's interpretation. It is what users hold the consumer to. It belongs to the relation between an artifact and a consumer for an operation, so one stored object can sit under different governing references on different paths.
+A **governing reference** fixes the criterion for correct execution without relying on a reader's interpretation. It is what users hold the consumer to on a given operation, so one stored artifact can sit under different governing references on different paths.
 
 There are three cases:
 
-1. **No governing reference (interpreted).** No mechanical standard fixes the permitted outputs. A human or a model reinterprets the artifact on each use, by the shared conventions of its language. The text can still settle a point: a reader judges that a clause is clear, and violating it is interpreter noncompliance. An unsettled boundary is underspecification.
+1. **No governing reference (interpreted).** No mechanical standard fixes the permitted outputs. A human or model interprets the artifact on each use by the shared conventions of its language. Clear clauses can still settle a point (violating one is interpreter noncompliance), while unsettled boundaries are underspecification.
 2. **A specification.** Users hold consumers to an articulated standard, schema or formal semantics, such as the C11 standard, JSON Schema or Python's language reference. A consumer that departs from it is buggy ([implementations do not establish shared semantics](../../../theory/implementations-do-not-establish-shared-semantics.md)).
-3. **An adopted implementation.** Users adopt a frozen consumer package as the standard for an operation. Examples are a legacy interpreter with no written specification, and an LLM checkpoint together with its decoding procedure and runtime settings.
+3. **An adopted implementation.** Users adopt a frozen consumer package as the standard for an operation—for example, a legacy interpreter with no written specification, or an LLM checkpoint together with its decoding procedure and runtime settings.
 
-In the second and third cases the consumer is **reference-governed**: a mechanical reference fixes the criterion for what conforms, without reader judgment. The criterion can be a single result, a set of admissible outcomes, a distribution, or a result that depends on a declared external choice. Fixing the criterion is separate from the evidence that decides one conformance claim: a single draw cannot show that a sampler implements the required distribution.
+In the second and third cases the consumer is **reference-governed**: a mechanical reference fixes what conforms. The criterion can be a single result, a set of admissible outcomes, a distribution, or a result that depends on a declared external choice. Fixing the criterion is separate from testing conformance—a single draw cannot show that a sampler implements the required distribution.
 
-Adopting an implementation changes the semantics that governs a text while its syntax stays the same. An English prompt under an adopted model package has an exact, mechanical semantics: what the package does with it. That change is recorded here and not in the [representational form](./representational-form.md). The form stays `natural-language`, because form is syntax only. Authors still write and revise the text by the conventions of English, as an approximation of the package's semantics. The package's semantics supplies no rule for each clause, so adoption alone does not change the [decomposition class](./decomposition-class.md): the same evidence for the same question supports the same class.
-
-*No governing reference* is a fact about practice: users hold the consumer to no mechanical standard. A review that could not find out what users hold the consumer to reports that the reference is not established. That is a fact about the review, not a fourth case.
-
-Pinning a version is a precondition for adopting an implementation and is not the same act. A pinned model whose outputs repeat is still interpreted until users adopt the package as the standard.
+Adopting an implementation changes what governs execution while leaving the artifact's syntax unchanged. An English prompt under an adopted model package has a mechanical semantics (what the package does with it), yet authors still write and revise the prompt using English conventions as an approximation of that package. Pinning a version is a precondition for adoption, not the same act: a pinned model whose outputs repeat is still interpreted until users adopt the package as the standard.
 
 ## Scope
 
-Use the governing reference to diagnose a failure ([prompting changes failure diagnosis with the semantic reference](../../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md)):
+Use the governing reference to diagnose failures ([prompting changes failure diagnosis with the semantic reference](../../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md)):
 
-- With **no governing reference**, an unwanted output from a prompt is judged against the text: underspecification or interpreter noncompliance.
-- Under **an adopted implementation**, the execution conforms to the package, including its declared sampling variation. Missing the caller's goal is inadequacy of the prompt–package program to the requirement. The author's English reading is a coarse prediction of what the package does.
+- **No governing reference:** an unwanted output from a prompt is judged against the text as underspecification or interpreter noncompliance.
+- **Specification:** an execution that departs from the standard is a bug in the consumer.
+- **Adopted implementation:** the execution conforms to the package, including its declared sampling variation. Missing the caller's goal is inadequacy of the prompt–package program to the requirement, not a defect in the reference.
 
 ## Exclusions
 
-- **Not [representational form](./representational-form.md).** The governing reference does not change the notation. Weights executed under a tensor runtime's arithmetic specification stay `distributed-parametric`. A prompt under an adopted model package stays `natural-language`.
-- **Not the [decomposition class](./decomposition-class.md).** Holding a consumer to rules decides who is at fault when it departs from them. It does not decide whether departures occur. The same evidence supports the same class before and after a model package is adopted. Adoption also adds no evidence about the consumer: an inspector can prove what a fixed, inspectable decoder can output whether or not users adopted it as the standard.
-- **Not what the text permits.** What a text permits and what a consumer actually does are separate questions. The governing reference bears on the second only by saying which executions conform.
-- **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact. The governing reference records what settles conformance on that path.
+- **Not [representational form](./representational-form.md).** What a consumer is held to does not change the notation. Weights executed under a tensor runtime's arithmetic specification stay `distributed-parametric`, and a prompt under an adopted model package stays `natural-language`.
+- **Not [decomposition class](./decomposition-class.md).** Holding a consumer to rules decides who is at fault when it departs from them; it does not tell you whether departures occur or add new evidence about behavior. The same evidence supports the same class before and after adoption, and an inspector can prove what a fixed, inspectable decoder can output whether or not users adopted it as the standard.
+- **Not what the text permits.** What a text permits and what a consumer actually does are separate questions; the governing reference bears on the second only by fixing which executions conform.
+- **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact; the governing reference records what settles conformance on that path.
 
 ## Misuse Cases
 
-- Treating an unwanted output under an adopted model package as a defect in the reference, when it is inadequacy of the prompt–package program to the requirement.
-- Treating a pinned model version as an adopted implementation because its outputs repeat.
-- Concluding that a consumer follows its rules reliably because it is held to them.
+- Treating an unwanted output under an adopted model package as a defect in the reference rather than inadequacy of the prompt–package program to the requirement.
+- Treating a pinned model version as an adopted implementation merely because its outputs repeat.
+- Concluding that a consumer follows rules reliably because users hold it to them.
+- Recording *no governing reference* when a review simply could not determine what users hold the consumer to; that is an unestablished reference, not a fourth case.
 
 ---
 
