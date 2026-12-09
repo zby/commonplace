@@ -29,7 +29,7 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 
 ### `current/`: the selected design
 
-- [adr-draft.md](./current/adr-draft.md) — the ADR draft for Option E, which would supersede ADR 124. Not in force.
+- [adr-draft.md](../../reference/adr/146-separate-representational-form-from-decomposition-class.md) — the ADR draft for Option E, which would supersede ADR 124. Not in force.
 - [recursive-decomposition.md](../../theory/definitions/recursive-decomposition.md) — candidate definition of the analysis the classes are a verdict about, split out of the class definition.
 - [representational-form.md](./current/representational-form.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
 - [decomposition-class.md](../../theory/definitions/decomposition-class.md) — candidate definition of the new term, with the selection rule and the restricted-decoder example.
@@ -64,7 +64,7 @@ The earlier locked decisions for Option D no longer hold where they conflict wit
 - Whether analysis records add a decomposition class beside the form, and with what default question. The operator deferred this on 2026-12-09; it does not block adoption.
 - Two sources that would test the wording independently, listed in [migration staging](./current/migration-staging.md): translation validation and statecharts.
 
-Decided on 2026-12-09 and recorded in the [ADR draft](./current/adr-draft.md): the third class is named *opaque*; `AGENTS.md` keeps representational form and adds rows for decomposition class and recursive decomposition; governing reference is not registered at first.
+Decided on 2026-12-09 and recorded in the [ADR draft](../../reference/adr/146-separate-representational-form-from-decomposition-class.md): the third class is named *opaque*; `AGENTS.md` keeps representational form and adds rows for decomposition class and recursive decomposition; governing reference is not registered at first.
 
 ## What closes the workshop
 
