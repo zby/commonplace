@@ -36,6 +36,7 @@ Notation suggests where to look for rules. Source code exposes statements an int
 - **Not the [governing reference](./governing-reference.md).** What a consumer is held to does not change the notation. A prompt keeps its `natural-language` form even under a pinned, adopted model package whose outputs repeat.
 - **Not [storage substrate](./storage-substrate.md).** Markdown or a database record can be `natural-language`, `formal-symbolic`, or mixed by operative part. A vector store can expose `natural-language` text while it ranks by `distributed-parametric` embeddings.
 - **Not [behavioral authority](./behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact on a consumption path.
+- **Not localization.** Content is *localized* when identifiable units each say something that can be pointed at ([addressable theory](./addressable-theory.md), whose minimum grade this is). That is a property of the content, not of the notation. `natural-language` and `formal-symbolic` notations usually supply such units, which is why some notes call the two *the localized forms*; a tensor index supplies an edit location and no statement.
 - **Not consumption path.** **Prompt** names the role of supplying input to a model. An assembled prompt can mix `natural-language` and `formal-symbolic` parts, so the input role supplies no fourth form.
 
 When writing about model input, name the concrete artifact when the category adds nothing. Use **prompt** when supplying model input is the point, and **natural-language** when the form is the point. Keep **prose** for editorial surface, quotations and named review machinery.
@@ -53,6 +54,6 @@ Relevant Notes:
 
 - [operative part](./operative-part.md) — defined-in: the unit for splitting a mixed artifact
 - [decomposition class](./decomposition-class.md) — contrasts: the verdict on what an inspector can establish; notation suggests units, not their predictive warrant
-- [addressable theory](./addressable-theory.md) — contrasts: an edit location need not identify a theory commitment
+- [addressable theory](./addressable-theory.md) — contrasts: defines localized content; an edit location need not identify a theory commitment
 - [codification](./codification.md) — contrasts: rewriting an operation for a mechanical consumer
 - [storage substrate](./storage-substrate.md) — contrasts: where retained state persists

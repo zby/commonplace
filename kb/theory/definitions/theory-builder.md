@@ -25,8 +25,8 @@ Popper's account.
 
 1. **Localized content.** Its theories are stated in natural or formal
    language, so identifiable units carry their content: each unit says
-   something that can be pointed at. This is the localized side of
-   [representational form](./representational-form.md). Popper's objective
+   something that can be pointed at. This is localized content, the minimum
+   grade of [addressability](./addressable-theory.md). Popper's objective
    knowledge is knowledge "contained in a book; or stored in a library"
    ([Popper 1966](../../sources/popper-a-realist-view-of-logic-physics-and-history-1966.ingest.md#quotes)),
    and he holds that criticism needs this form: without a descriptive
@@ -209,7 +209,7 @@ on score.
   criticism aims at a stated theory that the system retains and consumes.
 - **Content located in weights.** Model editing and interpretability methods
   can find weights that carry a particular fact. To that extent those parts
-  of a model move toward the localized side, and criticism aimed at them can
+  of a model become localized, and criticism aimed at them can
   meet condition 3. The definition tracks localization, not substrate, so
   whether a given model's weights meet condition 1 is an empirical question
   about that model and method.
@@ -256,8 +256,8 @@ on score.
 Relevant Notes:
 
 - [Tentative theory](./tentative-theory.md) — defined-in: the status of every theory the builder holds
-- [Representational form](./representational-form.md) — grounds: the localization axis that condition 1 uses
-- [Addressable theory](./addressable-theory.md) — defined-in: the graded property above condition 1's minimum
+- [Representational form](./representational-form.md) — contrasts: the notation supplies editable units; condition 1 requires units that say something
+- [Addressable theory](./addressable-theory.md) — defined-in: localized content, condition 1's minimum, and the graded property above it
 - [Reflective system](./reflective-system.md) — defined-in: the causal connection the reflective qualifier requires
 - [Learning is not only about generality](../learning-is-not-only-about-generality.md) — grounds: the sense of learning the definition leaves to test
 - [Commonplace builds a theory builder and tests whether it learns](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — extends: the research program's conjectures about builders

@@ -1,20 +1,22 @@
 ---
-description: "Definition — an addressable theory is a theory formulated in language whose assumptions, scope, and parts can be inspected and revised individually; a graded structural property, separate from tentative status"
+description: "Definition — an addressable theory's own text supplies the parts of its recursive decomposition; each part states a commitment that can be criticized and revised separately. Graded by grain; separate from tentative status"
 type: types/definition.md
 tags: [self-improving-systems, learning-theory, theory-builder]
 ---
 
 # Addressable theory
 
-An **addressable theory** is a theory formulated in language whose
-assumptions, scope conditions, and parts can be inspected and revised individually. A failure
-can then guide a search over candidate parts, and an edit can change selected
-parts while the rest stays in place.
+An **addressable theory** is a theory formulated in language whose text
+supplies the parts of a [recursive decomposition](./recursive-decomposition.md)
+of the theory. Each part states a commitment: an assumption, a scope
+condition, or a claim. A process working with the theory can then point at a
+part, say what it claims, criticize it, and revise it while the rest stays in
+place. A failure can guide a search over candidate parts.
 
 The KB needs the term to keep a structural property apart from an epistemic
 status. Every theory the KB retains is a [tentative theory](./tentative-theory.md);
 only some are addressable. A [theory builder](./theory-builder.md) requires
-only the minimum, localized content: some unit carries what the theory says.
+only the minimum grade (its condition 1).
 Finer grades are Commonplace's design commitment, not a membership condition.
 The expected benefit is that criticism can name a part, so a revision keeps what
 still works while changing what failed; whether that benefit arrives is an
@@ -22,24 +24,44 @@ empirical question.
 
 ## Scope
 
-- **It comes in degrees.** A theory with separately stated assumptions and
-  scope conditions is more addressable than an undivided document. Whole
-  replacement can still change a theory's scope; addressability lets the
-  revision target that scope separately.
-- **Identify the commitment, not just its location.** The [notation](./representational-form.md) supplies editable units. A clause can state an assumption; a tensor index alone does not identify an instruction-level commitment. See
+- **Each part states a commitment.** A decomposition in general can have parts
+  that claim nothing, such as a module boundary. Here a part counts only if it
+  says something that can be false and can be argued with. The
+  [notation](./representational-form.md) supplies units that can be edited; a
+  clause can state an assumption, while a tensor index is an edit location and
+  states nothing. See
   [reflection buys addressability](../reflection-buys-addressability.md).
-- **How strongly a case can contradict the theory is a separate matter.** Where consumers are held to
-  a reference that fixes a part's consequences, a validator or executable test
-  can mechanically check a contradiction within the predicate it implements.
-  This does not make every consequence decidable. Whether the encoding captures
-  the intended claim remains criticizable. Where a reader derives the implication
-  from natural language without such a reference, that interpretation also enters
-  the diagnosis. See [codification](./codification.md).
-- **Addressability does not guarantee affordable inspection of consequences.**
-  A prompt under a pinned model adopted as its reference remains separately
-  editable, but the instruction-level rule assigning its consequences is not
-  separately exposed in the weights. It remains natural-language. Predicting an edit from those clauses needs evidence about the package. A readable script or validator can expose that rule; symbolic
-  membership alone does not.
+- **The decomposition is read from the theory.** No outside analysis is needed
+  to obtain the parts, so any process that can read the theory holds them,
+  including the system that retains and revises it.
+- **The grade is the grain of the decomposition.** The minimum is the
+  single-atom case: the whole theory is one unit that says something. Content
+  at or above this minimum is **localized**. A theory with separately stated
+  assumptions and scope conditions is more addressable than an undivided
+  document. Whole replacement can still change a theory's scope;
+  addressability lets the revision target that scope separately.
+- **Recovered parts need warrant.** Model editing or an interpretability
+  method can propose a part of a model's weights that carries a particular
+  fact. That is a constructed decomposition, and its parts count as localized
+  only as far as
+  [evidence establishes the decomposition](../probe-decodability-does-not-establish-a-causal-part-in-weights.md).
+  Stated parts need no such step, because the text is the theory.
+- **Membership needs parts; the benefit needs composition rules.** A recursive
+  decomposition also has rules for how the parts combine. Addressability does
+  not require them. Its benefit does: naming a part helps a revision only as
+  far as some rule connects that part to consequences and bounds what else an
+  edit changes
+  ([localized retention pays when sparse changes have bounded impact](../localized-retention-pays-where-change-is-sparse-in-a-matching.md)).
+  Where a part is [codified](./codification.md), the rule can be exact: a
+  validator or executable test mechanically checks a contradiction within the
+  predicate it implements. Where a reader derives the implication from natural
+  language, the rule is that reader's interpretation, idealized at best, and
+  the interpretation also enters the diagnosis. Whether an inspector can
+  predict what an edit will do is therefore a
+  [decomposition class](./decomposition-class.md) question. Where the class is
+  opaque, the parts are only places to vary and outcomes must be measured: a
+  prompt under an adopted model package stays separately editable, and
+  predicting an edit from its clauses needs evidence about the package.
 - **A located part is a candidate.** A failure rarely
   identifies one faulty commitment. Popper notes that a test may bear on a
   large part of a theoretical system, while holding that some cases do
@@ -69,8 +91,8 @@ a preference for minimal revision from them.
 
 ## Exclusions
 
-- **A latent world model as such.** It is non-localized, so it is revised
-  without separately stated assumptions or claims to target. An inspectable
+- **A latent world model as such.** No unit in it states anything, so it is
+  revised without separately stated assumptions or claims to target. An inspectable
   causal model or simulator program can expose those parts and be both a
   world model and an addressable theory.
 - **Storage location.** A theory kept in a file is not thereby addressable,
@@ -86,8 +108,8 @@ a preference for minimal revision from them.
 - Treating a successful local edit as confirmation of the theory that
   motivated it.
 - Assuming an addressable prompt's consequences can be read from an adopted
-  model reference. The prompt is localized; that does not expose the
-  reference's instruction-level rule.
+  model reference. The prompt's clauses are stated parts; that does not
+  expose the reference's instruction-level rule.
 
 ---
 
@@ -95,7 +117,9 @@ Relevant Notes:
 
 - [Tentative theory](./tentative-theory.md) — contrasts: the epistemic status, which requires no structure
 - [Theory builder](./theory-builder.md) — extends: the system whose condition 1 is addressability's minimum; Commonplace's design commits to finer grades
-- [Representational form](./representational-form.md) — grounds: the distinction between an editable unit and an identifiable commitment
+- [Recursive decomposition](./recursive-decomposition.md) — defined-in: the parts, grain and single-atom case that addressability is stated in
+- [Representational form](./representational-form.md) — contrasts: notation supplies an editable unit, not an identifiable commitment
+- [Decomposition class](./decomposition-class.md) — contrasts: whether an edit's consequences can be predicted from the parts
 - [Codification](./codification.md) — grounds: the crossing that fixes a part's consequences against a reference, separately from whether those consequences are affordable to inspect
 - [Reflection buys addressability](../reflection-buys-addressability.md) — extends: what addressability changes about an improvement pathway
 - [Locating an intervention point does not establish safe repair](../locating-an-intervention-point-does-not-establish-safe-repair.md) — extends: separates finding an editable unit or fault candidate from verifying that an edit preserves required invariants
