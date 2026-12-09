@@ -6,7 +6,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Decomposition class
 
-The **decomposition class** says what an inspector can derive from a [recursive decomposition](./recursive-decomposition.md)—from the parts and how they combine—to answer a stated question about an artifact under a given consumer and budget. The class belongs to the case, not to the artifact.
+The **decomposition class** says what an inspector can derive from a [recursive decomposition](../../../theory/definitions/recursive-decomposition.md)—from the parts and how they combine—to answer a stated question about an artifact under a given consumer and budget. The class belongs to the case, not to the artifact.
 
 ## Assigning the class
 
@@ -36,7 +36,7 @@ The [governing reference](./governing-reference.md) determines what counts as co
 
 Relevant Notes:
 
-- [recursive decomposition](./recursive-decomposition.md) — defined-in: the structure and grades of the decompositions considered for a case
+- [recursive decomposition](../../../theory/definitions/recursive-decomposition.md) — defined-in: the structure and grades of the decompositions considered for a case
 - [representational form](./representational-form.md) — contrasts: the notation, which suggests a usual class and does not settle it
 - [governing reference](./governing-reference.md) — contrasts: what settles conformance and fault, separate from the class
 - [sound abstractions withhold answers while idealizations accept bounded errors](./sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why an inconclusive exact analysis does not count toward the class

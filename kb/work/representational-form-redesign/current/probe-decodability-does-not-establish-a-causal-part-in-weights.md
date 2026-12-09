@@ -26,7 +26,7 @@ For Rungs 1 and 2, the paper's contrast is direct: "Probes tell us that informat
 
 ## Why probing fails the part-rule test
 
-A [recursive decomposition](./recursive-decomposition.md) describes what each part does and how the parts combine, so an inspector can derive system behavior from them ([causal layer and claim modality jointly determine which tests bear](../../../theory/causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md)). Observational decodability sits at the wrong causal layer: residual streams and lower transformer layers preserve upstream token information that a probe can decode with near-perfect accuracy and high selectivity even at positions the network never consults when computing its decision.
+A [recursive decomposition](../../../theory/definitions/recursive-decomposition.md) describes what each part does and how the parts combine, so an inspector can derive system behavior from them ([causal layer and claim modality jointly determine which tests bear](../../../theory/causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md)). Observational decodability sits at the wrong causal layer: residual streams and lower transformer layers preserve upstream token information that a probe can decode with near-perfect accuracy and high selectivity even at positions the network never consults when computing its decision.
 
 Interventional replacement supplies the missing counterfactual test:
 

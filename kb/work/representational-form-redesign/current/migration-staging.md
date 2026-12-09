@@ -25,7 +25,7 @@ The term is kept and still names the notation, so most files that use a form lab
 
 - Rewrite `representational-form.md` as a short definition: the notation an operative part is written in, with the three forms. State that the three are the common cases and not an exhaustive classification. Move the governing reference to its own home, because it is currently defined inside that file.
 - Adopt the definition of decomposition class, with an ADR that supersedes or amends ADR 124. Keep the restricted-decoder example in the definition.
-- Adopt [recursive decomposition](./recursive-decomposition.md) as its own definition beside the other three.
+- Adopt [recursive decomposition](../../../theory/definitions/recursive-decomposition.md) as its own definition beside the other three.
 - Add two rows to the `AGENTS.md` vocabulary table: *decomposition class (exact, idealized, opaque)*, and *recursive decomposition, atom*. Keep *representational form* there with its new definition. *Governing reference* is not registered at first (operator, 2026-12-09). The vocabulary collision ledger has no entry for "exact", "idealized" or "opaque" (checked 2026-12-09).
 - Change the adopted codification definition and the analysis-record instructions in this stage. Both state the old rule in the present tense: the first says adopting a model package codifies, and the second says form classifies encoding and consumption.
 - Promote the two claim-note candidates listed under Supporting notes to `kb/theory/` in this stage. The decomposition class definition links to both, so update all three notes' links together.

@@ -30,7 +30,7 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 ### `current/`: the selected design
 
 - [adr-draft.md](./current/adr-draft.md) — the ADR draft for Option E, which would supersede ADR 124. Not in force.
-- [recursive-decomposition.md](./current/recursive-decomposition.md) — candidate definition of the analysis the classes are a verdict about, split out of the class definition.
+- [recursive-decomposition.md](../../theory/definitions/recursive-decomposition.md) — candidate definition of the analysis the classes are a verdict about, split out of the class definition.
 - [representational-form.md](./current/representational-form.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
 - [decomposition-class.md](./current/decomposition-class.md) — candidate definition of the new term, with the selection rule and the restricted-decoder example.
 - [governing-reference.md](./current/governing-reference.md) — candidate definition, split out of the form definition.
