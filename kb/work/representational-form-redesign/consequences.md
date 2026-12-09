@@ -1,96 +1,106 @@
 # Consequences and migration map
 
-This map lists what adopting [candidate-definition.md](./candidate-definition.md) changes in the library. It assumes the candidate's recommended open choices: form stays a field in the four-field record, execution governance lives in behavioral authority, `codification` narrows to moving content into `formal-symbolic` form, and the third governance regime is named *implementation-governed*.
+This inventory maps what changes across the KB when adopting the revised [candidate-definition.md](./candidate-definition.md) (assuming the operator's vocabulary decision of 2026-12-09 and the recommended resolutions of its open choices: keeping `representational form` in the four-field record as the decomposition a notation supplies; and reserving `codification` for moving content into `formal-symbolic` form, with frozen-consumer adoption described by the plain phrase *adopting a model package*).
 
-Rewritten 2026-12-09 for the revised candidate (governance, graded opacity, form as the decomposition a notation supplies). Line numbers marked *checked* were matched against the working tree on that date by searching for the quoted phrase. Other line numbers are carried over from the earlier map and need checking before use.
+**Vocabulary used below.** No new registered terms. The **governing reference** takes three values: none (interpreted), a specification, or an adopted implementation; *reference-governed* covers the last two. It stays in `representational-form.md` as its own question and no longer derives form. **Opaque** keeps one meaning, and the form definition gains one sub-term: **idealized derivation**, contrasted with **exact derivation**. **Localized** and **the localized forms** are kept.
 
-The change touches about 25 existing files and adds up to three new ones. Do not apply it piecemeal: land the ADR and the Tier 1–3 edits together, so the root vocabulary in `AGENTS.md` never disagrees with the live theory hubs.
+The migration touches **28 durable files** (plus 1 ADR) while leaving **~45+ general `representational-form.md` citers and all retained `kb/agentic-system-analyses/` system records valid without edits**.
 
----
-
-## New artifacts (up to 3)
-
-1. **ADR 146, superseding or amending [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md).** If ADR 124 is fully superseded, move it to `kb/reference/adr/superseded/` under [ADR 145](../../reference/adr/145-superseded-adrs-move-to-adr-superseded.md) in a separate relocate commit.
-   - *Keep from ADR 124:* retiring *"unique operational semantics"*; the distinction between formalizing one consumer and establishing a language's shared semantics; the separation of reference conformance, inspection cost, and task adequacy.
-   - *Change:* form no longer depends on a consumption path or on reference adoption. Adopting a model package is a governance change. Opacity gains the decomposition approach and the question's tolerance as parameters, and non-opacity gains two grades.
-2. **A definition of opacity** (`kb/theory/definitions/opacity.md`), if the operator takes open choice 6 in the candidate. It would carry: the definition relative to question, budget, tolerance and decomposition approach; exact and idealized non-opacity; the `opaque` to `black-box` bridge. Today this content is a subsection of `representational-form.md`.
-3. **A theory note for the idealization claim**, written through `cp-skill-write`. Working claim: part-by-part reading of natural-language content is an idealization that holds for models honoring localized semantics, and semantic leakage attacks its non-interference half. It is an ideal-type claim, so it carries its adequacy record in the body. Sources already in the KB: [domain pricing routes an exception to idealization assessment but does not decide it](../../theory/domain-pricing-routes-an-exception-to-idealization-assessment.md), [LLM context is composed without scoping](../../theory/llm-context-is-composed-without-scoping.md), [context contamination operates below an agent's compliance reasoning](../../theory/context-contamination-operates-below-an-agents-compliance-reasoning.md), and the [semantic leakage ingest](../../sources/semantic-leakage-lms-gonen.ingest.md).
+Do not apply these piecemeal: land the ADR and Tier 1–3 library edits together so active root vocabulary in `AGENTS.md` never disagrees with live theory hubs.
 
 ---
 
-## Tier 0: Root vocabulary (2 files)
+## Tier 0: ADR and root vocabulary governance (3 files)
 
-1. **`AGENTS.md` vocabulary table.** The entries for `Addressable theory`, `Codification`, `Constraining`, and `Representational form` delegate to their definition files and need no link change. Decide whether to register *execution governance*, *exact non-opacity*, *idealized non-opacity*, and *localized semantics* as terms. The gloss *"prompt is a consumption path, not a fourth form"* stays true.
-2. **[Addressability and block-and-interface decomposition](../../reference/vocabulary-unifications/addressability-and-block-and-interface-decomposition.md).** Its account that a prompt clause exposes a commitment "at a coarse semantic level" without exposing the realizing computation agrees with the candidate. Add the link to idealized non-opacity, and remove any assumption that a prompt under an adopted model is symbolic. The rule reserving *near-decomposability* for Simon's model stays.
-
----
-
-## Tier 1: Registered definitions in `kb/theory/definitions/` (6 files)
-
-1. **[representational-form.md](../../theory/definitions/representational-form.md)** — rewrite.
-   - Replace the two-axis derivation table (lines 13–31) with the three forms as notations and the table of what each notation supplies: exact compositional meaning, conventional task-level meaning, or nothing above arithmetic.
-   - Add the two separations: prompt from code (exact versus idealized warrant) and prompt from weights (localized semantics).
-   - Remove path-relativity of form. Delete the corner cases at lines 52 and 58 (*checked*: *"a prompt under a pinned, adopted LLM is symbolic"*, *"those same weights are symbolic"*) and the misuse cases at lines 74–75 (*checked*). Replace them with two exclusions: execution by a runtime does not make weights `formal-symbolic`, and adopting a model package does not change a prompt's form.
-   - Move the opacity subsection out to the opacity definition, or cut it to a pointer.
-   - Rule on natural-language instructions followed exactly (the clerk, the human-approval step), which the current text classifies as symbolic. This is open choice 5.
-2. **[codification.md](../../theory/definitions/codification.md)** — lines 2, 11, 23–27, 73 (*checked* for the adoption wording).
-   - Narrow `codification` to moving a rule or operation into `formal-symbolic` form. State what the move buys: it replaces a judging or opaque consumer with a mechanical one, which moves the operation from idealized to exact non-opacity.
-   - Remove "adopted model package" from the list of rule implementers (line 11). Reverse the misuse case at line 73, which currently insists that adopting a pinned model codifies.
-3. **[constraining.md](../../theory/definitions/constraining.md)** — line 39 (*checked*). Remove "adopted model packages" from the codification list. Say that adopting a package fixes conformance without changing form.
-4. **[addressable-theory.md](../../theory/definitions/addressable-theory.md)** — lines 29–36 and 46–51 (*checked*), line 107.
-   - Replace *"It follows the localization axis"* with: addressability follows localized semantics, meaning something assigns the unit a meaning at the level of the change. Drop the sentence about parameters being addressed units under the runtime's path.
-   - Rewrite lines 46–51: a prompt under an adopted model stays `natural-language` and separately editable; what an edit will do has no exact derivation and may have an idealized one.
-5. **[behavioral-authority.md](../../theory/definitions/behavioral-authority.md)** — add execution governance (*interpreted*, *specification-governed*, *implementation-governed*) beside consumer, channel, and force. State that pinning a version is a precondition for implementation governance and not the same act.
-6. **[program-refinement.md](../../theory/definitions/program-refinement.md)** — line 37 (*checked*) already says *"adopted package"* without calling the prompt symbolic. Link check only.
+1. **New ADR superseding (or amending) [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md)** (`kb/reference/adr/146-...md`; relocate `124` to `kb/reference/adr/superseded/` under [ADR 145](../../reference/adr/145-superseded-adrs-move-to-adr-superseded.md) in a separate relocate commit if fully superseded):
+   - *Keep from ADR 124:* retirement of *"unique operational semantics"*; distinction between formalizing one consumer and establishing shared language semantics; separation of reference conformance, inspection opacity, and task adequacy; separation of version pinning from adopting a package as a conformance reference.
+   - *Change from ADR 124:* define `representational form` (`formal-symbolic` / `symbolic`, `natural-language`, `distributed-parametric`) as the decomposition a notation supplies before inspection work (ruling out reclassifying GPU weights or adopted-package prompts as `formal-symbolic`); stop deriving form from the governing reference, which stays as a separate question with three values (none, a specification, an adopted implementation); distinguish an **exact derivation** from an **idealized derivation** (grounded in ideal-type pricing and semantic-leakage bounds) while keeping one meaning for `opaque`; register no new vocabulary; reserve `codification` for moving an operation into `formal-symbolic` form.
+2. **`AGENTS.md` (Vocabulary table, lines 74–95):**
+   - Table entries (`Addressable theory`, `Codification`, `Constraining`, `Representational form`) already delegate to `kb/theory/definitions/*.md` and keep `"prompt is a consumption path, not a fourth form"`, so no table changes are required. Under the vocabulary decision no rows are added.
+3. **[Addressability and block-and-interface decomposition](../../reference/vocabulary-unifications/addressability-and-block-and-interface-decomposition.md):**
+   - Update lines 22–25 and 47–48 to align with the shifted meaning of **localized** (separating a unit having a meaning assigned by a reference from bounded interference, which an idealized derivation needs) and drop any residual assumption that adopted prompts are `formal-symbolic`.
 
 ---
 
-## Tier 2: Artifact-analysis and opacity hubs in `kb/theory/` (6 files)
+## Tier 1: Registered definitions in `kb/theory/definitions/` (5 files)
 
-1. **[symbolic-form-holds-consumers-to-a-semantic-reference.md](../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md)** — largest rewrite, with a retitle through `commonplace-relocate-note` in its own commit. The claim becomes one about governance: holding consumers to a reference fixes conformance, not adequacy and not form.
-   - Keep the derivability criterion, the four-way taxonomy of open cases under C11, and the argument that formalizing a consumer is not a language's semantics.
-   - Reframe every statement that adoption makes a prompt formal-symbolic (earlier map: lines 12, 67, 77–81, 100).
-   - In the boundary table, drop the row *"tensor operand under the runtime's path"* (line 129, *checked*). Keep form fixed in the prompt rows and add a governance column (earlier map: rows 136, 144, 147).
-2. **[symbolic-specification-does-not-guarantee-affordable-inspection.md](../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md)** — becomes the opacity hub; retitle likely, since the claim now covers every mechanistically fixed artifact.
-   - Add the decomposition approach as a parameter, and state scale, missing intermediate parts, and obfuscation as causes that the definition does not distinguish.
-   - Rewrite the section *"Missing intermediate parts and the reference's form"* (line 34, *checked*). Drop the runtime-path versus interpreter-path account. Keep the stripped-binary versus trained-weights contrast only as a remark about which approach might succeed at a higher budget.
-   - Add exact and idealized non-opacity and the routes table, unless they go to the new opacity definition.
-3. **[axes-of-artifact-analysis.md](../../theory/axes-of-artifact-analysis.md)** — lines 36 and 37 (*checked*): remove *"A prompt is also formal-symbolic under a path that adopts a pinned model package"* and the sentence about the runtime executing the same parameters. Rewrite the justification of the form field (line 19 and lines 35–41): form says which decomposition comes with the notation; review evidence and invalidation follow from governance and opacity.
-4. **[the-four-field-record-exposes-an-efficiency-security-and-sovereignty.md](../../theory/the-four-field-record-exposes-an-efficiency-security-and-sovereignty.md)** — line 14 (*checked*): delete or shorten the sentence that adoption *"also codifies it"*. Line 24 (*checked*): replace *"can be symbolic and opaque"* with a statement that a short prompt under an adopted model has fixed conformance and no exact derivation.
-5. **[inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md](../../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md)** — line 20 (*checked*): replace *"becomes symbolic ... That codification can be opaque"* with the direct contrast. Extracting code gives an exact derivation; adopting a package for a prompt leaves an idealized one at best.
-6. **[locating-an-intervention-point-does-not-establish-safe-repair.md](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md)** — line 17 (*checked*): drop *"under the interpreter path"*. Weights are `distributed-parametric` without qualification. Consider one sentence noting that a validated dictionary is a candidate for idealized non-opacity.
-
----
-
-## Tier 3: Prompt-semantics cluster and tag heads (5 files and 1 brief)
-
-1. **[prompting-changes-failure-diagnosis-with-the-semantic-reference.md](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md)** and its [brief](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.brief.md).
-   - The brief may be amended only on explicit operator direction. Read it in full before editing the note.
-   - The two-account diagnosis table stays. Lines 19 and 83 (*checked*) change from *"symbolic under that consumption path"* and codifying *"by adopting a consumer"* to placing a natural-language prompt under implementation governance.
-2. **[english-can-approximate-a-model-defined-prompt-language.md](../../theory/english-can-approximate-a-model-defined-prompt-language.md)** — earlier map: lines 10, 28, 36. This note is the closest existing statement of idealized non-opacity. Connect its approximation claim to the adequacy record (declared use, omitted mechanisms, bound, dominance), or hand that to the new theory note and link.
-3. **[programming-practices-for-prompts-need-question-specific-evidence.md](../../theory/programming-practices-for-prompts-need-question-specific-evidence.md)** — line 56 (*checked*): `codification` is extraction into code or a schema; adopting a package is a governance change.
-4. **[prompt-semantics-README.md](../../tags/prompt-semantics-README.md)** and **[artifact-analysis-README.md](../../tags/artifact-analysis-README.md)** — update link titles and glosses for retitled Tier 2 notes, and list the new artifacts.
+1. **[representational-form.md](../../theory/definitions/representational-form.md)** *(major simplification)*:
+   - Replace the path-relative `localization × held-to-reference` derivation (lines 13–31) with **notation-supplied decomposition**: `formal-symbolic` (explicit syntax and composition rules at the notation's level), `natural-language` (conventional task-level meaning per unit), and `distributed-parametric` (numerical parameters supplying no unit decomposition above arithmetic).
+   - State the two separations (`What separates a prompt from code`, `What separates a prompt from weights`), the two gaps between being localized and having an exact derivation (**reference gap** and **composition gap**), and the derivation table (exact under a mechanical reference vs. idealized for `natural-language` behavior vs. none supplied for `distributed-parametric`), with the caveat that form gives the default and the question's tolerance and budget decide.
+   - Keep the **governing reference** in this file as a separate subsection with its three values, and state that it no longer derives form.
+   - Define `opaque` here (no warranted derivation, of the kind the question needs, within budget $B$ for question $Q$) together with **exact derivation** and **idealized derivation** and its four commitments. Point to the opacity note for mechanisms and to a theory note for the idealization argument (consumer class, semantic leakage).
+   - Delete the defensive runtime-path-weights and adopted-prompt-is-symbolic corner/misuse cases (lines 52, 58, 71, 74–75), replacing them with clean exclusions: runtime arithmetic does not make weights `formal-symbolic`, and adopting a model package changes the governing reference without changing the prompt's `natural-language` form.
+2. **[behavioral-authority.md](../../theory/definitions/behavioral-authority.md)**:
+   - No new field. Cross-reference the governing reference in `representational-form.md` from each consumer / channel / force authority path, noting that its value can be `unestablished` when evidence is absent, and noting reference precedence (for example, when a language specification and a reference implementation coexist).
+3. **[codification.md](../../theory/definitions/codification.md)** *(lines 2, 11, 23–27, 73)*:
+   - Reserve `codification` for moving a formerly interpreted decision into `formal-symbolic` form under a mechanical consumer whose rule can be read (replacing an idealized derivation with an exact one — requiring an operation-level check of *which* choice is now mechanically applied rather than merely wrapping prose in formal JSON/YAML syntax).
+   - Contrast `codification` explicitly with **adopting a model package** as the governing reference, which fixes conformance without changing notation or giving an exact derivation. Update Misuse Case line 73 accordingly.
+4. **[constraining.md](../../theory/definitions/constraining.md)** *(lines 33–42, 58, 76–78)*:
+   - Update `## Two regions: interpreted and codified` and `## Misuse Cases` so adopting a frozen model package is recorded as a constraining move that changes the governing reference, distinct from `codification` into `formal-symbolic` form, and preserve same-form `relaxing` alongside cross-form `relaxing`.
+5. **[addressable-theory.md](../../theory/definitions/addressable-theory.md)** *(lines 29–36, 46–51, 92–99, 107)*:
+   - Ground addressability in localization (a reference assigns a unit meaning at the grain of the intended revision — including surviving dispatch-table entries, source routines, and `natural-language` clauses, while distinguishing naming/editing a unit from bounding edit consequences).
+   - Update lines 47–51 and **Misuse Case 1** (lines 92–94: *"For a natural-language part, 'derived' means interpreted until the part is codified"*) so a `natural-language` prompt under an adopted model package has consequences fixed by the package without being `formal-symbolic`, while its behavioral derivation remains at best idealized.
 
 ---
 
-## Tier 4: Notes that drop an adoption caveat (6 files)
+## Tier 2: Artifact-analysis and opacity hub notes in `kb/theory/` (7 files)
 
-Each of these carries a clause added only to work around ADR 124. All six lines were *checked*.
-
-1. **[llm-context-is-composed-without-scoping.md](../../theory/llm-context-is-composed-without-scoping.md)** — line 48: drop the sentence that a prompt *"can be symbolic ... without thereby acquiring scope"*. This note also gains a role: missing scope is one of the two omitted mechanisms in the idealization, so link it from the new theory note.
-2. **[moving-the-interpretation-enforcement-boundary-requires-coverage.md](../../theory/moving-the-interpretation-enforcement-boundary-requires-coverage.md)** — line 14: drop the clause about *"every adopted prompt-language reference"*.
-3. **[treat-continual-learning-as-representational-form-coevolution.md](../../theory/treat-continual-learning-as-representational-form-coevolution.md)** — line 40: drop *"including prompts under adopted model references"* from the symbolic bullet.
-4. **[readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md)** — line 18: replace *"symbolic but does not gain this route"* with a statement that adopting a package gives a prompt no formal rules.
-5. **[codification-and-relaxing-navigate-the-bitter-lesson-boundary.md](../../theory/codification-and-relaxing-navigate-the-bitter-lesson-boundary.md)** — line 16: drop the detour beginning *"Adoption also codifies"*.
-6. **[skills-derive-from-methodology.md](../../theory/skills-derive-from-methodology.md)** — line 53: replace *"Even a codified skill under an adopted model can be opaque"*. Under the candidate, a skill under an adopted model has an idealized derivation at best.
-
-Also check [context-contamination-operates-below-an-agents-compliance-reasoning.md](../../theory/context-contamination-operates-below-an-agents-compliance-reasoning.md) for a link to the new theory note, since the candidate gives leakage a second consequence: it prevents discharging the idealization part by part.
+1. **[symbolic-form-holds-consumers-to-a-semantic-reference.md](../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md)** *(largest rewrite + probable `commonplace-relocate-note` retitle, e.g. `Holding consumers to a governing reference fixes conformance, not form`)*:
+   - Preserve the Tarski / Turing's-clerk derivability criterion, the C11 `N1570` four-way open-case taxonomy (permitted variation, external selection, excluded guarantee, reference defect), and the GCC-vs.-C argument (formalizing a consumer ≠ establishing shared language semantics).
+   - Reframe the boundary around whether the consumer is reference-governed (by a specification or by an adopted implementation) rather than around `formal-symbolic` notation membership, so adopting a frozen model changes a `natural-language` prompt's governing reference rather than reclassifying its notation as `formal-symbolic`.
+   - Update the 22-row boundary table (lines 124–148) to separate `Form (notation)` from `Governing reference` and available derivation (exact, idealized, or none).
+2. **[symbolic-specification-does-not-guarantee-affordable-inspection.md](../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md)** *(retitle via `commonplace-relocate-note`, e.g. `Fixed execution rules do not guarantee affordable inspection` or `Reference-governed execution does not guarantee affordable inspection`)*:
+   - Host the **two-route table** (`Reference-governed` vs. `No governing reference` × `Exact derivation` / `Idealized derivation` / `Opaque for Q, B`), and explain why zero-tolerance questions reject idealized derivations.
+   - Replace the runtime-path vs. interpreter-path paragraph in `### Missing intermediate parts` with the decomposition framing (why stripped binaries, checkpoints, and 5M-line coupled codebases all fail source-structure reading at low budget, while differing at higher budgets because a stripped binary was compiled from compact source whereas trained weights have no guaranteed source-level decomposition — plus independent single-entry lookup and checked proxies as non-module derivations).
+3. **[axes-of-artifact-analysis.md](../../theory/axes-of-artifact-analysis.md)** *(lines 19, 35–41, 59–66)*:
+   - Under open choice 1 (keep `Representational form` as Field 2): rewrite Field 2's justification around the decomposition each notation supplies (and localization for editing grain), remove *"weights are symbolic under that different path"* (line 37) and *"a prompt is also formal-symbolic under an adopted package"* (line 36), and cross-reference the governing reference from Field 4 (`Behavioral authority`, lines 59–66).
+4. **[designing-agent-memory-systems.md](../../theory/designing-agent-memory-systems.md)** *(lines 38–45)*:
+   - Update line 42 (which currently defines `symbolic` artifacts by *"consumers are held to a reference that fixes what it permits"* and contrasts script codification with *"adopting a model as the reference"*) to align with notation-based `formal-symbolic` form and adoption as a change of governing reference.
+5. **[the-four-field-record-exposes-an-efficiency-security-and-sovereignty.md](../../theory/the-four-field-record-exposes-an-efficiency-security-and-sovereignty.md)** *(lines 14, 24)*:
+   - Line 14: drop *"Adopting an existing model package as a prompt's governing reference also codifies it"* (replacing with: adopting a package fixes conformance without codifying into a cheaper script).
+   - Line 24: update *"A short prompt under an adopted model can be symbolic and opaque"* -> *"A short prompt under an adopted model has fixed conformance yet no exact derivation."*
+6. **[inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md](../../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md)** *(lines 18–20)*:
+   - Replace *"A prompt... becomes symbolic under a path that adopts a pinned model package... That codification can be opaque"* with the contrast between `formal-symbolic` code (an exact derivation when modular) and prompts under an adopted model (`natural-language` notation, an idealized derivation at best).
+7. **[locating-an-intervention-point-does-not-establish-safe-repair.md](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md)** *(lines 17, 41)*:
+   - Drop *"under the interpreter path"* when classifying raw model weights as `distributed-parametric`, and note SAE dictionaries as candidate idealized decompositions whose invariant preservation remains uncertified.
 
 ---
 
-## Expected no-op: collections that already use the forms as notation
+## Tier 3: Prompt-semantics cluster, analysis instructions, and tag heads (7 files + 1 brief)
 
-Carried over from the earlier map and not re-checked.
+1. **[prompting-changes-failure-diagnosis-with-the-semantic-reference.md](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md)** + **[prompting-changes-failure-diagnosis-with-the-semantic-reference.brief.md](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.brief.md)**:
+   - **Check and amend `.brief.md` with operator authorization first** (`cp-skill-edit`).
+   - Keep the two-account failure-diagnosis comparison intact (fixing *"inadequacy of the prompt–package program to the requirement"*); update lines 19 and 83 from *"makes its prompts symbolic under that consumption path"* / *"codify an operation... by adopting a consumer"* to *"holds the consumer of the `natural-language` prompt to an adopted implementation."*
+2. **[english-can-approximate-a-model-defined-prompt-language.md](../../theory/english-can-approximate-a-model-defined-prompt-language.md)** *(lines 10, 28, 36)*:
+   - Connect the coarse English behavioral account directly to **idealized derivation** (the four ideal-type commitments — declared use/tolerance, consumer departure + semantic-leakage interference, empirically probed bound, and explanatory dominance — alongside Grünwald's two-part residual `L(D|H)`).
+3. **[programming-practices-for-prompts-need-question-specific-evidence.md](../../theory/programming-practices-for-prompts-need-question-specific-evidence.md)** *(lines 55–56)*:
+   - Simplify line 56: `codification` moves an operation into `formal-symbolic` form, whereas adopting a model package changes the governing reference without exposing an exact formal rule.
+4. **[agentic-analysis-records.md](../../agentic-system-analyses/instructions/agentic-analysis-records.md)** *(lines 147–162, 223–225)*:
+   - Update lines 151–153 (which currently define `symbolic` content partly by *"fixed consumer rules determining its permitted behavior"*) to the notation-supplied decomposition criterion.
+   - Under `Behavioral-authority path` / `distributed-parametric` components (lines 147, 158–162), distinguish *version pinning* from *evidence of reference adoption* (governing reference: adopted implementation, allowing `unestablished` when external repos do not state whether a pinned model is treated as the conformance standard). Historical retained analyses keep their original evidence dates without backfill.
+5. **[prompt-semantics-README.md](../../tags/prompt-semantics-README.md)**, **[artifact-analysis-README.md](../../tags/artifact-analysis-README.md)**, and **[learning-theory-README.md](../../tags/learning-theory-README.md)** *(line 37)*:
+   - Update link titles and one-line glosses (including `learning-theory-README.md:37`, which currently says *"codification commits an interpretation by rewriting or adoption"*).
 
-1. **`kb/agentic-system-analyses/` and `kb/agentic-systems/`.** The earlier map reports that `agentic-analysis-records.md` (lines 149–162) and `refresh-agent-memory-review-taxonomy.md` (line 90) already apply the three forms to notation and record model version pinning as a separate property. If so, no retained analysis needs a schema change.
-2. **`kb/articles/` and general `kb/theory/` citers (about 35 files).** The earlier map reports these use the three form names in their ordinary senses. Run a search for *"adopted"* near *"symbolic"* at adoption time.
+---
+
+## Tier 4: Downstream theory notes simplified by removing "except adoption-based codification" caveats (6 files)
+
+Reserving `codification` for moving content into `formal-symbolic` form removes defensive exception clauses across six downstream notes:
+
+1. **[llm-context-is-composed-without-scoping.md](../../theory/llm-context-is-composed-without-scoping.md)** *(line 48)* — drop *"A prompt can be symbolic under a path that adopts a model package as its reference without thereby acquiring scope"*; prompts are `natural-language` and unscoped whether or not the consumer is held to an adopted implementation (and cite back from the idealized derivation's interference mechanism).
+2. **[moving-the-interpretation-enforcement-boundary-requires-coverage.md](../../theory/moving-the-interpretation-enforcement-boundary-requires-coverage.md)** *(line 14)* — drop *"it does not extend to every adopted prompt-language reference."*
+3. **[treat-continual-learning-as-representational-form-coevolution.md](../../theory/treat-continual-learning-as-representational-form-coevolution.md)** *(line 40)* — drop *"including prompts under adopted model references"* from the `Symbolic` bullet (leaving large/stripped/obfuscated code as opaque `formal-symbolic` cases).
+4. **[readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md)** *(line 18)* — replace *"A prompt under an adopted model is symbolic but does not gain this route merely from adoption"* with *"Adopting a model reference for a prompt fixes conformance without giving it exact `formal-symbolic` rules."*
+5. **[codification-and-relaxing-navigate-the-bitter-lesson-boundary.md](../../theory/codification-and-relaxing-navigate-the-bitter-lesson-boundary.md)** *(line 16)* — drop the two-sentence detour explaining that *"Adoption also codifies... though it provides neither the readable rules of code extraction nor lower inference cost."*
+6. **[skills-derive-from-methodology.md](../../theory/skills-derive-from-methodology.md)** *(line 53)* — replace *"Even a codified skill under an adopted model can be opaque"* with *"Even adopting a frozen model package for a skill leaves its behavioral derivation idealized at best."*
+
+*(Also check minor wording in [comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md](../../theory/comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md) line 19 and [pre-inspection-dependency-structure-predicts-accurate-local-reading.md](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) line 31 — both remain compatible with the decomposition framing.)*
+
+---
+
+## Verified NO-OP tier: Downstream collections that already match (~45+ files)
+
+1. **Retained records in `kb/agentic-system-analyses/retained/` and `kb/agentic-systems/`:**
+   - Existing retained system analyses and [refresh-agent-memory-review-taxonomy.md](../../agentic-systems/instructions/refresh-agent-memory-review-taxonomy.md) (line 90) already classify artifacts by notation (`natural-language`, `symbolic`, `distributed-parametric` / `parametric`) without reclassifying prompts or GPU weights as `symbolic`.
+2. **`kb/articles/` and general `kb/theory/` citers (~35 files):**
+   - Articles (`continual-learning-with-fixed-model-weights-llm-selected-updates.md`, `an-automated-software-house-as-a-second-test-of-a-theory-builder.md`) and general `representational-form.md` citers (`code-complements-weight-prompt-with-symbolic-operations.md`, `the-bitter-lesson-selects-production-methods-not-representational.md`, `deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md`, `reflective-coverage-is-graded-across-representational-forms.md`, etc.) already use the three forms in their notation sense. Run a final `rg` check for `"equating form with fixed consequences"` as well as `"adopted prompt"` before closing the migration.

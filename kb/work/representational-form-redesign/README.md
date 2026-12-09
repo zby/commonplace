@@ -14,20 +14,21 @@ Under [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-t
 
 ## Workshop files
 
-- [Considered solutions](./considered-solutions.md) — compares the status quo against four redesign options and records why the selected option lets execution governance and graded opacity carry the predictions, with form naming the decomposition a notation supplies.
-- [Candidate definition](./candidate-definition.md) — self-standing draft of the replacement model, revised on 2026-12-09 after operator review: three execution-governance regimes, opacity relative to question, budget, tolerance and decomposition approach, exact and idealized non-opacity, and the three forms as supplied decompositions. It includes the idealization of part-by-part reading and why semantic leakage threatens it.
-- [Consequences and migration map](./consequences.md) — inventory of affected ADRs, definitions, hubs and downstream notes, rewritten for the revised candidate, with the line references that were re-checked marked.
+- [Considered solutions](./considered-solutions.md) — compares the status quo against four redesign options and records why the selected option lets the governing reference and opacity carry the predictions, with form naming the decomposition a notation supplies.
+- [Candidate definition](./candidate-definition.md) — self-standing draft of the replacement model, revised on 2026-12-09 after operator review: the governing reference as a separate question with three values, opacity relative to question, budget and tolerance, exact and idealized derivation, and the three forms as supplied decompositions. It includes the idealization of part-by-part reading and why semantic leakage threatens it. It registers no new vocabulary.
+- [Consequences and migration map](./consequences.md) — inventory of affected ADRs, definitions, hubs and downstream notes for the revised candidate.
 
 ## Evaluation boundary and constraints
 
 - **No loss of the prompt-semantics diagnosis split.** Any adopted replacement must preserve the core distinction in [prompting changes failure diagnosis with the semantic reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md): pinning an LLM package as an operation's governing reference genuinely fixes conformance and reverses failure diagnosis (from interpreter violation against English to prediction failure of a coarse English description against the pinned package), even when the prompt's encoding form remains `natural-language`.
-- **Keep prompts and code distinct.** Operator constraint added 2026-12-09: whatever else form loses, the model must still differentiate natural-language artifacts such as prompts from code, and from weights. Natural language has localized semantics: each unit carries a task-level meaning.
+- **Keep prompts and code distinct.** Operator constraint added 2026-12-09: whatever else form loses, the model must still differentiate natural-language artifacts such as prompts from code, and from weights. Natural-language units are localized at the level of the task: each carries a task-level meaning.
+- **No new registered vocabulary.** Operator decision 2026-12-09: keep the three forms; define opacity and the idealized derivation inside the form definition; add no rows to the `AGENTS.md` vocabulary table.
 - **Keep `opaque` cost- and budget-based.** Do not redefine `opaque` as "lacking intermediate parts"; keep `opaque` defined by question- and budget-relative white-box derivation cost (bridged to the `black-box` access/probing regime), with missing intermediate parts, coupled scale, and deliberate obfuscation kept as testable structural causes.
 - **Atomic Coordinated Migration.** Because `representational-form.md`, `codification.md`, `constraining.md`, and `addressable-theory.md` are active root vocabulary in `AGENTS.md`, durable library edits must land together with an ADR superseding or amending ADR 124 rather than drifting piecemeal. Note that `prompting-changes-failure-diagnosis-with-the-semantic-reference.md` carries an authoritative `.brief.md` that requires explicit operator amendment before editing that note.
 
 ## What closes the workshop
 
-1. Operator decision on the six open choices at the end of [candidate-definition.md](./candidate-definition.md): whether form remains a field in the four-field record, where execution governance lives, the scope of `codification`, the name of the third governance regime, natural-language content under exact rules, and where opacity is defined and which new terms are registered.
+1. Operator decision on the four open choices at the end of [candidate-definition.md](./candidate-definition.md): whether form remains a field in the four-field record, the scope of `codification`, natural-language content under exact rules, and how much of the idealization argument the form definition carries.
 2. Accepted ADR updating/superseding ADR 124 and coordinated atomic edits across the four `kb/theory/definitions/` files and the affected notes listed in [consequences.md](./consequences.md), all passing `commonplace-validate` and semantic review.
 3. Deletion of this workshop directory (`kb/work/representational-form-redesign/`) and removal of its entry from [`kb/work/README.md`](../README.md).
 

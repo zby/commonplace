@@ -1,6 +1,6 @@
 # Considered solutions
 
-This file records the alternatives evaluated against five test cases — **a Python validator**, **a 5M-line tightly coupled codebase**, **a stripped binary / obfuscated circuit**, **a prompt under a pinned, adopted LLM package**, and **trained LLM weights** — and explains why Option D was chosen as the workshop's candidate definition. Option D was revised on 2026-12-09; the descriptions of Options A–C and the status quo are unchanged, and their cells in the four added comparison rows are judgments made at revision time.
+This file records the alternatives evaluated against five test cases — **a Python validator**, **a 5M-line tightly coupled codebase**, **a stripped binary / obfuscated circuit**, **a prompt under a pinned, adopted LLM package**, and **trained LLM weights** — and explains why Option D was chosen as the workshop's candidate definition. Option D was revised on 2026-12-09; the descriptions of Options A–C and the status quo are unchanged, and their cells in the five added comparison rows are judgments made at revision time.
 
 ## Status quo: Path-relative localization × held-to governing reference (ADR 124)
 
@@ -54,40 +54,42 @@ Replace representational form directly with the two operational axes an evaluato
 
 ---
 
-## Option D (Selected working candidate): Governance and graded opacity carry the predictions; form names the decomposition a notation supplies
+## Option D (Selected working candidate): The governing reference and opacity carry the predictions; form names the decomposition a notation supplies
 
-The first version of Option D kept three axes and let task-level representational form predict where an artifact can be edited. Operator review on 2026-12-09 removed that claim and added the rest of this option in four steps:
+The first version of Option D kept three axes and let task-level representational form predict where an artifact can be edited. Operator review on 2026-12-09 removed that claim and added the rest of this option in five steps:
 
-- A stripped binary, trained weights, and a 5M-line coupled codebase all fail under the same decomposition approach at a low budget. They are treated the same way, and the cause is opacity, not form.
-- Form must still separate prompts from code, and prompts from weights. Natural language has localized semantics: the shared language assigns each unit a task-level meaning.
-- A prompt built from parts, or a system built from prompts, can be analysed part by part. That analysis is an idealization with conceded exceptions, so non-opacity needs a second grade.
-- The idealization holds for models that honor localized semantics. Semantic leakage matters because it breaks the non-interference half of that condition.
+- A stripped binary, trained weights, and a 5M-line coupled codebase all fail under the same decomposition at a low budget. They are treated the same way, and the cause is opacity, not form.
+- Form must still separate prompts from code, and prompts from weights. Natural-language units are localized at the level of the task: the shared language assigns each unit a task-level meaning.
+- A prompt built from parts, or a system built from prompts, can be analysed part by part. That analysis is an idealization with conceded exceptions, so a second kind of derivation is needed beside the exact one.
+- The idealization holds for models that honor the units' meanings. Semantic leakage matters because it breaks the non-interference half of that condition.
+- Vocabulary: keep the three forms and register no new terms. The option is stated in the current definition's words (governing reference, opaque, localized) plus one sub-term, idealized derivation.
 
 The revised option is:
 
-1. **Execution governance (what settles right versus wrong execution):** *interpreted*, *specification-governed*, or *implementation-governed* (held to an adopted frozen consumer package, such as an LLM checkpoint with its decoding settings).
-2. **Opacity (for question Q, budget B, and the question's tolerance):** no available decomposition approach yields a warranted answer within the budget. Scale, missing intermediate parts, and obfuscation are causes, not classes. Non-opacity has two grades:
-   - **Exact:** the derivation uses the governing rule's own local rules. A counterexample shows a defect in the consumer or the reference.
-   - **Idealized:** the derivation uses a first-order model of the governing rule, with exceptions conceded and bounded for a declared use. A counterexample is an exception to price, or a refutation when unbounded or dominant.
-3. **Representational form (notation):** `formal-symbolic`, `natural-language`, `distributed-parametric`. Each form is the decomposition its notation supplies before any inspection work: exact compositional meaning at the level of the notation; conventional task-level meaning for each unit; or nothing above arithmetic.
+1. **Governing reference (what settles right versus wrong execution):** none (interpreted), a specification, or an adopted implementation (a frozen consumer package, such as an LLM checkpoint with its decoding settings). It no longer derives form.
+2. **Opacity (for question Q and budget B):** no available decomposition yields a warranted derivation, of the kind the question needs, within the budget. Scale, missing intermediate parts, and obfuscation are causes, not classes. A derivation is one of two kinds, and the question's tolerance decides which is enough:
+   - **Exact:** it uses the governing reference's own local rules. A counterexample shows a defect in the consumer or the reference.
+   - **Idealized:** it uses a first-order model of the governing reference, with exceptions conceded and bounded for a declared use. A counterexample is an exception to price, or a refutation when unbounded or dominant.
+3. **Representational form (notation):** `formal-symbolic`, `natural-language`, `distributed-parametric`. Each form is the decomposition its notation supplies before any inspection work: exact compositional meaning at the level of the notation; conventional task-level meaning for each unit; or nothing above arithmetic. Form therefore gives the default derivation: exact, idealized, or none.
 
-Option C's 2×2 survives as the routes to black-box treatment, with the idealized grade as a middle column: probe the parts to bound the exceptions, then derive across them.
+Option C's 2×2 survives as the routes to black-box treatment, with the idealized derivation as a middle column: probe the parts to bound the exceptions, then derive across them.
 
-### Why the idealized grade is needed
+### Why the idealized derivation is needed
 
-Without it, Option D has only two verdicts for a prompt under an adopted model: non-opaque, which is false, or opaque, which puts a prompt in the same cell as a checkpoint. Neither matches practice. People build and analyse systems of prompts part by part, and the analysis works for questions that tolerate bounded exceptions. The idealized grade states when that analysis is warranted, and why it fails for a zero-tolerance question such as a security guarantee.
+Without it, Option D has only two verdicts for a prompt under an adopted model: derivable, which is false, or opaque, which puts a prompt in the same cell as a checkpoint. Neither matches practice. People build and analyse systems of prompts part by part, and the analysis works for questions that tolerate bounded exceptions. The idealized derivation states when that analysis is warranted, and why it fails for a zero-tolerance question such as a security guarantee.
 
 ### Summary comparison across test cases
 
-| Criterion | Status quo (ADR 124) | Option A (Encoding only) | Option B (4 forms) | Option C (Operational 2×2 only) | **Option D (Governance + graded opacity; form as supplied decomposition)** |
+| Criterion | Status quo (ADR 124) | Option A (Encoding only) | Option B (4 forms) | Option C (Operational 2×2 only) | **Option D (Governing reference + opacity; form as supplied decomposition)** |
 |---|---|---|---|---|---|
 | Avoids "GPU weights are symbolic" | No | Yes | Yes | Yes | **Yes** |
-| Avoids "English prompt is symbolic code" | No | Yes | No (`flat-symbolic`) | Yes | **Yes** (`natural-language` + implementation-governed) |
-| Preserves pinned-LLM failure-diagnosis flip | Yes | Needs new home | Yes | Yes | **Yes** (via execution governance) |
+| Avoids "English prompt is symbolic code" | No | Yes | No (`flat-symbolic`) | Yes | **Yes** (`natural-language`; adoption changes the governing reference only) |
+| Preserves pinned-LLM failure-diagnosis flip | Yes | Needs new home | Yes | Yes | **Yes** (via the governing reference) |
 | Distinguishes 5M-line Python from raw weights | Partially | Yes | Blurs at scale | No (both `mechanistic + opaque`) | **Only by supplied decomposition** (both are opaque at a low budget; code keeps exact meaning for each unit, weights supply nothing above arithmetic) |
 | Treats a stripped binary like weights at a low budget | No | No | Partially (`flat-symbolic`) | Yes | **Yes** (both opaque; neither notation supplies a decomposition above the elementary level) |
 | Handles 4-weight toy model vs. 70B LLM | Awkward | Needs `opaque` | Both `distributed-parametric` | Separates by `opaque` | **Yes** (same form, opposite opacity verdict) |
-| Separates a prompt from code | By governance only | Yes | No (pinned prompt is `flat-symbolic`) | No | **Yes** (exact versus idealized warrant) |
-| Separates a prompt from weights when both lack an exact derivation | No (pinned prompt is symbolic and opaque) | By label only | By label only | No (same cell) | **Yes** (localized semantics gives the prompt an idealized derivation) |
-| Explains part-by-part analysis of prompt systems | No | No | No | No | **Yes** (idealized non-opacity, conditional on a model that honors localized semantics) |
+| Separates a prompt from code | By governance only | Yes | No (pinned prompt is `flat-symbolic`) | No | **Yes** (exact versus idealized derivation) |
+| Separates a prompt from weights when both lack an exact derivation | No (pinned prompt is symbolic and opaque) | By label only | By label only | No (same cell) | **Yes** (task-level localization gives the prompt an idealized derivation) |
+| Explains part-by-part analysis of prompt systems | No | No | No | No | **Yes** (idealized derivation, conditional on a model that honors the units' meanings) |
+| Adds registered vocabulary | No | No | Yes (a fourth form) | Yes (replaces form) | **No** (one sub-term inside the form definition) |
 | Removes adoption-codification exception boilerplate across KB | No | Yes | Partially | Rewrites all form refs | **Yes** (`codification` = move to `formal-symbolic`; adopting a package = governance) |
