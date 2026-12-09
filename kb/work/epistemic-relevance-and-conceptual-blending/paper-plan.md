@@ -32,8 +32,8 @@ The four experiments deleted at commit `49f3a7e9c` ([README](./README.md#the-del
 
 ## 3. Four empirical pillars
 
-### Pillar A — Wild occurrence in real agent work
-Establish that replaced or blended responses occur in real unattended work, not only in constructed workspaces. Run and scale the [spot-check protocol](./spot-check-protocol.md) across preserved request–response pairs where ambient context is recoverable: delegated runs in this repository (`kb/workflow-state/`), public coding-agent pull requests in repositories with standing agent instructions or roadmaps, and multi-source research tasks. Report multi-rater agreement on `X`, `Y`, and the four response shapes, plus where `Y` came from in each positive case.
+### Pillar A — Wild occurrence and ecological realism
+Establish that replaced or blended responses occur in genuine project environments, not only in constructed mini-workspaces. Because uncontrolled trace logs lack a counterfactual baseline and suffer archive survivorship bias, the companion [ecological evidence plan](./ecological-evidence-plan.md) replaces blind wild-trace mining with (1) a priority-ablation suite on real open-source repositories at pinned commits and (2) a capped scan of workshop-opening sessions alongside [O001](./o001-operationalization-exchange.md).
 
 ### Pillar B — Controlled ambient-workspace benchmark
 Measure response-shape rates (*answered as asked*, *separated*, *replaced*, *blended*) and blind downstream decision accuracy across frontier model families under the four conditions in invariant 4 (`baseline`, `orthogonal Y`, `adversarial conflict`, `true-constituent Y`) and across the three genres in invariant 5. Test two behavioral hypotheses from the pilot lead:
