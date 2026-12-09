@@ -20,7 +20,7 @@ Define `representational form` as the notation an operative part is written in, 
 ## Must exclude
 
 - Any inspection prediction drawn from form alone.
-- Definitions of recursive decomposition, the budget, exact and idealized, or opacity. These belong to `decomposition-class.md`.
+- Definitions of recursive decomposition, the budget, exact and idealized, or opacity. These belong to `recursive-decomposition.md` and `decomposition-class.md`.
 - The governing reference's definition. It belongs to `governing-reference.md`.
 - Reclassifying weights under a tensor runtime, or a prompt under an adopted model package, as `formal-symbolic`.
 

@@ -12,7 +12,7 @@ Give agents and maintainers a lean, operational definition of **decomposition cl
 ## Must keep
 
 - Option E as selected: three classes (exact, idealized, opaque) for an artifact under a consumer, a question and a budget; one selection rule when several decompositions answer (exact, else idealized, else opaque); exact versus idealized decided by the evidence for the particular question, with the consumer as the usual cause and not the test; the class is per question and can change when a tool appears.
-- Recursive decomposition, atom, the budget's per-step and total costs, and coarsening as Option D stated them.
+- A link to [recursive decomposition](./recursive-decomposition.md) for the construct itself: atom, the budget, the exact and idealized grades and coarsening were split out on 2026-12-09 (operator). This note keeps only the verdict for a case.
 - The governing reference as a separate, unchanged concept; adopting a model package leaves a prompt idealized.
 - Representational form as the notation alone, and the derivation of the class from form, the artifact's structure, consumer, question, budget and what the inspector holds.
 - The note that "exact" assumes a working mechanism, without qualifying each use.
@@ -22,6 +22,7 @@ Give agents and maintainers a lean, operational definition of **decomposition cl
 - Representational form as a classification that carries predictions.
 - Opacity as a separate question from the class. *Opaque* is the name of the third class (operator, 2026-12-09), stated for a consumer, question and budget like the other two.
 - New technical terms beyond those Option E names.
+- The definition of recursive decomposition, atom and the budget's costs.
 
 ## Reserved decisions
 

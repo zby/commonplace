@@ -29,6 +29,7 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 ### `current/`: the selected design
 
 - [adr-draft.md](./current/adr-draft.md) — the ADR draft for Option E, which would supersede ADR 124. Not in force.
+- [recursive-decomposition.md](./current/recursive-decomposition.md) and [its brief](./current/recursive-decomposition.brief.md) — candidate definition of the analysis the classes are a verdict about, split out of the class definition.
 - [representational-form.md](./current/representational-form.md) and [its brief](./current/representational-form.brief.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
 - [decomposition-class.md](./current/decomposition-class.md) and [its brief](./current/decomposition-class.brief.md) — candidate definition of the new term, with the derivation from form and the stripped-binary case.
 - [governing-reference.md](./current/governing-reference.md) — candidate definition, split out of the form definition.
@@ -50,13 +51,13 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 - **No loss of the prompt-semantics diagnosis split.** The replacement must preserve the distinction in [prompting changes failure diagnosis with the semantic reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md). The governing reference carries it.
 - **Keep prompts, code and weights distinct.** The form distinguishes them by notation, and the class distinguishes them by what answers a question.
 - **Scope of `codification`.** [Codification](../../theory/definitions/codification.md) moves an operation into `formal-symbolic` form under a mechanical consumer, which moves its class from idealized to exact. Adopting a model package is not codification.
-- **Coordinated adoption.** `representational-form.md`, `codification.md`, `constraining.md` and `addressable-theory.md` are active root vocabulary in `AGENTS.md`. Stage 1 of the migration staging lands the three definitions and an ADR together. `prompting-changes-failure-diagnosis-with-the-semantic-reference.md` carries a brief that needs operator amendment before the note is edited.
+- **Coordinated adoption.** `representational-form.md`, `codification.md`, `constraining.md` and `addressable-theory.md` are active root vocabulary in `AGENTS.md`. Stage 1 of the migration staging lands the four definitions and an ADR together. `prompting-changes-failure-diagnosis-with-the-semantic-reference.md` carries a brief that needs operator amendment before the note is edited.
 
 ## Decisions reversed on 2026-12-09
 
 The earlier locked decisions for Option D no longer hold where they conflict with the selected design:
 
-- Form is not defined by the decomposition a notation supplies, and recursive decomposition is not defined inside the form definition. Both moved to decomposition class.
+- Form is not defined by the decomposition a notation supplies, and recursive decomposition is not defined inside the form definition. The first moved to decomposition class, and recursive decomposition has its own definition.
 - Opacity is not a separately defined term. *Opaque* is the name of the third decomposition class.
 - English instructions followed by a real clerk are idealized, not exact. Changing only the executor never changes the form: the instructions stay `natural-language`, and rewriting them for a mechanism produces a new artifact.
 - The four-field record in [axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) keeps representational form as the notation. Whether it adds the class is open.
@@ -69,7 +70,7 @@ The earlier locked decisions for Option D no longer hold where they conflict wit
 
 ## What closes the workshop
 
-1. An accepted ADR superseding or amending ADR 124, with the three definitions adopted and the notes that draw predictions from a form label restated, as staged in [migration staging](./current/migration-staging.md).
+1. An accepted ADR superseding or amending ADR 124, with the four definitions adopted and the notes that draw predictions from a form label restated, as staged in [migration staging](./current/migration-staging.md).
 2. Promotion or folding of the supporting notes in `current/`.
 3. Deletion of this workshop directory and removal of its entry from [`kb/work/README.md`](../README.md).
 
