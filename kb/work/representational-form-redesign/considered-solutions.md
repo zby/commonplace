@@ -60,23 +60,23 @@ The first version of Option D kept three axes and let task-level representationa
 
 - A stripped binary, trained weights, and a 5M-line coupled codebase all fail under the same decomposition at a low budget. They are treated the same way, and the cause is opacity, not form.
 - Form must still separate prompts from code, and prompts from weights. Natural-language units are localized at the level of the task: the shared language assigns each unit a task-level meaning.
-- A prompt built from parts, or a system built from prompts, can be analysed part by part. That analysis is an idealization with conceded exceptions, so a second kind of derivation is needed beside the exact one.
+- A prompt built from parts, or a system built from prompts, can be analysed part by part. That analysis is an idealization with conceded exceptions, so a second warrant is needed beside the exact one.
 - The idealization holds for models that honor the units' meanings. Semantic leakage matters because it breaks the non-interference half of that condition.
-- Vocabulary: keep the three forms and register no new terms. The option is stated in the current definition's words (governing reference, opaque, localized) plus one sub-term, idealized derivation.
+- Vocabulary: keep the three forms. The option is stated in the current definition's words (governing reference, opaque, localized) plus one technical term, recursive decomposition. The word was chosen over *derivation* and *reading* because it points at the recursion: parts are split again until each is an atom that fits the budget.
 
 The revised option is:
 
-1. **Governing reference (what settles right versus wrong execution):** none (interpreted), a specification, or an adopted implementation (a frozen consumer package, such as an LLM checkpoint with its decoding settings). It no longer derives form.
-2. **Opacity (for question Q and budget B):** no available decomposition yields a warranted derivation, of the kind the question needs, within the budget. Scale, missing intermediate parts, and obfuscation are causes, not classes. A derivation is one of two kinds, and the question's tolerance decides which is enough:
+1. **Governing reference (what settles right versus wrong execution):** none (interpreted), a specification, or an adopted implementation (a frozen consumer package, such as an LLM checkpoint with its decoding settings). It no longer determines form.
+2. **Opacity (for question Q and budget B):** no available recursive decomposition, of the warrant the question needs, answers the question within the budget. A system small enough to understand whole is an atom, the base case, and is not opaque. Scale, missing intermediate parts, and obfuscation are causes, not classes. A decomposition carries one of two warrants, and the question's tolerance decides which is enough:
    - **Exact:** it uses the governing reference's own local rules. A counterexample shows a defect in the consumer or the reference.
    - **Idealized:** it uses a first-order model of the governing reference, with exceptions conceded and bounded for a declared use. A counterexample is an exception to price, or a refutation when unbounded or dominant.
 3. **Representational form (notation):** `formal-symbolic`, `natural-language`, `distributed-parametric`. Each form is the decomposition its notation supplies before any inspection work: exact compositional meaning at the level of the notation; conventional task-level meaning for each unit; or nothing above arithmetic. Form therefore gives the default derivation: exact, idealized, or none.
 
-Option C's 2×2 survives as the routes to black-box treatment, with the idealized derivation as a middle column: probe the parts to bound the exceptions, then derive across them.
+Option C's 2×2 survives as the routes to black-box treatment, with the idealized decomposition as a middle column: probe the parts to bound the exceptions, then compose across them.
 
-### Why the idealized derivation is needed
+### Why the idealized decomposition is needed
 
-Without it, Option D has only two verdicts for a prompt under an adopted model: derivable, which is false, or opaque, which puts a prompt in the same cell as a checkpoint. Neither matches practice. People build and analyse systems of prompts part by part, and the analysis works for questions that tolerate bounded exceptions. The idealized derivation states when that analysis is warranted, and why it fails for a zero-tolerance question such as a security guarantee.
+Without it, Option D has only two verdicts for a prompt under an adopted model: answerable from its parts, which is false without qualification, or opaque, which puts a prompt in the same cell as a checkpoint. Neither matches practice. People build and analyse systems of prompts part by part, and the analysis works for questions that tolerate bounded exceptions. The idealized decomposition states when that analysis is warranted, and why it fails for a zero-tolerance question such as a security guarantee.
 
 ### Summary comparison across test cases
 
@@ -88,8 +88,8 @@ Without it, Option D has only two verdicts for a prompt under an adopted model: 
 | Distinguishes 5M-line Python from raw weights | Partially | Yes | Blurs at scale | No (both `mechanistic + opaque`) | **Only by supplied decomposition** (both are opaque at a low budget; code keeps exact meaning for each unit, weights supply nothing above arithmetic) |
 | Treats a stripped binary like weights at a low budget | No | No | Partially (`flat-symbolic`) | Yes | **Yes** (both opaque; neither notation supplies a decomposition above the elementary level) |
 | Handles 4-weight toy model vs. 70B LLM | Awkward | Needs `opaque` | Both `distributed-parametric` | Separates by `opaque` | **Yes** (same form, opposite opacity verdict) |
-| Separates a prompt from code | By governance only | Yes | No (pinned prompt is `flat-symbolic`) | No | **Yes** (exact versus idealized derivation) |
-| Separates a prompt from weights when both lack an exact derivation | No (pinned prompt is symbolic and opaque) | By label only | By label only | No (same cell) | **Yes** (task-level localization gives the prompt an idealized derivation) |
-| Explains part-by-part analysis of prompt systems | No | No | No | No | **Yes** (idealized derivation, conditional on a model that honors the units' meanings) |
-| Adds registered vocabulary | No | No | Yes (a fourth form) | Yes (replaces form) | **No** (one sub-term inside the form definition) |
+| Separates a prompt from code | By governance only | Yes | No (pinned prompt is `flat-symbolic`) | No | **Yes** (exact versus idealized decomposition) |
+| Separates a prompt from weights when both lack an exact decomposition | No (pinned prompt is symbolic and opaque) | By label only | By label only | No (same cell) | **Yes** (task-level localization gives the prompt an idealized decomposition) |
+| Explains part-by-part analysis of prompt systems | No | No | No | No | **Yes** (idealized decomposition, conditional on a model that honors the units' meanings) |
+| Adds registered vocabulary | No | No | Yes (a fourth form) | Yes (replaces form) | **One term** (recursive decomposition, defined inside the form definition) |
 | Removes adoption-codification exception boilerplate across KB | No | Yes | Partially | Rewrites all form refs | **Yes** (`codification` = move to `formal-symbolic`; adopting a package = governance) |
