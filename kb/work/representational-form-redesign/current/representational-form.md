@@ -1,5 +1,5 @@
 ---
-description: "Definition — representational form names the notation an operative part is written in; three common forms are formal-symbolic, natural-language and distributed-parametric."
+description: "Definition — representational form names how an operative part is written down, as syntax only; three common forms are formal-symbolic, natural-language and distributed-parametric."
 type: types/definition.md
 brief: representational-form.brief.md
 tags: [learning-theory, artifact-analysis]
@@ -9,21 +9,23 @@ tags: [learning-theory, artifact-analysis]
 
 The **representational form** of an [operative part](../../../theory/definitions/operative-part.md) is the notation it is written in. It depends on nothing but the artifact: not on who consumes it, what is asked about it, or how much effort an inspector can spend.
 
-A notation is its syntax together with the shared conventions that give its units a meaning and say how they compose. The semantics that a particular consumer implements belongs to the [governing reference](./governing-reference.md), not to the form. English text run by a fixed model keeps its form: the model gives the text an exact semantics, but that semantics is carried in the model's weights and supplies no rule for each clause.
+A notation here means syntax only: the symbols used and the grammar that arranges them. No semantics is part of the form. Meaning has three other homes. Language users supply the conventional meaning of a unit. An executor supplies behavior. The [governing reference](./governing-reference.md), where there is one, settles which executions conform. How well a meaning predicts behavior belongs to the [decomposition class](./decomposition-class.md). English text run by a fixed model therefore keeps its form: the model gives the text an exact semantics, and the syntax is unchanged.
 
 Commonplace names three forms, because they cover almost every artifact it meets:
 
-- **`formal-symbolic`** (**`symbolic`** for short where unambiguous): a notation with explicit syntax and composition rules, precise enough for a mechanism to apply part by part. Source code, schemas, route tables, machine code and gate netlists are formal-symbolic.
-- **`natural-language`**: units composed by the conventions of a human language. Notes, policies, skills and most prompt text are natural-language.
-- **`distributed-parametric`** (**`parametric`** in tables): numerical parameters fitted by training. The notation supplies no named task rule for a parameter. In the usual case content is carried by magnitudes spread across many parameters. Checkpoints, adapters, embedding spaces and learned controllers are distributed-parametric. A small fitted model with named features is still distributed-parametric, and each weight has a readable role: in a 4-weight linear model it is the change in output per unit of one feature. A causal role discovered later in a large model is a different case, and it is a constructed decomposition, not part of the notation.
+- **`formal-symbolic`** (**`symbolic`** for short where unambiguous): discrete symbols arranged under an explicit grammar, so that a mechanism can tell what is well formed and where each unit starts and ends. Source code, schemas, route tables, machine code and gate netlists are formal-symbolic. So is an artificial language written for models, which has a grammar and no formal meaning.
+- **`natural-language`**: words arranged by the grammar of a human language. Notes, policies, skills and most prompt text are natural-language.
+- **`distributed-parametric`** (**`parametric`** in tables): an array of numerical magnitudes. The content is written as the sizes of the numbers, not as a choice among symbols. Checkpoints, adapters, embedding spaces and learned controllers are distributed-parametric. So is a 4-weight linear model, even though each weight there has a readable role. Such arrays are usually fitted by training, but fitting is a fact about the artifact's history and not the test: the same coefficients entered by hand have the same form. That the weights have an exact semantics under a tensor runtime does not bear on the form.
 
-The three are not an exhaustive classification. A notation that fits none of them, such as a photograph or a freehand sketch, is described directly. A visual medium does not decide the form: a diagram with explicit composition rules, such as a gate netlist drawn as a schematic, is `formal-symbolic`. A mixed artifact is split by operative part when its parts need different review evidence, invalidation or rollback.
+The three are not an exhaustive classification. A notation that fits none of them, such as a photograph or a freehand sketch, is described directly. A visual medium does not decide the form: a diagram drawn under an explicit grammar, such as a gate netlist drawn as a schematic, is `formal-symbolic`. A label is assigned at a stated grain, and the labels can overlap. Text in a restricted English with an explicit grammar passes both the `formal-symbolic` and the `natural-language` test; label it `formal-symbolic`, because the explicit grammar is the stricter property. A mixed artifact is split by operative part when its parts need different review evidence, invalidation or rollback.
 
 ## What the form tells you
 
 The form does two jobs.
 
-**It says what an author can point at and edit.** `formal-symbolic` and `natural-language` are **the localized forms**: an editor can identify a unit at a stated grain, and something gives that unit a meaning. For `formal-symbolic` it is the notation's rules. For `natural-language` it is the conventions of the language. Neither is a [governing reference](./governing-reference.md), which settles conformance and may be absent for ordinary prose. Localized does not mean that editing a unit has only local effects. An author can read one unit, such as a function or the clause *"preserve personal names"*, and revise it by intent. A weight in a large trained model has no such meaning to revise. The unit expresses only what its notation gives it: an instruction in a stripped binary can be edited, but it need not identify the commitment an author wants to revise. [Addressability](../../../theory/definitions/addressable-theory.md) follows from this.
+**It says which units an author can point at.** `formal-symbolic` and `natural-language` are **the localized forms**: the grammar lets an editor identify a unit at a stated grain, such as a function or the clause *"preserve personal names"*. A large trained model's layout delimits tensors, rows and heads, but none of them is a unit an author chose to express one thing. Localized does not mean that editing a unit has only local effects.
+
+Pointing at a unit is not yet revising it by intent. That also needs a meaning the author knows, and the form does not supply one. Knowing the syntax and knowing its interpretation are separate things an author or inspector holds. For source code the author uses the language's semantics. For a prompt the author uses the conventions of English, as an approximation of what the model does. An instruction in a stripped binary can be pointed at and edited, but it need not identify the commitment an author wants to revise. [Addressability](../../../theory/definitions/addressable-theory.md) depends on the form together with that semantics.
 
 **It is the first input to the [decomposition class](./decomposition-class.md).** The notation says which units come with the artifact before any inspection work. Whether those units answer a question is a separate matter. It depends also on the artifact's structure, the consumer, the question, the budget and what the inspector holds, and the decomposition class states the result.
 
@@ -36,12 +38,12 @@ The form does not predict how an artifact can be inspected. A stripped binary is
 - **Not [storage substrate](../../../theory/definitions/storage-substrate.md).** Markdown or a database record can be `natural-language`, `formal-symbolic`, or mixed by operative part. A vector store can expose `natural-language` text while it ranks by `distributed-parametric` embeddings.
 - **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact on a consumption path.
 - **Not consumption path.** **Prompt** names the role of supplying input to a model. It is not a fourth form, and an assembled prompt can mix `natural-language` and `formal-symbolic` parts. Name the concrete artifact when the category adds nothing. Use **prompt** when supplying model input is the point, and **natural-language** when the form is the point. Keep **prose** for editorial surface, quotations and named review machinery.
-- **Not deployment scope.** *Localized* means notation rules or language conventions give identifiable units a meaning. It does not mean the content is specific to one deployment.
+- **Not deployment scope.** *Localized* means the grammar gives an editor identifiable units. It does not mean the content is specific to one deployment.
 
 ## Misuse Cases
 
 - Drawing an inspection conclusion from the form alone, such as "it is symbolic, so it can be read". State the decomposition class.
-- Calling learned weights `formal-symbolic` because a tensor runtime executes specified arithmetic on them.
+- Changing a form label because the semantics changed, for example calling learned weights `formal-symbolic` because a tensor runtime executes specified arithmetic on them.
 - Calling a prompt `formal-symbolic` or *codified* because its outputs repeat under a pinned model, or because a model package was adopted.
 - Calling free-text rules `formal-symbolic` or *codified* because they sit inside schema-checked JSON or YAML fields. The schema covers the envelope, and the rule strings stay `natural-language`.
 - Calling `natural-language` fragments, bullets or field values *prose* when the form is what is being classified.

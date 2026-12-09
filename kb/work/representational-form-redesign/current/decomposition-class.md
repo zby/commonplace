@@ -7,7 +7,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Decomposition class
 
-The **decomposition class** of an artifact says which kind of decomposition is available to settle a question Q about it within a budget B. It is stated for the artifact under a named consumer, such as an interpreter, a validator, a model or a human reader. There are three classes: **exact**, **idealized** and **none**. Commonplace needs the class because it tells an evaluator what to do: answer Q from the decomposition, probe the parts to bound their exceptions and then compose, or probe the whole system.
+The **decomposition class** of an artifact says which kind of decomposition is available to settle a question Q about it within a budget B. It is stated for the artifact under a named consumer, such as an interpreter, a validator, a model or a human reader. There are three classes: **exact**, **idealized** and **none**. Commonplace needs the class because it tells an evaluator what to do: answer Q from the decomposition, rely on a measured bound for the parts' exceptions and then compose, or gather evidence about the whole system, usually by probing it.
 
 ## The three classes
 
@@ -19,7 +19,7 @@ The **decomposition class** of an artifact says which kind of decomposition is a
 
 ## Assigning the class
 
-1. **Fix the case.** Name the operative part, the consumer, the question, the budget and what the inspector holds. The question has three parts: the input domain, the property asked about, and the tolerance for exceptions. What the inspector holds includes sources, certificates, proofs and tools.
+1. **Fix the case.** Name the operative part, the consumer, the question, the budget and what the inspector holds. The question has three parts: the input domain, the property asked about, and the tolerance for exceptions. Where the tolerance is a rate or a cost, state the input stream it is measured over: a clerk who mishandles every foreign address meets a 1% tolerance in one office and fails it in another. What the inspector holds includes sources, certificates, proofs, tools and knowledge of what the units mean.
 2. **List the decompositions available within B.** Start with the units that the notation and the artifact's own structure supply. Add any recovered or constructed decomposition and any checked proxy.
 3. **Select.** The class is exact if any listed decomposition settles Q exactly. Otherwise it is idealized if any meets Q's tolerance. Otherwise it is none.
 
@@ -64,13 +64,13 @@ The class is per question. A 5M-line coupled codebase is none for a global behav
 
 The class is a fact about what an inspector can do now, not about the artifact alone. Two inspectors with the same time and memory can reach different classes because only one holds a checkable certificate. A published decompiler or interpretability dictionary makes a decomposition available and can change the class.
 
-A stripped binary shows this. Take the question *"does the binary ever write outside its working directory?"* at a modest budget. Its source, when the inspector has it, is a decomposition of the binary by proxy:
+A stripped binary shows this. Take the question *"does the binary ever write outside its working directory?"* at a modest budget. The question tolerates no exceptions. Its source, when the inspector has it, is a decomposition of the binary by proxy:
 
 | What the inspector holds | Class of the binary for this question |
 |---|---|
 | The source, a checked tie to the binary such as a reproducible build, and the compiler and runtime semantics that the build relied on | Exact, if reading the source settles the question within B |
-| The source, with only a claim that the binary was built from it | None established. The source is a candidate to test. The class becomes idealized when probing bounds the discrepancies within the question's tolerance, and exact when the tie is checked |
-| No source | None, until a recovery is made |
+| The source, with only a claim that the binary was built from it | None established. The source is a candidate to test, and the class becomes exact when the tie is checked. Sampling cannot help here: runs with no outside write do not show there is none. For a question that tolerates a rate of departures, such as how often the binary retries a failed request, probing can bound the discrepancies, and the class is then idealized |
+| No source and nothing else that bears on the question | None established, and none once the affordable alternatives are excluded |
 
 A question that tolerates no exceptions, such as whether the binary carries a backdoor, needs the checked tie. Other questions need no source. The return value of a short straight-line routine is read from its instructions, and the class is exact.
 
@@ -81,17 +81,19 @@ A change to the artifact, the consumer or the inspector's holdings moves the cla
 - **[Codification](../../../theory/definitions/codification.md).** Rewriting *"require approval"* as a validator moves *"is an approval present?"* from idealized to exact. It does not move *"is the approval adequate?"*. Codification names the rewriting, not the move: a proof can make a question exact with nothing codified.
 - **Stripping or obfuscating** moves a question that was read from the source structure from exact to none.
 - **Decompiling, or building and testing an interpretability decomposition,** moves the questions the result answers from none to exact or idealized.
-- **Adopting a model package** moves nothing: a behavioral question about a prompt is idealized before and after.
+- **Adopting a model package** moves nothing by itself. The same evidence for the same behavioral question supports the same class before and after.
 
-The exact class assumes a mechanism with no bugs and no hardware faults. Taken literally, that assumption is also an idealization. This definition makes it without qualifying each use of "exact". It matters only for unusually strict uses, such as security work that must price induced memory faults.
+The exact class assumes an execution model: a mechanism with no bugs and no hardware faults. Taken literally, that assumption is also an idealization. This definition makes it without qualifying each use of "exact". It matters only for unusually strict uses, such as security work that must price induced memory faults.
 
 ## From representational form to the class
 
-[Representational form](./representational-form.md) is the simplest fact about an artifact: the notation it is written in. It enters at step 2 of the procedure. The form says which units come with the notation before any inspection work:
+[Representational form](./representational-form.md) is the simplest fact about an artifact: the notation it is written in. It enters at step 2 of the procedure. Form is syntax only, so it says which units the artifact is written in before any inspection work. It does not say what they mean:
 
-- A `formal-symbolic` notation has units with rules a mechanism can apply.
-- A `natural-language` notation has units with conventional meanings.
-- A `distributed-parametric` notation usually has no units above arithmetic.
+- A `formal-symbolic` notation has units that an explicit grammar delimits.
+- A `natural-language` notation has the words, clauses and sentences of a human language.
+- A `distributed-parametric` notation has numbers and the tensors, rows and heads its layout delimits. None of these comes with a task-level rule.
+
+The rule for each unit comes from the consumer and what it is held to. That is why the table below needs the consumer beside the form.
 
 The usual results are:
 
@@ -128,7 +130,7 @@ The three forms are not an exhaustive classification. They name the notations Co
 - Treating representational form or the kind of consumer as the class, for example calling any `formal-symbolic` artifact exact, any `distributed-parametric` artifact none, or every question about a model's output idealized.
 - Calling a claimed source or a recovered decomposition idealized when nothing bounds its discrepancies.
 - Reporting none when only the search so far came up empty; that is none established.
-- Treating passive probe decodability in weights as an available decomposition; constructed parts need an interventional test on a stated input set.
+- Treating passive probe decodability in weights as an available decomposition; a claim that a part carries a causal role needs an interventional test on a stated input set. A constructed decomposition proved equivalent to the original on the whole domain is exact without one.
 - Treating an idealized decomposition as enough for a question that tolerates no exceptions.
 
 ---

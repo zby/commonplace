@@ -10,11 +10,13 @@ The **governing reference** is the standard that mechanically settles whether a 
 
 There are three cases:
 
-1. **No governing reference (interpreted).** No mechanical standard fixes the permitted outputs. A human or a model reinterprets the artifact on each use. The text can still settle a point: a reader judges that a clause is clear, and violating it is interpreter noncompliance. An unsettled boundary is underspecification.
+1. **No governing reference (interpreted).** No mechanical standard fixes the permitted outputs. A human or a model reinterprets the artifact on each use, by the shared conventions of its language. The text can still settle a point: a reader judges that a clause is clear, and violating it is interpreter noncompliance. An unsettled boundary is underspecification.
 2. **A specification.** Users hold consumers to an articulated standard, schema or formal semantics, such as the C11 standard, JSON Schema or Python's language reference. A consumer that departs from it is buggy ([implementations do not establish shared semantics](../../../theory/implementations-do-not-establish-shared-semantics.md)).
 3. **An adopted implementation.** Users adopt a frozen consumer package as the standard for an operation. Examples are a legacy interpreter with no written specification, and an LLM checkpoint together with its decoding procedure and runtime settings.
 
-In the second and third cases the consumer is **reference-governed**: a mechanical reference settles what conforms, including any declared variation, external selection or excluded guarantee, without reader judgment.
+In the second and third cases the consumer is **reference-governed**: a mechanical reference fixes the criterion for what conforms, without reader judgment. The criterion can be a single result, a set of admissible outcomes, a distribution, or a result that depends on a declared external choice. Fixing the criterion is separate from the evidence that decides one conformance claim: a single draw cannot show that a sampler implements the required distribution.
+
+Adopting an implementation changes the semantics that governs a text while its syntax stays the same. An English prompt under an adopted model package has an exact, mechanical semantics: what the package does with it. That change is recorded here and not in the [representational form](./representational-form.md). The form stays `natural-language`, because form is syntax only. Authors still write and revise the text by the conventions of English, as an approximation of the package's semantics. The package's semantics supplies no rule for each clause, so adoption alone does not change the [decomposition class](./decomposition-class.md): the same evidence for the same question supports the same class.
 
 *No governing reference* is a fact about practice: users hold the consumer to no mechanical standard. A review that could not find out what users hold the consumer to reports that the reference is not established. That is a fact about the review, not a fourth case.
 

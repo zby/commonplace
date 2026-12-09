@@ -36,7 +36,7 @@ Even when a constructed dictionary clears Rungs 2 and 3 for predicting forward-p
 
 ## Scope
 
-This boundary applies whenever an inspector constructs higher-level units over `distributed-parametric` state after training. Architectures that install explicit symbolic bottlenecks or algebraic vector-binding interfaces by specification carry exact rules at those declared interfaces, though learned encoders feeding them remain subject to the same interventional check.
+This boundary applies whenever an inspector constructs higher-level units over `distributed-parametric` state after training and claims that a unit carries a causal role. A constructed decomposition that is proved equivalent to the original on its whole domain, such as a factoring of a small network's weight matrices, is exact for forward behavior and needs no intervention test. Architectures that install explicit symbolic bottlenecks or algebraic vector-binding interfaces by specification carry exact rules at those declared interfaces, though learned encoders feeding them remain subject to the same interventional check.
 
 ---
 

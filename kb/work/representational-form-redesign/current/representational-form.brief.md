@@ -1,6 +1,6 @@
 ---
 type: types/write-brief.md
-description: "Commission for representational-form.md: define representational form by notation alone, with three common forms that are not exhaustive, and leave inspection predictions to decomposition class."
+description: "Commission for representational-form.md: define representational form by notation alone, meaning syntax with no semantics, with three common forms that are not exhaustive, and leave inspection predictions to decomposition class."
 ---
 
 # Brief: Representational form
@@ -11,9 +11,9 @@ Define `representational form` as the notation an operative part is written in, 
 
 ## Must keep
 
-- Form defined by notation alone, independent of consumer, question and budget.
+- Form defined by notation alone, independent of consumer, question and budget. Notation means syntax only (operator, 2026-12-09): no semantics is part of the form, so a change of governing semantics cannot change it.
 - The three forms `formal-symbolic` / `symbolic`, `natural-language` and `distributed-parametric` / `parametric`, stated as the common cases and not as an exhaustive classification.
-- The two jobs form still has: it says what an author can point at and edit (the localized forms), and it is the first input to the decomposition class.
+- The two jobs form still has: it says which units an author can point at (the localized forms; revising by intent also needs a semantics the author knows), and it is the first input to the decomposition class.
 - Mixed artifacts split by operative part.
 - The exclusions against storage substrate, behavioral authority, consumption path (prompt is not a fourth form) and deployment scope.
 

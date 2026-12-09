@@ -16,7 +16,7 @@ Under [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-t
 
 The operator selected Option E on 2026-12-09 and refined it in conversation the same day. Three terms replace the single path-relative definition:
 
-- **Representational form** is the notation an operative part is written in. It depends on nothing but the artifact. The three forms are the common cases and are not an exhaustive classification.
+- **Representational form** is the notation an operative part is written in, meaning its syntax only. No semantics is part of the form. It depends on nothing but the artifact. The three forms are the common cases and are not an exhaustive classification.
 - **Governing reference** is what a consumer is held to: nothing, a specification, or an adopted implementation. It settles conformance and failure diagnosis and does not change the form.
 - **Decomposition class** carries the predictions about inspection. For an artifact under a consumer, a question and a budget, it is exact, idealized or none. It is derived from the form, the artifact's structure, the consumer, the question, the budget, and what else the inspector holds.
 
