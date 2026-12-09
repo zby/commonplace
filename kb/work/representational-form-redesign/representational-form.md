@@ -52,7 +52,7 @@ The governing reference settles failure diagnosis, which opacity cannot ([prompt
 - With **no governing reference**, an unwanted output from a prompt is diagnosed against the English requirement as underspecification or interpreter noncompliance.
 - Under **an adopted implementation**, execution conforms to the package (including declared sampling variation). Missing the caller's goal is inadequacy of the prompt–package program to the requirement, while the author's English reading acts as a coarse behavioral prediction tested against the package.
 
-Because the governing reference attaches to the artifact–consumer relation rather than deriving form, one stored object can sit under different references without changing form. Model weights executed by a tensor runtime sit under the runtime's arithmetic specification while remaining `distributed-parametric`, and adopting a model package changes conformance governance while leaving the prompt `natural-language`.
+Because the governing reference attaches to the artifact–consumer relation and does not determine form, one stored object can sit under different references without changing form. Model weights executed by a tensor runtime sit under the runtime's arithmetic specification while remaining `distributed-parametric`, and adopting a model package changes conformance governance while leaving the prompt `natural-language`.
 
 ## Recursive decomposition and opacity
 
@@ -60,7 +60,7 @@ A **recursive decomposition** (*decomposition* for short) answers a question abo
 
 The recursion runs down to **atoms**: parts small enough that their rule as a whole fits the budget without further splitting. A 3-gate circuit or a 4-weight linear model is an atom — the one-level base case where no intermediate parts exist and none are needed. At every level of a deeper tree, the same condition holds: the local rules held in view at that level, together with their composition, fit the budget. Under a per-step working-set limit — or under a total-effort budget when untouched parts' rules are already established — the budget binds per level rather than on total system size: the inspector descends only the branches the question touches and uses untouched parts by their rules alone. Where untouched summaries must be verified from scratch, that verification still counts toward total effort unless reused across questions ([pre-inspection dependency structure predicts accurate local reading](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)). Better tools or domain expertise enlarge what fits as an atom.
 
-**Decomposition is not execution.** Execution runs the system on a single input (such as one forward pass). For any reference-governed system execution is exact and cheap, answers for that input only, and becomes black-box probing when repeated across inputs. Two neighboring derivations fit inside recursive decomposition without dividing the whole artifact into modules:
+**Decomposition is not execution.** Execution runs the system on a single input (such as one forward pass). For any reference-governed system execution is exact and cheap, answers for that input only, and becomes black-box probing when repeated across inputs. Two neighboring cases fit inside recursive decomposition without dividing the whole artifact into modules:
 
 - **Independent single-part read:** reading one addressed unit whose answer does not depend on the unread remainder, such as one entry in a large route table, is a decomposition in which one part suffices.
 - **Checked proxy:** checking a proxy tied to the artifact — a proof certificate, a type or schema invariant, or a proved sound abstraction — relocates the recursive decomposition onto the proxy ([an inspector reading less than an artifact needs non-reading warrant for the rest](../../theory/an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md)).
@@ -81,7 +81,9 @@ An inspection budget is not a single scalar. A decomposition can incur different
 | Bounding exceptions | For an idealized decomposition, probing to establish the bound and bearing remaining exceptions | Samples, error consequences |
 | Checking | Letting a second inspector confirm each step | Step size a checker must redo |
 
-Two kinds of limit apply together: per-step limits (such as holding and checking; [feasibility is the heaviest fork's net load](../../theory/feasibility-is-the-heaviest-forks-net-load.md)) and total limits across all steps (such as obtaining, composing, and bounding exceptions). A decomposition fits the budget only when it meets both. Some costs are prepaid: a reader who knows a notation gets its unit boundaries and local unit rules without discovery work — though locating every part in the artifact that touches Q still depends on how the artifact is laid out ([Larkin and Simon 1987](../../sources/larkin-simon-why-a-diagram.ingest.md)) — whereas a constructed weight dictionary must be paid for in full.
+Two kinds of limit apply together: per-step limits (such as holding and checking; [feasibility is the heaviest fork's net load](../../theory/feasibility-is-the-heaviest-forks-net-load.md)) and total limits across all steps (such as obtaining, composing, and bounding exceptions). A decomposition fits the budget only when it meets both. Some costs are prepaid. A reader who knows a notation gets its unit boundaries and local unit rules without discovery work. A constructed weight dictionary must be paid for in full.
+
+One cost is not prepaid by a notation: finding the parts a question touches. Take a configuration file with 2,000 settings and the question "does anything override `timeout`?". If overrides may appear anywhere, the reader scans the whole file to answer no. If every override sits under its setting, one look answers it. The notation and the content are the same, and only the layout differs ([Larkin and Simon 1987](../../sources/larkin-simon-why-a-diagram.ingest.md) model the same difference for a list and a diagram).
 
 Common causes of opacity are binding costs rather than classes of artifact:
 
@@ -98,7 +100,7 @@ At a low budget, a stripped binary, a 70B checkpoint, and a 5M-line tightly coup
 
 A recursive decomposition carries one of two warrants:
 
-- **Exact decomposition:** every part rule and composition rule is the governing reference's own, or a coarser rule checked within the budget to cover it (such as a proved sound abstraction). A counterexample shows a defect in the consumer, the reference, or the covering check. Modular code under its language semantics is the standard case.
+- **Exact decomposition:** every part rule and composition rule is the governing reference's own, or a coarser rule checked to cover it (such as a proved sound abstraction). The check can be prepaid, as with a soundness proof done once. A counterexample shows a defect in the consumer, the reference, or the covering check. Modular code under its language semantics is the standard case.
 - **Idealized decomposition:** at least one atom rule (*the part does what its description says*) or composition rule (*the parts do not interfere*) comes from a first-order model of the governing reference rather than the reference itself. Exceptions are conceded and bounded. The decomposition is warranted when it fits the budget and passes idealization assessment for Q: a declared use, named omitted mechanisms, an empirically probed consequence bound, and explanatory dominance ([domain pricing routes an exception to idealization assessment but does not decide it](../../theory/domain-pricing-routes-an-exception-to-idealization-assessment.md)). A counterexample is an exception to price, or a refutation when unbounded or dominant for the declared use.
 
 | Atom | Its rule as a whole | Warrant |
@@ -107,7 +109,16 @@ A recursive decomposition carries one of two warrants:
 | Library function | Stated contract | Exact if verified against the reference; idealized if taken from prose docs |
 | Model call with a short prompt | Conventional meaning of the prompt | Idealized, with its exception bound established by probing |
 
-**Coarsening is not idealizing.** An exact decomposition can fit the budget and still return **no answer** to Q when coarser sound rules merge two cases Q must separate: interval analysis `[1, 3]` proves `x > 0` exactly while staying silent on whether `x = 2` is reachable ([Cousot and Cousot 1977](../../sources/cousot-abstract-interpretation-1977.ingest.md)). Proved sound abstractions (including solver widening to save composing cost) *coarsen*: they lose answers without ever giving a false one, keeping the system non-opaque for questions the coarse bound settles and leaving it opaque for finer questions it goes silent on. Idealized decompositions (including unproved heuristic codebase abstractions) *answer while conceding bounded exceptions*. A zero-tolerance question such as a security guarantee therefore rejects an idealized decomposition yet accepts a coarser proved-sound exact one. Warrant also shifts what probing does: exact decomposition needs no probing for its derived answer; idealized decomposition probes part by part to bound exceptions before composing across parts; opacity leaves only probing of the whole.
+**Coarsening is not idealizing.** An exact decomposition can fit the budget and still return **no answer** to Q. This happens when its coarser sound rules merge two cases that Q must separate. An interval analysis that gives `[1, 3]` proves `x > 0`. It is silent on whether `x = 2` is reachable ([Cousot and Cousot 1977](../../sources/cousot-abstract-interpretation-1977.ingest.md)).
+
+The two kinds of loss differ:
+
+- A proved sound abstraction *coarsens*. It loses answers and never gives a false one. Widening in a solver is the same trade: it gives up precision to make composing fit the budget.
+- An idealized decomposition *answers and concedes bounded exceptions*. An unproved heuristic abstraction of a codebase is of this kind.
+
+A zero-tolerance question, such as a security guarantee, therefore rejects an idealized decomposition and accepts a coarser proved-sound one. A silent decomposition does not by itself make the system opaque for Q. The system is opaque only when no other available decomposition answers Q within the budget.
+
+The warrant also changes what probing does. An exact decomposition needs no probing for the answer it gives. An idealized decomposition probes part by part to bound the exceptions, then composes across the parts. Opacity leaves only probing of the whole.
 
 ### Two rule sets and the two gaps from localization
 
@@ -130,16 +141,24 @@ A localized artifact admits an exact decomposition through its notation only whe
 | Form | Warrant of the notation-supplied decomposition | What a counterexample shows |
 |---|---|---|
 | `formal-symbolic` | Exact under a mechanical reference (specification or adopted implementation); drops to idealized when read by an interpreting model | Under a mechanical reference: a defect in consumer, reference, or covering check. Under an interpreting model: an exception to price or refutation of the idealization |
-| `natural-language` | Idealized for behavior (exact only for what the text permits as an unpinned standard) | An exception to price, or a refutation if unbounded or dominant for the declared use |
-| `distributed-parametric` | None supplied; a constructed dictionary must earn interventional replacement and dominance | Nothing, until a first-order model exists |
+| `natural-language` | Idealized for behavior (exact only for what the text permits, when no reference governs) | An exception to price, or a refutation if unbounded or dominant for the declared use |
+| `distributed-parametric` | None supplied; a constructed dictionary must pass interventional replacement and earn dominance | Nothing, until a first-order model exists |
 
 ### Part-by-part reading of natural language and constructed weight dictionaries
 
-Analysing a multi-part prompt or multi-prompt workflow part by part relies on the first-order idealization that each part does what its language says and parts do not interfere. That idealization holds only for a **selected class of consumers** — models trained and chosen to follow instructions by their conventional meanings and keep cross-part interference small — safeguarded against circularity by testing models independently of the target system and recognizing that bounds loosen on adversarial inputs, long contexts, and rare combinations.
+Analysing a multi-part prompt or a multi-prompt workflow part by part relies on a first-order idealization: each part does what its language says, and the parts do not interfere. The idealization holds only for a **selected class of consumers**. These are models trained and chosen to follow instructions by their conventional meanings and to keep interference between parts small. Two conditions keep this from being circular. The property is tested per model, independently of the system under analysis. The bound is loosest where selection is weakest: adversarial inputs, long contexts, and rare combinations.
 
-Even on selected models, the two omitted mechanisms — departing from a part's meaning and cross-part interference in unscoped context ([LLM context is composed without scoping](../../theory/llm-context-is-composed-without-scoping.md)) — require separate bounds. [Semantic leakage](../../sources/semantic-leakage-lms-gonen.ingest.md) (undue influence from surrounding prompt content, which Gonen et al. report increased after instruction tuning in compared Llama models) directly attacks non-interference: a part's isolated probe bound fails to transfer into context, adding a clause does not repair it because no clause was violated ([context contamination operates below an agent's compliance reasoning](../../theory/context-contamination-operates-below-an-agents-compliance-reasoning.md)), and leakage grows with surrounding context where decomposition is needed most. Enforcing narrow interfaces across separate harness-mediated model calls tightens that interference bound without changing its idealized kind.
+Even on selected models, the two omitted mechanisms need separate bounds. One is the consumer departing from a part's meaning. The other is interference between parts in an unscoped context ([LLM context is composed without scoping](../../theory/llm-context-is-composed-without-scoping.md)).
 
-For `distributed-parametric` weights, constructing an idealized decomposition (such as a sparse-autoencoder or causal-abstraction dictionary) faces a stricter prerequisite than passive probe decodability: validation requires **interventional replacement** on a stated input set showing that substituting the internal state produces the predicted output change ([Geiger et al. 2021](../../sources/geiger-causal-abstractions-of-neural-networks.ingest.md)), and even forward-pass replacement for one variable establishes neither multi-variable composition nor the safety of a lasting parameter edit ([locating an intervention point does not establish safe repair](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md)).
+[Semantic leakage](../../sources/semantic-leakage-lms-gonen.ingest.md) is undue influence from surrounding prompt content. Gonen et al. report that it increased after instruction tuning in the Llama models they compared. It attacks non-interference in three ways:
+
+- A bound measured by probing a part alone does not transfer to the part in its context.
+- Adding a clause does not repair it, because no clause was violated ([context contamination operates below an agent's compliance reasoning](../../theory/context-contamination-operates-below-an-agents-compliance-reasoning.md)).
+- It grows with the surrounding context, which is where decomposition is needed most.
+
+Separate model calls with narrow interfaces enforced by a harness tighten the interference bound. The decomposition stays idealized.
+
+For `distributed-parametric` weights, an idealized decomposition must be constructed, for example as a sparse-autoencoder or causal-abstraction dictionary. Showing that a probe can decode a variable from an internal state does not validate it. Validation requires **interventional replacement** on a stated input set: substituting the internal state produces the predicted change in output ([Geiger et al. 2021](../../sources/geiger-causal-abstractions-of-neural-networks.ingest.md)). A successful replacement for one variable still leaves two things open. It does not show that several variables compose. It does not show that a lasting parameter edit is safe ([locating an intervention point does not establish safe repair](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md)).
 
 ### Two routes to black-box treatment
 
