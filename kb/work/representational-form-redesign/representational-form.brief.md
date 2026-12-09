@@ -1,32 +1,30 @@
 ---
 type: types/write-brief.md
-description: "Commission for representational-form.md: define the three forms by notation-supplied decomposition, keep governing reference and opacity separate, and define recursive decomposition with exact and idealized warrants."
+description: "Commission for representational-form.md: define representational form by notation alone, with three common forms that are not exhaustive, and leave inspection predictions to decomposition class."
 ---
 
 # Brief: Representational form
 
 ## Intent
 
-Define `representational form` (`formal-symbolic` / `symbolic`, `natural-language`, `distributed-parametric` / `parametric`) by the decomposition an operative part's notation supplies before inspection work, while keeping the **governing reference** (`none`, `specification`, `adopted implementation`) and **opacity** (whether a **recursive decomposition** answers question Q within budget B at the warrant Q requires) as separate operational questions inside the same definition note. An architect or reviewer consulting this definition should be able to classify mixed artifacts by operative part, separate prompts from both code and weights, diagnose failures by governing reference, and distinguish exact from idealized decomposition warrants.
+Define `representational form` as the notation an operative part is written in, under Option E as the operator selected and refined it on 2026-12-09 ([considered solutions](./considered-solutions.md)). A reader should be able to label an artifact's form without knowing its consumer, a question or a budget, and should be sent to [decomposition class](./decomposition-class.md) for any prediction about inspection.
 
 ## Must keep
 
-- Both boundaries around prompts: task-level unit localization separating prompts from weights, and readable mechanical consumer rules separating `formal-symbolic` code from `natural-language` prompts.
-- Governing reference on the artifact–consumer relation: preserve the failure-diagnosis split from `prompting-changes-failure-diagnosis-with-the-semantic-reference.md` and keep model-version pinning distinct from adopting a frozen package as a conformance reference.
-- `Recursive decomposition` (with `atom` as its one-level base case, separate warrants for predicting across an input class versus predicting a lasting edit, and non-modular shortcuts via independent single-part reads and checked proxies) contrasted with single-input execution.
-- Inspection budget costs presented explicitly as illustrative, non-exhaustive examples under joint per-step and total limits, retaining the layout-search qualification on prepaid notation units.
-- Separation of proved-sound *coarsening* (losing answers and going silent without false answers, accepted by zero-tolerance questions) from *idealizing* (answering with conceded, bounded exceptions under the four ideal-type commitments, rejected by zero-tolerance questions).
-- Interventional replacement on a stated input set (rather than passive probe decodability) as the prerequisite for constructed weight decompositions, and consumer-class selection plus unscoped-context interference bounds for part-by-part natural-language reading.
-- `Codification` reserved for moving an operation into `formal-symbolic` form under a mechanical consumer whose rule can be read, contrasted with *adopting a model package*; Turing's clerk instructions kept `natural-language` under a `specification` governing reference (crossing into `formal-symbolic` only under an explicit formal grammar), while workflow human-approval steps stay `formal-symbolic` with a declared external selection.
+- Form defined by notation alone, independent of consumer, question and budget.
+- The three forms `formal-symbolic` / `symbolic`, `natural-language` and `distributed-parametric` / `parametric`, stated as the common cases and not as an exhaustive classification.
+- The two jobs form still has: it says what an author can point at and edit (the localized forms), and it is the first input to the decomposition class.
+- Mixed artifacts split by operative part.
+- The exclusions against storage substrate, behavioral authority, consumption path (prompt is not a fourth form) and deployment scope.
 
 ## Must exclude
 
-- Reclassifying model weights under a tensor runtime or an English prompt under an adopted model package as `formal-symbolic`, or carrying historical ADR meta-commentary in the reader-facing definition.
-- Presenting the example budget costs as an exhaustive taxonomy or fixing a single scalar budget metric such as description length alone.
-- Using `near-decomposability` for prompt, workflow, or code modularity (reserved in the vocabulary collision ledger strictly for Simon's dynamic-systems model).
-- Introducing unapproved technical coinages beyond `recursive decomposition` (`exact` and `idealized` decomposition, `atom`), such as *execution governance*, *mechanistically fixed*, *implementation-pinned*, *exact/idealized non-opacity*, *localized semantics*, *decomposition approach*, or *derivation* (which collides with `derived-from` and formal-semantics derivability).
-- Treating passive probe decodability as a validated weight decomposition, or treating forward-pass interventional replacement as establishing lasting parameter-edit safety.
+- Any inspection prediction drawn from form alone.
+- Definitions of recursive decomposition, the budget, exact and idealized, or opacity. These belong to `decomposition-class.md`.
+- The governing reference's definition. It belongs to `governing-reference.md`.
+- Reclassifying weights under a tensor runtime, or a prompt under an adopted model package, as `formal-symbolic`.
 
 ## Reserved decisions
 
-- Adding or renaming registered terms in the root `AGENTS.md` vocabulary table, or splitting sections out of `representational-form.md` into sibling notes (`symbolic-specification-does-not-guarantee-affordable-inspection.md`, `english-can-approximate-a-model-defined-prompt-language.md`) without coordinated migration across dependent definitions and hubs.
+- Adding a named form beyond the three.
+- Changing the `AGENTS.md` vocabulary entries for representational form, decomposition class or governing reference.

@@ -82,7 +82,7 @@ The three forms are not an exhaustive classification. They name the notations Co
 
 ## Exclusions
 
-- **Not the governing reference.** The [governing reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) settles what counts as right execution and who is at fault when the consumer departs. Holding a consumer to rules does not make a decomposition exact. Whether departures occur depends on the consumer.
+- **Not the governing reference.** The [governing reference](./governing-reference.md) settles what counts as right execution and who is at fault when the consumer departs. Holding a consumer to rules does not make a decomposition exact. Whether departures occur depends on the consumer.
 - **Not [representational form](../../theory/definitions/representational-form.md).** Representational form names the notation an artifact is written in: `formal-symbolic`, `natural-language` or `distributed-parametric`. It depends on nothing but the artifact. The class is worked out from the form together with the artifact's structure, the consumer, the question and the budget (see below).
 - **Not [addressability](../../theory/definitions/addressable-theory.md).** A 5M-line codebase and a checkpoint can share the none class for a global question, yet the codebase still has functions an author can point at and edit. Addressability and the notation label record that difference.
 - **Not black-box access.** A black box has inaccessible internals. A system in the none class may be fully open to view; no available decomposition answers Q within B.
