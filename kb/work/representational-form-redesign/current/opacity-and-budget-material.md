@@ -31,7 +31,7 @@ Common causes of the none class are binding costs, not kinds of artifact:
 - **Deliberate obfuscation** raises obtaining cost by design.
 - **A zero-tolerance question** makes exception cost unbounded, ruling out idealized decompositions (while still permitting coarser proved-sound checks; see [coarsening goes silent where idealization concedes exceptions](./coarsening-goes-silent-where-idealization-concedes-exceptions.md)).
 
-At a low budget, a stripped binary, a 70B checkpoint, and a 5M-line tightly coupled codebase all fail source-structure reading and are probed as black boxes. They differ in which decomposition might become available. A stripped binary was compiled from compact source. If the inspector holds that source and a checked build ties it to the binary, the class is exact through the source; decompilation may also recover structure at a higher budget. Trained weights were fitted directly at the parameter level, their training code is not a decomposition of what they compute, and no compact higher-level decomposition is guaranteed.
+At a low budget, a stripped binary, a 70B checkpoint, and a 5M-line tightly coupled codebase all fail source-structure reading and are probed as black boxes. They differ in which decomposition might become available. A stripped binary was compiled from compact source. If the inspector holds that source, a checked build ties it to the binary, and the compiler and runtime semantics are relied on, the class is exact through the source for the questions the source settles; decompilation may also recover structure at a higher budget. Trained weights were fitted directly at the parameter level, their training code is not a decomposition of what they compute, and no compact higher-level decomposition is guaranteed.
 
 [Elmoznino et al.'s complexity-based compositionality](../../../sources/complexity-based-theory-of-compositionality.ingest.md) illustrates what formalizing a single cost looks like: charging only total description length (composing function `K(f)` plus error-correction bits `K(Z|W, f)`) already shows why a zero-error lookup table scales poorly, why parts + exceptions mirror idealized rules, and why recovering intrinsic parts is intractable. Practical inspection differs by admitting whichever cost binds (not description length alone), enforcing per-step limits alongside total limits, and judging exceptions against the question's tolerance rather than their average.
 
@@ -45,7 +45,7 @@ Every reference-governed system has exact elementary rules (gates, instructions,
 |---|---|---|
 | Source code under a specification | Exact; too numerous to compose at scale | Language semantics: exact by compiler/runtime conformance, affordable when modular |
 | Prompt under an adopted model | Exact; too numerous to compose | Natural-language meanings: empirically tied, idealized, affordable |
-| Stripped binary | Exact; too numerous to compose at scale | Recovered functions/routines growing with budget: exact where verified against the binary, idealized where lifted heuristically |
+| Stripped binary | Exact; too numerous to compose at scale | Recovered functions/routines growing with budget: exact where verified against the binary, idealized where a heuristic lift has its discrepancies bounded, otherwise a candidate to test |
 | Checkpoint with no prompt in question | Exact; too numerous to compose | None supplied |
 
 Localization alone therefore does not yield an exact decomposition. Two gaps separate a localized notation from an exact answer:
@@ -62,9 +62,9 @@ A localized artifact admits an exact decomposition through its notation only whe
 | Governing reference \ Decomposition class for Q, B | **Exact** | **Idealized** | **None** |
 |---|---|---|---|
 | **Reference-governed** *(specification or adopted implementation)* | Answer from the artifact, reference, or checked proxy | Probe parts and composed interfaces to bound exceptions, then compose | Probe the whole: a reference exists, but no affordable decomposition answers Q |
-| **No governing reference** *(interpreted)* | None for behavior (read settled clauses directly for what the text permits) | Predict consumer behavior from text meanings within the probed bound | Probe the whole for behavior; mark unsettled text edge cases underspecified or ask the author |
+| **No governing reference** *(interpreted)* | Only where a fixed, identified mechanism is inspected directly, such as a decoder's output alphabet. What the text permits is read from settled clauses and is a separate question | Predict consumer behavior from text meanings within the probed bound | Probe the whole for behavior; mark unsettled text edge cases underspecified or ask the author |
 
-With no governing reference, settled text fixes what is permitted while consumer behavior is idealized at best (and probing a model cannot settle what an unpinned requirement permits). The none class under a governing reference is the second route to black-box behavioral probing: a reference exists, yet no available decomposition answers Q within B.
+With no governing reference, settled text fixes what is permitted. Consumer behavior is usually idealized at best, and probing a model cannot settle what an unpinned requirement permits. Exactness does not depend on adoption: an inspector can prove a bound on a fixed, inspectable consumer that nobody adopted as the standard. Adoption changes how a discrepancy is diagnosed and adds no evidence about the consumer. The none class under a governing reference is the second route to black-box behavioral probing: a reference exists, yet no available decomposition answers Q within B.
 
 ---
 
@@ -77,16 +77,15 @@ Each class is for a class-wide behavioral question at a modest budget. Idealized
 | Python validator (`commonplace-validate`) | `formal-symbolic` | Specification | Exact |
 | Self-contained three-line script | `formal-symbolic` | Specification | Exact |
 | 5M-line coupled codebase | `formal-symbolic` | Specification | None for a global question, unless a coarser proved-sound check answers it. Exact for a question about one module |
-| Stripped binary or flattened netlist | `formal-symbolic` | Specification | None when the source is not available. Exact through the source where a checked build ties the two; idealized where the tie is only claimed |
+| Stripped binary or flattened netlist | `formal-symbolic` | Specification | None when the source is not available. Exact through the source where a checked build and the compiler semantics tie the two. Where the tie is only claimed, the source is a candidate to test, and the class is none established |
 | Obfuscated circuit | `formal-symbolic` | Specification | None |
 | Script under a legacy interpreter with no specification | `formal-symbolic` | Adopted implementation | Exact if the interpreter's rule is affordable to read |
 | Python or YAML read by a model | `formal-symbolic` (mixed if values are prose) | None, or adopted implementation | Idealized |
-| 4-weight linear model under its runtime | `distributed-parametric` | Specification | Exact, because it is an atom |
+| 4-weight linear model under its runtime | `distributed-parametric`, with a readable role for each weight | Specification | Exact, because it is an atom |
 | 70B checkpoint under its runtime | `distributed-parametric` | Specification | None |
 | Ordinary prompt read by whatever model runs | `natural-language` | None | Idealized for behavior. What the text permits is read directly |
 | Three-line prompt under an adopted model package | `natural-language` | Adopted implementation | Idealized. None for a question that tolerates no exceptions |
 | System of prompts with harness-enforced interfaces | `natural-language` parts, `formal-symbolic` harness | Parts: adopted implementation or none. Harness: specification | Parts: idealized, with a tighter interference bound. Harness: exact |
 | Skill with schema-checked frontmatter and prose steps | Mixed | Frontmatter: specification. Body: none | Frontmatter: exact. Body: idealized |
 | Workflow engine step waiting on a human approval input | `formal-symbolic` | Specification | Exact. The human decision is a declared external selection |
-| Exact English instructions followed by a real clerk | `natural-language` | Specification | Idealized: a real clerk departs from the rules from time to time |
-| The same instructions taken with an ideal executor | `formal-symbolic`: the rules then function as a formal notation | Specification | Exact |
+| English instructions followed by a clerk, however precise the wording and however reliable the clerk | `natural-language` | None, or a specification | Idealized: a real clerk departs from the instructions from time to time. Changing the executor does not change the form. Rewriting the instructions for a mechanism produces a new artifact |

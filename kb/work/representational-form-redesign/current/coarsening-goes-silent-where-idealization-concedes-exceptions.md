@@ -24,7 +24,7 @@ An **idealized decomposition**, by contrast, uses a first-order model of the sys
 
 | Simplification | How it fits the budget | Failure mode on hard cases | What a counterexample shows | Accepted by a zero-tolerance question? |
 |---|---|---|---|---|
-| **Sound coarsening** *(proved sound abstraction, type/schema invariant, solver widening)* | Merges concrete states or widens fixpoints under a checked covering relation | **Silence:** fails to separate cases the question distinguishes | Defect in consumer, governing reference, or covering check | **Yes**, whenever the coarse bound still settles the question |
+| **Sound coarsening** *(proved sound abstraction, type/schema invariant, solver widening)* | Merges concrete states or widens fixpoints under a checked covering relation | **Silence:** fails to separate cases the question distinguishes | Defect in the mechanism, its stated rules, or the covering check | **Yes**, whenever the coarse bound still settles the question |
 | **Idealization** *(conventional prompt reading, unproved heuristic summary, empirical feature dictionary)* | Replaces reference rules with a simpler first-order model plus probing | **Exception:** gives a wrong prediction on cases where omitted mechanisms dominate | An exception to price, or a refutation if unbounded or dominant for the declared use | **No**, because any unexcluded exception cost is unbounded |
 
 ## Three operational consequences
@@ -35,7 +35,7 @@ An **idealized decomposition**, by contrast, uses a first-order model of the sys
 
 ## Scope
 
-Sound coarsening requires a specified concrete reference against which the covering relation can be checked. Where no mechanical reference governs execution (as with an unpinned natural-language instruction), no covering proof over consumer behavior exists, though a schema or wrapper around the consumer's output can still enforce a sound coarse bound on what crosses the boundary.
+Sound coarsening requires an identified mechanism and a justified covering relation over its concrete rules. It does not require that users adopted the mechanism as their [governing reference](./governing-reference.md): an inspector can prove what a fixed, inspectable decoder can output whether or not anyone holds it as the standard. Where the consumer is not identified or not fixed (as with an instruction read by whatever model runs), there is nothing to prove a covering relation over. A schema or wrapper around the consumer's output can still enforce a sound coarse bound on what crosses the boundary.
 
 ---
 

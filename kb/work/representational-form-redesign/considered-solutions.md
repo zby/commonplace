@@ -142,7 +142,7 @@ Each verdict is for a class-wide behavioral question at a modest budget, unless 
 | Prompt under an adopted model package | `natural-language`; idealized | Idealized, before and after adoption. None for a question that tolerates no exceptions |
 | Trained weights | `distributed-parametric`; opaque | None. Idealized only for a narrow behavior where interpretability work has built and tested a decomposition |
 | Python or YAML read by a model | `formal-symbolic` that "drops to idealized" | Idealized |
-| Exact English steps followed by a clerk | `natural-language` under a specification, with an exact decomposition | Two cases. A real clerk: idealized. The rules as a program for an ideal executor: exact, and the rules are then a formal notation |
+| Exact English steps followed by a clerk | `natural-language` under a specification, with an exact decomposition | Idealized. The form stays `natural-language` whoever executes the steps |
 | 4-weight model | `distributed-parametric`; not opaque | Exact, because it is an atom |
 
 ### What it gains
@@ -151,7 +151,7 @@ Each verdict is for a class-wide behavioral question at a modest budget, unless 
 - A stripped binary, a checkpoint and a large coupled codebase share a class at a low budget. This was the operator's first observation in this workshop, and Option E states it directly.
 - Adopting a model package still changes nothing. The prompt is idealized before and after.
 - Moves become moves between classes. Codification moves an operation from idealized to exact. Stripping or obfuscating moves an artifact from exact to none. Decompiling, or building an interpretability dictionary, moves it from none to exact or idealized for the questions the result answers.
-- The clerk case splits in two (operator, 2026-12-09). A real clerk departs from the rules from time to time, so the class is idealized. The rules taken with an ideal executor are a Turing machine. That is the exact class, and the rules are then functioning as a formal notation whatever words they use.
+- The clerk case splits in two (operator, 2026-12-09). A real clerk departs from the rules from time to time, so the class is idealized. The rules taken with an ideal executor are a Turing machine, and that is the exact class. After review the same day, the ideal-executor case was dropped as an example: it would need the instructions to be written in a restricted English, which is a different notation. Changing only the executor does not change the form, and English instructions stay `natural-language`.
 - Being held to the rules does not make a decomposition exact. It decides who is at fault when the consumer departs. Whether departures occur depends on the consumer.
 
 ### What it costs

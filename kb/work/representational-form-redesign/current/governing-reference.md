@@ -1,20 +1,22 @@
 ---
-description: "Definition — the governing reference is what a consumer is held to for an operation: nothing, a specification, or an adopted implementation; it settles conformance and failure diagnosis."
+description: "Definition — the governing reference is the standard that mechanically settles whether a consumer's execution conforms: none, a specification, or an adopted implementation; it decides failure diagnosis."
 type: types/definition.md
 tags: [learning-theory, artifact-analysis]
 ---
 
 # Governing reference
 
-The **governing reference** is what users hold a consumer to when it carries out an operation on an artifact. It settles what counts as a conforming execution. It belongs to the relation between an artifact and a consumer for an operation, so one stored object can sit under different governing references on different paths.
+The **governing reference** is the standard that mechanically settles whether a consumer's execution of an operation on an artifact conforms. It is what users hold the consumer to. It belongs to the relation between an artifact and a consumer for an operation, so one stored object can sit under different governing references on different paths.
 
 There are three cases:
 
-1. **No governing reference (interpreted).** No mechanical reference fixes the permitted outputs. A human or a model reinterprets the artifact on each use. An unsettled boundary is underspecification, and violating a settled clause is interpreter noncompliance.
+1. **No governing reference (interpreted).** No mechanical standard fixes the permitted outputs. A human or a model reinterprets the artifact on each use. The text can still settle a point: a reader judges that a clause is clear, and violating it is interpreter noncompliance. An unsettled boundary is underspecification.
 2. **A specification.** Users hold consumers to an articulated standard, schema or formal semantics, such as the C11 standard, JSON Schema or Python's language reference. A consumer that departs from it is buggy ([implementations do not establish shared semantics](../../../theory/implementations-do-not-establish-shared-semantics.md)).
 3. **An adopted implementation.** Users adopt a frozen consumer package as the standard for an operation. Examples are a legacy interpreter with no written specification, and an LLM checkpoint together with its decoding procedure and runtime settings.
 
 In the second and third cases the consumer is **reference-governed**: a mechanical reference settles what conforms, including any declared variation, external selection or excluded guarantee, without reader judgment.
+
+*No governing reference* is a fact about practice: users hold the consumer to no mechanical standard. A review that could not find out what users hold the consumer to reports that the reference is not established. That is a fact about the review, not a fourth case.
 
 Pinning a version is a precondition for adopting an implementation and is not the same act. A pinned model whose outputs repeat is still interpreted until users adopt the package as the standard.
 
@@ -28,7 +30,8 @@ Use the governing reference to diagnose a failure ([prompting changes failure di
 ## Exclusions
 
 - **Not [representational form](./representational-form.md).** The governing reference does not change the notation. Weights executed under a tensor runtime's arithmetic specification stay `distributed-parametric`. A prompt under an adopted model package stays `natural-language`.
-- **Not the [decomposition class](./decomposition-class.md).** Holding a consumer to rules decides who is at fault when it departs from them. It does not decide whether departures occur. A prompt is idealized before and after a model package is adopted.
+- **Not the [decomposition class](./decomposition-class.md).** Holding a consumer to rules decides who is at fault when it departs from them. It does not decide whether departures occur. A prompt is idealized before and after a model package is adopted. Adoption also adds no evidence about the consumer: an inspector can prove what a fixed, inspectable decoder can output whether or not users adopted it as the standard.
+- **Not what the text permits.** What a text permits and what a consumer actually does are separate questions. The governing reference bears on the second only by saying which executions conform.
 - **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact. The governing reference records what settles conformance on that path.
 
 ## Misuse Cases

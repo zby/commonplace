@@ -57,7 +57,7 @@ The earlier locked decisions for Option D no longer hold where they conflict wit
 
 - Form is not defined by the decomposition a notation supplies, and recursive decomposition is not defined inside the form definition. Both moved to decomposition class.
 - Opacity is not a separately defined term.
-- Exact English instructions followed by a real clerk are idealized, not exact. The same rules taken with an ideal executor are a formal notation and exact.
+- English instructions followed by a real clerk are idealized, not exact. Changing only the executor never changes the form: the instructions stay `natural-language`, and rewriting them for a mechanism produces a new artifact.
 - The four-field record in [axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) keeps representational form as the notation. Whether it adds the class is open.
 
 ## Open

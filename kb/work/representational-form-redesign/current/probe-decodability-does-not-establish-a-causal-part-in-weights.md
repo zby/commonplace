@@ -7,7 +7,7 @@ tags: [learning-theory, artifact-analysis, evaluation]
 
 # Probe decodability does not establish a causal part in weights
 
-`distributed-parametric` weights come with no task-level units in their notation ([representational form](./representational-form.md)). A checkpoint's [decomposition class](./decomposition-class.md) is therefore none until a decomposition is constructed. Any higher-level decomposition — whether a causal-abstraction alignment, a sparse-autoencoder dictionary, or a circuit account — must be constructed and validated against the network. Interpretability discussions routinely run four distinct claims together under "finding a representation": observational decodability, single-part interventional replacement, multi-part composition, and safe lasting parameter repair. Each step requires strictly stronger evidence than the one before it.
+The `distributed-parametric` weights of a large trained model come with no task-level units in their notation ([representational form](./representational-form.md)). For a class-wide behavioral question, a checkpoint's [decomposition class](./decomposition-class.md) is therefore usually none until a decomposition is constructed. Interfaces that the architecture specifies are the exception (see Scope). Any higher-level decomposition — whether a causal-abstraction alignment, a sparse-autoencoder dictionary, or a circuit account — must be constructed and validated against the network. Interpretability discussions routinely run four distinct claims together under "finding a representation": observational decodability, single-part interventional replacement, multi-part composition, and safe lasting parameter repair. Each of the first three requires stronger evidence than the one before it. The fourth is a separate question: showing that one edit preserves a stated invariant does not establish a multi-part account of forward behavior, and such an account does not show that an edit is safe.
 
 ## Four distinct claims about an internal state
 
@@ -42,8 +42,8 @@ This boundary applies whenever an inspector constructs higher-level units over `
 
 Relevant Notes:
 
-- [decomposition class](./decomposition-class.md) — defined-in: a checkpoint is in the none class until constructed parts pass these tests
-- [representational form](./representational-form.md) — defined-in: `distributed-parametric` notation comes with no task-level units
+- [decomposition class](./decomposition-class.md) — defined-in: for a class-wide behavioral question a large checkpoint is usually in the none class until constructed parts pass these tests
+- [representational form](./representational-form.md) — defined-in: `distributed-parametric` notation usually comes with no task-level units
 - [locating an intervention point does not establish safe repair](../../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md) — extends: separates Rung 2/3 forward-pass intervention handles from Rung 4 invariant preservation under lasting edits
 - [causal layer and claim modality jointly determine which tests bear](../../../theory/causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md) — grounds: observational probe accuracy cannot establish interventional part rules without identifying assumptions or direct interventions
 - [domain pricing routes an exception to idealization assessment but does not decide it](../../../theory/domain-pricing-routes-an-exception-to-idealization-assessment.md) — grounds: an idealized weight decomposition needs a declared use, out-of-sample consequence bound, and explanatory dominance beyond a post-hoc clique

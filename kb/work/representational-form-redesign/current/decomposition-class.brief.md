@@ -1,6 +1,6 @@
 ---
 type: types/write-brief.md
-description: "Commission for decomposition-class.md: define Option E's exact, idealized and none classes, derived from representational form, consumer, question and budget, leaving the operator's open adoption decisions open."
+description: "Commission for decomposition-class.md: define Option E's exact, idealized and none classes, derived from representational form, structure, consumer, question, budget and what the inspector holds, leaving the operator's open adoption decisions open."
 ---
 
 # Brief: Decomposition class
@@ -11,10 +11,10 @@ Give agents and maintainers a lean, operational definition of **decomposition cl
 
 ## Must keep
 
-- Option E as selected: three classes (exact, idealized, none) for an artifact under a consumer, a question and a budget; exact versus idealized decided by the consumer; the class is per question and can change when a tool appears.
+- Option E as selected: three classes (exact, idealized, none) for an artifact under a consumer, a question and a budget; one selection rule when several decompositions answer (exact, else idealized, else none); exact versus idealized decided by the evidence for the particular question, with the consumer as the usual cause and not the test; the class is per question and can change when a tool appears.
 - Recursive decomposition, atom, the budget's per-step and total costs, and coarsening as Option D stated them.
 - The governing reference as a separate, unchanged concept; adopting a model package leaves a prompt idealized.
-- Representational form as the notation alone, and the derivation of the class from form, the artifact's structure, consumer, question and budget.
+- Representational form as the notation alone, and the derivation of the class from form, the artifact's structure, consumer, question, budget and what the inspector holds.
 - The note that "exact" assumes a working mechanism, without qualifying each use.
 
 ## Must exclude
