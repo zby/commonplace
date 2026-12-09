@@ -1,12 +1,12 @@
 ---
-description: "Definition — the governing reference is the standard that mechanically settles whether a consumer's execution conforms: none, a specification, or an adopted implementation; it decides failure diagnosis."
+description: "Definition — a specification or adopted implementation can serve as the governing reference: it fixes the criterion for correct execution without relying on a reader's interpretation."
 type: types/definition.md
 tags: [learning-theory, artifact-analysis]
 ---
 
 # Governing reference
 
-The **governing reference** is the standard that mechanically settles whether a consumer's execution of an operation on an artifact conforms. It is what users hold the consumer to. It belongs to the relation between an artifact and a consumer for an operation, so one stored object can sit under different governing references on different paths.
+A **governing reference** fixes the criterion for correct execution of an operation without relying on a reader's interpretation. It is what users hold the consumer to. It belongs to the relation between an artifact and a consumer for an operation, so one stored object can sit under different governing references on different paths.
 
 There are three cases:
 
@@ -47,6 +47,6 @@ Use the governing reference to diagnose a failure ([prompting changes failure di
 Relevant Notes:
 
 - [representational form](./representational-form.md) — contrasts: the notation, which the governing reference does not change
-- [decomposition class](./decomposition-class.md) — contrasts: which decomposition answers a question, separate from what settles conformance
+- [decomposition class](./decomposition-class.md) — contrasts: what kind of answer warranted rules support within budget, separate from what settles conformance
 - [prompting changes failure diagnosis with the semantic reference](../../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — extends: develops the diagnosis split between no reference and an adopted implementation
 - [implementations do not establish shared semantics](../../../theory/implementations-do-not-establish-shared-semantics.md) — extends: why a consumer that departs from a specification is the one at fault

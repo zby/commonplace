@@ -25,7 +25,7 @@ An **idealized decomposition**, by contrast, uses an approximate model of the sy
 | Simplification | How it fits the budget | Failure mode on hard cases | What a counterexample shows | Accepted by a zero-tolerance question? |
 |---|---|---|---|---|
 | **Sound abstraction** *(proved covering rules, type/schema invariant, solver widening)* | Merges concrete states or widens fixpoints under a checked covering relation | **Withheld answer:** fails to separate cases the question distinguishes | Defect in the mechanism, its stated rules, or the covering check | **Yes**, whenever the coarse bound still settles the question |
-| **Idealization** *(conventional prompt reading, unproved heuristic summary, empirical feature dictionary)* | Replaces reference rules with a simpler approximate model plus probing | **Error (exception):** gives a wrong prediction on cases where omitted mechanisms dominate | An exception to price, or a refutation if unbounded or dominant for the declared use | **No**, because any unexcluded exception cost is unbounded |
+| **Idealization** *(conventional prompt reading, unproved heuristic summary, empirical feature dictionary)* | Replaces reference rules with a simpler approximate model plus probing | **Error (exception):** gives a wrong prediction on cases where omitted mechanisms dominate | An exception to price, or a refutation if unbounded or dominant for the declared use | **No**, because even a bounded exception exceeds zero tolerance |
 
 ## Three operational consequences
 

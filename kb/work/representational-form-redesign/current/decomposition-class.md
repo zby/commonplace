@@ -24,7 +24,7 @@ Suppose a model answers *yes* to a prompt, and its decoder enforces a grammar pe
 
 [Representational form](./representational-form.md) names the notation and suggests where to look for parts, but neither form nor consumer alone determines the class. Predicting what an edit will do is a question about behavior, so it belongs to the decomposition class, not to the form.
 
-The [governing reference](./governing-reference.md) determines what counts as correct execution. Adopting a model package as that reference does not by itself change the decomposition class, because it adds no new evidence about how the model behaves. See [What changes the decomposition class?](./opacity-and-budget-material.md#what-changes-the-decomposition-class) for comparisons that vary the consumer, the evidence or the artifact.
+The [governing reference](./governing-reference.md) determines what counts as correct execution. Adopting a model package as that reference does not by itself change the decomposition class, because it adds no new evidence about how the model behaves. By contrast, [checking that a source listing corresponds to a binary](../../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md#checked-source-for-a-stripped-binary) can make a proof about the listing applicable to the binary.
 
 ## Misuse Cases
 

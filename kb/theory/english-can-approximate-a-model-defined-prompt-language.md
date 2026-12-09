@@ -23,7 +23,7 @@ Adopting the package does not establish that this abstraction faithfully describ
 
 If cross-clause interactions stay within tolerance for the question, the inspector can reason about an edit through the changed clause's coarse meaning and summaries of the other clauses. Changing French to German would then change the translation language while preserving the constraints on names and commentary.
 
-If name handling interacts with grammatical agreement, those dependencies must enter the account. The decomposition is useful only to the extent that the omitted interactions stay within the question's tolerance.
+Testing name preservation in isolation cannot bound errors when the same prompt also requests translation. Nor does a model's general instruction-following score establish that bound. If name handling interacts with grammatical agreement, test the instructions together on the target package and input stream. The decomposition is useful only to the extent that the omitted interactions stay within the question's tolerance.
 
 The relevant blocks here are semantic responsibilities in the prompt, not necessarily disjoint regions of model weights. A useful coarse description need not expose the computation that realizes it. Conversely, identifying a clause's English meaning does not establish that its behavioral effects are independent. Whether this description tracks a useful decomposition of behavioral effects must be assessed empirically for the inputs and edits where it will be used. The [pre-inspection dependency-structure conjecture](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) offers a possible mechanism for accurate local inspection, not confirmation that this example has that structure.
 

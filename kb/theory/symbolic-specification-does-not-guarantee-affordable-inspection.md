@@ -45,6 +45,10 @@ To give a bounded inspector a shortcut over single-input execution or gate-by-ga
 
 Under an adopted LLM package, a prompt's English clauses do expose localized semantic responsibilities, but those clauses supply an empirical coarse approximation rather than reference-governed intermediate rules ([English can approximate a model-defined prompt language](./english-can-approximate-a-model-defined-prompt-language.md)). Extracted mechanistic features such as sparse autoencoders expose partial activation units on an instrumented path without bounding omitted interactions or certifying invariant preservation ([locating an intervention point does not establish safe repair](./locating-an-intervention-point-does-not-establish-safe-repair.md)). Even a one-line prompt can therefore be symbolic under adoption and opaque for establishing class-wide guarantees or edit bounds from the reference.
 
+### Checked source for a stripped binary
+
+Does a stripped binary ever write outside its working directory? Clean test runs do not establish that it never does. A readable listing claimed to be its source has a different gap: even a proof about the listing need not apply to this binary. If a checked build ties the listing to the binary under the relevant compiler and runtime semantics, an inspector can use the proof. The build check establishes the connection, not the safety property. What changed is the evidence available to the inspector, not the binary's behavior.
+
 ### Deliberate obfuscation
 
 A transformation can obstruct inspection without changing the function a program computes. Cryptographic definitions make particular hiding goals precise without equating every hiding goal with practical unreadability.

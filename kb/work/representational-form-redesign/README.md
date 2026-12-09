@@ -17,13 +17,13 @@ Under [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-t
 The operator selected Option E on 2026-12-09 and refined it in conversation the same day. Four definitions replace the single path-relative definition:
 
 - **Representational form** is the notation an operative part is written in, meaning its syntax only. No semantics is part of the form. It is an informal label with fuzzy boundaries, and it answers "what do I edit?". Name the layer: JSON text and the tensor it encodes have different edit units. If the bytes alone do not distinguish opcodes from weights, describe the byte layout. The three labels are not exhaustive.
-- **Governing reference** is what a consumer is held to: nothing, a specification, or an adopted implementation. It settles conformance and failure diagnosis and does not change the form.
+- **Governing reference** is what a consumer is held to: nothing, a specification, or an adopted implementation. Where one exists, it fixes the criterion for correct execution. Evidence is still needed to decide whether the consumer meets that criterion.
 - **Recursive decomposition** describes a system by parts, local rules and their composition. An atom is where that description stops splitting. A checked rule may cover just one input; an observed output alone is not such a rule. Whether the rules settle a question with sufficient warrant and within budget determines the class for the case.
-- **Decomposition class** reports what an inspector can answer from those rules for an artifact under a given consumer: exactly, within a warranted bound on exceptions, or neither. The prediction comes from the rules, not the class label. An established idealized answer can be reported before a final class is assigned if a specific affordable exact route remains unchecked.
+- **Decomposition class** reports what an inspector can derive from the parts’ rules and their composition for a stated question, consumer and budget: an exact answer, an answer within a warranted bound on exceptions, or neither. Running a prompt reveals one response; a decoder rule can rule out responses even for a reworded prompt. An established idealized answer can be reported before a final class is assigned if a specific affordable exact route remains unchecked.
 
 Opacity is no longer a separate question. *Opaque* for a question and budget names the opaque class.
 
-The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and keeps its class, because adoption changes only the governing reference. A validator may settle whether a field is present exactly. Reading a prompt by its clauses warrants an idealized answer only if departures measured with the clauses together fall within the question's tolerance. A checkpoint can be opaque even when its primitive operations are known, if no warranted rules settle the question within budget.
+The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because executing the computation does not change the notation of the weight array. A prompt under an adopted model package stays `natural-language` and keeps its class, because adoption changes only the governing reference. A validator may settle whether a field is present exactly. Reading a prompt by its clauses warrants an idealized answer only if departures measured with the clauses together fall within the question's tolerance. A checkpoint can be opaque even when its primitive operations are known, if no warranted rules settle the question within budget.
 
 ## Workshop files
 
@@ -36,15 +36,11 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 - [governing-reference.md](./current/governing-reference.md) — candidate definition, split out of the form definition.
 - [Sound abstractions withhold answers while idealizations accept bounded errors](./current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — claim-note candidate: a proved sound abstraction withholds answers and is never wrong, while an idealized decomposition answers with bounded errors.
 - [Probe decodability does not establish a causal part in weights](./current/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — claim-note candidate: four rungs of evidence a constructed decomposition of weights must climb.
-- [Opacity and budget material](./current/opacity-and-budget-material.md) — staging file for existing theory notes: the budget's costs, the two gaps, what each class tells an evaluator, and the boundary cases.
-- [English prompt idealization material](./current/english-prompt-idealization-material.md) — staging file for `english-can-approximate-a-model-defined-prompt-language.md`: the selected class of consumers and semantic leakage.
 - [Migration staging](./current/migration-staging.md) — the two-stage plan and the file counts.
 
 ### Workshop root: how the design was reached
 
 - [Considered solutions](./considered-solutions.md) — the status quo and Options A to E, with the test cases and the reasons Option E was selected.
-- [Test cases from sources](./source-test-cases.md) — interval analysis and the hidden-state swap, written against Option D. History.
-- [ADR 146 draft](./adr-draft.md) — written for Option D. Superseded within the workshop by the Option E draft, [current/adr-draft.md](./current/adr-draft.md).
 - [Consequences and migration map](./consequences.md) — written for Option D. Superseded by the migration staging; its inventory of affected notes is still a starting list.
 
 ## Constraints that still hold
@@ -73,7 +69,7 @@ Decided on 2026-12-09 and recorded in the [ADR draft](./current/adr-draft.md): t
 ## What closes the workshop
 
 1. An accepted ADR superseding or amending ADR 124, with the four definitions adopted and the notes that draw predictions from a form label restated, as staged in [migration staging](./current/migration-staging.md).
-2. Promotion or folding of the supporting notes in `current/`.
+2. Promotion of the two claim-note candidates in `current/`.
 3. Deletion of this workshop directory and removal of its entry from [`kb/work/README.md`](../README.md).
 
 Commits for this investigation carry `Workshop: kb/work/representational-form-redesign`.
