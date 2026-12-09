@@ -2,7 +2,7 @@
 
 Three sources were ingested on 2026-12-09 to test the [candidate definition](./candidate-definition.md). Two gave a test case. Each section below states one case, what the candidate says about it, and the result. The third source gave only a minor note, at the end.
 
-The candidate's design choices are locked, so the changes these cases suggest are listed at the end as proposals. None is applied.
+The five wording refinements suggested by these cases (plus the Larkin and Simon layout qualification on prepaid notation units) were folded into [candidate-definition.md](./candidate-definition.md) and [consequences.md](./consequences.md) on 2026-12-09.
 
 | Case | Source | What it tests in the candidate | Result |
 |---|---|---|---|
@@ -23,7 +23,7 @@ The candidate's design choices are locked, so the changes these cases suggest ar
 1. **The wording of *exact* is too narrow.** The answer to question 1 behaves as an exact answer. A counterexample would show a defect, in the analyzer or in the proof that a rule covers its instruction. It would not be an exception to price. The definition of exact should include rules checked to cover the reference's rules, or the proxy clause should say that a checked proxy carries the exact warrant. The counterexample clause should then add the proxy and its check to the things a counterexample can fault.
 2. **An exact decomposition can fit the budget and return no answer.** For question 2 the interval analysis is sound, affordable and silent. The candidate's opacity definition already handles this, because it asks whether a decomposition *answers Q*. The candidate does not say it, and a reader could take "an exact decomposition fits the budget" to mean the question is answered. The test for a proposed decomposition is the one this case shows: find two cases it treats alike, and ask whether the question needs different answers for them.
 3. **Two kinds of loss are run together.** A sound abstraction loses answers and is never wrong. An idealized decomposition gives answers and concedes bounded exceptions. The candidate's *tolerance* names only the second. A zero-tolerance question rejects an idealized decomposition and can still accept a coarser sound one. The candidate lists "a sound-enough abstraction of a large codebase" as a candidate for the idealized warrant, and "a sound abstraction" as a checked proxy. These are two different things: an abstraction proved sound is exact, and an unproved heuristic abstraction is idealized.
-4. **A budget shortfall can be paid in precision.** Intervals can express the loop exit value 101 in the paper's example. The iteration that computes it may not stop, so the analyzer widens to an unbounded interval, and narrowing then recovers 101 in this example. The loss comes from the solver, not from what an interval can express. In the candidate's terms the composing cost exceeded the budget, and the result was a coarser exact answer, not opacity. The candidate lists only opacity as the outcome of a cost that binds.
+4. **A budget shortfall can be paid in precision.** Intervals can express the loop exit value 101 in the paper's example. The iteration that computes it may not stop, so the analyzer widens to an unbounded interval, and narrowing then recovers 101 in this example. The loss comes from the solver, not from what an interval can express. Relative to a fixed question Q, widening selects a coarser exact decomposition to save composing cost: if `[1, +∞)` still answers Q (such as `x > 0`), the system stays non-opaque for Q; if `[1, +∞)` goes silent on Q (such as `x <= 200`) and narrowing does not recover an answer within budget, the system is opaque for Q.
 
 ## 2. Hidden-state swap: three claims about weights
 
@@ -47,17 +47,15 @@ This separates three claims about the hidden state:
 4. **Predicting a class of inputs and predicting an edit are different questions.** The candidate names them together in the definition of a decomposition. The swap changes one prediction, and the trained parameters are untouched. A decomposition warranted for the second claim is not warranted for the third ([locating an intervention point does not establish safe repair](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md)). The candidate already separates the two for prompts, in its paragraph on addressability. It should say the same in the definition.
 5. **The swap is a procedure for bounding one part's rule.** The candidate says an idealized decomposition needs probing "part by part" and gives no procedure. The paper's procedure is: name the part, state the expected answer before the replacement, and include a case where an unchanged answer would count as failure.
 
-## Proposed changes to the candidate
+## Refinements folded into the candidate (2026-12-09)
 
-These are for operator decision. They change wording and one table. None adds a registered term or changes a locked decision.
+Applied to [candidate-definition.md](./candidate-definition.md) and [consequences.md](./consequences.md) without adding registered vocabulary or reopening the locked design decisions:
 
-1. **Exact decomposition** (from case 1). Define it as using the governing reference's own rules, or rules checked to cover them. State that a counterexample then shows a defect in the consumer, the reference, or the check.
-2. **Exact and silent** (from case 1). Add one sentence: a decomposition can fit the budget, be exact, and still not answer the question. Give the two-case test.
-3. **Coarsening and idealizing** (from case 1). Distinguish losing answers from conceding exceptions. Move "a sound-enough abstraction of a large codebase" out of the idealized candidates, or state that it means an unproved abstraction.
-4. **Validated dictionary** (from case 2). State that validation means predicted effects of replacement on a stated set of inputs, and that decodability is not validation.
-5. **Two questions in the definition** (from case 2). Where a decomposition is said to answer a question "about a class of inputs or about what an edit will do", state that these are separate questions with separate warrants.
-
-Change 1 would also change what [consequences.md](./consequences.md) tells `representational-form.md` and the opacity note to say about exact decomposition.
+1. **Exact decomposition** (from case 1). Includes coarser rules checked within the budget to cover the governing reference's rules; a counterexample faults the consumer, the reference, or the covering check.
+2. **Exact and silent** (from case 1). States that an exact decomposition can fit the budget and return no answer when it treats two cases alike that Q must separate (and explains how widening keeps a system non-opaque for questions the coarser answer still settles while leaving it opaque for finer ones).
+3. **Coarsening and idealizing** (from case 1). Separates losing answers without ever being wrong (proved sound abstractions, exact) from giving answers with conceded exceptions (unproved heuristic abstractions, idealized).
+4. **Validated dictionary** (from case 2). States that validation means predicted effects under interventional replacement on a stated input set, whereas passive probe decodability is not validation.
+5. **Two questions in the definition** (from case 2). Separates predicting across a class of inputs from predicting what a lasting edit will do, noting that they require separate warrants.
 
 ## Minor note: the cost of finding the relevant parts
 
@@ -65,6 +63,6 @@ This is a special case and needs no change to the candidate beyond, at most, a f
 
 Take a configuration file with 2,000 settings, and the question "does anything override `timeout`?". If overrides may appear anywhere in the file, the reader must scan all of it to answer no. If every override of a setting sits under that setting, one look answers it. The two files have the same notation and the same content. They differ only in the work of finding the parts the question touches, and of showing that no other part applies.
 
-The candidate says "a notation supplies its decomposition, so obtaining it costs nothing". That is true of the parts and their rules. It is not true of finding which parts a question touches, which depends on how the artifact is laid out. [Larkin and Simon 1987](../../sources/larkin-simon-why-a-diagram.ingest.md) model this difference for a pulley problem stated as a list and as a diagram: same facts, same rules, same inferences, different search. If a footnote is added, it would sit on the *obtaining* row and say that finding the parts a question touches is paid per question.
+The candidate now qualifies its prepaid-cost sentence accordingly: a notation supplies its units and their local rules without discovery work, while locating every part in the artifact that touches Q still depends on how the artifact is laid out. [Larkin and Simon 1987](../../sources/larkin-simon-why-a-diagram.ingest.md) model this difference for a pulley problem stated as a list and as a diagram: same facts, same rules, same inferences, different search.
 
 The paper's other distinction, between finding a fact and applying it correctly, has no use in this workshop. A test of it on model readers would belong with [local materialization should outperform distant declarations](../../theory/local-materialization-should-outperform-distant-declarations.md).

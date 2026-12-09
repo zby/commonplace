@@ -1,6 +1,6 @@
 # Considered solutions
 
-This file records the alternatives evaluated against five test cases — **a Python validator**, **a 5M-line tightly coupled codebase**, **a stripped binary / obfuscated circuit**, **a prompt under a pinned, adopted LLM package**, and **trained LLM weights** — and explains why Option D was chosen as the workshop's candidate definition. Option D was revised on 2026-12-09; the descriptions of Options A–C and the status quo are unchanged, and their cells in the five added comparison rows are judgments made at revision time.
+This file records the alternatives evaluated against five test cases — **a Python validator**, **a 5M-line tightly coupled codebase**, **a stripped binary / obfuscated circuit**, **a prompt under a pinned, adopted LLM package**, and **trained LLM weights** — and explains why Option D was chosen as the workshop's candidate definition. Option D was revised on 2026-12-09; the descriptions of Options A–C and the status quo are unchanged, and their cells in the six added comparison rows are judgments made at revision time.
 
 ## Status quo: Path-relative localization × held-to governing reference (ADR 124)
 
@@ -56,19 +56,20 @@ Replace representational form directly with the two operational axes an evaluato
 
 ## Option D (Selected working candidate): The governing reference and opacity carry the predictions; form names the decomposition a notation supplies
 
-The first version of Option D kept three axes and let task-level representational form predict where an artifact can be edited. Operator review on 2026-12-09 removed that claim and added the rest of this option in five steps:
+The first version of Option D kept three axes and let task-level representational form predict where an artifact can be edited. Operator review on 2026-12-09 removed that claim and added the rest of this option in six steps:
 
 - A stripped binary, trained weights, and a 5M-line coupled codebase all fail under the same decomposition at a low budget. They are treated the same way, and the cause is opacity, not form.
 - Form must still separate prompts from code, and prompts from weights. Natural-language units are localized at the level of the task: the shared language assigns each unit a task-level meaning.
 - A prompt built from parts, or a system built from prompts, can be analysed part by part. That analysis is an idealization with conceded exceptions, so a second warrant is needed beside the exact one.
 - The idealization holds for models that honor the units' meanings. Semantic leakage matters because it breaks the non-interference half of that condition.
 - Vocabulary: keep the three forms. The option is stated in the current definition's words (governing reference, opaque, localized) plus one technical term, recursive decomposition. The word was chosen over *derivation* and *reading* because it points at the recursion: parts are split again until each is an atom that fits the budget.
+- The budget is practical, so it admits whatever cost binds an inspector — for example obtaining a decomposition, holding its rules, composing them, bounding exceptions, or checking. Some costs bind at each step and others in total, and a decomposition must meet both limits. The complexity-based account of compositionality ([ingest](../../sources/complexity-based-theory-of-compositionality.ingest.md)) serves as a formal example of one cost, description length, where lengths simply add.
 
 The revised option is:
 
 1. **Governing reference (what settles right versus wrong execution):** none (interpreted), a specification, or an adopted implementation (a frozen consumer package, such as an LLM checkpoint with its decoding settings). It no longer determines form.
-2. **Opacity (for question Q and budget B):** no available recursive decomposition, of the warrant the question needs, answers the question within the budget. A system small enough to understand whole is an atom, the base case, and is not opaque. Scale, missing intermediate parts, and obfuscation are causes, not classes. A decomposition carries one of two warrants, and the question's tolerance decides which is enough:
-   - **Exact:** it uses the governing reference's own local rules. A counterexample shows a defect in the consumer or the reference.
+2. **Opacity (for question Q and budget B):** no available recursive decomposition, of the warrant the question needs, answers the question within the budget. A system small enough to understand whole is an atom, the base case, and is not opaque. Scale, missing intermediate parts, and obfuscation are causes, not classes; each is one of the budget's costs binding. A decomposition carries one of two warrants, and the question's tolerance decides which is enough:
+   - **Exact:** it uses the governing reference's own local rules, or coarser rules checked within the budget to cover them (coarsening loses answers without ever giving a false one). A counterexample shows a defect in the consumer, the reference, or the covering check.
    - **Idealized:** it uses a first-order model of the governing reference, with exceptions conceded and bounded for a declared use. A counterexample is an exception to price, or a refutation when unbounded or dominant.
 3. **Representational form (notation):** `formal-symbolic`, `natural-language`, `distributed-parametric`. Each form is the decomposition its notation supplies before any inspection work: exact compositional meaning at the level of the notation; conventional task-level meaning for each unit; or nothing above arithmetic. Form therefore gives the default decomposition warrant: exact, idealized, or none.
 
@@ -91,5 +92,6 @@ Without it, Option D has only two verdicts for a prompt under an adopted model: 
 | Separates a prompt from code | By governance only | Yes | No (pinned prompt is `flat-symbolic`) | No | **Yes** (exact versus idealized decomposition) |
 | Separates a prompt from weights when both lack an exact decomposition | No (pinned prompt is symbolic and opaque) | By label only | By label only | No (same cell) | **Yes** (task-level localization gives the prompt an idealized decomposition) |
 | Explains part-by-part analysis of prompt systems | No | No | No | No | **Yes** (idealized decomposition, conditional on a model that honors the units' meanings) |
+| Says what the budget counts | No ("acceptable cost" is left open) | No | No | No (a single budget B) | **Yes** (example per-step and total costs; non-exhaustive, no measure fixed) |
 | Adds registered vocabulary | No | No | Yes (a fourth form) | Yes (replaces form) | **One term** (recursive decomposition, defined inside the form definition) |
 | Removes adoption-codification exception boilerplate across KB | No | Yes | Partially | Rewrites all form refs | **Yes** (`codification` = move to `formal-symbolic`; adopting a package = governance) |
