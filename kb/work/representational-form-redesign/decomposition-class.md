@@ -1,5 +1,5 @@
 ---
-description: "Definition — decomposition class sorts an artifact under a consumer, for a question and budget, as exact, idealized or none by which decomposition answers the question; it replaces representational form."
+description: "Definition — decomposition class sorts an artifact as exact, idealized or none by which decomposition answers a question; it is derived from representational form, consumer, question and budget."
 type: types/definition.md
 brief: decomposition-class.brief.md
 tags: [learning-theory, artifact-analysis]
@@ -15,7 +15,7 @@ The **decomposition class** of an artifact says which decomposition is available
 |---|---|---|
 | **Exact** | An available decomposition answers Q, and its rules are the ones the consumer applies, or rules proved to cover them | A Python validator under its interpreter; a schema under its validator; a 4-weight linear model |
 | **Idealized** | An available decomposition answers Q, and its rules are a first-order model of what the consumer does, with exceptions conceded and bounded | A prompt under a model, whether or not the model package is adopted; code or YAML read by a model; steps followed by a real clerk |
-| **None** | No available decomposition answers Q within B, so the system is probed | A trained checkpoint; a stripped binary; a 5M-line coupled codebase |
+| **None** | No available decomposition answers Q within B, so the system is probed | A trained checkpoint; a stripped binary whose source is not available; a 5M-line coupled codebase |
 
 Two things can make a decomposition idealized instead of exact.
 
@@ -38,7 +38,17 @@ Use the class whenever an argument draws a prediction about inspection, review e
 
 The class is per question. A 5M-line coupled codebase is none for a global behavioral question and exact for a question about one module.
 
-The class is a fact about what an inspector can do now, not about the artifact alone. A published decompiler or interpretability dictionary makes a decomposition available and can change the class.
+The class is a fact about what an inspector can do now, not about the artifact alone. It also depends on what else the inspector holds. A published decompiler or interpretability dictionary makes a decomposition available and can change the class.
+
+A stripped binary shows this. Its source, when the inspector has it, is a decomposition of the binary by proxy. The class then depends on the tie between the two:
+
+| What the inspector holds | Class of the binary |
+|---|---|
+| The source, with a checked tie to the binary, such as a reproducible build | Exact, read from the source |
+| The source, with only a claim that the binary was built from it | Idealized: the binary is assumed to behave as the source says. A question that tolerates no exceptions, such as whether the binary carries a backdoor, rejects this |
+| No source | None, until a recovery is made |
+
+A checkpoint differs. Its training code and data may be available, and they are not a decomposition of what the weights compute.
 
 Moves between classes:
 
@@ -49,10 +59,31 @@ Moves between classes:
 
 The exact class assumes a mechanism with no bugs and no hardware faults. Taken literally, that assumption is also an idealization. This definition makes it without qualifying each use of "exact". It matters only for unusually strict uses, such as security work that must price induced memory faults.
 
+## From representational form to the class
+
+Representational form is the simplest fact about an artifact: the notation it is written in. The decomposition class is derived from it, in this order:
+
+1. **Form** says which units come with the notation. A `formal-symbolic` notation has units with rules a mechanism can apply. A `natural-language` notation has units with conventional meanings. A `distributed-parametric` notation has no units above arithmetic.
+2. **The consumer** says how those units are followed. A mechanism built for the notation applies the rules. A human or a model works from the meanings.
+3. **The question and the budget** say whether composing those units reaches an answer, or whether another decomposition must be obtained.
+
+The usual results are:
+
+| Form | Consumer | Usual class |
+|---|---|---|
+| `formal-symbolic` | A mechanism built for the notation | Exact |
+| `formal-symbolic` | A model or a human | Idealized |
+| `natural-language` | A model or a human | Idealized |
+| `distributed-parametric` | Its runtime | None, unless the artifact is small enough to be an atom |
+
+The form does not settle the class. The artifact's own structure also matters, because one form covers notations with very different units. Python source and a stripped binary are both `formal-symbolic` under a mechanism. Python's units are functions and modules, and the class is usually exact. A stripped binary's units are single instructions, so for almost any question nothing short of the whole can be composed. Without its source, the class is none. A new artificial language written for models is `formal-symbolic` and idealized. Because form names only the notation, none of these cases strains its name.
+
+The three forms are not an exhaustive classification. They name the notations Commonplace meets most often. A notation that fits none of them, such as a diagram or an image, is described directly. The three classes are exhaustive: for a stated consumer, question and budget, a decomposition answers exactly, answers with conceded exceptions, or does not answer.
+
 ## Exclusions
 
 - **Not the governing reference.** The [governing reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) settles what counts as right execution and who is at fault when the consumer departs. Holding a consumer to rules does not make a decomposition exact. Whether departures occur depends on the consumer.
-- **Not the notation.** The labels `formal-symbolic`, `natural-language` and `distributed-parametric` describe what an artifact is written in. That fact does not depend on the question, budget or consumer. The labels predict nothing by themselves; they say which class is usually available: exact, idealized or none.
+- **Not [representational form](../../theory/definitions/representational-form.md).** Representational form names the notation an artifact is written in: `formal-symbolic`, `natural-language` or `distributed-parametric`. It depends on nothing but the artifact. The class is worked out from the form together with the artifact's structure, the consumer, the question and the budget (see below).
 - **Not [addressability](../../theory/definitions/addressable-theory.md).** A 5M-line codebase and a checkpoint can share the none class for a global question, yet the codebase still has functions an author can point at and edit. Addressability and the notation label record that difference.
 - **Not black-box access.** A black box has inaccessible internals. A system in the none class may be fully open to view; no available decomposition answers Q within B.
 
@@ -61,7 +92,7 @@ The exact class assumes a mechanism with no bugs and no hardware faults. Taken l
 - Stating a class without a question, budget and consumer, and without a declared default that supplies them.
 - Calling a decomposition exact because users hold the consumer to the rules, when the consumer is a model or human that departs from them.
 - Calling a prompt exact, or codified, because a model package was adopted or outputs repeat under a pinned model.
-- Treating a notation label as the class, for example calling any `formal-symbolic` artifact exact or any `distributed-parametric` artifact none.
+- Treating representational form as the class, for example calling any `formal-symbolic` artifact exact or any `distributed-parametric` artifact none.
 - Treating passive probe decodability in weights as an available decomposition; constructed parts need an interventional test on a stated input set.
 - Treating an idealized decomposition as enough for a question that tolerates no exceptions.
 

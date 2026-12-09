@@ -126,7 +126,7 @@ The decomposition is **exact** when the consumer is a mechanism built to apply i
 
 - **Opacity is no longer a separate question.** *Opaque for Q and B* is the third class: no available decomposition. The word can stay as the name for that class, so notes that use it remain valid.
 - **Exact and idealized become the class names.** In Option D these were the two warrants of a decomposition. With *available* as the criterion, the class and the warrant are the same thing, so one pair of words serves both. The operator considered *strict* and *fuzzy* and returned to exact and idealized on 2026-12-09: they no longer clash with anything, and *idealized* says more, because it points to the four commitments by which such a decomposition is assessed.
-- **The notation labels stay.** `formal-symbolic`, `natural-language` and `distributed-parametric` describe what the artifact is written in. This is the one fact that does not depend on the question, the budget or the consumer. The labels are a convenience and predict nothing by themselves. They say which decomposition is usually available: exact, idealized, none.
+- **Representational form stays, defined by notation alone** (operator, 2026-12-09). `formal-symbolic`, `natural-language` and `distributed-parametric` name what the artifact is written in. This is the one fact that does not depend on the question, the budget or the consumer. The decomposition class is derived from the form together with the artifact's structure, the consumer, the question and the budget. The three forms are not claimed to be exhaustive; the classes are, and they carry the predictions. Retiring the term, and redefining it as a default class, were both considered. The second was dropped because a new artificial language written for models would be idealized and would not fit the name `natural-language`.
 - **The governing reference is unchanged.**
 - **Recursive decomposition, atom, the budget's costs and coarsening are unchanged.** A proved sound abstraction is an exact decomposition that can be silent on Q.
 
@@ -169,6 +169,6 @@ The exact class assumes an interpreter or processor with no bugs and no hardware
 
 ### Open before adoption
 
-- The home of the definition. The classification is named **decomposition class** (operator, 2026-12-09). A definition titled *Representational form* no longer fits it, so the definition file needs a new title and name, and the `AGENTS.md` vocabulary entry needs a decision.
-- Whether the four-field record keeps the notation label, the class, or both.
+- The `AGENTS.md` vocabulary entry for **decomposition class**. The term has its own definition file. *Representational form* stays registered, with a simpler meaning: the notation alone.
+- Whether the four-field record adds the class beside representational form.
 - Whether *opaque* stays as the name of the third class or is replaced by *none*.
