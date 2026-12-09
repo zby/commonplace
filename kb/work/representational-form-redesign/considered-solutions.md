@@ -95,3 +95,83 @@ Without it, Option D has only two verdicts for a prompt under an adopted model: 
 | Says what the budget counts | No ("acceptable cost" is left open) | No | No | No (a single budget B) | **Yes** (example per-step and total costs; non-exhaustive, no measure fixed) |
 | Adds registered vocabulary | No | No | Yes (a fourth form) | Yes (replaces form) | **One term** (recursive decomposition, defined inside the form definition) |
 | Removes adoption-codification exception boilerplate across KB | No | Yes | Partially | Rewrites all form refs | **Yes** (`codification` = move to `formal-symbolic`; adopting a package = governance) |
+
+---
+
+## Option E (proposed by the operator, 2026-12-09): classify by the supplied decomposition; keep the notation labels as a convenience
+
+Option E was raised after Option D was drafted. It is not yet the candidate. `representational-form.md` still states Option D.
+
+### The problem it answers
+
+Option D classifies a stripped binary as `formal-symbolic` and a checkpoint as `distributed-parametric`. Its stated criterion does not separate them. `formal-symbolic` supplies "exact compositional meaning for each unit, at the level of the notation", and `distributed-parametric` supplies "nothing above arithmetic". A weight under its runtime also has an exact rule for each unit, a multiply and an add. A stripped binary also supplies nothing above its elementary level. Option D separates the two only by provenance (the binary was compiled from source) and by an unstated difference in the kind of unit.
+
+### The classification
+
+Option E classifies an artifact under a consumer by the decomposition it supplies before any inspection work. Two questions decide the class:
+
+1. Does the artifact supply units above the elementary level the consumer executes?
+2. If it does, does a mechanism built to apply the units' rules consume them, or does a reader, human or model, interpret them?
+
+| Supplied decomposition | Answer to the two questions | Examples |
+|---|---|---|
+| **Exact** | Higher-level units, applied by a mechanism | Source code under its interpreter or compiler; a schema under its validator |
+| **Idealized** | Higher-level units, interpreted by a reader | A prompt under a model, adopted or not; code or YAML read by a model; exact English steps followed by a real clerk |
+| **None** | Elementary rules only | A checkpoint; a stripped binary; a flattened netlist |
+
+The first question is needed because warrant alone gives no third class. Every artifact under a mechanical consumer has exact elementary rules, so by warrant alone a checkpoint would be exact.
+
+The class is separate from opacity, as form is in Option D. A 5M-line codebase supplies an exact decomposition and is opaque for a global question because of scale. A 4-weight model supplies none and is not opaque, because it is an atom.
+
+The working name is **supplied decomposition**, with the values exact, idealized and none. It reuses *recursive decomposition* and its two warrants, and adds no other term.
+
+### The notation labels
+
+`formal-symbolic`, `natural-language` and `distributed-parametric` stay as labels for the notation. They are a convenience and predict nothing by themselves. In the common case they map onto the classes:
+
+| Notation label | Usual class | Cases where the two differ |
+|---|---|---|
+| `formal-symbolic` | Exact | A stripped binary is none. Code read by a model is idealized |
+| `natural-language` | Idealized | No case found (see the clerk below) |
+| `distributed-parametric` | None | No case found |
+
+Where the two differ, the class is the more precise statement.
+
+### Test cases
+
+| Case | Option D | Option E |
+|---|---|---|
+| Python validator | `formal-symbolic`; exact decomposition | Exact |
+| 5M-line coupled codebase | `formal-symbolic`; opaque by scale | Exact; opaque by scale |
+| Stripped binary, obfuscated circuit | `formal-symbolic`; opaque, separated from weights only by provenance | None; same class as weights |
+| Prompt under an adopted model package | `natural-language`; idealized | Idealized, before and after adoption |
+| Trained weights | `distributed-parametric`; none supplied | None |
+| Python or YAML read by a model | `formal-symbolic` that "drops to idealized" | Idealized |
+| Exact English steps followed by a clerk | `natural-language` under a specification, with an exact decomposition | Two cases. A real clerk: idealized. The rules as a program for an ideal executor: exact, and the rules are then a formal notation |
+| 4-weight model | `distributed-parametric`; not opaque | None; not opaque, because it is an atom |
+
+### What it gains
+
+- A stripped binary and a checkpoint share a class, and the criterion says why.
+- Adopting a model package still changes nothing. The prompt is idealized before and after.
+- Moves that the notation labels could not name become moves between classes. Codification moves an operation from idealized to exact. Training moves content into none. Stripping, compiling without symbols, and obfuscating move an artifact from exact to none. Decompiling moves it back, to exact where the recovery is checked and to idealized where it is a heuristic lift.
+- Option D's exceptions become plain cases. `formal-symbolic` that "drops to idealized" under a model is idealized. The clerk case splits in two (operator, 2026-12-09). A real clerk departs from the rules from time to time, so the rules predict the clerk's behavior with exceptions, and the class is idealized. The rules taken with an ideal executor are a Turing machine. That is the exact class, and the rules are then functioning as a formal notation whatever words they use.
+- Being held to the rules does not make a consumer exact. It decides who is at fault when the consumer departs. Whether departures occur depends on the consumer: a mechanism built to apply the rules, or a reader.
+
+### What it costs
+
+- **It classifies an artifact under a consumer, not an artifact.** One Python file is exact under an interpreter and idealized when a model reads it. The operator accepted this on 2026-12-09: a model reading code has the kind of decomposition a human reader has. The language semantics tells either reader what the code should do, and nothing holds the reader to it. A reading consumer also has an inspector's difficulties. It works out what the code does by decomposing it, so the costs that make code opaque to an inspector (scale, coupling, long composition) are where its behavior departs from the semantics. The exceptions of this idealization therefore grow with the same costs. ADR 124 was also relative to the consumer, and that produced the two anomalies this workshop started from. Option E avoids both: adoption does not move a prompt, and a tensor runtime does not move weights out of none.
+- **The first question is graded.** A binary with partial symbols supplies some higher-level units. "The elementary level the consumer executes" also needs a statement for each consumer.
+- **Shipped aids are undecided.** Debug symbols, or a validated dictionary shipped with a checkpoint, might count as supplied.
+- **It reopens locked decisions 1, 2 and 4** in the workshop README: the three forms as the classification, representational form as Field 2 of the four-field record, and the treatment of clerk-followed English.
+- **Migration grows.** Citers that use the notation labels stay valid because the labels are kept. Every place that draws a prediction from a label must change to the class, and Field 2 would record a value for each consumer.
+
+### Note: exact assumes a working mechanism
+
+The exact class assumes an interpreter or processor with no bugs and no hardware faults. Strictly, that is also an idealization. People make it automatically, and the definition makes it too: it treats exact and idealized as two classes and does not qualify "exact" each time. A definition that carried the qualification everywhere would be very hard to state precisely (operator, 2026-12-09). The assumption matters only for unusually strict uses, such as security work that must price induced memory faults.
+
+### Open before adoption
+
+- The name. *Supplied decomposition* is a working name.
+- Whether the four-field record keeps the notation label, the class, or both.
+- A rule for graded cases and for shipped aids.
