@@ -54,7 +54,7 @@ Replace representational form directly with the two operational axes an evaluato
 
 ---
 
-## Option D (Selected working candidate): The governing reference and opacity carry the predictions; form names the decomposition a notation supplies
+## Option D (working candidate until Option E was selected): The governing reference and opacity carry the predictions; form names the decomposition a notation supplies
 
 The first version of Option D kept three axes and let task-level representational form predict where an artifact can be edited. Operator review on 2026-12-09 removed that claim and added the rest of this option in six steps:
 
@@ -98,9 +98,9 @@ Without it, Option D has only two verdicts for a prompt under an adopted model: 
 
 ---
 
-## Option E (proposed by the operator, 2026-12-09): classify by the available decomposition; drop opacity as a separate question
+## Option E (selected by the operator, 2026-12-09): classify by decomposition class; drop opacity as a separate question
 
-Option E was raised after Option D was drafted and was revised in conversation the same day. It is not yet the candidate. `representational-form.md` still states Option D.
+Option E was raised after Option D was drafted and was revised in conversation the same day. The operator then selected it: artifacts are categorized by their **decomposition class**, not by representational form. The workshop's other files have not caught up. `representational-form.md`, its brief, the ADR draft, `consequences.md` and the README still state Option D.
 
 ### The problem it answers
 
@@ -169,6 +169,6 @@ The exact class assumes an interpreter or processor with no bugs and no hardware
 
 ### Open before adoption
 
-- The name of the classification. *Available decomposition* is the working name.
+- The home of the definition. The classification is named **decomposition class** (operator, 2026-12-09). A definition titled *Representational form* no longer fits it, so the definition file needs a new title and name, and the `AGENTS.md` vocabulary entry needs a decision.
 - Whether the four-field record keeps the notation label, the class, or both.
 - Whether *opaque* stays as the name of the third class or is replaced by *none*.
