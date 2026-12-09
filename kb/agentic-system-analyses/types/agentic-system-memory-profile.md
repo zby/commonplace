@@ -118,7 +118,7 @@ inspected display summary does not classify an opaque consumed payload.
 | Axis | Natural unit and boundary |
 |---|---|
 | `storage_substrate` | Each operative retained object/part, including opaque provider state; encoding is not substrate. |
-| `representational_form` | Operative part and consumption path; split mixed natural-language, symbolic and numerical material. `parametric` abbreviates distributed-parametric form. |
+| `representational_form` | Notation of the operative part at the stated layer. Separate mixed natural-language, symbolic and numerical material; changing the consumer alone does not change this field. `parametric` abbreviates distributed-parametric form. |
 | `lineage` | Object/part and derivation path; a known path does not resolve initial or embedding provenance. |
 | `behavioral_authority` | Retained part, actual consumer and effect; distinct consumers/effects keep distinct findings. |
 | `write_agency` | Each write/admission mechanism, not authorship or physical I/O. |

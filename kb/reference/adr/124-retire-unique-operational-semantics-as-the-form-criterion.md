@@ -1,12 +1,12 @@
 ---
 description: "Retire the codification criterion's ambiguous phrase; symbolic membership depends on a governing semantic reference, separately from opacity and task adequacy"
 type: reference/types/adr.md
-status: accepted
+status: superseded
 ---
 
 # 124-Retire unique operational semantics as the form criterion
 
-**Status:** accepted
+**Status:** superseded
 **Date:** 2026-11-02
 
 ## Context
@@ -81,3 +81,9 @@ rename the external discipline's operational semantics, alter quoted sources
 or frozen historical evidence, assert that all natural language is
 unformalizable, or prescribe when a project should adopt a model as its
 reference.
+
+---
+
+Relevant Notes:
+
+- [ADR 146](./146-separate-representational-form-from-decomposition-class.md) — superseded-by: separates notation from conformance and from the verdict on affordable inspection.

@@ -67,10 +67,12 @@ First-mention glossing and linking in authored artifacts is governed by
 | Commonplace doctrine | [Commonplace doctrine](./kb/reference/definitions/commonplace-doctrine.md) |
 | Constraining | [Constraining](./kb/theory/definitions/constraining.md) |
 | Context engineering | [Context engineering](./kb/theory/definitions/context-engineering.md) |
+| Decomposition class | [Decomposition class](./kb/theory/definitions/decomposition-class.md) |
 | Discovery lifecycle | [Discovery lifecycle](./kb/theory/definitions/discovery-lifecycle.md) |
 | Explanatory-reach | [Explanatory-reach](./kb/theory/first-principles-reasoning-selects-for-explanatory-reach-over.md) |
 | Frontloading | [Frontloading](./kb/theory/frontloading-spares-execution-context.md) |
 | Program refinement | [Program refinement](./kb/theory/definitions/program-refinement.md); bare "refinement" is ordinary English for iterative improvement. |
+| Recursive decomposition, atom | [Recursive decomposition](./kb/theory/definitions/recursive-decomposition.md) |
 | Representational form | [Representational form](./kb/theory/definitions/representational-form.md); prompt is a consumption path, not a fourth form. |
 | Selection-based learning, selection-based learner | [Selection-based learning](./kb/theory/definitions/selection-based-learning.md). "Learned" is ordinary English. |
 | Single-loop, double-loop | [Single-loop and double-loop learning](./kb/theory/definitions/single-loop-and-double-loop-learning.md) |

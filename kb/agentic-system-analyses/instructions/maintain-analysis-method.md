@@ -93,5 +93,5 @@ still gives workers what they need without following background links:
 
 - [Theory builder](../../theory/definitions/theory-builder.md): localized content, consumption, criticism and iteration remain independently evidenced.
 - [Addressable theory](../../theory/definitions/addressable-theory.md): individual inspection and revision are graded and boundary-relative.
-- [Representational form](../../theory/definitions/representational-form.md): encoding and consumer rules remain separate from substrate and prompt supply.
+- [Representational form](../../theory/definitions/representational-form.md): classify the notation at the named layer, separately from consumer rules, storage substrate and prompt supply.
 - [Explanatory-reach](../../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md): explained transfer remains accountable to fit and premise variation.

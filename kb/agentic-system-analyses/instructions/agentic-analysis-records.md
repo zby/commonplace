@@ -147,13 +147,7 @@ layer labels and controlled values; semantic verification judges the choice.
 | Behavioral-authority path | Consumer, channel, force and horizon |
 
 [Representational form](../../theory/definitions/representational-form.md)
-classifies encoding and consumption, independently of storage. Natural-language
-content receives consequences through model or human interpretation. Symbolic
-content has localized units and fixed consumer rules determining its permitted
-behavior. Distributed-parametric content spreads numerical state across weights
-or dense representations. Split mixed objects by operative part or consumption
-path when their evidence, invalidation or rollback differs. Prompt names model
-input supply, not a fourth form.
+names the notation of the operative part at the stated layer. Separate natural-language clauses, symbols under an explicit grammar, and indexed numerical magnitudes. A serialized tensor can be formal-symbolic text at one layer and distributed-parametric at another. Record the consumer separately; a change of consumer does not change the notation. Split mixed parts where evidence, invalidation or rollback differs. Prompt names input supply, not a fourth form.
 
 Each distributed-parametric component used by inspected routes separately
 states whether parameters change during operation, whether its exact
@@ -220,7 +214,7 @@ values. Preserve enough source-native detail for later classification:
 | Dimension | Unit and distinctions to retain |
 |---|---|
 | Storage | Each operative object/part, including opaque provider state; distinguish encoding from substrate. |
-| Form | Each operative part and consumption path; separate mixed text, symbolic and numerical material. |
+| Form | Name the operative part, notation and layer; distinguish the encoded structure from its serialization. |
 | Lineage | Each object/part and derivation path; keep unresolved initial or embedding provenance local. |
 | Authority | Each retained part, actual consumer and effect; delivery is not compliance, and update and downstream consumers differ. |
 | Admission control | Each write/admission mechanism: human decision supplying, editing, approving or replacing that content versus software/model admission; authorship and physical I/O are separate. Starting a workflow is not per-content approval; generic caller identity leaves human control unresolved. Reads alone do not establish writes. |

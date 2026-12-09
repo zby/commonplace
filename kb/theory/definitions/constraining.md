@@ -36,7 +36,7 @@ The [representational form](./representational-form.md) of the committed choice 
 
 **Natural-language constraining** — definitions, title conventions, structured sections, worked examples, review criteria — can make readings invalid, not only rank them lower. Where the applicable contract requires JSON-only successful responses, a Markdown wrapper violates it even if every model run adds one. By contrast, “escalate serious incidents” can leave disagreement about whether a ten-minute outage qualifies. Recording that outages longer than five minutes require escalation settles that boundary; merely observing one handler's escalation habits does not. Several outcomes can remain permitted even after the boundary is settled, and compliance remains a separate question.
 
-**[Codification](./codification.md)** — schemas, validators, route tables, code, adopted model packages — settles what is permitted within its scope by holding consumers to a reference. Fixed rules determine permitted behavior, including declared variation, external selection, and clarification steps. A consumer that departs from the reference fails to conform; behavior that conforms can still fail the original requirement. Codification is constraining that crosses from natural-language into symbolic form, not a separate mechanism.
+**[Codification](./codification.md)** — schemas, validators, route tables and code — settles what is permitted within its scope by holding consumers to a reference. Fixed rules determine permitted behavior, including declared variation, external selection, and clarification steps. A consumer that departs from the reference fails to conform; behavior that conforms can still fail the original requirement. Codification is constraining that crosses from natural-language into symbolic form, not a separate mechanism.
 
 Many constraints never need to cross. A definition note narrows a term's meaning and stays natural language.
 
@@ -55,7 +55,7 @@ Constraining is not result selection. [Retaining one LLM output](../selecting-an
 ## Misuse Cases
 
 - Calling every improvement constraining. Added information or easier operation is not enough: the change must affect permission, preference or a disputed boundary.
-- Treating constraining as synonymous with codification. Codification is only the region where the artifact's language has a formal semantics or is close to one, as [symbolic form](./representational-form.md) defines it.
+- Treating constraining as synonymous with codification. Codification rewrites an interpreted decision as a rule for a mechanical consumer; many constraints remain interpreted.
 - Treating a violated natural-language constraint as a weak one. "Output JSON only" makes Markdown invalid even when a model produces it; the violation is noncompliance, not evidence that the rule only ranked readings.
 - Stating how constrained an artifact is without naming the consumer.
 
@@ -75,7 +75,7 @@ Relevant Notes:
 
 - [codification](./codification.md) — defined-in: the move from natural-language into symbolic form within constraining
 - [program refinement](./program-refinement.md) — defined-in: the formal reading of a checked narrowing, and the candidate status of an executor's unchecked output
-- [representational form](./representational-form.md) — defined-in: the symbolic criterion, where the artifact's language has a formal semantics or is close to one, and the split behind what a constraint leaves open
+- [representational form](./representational-form.md) — defined-in: the notation of the constraint, independent of how it is enforced
 - [lineage](./lineage.md) — contrasts: source derivation, independent of how constrained an artifact is
 - [prompting changes failure diagnosis with the semantic reference](../prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: distinguishes permitted alternatives, disputed permission boundaries and execution that violates a settled instruction
 - [learning is not only about generality](../learning-is-not-only-about-generality.md) — grounds: Simon's criterion under which an improving constraint counts as learning

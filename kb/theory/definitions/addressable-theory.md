@@ -26,17 +26,9 @@ empirical question.
   scope conditions is more addressable than an undivided document. Whole
   replacement can still change a theory's scope; addressability lets the
   revision target that scope separately.
-- **It follows the localization axis.** Of the two axes that derive
-  [representational form](./representational-form.md),
-  localization supplies addressability under the consumption path in question.
-  Natural-language and symbolic artifacts have parts the consumer takes up
-  separately. Distributed-parametric state exposes no such instruction-level
-  parts under the path on which a system runs it as a model. The same parameters
-  are addressed numerical units under the runtime's path; changing one does not
-  thereby identify an instruction-level commitment. See
+- **Identify the commitment, not just its location.** The [notation](./representational-form.md) supplies editable units. A clause can state an assumption; a tensor index alone does not identify an instruction-level commitment. See
   [reflection buys addressability](../reflection-buys-addressability.md).
-- **How strongly a case can contradict the theory is a separate matter.** It
-  follows the other axis, assigned consequences. Where consumers are held to
+- **How strongly a case can contradict the theory is a separate matter.** Where consumers are held to
   a reference that fixes a part's consequences, a validator or executable test
   can mechanically check a contradiction within the predicate it implements.
   This does not make every consequence decidable. Whether the encoding captures
@@ -46,8 +38,7 @@ empirical question.
 - **Addressability does not guarantee affordable inspection of consequences.**
   A prompt under a pinned model adopted as its reference remains separately
   editable, but the instruction-level rule assigning its consequences is not
-  separately exposed in the weights. It is symbolic and can be opaque under
-  that path. A readable script or validator can expose that rule; symbolic
+  separately exposed in the weights. It remains natural-language. Predicting an edit from those clauses needs evidence about the package. A readable script or validator can expose that rule; symbolic
   membership alone does not.
 - **A located part is a candidate.** A failure rarely
   identifies one faulty commitment. Popper notes that a test may bear on a
@@ -104,7 +95,7 @@ Relevant Notes:
 
 - [Tentative theory](./tentative-theory.md) — contrasts: the epistemic status, which requires no structure
 - [Theory builder](./theory-builder.md) — extends: the system whose condition 1 is addressability's minimum; Commonplace's design commits to finer grades
-- [Representational form](./representational-form.md) — grounds: the localization and assigned-consequences axes
+- [Representational form](./representational-form.md) — grounds: the distinction between an editable unit and an identifiable commitment
 - [Codification](./codification.md) — grounds: the crossing that fixes a part's consequences against a reference, separately from whether those consequences are affordable to inspect
 - [Reflection buys addressability](../reflection-buys-addressability.md) — extends: what addressability changes about an improvement pathway
 - [Locating an intervention point does not establish safe repair](../locating-an-intervention-point-does-not-establish-safe-repair.md) — extends: separates finding an editable unit or fault candidate from verifying that an edit preserves required invariants

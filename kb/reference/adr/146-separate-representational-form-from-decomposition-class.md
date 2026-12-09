@@ -1,13 +1,18 @@
-# 146 — Keep representational form as an informal label and draw conclusions from the decomposition class
+---
+description: "Classify an operative part by notation, use the governing reference for conformance, and report what an inspector can derive using decomposition class."
+type: reference/types/adr.md
+status: accepted
+tags: []
+---
 
-**Workshop draft; not in force.** [ADR 124](./124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it, because it changes the test for form membership. The number is provisional.
+# 146 — Separate representational form from decomposition class
 
-**Status:** draft
+**Status:** accepted
 **Date:** 2026-12-09
 
 ## Context
 
-ADR 124 assigns form on a consumption path. It first asks whether the path gives the artifact localized units, and then whether users hold the consumer to a governing reference. Two results of that test recur as problems.
+ADR 124 assigned form on a consumption path. It first asks whether the path gives the artifact localized units, and then whether users hold the consumer to a governing reference. Two results of that test recur as problems.
 
 - **An unchanged text changes form.** A team adopts a frozen model and its decoding procedure as the standard for an operation. The English prompt is unchanged, yet it is now recorded as symbolic. Authors still write and revise it by what the English means.
 - **Weights become symbolic on the runtime path.** A tensor runtime executes exactly specified arithmetic on a checkpoint, so on that path the weights are recorded as symbolic data.
@@ -20,7 +25,7 @@ The practical question behind a form label is what someone can do with the artif
 
 Use one term for each question. The four linked definitions carry the tests; this section states the roles.
 
-- **[Representational form](../../work/representational-form-redesign/current/representational-form.md) is an informal label for how an operative part is written.** It names the notation, meaning syntax only, and so answers *what do I edit?*. The three labels `formal-symbolic`, `natural-language` and `distributed-parametric` are kept. They have fuzzy boundaries and are not exhaustive, and no conclusion rests on the label of a boundary case. At a fixed layer, changing the consumer does not change the notation. Distinguish serialized text from the array it encodes; when a vector's layout does not distinguish opcodes, pixels or weights, report the layout.
+- **[Representational form](../../theory/definitions/representational-form.md) is an informal label for how an operative part is written.** It names the notation, meaning syntax only, and so answers *what do I edit?*. The three labels `formal-symbolic`, `natural-language` and `distributed-parametric` are kept. They have fuzzy boundaries and are not exhaustive, and no conclusion rests on the label of a boundary case. At a fixed layer, changing the consumer does not change the notation. Distinguish serialized text from the array it encodes; when a vector's layout does not distinguish opcodes, pixels or weights, report the layout.
 - **The [governing reference](../../theory/definitions/governing-reference.md) is the mechanical standard that fixes what counts as a conforming execution of one operation by one consumer.** There may be none, a specification, or an adopted implementation. The standard may admit several outcomes or specify a distribution. One observed outcome cannot establish that a sampler implements that distribution. An execution can conform and still fail the requirement it was meant to meet. Adopting a model package changes the governing reference for that operation. It does not change the form, it does not establish a semantics for English in general, and it adds no evidence about how the package behaves. Pinning a version is not adoption. The phrase "unique operational semantics" stays retired as a Commonplace criterion, as in ADR 124.
 - **The [decomposition class](../../theory/definitions/decomposition-class.md) is the precise term.** For an artifact under a given consumer, ask what the inspector can derive within budget from the parts and composition rules of a [recursive decomposition](../../theory/definitions/recursive-decomposition.md). An exact answer takes precedence; failing that, an idealized answer must meet the question's tolerance. If neither kind of answer is available, the case is opaque. If a bounded answer is established but a specific affordable exact route remains unchecked, report the bounded answer and the outstanding check, not a final class. The rules support the prediction; the class reports what kind of answer they support. Opaque does not mean unanswerable by other means, such as observing a counterexample.
 - **Recursive decomposition has its own definition.** It describes a system by parts, local rules and their composition. A certificate may establish a rule whose entire domain is one input. An observed input–output pair reports what happened, not what must happen on that input. The decomposition class, not the existence of the decomposition, depends on what the inspector can answer within budget.
@@ -61,7 +66,7 @@ One choice is deferred: adding a class field to analysis records. The method has
 
 ## Consequences
 
-**Operativity path.** Authors and reviewers reach representational form, decomposition class and recursive decomposition through the `AGENTS.md` vocabulary table, and governing reference through links from those definitions. They apply the terms by judgment; no validator infers any of them. Analysts reach form through the [analysis record instructions](../../agentic-system-analyses/instructions/agentic-analysis-records.md). Those instructions and the adopted codification definition state ADR 124's rule in the present tense, so both change at adoption. The systems matrix code and the memory-profile schema accept three form values and keep them. Where a record requires one of the three labels, name the layer and actual layout in the text. A required nearest label is a recording convention, not evidence that an ambiguous byte vector encodes instructions or weights.
+**Operativity path.** Authors and reviewers reach representational form, decomposition class and recursive decomposition through the `AGENTS.md` vocabulary table, and governing reference through links from those definitions. They apply the terms by judgment; no validator infers any of them. Analysts reach form through the [analysis record instructions](../../agentic-system-analyses/instructions/agentic-analysis-records.md). The instructions classify by notation at a named layer. The definition of codification requires rewriting the rule for mechanical execution. The systems matrix code and the memory-profile schema accept three form values and keep them. Where a record requires one of the three labels, name the layer and actual layout in the text. A required nearest label is a recording convention, not evidence that an ambiguous byte vector encodes instructions or weights.
 
 **Easier.** An editor can say what changed. Rewriting a rule as a validator changes form. Adopting a package changes how a failure is diagnosed. Obtaining a checked analysis can change which questions have exact answers within budget. A reviewer can be told which class applies, and so whether to read, to rely on a measured bound, or to gather evidence about the whole.
 
@@ -70,3 +75,9 @@ One choice is deferred: adding a class field to analysis records. The method has
 **Riskier.** Some retained labels mean something different. ADR 124 licenses recording a prompt under an adopted package as symbolic, and this decision records it as `natural-language`. Records written under ADR 124 keep their wording. Where records from the two rules are compared, each names the rule it was written under, taken from the method revision it pins. Where that cannot be established, the comparison is marked unresolved. Until the notes that draw conclusions from form are restated, current theory holds claims under both rules.
 
 **Scope.** This is a rule for current Commonplace descriptions. It does not reclassify frozen historical evidence, and it does not say when a team should adopt a governing reference. An exact deduction holds under the stated semantics and on its stated domain; it need not predict behavior on other inputs. The class has been worked through on boundary cases in the workshop and has not been applied to a retained analysis set. Form alone establishes neither affordable inspection nor adequacy for a task.
+
+---
+
+Relevant Notes:
+
+- [ADR 124](./124-retire-unique-operational-semantics-as-the-form-criterion.md) — supersedes: replaces the path-relative membership test with notation at the stated layer; retains the distinction between conformance and task adequacy.

@@ -22,7 +22,7 @@ Suppose a model answers *yes* to a prompt, and its decoder enforces a grammar pe
 
 ## Scope
 
-[Representational form](../../work/representational-form-redesign/current/representational-form.md) names the notation and suggests where to look for parts, but neither form nor consumer alone determines the class. Predicting what an edit will do is a question about behavior, so it belongs to the decomposition class, not to the form.
+[Representational form](./representational-form.md) names the notation and suggests where to look for parts, but neither form nor consumer alone determines the class. Predicting what an edit will do is a question about behavior, so it belongs to the decomposition class, not to the form.
 
 The [governing reference](./governing-reference.md) determines what counts as correct execution. Adopting a model package as that reference does not by itself change the decomposition class, because it adds no new evidence about how the model behaves. By contrast, [checking that a source listing corresponds to a binary](../symbolic-specification-does-not-guarantee-affordable-inspection.md#checked-source-for-a-stripped-binary) can make a proof about the listing applicable to the binary.
 
@@ -37,7 +37,7 @@ The [governing reference](./governing-reference.md) determines what counts as co
 Relevant Notes:
 
 - [recursive decomposition](./recursive-decomposition.md) — defined-in: the structure and grades of the decompositions considered for a case
-- [representational form](../../work/representational-form-redesign/current/representational-form.md) — contrasts: the notation, which suggests a usual class and does not settle it
+- [representational form](./representational-form.md) — contrasts: the notation, which suggests a usual class and does not settle it
 - [governing reference](./governing-reference.md) — contrasts: what settles conformance and fault, separate from the class
 - [sound abstractions withhold answers while idealizations accept bounded errors](../sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why an inconclusive exact analysis does not count toward the class
 - [probe decodability does not establish a causal part in weights](../probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass before the class leaves opaque
