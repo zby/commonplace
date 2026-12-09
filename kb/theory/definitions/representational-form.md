@@ -6,7 +6,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Representational form
 
-Representational form classifies how content is encoded and consumed. This KB uses three coarse forms: **natural-language**, **symbolic**, and **distributed-parametric**. Form is always a property of an artifact under a specific **consumption path** — the same artifact can have different forms under different consumers. Mixed artifacts are split by [operative part](./operative-part.md) or consumption path when parts have different review evidence, invalidation needs, or rollback paths.
+Representational form classifies how content is encoded and consumed. This KB uses three coarse forms: **natural-language**, **formal-symbolic** (shortened to **symbolic** where unambiguous), and **distributed-parametric**. Form is always a property of an artifact under a specific **consumption path** — the same artifact can have different forms under different consumers. Mixed artifacts are split by [operative part](./operative-part.md) or consumption path when parts have different review evidence, invalidation needs, or rollback paths.
 
 ## Scope
 
@@ -19,13 +19,13 @@ Two axes — each asked as a question under the consumption path in question —
 
 | Localized under the path | Held to a governing reference | Form | Default inspection |
 |---|---|---|---|
-| yes | yes | **symbolic** | check against reference (read, or run/analyze if opaque) |
+| yes | yes | **formal-symbolic** (*symbolic*) | check against reference (read, or run/analyze if opaque) |
 | yes | no | **natural-language** | read (interpret) |
 | no (distributed across numerical state) | not applicable | **distributed-parametric** | probe behaviorally (or via a known decomposition) |
 
 **Natural-language** content sits in localized units whose consequences come from interpretation on each consumption, with no reference that users hold consumers to. A policy saying *"escalate serious incidents"* lets two handlers disagree about what counts as serious without either violating a fixed rule. Language-community conventions rule out clear misreadings, while unresolved cases are settled by asking the author or choosing locally; that latitude is [underspecification](../prompting-changes-failure-diagnosis-with-the-semantic-reference.md), not a defect of the text. Notes, policies, playbooks, reflections, many skills, and ordinary prompts are natural-language.
 
-**Symbolic** content sits in localized units whose consequences, under the path in question, are fixed by a governing reference (standard or implementation). A route table read by its resolver, a schema checked by a validator, or a Python script run by CPython has fixed consequences: if two consumers held to that reference disagree about what is permitted, one of them is wrong. The category is architectural, not a claim about classical symbolic AI.
+**Formal-symbolic** (*symbolic* for short) content sits in localized units whose consequences, under the path in question, are fixed by a governing reference (standard or implementation). A route table read by its resolver, a schema checked by a validator, or a Python script run by CPython has fixed consequences: if two consumers held to that reference disagree about what is permitted, one of them is wrong. Both natural-language and formal-symbolic content use discrete localized units — sharing classical symbolic AI's contrast against distributed-parametric state — while *formal-* marks that consumers are bound to a reference from which a formal semantics could be derived rather than reinterpreting the symbols on each read. Fixing rules for the executor does not promise transparency to a bounded inspector: stripped machine code, a million-gate netlist, and a prompt under a pinned, adopted LLM are all formal-symbolic.
 
 **Distributed-parametric** content is numerical state distributed across parameters or dense representations, with no unit the consumer on that path addresses. Under the **interpreter path** — on which a system runs a language model on a prompt instruction such as *"summarize"* — the model's weights determine how it carries out that instruction, yet no separate piece of the weights corresponds to it; the system consumes the weights as a whole. No unit is addressed, so the second question does not arise. Under the **runtime path**, which executes the same weights operand by operand, they are symbolic data. Weights, adapters, embedding spaces, dense-vector indexes, reward models, and learned controllers are distributed-parametric under the interpreter path.
 
@@ -35,15 +35,15 @@ Symbolic content is **opaque** under a consumption path, relative to a behavior 
 
 Three sources produce opacity: the artifact's **scale** (a large program readable line by line yet hard to trace as a whole), **missing intermediate parts** between elementary operations and whole behavior (**the reference's form**, where the reference is readable only on a path other than the one the question is asked on, as with a prompt under an adopted model package; see below), and **deliberate obfuscation** (a transformation arranged to obstruct understanding).
 
-Opacity does not change what the reference specifies, including declared variation and failure outputs; it removes an affordable inspection route for the question at hand. It is an inspection property, not a fourth form; [symbolic specification does not guarantee affordable inspection](../symbolic-specification-does-not-guarantee-affordable-inspection.md) develops the mechanisms, obfuscation evidence, and black-box probing fallbacks. Write the modifier only where inspection cost is at issue — unmodified *"symbolic"* says nothing about readability.
+Opacity does not change what the reference specifies, including declared variation and failure outputs; it removes an affordable inspection route for the question at hand. It is an inspection property, not a fourth form; [symbolic specification does not guarantee affordable inspection](../symbolic-specification-does-not-guarantee-affordable-inspection.md) develops the mechanisms, obfuscation evidence, and black-box probing fallbacks. Write the modifier only where inspection cost is at issue — unmodified *"formal-symbolic"* (or *"symbolic"*) says nothing about readability.
 
 ### Addressability, commitments, and moves between forms
 
-Because natural-language and symbolic both answer yes to localization, they are referred to jointly as **the localized forms**. (*"Readable artifacts"* and *"the readable pair"* remain informal aliases, though loose ones because symbolic content can be opaque; prefer the derived name where the distinction matters.) [Addressability](./addressable-theory.md) depends on localization alone — exposing parts for individual inspection and revision — while assigned consequences determines whether a contradiction is computed or interpreted.
+Because natural-language and formal-symbolic both answer yes to localization, they are referred to jointly as **the localized forms**. (*"Readable artifacts"* and *"the readable pair"* remain informal aliases, though loose ones because symbolic content can be opaque; prefer the derived name where the distinction matters.) [Addressability](./addressable-theory.md) depends on localization alone — exposing parts for individual inspection and revision — while assigned consequences determines whether a contradiction is computed or interpreted.
 
 Form also sets what a commitment leaves open. [Constraining](./constraining.md) in natural language leaves reasonable readings at its edges and relies on an interpreter that can fail to comply. Symbolic commitment fixes by rule what is permitted, leaving open only permitted variation, required external selections, excluded guarantees, or defects in the reference.
 
-Two named operations move content between forms: [codification](./codification.md) moves content from natural-language into symbolic form (by rewriting it or adopting a consumer as its reference), and training moves content into distributed-parametric form. A third operation, [relaxing](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md), replaces an extracted component with a more general one — which may or may not change form.
+Two named operations move content between forms: [codification](./codification.md) moves content from natural-language into formal-symbolic form (by rewriting it or adopting a consumer as its reference), and training moves content into distributed-parametric form. A third operation, [relaxing](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md), replaces an extracted component with a more general one — which may or may not change form.
 
 ## Subtleties and corner cases
 
