@@ -1,3 +1,10 @@
+---
+description: "Definition — representational form classifies an operative part's notation by the decomposition it supplies; governing reference and opacity separately decide operational treatment."
+type: types/definition.md
+brief: representational-form.brief.md
+tags: [learning-theory, artifact-analysis]
+---
+
 # Representational form
 
 Representational form names the notation an [operative part](../../theory/definitions/operative-part.md) is written in, classified by the decomposition that notation supplies before any inspection work. Commonplace uses three coarse forms: **formal-symbolic** (shortened to **symbolic** where unambiguous), **natural-language**, and **distributed-parametric** (abbreviated **parametric** in tables). Mixed artifacts are split by operative part when parts carry different review evidence, invalidation needs, or rollback paths.
@@ -9,14 +16,12 @@ Form answers what decomposition comes with the notation, not how an evaluator mu
 
 Form gives the default decomposition warrant — exact for `formal-symbolic`, idealized for `natural-language`, none for `distributed-parametric` — while the governing reference, the question's tolerance, and the inspector's budget decide the verdict.
 
----
-
 ## The three forms
 
 Each form is defined by what its notation supplies before any analysis, decompilation, or probing:
 
 - **`formal-symbolic`** (*`symbolic`* for short): a notation with explicit syntax and composition rules that a mechanical consumer can apply part by part. Source code, schemas, route tables, machine code, and gate netlists are formal-symbolic.
-- **`natural-language`**: units composed by the conventions of a human language. Notes, policies, skills, and prompts are natural-language. **Prompt** names a model-input supply role, not a fourth form.
+- **`natural-language`**: units composed by the conventions of a human language. Notes, policies, skills, and prompts are natural-language.
 - **`distributed-parametric`** (*`parametric`* in tables): numerical parameters whose notation supplies no unit decomposition above arithmetic — checkpoints, adapters, embedding spaces, and learned controllers. By contrast, a learned decision tree exposes explicit `formal-symbolic` branch predicates, and a keyed lookup table exposes independently addressed entries.
 
 | Form | Decomposition supplied by the notation | Limit |
@@ -31,8 +36,6 @@ Localization and consumer rules explain both boundaries around prompts:
 
 - **What separates a prompt from weights.** Natural-language units are localized at the task level: the clause *"preserve personal names"* states its topic directly, and that meaning comes from the shared language rather than the consumer. A weight has an arithmetic rule and no task-level meaning of its own. Even when a prompt under an adopted model and the model's checkpoint both require probing to check an edit, the prompt still exposes units an author can point at, read, and revise by intent; the checkpoint exposes none.
 - **What separates a prompt from code.** A `formal-symbolic` notation admits a mechanical consumer whose own rule can be read: the language semantics states how whole-program meaning follows from its parts. Opacity can then arise only inside the artifact — through scale, stripping intermediate abstractions, or obfuscation — so a three-line script admits an exact decomposition, while a stripped binary keeps exact instruction meanings and nothing above them. A `natural-language` notation admits only a human or a model consumer. Under a model, its behavior is either unsettled (no governing reference) or settled by an opaque model package, so no exact behavioral decomposition exists whatever the prompt's size.
-
----
 
 ## Governing reference
 
@@ -49,13 +52,11 @@ The governing reference settles failure diagnosis, which opacity cannot ([prompt
 - With **no governing reference**, an unwanted output from a prompt is diagnosed against the English requirement as underspecification or interpreter noncompliance.
 - Under **an adopted implementation**, execution conforms to the package (including declared sampling variation). Missing the caller's goal is inadequacy of the prompt–package program to the requirement, while the author's English reading acts as a coarse behavioral prediction tested against the package.
 
-Because the governing reference attaches to the artifact–consumer relation rather than deriving form, one stored object can sit under different references without changing form. Model weights executed by a tensor runtime sit under the runtime's arithmetic specification while remaining `distributed-parametric` (avoiding [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md)'s reclassification of runtime weights as symbolic), and adopting a model package changes conformance governance while leaving the prompt `natural-language`.
-
----
+Because the governing reference attaches to the artifact–consumer relation rather than deriving form, one stored object can sit under different references without changing form. Model weights executed by a tensor runtime sit under the runtime's arithmetic specification while remaining `distributed-parametric`, and adopting a model package changes conformance governance while leaving the prompt `natural-language`.
 
 ## Recursive decomposition and opacity
 
-A **recursive decomposition** answers a question about a system without running it on every case. It splits the system into parts, assigns each part a local rule, and composes those rules into an answer — either about behavior across a class of inputs or about what a lasting edit will do, two distinct questions that require separate warrants. Below, *decomposition* alone means recursive decomposition. Reading source structure, decompiling, applying an interpretability dictionary, and reading a prompt clause by clause are ways to obtain one.
+A **recursive decomposition** (*decomposition* for short) answers a question about a system without running it on every case. It splits the system into parts, assigns each part a local rule, and composes those rules into an answer — either about behavior across a class of inputs or about what a lasting edit will do, two distinct questions that require separate warrants. Reading source structure, decompiling, applying an interpretability dictionary, and reading a prompt clause by clause are ways to obtain one.
 
 The recursion runs down to **atoms**: parts small enough that their rule as a whole fits the budget without further splitting. A 3-gate circuit or a 4-weight linear model is an atom — the one-level base case where no intermediate parts exist and none are needed. At every level of a deeper tree, the same condition holds: the local rules held in view at that level, together with their composition, fit the budget. Under a per-step working-set limit — or under a total-effort budget when untouched parts' rules are already established — the budget binds per level rather than on total system size: the inspector descends only the branches the question touches and uses untouched parts by their rules alone. Where untouched summaries must be verified from scratch, that verification still counts toward total effort unless reused across questions ([pre-inspection dependency structure predicts accurate local reading](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)). Better tools or domain expertise enlarge what fits as an atom.
 
@@ -91,9 +92,7 @@ Common causes of opacity are binding costs rather than classes of artifact:
 
 At a low budget, a stripped binary, a 70B checkpoint, and a 5M-line tightly coupled codebase all fail source-structure reading and are probed as black boxes. They diverge only in which decomposition might succeed at a higher budget: a stripped binary was compiled from compact source that decompilation may recover, whereas trained weights were fitted directly at the parameter level with no compact higher-level decomposition guaranteed.
 
-[Elmoznino et al.'s complexity-based compositionality](../../sources/complexity-based-theory-of-compositionality.ingest.md) illustrates what formalizing a single cost looks like: charging only total description length (composing function plus error-correction bits) already shows why a zero-error lookup table scales poorly, why parts + exceptions mirror idealized rules, and why recovering intrinsic parts is intractable. Practical inspection differs by admitting any binding cost (not description length alone), enforcing per-step limits alongside total limits, and judging exceptions against the question's tolerance rather than their average. This definition therefore gives illustrative costs without claiming an exhaustive list or fixing a single metric.
-
----
+[Elmoznino et al.'s complexity-based compositionality](../../sources/complexity-based-theory-of-compositionality.ingest.md) illustrates what formalizing a single cost looks like: charging only total description length (composing function plus error-correction bits) already shows why a zero-error lookup table scales poorly, why parts + exceptions mirror idealized rules, and why recovering intrinsic parts is intractable. Practical inspection differs by admitting whichever cost binds (not description length alone), enforcing per-step limits alongside total limits, and judging exceptions against the question's tolerance rather than their average.
 
 ## Exact and idealized warrants
 
@@ -138,7 +137,7 @@ A localized artifact admits an exact decomposition through its notation only whe
 
 Analysing a multi-part prompt or multi-prompt workflow part by part relies on the first-order idealization that each part does what its language says and parts do not interfere. That idealization holds only for a **selected class of consumers** — models trained and chosen to follow instructions by their conventional meanings and keep cross-part interference small — safeguarded against circularity by testing models independently of the target system and recognizing that bounds loosen on adversarial inputs, long contexts, and rare combinations.
 
-Even on selected models, the two omitted mechanisms — departing from a part's meaning and cross-part interference in unscoped context ([LLM context is composed without scoping](../../theory/llm-context-is-composed-without-scoping.md)) — require separate bounds. [Semantic leakage](../../sources/semantic-leakage-lms-gonen.ingest.md) (undue influence from surrounding prompt content, which Gonen et al. report increased after instruction tuning in compared Llama models) directly attacks non-interference: a part's isolated probe bound fails to transfer into context, adding a clause does not repair it because no clause was violated ([context contamination operates below an agent's compliance reasoning](../../theory/context-contamination-operates-below-an-agents-compliance-reasoning.md)), and leakage grows with surrounding context where decomposition is needed most. Enforcing narrow interfaces across separate harness-mediated model calls tightens that interference bound without changing its idealized kind. (Following KB convention, `near-decomposability` is reserved strictly for Simon's dynamic-systems model.)
+Even on selected models, the two omitted mechanisms — departing from a part's meaning and cross-part interference in unscoped context ([LLM context is composed without scoping](../../theory/llm-context-is-composed-without-scoping.md)) — require separate bounds. [Semantic leakage](../../sources/semantic-leakage-lms-gonen.ingest.md) (undue influence from surrounding prompt content, which Gonen et al. report increased after instruction tuning in compared Llama models) directly attacks non-interference: a part's isolated probe bound fails to transfer into context, adding a clause does not repair it because no clause was violated ([context contamination operates below an agent's compliance reasoning](../../theory/context-contamination-operates-below-an-agents-compliance-reasoning.md)), and leakage grows with surrounding context where decomposition is needed most. Enforcing narrow interfaces across separate harness-mediated model calls tightens that interference bound without changing its idealized kind.
 
 For `distributed-parametric` weights, constructing an idealized decomposition (such as a sparse-autoencoder or causal-abstraction dictionary) faces a stricter prerequisite than passive probe decodability: validation requires **interventional replacement** on a stated input set showing that substituting the internal state produces the predicted output change ([Geiger et al. 2021](../../sources/geiger-causal-abstractions-of-neural-networks.ingest.md)), and even forward-pass replacement for one variable establishes neither multi-variable composition nor the safety of a lasting parameter edit ([locating an intervention point does not establish safe repair](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md)).
 
@@ -151,9 +150,7 @@ For `distributed-parametric` weights, constructing an idealized decomposition (s
 
 With no governing reference, text can settle what is permitted while consumer behavior reaches at best idealized warrant. Opacity is the second route to black-box treatment: a governing reference exists, yet no decomposition of the required warrant answers Q within B.
 
----
-
-## Moves, exclusions, and boundary cases
+## Moves and boundary cases
 
 ### Moves between forms
 
@@ -162,17 +159,9 @@ With no governing reference, text can settle what is permitted while consumer be
 - **Training** moves content into `distributed-parametric` form.
 - **[Relaxing](../../theory/codification-and-relaxing-navigate-the-bitter-lesson-boundary.md)** replaces a narrower extracted component with a more general one, either across forms or within the same form.
 
-### Exclusions and misuse cases
-
-- **Not [storage substrate](../../theory/definitions/storage-substrate.md) or [behavioral authority](../../theory/definitions/behavioral-authority.md).** Form names the notation's supplied decomposition; substrate records where state persists; authority records consumer, channel, force, and governing reference.
-- **Runtime arithmetic does not make weights `formal-symbolic`.** A tensor runtime executes specification-governed arithmetic on floats, while the checkpoint's notation still supplies nothing above arithmetic.
-- **Repeatability is not adoption, and adoption is not `formal-symbolic` form.** Freezing a model version for repeatable runs leaves prompts interpreted until the package is adopted as the conformance standard; adopting it changes the governing reference while the prompt remains `natural-language`.
-- **Wrapping prose in JSON or YAML does not codify the prose rule.** Schema validation codifies the envelope fields it checks while leaving free-text policy strings `natural-language`.
-- **Probe decodability does not validate a weight decomposition.** Decoding a concept from hidden states does not establish a local rule under intervention or bound a lasting weight edit.
-
 ### Boundary cases
 
-The treatment column considers a class-wide behavioral question at a modest budget; idealized cases assume a model that honors unit meanings and a question that tolerates bounded exceptions.
+For a class-wide behavioral question at a modest budget (assuming a selected model and bounded-exception tolerance where idealized):
 
 | Operative artifact | Form | Governing reference | Treatment |
 |---|---|---|---|
@@ -191,3 +180,34 @@ The treatment column considers a class-wide behavioral question at a modest budg
 | Skill with schema-checked frontmatter and prose steps | Mixed | Frontmatter: specification; Body: none | Frontmatter: exact decomposition; Body: read, then idealized decomposition or probe |
 | Workflow engine step waiting on a human approval input | `formal-symbolic` | Specification | Exact decomposition (human decision is a declared external selection) |
 | Exact English instructions carried out without insight (Turing's clerk) | `natural-language` (`formal-symbolic` only under an explicit formal grammar such as Gherkin) | Specification | Exact decomposition where every step of applying the rule is mechanically checkable |
+
+## Exclusions
+
+- **Not [storage substrate](../../theory/definitions/storage-substrate.md).** Markdown in a repository can be `natural-language`, `formal-symbolic`, or mixed by operative part; a vector store can expose `natural-language` records while its retrieval ranking depends on `distributed-parametric` embeddings.
+- **Not [behavioral authority](../../theory/definitions/behavioral-authority.md) or governing reference.** Form names the decomposition a notation supplies; authority records consumer, channel, and force; the governing reference records what settles conformance on that path.
+- **Not consumption path.** **Prompt** names a model-input supply role rather than a fourth form: a stored note or policy is not a prompt merely by being retrievable later, and an assembled prompt can mix `natural-language` and `formal-symbolic` operative parts. Name the specific artifact when the category adds nothing; use **prompt** when model-input supply is the point; use **natural-language** when representational form matters; keep **prose** for editorial surface, quotations, and named review machinery.
+- **Not deployment scope.** *Localized* means a reference assigns separately identifiable units meaning, not that content is deployment-specific; deployment-specific facts can be retained in any form, including weights.
+
+## Misuse Cases
+
+- Calling learned weights `formal-symbolic` because a tensor runtime executes specification-governed float arithmetic. The checkpoint's notation still supplies no unit decomposition above arithmetic.
+- Calling learned weights *"opaque"* as if opacity were their representational form. Their form is `distributed-parametric`; opacity is their question- and budget-relative inspection verdict.
+- Calling a prompt `formal-symbolic` or *codified* because outputs repeat under a pinned model or because a frozen model package was adopted as the conformance reference. Pinning is not adoption, and adoption changes the governing reference while leaving the prompt `natural-language`.
+- Treating an unwanted output under an adopted model package as a defect in the reference rather than inadequacy of the prompt–package program to the requirement.
+- Calling free-text policy strings `formal-symbolic` or *codified* because they sit inside JSON or YAML. Schema validation codifies the envelope predicates it checks while leaving free-text rule strings `natural-language`.
+- Calling `natural-language` fragments, bullets, or field values *"prose"* when classifying form; the boundary is linguistic convention versus mechanical syntax, not continuous prose style.
+- Treating passive probe decodability as a validated decomposition of `distributed-parametric` weights, when validation requires interventional replacement on a stated input set and still does not certify lasting weight edits.
+
+---
+
+Relevant Notes:
+
+- [operative part](../../theory/definitions/operative-part.md) — defined-in: the unit for splitting mixed artifacts when parts carry different review evidence, invalidation needs, or rollback paths
+- [codification](../../theory/definitions/codification.md) — defined-in: moving an operation from natural-language into formal-symbolic form under a mechanical consumer whose rule can be read
+- [constraining](../../theory/definitions/constraining.md) — defined-in: narrowing permitted interpretations or behaviors across interpreted and reference-governed regimes
+- [storage substrate](../../theory/definitions/storage-substrate.md) — contrasts: where retained state persists, separate from the decomposition its notation supplies
+- [behavioral authority](../../theory/definitions/behavioral-authority.md) — contrasts: consumer, channel, and force on a consumption path, separate from notation form
+- [addressable theory](../../theory/definitions/addressable-theory.md) — extends: localization supplies units addressable for revision, while decomposition separately answers what a revision will do
+- [symbolic specification does not guarantee affordable inspection](../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) — extends: develops the opacity mechanisms, obfuscation bounds, and behavioral-probing warrants
+- [english can approximate a model-defined prompt language](../../theory/english-can-approximate-a-model-defined-prompt-language.md) — extends: develops coarse English reading of prompts under an adopted model package
+- [codification and relaxing navigate the bitter-lesson boundary](../../theory/codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: when to relax a narrower extracted component

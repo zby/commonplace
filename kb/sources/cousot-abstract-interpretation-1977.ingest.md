@@ -29,7 +29,17 @@ The strongest contribution seems to be a reusable correctness argument across an
 
 ## Quotes
 
-No source quotes have been retained yet.
+> limits of finite Kleene[52]'s sequences. Section 9 introduces finite fixpoint approximation methods to be used when Kleené's sequences are infinite, Cousot( 76]. They are shown to be consistent with the abstraction process. Practical examples illus-
+> --- `kb/sources/.snapshots/cousot-abstract-interpretation-1977.md:111-115` @ `sha256:8d77d9b384656fcde0df1ced2193dd14b7e93bcb03d1ec0d6cddc93bb66227f1` — Section 2 overview, finite fixpoint approximation consistent with abstraction
+
+> a is surjective and y is injective. 6.4 introduces the idea of approximation :the abstraction a(C) of a concrete context C may introduce some loss of information so that when concretizing again y(a(c)) we may get a larger context y(a(C)) = C. Note that
+> --- `kb/sources/.snapshots/cousot-abstract-interpretation-1977.md:606-610` @ `sha256:8d77d9b384656fcde0df1ced2193dd14b7e93bcb03d1ec0d6cddc93bb66227f1` — Section 6.1, hypothesis 6.4 on sound information loss under abstraction
+
+> any abstract interpretation I of P, consistent with Igg (Igg < (QO, Y)I) is consistent with the seman- tics of P, which implies : ¥q € Arcs, let tw be the result of 1, {ine 0, di, € I-states | <q,e>=n-state (i,)} => fe « y(Cv(q))} As previously noticed, the abstract intervretations will not in general be powerful enough to establish the reciprocal.
+> --- `kb/sources/.snapshots/cousot-abstract-interpretation-1977.md:662-670` @ `sha256:8d77d9b384656fcde0df1ced2193dd14b7e93bcb03d1ec0d6cddc93bb66227f1` — Section 6.1, global semantic consistency without reciprocal completeness
+
+> Let P be a program with a single integer variable, (the generalization is obvious). Environments will be integers (the value of the variable). Contexts are sets of integers (the set of values at some program point). A context el be ce by a closed interval a(S) bounds = will Emin(S), eventually max(S)J. be When -*®or S +™. 1s infinite e y(La, bl) = {x | a <x <b}. The abstract contexts are then, (Cousot[76]) :
+> --- `kb/sources/.snapshots/cousot-abstract-interpretation-1977.md:791-799` @ `sha256:8d77d9b384656fcde0df1ced2193dd14b7e93bcb03d1ec0d6cddc93bb66227f1` — Section 7 example, integer sets abstracted as closed intervals
 
 ## Connections Found
 

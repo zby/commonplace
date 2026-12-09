@@ -29,7 +29,8 @@ The strongest contribution is a way to challenge an explanation of diagram use: 
 
 ## Quotes
 
-No source quotes have been retained yet.
+> differences in the efficiency of search for information and in the explicitness of information. In the representations we call diagrammatic, information is orga- nized by location, and often much of the information needed to make an infer- ence is present and explicit at a single location. In addition, cues to the next logical step in the problem may be present at an adjacent location. Therefore problem solving can proceed through a smooth traversal of the diagram, and may require very little search or computation of elements that had been implicit.
+> --- `kb/sources/.snapshots/larkin-simon-why-a-diagram.md:78-84` @ `sha256:7ff7e05807a3ef24e8afa73ee4bf3539100910ce58313f20ffea7b8d22818060` — Abstract / opening contrast on search efficiency and location indexing
 
 ## Connections Found
 

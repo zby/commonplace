@@ -29,7 +29,14 @@ The advance over probing is a prediction that can be wrong even when the probe i
 
 ## Quotes
 
-No source quotes have been retained yet.
+> behavior. In this method, neural representations are aligned with variables in interpretable causal models, and then interchange interventions are used to experimentally verify that the neural representations have the causal properties of their aligned variables. We apply this method in a case study to analyze neural models
+> --- `kb/sources/.snapshots/geiger-causal-abstractions-of-neural-networks.md:30-32` @ `sha256:20830e480493be6c4d424b7ac311d3767c690010f196e584e8d553c01c891b5a` — Abstract, interchange interventions verify causal properties of aligned variables
+
+> We choose to measure the largest clique with at least one impactful edge, because (1) the causal abstraction relation holds with full force on that clique, but other measures such as the total number of connections lack this theoretical grounding, and (2) if a clique has at least one impactful edge, that guarantees the high-level variable is being used.
+> --- `kb/sources/.snapshots/geiger-causal-abstractions-of-neural-networks.md:954-957` @ `sha256:20830e480493be6c4d424b7ac311d3767c690010f196e584e8d553c01c891b5a` — Section 5.1, clique criterion on an input subset with at least one impactful swap
+
+> intervention results for comparison. Probes tell us that information about the relation between the aligned noun phrases is encoded in nearly all of the locations we considered, and using the selectivity metric does not result in any qualitative change. In contrast, our intervention heatmaps indicate only a small number of locations store this information in a causally relevant way. Clearly, our intervention experiments are far more discriminating than probes. Appendix D provides examples involving
+> --- `kb/sources/.snapshots/geiger-causal-abstractions-of-neural-networks.md:1028-1032` @ `sha256:20830e480493be6c4d424b7ac311d3767c690010f196e584e8d553c01c891b5a` — Section 5.2, probes encode relation broadly while interventions isolate causally relevant locations
 
 ## Connections Found
 
