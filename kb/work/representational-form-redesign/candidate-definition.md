@@ -51,7 +51,7 @@ The governing reference is no longer an axis that determines form. Adopting a mo
 
 ## 2. Opacity (what forces black-box treatment)
 
-An accessible artifact, together with its governing reference, is **opaque** for question Q and budget B when no available recursive decomposition, of the warrant the question needs, answers Q within B.
+An accessible artifact, together with its governing reference, is **opaque** for question Q and budget B when no available recursive decomposition (of the artifact or of a checked proxy tied to it), of the warrant the question needs, answers Q within B.
 
 ### Recursive decomposition and its base case
 
@@ -59,7 +59,7 @@ A **recursive decomposition** splits a system into parts, gives each part a rule
 
 The recursion is in the parts. A part is either small enough that its rule as a whole fits the budget, or it is decomposed again. A part of the first kind is an **atom**. A 3-gate circuit or a 4-weight linear model is an atom: it has no intermediate parts and needs none, because it can be understood as a whole. The atom and the decomposed system meet one condition, applied at each level: the rules held at that level, and their composition, fit the budget. A system that is an atom is the case with one level.
 
-The recursion is what lets an inspector answer a question about a large system at a small budget. The budget binds at each level, not on the total. The inspector descends only the branches the question touches and takes every other part by its rule alone.
+The recursion is what lets an inspector answer a question about a large system at a small budget. Under a working-set limit — or under a total-effort budget when untouched parts' rules are already established — the budget binds at each level, not on the total: the inspector descends only the branches the question touches and takes every other part by its rule alone (verifying untouched summaries from scratch still charges total effort unless reused; see [pre-inspection dependency structure predicts accurate local reading](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)).
 
 The budget sets the size of an atom. A better tool or a more expert inspector has larger atoms. This definition gives no measure for "fits the budget", and it should not invent one; the KB's candidate measures are still conjectures ([pre-inspection dependency structure predicts accurate local reading](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)).
 
@@ -68,7 +68,7 @@ The budget sets the size of an atom. A better tool or a more expert inspector ha
 Two neighbouring cases:
 
 - Reading an addressed part whose answer is independent of the unread remainder, such as one entry in a large route table, is a decomposition in which one part suffices.
-- Checking a proxy tied to the artifact, such as a proof certificate, a type or schema invariant, or a sound abstraction, gives warrant without the inspector decomposing the artifact.
+- Checking a proxy tied to the artifact, such as a proof certificate, a type or schema invariant, or a sound abstraction, relocates the recursive decomposition onto the proxy rather than decomposing the artifact itself ([an inspector reading less than an artifact needs non-reading warrant for the rest](../../theory/an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md)).
 
 Every digital artifact has rules at the elementary level: a gate, an instruction, a multiplication. Where there are no intermediate parts, the elementary level is the only level, and it serves only when the whole artifact is an atom.
 
