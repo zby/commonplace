@@ -68,12 +68,12 @@ Do not apply these piecemeal: land the ADR and Tier 1–3 library edits together
 6. **[inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md](../../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md)** *(lines 18–20)*:
    - Replace *"A prompt... becomes symbolic under a path that adopts a pinned model package... That codification can be opaque"* with the contrast between `formal-symbolic` code (an exact decomposition when modular) and prompts under an adopted model (`natural-language` notation, an idealized decomposition at best).
 7. **[locating-an-intervention-point-does-not-establish-safe-repair.md](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md)** *(lines 17, 41)*:
-   - Drop *"under the interpreter path"* when classifying raw model weights as `distributed-parametric`, and link the promoted [probe-decodability-does-not-establish-a-causal-part-in-weights.md](./current/probe-decodability-does-not-establish-a-causal-part-in-weights.md) for the four-rung distinction between passive probe decodability, single-variable interventional replacement ([Geiger et al. 2021](../../sources/geiger-causal-abstractions-of-neural-networks.ingest.md)), multi-variable composition, and lasting weight repair.
+   - Drop *"under the interpreter path"* when classifying raw model weights as `distributed-parametric`, and link the promoted [probe-decodability-does-not-establish-a-causal-part-in-weights.md](../../theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md) for the four-rung distinction between passive probe decodability, single-variable interventional replacement ([Geiger et al. 2021](../../sources/geiger-causal-abstractions-of-neural-networks.ingest.md)), multi-variable composition, and lasting weight repair.
 
 ### New standalone claim notes promoted from this workshop to `kb/theory/` (2 files)
 
 - **[sound-abstractions-withhold-answers-while-idealizations-accept-errors.md](./current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md)** — relocate via `commonplace-relocate-note --to kb/theory` during migration, then link from `representational-form.md` (or vice versa via `defined-in`) and the retitled opacity note.
-- **[probe-decodability-does-not-establish-a-causal-part-in-weights.md](./current/probe-decodability-does-not-establish-a-causal-part-in-weights.md)** — relocate via `commonplace-relocate-note --to kb/theory` during migration, linking `representational-form.md` and `locating-an-intervention-point-does-not-establish-safe-repair.md`.
+- **[probe-decodability-does-not-establish-a-causal-part-in-weights.md](../../theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md)** — relocate via `commonplace-relocate-note --to kb/theory` during migration, linking `representational-form.md` and `locating-an-intervention-point-does-not-establish-safe-repair.md`.
 
 ---
 

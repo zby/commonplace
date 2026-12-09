@@ -38,7 +38,7 @@ A [checked proof certificate](../an-inspector-reading-less-than-an-artifact-need
 ## Exclusions
 
 - **Runs and tests.** One observed counterexample can refute a universal claim, and a sample can establish a rate for the cases observed. Neither shows how the parts combine or what an edit would change, though instrumenting the parts can suggest candidate rules.
-- **Passive probes.** [Decoding a concept from a hidden state](../../work/representational-form-redesign/current/probe-decodability-does-not-establish-a-causal-part-in-weights.md) shows that the information is present, not how the system uses it.
+- **Passive probes.** [Decoding a concept from a hidden state](../probe-decodability-does-not-establish-a-causal-part-in-weights.md) shows that the information is present, not how the system uses it.
 - **Modularity.** Module boundaries identify parts, not the rules that connect them. Conversely, a proof can supply a decomposition even when a system has no visible modules.
 
 ## Misuse Cases
@@ -53,7 +53,7 @@ Relevant Notes:
 
 - [decomposition class](./decomposition-class.md) — extends: sorts a case by which warranted grade of decomposition is available
 - [sound abstractions withhold answers while idealizations accept bounded errors](../../work/representational-form-redesign/current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why sound abstractions withhold answers while idealizations accept bounded errors
-- [probe decodability does not establish a causal part in weights](../../work/representational-form-redesign/current/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass
+- [probe decodability does not establish a causal part in weights](../probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass
 - [domain pricing routes an exception to idealization assessment but does not decide it](../domain-pricing-routes-an-exception-to-idealization-assessment.md) — grounds: the warrant an idealized decomposition needs
 - [symbolic specification does not guarantee affordable inspection](../symbolic-specification-does-not-guarantee-affordable-inspection.md) — extends: explains why individually readable rules can still be costly to inspect together
 - [an inspector reading less than an artifact needs non-reading warrant for the rest](../an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md) — grounds: checked proxies as decompositions
