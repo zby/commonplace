@@ -25,7 +25,7 @@ The term is kept and still names the notation, so most files that use a form lab
 
 - Rewrite `representational-form.md` as a short definition: the notation an operative part is written in, with the three forms. State that the three are the common cases and not an exhaustive classification. Move the governing reference to its own home, because it is currently defined inside that file.
 - Adopt the definition of decomposition class, with an ADR that supersedes or amends ADR 124.
-- Add *decomposition class* to the `AGENTS.md` vocabulary table. Decide whether *governing reference* is registered there too; that decision is open.
+- Add *decomposition class* to the `AGENTS.md` vocabulary table and keep *representational form* there with its new definition. *Governing reference* is not registered at first (operator, 2026-12-09).
 - Promote the two claim-note candidates listed under Supporting notes to `kb/theory/` in this stage. The decomposition class definition links to both, so promoting them together avoids editing the definition twice.
 - Move the definitions and the claim notes with `commonplace-relocate-note`, not a raw move, so their relative links are rewritten for the new depth. Commit each relocation alone.
 - Check the direct dependencies and their links in the same change. The adopted [addressable theory](../../../theory/definitions/addressable-theory.md) definition calls a prompt under an adopted package symbolic, which the candidate does not.

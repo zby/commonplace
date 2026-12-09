@@ -63,9 +63,8 @@ The earlier locked decisions for Option D no longer hold where they conflict wit
 
 ## Open
 
-- Whether analysis records add a decomposition class beside the form, and with what default question.
-- The `AGENTS.md` vocabulary entries for decomposition class and governing reference.
-- The two proposals in the [ADR draft](./current/adr-draft.md#open-choices), which restate the points above.
+- Whether analysis records add a decomposition class beside the form, and with what default question. The operator deferred this on 2026-12-09; it does not block adoption.
+- The vocabulary choice is decided: `AGENTS.md` keeps representational form and adds decomposition class, and governing reference is not registered at first.
 - Trimming the class definition's repeated tables, deferred to adoption.
 
 ## What closes the workshop

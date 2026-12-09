@@ -26,4 +26,4 @@ Give agents and maintainers a lean, operational definition of **decomposition cl
 ## Reserved decisions
 
 - Whether the four-field record adds the class beside representational form, and the default question if it does.
-- The final home of the definition, and the `AGENTS.md` vocabulary entry.
+- The final home of the definition. (Its `AGENTS.md` vocabulary entry is decided: it is registered beside representational form.)

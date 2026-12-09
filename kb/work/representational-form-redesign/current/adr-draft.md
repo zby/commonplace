@@ -1,6 +1,6 @@
 # 146 — Define representational form as syntax and derive the decomposition class
 
-**Workshop draft; not in force.** [ADR 124](../../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it, because it changes the test for form membership. The number is provisional. The draft states Option E from [considered solutions](../considered-solutions.md) as the operator selected and refined it on 2026-12-09. Two choices in it are proposals the operator has not yet decided; they are listed under [Open choices](#open-choices).
+**Workshop draft; not in force.** [ADR 124](../../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it, because it changes the test for form membership. The number is provisional. The draft states Option E from [considered solutions](../considered-solutions.md) as the operator selected and refined it on 2026-12-09. One choice is deferred; it is listed under [Open choices](#open-choices).
 
 **Status:** draft
 **Date:** 2026-12-09
@@ -21,15 +21,15 @@ A third question is separate from both: what the execution is held to, which dec
 
 Use three terms, one for each question.
 
-**Representational form is the notation an operative part is written in, and notation means syntax only.** It is the symbols used and the grammar that arranges them. No semantics is part of the form, so nothing but rewriting the part changes it. The three named forms are common cases, not an exhaustive classification:
+**Representational form is the notation an operative part is written in, and notation means syntax only.** It is the symbols used and the grammar that arranges them. No semantics is part of the form, so nothing but rewriting the part changes it. The three named forms are common cases, not an exhaustive classification. They are informal labels with fuzzy boundaries, and the tests below describe typical members:
 
 | Form | Test |
 |---|---|
 | `formal-symbolic` (`symbolic`) | Discrete symbols arranged under an explicit grammar |
 | `natural-language` | Words arranged by the grammar of a human language |
-| `distributed-parametric` (`parametric`) | An array of numerical magnitudes, whatever its history |
+| `distributed-parametric` (`parametric`) | Arrays of numbers in which almost all the content is carried by the magnitudes, whatever their history |
 
-Form answers *what do I edit?*: symbols and grammatical units, words and clauses, or the sizes of numbers. It does not say what the change will do. No form is singled out as editable, so "the localized forms" is no longer a form-level distinction.
+Form answers *what do I edit?*: symbols and grammatical units, words and clauses, or the sizes of numbers. It does not say what the change will do. No form is singled out as editable, so "the localized forms" is no longer a form-level distinction. Nor is there a strict line between the forms: editing a machine instruction and editing a weight are both local changes to a number whose result depends on the rest of the artifact. A boundary case is described by naming its notation, and no conclusion rests on its label. The decomposition class is the precise term.
 
 **The governing reference is the standard that fixes the criterion for a conforming execution.** There are three cases: none, a specification, or an adopted implementation. It decides how a failure is diagnosed. Adopting a model package changes the governing reference and leaves the form and the evidence about the consumer unchanged. Pinning a version is not adoption. "Unique operational semantics" stays retired, as in ADR 124.
 
@@ -55,6 +55,8 @@ The class answers *can I edit it in a meaningful way?*. What an edit will do is 
 
 **Retire representational form and keep only the class.** This is the cleanest vocabulary. It lost because about 1,100 files use the term, most only to say how a part is written, and because the class does not say what an author edits. A 5M-line codebase and a checkpoint can share the opaque class for a global question, and an author edits functions in one and numbers in the other.
 
+**Add a named form for machine code, or merge it with weights.** A stripped binary resembles a checkpoint more than it resembles source code. Both changes were weighed once form no longer carried predictions. They lost because the resemblance is an inspection fact that the class already records, no strict test separates the candidates, and Commonplace rarely records a binary. The fuzziness is stated instead.
+
 **Let form include the notation's conventional semantics.** This reading held for part of the workshop. It lost because adopting a model changes the semantics that governs a text, so a form that includes semantics can again change with the consumer. With syntax only, the exact semantics of weights under a runtime also stops bearing on their form.
 
 **Let form include the governing semantics, so a prompt under a fixed model is formal-symbolic.** This is ADR 124's result reached by another route. It lost because the label would then mean "reference-governed" and duplicate the governing reference, and `distributed-parametric` would need a carve-out or have no members.
@@ -67,14 +69,17 @@ The deciding force was the split between what is edited and whether the edit is 
 
 ### Open choices
 
-These two are proposed here and are the operator's to decide before adoption:
+One choice is deferred (operator, 2026-12-09):
 
-- **Analysis records do not add a class field yet.** The method has no default question and budget. Without them two analysts can correctly give different classes to one artifact and appear to disagree.
-- **`AGENTS.md` registers *decomposition class* and *governing reference*.** *Recursive decomposition*, *atom* and the three class names are defined inside the definitions and get no vocabulary entry.
+- **Analysis records do not add a class field yet.** The method has no default question and budget. Without them two analysts can correctly give different classes to one artifact and appear to disagree. Upgrading the analysis method is left for later and does not block adoption.
+
+One choice is decided (operator, 2026-12-09):
+
+- **`AGENTS.md` keeps *representational form* and adds *decomposition class*.** Representational form stays registered because it is the easier term to use. *Governing reference* is not registered at first; it is reached through links from the other two definitions. *Recursive decomposition*, *atom* and the three class names are defined inside the definitions and get no vocabulary entry.
 
 ## Consequences
 
-**Operativity path.** Authors and reviewers reach the three definitions through the `AGENTS.md` vocabulary table and apply them by judgment when they classify an artifact or draw a prediction. Analysts reach them through the [analysis record instructions](../../../agentic-system-analyses/instructions/agentic-analysis-records.md), which keep the form field. The definitions are binding vocabulary; no validator infers a form, a governing reference or a class. The form values read by the systems matrix code and the memory-profile schema keep their names.
+**Operativity path.** Authors and reviewers reach representational form and decomposition class through the `AGENTS.md` vocabulary table, and governing reference through links from those two definitions. They apply them by judgment when they classify an artifact or draw a prediction. Analysts reach them through the [analysis record instructions](../../../agentic-system-analyses/instructions/agentic-analysis-records.md), which keep the form field. The definitions are binding vocabulary; no validator infers a form, a governing reference or a class. The form values read by the systems matrix code and the memory-profile schema keep their names.
 
 **Easier.** An editor can say what changed. Extracting a rule into a validator changes form. Adopting a package changes how a failure is diagnosed. Obtaining a checked analysis changes the class. A reviewer asked for evidence can be told which class applies, and so whether to read, to rely on a measured bound, or to gather evidence about the whole.
 
