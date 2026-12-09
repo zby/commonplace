@@ -1,6 +1,8 @@
 # 146 — Classify representational form by notation, not by governing reference
 
-**Workshop draft; not in force.** [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it because it changes the classification test. The number is provisional. The wording on checked abstractions and hidden-state replacements incorporates the five [source-test proposals](./source-test-cases.md#proposed-changes-to-the-candidate) for review, not as already accepted decisions.
+> **Superseded within the workshop (2026-12-09).** This draft states the earlier Option D design. The operator has since selected Option E: see [decomposition class](./current/decomposition-class.md) and [migration staging](./current/migration-staging.md). An ADR draft for Option E has not been written.
+
+**Workshop draft; not in force.** [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it because it changes the classification test. The number is provisional. The wording on checked abstractions and hidden-state replacements incorporates the five [source-test refinements](./source-test-cases.md#refinements-folded-into-the-candidate-2026-12-09) for review, not as already accepted decisions.
 
 ## Context
 

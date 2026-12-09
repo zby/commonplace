@@ -4,7 +4,7 @@ The operator selected Option E on 2026-12-09 ([considered solutions](../consider
 
 *Representational form* is kept. It is defined by notation alone, and the class is derived from the form, the artifact's structure, the consumer, the question and the budget. An earlier version of this plan retired the term. The operator reversed that the same day.
 
-This file replaces the single coordinated migration that [consequences.md](../consequences.md) plans for Option D. That file has not been revised for Option E.
+This file replaces the single coordinated migration that [consequences.md](../consequences.md) plans for Option D. That file is kept as history and is not revised for Option E. Its inventory of affected notes is still a useful starting list for stage 2.
 
 ## The size
 
@@ -39,6 +39,13 @@ This stage changes content, not only wording. It is a few dozen files, mostly in
 
 The analysis method could record a decomposition class beside the representational form. That needs a default consumer, question and budget for the method. Nothing requires it, and retained records stay as written.
 
+## Supporting notes
+
+Four files in this directory carry argument that the definitions state only briefly. They move with stage 2:
+
+- [Coarsening goes silent where idealization concedes exceptions](./coarsening-goes-silent-where-idealization-concedes-exceptions.md) and [probe decodability does not establish a causal part in weights](./probe-decodability-does-not-establish-a-causal-part-in-weights.md) are claim-note candidates for `kb/theory/`.
+- [Opacity and budget material](./opacity-and-budget-material.md) and [English prompt idealization material](./english-prompt-idealization-material.md) are staging files to fold into existing theory notes.
+
 ## Status
 
-Nothing in this plan has been applied. In the workshop, `considered-solutions.md`, `decomposition-class.md` and this file state Option E. `representational-form.md`, its brief, `adr-draft.md`, `consequences.md` and the README still state Option D.
+Nothing in this plan has been applied outside the workshop. The files in this directory state the selected design. In the workshop root, `considered-solutions.md` records how Option E was reached. `adr-draft.md`, `consequences.md` and `source-test-cases.md` were written for the earlier Option D design and are kept as history. A new ADR draft for Option E has not been written.

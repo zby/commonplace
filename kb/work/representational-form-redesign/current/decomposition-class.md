@@ -100,6 +100,10 @@ The three forms are not an exhaustive classification. They name the notations Co
 
 Relevant Notes:
 
+- [representational form](./representational-form.md) — extends: the notation, which is the first input to the class
+- [governing reference](./governing-reference.md) — contrasts: what settles conformance and fault, separate from the class
+- [coarsening goes silent where idealization concedes exceptions](./coarsening-goes-silent-where-idealization-concedes-exceptions.md) — extends: why an exact decomposition can be silent while an idealized one answers with exceptions
+- [probe decodability does not establish a causal part in weights](./probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass before the class leaves none
 - [codification](../../../theory/definitions/codification.md) — defined-in: the move from the idealized class to the exact class
 - [addressable theory](../../../theory/definitions/addressable-theory.md) — contrasts: which units an author can point at and edit, separate from which decomposition answers a question
 - [prompting changes failure diagnosis with the semantic reference](../../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — contrasts: the governing reference decides fault, not the decomposition class

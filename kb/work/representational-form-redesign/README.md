@@ -1,4 +1,4 @@
-# Redesigning representational form around task-level units, governance, and opacity
+# Redesigning representational form: notation, governing reference and decomposition class
 
 Posed by the operator on 2026-12-09 during the opacity and intermediate-parts investigation ([symbolic specification does not guarantee affordable inspection](../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md)).
 
@@ -12,32 +12,65 @@ Under [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-t
 2. **A governance change disguised as a representation change.** When a system pins an LLM checkpoint and decoding procedure and adopts that package as the reference for an operation, not a single byte of the prompt, weight tensor, or forward pass changes — only a conformance and blame convention changes. Yet the current definition flips the English prompt's representational form from `natural-language` to `formal-symbolic` ("opaque code"). Defending that classification against ordinary reading consumes roughly half of `representational-form.md` in subtleties and misuse warnings, and forces at least eight downstream theory notes on code extraction, context scoping, and continual learning to append repeated exception clauses (*"except adoption-based codification, which does not expose readable rules, add scope, or remove inference cost"*).
 3. **Erasing the programming-language versus fixed-LLM distinction inside form.** Grouping a Python validator, a prompt under a pinned LLM, and float tensors on a GPU under `formal-symbolic` erases the structural distinction that makes programming languages inspectable and editable in the first place: **exposed task-level intermediate parts** ("source code" — expressions, types, functions, modules with narrow interfaces) sitting between elementary processor operations and whole-system behavior. At the low level, a stripped binary and a fixed LLM forward pass are both mechanistic processor executions without exposed intermediate parts; the difference is that a stripped binary was compiled from source code, whereas trained weights were optimized directly at the elementary parameter level and may have no faithful source-code form at all.
 
+## The selected design
+
+The operator selected Option E on 2026-12-09 and refined it in conversation the same day. Three terms replace the single path-relative definition:
+
+- **Representational form** is the notation an operative part is written in. It depends on nothing but the artifact. The three forms are the common cases and are not an exhaustive classification.
+- **Governing reference** is what a consumer is held to: nothing, a specification, or an adopted implementation. It settles conformance and failure diagnosis and does not change the form.
+- **Decomposition class** carries the predictions about inspection. For an artifact under a consumer, a question and a budget, it is exact, idealized or none. It is derived from the form, the artifact's structure, the consumer, the question, the budget, and what else the inspector holds.
+
+Opacity is no longer a separate question. *Opaque* for a question and budget names the none class.
+
+The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and stays idealized, because adoption changes only the governing reference. A Python validator is exact, a prompt is idealized and a checkpoint is none, so the difference between a programming language and a fixed LLM is stated by the class.
+
 ## Workshop files
 
-- [Considered solutions](./considered-solutions.md) — compares the status quo against four redesign options and records why the selected option lets the governing reference and opacity carry the predictions, with form naming the decomposition a notation supplies.
-- [representational-form.md](./representational-form.md) + [representational-form.brief.md](./representational-form.brief.md) — **unadopted candidate** replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md) and its paired write-brief sidecar. Both files are written in final `types/definition.md` / `types/write-brief.md` shape with `../../` links and zero workshop meta so that adopting the definition itself requires only `mv kb/work/representational-form-redesign/representational-form*.md kb/theory/definitions/` alongside the coordinated ADR and companion-note sweep.
-- [Consequences and migration map](./consequences.md) — inventory of affected ADRs, definitions, hubs and downstream notes for adopting `representational-form.md`.
-- [Test cases from sources](./source-test-cases.md) — tests the candidate against interval analysis (Cousot and Cousot), a hidden-state swap (Geiger et al.), and artifact layout search (Larkin and Simon), recording the five wording refinements and layout qualification folded into `representational-form.md` and `consequences.md`.
+### `current/`: the selected design
 
-## Evaluation boundary and constraints
+- [representational-form.md](./current/representational-form.md) and [its brief](./current/representational-form.brief.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
+- [decomposition-class.md](./current/decomposition-class.md) and [its brief](./current/decomposition-class.brief.md) — candidate definition of the new term, with the derivation from form and the stripped-binary case.
+- [governing-reference.md](./current/governing-reference.md) — candidate definition, split out of the form definition.
+- [Coarsening goes silent where idealization concedes exceptions](./current/coarsening-goes-silent-where-idealization-concedes-exceptions.md) — claim-note candidate: a proved sound abstraction loses answers and is never wrong, while an idealized decomposition answers with conceded exceptions.
+- [Probe decodability does not establish a causal part in weights](./current/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — claim-note candidate: four rungs of evidence a constructed decomposition of weights must climb.
+- [Opacity and budget material](./current/opacity-and-budget-material.md) — staging file for existing theory notes: the budget's costs, the two gaps, what each class tells an evaluator, and the boundary cases.
+- [English prompt idealization material](./current/english-prompt-idealization-material.md) — staging file for `english-can-approximate-a-model-defined-prompt-language.md`: the selected class of consumers and semantic leakage.
+- [Migration staging](./current/migration-staging.md) — the two-stage plan and the file counts.
 
-- **No loss of the prompt-semantics diagnosis split.** Any adopted replacement must preserve the core distinction in [prompting changes failure diagnosis with the semantic reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md): pinning an LLM package as an operation's governing reference genuinely fixes conformance and reverses failure diagnosis (from interpreter violation against English to prediction failure of a coarse English description against the pinned package), even when the prompt's encoding form remains `natural-language`.
-- **Keep prompts and code distinct.** Operator constraint added 2026-12-09: whatever else form loses, the model must still differentiate natural-language artifacts such as prompts from code, and from weights. Natural-language units are localized at the level of the task: each carries a task-level meaning.
-- **One new technical term.** Operator decision 2026-12-09: keep the three forms; add *recursive decomposition*, with its exact and idealized warrants, and define it and opacity inside the form definition. The earlier decision to add no vocabulary at all was revised the same day.
-- **Keep `opaque` cost- and budget-based.** Do not redefine `opaque` as "lacking intermediate parts"; keep `opaque` defined by the question- and budget-relative cost of answering from the artifact without running it (bridged to the `black-box` access/probing regime), with missing intermediate parts, coupled scale, and deliberate obfuscation kept as testable structural causes.
-- **Atomic Coordinated Migration.** Because `representational-form.md`, `codification.md`, `constraining.md`, and `addressable-theory.md` are active root vocabulary in `AGENTS.md`, durable library edits must land together with an ADR superseding or amending ADR 124 rather than drifting piecemeal. Note that `prompting-changes-failure-diagnosis-with-the-semantic-reference.md` carries an authoritative `.brief.md` that requires explicit operator amendment before editing that note.
+### Workshop root: how the design was reached
 
-## Locked design decisions (2026-12-09)
+- [Considered solutions](./considered-solutions.md) — the status quo and Options A to E, with the test cases and the reasons Option E was selected.
+- [Test cases from sources](./source-test-cases.md) — interval analysis and the hidden-state swap, written against Option D. History.
+- [ADR 146 draft](./adr-draft.md) — written for Option D. Superseded within the workshop; an ADR draft for Option E is not written.
+- [Consequences and migration map](./consequences.md) — written for Option D. Superseded by the migration staging; its inventory of affected notes is still a starting list.
 
-1. **Vocabulary.** Keep the three forms (`formal-symbolic` / `symbolic`, `natural-language`, `distributed-parametric` / `parametric`), `governing reference`, `opaque`, `localized`, and `the localized forms`. Add one technical term, **recursive decomposition** (with **exact** and **idealized** warrants and **atom** as its one-level base case), defined inside `representational-form.md` and candidate for the `AGENTS.md` vocabulary table. Drop earlier coinages (*execution governance*, *mechanistically fixed*, *implementation-pinned*, *exact/idealized non-opacity*, *localized semantics*, *decomposition approach*, and *derivation*, which collided with `derived-from` and formal-semantics derivability).
-2. **Keep `representational form` in the four-field record.** Retain Field 2 in [axes of artifact analysis](../../theory/axes-of-artifact-analysis.md), rewritten around the decomposition each notation supplies before inspection work (with localization deciding editing granularity for natural-language and source-level content).
-3. **Scope of `codification`.** Reserve [codification](../../theory/definitions/codification.md) for moving content into `formal-symbolic` form under a mechanical consumer whose rule can be read. Describe frozen-consumer adoption by the plain phrase *adopting a model package* (changing the governing reference without changing form), removing the *"except adoption-based codification"* caveats from six downstream notes.
-4. **Natural-language content under exact rules.** Because the governing reference no longer determines form, a workflow step waiting on a human approval input is `formal-symbolic` notation under a `specification` (taking the approval as a declared external selection), while exact English instructions followed without insight by Turing's clerk stay `natural-language` in notation under a `specification` governing reference (crossing into `formal-symbolic` only under an explicit formal grammar such as Gherkin).
-5. **Drop-in `mv` replacement and companion-note alignment.** `representational-form.md` and `representational-form.brief.md` are maintained in final library form here (only this `README.md` marks them as an unadopted candidate) so replacing `kb/theory/definitions/representational-form.md` is a direct `mv` operation; during the coordinated sweep, align the opacity note ([symbolic specification does not guarantee affordable inspection](../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md)) on the example budget-cost and two-route tables and align [English can approximate a model-defined prompt language](../../theory/english-can-approximate-a-model-defined-prompt-language.md) on consumer-class selection and Gonen et al.'s semantic-leakage bound (any later split out of `representational-form.md` is reserved in `representational-form.brief.md`).
+## Constraints that still hold
+
+- **No loss of the prompt-semantics diagnosis split.** The replacement must preserve the distinction in [prompting changes failure diagnosis with the semantic reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md). The governing reference carries it.
+- **Keep prompts, code and weights distinct.** The form distinguishes them by notation, and the class distinguishes them by what answers a question.
+- **Scope of `codification`.** [Codification](../../theory/definitions/codification.md) moves an operation into `formal-symbolic` form under a mechanical consumer, which moves its class from idealized to exact. Adopting a model package is not codification.
+- **Coordinated adoption.** `representational-form.md`, `codification.md`, `constraining.md` and `addressable-theory.md` are active root vocabulary in `AGENTS.md`. Stage 1 of the migration staging lands the three definitions and an ADR together. `prompting-changes-failure-diagnosis-with-the-semantic-reference.md` carries a brief that needs operator amendment before the note is edited.
+
+## Decisions reversed on 2026-12-09
+
+The earlier locked decisions for Option D no longer hold where they conflict with the selected design:
+
+- Form is not defined by the decomposition a notation supplies, and recursive decomposition is not defined inside the form definition. Both moved to decomposition class.
+- Opacity is not a separately defined term.
+- Exact English instructions followed by a real clerk are idealized, not exact. The same rules taken with an ideal executor are a formal notation and exact.
+- The four-field record in [axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) keeps representational form as the notation. Whether it adds the class is open.
+
+## Open
+
+- Whether the third class is named *none* or keeps the word *opaque*.
+- Whether analysis records add a decomposition class beside the form, and with what default question.
+- The `AGENTS.md` vocabulary entries for decomposition class and governing reference.
+- An ADR draft for Option E.
 
 ## What closes the workshop
 
-1. Accepted ADR updating/superseding ADR 124 and coordinated atomic edits across the five `kb/theory/definitions/` files and the affected notes listed in [consequences.md](./consequences.md) (implementing the five locked decisions above), all passing `commonplace-validate` and semantic review.
-2. Deletion of this workshop directory (`kb/work/representational-form-redesign/`) and removal of its entry from [`kb/work/README.md`](../README.md).
+1. An accepted ADR superseding or amending ADR 124, with the three definitions adopted and the notes that draw predictions from a form label restated, as staged in [migration staging](./current/migration-staging.md).
+2. Promotion or folding of the supporting notes in `current/`.
+3. Deletion of this workshop directory and removal of its entry from [`kb/work/README.md`](../README.md).
 
 Commits for this investigation carry `Workshop: kb/work/representational-form-redesign`.
