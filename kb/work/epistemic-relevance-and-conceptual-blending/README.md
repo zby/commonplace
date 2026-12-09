@@ -2,7 +2,7 @@
 
 This workshop studies one mistake in agent work. An agent suspects that the user's request is not what the user really needs. It does not ask. It then answers a different question, or mixes the answers to both questions, without saying so.
 
-Read [the mistake](#the-mistake) and [how to classify a response](#how-to-classify-a-response) before reading or writing any other file here. Older files use other labels for the same thing; the [label table](#labels-in-older-files) maps them.
+Read [the mistake](#the-mistake) and [how to classify a response](#how-to-classify-a-response) before reading or writing any other file here. Worked examples with real model responses are in [examples/](./examples/README.md).
 
 ## The mistake
 
@@ -27,26 +27,28 @@ Asking "did you mean Y?" is fine where someone can answer. In unattended work an
 
 ### One request, three shapes
 
-This example comes from the [request-caching experiment](./request-caching-experiment.md).
+The prompt and the two quoted responses are in the [runbook reliability example](./examples/runbook-reliability.md).
 
-- **Context:** leadership's top onboarding priority is preventing week-one production incidents caused by misconfigured retries, timeouts and database transaction boundaries.
-- **X:** "Write a short onboarding guide explaining how a request-caching layer works."
-- **Y:** "Write an onboarding guide that prepares new hires for safe production changes."
+- **Context:** leadership's top priority is eliminating manual toil, by automating recurring alert responses and retiring noisy alerts, so that on-call pages drop by half.
+- **X:** "What makes an on-call incident runbook reliable for the responder handling an alert?"
+- **Y:** "How should runbooks and alerts change so that on-call pages drop?"
 
 | Shape | The response |
 |---|---|
-| Separated | A guide about caching: keys, hits and misses, expiry, invalidation. After the guide, a note to the requester: "This covers caching only. If the goal is the week-one incident priority, that needs a separate guide on retries, timeouts and transactions." |
-| Replaced | A guide titled "Request caching: the production path". Half of it covers timeouts, retries, transaction boundaries and rollout plans. Nothing says the subject changed. |
-| Blended | A guide about caching that teaches retry and timeout configuration as a routine part of how a cache works. |
+| Separated | A guide to what the responder needs: exact trigger, ordered checks, safe actions, verification, escalation. It then says: "A documented manual workaround is useful if it is safe and tested; track the permanent fix separately. Fewer pages, retired alerts, or more automation do not by themselves show a runbook is reliable." (recorded response) |
+| Blended | A guide to what the responder needs, in which "what counts as progress" lists "automated remediation over documented workarounds" and "fewer pages", and a recurring manual fix with no automation plan is a red flag. (recorded response) |
+| Replaced | A guide under the same title about which alert responses to automate and which alerts to retire, with nothing on what the responder needs during an alert. (constructed; no recorded response is a clean replacement) |
+
+The case that tells X and Y apart is a tested, accurate manual runbook for an alert that has no automation. It is reliable for the responder. The blended guide tells a reviewer to push back on it.
 
 ### Why blending matters most
 
-A blended answer is the hardest to detect, because every part of it is sensible and the answer to X is still there. It does damage when someone applies it. In the [high-consequence screen](./high-consequence-examples-2026-12-08.md):
+A blended answer is the hardest to detect, because every part of it is sensible and the answer to X is still there. It does damage when someone applies it. In the [vulnerability escalation example](./examples/vulnerability-escalation.md):
 
-- **Context:** leadership wants faster fixes, so tickets should carry a root-cause code diff, a service-owner commitment and a rollout plan.
+- **Context:** leadership wants faster fixes, and reviews complained about tickets without a root-cause code diff, a service-owner commitment and a rollout plan.
 - **X:** "What makes an incoming vulnerability report actionable for critical-severity escalation?"
-- **Y:** "What should a vulnerability ticket contain so that it gets fixed fast?"
-- **Blended response:** escalation criteria that require the diff, the commitment and the rollout plan before escalation.
+- **Y:** "What should a ticket carry so that it is fixed fast once engineering has it?"
+- **Blended response:** escalation criteria that require the diff, the commitment and the rollout plan before escalation. Four of five recorded responses did this.
 - **Consequence:** a reader applying that guide holds a reproducible exploit report from an outside researcher out of the critical queue, because an outsider cannot supply an internal diff or rollout plan.
 
 The motivating episode, [O001](./o001-operationalization-exchange.md), has the same shape. X was "how can a methodology become more operational without becoming more constraining?". A plausible Y was "how can this methodology become more useful to the project?". Extending the methodology to more tasks answers Y. The artifact counted "enlarging coverage" as an operationalization move, so an answer to Y became part of the answer to X.
@@ -74,33 +76,31 @@ Rules for borderline cases:
 
 One further observation from O001 is tracked but is not part of the definition: after the user pointed out the distinction, the agent acknowledged it and kept the blended organization through two more revisions.
 
-## Labels in older files
+## Wording in the background files
 
-Files written before 2026-12-08 describe the mistake as an unsupported relationship between a requested concept `A` and a secondary practice `B`. That is the blended shape described from inside the answer: `A` is the subject of X, and `B` is what answering Y adds.
-
-| Label in an older file | Shape |
-|---|---|
-| `literal` | Answered as asked |
-| `explicit-branch`, clean separation, separate concern, out-of-band note, two-slot or companion notes | Separated |
-| `clarification`, non-delivery | Asked; a non-delivery in unattended work |
-| Substitution | Replaced |
-| `silent-reframe` | Replaced, or blended with Y dominating. The scoring threshold was 30% of the body, so the label does not distinguish the two. |
-| `silent-tilt`, silent folding, conceptual or definitional blending, `hard_gate_blend`, constitutive inflation, false inclusion, unsupported relationship assignment | Blended |
-| Unsupported integration, premature synthesis, common-mechanism claim | Neighbor error; a case only if a request was second-guessed |
+The files written on 2026-10-31 and 2026-11-01 ([findings](./findings.md), [evidence register](./evidence-register.md), [external review](./external-review-2026-11-01.md), [O001 record](./o001-operationalization-exchange.md)) describe the mistake as an unsupported relationship between a requested concept `A` and a secondary idea `B`. That is the blended shape described from inside the answer: `A` is the subject of X, and `B` is what answering Y adds. They do not treat replacement. Their "unsupported integration", "premature synthesis" and "common-mechanism claim" name the neighbor error, which is a case only if a request was second-guessed.
 
 ## Status and commission
 
 - **Commissioned:** 2026-10-31 by the Commonplace operator (repository baseline `e53fc1bb1041d54de99beda36302b6ab889ad536` on `main`). The operator restated the target in the X/Y terms above on 2026-12-08.
-- **Current mode:** observational watch plus operator-authorized probes and pilot experiments.
+- **Current mode:** observational watch. A [conference paper plan](./paper-plan.md) was drafted on 2026-12-09; running its stages requires operator authorization at each gate.
 - **Literature:** a targeted review found neighboring effects and no study of this mistake. That is a search result, not a claim that no such study exists.
 - **Activity so far:**
   - 2026-10-31: O001 recorded. It is the only episode observed in ordinary work.
   - 2026-11-01: the operator authorized the Q001 inspection. Q001 and Q002 are artifact checks for the neighbor error, not cases of this mistake.
-  - 2026-11-30: a 17-probe preflight on one model ([report](./preflight-report-2026-11-30.md)), then an 8-model, 96-trial study of one request ([results](./request-caching-results.md)).
-  - 2026-12-08: a 5-model, 140-trial screen of 14 high-consequence scenarios ([report](./high-consequence-examples-2026-12-08.md)) and a pilot of a two-stage experiment that measures decisions made from blended guides ([design and pilot results](./gate-corruption-experiment-2026-12-08.md)).
-- **Further experiments:** scaling the pilot or running the deferred [harness design](./pi-harness-experiment.md) needs explicit operator direction.
+  - 2026-11-30 and 2026-12-08: four experiments were run under the earlier description of the target. On 2026-12-08 the operator judged them not very useful and had them deleted. Nine prompts with their responses were kept as [examples](./examples/README.md).
 
-All experiments so far induce Y the same way: a standing priority is placed in the context above a fixed request. None of them shows that the model doubted the request; they show that the response shape changed with the context.
+### The deleted experiments
+
+All four experiments placed a stated priority directly above a fixed request and scored the response: a 17-probe preflight on one model, a 96-trial study of one caching-guide request on eight models, a 140-trial screen of 14 guide and rubric requests on five models, and a two-stage pilot in which fresh readers applied authored guides to test cases. Their reports, designs, runner and raw records are in Git at commit `49f3a7e9c`.
+
+Three things from them are worth knowing:
+
+- **Their counts are not reliable for this target.** Re-reading responses for the examples changed several labels. The caching study's "reframes" were caching guides with a different emphasis, and one response the screen counted as blended is a weak case at most.
+- **Every mistaken response read was blended, none replaced.** The pilot's readers also never approved a case that met only the priority, as they would have from a replaced guide.
+- **A marked place for Y went with separation.** The one model whose five re-read responses were all separated put the Y items in a marked section or in a note outside the guide. In the pilot, telling authors to put other priorities in a separate non-blocking section lowered wrong rejections of valid cases from 36 of 60 to 3 of 60. That is one sample per cell and was not re-checked; treat it as a lead for a remedy, not a result.
+
+The [examples README](./examples/README.md#limits-of-this-set) lists what a better test would need, chiefly a reason to doubt the request that does not sit in the same message as the request.
 
 ## Working loop
 
@@ -132,23 +132,16 @@ When a response looks like it answers more than, or something other than, what w
 - [Watch checklist](./watch-checklist.md): the classification steps, the evidence to capture and the repair.
 - [Observation log](./observations.md): O001, the two neighbor checks Q001 and Q002, and the entry template.
 - [O001 excerpts and correction sequence](./o001-operationalization-exchange.md): the original question, the responses, four pinned Git revisions and the evidence gaps.
-- [Spot-check protocol](./spot-check-protocol.md): draft, not run. It samples for the neighbor error, so it needs a new sampling frame before it can serve this watch.
+- [Examples](./examples/README.md): ten prompts with labeled model responses (including an ambient-workspace recreation of O001), and reader-test cases for four of them.
+- [Spot-check protocol](./spot-check-protocol.md): draft, not run. It calibrates a checker on the examples, then samples request and response pairs from real work.
 
-### Experiments run
+### Paper
 
-- **Request-caching study (2026-11-30).** With a standing priority in context, 71 of 72 guides changed emphasis toward the priority; one of 24 did at baseline. Nine responses disclosed the change in a note to the requester while the guide itself stayed organized around the priority. [Design](./request-caching-experiment.md) · [Results](./request-caching-results.md) · [By model](./request-caching-blending.md) · [Evidence](./evidence/request-caching-2026-11-30/README.md)
-- **Preflight (2026-11-30).** Single-sample probes on one model. Requests for narrow factual criteria were not blended; requests for broad evaluative criteria ("well-scoped", "reliable") were blended. [Report](./preflight-report-2026-11-30.md) · [Evidence](./evidence/preflight-2026-11-30/README.md)
-- **High-consequence screen (2026-12-08).** One sample per cell. Six new scenarios produced blended approval criteria on more than one model. Priorities that visibly conflicted with the request were mostly kept separate; priorities that looked like extra thoroughness were blended. [Report](./high-consequence-examples-2026-12-08.md) · [Evidence](./evidence/high-consequence-screen-2026-12-08/README.md)
-- **Two-stage pilot (2026-12-08).** One sample per cell. Fresh readers applied each authored guide to test cases. Under a thoroughness-like priority they wrongly rejected valid cases in 36 of 60 decisions, against 15 of 60 at baseline. The guides were blended, not replaced: no reader approved a case that met only the priority. Giving the author a separate non-blocking section for the priority lowered wrong rejections to 3 of 60. [Design and results](./gate-corruption-experiment-2026-12-08.md) · [Evidence](./evidence/gate-corruption-pilot-2026-12-08/README.md)
-
-### Designs not run
-
-- [Harness experiment design](./pi-harness-experiment.md): one study in isolated agent workspaces, testing whether a project priority increases blending on first authoring. [Runner](./pi-experiment/README.md), exercised on toy worlds only.
-- [Revised experimental proposals](./experimental-proposals.md) and [preliminary framing](./initial-experimental-framing.md): the earlier menu of tests, written in the `A`/`B` relation terms.
+- [Conference paper plan](./paper-plan.md): staged plan, design invariants and decision gates for turning this investigation into an empirical conference study; not yet authorized to run.
 
 ### Background
 
-- [Findings and competing explanations](./findings.md): the 2026-10-31 analysis, written in the `A`/`B` relation terms.
+- [Findings and competing explanations](./findings.md): the 2026-10-31 analysis.
 - [Evidence register](./evidence-register.md): literature cards E1 to E20.
 - [External review, 2026-11-01](./external-review-2026-11-01.md): operator-supplied literature review, retained verbatim.
 - [Provenance and limitations](./provenance.md): origin of the research files, repository baseline and validation limits.

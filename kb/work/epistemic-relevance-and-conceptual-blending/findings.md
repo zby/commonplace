@@ -2,7 +2,7 @@
 
 **Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This file predates that wording. It describes the blended shape from inside the answer, as an unsupported relationship between a requested concept A and a useful secondary idea B, and it does not treat replacement. Section 3's "crucial alternative" (the model silently answered a broader question) is what the README now takes as the main description, not an alternative. The cross-source synthesis example in section 9 is the neighbor error logged as Q001, not a case.
 
-Date: 2026-10-31. Status: exploratory synthesis, not a new Commonplace theory note. Following the operator's subsequent direction, the current next step is the [observational watch](./README.md), not execution of the experimental proposals below.
+Date: 2026-10-31. Status: exploratory synthesis, not a new Commonplace theory note. Following the operator's subsequent direction, the current next step is the [observational watch](./README.md), not an experiment. The experimental proposals this file refers to were deleted on 2026-12-08 with the workshop's other experiment files; they are in Git at commit `49f3a7e9c`.
 
 ## Conclusion
 
@@ -93,7 +93,7 @@ This does not mean always producing two long sections. Under tight budgets, a co
 
 An unsupported relationship could be more consequential than an isolated incorrect sentence if later investigators inherit it as the organizing structure of the problem. They might select different questions, omit disconfirming comparisons, or judge corrections against the wrong frame. This is a conditional prediction, not a measured Commonplace failure rate.
 
-Retention can preserve the false relation; repeated summaries can make it appear settled. But later criticism, independent evidence, or a fresh task frame could also remove it. The handoff experiment must measure these alternatives. Accurate copying is not epistemic validation, and storing explicit thread roles does not guarantee that a later model uses them.
+Retention can preserve the false relation; repeated summaries can make it appear settled. But later criticism, independent evidence, or a fresh task frame could also remove it. A handoff experiment would have to measure these alternatives. Accurate copying is not epistemic validation, and storing explicit thread roles does not guarantee that a later model uses them.
 
 The [bounded-context orchestration model](../../theory/bounded-context-orchestration-model.md) offers a place to retain state outside a call, not a proof that a new scheduler or schema is needed. The present workshop needs only existing Markdown artifacts.
 
@@ -105,6 +105,6 @@ The [bounded-context orchestration model](../../theory/bounded-context-orchestra
 
 That passage is a candidate second fixture for premature synthesis. We have not observed its generation process or manipulated its instrumental attractiveness, so it cannot validate the complete target mechanism. A good repair preserves the productive cross-source hypothesis while withdrawing unsupported certainty; deletion of the connection is unnecessary.
 
-**Current disposition: observe and correct before commissioning experiments.** The operator chose a [local checklist](./watch-checklist.md) and [case log](./observations.md) for the next few occurrences. Use those records to narrow, split, or reject the working hypothesis. The utility-versus-relation experiment and correction-versus-restart experiment remain possible later tests; neither is authorized, executed, or formally preregistered here. The source-interpretation review above is also a candidate, not a library change made by this workshop.
+**Current disposition: observe and correct before commissioning experiments.** The operator chose a [local checklist](./watch-checklist.md) and [case log](./observations.md) for the next few occurrences. Use those records to narrow, split, or reject the working hypothesis. A utility-versus-relation experiment and a correction-versus-restart experiment remain possible later tests; neither is designed or authorized. The source-interpretation review above is also a candidate, not a library change made by this workshop.
 
 **Do not change operationalization.** The motivating distinction is an input to this investigation. None of these findings belongs in the definition of operationalization.

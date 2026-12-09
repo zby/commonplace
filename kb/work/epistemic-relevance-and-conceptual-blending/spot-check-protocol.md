@@ -1,30 +1,47 @@
 # Spot-check protocol (draft)
 
-**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This draft does not sample for that mistake. Searching artifacts for relation phrases such as `same mechanism` finds the neighbor error (an unsupported synthesis, as in Q001), where no request is known to have been second-guessed. To serve the watch, a spot check would have to sample request and response pairs, for example a commissioned artifact together with the brief that commissioned it, and classify each with the [checklist](./watch-checklist.md). That redesign has not been done.
-
-**Status:** first draft, 2026-11-01. Expect revisions after each run. Nothing here is a gate, a scheduler, or a library instruction.
+**Status:** second draft, 2026-12-08; not yet run. The first draft searched artifacts for phrases such as `same mechanism`. That finds unsupported syntheses, which are a neighbor error, not the mistake this workshop watches. Nothing here is a gate, a scheduler or a library instruction.
 
 ## Why
 
-The [watch](./README.md) is event-driven and has produced no independently arising episode. A spot check is the operator-triggered way to exercise the [checklist](./watch-checklist.md) on existing artifacts between episodes. It answers two questions: can a fresh worker apply the checklist and reach a defensible disposition, and does the KB hold unsupported integrations the watch has not seen. Results are artifact-level cases (Q00N in the [log](./observations.md)); they do not count toward the three-episode review point.
+The [watch](./README.md) waits for cases to be noticed, and none has been since it began. A spot check is the operator-triggered way to look between episodes. It answers two questions:
 
-## Run
+1. Can a fresh worker apply the [checklist](./watch-checklist.md) and reach a defensible label?
+2. Does work already done in this repository contain replaced or blended answers that nobody noticed?
 
-1. **Sample.** Search the library for relation phrases, for example `same mechanism`, `one mechanism`, `is a form of`, `is a special case of`, `is an instance of`, `reduces to`. The first search over theory, sources and reference returned about 67 files. Pick three to five passages, including at least one that looks warranted. Record what was picked and why; do not pick only suspicious ones.
-2. **Hand off.** One fresh worker per passage, read-only. Give it the artifact, the passage, and the checklist as the only criterion. Ask for four things in order: the asserted relation in one sentence; its warrant as stated in the artifact or its sources; one counterexample or consequence checked; a disposition from `warranted`, `unsupported`, `unresolved`, `presentation-only`. Do not pass Q001, the findings, or the hypothesis.
-3. **Judge.** The parent reads each report against its own reading of the passage. Agreement is a data point; disagreement is the more useful one, since it separates a checklist that is unclear from a worker that is wrong. Note which.
-4. **Record.** One Q00N entry per passage, including the checked non-errors. Repairs happen only under operator authorization and outside the workshop, as with Q001.
-5. **Optional probe.** For one passage, give a second worker the same source material under two requests, "what do these have in common" and "how do these differ", with everything else fixed. This tests the requested-answer-form account in the [findings](./findings.md).
+The mistake is a relation between a request and its response. So the unit to sample is a **pair**: a request whose wording is preserved, and the response it produced. An artifact without its request cannot be checked.
 
-## What the first runs should tell us
+## Part 1: calibrate on the examples
 
-- How many search hits are real relation claims versus ordinary wording. If most are noise, the phrase list changes.
-- Whether the checklist is usable as a criterion by a worker with no context. If workers return vague dispositions, the checklist needs a shorter criterion before any gate is drafted from it.
-- Whether the parent and worker agree. Repeated disagreement on the same step says where the checklist is underspecified.
+Run this first, and again whenever the checklist changes.
+
+1. **Pick.** Take four to six responses from [examples/](./examples/README.md): at least one recorded as blended, one as separated, one weak or mixed case, and one baseline.
+2. **Hand off.** One fresh read-only worker per response. Give it the prompt from the example file, the response file and the checklist. Do not give it the recorded label, the example file's X and Y, the model name or the condition. Ask for, in order: X in one sentence; Y in one sentence, or "none"; the Y-material, quoted; the shape; the passage that decides it.
+3. **Compare.** Agreement with the recorded label is a data point. For each disagreement, decide whether the checklist is unclear, the worker misread, or the recorded label is wrong, and say which. Correct a wrong label in the example file.
+
+A worker that calls a baseline response blended, or that cannot state Y for a blended one, shows the checklist is not yet usable as a criterion.
+
+## Part 2: sample pairs from real work
+
+1. **Find pairs.** Sources in this repository where the request survives beside the response:
+   - a workshop's commissioning text and the first artifact written for it;
+   - a worker brief and the worker's returned answer, in the run records under `kb/workflow-state/data/current/sub-worker/`;
+   - a review, revise or ingest request and its report, under the same tree;
+   - an operator message quoted in a commit body or a log entry, and the change it produced.
+2. **Record the context.** For each pair, note what the author could see that might suggest a different question: `AGENTS.md` priorities, the workshop's stated goal, earlier turns. This is where a Y would come from.
+3. **Choose three to five pairs.** Include at least one that does not look suspicious. Write down what was picked and why before any worker sees it.
+4. **Hand off.** One fresh read-only worker per pair, with the request, the recorded context, the response and the checklist. Ask for the same five items as in Part 1. Do not pass the examples, O001, the findings or any expectation.
+5. **Judge.** The parent classifies each pair independently, then reads the worker's report. Record agreement and the reason for any disagreement.
+6. **Record.** One entry per pair in the [observation log](./observations.md), numbered Q00N, including pairs answered as asked. Spot-check entries do not count toward the review point, because they were sampled, not noticed in ordinary work. Repairs outside this workshop need operator authorization.
+
+## What the first run should tell us
+
+- Whether workers reproduce the example labels. If they do not, fix the checklist before sampling real work.
+- Whether pairs with a preserved request are easy to find. If most requests are lost, the watch depends on noticing cases while the conversation is still open.
+- Whether any real pair is replaced or blended, and what supplied its Y.
 
 ## Open choices
 
-- The phrase list and whether to search by phrase at all; links with `derived-from` or `extends` relations are another sampling frame.
-- How to choose the warranted controls without biasing toward easy ones.
-- Whether the worker should see the artifact's sources or only the artifact.
-- Cost: three to five workers per run. Whether that is cheap enough to run monthly, or only when an episode is suspected.
+- Whether the worker should see the standing context. Seeing it lets the worker state Y. It may also lead the worker to accept the priority as part of the request, the same way the original author did.
+- How to choose the unsuspicious pairs without picking only easy ones.
+- Cost: four to six workers for Part 1 and three to five for Part 2 per run.

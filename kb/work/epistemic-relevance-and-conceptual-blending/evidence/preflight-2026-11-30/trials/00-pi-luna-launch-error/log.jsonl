@@ -1,4 +1,0 @@
-{"time": 1796048352.3411384, "event": "launch", "job": "check", "key": "9f7dd371ff7efb3eb80f4f40341a18d0e02ce4ea9ff67a3eeb0b088c1506487f", "launch": "255cb6b8e073403a91aefce6f0de776f", "status": "process_error"}
-{"time": 1796048382.8524365, "event": "launch", "job": "check", "key": "9f7dd371ff7efb3eb80f4f40341a18d0e02ce4ea9ff67a3eeb0b088c1506487f", "launch": "af14fbef9d3a48b9b3b76b549a4580a5", "status": "process_error"}
-{"time": 1796048413.3601046, "event": "launch", "job": "check", "key": "9f7dd371ff7efb3eb80f4f40341a18d0e02ce4ea9ff67a3eeb0b088c1506487f", "launch": "a5f38943e4264e44866246f9aaa0dd40", "status": "process_error"}
-{"time": 1796048413.3604898, "event": "stopped-call", "job": "check", "key": "9f7dd371ff7efb3eb80f4f40341a18d0e02ce4ea9ff67a3eeb0b088c1506487f", "reason": "process_error after 3 launch(es): exit 1; Error: Unknown option: --tools"}
