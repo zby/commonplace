@@ -174,7 +174,7 @@ The durable outputs include:
 Successor work also qualified the original "convert into routine" reading:
 [operationalization-executability-automation](../operationalization-executability-automation/README.md)
 names the task and executor;
-[ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md)
+[ADR 124](../../reference/adr/superseded/124-retire-unique-operational-semantics-as-the-form-criterion.md)
 allows adoption of a model package as a governing semantic reference for an
 operation. Semantic routines in prompts versus symbolic routines in code are
 therefore not an adequate split by artifact. "Routine" remains ordinary

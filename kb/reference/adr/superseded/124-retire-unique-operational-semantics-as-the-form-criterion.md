@@ -26,7 +26,7 @@ task are further questions, not membership tests.
 ## Decision
 
 Retire **unique operational semantics** from current Commonplace vocabulary.
-Use the criterion in [representational form](../../theory/definitions/representational-form.md):
+Use the criterion in [representational form](../../../theory/definitions/representational-form.md):
 localized content is symbolic under a consumption path when its consequences
 are fixed by the reference of a language that has a formal semantics or is
 close to one. Here “close” means users hold consumers to a standard or
@@ -34,7 +34,7 @@ implementation from which a formal semantics could be derived. Short glosses
 may say “held to a semantic reference” when the definition supplies that
 qualification.
 
-[Codification](../../theory/definitions/codification.md) names the move into
+[Codification](../../../theory/definitions/codification.md) names the move into
 symbolic form, not a separate criterion. The move may rewrite the artifact or
 adopt a consumer as the reference for an operation. Mere pinning or repeatability
 is insufficient. Adopting a model package does not make it the reference for
@@ -86,4 +86,4 @@ reference.
 
 Relevant Notes:
 
-- [ADR 146](./146-separate-representational-form-from-decomposition-class.md) — superseded-by: separates notation from conformance and from the verdict on affordable inspection.
+- [ADR 146](../146-separate-representational-form-from-decomposition-class.md) — superseded-by: separates notation from conformance and from the verdict on affordable inspection.

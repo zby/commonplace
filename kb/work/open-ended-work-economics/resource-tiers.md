@@ -33,7 +33,7 @@ applies.
 **LLM to compute.** Code can take a transition only when the rule is
 defined and a reference settles what it permits: the symbolic criterion in
 [representational form](../../theory/definitions/representational-form.md)
-as revised by [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md).
+as revised by [ADR 124](../../reference/adr/superseded/124-retire-unique-operational-semantics-as-the-form-criterion.md).
 Below that line the [error-correction asymmetry](../../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md)
 prices the move: avoided model checking and repair against implementation
 and maintenance, compared at a required end-to-end reliability. Above the

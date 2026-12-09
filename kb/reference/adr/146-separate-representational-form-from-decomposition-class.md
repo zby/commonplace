@@ -80,4 +80,4 @@ One choice is deferred: adding a class field to analysis records. The method has
 
 Relevant Notes:
 
-- [ADR 124](./124-retire-unique-operational-semantics-as-the-form-criterion.md) — supersedes: replaces the path-relative membership test with notation at the stated layer; retains the distinction between conformance and task adequacy.
+- [ADR 124](./superseded/124-retire-unique-operational-semantics-as-the-form-criterion.md) — supersedes: replaces the path-relative membership test with notation at the stated layer; retains the distinction between conformance and task adequacy.
