@@ -16,25 +16,25 @@ Under [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-t
 
 The operator selected Option E on 2026-12-09 and refined it in conversation the same day. Four definitions replace the single path-relative definition:
 
-- **Representational form** is the notation an operative part is written in, meaning its syntax only. No semantics is part of the form. It is an informal label with fuzzy boundaries, and it answers "what do I edit?". The three forms are the common cases and are not an exhaustive classification.
+- **Representational form** is the notation an operative part is written in, meaning its syntax only. No semantics is part of the form. It is an informal label with fuzzy boundaries, and it answers "what do I edit?". Name the layer: JSON text and the tensor it encodes have different edit units. If the bytes alone do not distinguish opcodes from weights, describe the byte layout. The three labels are not exhaustive.
 - **Governing reference** is what a consumer is held to: nothing, a specification, or an adopted implementation. It settles conformance and failure diagnosis and does not change the form.
-- **Recursive decomposition** is an analysis that answers a question from rules for a system's parts within an inspector's budget. A split that does not fit the budget is not a decomposition, so a model is not decomposed by its weights. Its rules make it exact, idealized or a candidate.
-- **Decomposition class** is the precise term, and conclusions about inspection and meaningful editing are drawn from it. For a case, which is an artifact under a consumer, a question, a budget and what the inspector holds, it is exact, idealized or opaque.
+- **Recursive decomposition** describes a system by parts, local rules and their composition. An atom is where that description stops splitting. A checked rule may cover just one input; an observed output alone is not such a rule. Whether the rules settle a question with sufficient warrant and within budget determines the class for the case.
+- **Decomposition class** reports what an inspector can answer from those rules for an artifact under a given consumer: exactly, within a warranted bound on exceptions, or neither. The prediction comes from the rules, not the class label. An established idealized answer can be reported before a final class is assigned if a specific affordable exact route remains unchecked.
 
 Opacity is no longer a separate question. *Opaque* for a question and budget names the opaque class.
 
-The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and keeps its class, because adoption changes only the governing reference. For most behavioral questions a Python validator is exact, a prompt under a tested model is idealized and a checkpoint is opaque, so the difference between a programming language and a fixed LLM is stated by the class.
+The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and keeps its class, because adoption changes only the governing reference. A validator may settle whether a field is present exactly. Reading a prompt by its clauses warrants an idealized answer only if departures measured with the clauses together fall within the question's tolerance. A checkpoint can be opaque even when its primitive operations are known, if no warranted rules settle the question within budget.
 
 ## Workshop files
 
 ### `current/`: the selected design
 
 - [adr-draft.md](./current/adr-draft.md) — the ADR draft for Option E, which would supersede ADR 124. Not in force.
-- [recursive-decomposition.md](./current/recursive-decomposition.md) and [its brief](./current/recursive-decomposition.brief.md) — candidate definition of the analysis the classes are a verdict about, split out of the class definition.
-- [representational-form.md](./current/representational-form.md) and [its brief](./current/representational-form.brief.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
-- [decomposition-class.md](./current/decomposition-class.md) and [its brief](./current/decomposition-class.brief.md) — candidate definition of the new term, with the derivation from form and the stripped-binary case.
+- [recursive-decomposition.md](./current/recursive-decomposition.md) — candidate definition of the analysis the classes are a verdict about, split out of the class definition.
+- [representational-form.md](./current/representational-form.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
+- [decomposition-class.md](./current/decomposition-class.md) — candidate definition of the new term, with the selection rule and the restricted-decoder example.
 - [governing-reference.md](./current/governing-reference.md) — candidate definition, split out of the form definition.
-- [Coarsening goes silent where idealization concedes exceptions](./current/coarsening-goes-silent-where-idealization-concedes-exceptions.md) — claim-note candidate: a proved sound abstraction loses answers and is never wrong, while an idealized decomposition answers with conceded exceptions.
+- [Sound abstractions withhold answers while idealizations accept bounded errors](./current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — claim-note candidate: a proved sound abstraction withholds answers and is never wrong, while an idealized decomposition answers with bounded errors.
 - [Probe decodability does not establish a causal part in weights](./current/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — claim-note candidate: four rungs of evidence a constructed decomposition of weights must climb.
 - [Opacity and budget material](./current/opacity-and-budget-material.md) — staging file for existing theory notes: the budget's costs, the two gaps, what each class tells an evaluator, and the boundary cases.
 - [English prompt idealization material](./current/english-prompt-idealization-material.md) — staging file for `english-can-approximate-a-model-defined-prompt-language.md`: the selected class of consumers and semantic leakage.
@@ -50,8 +50,8 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 ## Constraints that still hold
 
 - **No loss of the prompt-semantics diagnosis split.** The replacement must preserve the distinction in [prompting changes failure diagnosis with the semantic reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md). The governing reference carries it.
-- **Keep prompts, code and weights distinct.** The form distinguishes them by notation, and the class distinguishes them by what answers a question.
-- **Scope of `codification`.** [Codification](../../theory/definitions/codification.md) moves an operation into `formal-symbolic` form under a mechanical consumer, which moves its class from idealized to exact. Adopting a model package is not codification.
+- **Keep prompts, code and weights distinct.** Name the notation at the layer being edited; do not infer a role from an ambiguous layout. The class distinguishes cases by what answers a question.
+- **Scope of `codification`.** [Codification](../../theory/definitions/codification.md) moves an operation into `formal-symbolic` form under a mechanical consumer, which can make the enforced condition exactly predictable within budget. Adopting a model package is not codification.
 - **Coordinated adoption.** `representational-form.md`, `codification.md`, `constraining.md` and `addressable-theory.md` are active root vocabulary in `AGENTS.md`. Stage 1 of the migration staging lands the four definitions and an ADR together. `prompting-changes-failure-diagnosis-with-the-semantic-reference.md` carries a brief that needs operator amendment before the note is edited.
 
 ## Decisions reversed on 2026-12-09
@@ -60,7 +60,7 @@ The earlier locked decisions for Option D no longer hold where they conflict wit
 
 - Form is not defined by the decomposition a notation supplies, and recursive decomposition is not defined inside the form definition. The first moved to decomposition class, and recursive decomposition has its own definition.
 - Opacity is not a separately defined term. *Opaque* is the name of the third decomposition class.
-- English instructions followed by a real clerk are idealized, not exact. Changing only the executor never changes the form: the instructions stay `natural-language`, and rewriting them for a mechanism produces a new artifact.
+- English wording alone does not establish how a clerk will act. A behavioral prediction from those instructions is idealized only where the clerk's departures are bounded for the use. Changing only the executor never changes the form: the instructions stay `natural-language`, and rewriting them for a mechanism produces a new artifact.
 - The four-field record in [axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) keeps representational form as the notation. Whether it adds the class is open.
 
 ## Open

@@ -1,6 +1,6 @@
 # Test cases from sources
 
-> **History (2026-12-09).** These cases were written against the earlier Option D candidate and quote its wording. Their results are carried into [decomposition class](./current/decomposition-class.md), [coarsening goes silent where idealization concedes exceptions](./current/coarsening-goes-silent-where-idealization-concedes-exceptions.md) and [probe decodability does not establish a causal part in weights](./current/probe-decodability-does-not-establish-a-causal-part-in-weights.md).
+> **History (2026-12-09).** These cases were written against the earlier Option D candidate and quote its wording. Their results are carried into [decomposition class](./current/decomposition-class.md), [sound abstractions withhold answers while idealizations accept bounded errors](./current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) and [probe decodability does not establish a causal part in weights](./current/probe-decodability-does-not-establish-a-causal-part-in-weights.md).
 
 Three sources were ingested on 2026-12-09 to test [representational-form.md](./current/representational-form.md). Two gave a test case. Each section below states one case, what the candidate said when the case was written, and the result. The quoted wording is from that earlier draft and has since changed. The third source gave only a minor note, at the end.
 

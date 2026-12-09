@@ -1,7 +1,6 @@
 ---
 description: "Definition — representational form names how an operative part is written down, as syntax only; three common forms are formal-symbolic, natural-language and distributed-parametric."
 type: types/definition.md
-brief: representational-form.brief.md
 tags: [learning-theory, artifact-analysis]
 ---
 

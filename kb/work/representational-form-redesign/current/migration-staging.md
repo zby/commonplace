@@ -1,6 +1,6 @@
 # Staging the move to decomposition class
 
-The operator selected Option E on 2026-12-09 ([considered solutions](../considered-solutions.md)). Predictions about an artifact are drawn from its [decomposition class](./decomposition-class.md): exact, idealized or opaque, for an artifact under a consumer, a question and a budget.
+The operator selected Option E on 2026-12-09 ([considered solutions](../considered-solutions.md)). A prediction comes from rules warranted for the artifact under its consumer. The [decomposition class](./decomposition-class.md) reports whether those rules settle the question exactly, answer within tolerance, or yield neither answer within the inspector's budget.
 
 *Representational form* is kept. It is defined by notation alone, and the class is derived from the form, the artifact's structure, the consumer, the question, the budget and what the inspector holds. An earlier version of this plan retired the term. The operator reversed that the same day.
 
@@ -19,16 +19,16 @@ Counted on 2026-12-09 with `rg -l -i`, outside `kb/work/`:
 | Other collections | about 20 | Tags, reference, articles, notes, types |
 | Code, schemas, instructions and tests | about 17 | Includes `src/commonplace/lib/systems_matrix.py`, the memory-profile schema, the analysis job instructions, and tests |
 
-The term is kept and still names the notation, so most files that use a form label only to say what an artifact is written in stay valid. That is not guaranteed label by label. The currently adopted definition assigns form relative to a consumption path, so it can record a prompt under an adopted model package as `symbolic`. The candidate records the same prompt as `natural-language`. Before asserting that the analysis records, the frozen reviews, the schema and the code are compatible, check them for labels that only the path-relative rule licenses. Historical records can keep their wording. Where records from the two definitions are compared, name the definition each was written under.
+The term is kept and still names the notation, so most files that use a form label only to say what an artifact is written in stay valid. That is not guaranteed label by label. The currently adopted definition assigns form relative to a consumption path, so it can record a prompt under an adopted model package as `symbolic`. The candidate records the same prompt as `natural-language`. Before asserting that the analysis records, the frozen reviews, the schema and the code are compatible, check the layer named by the record (for example JSON text versus its encoded tensor) and look for labels that only the path-relative rule licenses. Do not recover a supposed role for raw bytes from the label alone. Historical records can keep their wording. Where records from the two definitions are compared, name the definition each was written under.
 
 ## Stage 1: define and adopt
 
 - Rewrite `representational-form.md` as a short definition: the notation an operative part is written in, with the three forms. State that the three are the common cases and not an exhaustive classification. Move the governing reference to its own home, because it is currently defined inside that file.
-- Adopt the definition of decomposition class, with an ADR that supersedes or amends ADR 124.
+- Adopt the definition of decomposition class, with an ADR that supersedes or amends ADR 124. Before moving the definition, remove its workshop-only link to the worked comparisons. Keep the restricted-decoder example so the promoted definition stands alone.
 - Adopt [recursive decomposition](./recursive-decomposition.md) as its own definition beside the other three.
 - Add two rows to the `AGENTS.md` vocabulary table: *decomposition class (exact, idealized, opaque)*, and *recursive decomposition, atom*. Keep *representational form* there with its new definition. *Governing reference* is not registered at first (operator, 2026-12-09). The vocabulary collision ledger has no entry for "exact", "idealized" or "opaque" (checked 2026-12-09).
 - Change the adopted codification definition and the analysis-record instructions in this stage. Both state the old rule in the present tense: the first says adopting a model package codifies, and the second says form classifies encoding and consumption.
-- Promote the two claim-note candidates listed under Supporting notes to `kb/theory/` in this stage. The decomposition class definition links to both, so promoting them together avoids editing the definition twice.
+- Promote the two claim-note candidates listed under Supporting notes to `kb/theory/` in this stage. The decomposition class definition links to both, so update all three notes' links together.
 - Move the definitions and the claim notes with `commonplace-relocate-note`, not a raw move, so their relative links are rewritten for the new depth. Commit each relocation alone.
 - Check the direct dependencies and their links in the same change. The adopted [addressable theory](../../../theory/definitions/addressable-theory.md) definition calls a prompt under an adopted package symbolic, which the candidate does not.
 
@@ -36,7 +36,8 @@ The term is kept and still names the notation, so most files that use a form lab
 
 ## Stage 2: move the predictions
 
-- Find the notes that draw a conclusion from a form label, such as "it is symbolic, so it can be inspected". Restate each conclusion by the decomposition class, with its consumer, question and budget.
+- Find the notes that draw a conclusion from a form label, such as "it is symbolic, so it can be inspected". Identify the rules and evidence that support each prediction under the named consumer. Preserve the domain of the evidence: a run reports an observation, while a checked rule might settle just one input. Report the resulting class for the question and budget. If an idealized answer is warranted but an affordable exact route remains unchecked, report that partial result rather than assigning a final class.
+- Fold the worked comparisons into their stage-2 destination in the [reference-conformance note](../../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md). Once its final heading exists, link the class definition directly to that section and check the link.
 - Start with the definitions that depend on the term: codification, constraining and addressable theory.
 - Notes that draw no prediction from the label need no change.
 
@@ -50,7 +51,7 @@ The analysis method could record a decomposition class beside the representation
 
 Four files in this directory carry argument that the definitions state only briefly. The two claim notes move in stage 1 and the two staging files in stage 2:
 
-- [Coarsening goes silent where idealization concedes exceptions](./coarsening-goes-silent-where-idealization-concedes-exceptions.md) and [probe decodability does not establish a causal part in weights](./probe-decodability-does-not-establish-a-causal-part-in-weights.md) are claim-note candidates for `kb/theory/`.
+- [Sound abstractions withhold answers while idealizations accept bounded errors](./sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) and [probe decodability does not establish a causal part in weights](./probe-decodability-does-not-establish-a-causal-part-in-weights.md) are claim-note candidates for `kb/theory/`.
 - [Opacity and budget material](./opacity-and-budget-material.md) and [English prompt idealization material](./english-prompt-idealization-material.md) are staging files to fold into existing theory notes.
 
 ## Status
