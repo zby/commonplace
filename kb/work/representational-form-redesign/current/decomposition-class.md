@@ -58,7 +58,7 @@ The budget counts whatever costs bind the inspector, for example obtaining parts
 
 ## Scope
 
-Use the class whenever an argument draws a prediction about inspection, review evidence or analysis from what an artifact is. State the case from step 1, or use the default the context declares. "A prompt is idealized" is shorthand for "idealized for most behavioral questions at a modest budget".
+Use the class whenever an argument draws a prediction about inspection, review evidence or analysis from what an artifact is. Editing is the common case. [Representational form](./representational-form.md) says whether an artifact has units an author can change. Whether a change is meaningful, in the sense that its effect can be predicted, is a question for the class. State the case from step 1, or use the default the context declares. "A prompt is idealized" is shorthand for "idealized for most behavioral questions at a modest budget".
 
 The class is per question. A 5M-line coupled codebase is none for a global behavioral question and exact for a question about one module.
 
@@ -119,7 +119,7 @@ The three forms are not an exhaustive classification. They name the notations Co
 
 - **Not the governing reference.** The [governing reference](./governing-reference.md) settles what counts as right execution and who is at fault when the consumer departs. Holding a consumer to rules does not make a decomposition exact. Whether departures occur depends on the consumer.
 - **Not [representational form](./representational-form.md).** Representational form names the notation an artifact is written in: `formal-symbolic`, `natural-language` or `distributed-parametric`. It depends on nothing but the artifact. The class is worked out from the form together with the artifact's structure, the consumer, the question, the budget and what the inspector holds (see above).
-- **Not [addressability](../../../theory/definitions/addressable-theory.md).** A 5M-line codebase and a checkpoint can share the none class for a global question, yet the codebase still has functions an author can point at and edit. Addressability and the notation label record that difference.
+- **Not [addressability](../../../theory/definitions/addressable-theory.md).** A 5M-line codebase and a checkpoint can share the none class for a global question, yet they differ in what an author edits, functions or numbers, and in the class for a question about one function. The notation label records the first difference.
 - **Not black-box access.** A black box has inaccessible internals. A system in the none class may be fully open to view; no available decomposition answers Q within B.
 
 ## Misuse Cases

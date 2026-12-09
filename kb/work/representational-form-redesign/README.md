@@ -28,6 +28,7 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 
 ### `current/`: the selected design
 
+- [adr-draft.md](./current/adr-draft.md) — the ADR draft for Option E, which would supersede ADR 124. Not in force.
 - [representational-form.md](./current/representational-form.md) and [its brief](./current/representational-form.brief.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
 - [decomposition-class.md](./current/decomposition-class.md) and [its brief](./current/decomposition-class.brief.md) — candidate definition of the new term, with the derivation from form and the stripped-binary case.
 - [governing-reference.md](./current/governing-reference.md) — candidate definition, split out of the form definition.
@@ -41,7 +42,7 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 
 - [Considered solutions](./considered-solutions.md) — the status quo and Options A to E, with the test cases and the reasons Option E was selected.
 - [Test cases from sources](./source-test-cases.md) — interval analysis and the hidden-state swap, written against Option D. History.
-- [ADR 146 draft](./adr-draft.md) — written for Option D. Superseded within the workshop; an ADR draft for Option E is not written.
+- [ADR 146 draft](./adr-draft.md) — written for Option D. Superseded within the workshop by the Option E draft, [current/adr-draft.md](./current/adr-draft.md).
 - [Consequences and migration map](./consequences.md) — written for Option D. Superseded by the migration staging; its inventory of affected notes is still a starting list.
 
 ## Constraints that still hold
@@ -65,7 +66,8 @@ The earlier locked decisions for Option D no longer hold where they conflict wit
 - Whether the third class is named *none* or keeps the word *opaque*.
 - Whether analysis records add a decomposition class beside the form, and with what default question.
 - The `AGENTS.md` vocabulary entries for decomposition class and governing reference.
-- An ADR draft for Option E.
+- The three proposals in the [ADR draft](./current/adr-draft.md#open-choices), which restate the points above.
+- Trimming the class definition's repeated tables, deferred to adoption.
 
 ## What closes the workshop
 

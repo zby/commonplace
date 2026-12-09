@@ -23,9 +23,9 @@ The three are not an exhaustive classification. A notation that fits none of the
 
 The form does two jobs.
 
-**It says which units an author can point at.** `formal-symbolic` and `natural-language` are **the localized forms**: the grammar lets an editor identify a unit at a stated grain, such as a function or the clause *"preserve personal names"*. A large trained model's layout delimits tensors, rows and heads, but none of them is a unit an author chose to express one thing. Localized does not mean that editing a unit has only local effects.
+**It answers "what do I edit?".** Every form can be edited, and the form names the units and the kind of change. In `formal-symbolic` text an author replaces a symbol or a grammatical unit, such as a statement or a field. In `natural-language` text an author replaces a word, a clause or a sentence. In a `distributed-parametric` array an author changes the size of a number, alone or across a tensor, row or head.
 
-Pointing at a unit is not yet revising it by intent. That also needs a meaning the author knows, and the form does not supply one. Knowing the syntax and knowing its interpretation are separate things an author or inspector holds. For source code the author uses the language's semantics. For a prompt the author uses the conventions of English, as an approximation of what the model does. An instruction in a stripped binary can be pointed at and edited, but it need not identify the commitment an author wants to revise. [Addressability](../../../theory/definitions/addressable-theory.md) depends on the form together with that semantics.
+The form does not answer *"can I edit it in a meaningful way?"*. That asks what the edit will do, and it needs a decomposition. The [decomposition class](./decomposition-class.md) for that question gives the answer. For source code under its interpreter the language's rules usually predict the edit exactly. For a prompt the conventions of English predict it with exceptions. An instruction in a stripped binary and a weight in a checkpoint can both be changed, and usually nothing affordable predicts the result. A weight can be edited meaningfully where a decomposition exists: in a small model with named features, or in a large one with a tested interpretability decomposition. [Addressability](../../../theory/definitions/addressable-theory.md) depends on the form together with that class.
 
 **It is the first input to the [decomposition class](./decomposition-class.md).** The notation says which units come with the artifact before any inspection work. Whether those units answer a question is a separate matter. It depends also on the artifact's structure, the consumer, the question, the budget and what the inspector holds, and the decomposition class states the result.
 
@@ -38,7 +38,6 @@ The form does not predict how an artifact can be inspected. A stripped binary is
 - **Not [storage substrate](../../../theory/definitions/storage-substrate.md).** Markdown or a database record can be `natural-language`, `formal-symbolic`, or mixed by operative part. A vector store can expose `natural-language` text while it ranks by `distributed-parametric` embeddings.
 - **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact on a consumption path.
 - **Not consumption path.** **Prompt** names the role of supplying input to a model. It is not a fourth form, and an assembled prompt can mix `natural-language` and `formal-symbolic` parts. Name the concrete artifact when the category adds nothing. Use **prompt** when supplying model input is the point, and **natural-language** when the form is the point. Keep **prose** for editorial surface, quotations and named review machinery.
-- **Not deployment scope.** *Localized* means the grammar gives an editor identifiable units. It does not mean the content is specific to one deployment.
 
 ## Misuse Cases
 
@@ -56,7 +55,7 @@ Relevant Notes:
 - [operative part](../../../theory/definitions/operative-part.md) — defined-in: the unit for splitting a mixed artifact
 - [decomposition class](./decomposition-class.md) — extends: the classification derived from form, structure, consumer, question, budget and what the inspector holds, which carries the inspection predictions
 - [governing reference](./governing-reference.md) — contrasts: what a consumer is held to, which does not change form
-- [addressable theory](../../../theory/definitions/addressable-theory.md) — extends: the localized forms supply units an author can address for revision
+- [addressable theory](../../../theory/definitions/addressable-theory.md) — extends: the form supplies the units an author edits; whether an edit can be made by intent is a decomposition-class question
 - [codification](../../../theory/definitions/codification.md) — defined-in: moving an operation from natural-language into formal-symbolic form under a mechanical consumer
 - [storage substrate](../../../theory/definitions/storage-substrate.md) — contrasts: where retained state persists
 - [behavioral authority](../../../theory/definitions/behavioral-authority.md) — contrasts: consumer, channel and force on a consumption path

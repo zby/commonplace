@@ -13,7 +13,7 @@ Define `representational form` as the notation an operative part is written in, 
 
 - Form defined by notation alone, independent of consumer, question and budget. Notation means syntax only (operator, 2026-12-09): no semantics is part of the form, so a change of governing semantics cannot change it.
 - The three forms `formal-symbolic` / `symbolic`, `natural-language` and `distributed-parametric` / `parametric`, stated as the common cases and not as an exhaustive classification.
-- The two jobs form still has: it says which units an author can point at (the localized forms; revising by intent also needs a semantics the author knows), and it is the first input to the decomposition class.
+- The two jobs form still has: it says what an author edits in each form (every form can be edited; whether an edit is meaningful, in the sense that its effect can be predicted, is a decomposition-class question; "the localized forms" is dropped as a form-level distinction, operator 2026-12-09), and it is the first input to the decomposition class.
 - Mixed artifacts split by operative part.
 - The exclusions against storage substrate, behavioral authority, consumption path (prompt is not a fourth form) and deployment scope.
 

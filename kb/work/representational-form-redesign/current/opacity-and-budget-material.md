@@ -37,7 +37,7 @@ At a low budget, a stripped binary, a 70B checkpoint, and a 5M-line tightly coup
 
 ---
 
-## 2. Two rule sets and the two gaps between localized units and an exact class
+## 2. Two rule sets and the two gaps between readable units and an exact class
 
 Every reference-governed system has exact elementary rules (gates, instructions, multiplications). Where no intermediate parts, independent-unit lookup, or checked proxy exist, answering Q requires composing every relevant elementary step within both per-step and total limits, which succeeds only on small computations. What varies across systems is whether higher-level rules exist and how they tie to the governing reference:
 
@@ -48,12 +48,12 @@ Every reference-governed system has exact elementary rules (gates, instructions,
 | Stripped binary | Exact; too numerous to compose at scale | Recovered functions/routines growing with budget: exact where verified against the binary, idealized where a heuristic lift has its discrepancies bounded, otherwise a candidate to test |
 | Checkpoint with no prompt in question | Exact; too numerous to compose | None supplied |
 
-Localization alone therefore does not yield an exact decomposition. Two gaps separate a localized notation from an exact answer:
+Units that a reader can identify and give a meaning to therefore do not by themselves yield an exact decomposition. Two gaps separate such units from an exact answer:
 
 - **Reference gap:** the reference assigning unit meanings is not the reference governing behavior. Under an adopted model package, a three-line prompt has clear English clause meanings while the package's weights govern execution: outside any decoder-enforced structural constraint, exact rules exceed the budget across an input class, and English supplies an affordable idealized decomposition. The class is idealized for a tolerant question and none for one that tolerates no exceptions.
 - **Composition gap:** unit meanings come from the governing reference itself, as in a 5M-line codebase, yet composing them for a global invariant exceeds the budget.
 
-A localized artifact admits an exact decomposition through its notation only when neither gap opens; otherwise exact answers require an atom-sized computation, an independent single-part read, or a checked proxy.
+An artifact with such units admits an exact decomposition through its notation only when neither gap opens; otherwise exact answers require an atom-sized computation, an independent single-part read, or a checked proxy.
 
 ---
 
