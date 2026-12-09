@@ -61,7 +61,42 @@ The recursion is in the parts. A part is either small enough that its rule as a 
 
 The recursion is what lets an inspector answer a question about a large system at a small budget. Under a working-set limit — or under a total-effort budget when untouched parts' rules are already established — the budget binds at each level, not on the total: the inspector descends only the branches the question touches and takes every other part by its rule alone (verifying untouched summaries from scratch still charges total effort unless reused; see [pre-inspection dependency structure predicts accurate local reading](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)).
 
-The budget sets the size of an atom. A better tool or a more expert inspector has larger atoms. This definition gives no measure for "fits the budget", and it should not invent one; the KB's candidate measures are still conjectures ([pre-inspection dependency structure predicts accurate local reading](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)).
+The budget sets the size of an atom. A better tool or a more expert inspector has larger atoms.
+
+### What the budget counts
+
+The budget is not one quantity. A decomposition incurs several kinds of cost, and any of them can be the one that binds:
+
+| Cost | What it pays for | Typical unit |
+|---|---|---|
+| Obtaining | Finding the parts and their rules: reading structure, decompiling, training a dictionary | Search effort, tooling, compute |
+| Holding | Keeping in view the rules needed at one level | Working memory, context window |
+| Composing | Getting from the rules to the answer | Steps, depth, time |
+| Bounding exceptions | For an idealized decomposition, probing to establish the bound, and bearing the exceptions that remain | Samples, and the consequences of an error |
+| Checking | Letting a second inspector confirm the answer | Size of each step a checker must redo |
+
+Two limits apply together. Holding and checking are limited at each step. Obtaining, composing, and bounding exceptions are limited in total across all steps. A decomposition fits the budget only when it meets both.
+
+Some costs are prepaid. A notation supplies its decomposition, so obtaining it costs nothing. A reader who knows the language has already paid for its vocabulary. An interpretability dictionary has to be paid for in full.
+
+The causes of opacity are these costs binding:
+
+- **Scale** makes holding and composing exceed the budget.
+- **Missing intermediate parts** leave obtaining as the cost: a decomposition must be recovered or constructed.
+- **Deliberate obfuscation** raises the cost of obtaining on purpose.
+- **A zero-tolerance question** makes the cost of exceptions unbounded, which rules out an idealized decomposition.
+
+A system is opaque for a question when, for every available decomposition of the needed warrant, at least one of these costs exceeds what the inspector can spend.
+
+**One cost, formalized.** The complexity-based account of compositionality ([ingest](../../sources/complexity-based-theory-of-compositionality.ingest.md)) is an example of what formalizing one of these costs looks like. It takes description length as the only constraint and charges a decomposition for two things: the length of the function that composes the parts, and the bits needed to correct that function's errors. This gives exact statements of several points this definition makes informally:
+
+- A lookup table is a bad decomposition even when it is never wrong, because its composing function grows with every case.
+- The cost has the shape rules plus exceptions, which is the shape of an idealized decomposition.
+- Parts supplied with a language are cheaper to use than parts that must be found, and finding the best parts is intractable.
+
+The account is formal and idealized about that one constraint. This definition differs from it in two ways, both required by practical use. It admits every cost that can bind an inspector, not description length alone, and it treats exceptions by the question's tolerance and not by their average. It also has two limits where the paper has one. Description lengths add: a description built from nested parts still sums to one number, and that total is the only thing the paper charges. A practical inspector is bound twice. Each step must fit a per-step limit: what must be held in view at once, and what a checker must redo. All the steps together must fit a total: time, effort, and probing samples. A total alone would let one step be too large to carry out. A per-step limit alone would allow a decomposition with more steps than anyone can afford. Recursion serves both. It keeps each step small, and it shortens the total because the inspector skips every branch the question does not touch ([feasibility is the heaviest fork's net load](../../theory/feasibility-is-the-heaviest-forks-net-load.md) states the per-step limit for work).
+
+This definition therefore names the costs and fixes no measure. A use of the definition states which cost binds and in what unit. The KB's candidate predictors of where local reading is accurate are still conjectures ([pre-inspection dependency structure predicts accurate local reading](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md)).
 
 **Decomposition is not execution.** Execution runs the system on one input. It is exact and cheap for anything held to a governing reference, including a model, where it is the forward pass. It answers for that input only, and running many inputs is probing. A system can always be executed and still be opaque.
 
