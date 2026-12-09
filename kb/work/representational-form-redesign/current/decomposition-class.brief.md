@@ -7,7 +7,7 @@ description: "Commission for decomposition-class.md: define Option E's exact, id
 
 ## Intent
 
-Give agents and maintainers a lean, operational definition of **decomposition class**, the classification the operator selected on 2026-12-09 as Option E in [considered solutions](./considered-solutions.md). It is the stage 1 definition in [migration staging](./migration-staging.md), so it must let a reader classify cases and draw predictions. Representational form is kept as the name of the notation alone, and the class is derived from it (operator, 2026-12-09).
+Give agents and maintainers a lean, operational definition of **decomposition class**, the classification the operator selected on 2026-12-09 as Option E in [considered solutions](../considered-solutions.md). It is the stage 1 definition in [migration staging](./migration-staging.md), so it must let a reader classify cases and draw predictions. Representational form is kept as the name of the notation alone, and the class is derived from it (operator, 2026-12-09).
 
 ## Must keep
 

@@ -1,8 +1,8 @@
 # Test cases from sources
 
-Three sources were ingested on 2026-12-09 to test [representational-form.md](./representational-form.md). Two gave a test case. Each section below states one case, what the candidate said when the case was written, and the result. The quoted wording is from that earlier draft and has since changed. The third source gave only a minor note, at the end.
+Three sources were ingested on 2026-12-09 to test [representational-form.md](./current/representational-form.md). Two gave a test case. Each section below states one case, what the candidate said when the case was written, and the result. The quoted wording is from that earlier draft and has since changed. The third source gave only a minor note, at the end.
 
-The five wording refinements suggested by these cases (plus the Larkin and Simon layout qualification on prepaid notation units) were folded into [representational-form.md](./representational-form.md) and [consequences.md](./consequences.md) on 2026-12-09.
+The five wording refinements suggested by these cases (plus the Larkin and Simon layout qualification on prepaid notation units) were folded into [representational-form.md](./current/representational-form.md) and [consequences.md](./consequences.md) on 2026-12-09.
 
 | Case | Source | What it tests in the candidate | Result |
 |---|---|---|---|
@@ -49,7 +49,7 @@ This separates three claims about the hidden state:
 
 ## Refinements folded into the candidate (2026-12-09)
 
-Applied to [representational-form.md](./representational-form.md) and [consequences.md](./consequences.md) without adding registered vocabulary or reopening the locked design decisions:
+Applied to [representational-form.md](./current/representational-form.md) and [consequences.md](./consequences.md) without adding registered vocabulary or reopening the locked design decisions:
 
 1. **Exact decomposition** (from case 1). Includes coarser rules checked within the budget to cover the governing reference's rules; a counterexample faults the consumer, the reference, or the covering check.
 2. **Exact and silent** (from case 1). States that an exact decomposition can fit the budget and return no answer when it treats two cases alike that Q must separate (and explains how widening keeps a system non-opaque for questions the coarser answer still settles while leaving it opaque for finer ones).

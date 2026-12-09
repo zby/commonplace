@@ -1,10 +1,10 @@
 # Staging the move to decomposition class
 
-The operator selected Option E on 2026-12-09 ([considered solutions](./considered-solutions.md)). Predictions about an artifact are drawn from its [decomposition class](./decomposition-class.md): exact, idealized or none, for an artifact under a consumer, a question and a budget.
+The operator selected Option E on 2026-12-09 ([considered solutions](../considered-solutions.md)). Predictions about an artifact are drawn from its [decomposition class](./decomposition-class.md): exact, idealized or none, for an artifact under a consumer, a question and a budget.
 
 *Representational form* is kept. It is defined by notation alone, and the class is derived from the form, the artifact's structure, the consumer, the question and the budget. An earlier version of this plan retired the term. The operator reversed that the same day.
 
-This file replaces the single coordinated migration that [consequences.md](./consequences.md) plans for Option D. That file has not been revised for Option E.
+This file replaces the single coordinated migration that [consequences.md](../consequences.md) plans for Option D. That file has not been revised for Option E.
 
 ## The size
 

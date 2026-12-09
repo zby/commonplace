@@ -7,7 +7,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Representational form
 
-The **representational form** of an [operative part](../../theory/definitions/operative-part.md) is the notation it is written in. It depends on nothing but the artifact: not on who consumes it, what is asked about it, or how much effort an inspector can spend.
+The **representational form** of an [operative part](../../../theory/definitions/operative-part.md) is the notation it is written in. It depends on nothing but the artifact: not on who consumes it, what is asked about it, or how much effort an inspector can spend.
 
 Commonplace names three forms, because they cover almost every artifact it meets:
 
@@ -21,7 +21,7 @@ The three are not an exhaustive classification. A notation that fits none of the
 
 The form does two jobs.
 
-**It says what an author can point at and edit.** `formal-symbolic` and `natural-language` are **the localized forms**: a reference gives each unit a meaning. For `formal-symbolic` the reference is the notation's semantics. For `natural-language` it is the shared language. An author can read one unit, such as a function or the clause *"preserve personal names"*, and revise it by intent. A weight has no meaning of its own to revise. [Addressability](../../theory/definitions/addressable-theory.md) follows from this.
+**It says what an author can point at and edit.** `formal-symbolic` and `natural-language` are **the localized forms**: a reference gives each unit a meaning. For `formal-symbolic` the reference is the notation's semantics. For `natural-language` it is the shared language. An author can read one unit, such as a function or the clause *"preserve personal names"*, and revise it by intent. A weight has no meaning of its own to revise. [Addressability](../../../theory/definitions/addressable-theory.md) follows from this.
 
 **It is the first input to the [decomposition class](./decomposition-class.md).** The notation says which units come with the artifact before any inspection work. Whether those units answer a question is a separate matter. It depends also on the artifact's structure, the consumer, the question and the budget, and the decomposition class states the result.
 
@@ -31,8 +31,8 @@ The form does not predict how an artifact can be inspected. A stripped binary is
 
 - **Not the [decomposition class](./decomposition-class.md).** The class says which decomposition answers a question for a stated consumer and budget. Python source is `formal-symbolic` whether an interpreter runs it or a model reads it; its class is exact in the first case and idealized in the second.
 - **Not the [governing reference](./governing-reference.md).** What a consumer is held to does not change the form. Weights executed by a tensor runtime stay `distributed-parametric`. A prompt under an adopted model package stays `natural-language`.
-- **Not [storage substrate](../../theory/definitions/storage-substrate.md).** Markdown or a database record can be `natural-language`, `formal-symbolic`, or mixed by operative part. A vector store can expose `natural-language` text while it ranks by `distributed-parametric` embeddings.
-- **Not [behavioral authority](../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact on a consumption path.
+- **Not [storage substrate](../../../theory/definitions/storage-substrate.md).** Markdown or a database record can be `natural-language`, `formal-symbolic`, or mixed by operative part. A vector store can expose `natural-language` text while it ranks by `distributed-parametric` embeddings.
+- **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact on a consumption path.
 - **Not consumption path.** **Prompt** names the role of supplying input to a model. It is not a fourth form, and an assembled prompt can mix `natural-language` and `formal-symbolic` parts. Name the concrete artifact when the category adds nothing. Use **prompt** when supplying model input is the point, and **natural-language** when the form is the point. Keep **prose** for editorial surface, quotations and named review machinery.
 - **Not deployment scope.** *Localized* means a reference gives identifiable units a meaning. It does not mean the content is specific to one deployment.
 
@@ -49,10 +49,10 @@ The form does not predict how an artifact can be inspected. A stripped binary is
 
 Relevant Notes:
 
-- [operative part](../../theory/definitions/operative-part.md) — defined-in: the unit for splitting a mixed artifact
+- [operative part](../../../theory/definitions/operative-part.md) — defined-in: the unit for splitting a mixed artifact
 - [decomposition class](./decomposition-class.md) — extends: the classification derived from form, structure, consumer, question and budget, which carries the inspection predictions
 - [governing reference](./governing-reference.md) — contrasts: what a consumer is held to, which does not change form
-- [addressable theory](../../theory/definitions/addressable-theory.md) — extends: the localized forms supply units an author can address for revision
-- [codification](../../theory/definitions/codification.md) — defined-in: moving an operation from natural-language into formal-symbolic form under a mechanical consumer
-- [storage substrate](../../theory/definitions/storage-substrate.md) — contrasts: where retained state persists
-- [behavioral authority](../../theory/definitions/behavioral-authority.md) — contrasts: consumer, channel and force on a consumption path
+- [addressable theory](../../../theory/definitions/addressable-theory.md) — extends: the localized forms supply units an author can address for revision
+- [codification](../../../theory/definitions/codification.md) — defined-in: moving an operation from natural-language into formal-symbolic form under a mechanical consumer
+- [storage substrate](../../../theory/definitions/storage-substrate.md) — contrasts: where retained state persists
+- [behavioral authority](../../../theory/definitions/behavioral-authority.md) — contrasts: consumer, channel and force on a consumption path

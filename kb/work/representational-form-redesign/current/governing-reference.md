@@ -11,7 +11,7 @@ The **governing reference** is what users hold a consumer to when it carries out
 There are three cases:
 
 1. **No governing reference (interpreted).** No mechanical reference fixes the permitted outputs. A human or a model reinterprets the artifact on each use. An unsettled boundary is underspecification, and violating a settled clause is interpreter noncompliance.
-2. **A specification.** Users hold consumers to an articulated standard, schema or formal semantics, such as the C11 standard, JSON Schema or Python's language reference. A consumer that departs from it is buggy ([implementations do not establish shared semantics](../../theory/implementations-do-not-establish-shared-semantics.md)).
+2. **A specification.** Users hold consumers to an articulated standard, schema or formal semantics, such as the C11 standard, JSON Schema or Python's language reference. A consumer that departs from it is buggy ([implementations do not establish shared semantics](../../../theory/implementations-do-not-establish-shared-semantics.md)).
 3. **An adopted implementation.** Users adopt a frozen consumer package as the standard for an operation. Examples are a legacy interpreter with no written specification, and an LLM checkpoint together with its decoding procedure and runtime settings.
 
 In the second and third cases the consumer is **reference-governed**: a mechanical reference settles what conforms, including any declared variation, external selection or excluded guarantee, without reader judgment.
@@ -20,7 +20,7 @@ Pinning a version is a precondition for adopting an implementation and is not th
 
 ## Scope
 
-Use the governing reference to diagnose a failure ([prompting changes failure diagnosis with the semantic reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md)):
+Use the governing reference to diagnose a failure ([prompting changes failure diagnosis with the semantic reference](../../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md)):
 
 - With **no governing reference**, an unwanted output from a prompt is judged against the text: underspecification or interpreter noncompliance.
 - Under **an adopted implementation**, the execution conforms to the package, including its declared sampling variation. Missing the caller's goal is inadequacy of the prompt–package program to the requirement. The author's English reading is a coarse prediction of what the package does.
@@ -29,7 +29,7 @@ Use the governing reference to diagnose a failure ([prompting changes failure di
 
 - **Not [representational form](./representational-form.md).** The governing reference does not change the notation. Weights executed under a tensor runtime's arithmetic specification stay `distributed-parametric`. A prompt under an adopted model package stays `natural-language`.
 - **Not the [decomposition class](./decomposition-class.md).** Holding a consumer to rules decides who is at fault when it departs from them. It does not decide whether departures occur. A prompt is idealized before and after a model package is adopted.
-- **Not [behavioral authority](../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact. The governing reference records what settles conformance on that path.
+- **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact. The governing reference records what settles conformance on that path.
 
 ## Misuse Cases
 
@@ -43,5 +43,5 @@ Relevant Notes:
 
 - [representational form](./representational-form.md) — contrasts: the notation, which the governing reference does not change
 - [decomposition class](./decomposition-class.md) — contrasts: which decomposition answers a question, separate from what settles conformance
-- [prompting changes failure diagnosis with the semantic reference](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — extends: develops the diagnosis split between no reference and an adopted implementation
-- [implementations do not establish shared semantics](../../theory/implementations-do-not-establish-shared-semantics.md) — extends: why a consumer that departs from a specification is the one at fault
+- [prompting changes failure diagnosis with the semantic reference](../../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — extends: develops the diagnosis split between no reference and an adopted implementation
+- [implementations do not establish shared semantics](../../../theory/implementations-do-not-establish-shared-semantics.md) — extends: why a consumer that departs from a specification is the one at fault

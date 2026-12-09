@@ -7,7 +7,7 @@ description: "Commission for representational-form.md: define representational f
 
 ## Intent
 
-Define `representational form` as the notation an operative part is written in, under Option E as the operator selected and refined it on 2026-12-09 ([considered solutions](./considered-solutions.md)). A reader should be able to label an artifact's form without knowing its consumer, a question or a budget, and should be sent to [decomposition class](./decomposition-class.md) for any prediction about inspection.
+Define `representational form` as the notation an operative part is written in, under Option E as the operator selected and refined it on 2026-12-09 ([considered solutions](../considered-solutions.md)). A reader should be able to label an artifact's form without knowing its consumer, a question or a budget, and should be sent to [decomposition class](./decomposition-class.md) for any prediction about inspection.
 
 ## Must keep
 
