@@ -50,7 +50,7 @@ The analysis method could record a decomposition class beside the representation
 
 Two claim notes move with the definitions in stage 1:
 
-- [Sound abstractions withhold answers while idealizations accept bounded errors](./sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) and [probe decodability does not establish a causal part in weights](../../../theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md) are claim-note candidates for `kb/theory/`.
+- [Sound abstractions withhold answers while idealizations accept bounded errors](../../../theory/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) and [probe decodability does not establish a causal part in weights](../../../theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md) are claim-note candidates for `kb/theory/`.
 
 ## Status
 

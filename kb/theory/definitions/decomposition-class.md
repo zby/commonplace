@@ -39,7 +39,7 @@ Relevant Notes:
 - [recursive decomposition](./recursive-decomposition.md) — defined-in: the structure and grades of the decompositions considered for a case
 - [representational form](../../work/representational-form-redesign/current/representational-form.md) — contrasts: the notation, which suggests a usual class and does not settle it
 - [governing reference](./governing-reference.md) — contrasts: what settles conformance and fault, separate from the class
-- [sound abstractions withhold answers while idealizations accept bounded errors](../../work/representational-form-redesign/current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why an inconclusive exact analysis does not count toward the class
+- [sound abstractions withhold answers while idealizations accept bounded errors](../sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why an inconclusive exact analysis does not count toward the class
 - [probe decodability does not establish a causal part in weights](../probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass before the class leaves opaque
 - [addressable theory](./addressable-theory.md) — contrasts: having a unit to point at and revise, separate from predicting what the revision does
 - [prompting changes failure diagnosis with the semantic reference](../prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — contrasts: the governing reference decides fault, not the decomposition class

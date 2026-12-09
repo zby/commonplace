@@ -34,7 +34,7 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 - [representational-form.md](./current/representational-form.md) — candidate replacement for [`kb/theory/definitions/representational-form.md`](../../theory/definitions/representational-form.md): form defined by notation alone.
 - [decomposition-class.md](../../theory/definitions/decomposition-class.md) — candidate definition of the new term, with the selection rule and the restricted-decoder example.
 - [governing-reference.md](../../theory/definitions/governing-reference.md) — candidate definition, split out of the form definition.
-- [Sound abstractions withhold answers while idealizations accept bounded errors](./current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — claim-note candidate: a proved sound abstraction withholds answers and is never wrong, while an idealized decomposition answers with bounded errors.
+- [Sound abstractions withhold answers while idealizations accept bounded errors](../../theory/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — claim-note candidate: a proved sound abstraction withholds answers and is never wrong, while an idealized decomposition answers with bounded errors.
 - [Probe decodability does not establish a causal part in weights](../../theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — claim-note candidate: four rungs of evidence a constructed decomposition of weights must climb.
 - [Migration staging](./current/migration-staging.md) — the two-stage plan and the file counts.
 

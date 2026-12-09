@@ -21,7 +21,7 @@ Until evidence establishes one of these grades, a proposed decomposition—such 
 
 To earn the idealized grade, a decomposition must pass [idealization assessment](../domain-pricing-routes-an-exception-to-idealization-assessment.md): a stated use, an account of the omitted mechanisms, a bound on the consequences of those omissions when the parts work together, and rules that still explain most of the behavior. Because the same bound can be acceptable for one use and too large for another, a use that tolerates no exceptions cannot rely on an idealized rule.
 
-When a detailed exact decomposition is too costly to work with, there are two ways to simplify it: coarsen the rules while keeping them exact (losing answers on finer questions, as with the permutation guarantee on equal keys), or move to an idealized decomposition that still answers while conceding bounded exceptions ([sound abstractions withhold answers while idealizations accept bounded errors](../../work/representational-form-redesign/current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md)).
+When a detailed exact decomposition is too costly to work with, there are two ways to simplify it: coarsen the rules while keeping them exact (losing answers on finer questions, as with the permutation guarantee on equal keys), or move to an idealized decomposition that still answers while conceding bounded exceptions ([sound abstractions withhold answers while idealizations accept bounded errors](../sound-abstractions-withhold-answers-while-idealizations-accept-errors.md)).
 
 ## Cost of inspection
 
@@ -52,7 +52,7 @@ A [checked proof certificate](../an-inspector-reading-less-than-an-artifact-need
 Relevant Notes:
 
 - [decomposition class](./decomposition-class.md) — extends: sorts a case by which warranted grade of decomposition is available
-- [sound abstractions withhold answers while idealizations accept bounded errors](../../work/representational-form-redesign/current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why sound abstractions withhold answers while idealizations accept bounded errors
+- [sound abstractions withhold answers while idealizations accept bounded errors](../sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why sound abstractions withhold answers while idealizations accept bounded errors
 - [probe decodability does not establish a causal part in weights](../probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass
 - [domain pricing routes an exception to idealization assessment but does not decide it](../domain-pricing-routes-an-exception-to-idealization-assessment.md) — grounds: the warrant an idealized decomposition needs
 - [symbolic specification does not guarantee affordable inspection](../symbolic-specification-does-not-guarantee-affordable-inspection.md) — extends: explains why individually readable rules can still be costly to inspect together

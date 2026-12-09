@@ -1090,6 +1090,7 @@ plugins:
         'work/representational-form-redesign/current/governing-reference.md': 'theory/definitions/governing-reference.md'
         'work/representational-form-redesign/current/probe-decodability-does-not-establish-a-causal-part-in-weights.md': 'theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md'
         'work/representational-form-redesign/current/recursive-decomposition.md': 'theory/definitions/recursive-decomposition.md'
+        'work/representational-form-redesign/current/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md': 'theory/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md'
         'work/system-contract-consistency/087-sources-and-reports-types-are-global-library-types.md': 'reference/adr/087-source-and-report-types-are-global-library-types.md'
         'work/system-contract-consistency/088-type-values-are-paths-on-a-two-root-search-path.md': 'reference/adr/088-type-values-are-paths-on-a-two-root-search-path.md'
         'work/system-contract-consistency/plans/e1-windows-execution.md': 'work/execution-channel-compatibility/e1-windows-execution.md'
