@@ -33,7 +33,7 @@ Notation suggests where to look for rules. Source code exposes statements an int
 ## Exclusions
 
 - **Not the [decomposition class](./decomposition-class.md).** The class states what an inspector can establish for a given consumer, question and budget. Python source stays `formal-symbolic` whether an interpreter runs it or a model reads it.
-- **Not the [governing reference](./governing-reference.md).** What a consumer is held to does not change the notation. A prompt keeps its `natural-language` form even under a pinned, adopted model package whose outputs repeat.
+- **Not the [governing reference](../../../theory/definitions/governing-reference.md).** What a consumer is held to does not change the notation. A prompt keeps its `natural-language` form even under a pinned, adopted model package whose outputs repeat.
 - **Not [storage substrate](../../../theory/definitions/storage-substrate.md).** Markdown or a database record can be `natural-language`, `formal-symbolic`, or mixed by operative part. A vector store can expose `natural-language` text while it ranks by `distributed-parametric` embeddings.
 - **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact on a consumption path.
 - **Not consumption path.** **Prompt** names the role of supplying input to a model. An assembled prompt can mix `natural-language` and `formal-symbolic` parts, so the input role supplies no fourth form.

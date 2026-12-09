@@ -35,7 +35,7 @@ An **idealized decomposition**, by contrast, uses an approximate model of the sy
 
 ## Scope
 
-Sound abstraction requires an identified mechanism and a justified covering relation over its concrete rules. It does not require that users adopted the mechanism as their [governing reference](./governing-reference.md): an inspector can prove what a fixed, inspectable decoder can output whether or not anyone holds it as the standard. Where the consumer is not identified or not fixed (as with an instruction read by whatever model runs), there is nothing to prove a covering relation over. A schema or wrapper around the consumer's output can still enforce a sound coarse bound on what crosses the boundary.
+Sound abstraction requires an identified mechanism and a justified covering relation over its concrete rules. It does not require that users adopted the mechanism as their [governing reference](../../../theory/definitions/governing-reference.md): an inspector can prove what a fixed, inspectable decoder can output whether or not anyone holds it as the standard. Where the consumer is not identified or not fixed (as with an instruction read by whatever model runs), there is nothing to prove a covering relation over. A schema or wrapper around the consumer's output can still enforce a sound coarse bound on what crosses the boundary.
 
 ---
 
