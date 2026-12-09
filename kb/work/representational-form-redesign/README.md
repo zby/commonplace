@@ -14,15 +14,16 @@ Under [ADR 124](../../reference/adr/124-retire-unique-operational-semantics-as-t
 
 ## The selected design
 
-The operator selected Option E on 2026-12-09 and refined it in conversation the same day. Three terms replace the single path-relative definition:
+The operator selected Option E on 2026-12-09 and refined it in conversation the same day. Four definitions replace the single path-relative definition:
 
-- **Representational form** is the notation an operative part is written in, meaning its syntax only. No semantics is part of the form. It depends on nothing but the artifact. The three forms are the common cases and are not an exhaustive classification.
+- **Representational form** is the notation an operative part is written in, meaning its syntax only. No semantics is part of the form. It is an informal label with fuzzy boundaries, and it answers "what do I edit?". The three forms are the common cases and are not an exhaustive classification.
 - **Governing reference** is what a consumer is held to: nothing, a specification, or an adopted implementation. It settles conformance and failure diagnosis and does not change the form.
-- **Decomposition class** carries the predictions about inspection. For an artifact under a consumer, a question and a budget, it is exact, idealized or opaque. It is derived from the form, the artifact's structure, the consumer, the question, the budget, and what else the inspector holds.
+- **Recursive decomposition** is an analysis that answers a question from rules for a system's parts within an inspector's budget. A split that does not fit the budget is not a decomposition, so a model is not decomposed by its weights. Its rules make it exact, idealized or a candidate.
+- **Decomposition class** is the precise term, and conclusions about inspection and meaningful editing are drawn from it. For a case, which is an artifact under a consumer, a question, a budget and what the inspector holds, it is exact, idealized or opaque.
 
 Opacity is no longer a separate question. *Opaque* for a question and budget names the opaque class.
 
-The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and stays idealized, because adoption changes only the governing reference. A Python validator is exact, a prompt is idealized and a checkpoint is opaque, so the difference between a programming language and a fixed LLM is stated by the class.
+The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and keeps its class, because adoption changes only the governing reference. For most behavioral questions a Python validator is exact, a prompt under a tested model is idealized and a checkpoint is opaque, so the difference between a programming language and a fixed LLM is stated by the class.
 
 ## Workshop files
 
@@ -65,8 +66,9 @@ The earlier locked decisions for Option D no longer hold where they conflict wit
 ## Open
 
 - Whether analysis records add a decomposition class beside the form, and with what default question. The operator deferred this on 2026-12-09; it does not block adoption.
-- The vocabulary choice is decided: `AGENTS.md` keeps representational form and adds decomposition class, and governing reference is not registered at first.
-- Trimming the class definition's repeated tables, deferred to adoption.
+- Two sources that would test the wording independently, listed in [migration staging](./current/migration-staging.md): translation validation and statecharts.
+
+Decided on 2026-12-09 and recorded in the [ADR draft](./current/adr-draft.md): the third class is named *opaque*; `AGENTS.md` keeps representational form and adds rows for decomposition class and recursive decomposition; governing reference is not registered at first.
 
 ## What closes the workshop
 

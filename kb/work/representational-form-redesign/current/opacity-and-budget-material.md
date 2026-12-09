@@ -1,6 +1,6 @@
 # Supporting material: budget, gaps, routes to probing and boundary cases
 
-This file develops what [recursive decomposition](./recursive-decomposition.md) and [decomposition class](./decomposition-class.md) state briefly: the budget's costs, the layout-search cost, the two gaps, the routes to probing, and the boundary cases. It was extracted from an earlier draft of the form definition and updated for decomposition class. In stage 2 of the [migration staging](./migration-staging.md), fold Sections 1–3 into [symbolic-specification-does-not-guarantee-affordable-inspection.md](../../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) (retitled around reference-governed execution) and Section 4's extended case matrix into [symbolic-form-holds-consumers-to-a-semantic-reference.md](../../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md).
+Its tables predate the split of recursive decomposition into its own definition and the *candidate* grade; where they disagree with the definitions, the definitions hold. This file develops what [recursive decomposition](./recursive-decomposition.md) and [decomposition class](./decomposition-class.md) state briefly: the budget's costs, the layout-search cost, the two gaps, the routes to probing, and the boundary cases. It was extracted from an earlier draft of the form definition and updated for decomposition class. In stage 2 of the [migration staging](./migration-staging.md), fold Sections 1–3 into [symbolic-specification-does-not-guarantee-affordable-inspection.md](../../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) (retitled around reference-governed execution) and Section 4's extended case matrix into [symbolic-form-holds-consumers-to-a-semantic-reference.md](../../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md).
 
 ---
 
@@ -83,7 +83,7 @@ Each class is for a class-wide behavioral question at a modest budget. Idealized
 | Python or YAML read by a model | `formal-symbolic` (mixed if values are prose) | None, or adopted implementation | Idealized |
 | 4-weight linear model under its runtime | `distributed-parametric`, with a readable role for each weight | Specification | Exact, because it is an atom |
 | 70B checkpoint under its runtime | `distributed-parametric` | Specification | Opaque |
-| Ordinary prompt read by whatever model runs | `natural-language` | None | Idealized for behavior. What the text permits is read directly |
+| Ordinary prompt read by whatever model runs | `natural-language` | None | Idealized for behavior where the model has been tested for following instructions; otherwise the reading is a candidate. What the text permits is read directly |
 | Three-line prompt under an adopted model package | `natural-language` | Adopted implementation | Idealized. Opaque for a question that tolerates no exceptions |
 | System of prompts with harness-enforced interfaces | `natural-language` parts, `formal-symbolic` harness | Parts: adopted implementation or none. Harness: specification | Parts: idealized, with a tighter interference bound. Harness: exact |
 | Skill with schema-checked frontmatter and prose steps | Mixed | Frontmatter: specification. Body: none | Frontmatter: exact. Body: idealized |

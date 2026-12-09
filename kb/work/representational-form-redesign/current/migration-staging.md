@@ -32,6 +32,8 @@ The term is kept and still names the notation, so most files that use a form lab
 - Move the definitions and the claim notes with `commonplace-relocate-note`, not a raw move, so their relative links are rewritten for the new depth. Commit each relocation alone.
 - Check the direct dependencies and their links in the same change. The adopted [addressable theory](../../../theory/definitions/addressable-theory.md) definition calls a prompt under an adopted package symbolic, which the candidate does not.
 
+- Before adoption, two ingests can test the wording independently. Translation validation (Pnueli, Siegel and Singerman) tests what ties a source to a binary. Statecharts (Harel) tests when a diagram is a formal notation.
+
 ## Stage 2: move the predictions
 
 - Find the notes that draw a conclusion from a form label, such as "it is symbolic, so it can be inspected". Restate each conclusion by the decomposition class, with its consumer, question and budget.

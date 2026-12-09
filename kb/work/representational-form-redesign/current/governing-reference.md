@@ -32,7 +32,7 @@ Use the governing reference to diagnose a failure ([prompting changes failure di
 ## Exclusions
 
 - **Not [representational form](./representational-form.md).** The governing reference does not change the notation. Weights executed under a tensor runtime's arithmetic specification stay `distributed-parametric`. A prompt under an adopted model package stays `natural-language`.
-- **Not the [decomposition class](./decomposition-class.md).** Holding a consumer to rules decides who is at fault when it departs from them. It does not decide whether departures occur. A prompt is idealized before and after a model package is adopted. Adoption also adds no evidence about the consumer: an inspector can prove what a fixed, inspectable decoder can output whether or not users adopted it as the standard.
+- **Not the [decomposition class](./decomposition-class.md).** Holding a consumer to rules decides who is at fault when it departs from them. It does not decide whether departures occur. The same evidence supports the same class before and after a model package is adopted. Adoption also adds no evidence about the consumer: an inspector can prove what a fixed, inspectable decoder can output whether or not users adopted it as the standard.
 - **Not what the text permits.** What a text permits and what a consumer actually does are separate questions. The governing reference bears on the second only by saying which executions conform.
 - **Not [behavioral authority](../../../theory/definitions/behavioral-authority.md).** Authority records the consumer, the channel and the force of an artifact. The governing reference records what settles conformance on that path.
 

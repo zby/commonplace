@@ -1,92 +1,72 @@
-# 146 — Define representational form as syntax and derive the decomposition class
+# 146 — Keep representational form as an informal label and draw conclusions from the decomposition class
 
-**Workshop draft; not in force.** [ADR 124](../../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it, because it changes the test for form membership. The number is provisional. The draft states Option E from [considered solutions](../considered-solutions.md) as the operator selected and refined it on 2026-12-09. One choice is deferred; it is listed under [Open choices](#open-choices).
+**Workshop draft; not in force.** [ADR 124](../../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it, because it changes the test for form membership. The number is provisional.
 
 **Status:** draft
 **Date:** 2026-12-09
 
 ## Context
 
-ADR 124 makes symbolic membership depend on whether users hold a consumer to a governing reference. That test gives one label three jobs, and the jobs come apart.
+ADR 124 assigns form on a consumption path. It first asks whether the path gives the artifact localized units, and then whether users hold the consumer to a governing reference. Two results of that test recur as problems.
 
 - **An unchanged text changes form.** A team adopts a frozen model and its decoding procedure as the standard for an operation. The English prompt is unchanged, yet it is now recorded as symbolic. Authors still write and revise it by what the English means.
-- **Weights become symbolic.** A tensor runtime executes exactly specified arithmetic on a checkpoint. By the same test the checkpoint is symbolic, although nobody can point at a part of it and say what it does.
-- **The label predicts nothing about inspection.** A three-line script and a three-line prompt under an adopted model get the same label. A reviewer can answer questions about the first by reading it. For the second the reviewer must measure how far the model follows the text. A stripped binary and its source also share a label, and only one can be read part by part.
+- **Weights become symbolic on the runtime path.** A tensor runtime executes exactly specified arithmetic on a checkpoint, so on that path the weights are recorded as symbolic data.
 
-The practical question behind a form label is what someone can do with the artifact. It splits in two. *What do I edit?* asks for the units and the kind of change. Every artifact can be edited: a weight can be changed as easily as a word. *Can I edit it in a meaningful way?* asks whether the effect of the change can be predicted. A stripped binary and a checkpoint can be edited at any byte or weight, and for most purposes neither can be edited meaningfully. A single label answered the first question and was read as answering the second.
+ADR 124 itself says that affordable inspection is a separate question from membership. Readers still infer it from the label, because the label is all they have. A three-line script and a three-line prompt under an adopted model get the same label. For most behavioral questions a reviewer answers the first by reading it and must measure the second.
 
-A third question is separate from both: what the execution is held to, which decides how a failure is diagnosed.
+The practical question behind a form label is what someone can do with the artifact, and it splits in two. *What do I edit?* asks for the units and the kind of change. Every artifact can be edited directly: a weight can be changed as easily as a word. *Can I edit it in a meaningful way?* asks whether the effect of the change can be predicted. One label was answering the first question and being read as an answer to the second. A third question is separate from both: what the execution is held to, which decides how a failure is diagnosed.
 
 ## Decision
 
-Use three terms, one for each question.
+Use one term for each question. The four linked definitions carry the tests; this section states the roles.
 
-**Representational form is the notation an operative part is written in, and notation means syntax only.** It is the symbols used and the grammar that arranges them. No semantics is part of the form, so nothing but rewriting the part changes it. The three named forms are common cases, not an exhaustive classification. They are informal labels with fuzzy boundaries, and the tests below describe typical members:
+- **[Representational form](./representational-form.md) is an informal label for how an operative part is written.** It names the notation, meaning syntax only, and so answers *what do I edit?*. The three labels `formal-symbolic`, `natural-language` and `distributed-parametric` are kept. They have fuzzy boundaries and are not exhaustive, and no conclusion rests on the label of a boundary case. Only rewriting a part changes its form.
+- **The [governing reference](./governing-reference.md) is the mechanical standard that fixes what counts as a conforming execution of one operation by one consumer.** There may be none, a specification, or an adopted implementation. The standard may admit several outcomes or a distribution. An execution can conform and still fail the requirement it was meant to meet. Adopting a model package changes the governing reference for that operation. It does not change the form, it does not establish a semantics for English in general, and it adds no evidence about how the package behaves. Pinning a version is not adoption. The phrase "unique operational semantics" stays retired as a Commonplace criterion, as in ADR 124.
+- **The [decomposition class](./decomposition-class.md) is the precise term.** For a case, which is an artifact under a consumer, a question, a budget and what the inspector holds, it says whether an exact [recursive decomposition](./recursive-decomposition.md) is available, or an idealized one, or neither (opaque). The class says where an answer can come from. The decomposition itself and its warrant support any particular prediction, including what an edit will do. Opaque does not mean unanswerable: runs can settle some questions, but they do not predict beyond what was observed.
+- **Recursive decomposition has its own definition.** It is an analysis that answers a question from rules for a system's parts within an inspector's budget. A split that does not fit the budget is not a decomposition, so a model is not decomposed by its weights. This is narrower than the ordinary sense of the word.
 
-| Form | Test |
-|---|---|
-| `formal-symbolic` (`symbolic`) | Discrete symbols arranged under an explicit grammar |
-| `natural-language` | Words arranged by the grammar of a human language |
-| `distributed-parametric` (`parametric`) | Arrays of numbers in which almost all the content is carried by the magnitudes, whatever their history |
+Authors use form to describe an artifact and the class to draw a conclusion about inspecting or editing it.
 
-Form answers *what do I edit?*: symbols and grammatical units, words and clauses, or the sizes of numbers. It does not say what the change will do. No form is singled out as editable, so "the localized forms" is no longer a form-level distinction. Nor is there a strict line between the forms: editing a machine instruction and editing a weight are both local changes to a number whose result depends on the rest of the artifact. A boundary case is described by naming its notation, and no conclusion rests on its label. The decomposition class is the precise term.
+**Codification** names an operation: rewriting an interpreted decision as formal-symbolic rules for a mechanical consumer. Adopting a model package is not codification. Codification often moves a question from idealized to exact, and a proof can do the same with nothing codified.
 
-**The governing reference is the standard that fixes the criterion for a conforming execution.** There are three cases: none, a specification, or an adopted implementation. It decides how a failure is diagnosed. Adopting a model package changes the governing reference and leaves the form and the evidence about the consumer unchanged. Pinning a version is not adoption. "Unique operational semantics" stays retired, as in ADR 124.
-
-Meaning therefore has no home in form. Language users supply the conventional meaning of a unit. An executor supplies behavior. The governing reference, where there is one, settles which executions conform.
-
-**The decomposition class says which kind of decomposition is available to settle a stated question within a budget.** It is stated for an operative part under a consumer, a question (input domain, property, tolerance), a budget, and what the inspector holds. It is assigned in one order:
-
-1. **Exact** if any affordable decomposition settles the question with rules shown to hold throughout the input domain.
-2. Otherwise **idealized** if any affordable decomposition answers with exceptions that are bounded within the question's tolerance.
-3. Otherwise **opaque**.
-
-The evidence for the particular question decides between exact and idealized. The kind of consumer is the usual cause and not the test. A decomposition that is silent on the question does not count. A claimed source, a decompiler's output and an interpretability dictionary are candidates until they are checked or their discrepancies are bounded. *Opaque* is relative to the case: nothing this inspector holds or can obtain within the budget settles the question. *Not assessed* and *unverified candidate* report the state of a review and are not further classes.
-
-The class answers *can I edit it in a meaningful way?*. What an edit will do is a question like any other: it is answered from a decomposition, exactly, with bounded exceptions, or not at all. The same holds for every prediction about inspection, review evidence and analysis. They are drawn from the class, not from the form. A [recursive decomposition](./recursive-decomposition.md) answers a question from rules for a system's parts, split until each part fits the inspector's budget. This departs from the ordinary sense of the word: a split that does not fit the budget is not a decomposition, so a model is not decomposed by its weights. It has its own definition, because the construct is useful apart from the classes. The definitions of [representational form](./representational-form.md), [governing reference](./governing-reference.md), [recursive decomposition](./recursive-decomposition.md) and [decomposition class](./decomposition-class.md) carry the full statements.
-
-**Codification** stays the name of an operation: rewriting an interpreted decision as formal-symbolic rules for a mechanical consumer. It often moves a question from idealized to exact. It is not a synonym for that move, because a proof can make a question exact with nothing codified.
+**Vocabulary and records.** `AGENTS.md` keeps *representational form* and adds two rows: *decomposition class (exact, idealized, opaque)* and *recursive decomposition, atom*. Bare "exact" and "idealized" stay ordinary English unless said of a decomposition or a class. *Governing reference* is not registered at first and is reached through links. Analysis records keep the form field and add no class field.
 
 ## Considered alternatives
 
 **Keep ADR 124's test.** It records the change in failure diagnosis on adoption. It lost because it relabels an unchanged prompt and relabels weights, and neither relabelling gives an author or inspector a new unit or rule.
 
-**Define form by the decomposition its notation supplies (Option D).** This kept form as the carrier of inspection predictions and treated opacity as a separate question. It lost on the stripped binary and on code read by a model: the supplied decomposition depends on the consumer and the question, so the label was no longer a fact about the artifact.
+**Classify by task-level notation and drop the governing reference (Option A).** It lost because nothing then records whether an English requirement or a pinned package governs conformance, and failure diagnosis depends on that.
 
-**Retire representational form and keep only the class.** This is the cleanest vocabulary. It lost because about 1,100 files use the term, most only to say how a part is written, and because the class does not say what an author edits. A 5M-line codebase and a checkpoint can share the opaque class for a global question, and an author edits functions in one and numbers in the other.
+**Split symbolic into compositional and flat (Option B).** This keeps ADR 124's test and adds a form for reference-bound artifacts with no exposed intermediate parts. It lost because an unchanged prompt still changes form on adoption, and because a binary with partial symbols or a tangled large program sits on a sliding scale that a categorical split cuts arbitrarily.
 
-**Add a named form for machine code, or merge it with weights.** A stripped binary resembles a checkpoint more than it resembles source code. Both changes were weighed once form no longer carried predictions. They lost because the resemblance is an inspection fact that the class already records, no strict test separates the candidates, and Commonplace rarely records a binary. The fuzziness is stated instead.
+**Replace form with two operational axes, execution and inspection (Option C).** It lost because it has no middle case for an answer with bounded exceptions, and because it does not say what an author edits: a large codebase and a checkpoint can land in one cell.
 
-**Let form include the notation's conventional semantics.** This reading held for part of the workshop. It lost because adopting a model changes the semantics that governs a text, so a form that includes semantics can again change with the consumer. With syntax only, the exact semantics of weights under a runtime also stops bearing on their form.
+**Define form by the decomposition its notation supplies (Option D).** This kept form as the carrier of inspection conclusions. It lost on the stripped binary and on code read by a model: the supplied decomposition depends on the consumer and the question, so the label was no longer a fact about the artifact.
 
-**Let form include the governing semantics, so a prompt under a fixed model is formal-symbolic.** This is ADR 124's result reached by another route. It lost because the label would then mean "reference-governed" and duplicate the governing reference, and `distributed-parametric` would need a carve-out or have no members.
+**Redefine each form as its usual class.** It lost on an artificial language written for models, which has a formal grammar and at best an idealized class. The name `formal-symbolic` would then not fit.
 
-**Name the third class none.** *Opaque* won. It is an adjective like *exact* and *idealized*, it does not read as an unset field in a record, and existing notes already use it in this sense. It names a class for a stated case, not a separate question about an artifact.
+**Retire representational form and keep only the class.** It lost because the term is used in about 1,100 files, and because the class does not say what an author edits.
 
-**Name the classes strict and fuzzy, or reader and mechanism.** Exact and idealized won. *Idealized* names the warrant such a decomposition needs, and reader versus mechanism wrongly made the consumer the test.
+**Let form include meaning.** Two versions were tried. Including the notation's conventional meaning names the units an author writes by, but syntax alone already identifies those units, and meaning then needs a second home anyway. Including the governing semantics makes a prompt under a fixed model formal-symbolic again; the label would then duplicate the governing reference, and `distributed-parametric` would have no members.
 
-The deciding force was the split between what is edited and whether the edit is meaningful. Form is kept because the first question has a simple answer that depends only on the artifact. The class is added because the second does not. A second force was that each term should change under exactly one kind of event: rewriting the part changes form, adoption changes the governing reference, and new evidence or a new question changes the class. An unchanged Python file tests all three. A model reading it does not make it natural language. Adopting that model does not make its reading exact. A checked analysis can answer a question that neither reader could.
+**Add a named form for machine code, or merge it with weights.** A stripped binary resembles a checkpoint more than it resembles source code. That resemblance is a fact about decomposition, which the class records. No strict test separates the candidates, so the fuzziness of the labels is stated instead.
 
-### Open choices
+**Let a split count as a decomposition whatever the budget.** It lost because the weights would then be an exact decomposition of every model, and the term would say nothing.
 
-One choice is deferred (operator, 2026-12-09):
+**Other names.** *None* for the third class lost to *opaque*, which is an adjective like the other two and does not read as an unset field. *Strict* and *fuzzy*, and *reader* and *mechanism*, lost to *exact* and *idealized*.
 
-- **Analysis records do not add a class field yet.** The method has no default question and budget. Without them two analysts can correctly give different classes to one artifact and appear to disagree. Upgrading the analysis method is left for later and does not block adoption.
+The deciding force was the split between what is edited and whether the edit is meaningful. The first question has a simple answer that needs only the artifact, so form is kept for it. The second depends on the consumer, the question, the budget and the evidence, so it needs its own term. An unchanged Python file shows the three terms apart, with the question held fixed. Having a model read it does not change its form. Adopting that model as the standard changes how a failure is diagnosed and adds no evidence. Obtaining a checked analysis changes the class.
 
-One choice is decided (operator, 2026-12-09):
-
-- **`AGENTS.md` keeps *representational form* and adds two rows.** One row registers *decomposition class* with its three class names, exact, idealized and opaque. Bare "exact" and "idealized" stay ordinary English unless said of a decomposition or a class. The other row registers *recursive decomposition* and *atom*. Representational form stays registered because it is the easier term to use. *Governing reference* is not registered at first; it is reached through links from the other two definitions. The vocabulary collision ledger has no entry for any of the three words (checked 2026-12-09).
+One choice is deferred: adding a class field to analysis records. The method has no default question and budget, and without them two analysts can correctly give different classes to one artifact and appear to disagree.
 
 ## Consequences
 
-**Operativity path.** Authors and reviewers reach representational form, decomposition class and recursive decomposition through the `AGENTS.md` vocabulary table, and governing reference through links from those two definitions. They apply them by judgment when they classify an artifact or draw a prediction. Analysts reach them through the [analysis record instructions](../../../agentic-system-analyses/instructions/agentic-analysis-records.md), which keep the form field. The definitions are binding vocabulary; no validator infers a form, a governing reference or a class. The form values read by the systems matrix code and the memory-profile schema keep their names.
+**Operativity path.** Authors and reviewers reach representational form, decomposition class and recursive decomposition through the `AGENTS.md` vocabulary table, and governing reference through links from those definitions. They apply the terms by judgment; no validator infers any of them. Analysts reach form through the [analysis record instructions](../../../agentic-system-analyses/instructions/agentic-analysis-records.md). Those instructions and the adopted codification definition state ADR 124's rule in the present tense, so both change at adoption. The systems matrix code and the memory-profile schema accept three form values and keep them. A notation outside the three is recorded with the nearest label and named in the record's text.
 
-**Easier.** An editor can say what changed. Extracting a rule into a validator changes form. Adopting a package changes how a failure is diagnosed. Obtaining a checked analysis changes the class. A reviewer asked for evidence can be told which class applies, and so whether to read, to rely on a measured bound, or to gather evidence about the whole.
+**Easier.** An editor can say what changed. Rewriting a rule as a validator changes form. Adopting a package changes how a failure is diagnosed. Obtaining a checked analysis changes the class. A reviewer can be told which class applies, and so whether to read, to rely on a measured bound, or to gather evidence about the whole.
 
-**Harder.** A class cannot be stated without its case. Shorthand such as "a prompt is idealized" needs a declared default question and budget. Notes that draw a conclusion from a form label must be restated by class, and that changes their content, not only their wording. Addressability keeps its adopted meaning, having a unit to point at and revise, and the form supplies that unit. The addressable theory definition still changes with this decision, because it relies on "localized" and calls a prompt under an adopted package symbolic.
+**Harder.** A class cannot be stated without its case. Shorthand such as "a prompt is idealized" needs a declared default. Notes that draw a conclusion from a form label must be restated by class, and that changes their content. The addressable theory definition changes, because it relies on "localized" and calls a prompt under an adopted package symbolic. "Decomposition" is used in a sense narrower than the ordinary one, and readers must be told.
 
-**Riskier.** Some retained labels mean something different. ADR 124 licenses recording a prompt under an adopted package as symbolic, and this decision records it as `natural-language`. Records written under ADR 124 keep their wording. Where records from the two rules are compared, each must name the rule it was written under.
+**Riskier.** Some retained labels mean something different. ADR 124 licenses recording a prompt under an adopted package as symbolic, and this decision records it as `natural-language`. Records written under ADR 124 keep their wording. Where records from the two rules are compared, each names the rule it was written under, taken from the method revision it pins. Where that cannot be established, the comparison is marked unresolved. Until the notes that draw conclusions from form are restated, current theory holds claims under both rules.
 
-**Deferred.** The class definition repeats its classification in a class table, a form-by-consumer table and a stripped-binary table. Trimming it to the selection rule, the evidence threshold and one worked reversal, with the examples moved to supporting notes, is left to adoption. Two sources would test the wording independently: translation validation for what ties a source to a binary, and statecharts for when a diagram is a formal notation.
-
-**Scope.** This is a rule for current Commonplace descriptions. It does not reclassify frozen historical evidence, and it does not say when a team should adopt a governing reference. The class has been worked through on the boundary cases in [the supporting material](./opacity-and-budget-material.md) and reviewed twice by a model; it has not been applied to a retained analysis set. Form alone establishes neither affordable inspection nor adequacy for a task. The exact class assumes a mechanism with no bugs and no hardware faults, and uses that must price such faults fall outside it.
+**Scope.** This is a rule for current Commonplace descriptions. It does not reclassify frozen historical evidence, and it does not say when a team should adopt a governing reference. The definitions are statements about models of a system; whether a physical system matches its description is outside them. The class has been worked through on boundary cases in the workshop and has not been applied to a retained analysis set. Form alone establishes neither affordable inspection nor adequacy for a task.

@@ -92,7 +92,7 @@ The adopted codification definition differs: it also counts adopting a model pac
 
 Relevant Notes:
 
-- [recursive decomposition](./recursive-decomposition.md) — defined-in: the analysis the class is a verdict about, with its atoms, budget and two grades
+- [recursive decomposition](./recursive-decomposition.md) — defined-in: the analysis the class is a verdict about, with its atoms, budget and grades
 - [representational form](./representational-form.md) — contrasts: the notation, which suggests a usual class and does not settle it
 - [governing reference](./governing-reference.md) — contrasts: what settles conformance and fault, separate from the class
 - [coarsening goes silent where idealization concedes exceptions](./coarsening-goes-silent-where-idealization-concedes-exceptions.md) — extends: why a silent exact analysis does not count toward the class
