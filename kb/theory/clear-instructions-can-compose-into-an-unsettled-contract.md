@@ -64,6 +64,6 @@ Whether missing or unreliable composition rules explain most prompting failures 
 Relevant Notes:
 
 - [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md) — contrasts: architectural influence boundaries differ from rules settling the combined instruction contract
-- [Symbolic form holds consumers to a semantic reference](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: distinguishes a declared absence of guarantees from a reference that does not settle a case
+- [A governing reference fixes conformance, not notation](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: distinguishes a declared absence of guarantees from a reference that does not settle a case
 - [English can approximate a model-defined prompt language](./english-can-approximate-a-model-defined-prompt-language.md) — contrasts: English used to predict model behavior has a fidelity question separate from what the instructions require
 - [Silent disambiguation is the semantic analogue of tool fallback](./silent-disambiguation-is-the-semantic-analogue-of-tool-fallback.md) — extends: successful execution can hide a composition choice that the instructions left unsettled

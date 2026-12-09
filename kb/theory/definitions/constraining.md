@@ -32,11 +32,11 @@ Common KB instances:
 
 ## Two regions: interpreted and codified
 
-The [representational form](./representational-form.md) of the committed choice determines what a constraint leaves open. Two questions need to be kept apart: what the artifact permits, and how reliably its consumer complies. A reading can be invalid and still be produced; that is [interpreter failure](../out-of-spec-output-is-a-failure-of-the-interpreter-not-the-spec.md), not a weaker constraint.
+What a constraint leaves open depends on the rule and its consumer, not on its notation. Two questions need to be kept apart: what the artifact permits, and how reliably its consumer complies. A reading can be invalid and still be produced; that is [interpreter failure](../out-of-spec-output-is-a-failure-of-the-interpreter-not-the-spec.md), not a weaker constraint.
 
 **Natural-language constraining** — definitions, title conventions, structured sections, worked examples, review criteria — can make readings invalid, not only rank them lower. Where the applicable contract requires JSON-only successful responses, a Markdown wrapper violates it even if every model run adds one. By contrast, “escalate serious incidents” can leave disagreement about whether a ten-minute outage qualifies. Recording that outages longer than five minutes require escalation settles that boundary; merely observing one handler's escalation habits does not. Several outcomes can remain permitted even after the boundary is settled, and compliance remains a separate question.
 
-**[Codification](./codification.md)** — schemas, validators, route tables and code — settles what is permitted within its scope by holding consumers to a reference. Fixed rules determine permitted behavior, including declared variation, external selection, and clarification steps. A consumer that departs from the reference fails to conform; behavior that conforms can still fail the original requirement. Codification is constraining that crosses from natural-language into symbolic form, not a separate mechanism.
+**[Codification](./codification.md)** — schemas, validators, route tables and code — settles what is permitted within its scope by rewriting a decision for mechanical execution. Fixed rules determine permitted behavior, including declared variation, external selection, and clarification steps. A consumer that departs from the reference fails to conform; behavior that conforms can still fail the original requirement. Codification is constraining that crosses from natural-language into symbolic form, not a separate mechanism.
 
 Many constraints never need to cross. A definition note narrows a term's meaning and stays natural language.
 

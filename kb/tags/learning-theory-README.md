@@ -34,7 +34,7 @@ These child tags route major parts of the area. A few fundamentals carry only th
 - [Constraining and extraction can trade generality for reliability, speed, or cost](../theory/constraining-and-extraction-both-trade-generality-for-reliability.md) — how the two transforming mechanisms relate
 - [Recognition, not linking, is the hard problem in knowledge systems](../theory/recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — where connecting knowledge actually costs, and how naming amortizes it
 - [Implementations do not establish shared semantics](../theory/implementations-do-not-establish-shared-semantics.md) — agreement on tests supports scoped conformance claims, not the inference from formalized consumers to symbolic inputs
-- [Symbolic form holds consumers to a semantic reference](../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md) — codification commits an interpretation by rewriting or adoption while keeping conformance and requirement adequacy separate
+- [A governing reference fixes conformance, not notation](../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md) — selecting a reference fixes the test for conformance, not adequacy to the requirement
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — conjectured structural condition for block-and-interface inspection and classification of opacity obstacles
 - [Locating an intervention point does not establish safe repair](../theory/locating-an-intervention-point-does-not-establish-safe-repair.md) — separates locating an interpretable feature or editable unit from verifying that a repair preserves required invariants
 

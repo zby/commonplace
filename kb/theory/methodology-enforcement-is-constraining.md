@@ -20,7 +20,7 @@ This makes enforcement strength a partial order, not an inherent instruction →
 | Optional validator or command | A caller decides whether it runs | A formal consumer assigns consequences to the encoded rule | The checked predicate is fixed, but coverage depends on invocation |
 | Required validator or command | A runtime requires it at the relevant boundary | A formal consumer assigns consequences to the encoded rule | Both activation and the encoded acceptance condition are fixed |
 
-The table classifies configured combinations, not artifact types in isolation. A mixed artifact must be split by operative part, [since representational form follows how each part is encoded and consumed](./definitions/representational-form.md). Skill routing metadata may be symbolic while its procedure remains natural-language. A hook is a scheduling attachment; its handler determines whether the response is interpreted or symbolic. A script supplies symbolic response semantics, but its caller determines activation.
+The table classifies configured combinations, not artifact types in isolation. A mixed artifact must be split by operative part, [since representational form follows how each part is written at the stated layer](./definitions/representational-form.md). Skill routing metadata may be symbolic while its procedure remains natural-language. A hook is a scheduling attachment; its handler determines whether the response is interpreted or symbolic. A script supplies symbolic response semantics, but its caller determines activation.
 
 ## Hardening can constrain either axis
 

@@ -7,7 +7,7 @@ tags: [learning-theory, self-improving-systems, continual-learning, artifact-ana
 
 # The bitter lesson selects production methods, not representational forms
 
-[Richard S. Sutton's 2019 essay “The Bitter Lesson”](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) contrasts leveraging human knowledge with leveraging computation through search and learning. That is a claim about **production method** — how a system's behavior-determining content gets made. The folk compression “structure loses to weights” silently substitutes a claim about **representational form** — [how retained content is encoded and consumed](./definitions/representational-form.md) in natural-language, symbolic, or distributed-parametric form. Crossing these two axes yields four idealized quadrants:
+[Richard S. Sutton's 2019 essay “The Bitter Lesson”](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) contrasts leveraging human knowledge with leveraging computation through search and learning. That is a claim about **production method** — how a system's behavior-determining content gets made. The folk compression “structure loses to weights” silently substitutes a claim about **representational form** — [how retained content is written at the stated layer](./definitions/representational-form.md) in natural-language, symbolic, or distributed-parametric form. Crossing these two axes yields four idealized quadrants:
 
 | | hand-crafted | learned (search + selection) |
 |---|---|---|

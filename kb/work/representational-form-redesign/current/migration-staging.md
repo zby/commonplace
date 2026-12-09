@@ -52,4 +52,4 @@ The two supporting claims are now in theory:
 
 ## Status
 
-Stage 1 is complete. Stage 2 remains open. Use the affected-note inventory in [consequences](../consequences.md) as leads, not as the adopted rule. Retain the workshop until the live downstream claims have been checked.
+Stages 1 and 2 are complete. The [artifact-analysis guide](../../../theory/axes-of-artifact-analysis.md) now records notation separately from the evidence for a prediction. The [prompt diagnosis](../../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) keeps both failure accounts without treating adoption as codification. The [inspection note](../../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) distinguishes a checked rule from an observed output. Retained records were not reclassified. No analysis field was added; workshop cleanup is separate.

@@ -32,11 +32,7 @@ computes a verdict. The first use depends on the model's interpretation; the
 second executes the checks. The workflow can enforce those checks by requiring
 a passing verdict before it proceeds.
 
-The code's bytes can be identical in both cases. What changes is the consumer:
-a model reads them as context, or a runtime executes them. This is the relevant
-[representational-form](./definitions/representational-form.md) distinction:
-content is classified by how it is encoded and consumed. A stored instruction
-likewise becomes prompt context when it is supplied to a model call.
+The same validator can be read by a model or executed by a runtime. Its [representational form](./definitions/representational-form.md) stays the same: supplying code as context changes its use, not its notation.
 
 ## A model can author the operation it delegates
 
@@ -74,7 +70,7 @@ Relevant Notes:
 
 - [Scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — mechanism: develops why bookkeeping is a high-leverage use of independent symbolic execution
 - [Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — grounds: selecting or generating an operation moves judgment upstream rather than removing it
-- [Representational form](./definitions/representational-form.md) — defined-in: distinguishes symbolic content from model-interpreted content by how it gets its consequences
+- [Representational form](./definitions/representational-form.md) — defined-in: distinguishes the notation of the code from the path that reads or executes it
 - [Exact implementation does not validate a requirement against its objective](./exact-implementation-does-not-validate-a-requirement.md) — grounds: limits what runtime-assigned execution establishes about the intended task
 - [Progressive constraining commits only after patterns stabilize](./progressive-constraining-commits-only-after-patterns-stabilize.md) — extends: addresses when recurrent interpreted behavior warrants a symbolic commitment
 - [Natural-language project state may specialize weight-resident search heuristics](./natural-language-project-state-specializes-search-heuristics.md) — grounds: develops how retained project information changes the prompt side of the operation

@@ -39,7 +39,7 @@ collection, but it repairs backlinks and preserves the artifact's body and Git
 history. This makes refinement cheap enough to actually happen — the same
 insight Cunningham had about wiki pages.
 
-Refining a document's natural-language argument is not by itself [codification](./definitions/codification.md). The argument remains interpreted even when its structure makes it easier to review. Fields or section requirements become symbolic only where a validator or other held-to reference fixes their consequences. Replacing repeated LLM checks with such a validator is a code-extraction case of codification; the broader definition also permits adopting a pinned model package as the reference, without making its behavior deterministic. The wiki principle concerns capture and refinement costs, not that form boundary.
+Refining a document's natural-language argument is not by itself [codification](./definitions/codification.md). The argument remains interpreted even when its structure makes it easier to review. A validator that rejects a missing field codifies a presence check, not the argument in that field. The wiki principle concerns capture and refinement costs, not that form boundary.
 
 ## Caveats
 

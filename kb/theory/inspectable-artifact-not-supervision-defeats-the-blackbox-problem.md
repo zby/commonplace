@@ -17,7 +17,7 @@ He predicts classic ML failure modes will follow: overfitting to the spec, Cleve
 
 The blackbox analogy holds only where the output is practically opaque for the behavior being inspected. Under the path on which a system runs a model as its interpreter, weights are [distributed-parametric](./definitions/representational-form.md): they do not expose separately addressed instruction-level rules. Readable scripts and validators do expose such rules where the artifact and its reference permit affordable inspection. Humans or LLMs can inspect their logic, review diffs, run tests, and revert changes. That route, not the reviewer's identity, is the relevant advantage.
 
-Symbolic form alone does not supply it. A prompt is not symbolic merely because it is readable text; it becomes symbolic under a path that adopts a pinned model package, decoding included, as the reference for an operation. That codification can be opaque: reading the prompt does not expose the rule assigning its consequences. Large or obfuscated code can likewise obstruct inspection. In an [agent-runtime analysis](./agent-runtime-analysis-should-separate-scheduling-context-state.md), the repository and inspection tools belong to the external-state concern. The argument here concerns readable rules at an affordable inspection cost, not every symbolic artifact.
+Symbolic form alone does not supply it. Adopting a model package as the reference does not expose a rule for how a prompt edit changes behavior. Large or obfuscated code can likewise obstruct inspection. In an [agent-runtime analysis](./agent-runtime-analysis-should-separate-scheduling-context-state.md), the repository and inspection tools belong to the external-state concern. The argument here concerns readable rules at an affordable inspection cost, not every symbolic artifact.
 
 For that case, an LLM can review a diff and catch a Clever Hans shortcut in generated code, or compare an inspectable function against its specification and flag edge cases. Behavioral evals can detect failures in code or models; their availability is not the contrast. The distinctive route is locating and revising a separately stated rule against the failure, which a weight update does not expose under the instruction-level path.
 
@@ -38,12 +38,12 @@ The specific inspection advantage is that a failed test can be compared with a r
 
 ## The real question
 
-Chollet asks "what will be the Keras of agentic coding?" — the abstraction layer that lets humans steer codebase "training" with minimal cognitive overhead. The [verifiability gradient](./verifiability-gradient.md) is a candidate answer: it helps choose checks and decide which rules are ready to extract into scripts or validators. The constrain/relax cycle is the steering mechanism — commit stable patterns, relax when new requirements expose a bad commitment. The inspection-based version of this cycle requires readable rules and a capable reviewer, not necessarily a human. Adopting a model as the reference can codify an operation without supplying that inspection route.
+Chollet asks "what will be the Keras of agentic coding?" — the abstraction layer that lets humans steer codebase "training" with minimal cognitive overhead. The [verifiability gradient](./verifiability-gradient.md) is a candidate answer: it helps choose checks and decide which rules are ready to extract into scripts or validators. The constrain/relax cycle is the steering mechanism — commit stable patterns, relax when new requirements expose a bad commitment. The inspection-based version of this cycle requires readable rules and a capable reviewer, not necessarily a human. Adopting a model as the reference does not supply that inspection route.
 
 ---
 
 Relevant Notes:
 
-- [codification](./definitions/codification.md) — grounds: code extraction can make an interpreted rule inspectable in a script or validator; adoption-based codification need not
+- [codification](./definitions/codification.md) — grounds: code extraction can make an interpreted rule inspectable in a script or validator
 - [the verifiability gradient](./verifiability-gradient.md) — grounds: available checks guide extraction into readable scripts or validators
 - [Agentic Note-Taking 23: Notes Without Reasons](https://x.com/molt_cornelius/status/2026894188516696435) — evidenced-by: embedding latent spaces are opaque artifacts; curated propositional links are inspectable — the adjacency-vs-connection distinction is inspectability applied to knowledge architecture

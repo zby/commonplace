@@ -15,9 +15,9 @@ What is this relationship? The project has two terms for related phenomena — c
 
 ### Derivation alone is not codification
 
-[Codification](./definitions/codification.md) moves a rule or operation from natural-language into symbolic form, where consumers are held to a reference that fixes what it permits. Rewriting instructions as code is one route. Adopting a pinned model package, decoding included, as the reference for an operation is another; the text and physical consumer need not change.
+[Codification](./definitions/codification.md) rewrites a decision as a rule a mechanism applies. A loader that rejects a missing field can enforce its presence without deciding whether the skill gives good advice.
 
-Working methodology into a skill does neither by itself. In the case considered here, both are Markdown interpreted as natural language, and no model package is adopted as their governing reference. What changes is the *rhetorical mode* — discursive, multi-perspective, argumentative reasoning becomes procedural, step-sequenced instruction. The skill remains natural-language under that path. Adopting a model could separately codify its use without changing the derivation relationship.
+Working methodology into a skill does not codify it. What changes is the *rhetorical mode* — discursive, multi-perspective, argumentative reasoning becomes procedural, step-sequenced instruction.
 
 ### Derivation is distinct from constraining
 
@@ -31,7 +31,7 @@ The relationship is the one described in [theory and methodology form a two-laye
 
 Key properties:
 
-- **Same substance, different concentration.** Both remain natural language under the consumption path considered here — reorganization for use, not adoption of a semantic reference.
+- **Same notation, different use.** Both texts use natural language; one gives the argument and the other directs the work.
 - **The source stays live.** Codification can replace natural-language interpretation for an operation without making its source reasoning obsolete. Here the methodology remains the fallback layer — you return to it when the skill doesn't cover your case. A domain where [claim titles cannot serve as premises](./title-as-claim-enables-traversal-as-reasoning.md) requires going back to the methodology to reason about what to change.
 - **The process requires judgment.** Producing a skill isn't mechanical compilation. A different person reading the same methodology would produce a meaningfully different skill. What to extract, what to leave behind, what sequence to impose on ideas that aren't inherently sequential — these are the region and selection choices of the two-layer structure's coverage bet, and they encode a hypothesis about which cases the skill will actually face.
 - **The steps do not determine their rationale.** Someone reading only the `/connect` steps can follow them, but the steps alone need not explain why a particular check matters.
@@ -46,11 +46,11 @@ The three relationships answer different questions and can coexist:
 
 | Relationship | Operation | What changes | Representational-form transition |
 |------|-----------|-------------|-------------------|
-| Codification | rewrite into symbolic form or adopt a governing reference | What fixes permitted behavior | Yes — natural-language → symbolic under the path |
+| Codification | Rewrite a decision for mechanical execution | Which rule the consumer enforces | Yes for a prose decision rewritten as code |
 | Constraining | commit choices that exclude or rank readings or behaviors | Interpretation space | Not required |
 | Skill derivation | discursive → procedural | Rhetorical mode, information density, operational detail | Not required; natural-language is preserved here |
 
-Conflating them produces confused designs. Derivation alone supplies neither a governing semantic reference nor mechanically checkable consequences. Even a codified skill under an adopted model can be opaque, so codification alone would not make it affordable to inspect. If you think only about constraining methodology, you'll focus on excluded behavior rather than on extracting the right procedures. If you recognize the two-layer relationship, you'll focus on the right questions: what to extract, what to leave in the source, and how to maintain the derivation so a methodology revision reaches the skills worked out from it.
+Conflating them produces confused designs. Derivation alone supplies neither a governing semantic reference nor mechanically checkable consequences. If you think only about constraining methodology, you'll focus on excluded behavior rather than on extracting the right procedures. If you recognize the two-layer relationship, you'll focus on the right questions: what to extract, what to leave in the source, and how to maintain the derivation so a methodology revision reaches the skills worked out from it.
 
 ### The skill tier is a context-budget artifact
 
@@ -73,7 +73,7 @@ Relevant Notes:
 
 - [theory and methodology form a two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) — grounds: the general structure this note instantiates one level down — generator layer, fast path, fallback, and the maintenance regimes for worked-out content
 - [methodology enforcement is constraining](./methodology-enforcement-is-constraining.md) — contrasts: that note covers enforcement reliability (how reliably is methodology followed); this note covers derivation (how skill content relates to methodology content)
-- [codification](./definitions/codification.md) — contrasts: codification changes form under a consumption path, by rewriting or adoption; skill derivation alone does neither
+- [codification](./definitions/codification.md) — contrasts: skill derivation alone does not turn instructions into mechanically applied rules
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — enables: the loading hierarchy is the architectural consequence of the skill tier being worked out from the methodology tier
 
 Operationalized into:

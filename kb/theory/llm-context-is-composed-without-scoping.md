@@ -45,7 +45,7 @@ Flat logs have a real upside: implicit communication. When a user says "use a mo
 
 ## The architectural response
 
-Scope is a usual feature of practical traditional programming languages, but it does not follow from [symbolic form](./definitions/representational-form.md) alone. A prompt can be symbolic under a path that adopts a model package as its reference without thereby acquiring scope. The same question arises for any content an invocation interprets, regardless of how its substrate, form, lineage, and authority are recorded in [the artifact analysis](./axes-of-artifact-analysis.md).
+Scope is a usual feature of practical traditional programming languages, but it does not follow from [symbolic form](./definitions/representational-form.md) alone. Adopting a package as the reference for a prompt does not introduce lexical scope. The same question arises for any content an invocation interprets, regardless of how its substrate, form, lineage, and authority are recorded in [the artifact analysis](./axes-of-artifact-analysis.md).
 
 An invocation can receive the accumulated parent context or a separately assembled set of inputs. Both are frames under this definition. Selecting inputs can reduce irrelevant material, at the cost of deciding what the new invocation needs and how results return. For instance, [a release review and a copy edit can need different references for the same checklist](./whether-to-supply-a-reference-up-front-depends-on-the-task.md).
 

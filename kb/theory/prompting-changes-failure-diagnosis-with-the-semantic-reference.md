@@ -16,7 +16,7 @@ This distinction matters when writing and maintaining KB instructions. An unwant
 
 Consider a language whose expressions use English surface forms and whose semantics is supplied by a specified LLM package. Fix the model, inference and decoding rules, runtime assumptions, and how context and other inputs enter execution. A [formal account of the implemented computation](./implementations-do-not-establish-shared-semantics.md) can then describe its behavior. Sampling, if present, is part of that account; precise semantics does not require one identical output on every run.
 
-Under this stipulated reference, writing a prompt is programming in the language the package defines. A system that adopts the package as the governing reference for an operation makes its prompts [symbolic under that consumption path](./definitions/representational-form.md): localized content whose consequences are fixed by the reference. Describing this possible language does not establish that every prompting system has adopted it. Nor does adoption make the package authoritative over English generally.
+Under this stipulated reference, writing a prompt is programming in the language the package defines. The package fixes what counts as conforming execution for this operation. The [notation](./definitions/representational-form.md) of an English prompt is unchanged. Describing this possible language does not establish that every prompting system has adopted it. Nor does adoption make the package authoritative over English generally.
 
 The package's semantics may be precise while too complex to inspect for a particular question. [Opacity](./symbolic-specification-does-not-guarantee-affordable-inspection.md) means that establishing the behavior or the effect of a change exceeds an acceptable inspection cost. A short prompt can have that problem even when every word is familiar. Conversely, some properties of a prompt can be easy to understand, and conventional code can be opaque for a difficult system-wide question.
 
@@ -80,7 +80,7 @@ The next action should follow the question that remains unresolved:
 - **Check conformance against the named reference.** A test against the package's behavior and a review against the English instruction answer different questions. [Interpreter failure](./out-of-spec-output-is-a-failure-of-the-interpreter-not-the-spec.md) is a diagnosis against a sufficiently settled instruction, not a synonym for every unwanted output.
 - **Expose or enforce the needed operation.** A readable procedure or a validator can make a particular rule easier to inspect or enforce. The gain depends on the implemented rule and its activation, and does not establish that it captures the requirement adequately. [LLM–code boundaries](./llm-code-boundaries-are-natural-checkpoints.md) provide explicit values at which to check arguments and results.
 
-[Constraining](./definitions/constraining.md) commits choices that narrow or rank permitted readings or behaviors. [Codification](./definitions/codification.md) moves a rule into symbolic form, either by rewriting it in a governed language or by adopting a consumer as its reference. Adoption can codify an operation without exposing a readable rule or reducing inference cost.
+[Constraining](./definitions/constraining.md) commits choices that narrow or rank permitted readings or behaviors. [Codification](./definitions/codification.md) rewrites an interpreted decision for mechanical execution. Choosing a package as the standard does not rewrite the decision.
 
 Extracting a repeated operation into code is a different intervention with potentially different inspection and execution costs. The [code-extraction trade-off](./codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) should be assessed against the required scope and available checks.
 
@@ -98,7 +98,7 @@ The examples are conceptual cases. The reliability of an English-based abstracti
 
 Relevant Notes:
 
-- [Symbolic form holds consumers to a semantic reference](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes the governing semantics separately from adequacy and inspection cost
+- [A governing reference fixes conformance, not notation](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes the governing semantics separately from adequacy and inspection cost
 - [English can approximate a model-defined prompt language](./english-can-approximate-a-model-defined-prompt-language.md) — mechanism: a coarse behavioral account supports local reasoning where its predictions hold
 - [Clear instructions can compose into an unsettled contract](./clear-instructions-can-compose-into-an-unsettled-contract.md) — grounds: the English account must assess the whole applicable instruction set
 - [Traditional software can bracket executor conformance; LLM systems cannot assume it](./traditional-software-can-bracket-executor-conformance-llm-systems.md) — extends: develops the conformance question under ordinary instruction interpretation

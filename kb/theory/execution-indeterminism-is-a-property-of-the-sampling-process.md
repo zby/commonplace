@@ -25,7 +25,7 @@ These mechanisms call for different controls. Sampling settings control token se
 
 Grant fully deterministic inference. Under an ordinary natural-language consumption path, the model can still select one of several reasonable interpretations, or consistently violate an explicit instruction. A stable answer is not evidence that the prompt uniquely requires it or that it is correct. [Semantic underspecification and interpreter failure remain separate questions](./prompting-changes-failure-diagnosis-with-the-semantic-reference.md).
 
-Nor must a language reference require only one output. Under the [representational-form definition](./definitions/representational-form.md), a governing reference can specify permitted variation. A system can adopt a frozen model package as that reference for an operation, with decoding included or its distribution specified. Whether the resulting operation satisfies the requirement remains separate from whether execution conforms to its reference.
+Nor must a language reference require only one output. A [governing reference](./definitions/governing-reference.md) can specify permitted variation. A system can adopt a frozen model package as that reference for an operation, with decoding included or its distribution specified. Whether the resulting operation satisfies the requirement remains separate from whether execution conforms to its reference.
 
 Indeterminism distracts from these questions when it is treated as the defining difference between LLMs and other computation. Removing it simplifies replay and comparison; it does not establish intended meaning, instruction compliance, or task adequacy. Conversely, permitted variation does not by itself prevent defined semantics.
 

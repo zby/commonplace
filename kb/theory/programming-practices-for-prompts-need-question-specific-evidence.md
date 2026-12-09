@@ -53,7 +53,7 @@ Replacing a repeated prompt operation with a readable function can expose its ru
 
 [Progressive constraining](./progressive-constraining-commits-only-after-patterns-stabilize.md) uses recurring behavior to identify candidates for extraction. Recurrence alone establishes neither adequacy nor equivalence. Compare the candidate with the required behavior and assess its inspection and execution costs. The gain depends on the extracted rule and its scope, not on code being inherently correct.
 
-[Constraining](./definitions/constraining.md) commits choices that narrow or rank permitted readings or behaviors. [Codification](./definitions/codification.md) moves an operation into symbolic form through a governed language or adoption of a consumer as its reference. Adopting a model package can codify an operation without exposing a readable rule. Code extraction is therefore one intervention, not the definition of every codification.
+[Constraining](./definitions/constraining.md) commits choices that narrow or rank permitted readings or behaviors. [Codification](./definitions/codification.md) rewrites a decision as a mechanically applied rule. Adopting an existing model package as the standard for conformance does not extract such a rule.
 
 Instructions, skills, hooks and scripts do not form an automatic progression in enforcement. [Activation and response must be assessed separately](./methodology-enforcement-is-constraining.md).
 

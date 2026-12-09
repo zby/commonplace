@@ -17,7 +17,7 @@ Natural-language content has no equivalent operation with assigned consequences.
 
 Instead of maintaining independent prose copies, an assembler can keep one canonical symbolic value and render an exact value or fixed derived label at each use site. The local view removes the need to recover a distant declaration while preserving a single maintenance authority.
 
-What can be materialized safely depends on [representational form, or how retained content is encoded and consumed](./definitions/representational-form.md). Literal values and mechanically derived labels can be regenerated or checked against their source. A contextual natural-language consequence generally cannot be certified by deterministic equality. It needs explicit lineage and judgment-based review, or it should be omitted when its maintenance risk exceeds the expected benefit.
+To decide what can be materialized safely, ask which relation to its source a checker can verify. Literal values and mechanically derived labels can be regenerated or checked against their source. A contextual natural-language consequence generally cannot be certified by deterministic equality. It needs explicit lineage and judgment-based review, or it should be omitted when its maintenance risk exceeds the expected benefit.
 
 ## Costs
 

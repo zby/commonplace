@@ -11,7 +11,7 @@ The operator's 2026-11-03–04 commission is to explain prompting through a mode
 
 ## Must keep
 
-- The adopted reference-model case must work even with deterministic execution. Ordinary English remains useful for local meaning without becoming the exact semantics of that package.
+- The adopted reference-model case must work even with deterministic execution. Ordinary English remains useful for local meaning without becoming the exact semantics of that package. Adoption changes the criterion for correct execution, not the notation of the prompt.
 - English serves both requirement and prediction roles. Name who adjudicates the requirement while allowing the reading to remain contested; a human judge is not automatically a mechanically specified semantic reference.
 - Hold the prediction question and evidence fixed when comparing inspection burdens across the two accounts. Keep requirement adequacy separate from execution conformance.
 

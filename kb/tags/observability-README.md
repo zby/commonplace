@@ -22,7 +22,7 @@ Making otherwise hidden execution paths, system state, failures, and quality dri
 
 ## Inspectable Artifact
 
-- [Inspectable artifact, not supervision, defeats the blackbox problem](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) — representational form determines whether failures and drift can be inspected, diffed, tested, and verified at all
+- [Inspectable artifact, not supervision, defeats the blackbox problem](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) — readable rules help a reviewer trace a failure; the notation alone does not establish its cause
 
 ## Related Tags
 

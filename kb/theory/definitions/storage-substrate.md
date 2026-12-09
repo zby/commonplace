@@ -25,5 +25,5 @@ Do not use storage substrate as a replacement for artifact type, form, or author
 
 Relevant Notes:
 
-- [representational form](./representational-form.md) — contrasts: how the operative part is encoded and consumed
+- [representational form](./representational-form.md) — contrasts: how the operative part is written at the stated layer
 - [lineage](./lineage.md) — contrasts: source dependencies and refresh or invalidation obligations

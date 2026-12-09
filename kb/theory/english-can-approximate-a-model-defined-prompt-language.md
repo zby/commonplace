@@ -35,7 +35,7 @@ An empirical test would fix the package and input set, vary the three clauses se
 
 In the proposed transfer of [Grünwald's two-part description length](../sources/grunwald-mdl-tutorial.ingest.md), the coarse English account is the hypothesis H, and recorded behavior on a specified input set supplies the data D. The residual L(D|H) is the information needed to describe that behavior given the account, including outcomes and interactions it leaves unexplained. Grünwald defines it as, verbatim, "the length, in bits, of the description of the data when encoded with the help of the hypothesis." This mapping is the note's proposal; the source does not analyze prompt semantics.
 
-The clause-variation test probes that residual by comparing predicted and observed output properties. A prediction mismatch is evidence about the abstraction's fidelity; it is not yet a description length. Computing a two-part score also requires a fixed encoding of the account and observations, including the treatment of permitted variation. A more elaborate account may reduce the residual while increasing its own description cost. Neither score alone measures the effort of discovering or checking the account.
+The clause-variation test probes that residual by comparing predicted and observed output properties. A prediction mismatch is evidence about the abstraction's fidelity; it is not yet a description length. Computing a two-part score also requires a fixed encoding of the account and observations, including the treatment of permitted variation. A more elaborate account may reduce the residual while increasing its own description cost. Neither score alone measures the effort of discovering or checking the account. For a [decomposition class](./definitions/decomposition-class.md), a measured bound on departures can warrant an idealized answer at the stated tolerance. If an affordable exact check remains open, report the bound and the outstanding check rather than a final class.
 
 ## Scope
 
@@ -45,6 +45,6 @@ English is a candidate approximation for the named package and questions, not a 
 
 Relevant Notes:
 
-- [Symbolic form holds consumers to a semantic reference](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes model-defined semantics without establishing their adequacy to English requirements
+- [A governing reference fixes conformance, not notation](./symbolic-form-holds-consumers-to-a-semantic-reference.md) — grounds: adoption fixes model-defined semantics without establishing their adequacy to English requirements
 - [Clear instructions can compose into an unsettled contract](./clear-instructions-can-compose-into-an-unsettled-contract.md) — contrasts: English as a governing requirement can itself leave instruction interactions unsettled
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — mechanism: proposes when block-and-interface structure could support local reasoning through an abstraction

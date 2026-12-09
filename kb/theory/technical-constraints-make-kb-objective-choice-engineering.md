@@ -75,7 +75,7 @@ Relevant Notes:
 - [context efficiency is the central design concern in agent systems](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: bounded context, the first pruning constraint
 - [codification](./definitions/codification.md) — defined-in: the move-logic-into-code option whose payoff splits by the consuming path's authority family
 - [system-definition artifact](./definitions/system-definition-artifact.md) — grounds: authority is set by the consumption path, so codification hardens a channel rather than conferring a role
-- [representational form](./definitions/representational-form.md) — grounds: codification is a form change; form sets how well authority is exercised, not whether it is held
+- [representational form](./definitions/representational-form.md) — grounds: codification is a form change; enforcement depends on which consumer applies the rule
 - [codify-versus-LLM decision heuristics](./codify-versus-llm-decision-heuristics.md) — mechanism: the codify-or-leave-to-LLM tradeoff is a concrete lever inside the pruned space
 - [the boundary of automation is the boundary of verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) — grounds: the verification boundary that bounds how much of an objective's pursuit can be automated
 - [a proximate target is checked for achievement, not for warrant](./a-proximate-target-is-checked-for-achievement-not-for-warrant.md) — grounds: why cheap verifiability bounds automation without selecting the objective, and what goes wrong when it is read as selecting one

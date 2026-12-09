@@ -28,7 +28,7 @@ This is a child of [computational-model](./computational-model-README.md); membe
 
 These are not members. They supply the general mechanisms the members apply to prompts.
 
-- [Symbolic form holds consumers to a semantic reference](../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md) — what adopting a reference fixes, and why adopting a pinned model does not formalize English
+- [A governing reference fixes conformance, not notation](../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md) — what adopting a reference fixes, and why adopting a pinned model does not formalize English
 - [Implementations do not establish shared semantics](../theory/implementations-do-not-establish-shared-semantics.md) — a formal model of one consumer does not settle a language's meaning
 - [Symbolic specification does not guarantee affordable inspection](../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) — why a precise semantics can still be unusable for a given question through scale, missing intermediate parts, or obfuscation
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — the proposed block-and-interface condition under which reasoning clause by clause stays accurate

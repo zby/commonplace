@@ -32,7 +32,7 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 - [ADR 146](../../reference/adr/146-separate-representational-form-from-decomposition-class.md) supersedes ADR 124.
 - Definitions: [representational form](../../theory/definitions/representational-form.md), [governing reference](../../theory/definitions/governing-reference.md), [recursive decomposition](../../theory/definitions/recursive-decomposition.md), and [decomposition class](../../theory/definitions/decomposition-class.md).
 - Supporting claims: [sound abstraction versus idealization](../../theory/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) and [what a probe establishes about weights](../../theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md).
-- [Migration staging](./current/migration-staging.md) tracks the outstanding changes to downstream claims.
+- [Migration staging](./current/migration-staging.md) records the completed downstream migration and the deferred analysis-field decision.
 
 ### Workshop root: how the design was reached
 

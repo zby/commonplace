@@ -52,14 +52,14 @@ A part of a retained theory that makes the move into symbolic form has consequen
 - Treating agreement among consumers, or repeatability from one consumer, as sufficient for codification. Agreement does not rewrite an interpreted decision as a mechanical rule.
 - Calling adoption of a pinned model codification when the instructions and the operation that executes them are unchanged.
 - Treating a wrong output of an adopted package as a defect in the reference. The package specifies the output; whether it satisfies the requirement is the adequacy question, which codification leaves separate.
-- Treating only executable code as codification. Schemas, grammars, tables, and other symbolic artifacts also codify when their users hold consumers to a reference.
+- Treating only executable code as codification. Schemas, grammars, tables, and other symbolic artifacts also codify when a mechanism applies the rewritten decision.
 - Treating a codified check as a codified requirement. A validator excludes readings only within the predicate it checks; when that predicate is a [proxy](../exact-implementation-does-not-validate-a-requirement.md), the requirement itself remains interpreted.
 
 ---
 
 Relevant Notes:
 
-- [constraining](./constraining.md) — defined-in: codification is the symbolic region of constraining, where a held-to reference settles what the artifact permits
+- [constraining](./constraining.md) — defined-in: codification is the symbolic region of constraining, where a mechanism applies the rewritten decision
 - [representational form](./representational-form.md) — defined-in: the notation used to express the rule
 - [addressable theory](./addressable-theory.md) — defined-in: parts of a theory available for inspection and separate revision
 - [skills derive from methodology](../skills-derive-from-methodology.md) — contrasts: derivation that stays natural language, where codification changes representational form

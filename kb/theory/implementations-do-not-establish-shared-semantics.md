@@ -7,7 +7,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Implementations do not establish shared semantics
 
-An implementation together with a sufficiently specified machine model supplies a formal account of its execution. It does not establish that another implementation has the same semantics, or that either conforms to an independently intended language. Formalizability therefore cannot by itself distinguish symbolic from natural-language [representational form](./definitions/representational-form.md), the classification of how content is encoded and consumed.
+An implementation together with a sufficiently specified machine model supplies a formal account of its execution. It does not establish that another implementation has the same semantics, or that either conforms to an independently intended language. Formalizability therefore cannot by itself distinguish symbolic from natural-language [representational form](./definitions/representational-form.md), the classification of how content is written at the stated layer.
 
 The constructions below are arguments and illustrative cases, not reported experiments or claims about universal agreement among programming-language practitioners.
 
@@ -74,7 +74,7 @@ The distinction that remains is what the rules describe: the consumer's computat
 
 Implementation source alone is insufficient when its behavior depends on machine or environmental details left unspecified. A formal machine model is not a proof that physical hardware always conforms to it. The construction concerns execution under the supplied model; fidelity to a physical deployment is a further claim.
 
-This note removes formalizability as a classifier. The membership criterion for symbolic form and the move called [codification](./definitions/codification.md) require the further distinction between describing a consumer and holding consumers to a reference.
+Describing a consumer differs from holding consumers to a standard. Neither act rewrites an instruction as a mechanically applied rule; that rewrite is [codification](./definitions/codification.md).
 
 ---
 
