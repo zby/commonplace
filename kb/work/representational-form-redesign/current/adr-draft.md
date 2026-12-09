@@ -1,6 +1,6 @@
 # 146 — Define representational form as syntax and derive the decomposition class
 
-**Workshop draft; not in force.** [ADR 124](../../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it, because it changes the test for form membership. The number is provisional. The draft states Option E from [considered solutions](../considered-solutions.md) as the operator selected and refined it on 2026-12-09. Three choices in it are proposals the operator has not yet decided; they are listed under [Open choices](#open-choices).
+**Workshop draft; not in force.** [ADR 124](../../../reference/adr/124-retire-unique-operational-semantics-as-the-form-criterion.md) remains accepted. This draft would supersede it, because it changes the test for form membership. The number is provisional. The draft states Option E from [considered solutions](../considered-solutions.md) as the operator selected and refined it on 2026-12-09. Two choices in it are proposals the operator has not yet decided; they are listed under [Open choices](#open-choices).
 
 **Status:** draft
 **Date:** 2026-12-09
@@ -39,9 +39,9 @@ Meaning therefore has no home in form. Language users supply the conventional me
 
 1. **Exact** if any affordable decomposition settles the question with rules shown to hold throughout the input domain.
 2. Otherwise **idealized** if any affordable decomposition answers with exceptions that are bounded within the question's tolerance.
-3. Otherwise **none**.
+3. Otherwise **opaque**.
 
-The evidence for the particular question decides between exact and idealized. The kind of consumer is the usual cause and not the test. A decomposition that is silent on the question does not count. A claimed source, a decompiler's output and an interpretability dictionary are candidates until they are checked or their discrepancies are bounded. *None established* and *not assessed* report the state of a review and are not further classes.
+The evidence for the particular question decides between exact and idealized. The kind of consumer is the usual cause and not the test. A decomposition that is silent on the question does not count. A claimed source, a decompiler's output and an interpretability dictionary are candidates until they are checked or their discrepancies are bounded. *Opaque* is relative to the case: nothing this inspector holds or can obtain within the budget settles the question. *Not assessed* and *unverified candidate* report the state of a review and are not further classes.
 
 The class answers *can I edit it in a meaningful way?*. What an edit will do is a question like any other: it is answered from a decomposition, exactly, with bounded exceptions, or not at all. The same holds for every prediction about inspection, review evidence and analysis. They are drawn from the class, not from the form. The definitions of [representational form](./representational-form.md), [governing reference](./governing-reference.md) and [decomposition class](./decomposition-class.md) carry the full statements.
 
@@ -53,11 +53,13 @@ The class answers *can I edit it in a meaningful way?*. What an edit will do is 
 
 **Define form by the decomposition its notation supplies (Option D).** This kept form as the carrier of inspection predictions and treated opacity as a separate question. It lost on the stripped binary and on code read by a model: the supplied decomposition depends on the consumer and the question, so the label was no longer a fact about the artifact.
 
-**Retire representational form and keep only the class.** This is the cleanest vocabulary. It lost because about 1,100 files use the term, most only to say how a part is written, and because the class does not say what an author edits. A 5M-line codebase and a checkpoint can share the none class for a global question, and an author edits functions in one and numbers in the other.
+**Retire representational form and keep only the class.** This is the cleanest vocabulary. It lost because about 1,100 files use the term, most only to say how a part is written, and because the class does not say what an author edits. A 5M-line codebase and a checkpoint can share the opaque class for a global question, and an author edits functions in one and numbers in the other.
 
 **Let form include the notation's conventional semantics.** This reading held for part of the workshop. It lost because adopting a model changes the semantics that governs a text, so a form that includes semantics can again change with the consumer. With syntax only, the exact semantics of weights under a runtime also stops bearing on their form.
 
 **Let form include the governing semantics, so a prompt under a fixed model is formal-symbolic.** This is ADR 124's result reached by another route. It lost because the label would then mean "reference-governed" and duplicate the governing reference, and `distributed-parametric` would need a carve-out or have no members.
+
+**Name the third class none.** *Opaque* won. It is an adjective like *exact* and *idealized*, it does not read as an unset field in a record, and existing notes already use it in this sense. It names a class for a stated case, not a separate question about an artifact.
 
 **Name the classes strict and fuzzy, or reader and mechanism.** Exact and idealized won. *Idealized* names the warrant such a decomposition needs, and reader versus mechanism wrongly made the consumer the test.
 
@@ -65,11 +67,10 @@ The deciding force was the split between what is edited and whether the edit is 
 
 ### Open choices
 
-These three are proposed here and are the operator's to decide before adoption:
+These two are proposed here and are the operator's to decide before adoption:
 
-- **The third class is named *none*, with *opaque for this question* as its prose gloss.** Existing notes that say *opaque* stay readable.
 - **Analysis records do not add a class field yet.** The method has no default question and budget. Without them two analysts can correctly give different classes to one artifact and appear to disagree.
-- **`AGENTS.md` registers *decomposition class* and *governing reference*.** *Recursive decomposition*, *atom* and *opaque* are defined inside the definitions and get no vocabulary entry.
+- **`AGENTS.md` registers *decomposition class* and *governing reference*.** *Recursive decomposition*, *atom* and the three class names are defined inside the definitions and get no vocabulary entry.
 
 ## Consequences
 

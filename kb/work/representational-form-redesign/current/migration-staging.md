@@ -1,6 +1,6 @@
 # Staging the move to decomposition class
 
-The operator selected Option E on 2026-12-09 ([considered solutions](../considered-solutions.md)). Predictions about an artifact are drawn from its [decomposition class](./decomposition-class.md): exact, idealized or none, for an artifact under a consumer, a question and a budget.
+The operator selected Option E on 2026-12-09 ([considered solutions](../considered-solutions.md)). Predictions about an artifact are drawn from its [decomposition class](./decomposition-class.md): exact, idealized or opaque, for an artifact under a consumer, a question and a budget.
 
 *Representational form* is kept. It is defined by notation alone, and the class is derived from the form, the artifact's structure, the consumer, the question, the budget and what the inspector holds. An earlier version of this plan retired the term. The operator reversed that the same day.
 
@@ -26,7 +26,8 @@ The term is kept and still names the notation, so most files that use a form lab
 - Rewrite `representational-form.md` as a short definition: the notation an operative part is written in, with the three forms. State that the three are the common cases and not an exhaustive classification. Move the governing reference to its own home, because it is currently defined inside that file.
 - Adopt the definition of decomposition class, with an ADR that supersedes or amends ADR 124.
 - Add *decomposition class* to the `AGENTS.md` vocabulary table. Decide whether *governing reference* is registered there too; that decision is open.
-- The decomposition class definition links to the two claim-note candidates listed under Supporting notes. Promote them in this stage, or give the definition links that resolve until stage 2.
+- Promote the two claim-note candidates listed under Supporting notes to `kb/theory/` in this stage. The decomposition class definition links to both, so promoting them together avoids editing the definition twice.
+- Move the definitions and the claim notes with `commonplace-relocate-note`, not a raw move, so their relative links are rewritten for the new depth. Commit each relocation alone.
 - Check the direct dependencies and their links in the same change. The adopted [addressable theory](../../../theory/definitions/addressable-theory.md) definition calls a prompt under an adopted package symbolic, which the candidate does not.
 
 ## Stage 2: move the predictions
@@ -43,7 +44,7 @@ The analysis method could record a decomposition class beside the representation
 
 ## Supporting notes
 
-Four files in this directory carry argument that the definitions state only briefly. They move with stage 2:
+Four files in this directory carry argument that the definitions state only briefly. The two claim notes move in stage 1 and the two staging files in stage 2:
 
 - [Coarsening goes silent where idealization concedes exceptions](./coarsening-goes-silent-where-idealization-concedes-exceptions.md) and [probe decodability does not establish a causal part in weights](./probe-decodability-does-not-establish-a-causal-part-in-weights.md) are claim-note candidates for `kb/theory/`.
 - [Opacity and budget material](./opacity-and-budget-material.md) and [English prompt idealization material](./english-prompt-idealization-material.md) are staging files to fold into existing theory notes.

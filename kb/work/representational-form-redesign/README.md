@@ -18,11 +18,11 @@ The operator selected Option E on 2026-12-09 and refined it in conversation the 
 
 - **Representational form** is the notation an operative part is written in, meaning its syntax only. No semantics is part of the form. It depends on nothing but the artifact. The three forms are the common cases and are not an exhaustive classification.
 - **Governing reference** is what a consumer is held to: nothing, a specification, or an adopted implementation. It settles conformance and failure diagnosis and does not change the form.
-- **Decomposition class** carries the predictions about inspection. For an artifact under a consumer, a question and a budget, it is exact, idealized or none. It is derived from the form, the artifact's structure, the consumer, the question, the budget, and what else the inspector holds.
+- **Decomposition class** carries the predictions about inspection. For an artifact under a consumer, a question and a budget, it is exact, idealized or opaque. It is derived from the form, the artifact's structure, the consumer, the question, the budget, and what else the inspector holds.
 
-Opacity is no longer a separate question. *Opaque* for a question and budget names the none class.
+Opacity is no longer a separate question. *Opaque* for a question and budget names the opaque class.
 
-The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and stays idealized, because adoption changes only the governing reference. A Python validator is exact, a prompt is idealized and a checkpoint is none, so the difference between a programming language and a fixed LLM is stated by the class.
+The three defects above are answered as follows. Weights under a tensor runtime stay `distributed-parametric`, because the runtime is a governing reference and not a notation. A prompt under an adopted model package stays `natural-language` and stays idealized, because adoption changes only the governing reference. A Python validator is exact, a prompt is idealized and a checkpoint is opaque, so the difference between a programming language and a fixed LLM is stated by the class.
 
 ## Workshop files
 
@@ -57,16 +57,15 @@ The three defects above are answered as follows. Weights under a tensor runtime 
 The earlier locked decisions for Option D no longer hold where they conflict with the selected design:
 
 - Form is not defined by the decomposition a notation supplies, and recursive decomposition is not defined inside the form definition. Both moved to decomposition class.
-- Opacity is not a separately defined term.
+- Opacity is not a separately defined term. *Opaque* is the name of the third decomposition class.
 - English instructions followed by a real clerk are idealized, not exact. Changing only the executor never changes the form: the instructions stay `natural-language`, and rewriting them for a mechanism produces a new artifact.
 - The four-field record in [axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) keeps representational form as the notation. Whether it adds the class is open.
 
 ## Open
 
-- Whether the third class is named *none* or keeps the word *opaque*.
 - Whether analysis records add a decomposition class beside the form, and with what default question.
 - The `AGENTS.md` vocabulary entries for decomposition class and governing reference.
-- The three proposals in the [ADR draft](./current/adr-draft.md#open-choices), which restate the points above.
+- The two proposals in the [ADR draft](./current/adr-draft.md#open-choices), which restate the points above.
 - Trimming the class definition's repeated tables, deferred to adoption.
 
 ## What closes the workshop

@@ -1,6 +1,6 @@
 # Supporting material: budget, gaps, routes to probing and boundary cases
 
-This file develops what [decomposition class](./decomposition-class.md) states briefly: the budget's costs, the layout-search cost, the two gaps, the routes to probing, and the boundary cases. It was extracted from an earlier draft of the form definition and updated for decomposition class. Existing notes call the none class *opaque*. In stage 2 of the [migration staging](./migration-staging.md), fold Sections 1–3 into [symbolic-specification-does-not-guarantee-affordable-inspection.md](../../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) (retitled around reference-governed execution) and Section 4's extended case matrix into [symbolic-form-holds-consumers-to-a-semantic-reference.md](../../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md).
+This file develops what [decomposition class](./decomposition-class.md) states briefly: the budget's costs, the layout-search cost, the two gaps, the routes to probing, and the boundary cases. It was extracted from an earlier draft of the form definition and updated for decomposition class. In stage 2 of the [migration staging](./migration-staging.md), fold Sections 1–3 into [symbolic-specification-does-not-guarantee-affordable-inspection.md](../../../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) (retitled around reference-governed execution) and Section 4's extended case matrix into [symbolic-form-holds-consumers-to-a-semantic-reference.md](../../../theory/symbolic-form-holds-consumers-to-a-semantic-reference.md).
 
 ---
 
@@ -22,9 +22,9 @@ Some costs are prepaid. A reader who knows a notation's syntax gets its unit bou
 
 One cost is not prepaid by a notation: finding the parts a question touches. Take a configuration file with 2,000 settings and the question *"does anything override `timeout`?"*. If overrides may appear anywhere, the reader scans the whole file to answer no. If every override sits under its setting, one look answers it. The notation and the content are the same, and only the layout differs ([Larkin and Simon 1987](../../../sources/larkin-simon-why-a-diagram.ingest.md) model the same search difference for a sequential list and a location-indexed diagram).
 
-### Causes of the none class as binding costs
+### Causes of the opaque class as binding costs
 
-Common causes of the none class are binding costs, not kinds of artifact:
+Common causes of the opaque class are binding costs, not kinds of artifact:
 
 - **Scale** makes holding and composing exceed the budget.
 - **Missing intermediate parts** make obtaining bind, because intermediate rules must be recovered or constructed.
@@ -50,7 +50,7 @@ Every reference-governed system has exact elementary rules (gates, instructions,
 
 Units that a reader can identify and give a meaning to therefore do not by themselves yield an exact decomposition. Two gaps separate such units from an exact answer:
 
-- **Reference gap:** the reference assigning unit meanings is not the reference governing behavior. Under an adopted model package, a three-line prompt has clear English clause meanings while the package's weights govern execution: outside any decoder-enforced structural constraint, exact rules exceed the budget across an input class, and English supplies an affordable idealized decomposition. The class is idealized for a tolerant question and none for one that tolerates no exceptions.
+- **Reference gap:** the reference assigning unit meanings is not the reference governing behavior. Under an adopted model package, a three-line prompt has clear English clause meanings while the package's weights govern execution: outside any decoder-enforced structural constraint, exact rules exceed the budget across an input class, and English supplies an affordable idealized decomposition. The class is idealized for a tolerant question and opaque for one that tolerates no exceptions.
 - **Composition gap:** unit meanings come from the governing reference itself, as in a 5M-line codebase, yet composing them for a global invariant exceeds the budget.
 
 An artifact with such units admits an exact decomposition through its notation only when neither gap opens; otherwise exact answers require an atom-sized computation, an independent single-part read, or a checked proxy.
@@ -59,12 +59,12 @@ An artifact with such units admits an exact decomposition through its notation o
 
 ## 3. What each class tells the evaluator to do
 
-| Governing reference \ Decomposition class for Q, B | **Exact** | **Idealized** | **None** |
+| Governing reference \ Decomposition class for Q, B | **Exact** | **Idealized** | **Opaque** |
 |---|---|---|---|
 | **Reference-governed** *(specification or adopted implementation)* | Answer from the artifact, reference, or checked proxy | Probe parts and composed interfaces to bound exceptions, then compose | Gather evidence about the whole, by probing where access allows: a reference exists, but no affordable decomposition answers Q |
 | **No governing reference** *(interpreted)* | Only where a fixed, identified mechanism is inspected directly, such as a decoder's output alphabet. What the text permits is read from settled clauses and is a separate question | Predict consumer behavior from text meanings within the probed bound | Probe the whole for behavior; mark unsettled text edge cases underspecified or ask the author |
 
-With no governing reference, settled text fixes what is permitted. Consumer behavior is usually idealized at best, and probing a model cannot settle what an unpinned requirement permits. Exactness does not depend on adoption: an inspector can prove a bound on a fixed, inspectable consumer that nobody adopted as the standard. Adoption changes how a discrepancy is diagnosed and adds no evidence about the consumer. The none class under a governing reference is the second route to black-box behavioral probing: a reference exists, yet no available decomposition answers Q within B.
+With no governing reference, settled text fixes what is permitted. Consumer behavior is usually idealized at best, and probing a model cannot settle what an unpinned requirement permits. Exactness does not depend on adoption: an inspector can prove a bound on a fixed, inspectable consumer that nobody adopted as the standard. Adoption changes how a discrepancy is diagnosed and adds no evidence about the consumer. The opaque class under a governing reference is the second route to black-box behavioral probing: a reference exists, yet no available decomposition answers Q within B.
 
 ---
 
@@ -76,15 +76,15 @@ Each class is for a class-wide behavioral question at a modest budget. Idealized
 |---|---|---|---|
 | Python validator (`commonplace-validate`) | `formal-symbolic` | Specification | Exact |
 | Self-contained three-line script | `formal-symbolic` | Specification | Exact |
-| 5M-line coupled codebase | `formal-symbolic` | Specification | None for a global question, unless a coarser proved-sound check answers it. Exact for a question about one module |
-| Stripped binary or flattened netlist | `formal-symbolic` | Specification | None when the source is not available. Exact through the source where a checked build and the compiler semantics tie the two. Where the tie is only claimed, the source is a candidate to test, and the class is none established |
-| Obfuscated circuit | `formal-symbolic` | Specification | None |
+| 5M-line coupled codebase | `formal-symbolic` | Specification | Opaque for a global question, unless a coarser proved-sound check answers it. Exact for a question about one module |
+| Stripped binary or flattened netlist | `formal-symbolic` | Specification | Opaque when the source is not available. Exact through the source where a checked build and the compiler semantics tie the two. Where the tie is only claimed, the source is an unverified candidate |
+| Obfuscated circuit | `formal-symbolic` | Specification | Opaque |
 | Script under a legacy interpreter with no specification | `formal-symbolic` | Adopted implementation | Exact if the interpreter's rule is affordable to read |
 | Python or YAML read by a model | `formal-symbolic` (mixed if values are prose) | None, or adopted implementation | Idealized |
 | 4-weight linear model under its runtime | `distributed-parametric`, with a readable role for each weight | Specification | Exact, because it is an atom |
-| 70B checkpoint under its runtime | `distributed-parametric` | Specification | None |
+| 70B checkpoint under its runtime | `distributed-parametric` | Specification | Opaque |
 | Ordinary prompt read by whatever model runs | `natural-language` | None | Idealized for behavior. What the text permits is read directly |
-| Three-line prompt under an adopted model package | `natural-language` | Adopted implementation | Idealized. None for a question that tolerates no exceptions |
+| Three-line prompt under an adopted model package | `natural-language` | Adopted implementation | Idealized. Opaque for a question that tolerates no exceptions |
 | System of prompts with harness-enforced interfaces | `natural-language` parts, `formal-symbolic` harness | Parts: adopted implementation or none. Harness: specification | Parts: idealized, with a tighter interference bound. Harness: exact |
 | Skill with schema-checked frontmatter and prose steps | Mixed | Frontmatter: specification. Body: none | Frontmatter: exact. Body: idealized |
 | Workflow engine step waiting on a human approval input | `formal-symbolic` | Specification | Exact. The human decision is a declared external selection |

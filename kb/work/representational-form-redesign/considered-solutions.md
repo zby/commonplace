@@ -172,3 +172,5 @@ The exact class assumes an interpreter or processor with no bugs and no hardware
 - The `AGENTS.md` vocabulary entry for **decomposition class**. The term has its own definition file. *Representational form* stays registered, with a simpler meaning: the notation alone.
 - Whether the four-field record adds the class beside representational form.
 - Whether *opaque* stays as the name of the third class or is replaced by *none*.
+
+Later the same day the operator named the third class *opaque* instead of *none*. The text above keeps *none* as it was written; the definitions in `current/` use *opaque*.
