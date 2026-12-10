@@ -1,6 +1,4 @@
 note: tests/review-gates/notes/recursive-decomposition.md
-aliases:
-  - kb/work/full-pass-redundancy-detection/baselines/recursive-decomposition.md
 snapshot-of: kb/theory/definitions/recursive-decomposition.md before commits ca9e47d61 and 2e5a517d7
 labelled-by: operator edits in ca9e47d61 and 2e5a517d7 (2026-12-09); gate assignment by the agent that recorded them
 tuned-gates: [sentence/local-redundancy]

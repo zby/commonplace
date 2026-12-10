@@ -1,6 +1,4 @@
 note: tests/review-gates/notes/comparing-explanation-lengths.md
-aliases:
-  - kb/work/full-pass-redundancy-detection/baselines/comparing-explanation-lengths.md
 snapshot-of: kb/theory/comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md at commit 5438ee035
 labelled-by: operator edit in 7b0b11bc1 (2026-12-09); gate assignment by the agent that recorded it
 tuned-gates: [sentence/local-redundancy]

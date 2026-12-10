@@ -86,5 +86,28 @@ reviewer reads through them can drift.
 
 Both carry no `clean` entries yet. The operator-edited versions of the same
 notes are candidate clean cases once someone confirms no defect remains.
-Recorded runs and their diagnosis are in the
-[originating workshop](../../kb/work/full-pass-redundancy-detection/README.md).
+
+## Recorded results
+
+Labelled defects flagged, one number per run, both notes together. Compare a
+changed gate or a new model against these, on several runs.
+
+| Gate | Date | `codex-luna` | `opus` |
+|---|---|---|---|
+| `sentence/local-redundancy` (7 defects) | 2026-12-10 | 1, 2 | 4 |
+
+`opus` flagged C1b, C4, C5 and C6b. `codex-luna` flagged C1b in both runs and
+C6b in one. The gate's first version carried examples that paraphrased these
+notes' defects; on the same seven defects it scored 2, 2, 2 with `codex-luna`
+and 4 with `opus`, so the examples did not produce the hits. Runs of one
+configuration flagged different defects each time.
+
+Open label questions for the operator:
+
+- R7 and C3 were flagged in none of sixteen runs across both models and four
+  wordings of the gate. They may be judgment calls that belong to no gate.
+- `opus` flags *"Agreement on sampled inputs is not enough."* in
+  `recursive-decomposition` as a denial of what the bullet already excludes.
+  The operator's edit left the sentence unchanged. It is not yet labelled.
+- The idiom defects (R3, C6a, C7b) are assigned to no gate. `prose/mannered-prose`
+  and `sentence/stock-phrases` passed them in the full-pass runs of 2026-12-09.
