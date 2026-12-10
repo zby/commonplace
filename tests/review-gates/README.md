@@ -81,7 +81,7 @@ reviewer reads through them can drift.
 
 | Note | Source | Labelled for |
 |---|---|---|
-| `recursive-decomposition` | definition before the 2026-12-09 operator edits | `sentence/local-redundancy` (2), six design or wording judgments with no gate |
+| `recursive-decomposition` | definition before the 2026-12-09 operator edits | `sentence/local-redundancy` (1), seven design, wording or bridging judgments with no gate |
 | `comparing-explanation-lengths` | theory note at `5438ee035` | `sentence/local-redundancy` (6), `compression/core-claim-obscured` (1), `sentence/concept-attribution` (1) |
 
 Both carry no `clean` entries yet. The operator-edited versions of the same

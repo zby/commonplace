@@ -26,10 +26,15 @@ defects:
       - "The parts and rules are specified, but the evidence establishes neither grade."
     gates: []
   - id: R5
-    kind: generic truism that does not connect to the next sentence
+    kind: framing maxim whose frame the next sentence does not use
+    note: >-
+      Operator, 2026-12-10: a hard case. The sentence is true and reads as a
+      frame for what follows, so a deletion test passes it. The defect is that
+      the following text does not use the frame, which is a bridging failure,
+      not redundancy. Flagged once in sixteen local-redundancy runs.
     quotes:
       - "A conclusion is only as well supported as the weakest rule or composition step it relies on."
-    gates: [sentence/local-redundancy]
+    gates: []
   - id: R6
     kind: cryptic sentence not tied back to the running example
     quotes:
