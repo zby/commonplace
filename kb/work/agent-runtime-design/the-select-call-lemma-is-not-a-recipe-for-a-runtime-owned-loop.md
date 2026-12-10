@@ -5,7 +5,7 @@
 Workshop residue, 2026-12-10. The argument that stood here was promoted the same day:
 
 - [Can a runtime own the loop while user code orchestrates LLM calls?](../../notes/can-a-runtime-own-the-loop-while-user-code-orchestrates-llm-calls.md) is the reply to the recurring idea: the three obstacles, what Temporal and Golem show, and what it means for a builder.
-- [Replay recovery puts its determinism rule on the environment owner](../../theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md) carries the explanation: a runtime lifts the rule from the author only for the channels it mediates.
+- [What replay recovery demands depends on journal keys and mediation](../../theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md) carries the explanation: how the journal matches calls and which channels the runtime mediates set what replay demands and what it costs.
 
 This file keeps what those notes do not carry: details that only the Claude Code review supports, one untraced observation, the bearing on this workshop, and the open questions.
 
