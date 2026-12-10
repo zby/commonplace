@@ -11,29 +11,28 @@ depth: 5
 
 ## Failure mode
 
-Individual sentences, clauses, or parentheticals repeat what the surrounding text already establishes or add generic filler that does not advance the argument. Because these units are short and locally true, section-boundary gates (`prose/redundant-restatement`) and chunk-level gates (`compression/marginal-value-redundancy`) routinely pass them, and `sentence/stock-phrases` checks only a few literal templates.
+A sentence, clause or parenthetical can be deleted without losing any claim, condition or distinction. Either the note already says it elsewhere, or it says nothing specific to the note. These units are short and locally true, so gates that judge whole sections or paragraphs pass them.
 
 ## Test
 
-Scan the note **sentence by sentence** and check every parenthetical and semicolon/em-dash aside. Apply the deletion test: if removing the sentence, clause, or parenthetical leaves every claim, condition, and distinction intact, flag it as **WARN**.
+Read the note sentence by sentence. Within each sentence, check every parenthetical and every aside set off by a semicolon, dash or trailing comma. For each unit, ask what the reader would no longer know if it were deleted. If the answer is nothing, the unit is an instance.
 
-Check specifically for five patterns:
+A unit is an instance when it does one of these:
 
-1. **Throat-clearing lead-ins and generic truisms/clichés.** Opening or transition sentences that state an obvious maxim before the real point (e.g., *"Every layer has a role to play."*, *"A chain is only as strong as its weakest link."*, *"All artifacts can be edited directly."*).
-2. **Defensive parentheticals and redundant exclusions.** Asides that deny something the positive clause or another section already rules out (e.g., *"(rather than a heuristic score)"* after already naming an exact checksum, or a parenthetical exclusion repeating a rule already stated in `## Misuse Cases`).
-3. **Intra-paragraph restatements.** A closing sentence that rephrases the paragraph's own opening sentence without adding a new consequence or decision rule.
-4. **Duplicated caveats.** A parenthetical or inline disclaimer that repeats a limitation already given its own bullet or section (for example, in `## Scope` or `## Limits`). Keep the caveat where it belongs and flag the duplicate.
-5. **Vague trailing filler.** Unconstrained softeners tacked onto a concrete statement (e.g., *", typically informed by experience with the system."*).
+1. **States a general truth the note does not use.** The sentence would be equally true in a note on another subject, and no later sentence depends on it. This includes a lead-in that only announces that something matters before the sentence that makes the point.
+2. **Denies what is already excluded.** A contrast, exclusion or negative aside rules out a reading that the positive wording beside it, or another passage of the note, already rules out.
+3. **Restates its own paragraph.** A sentence, usually the last, repeats a claim the same paragraph already made and adds no consequence, condition or decision rule.
+4. **Repeats a caveat that has its own place.** An inline qualifier or disclaimer repeats a limitation that the note states in its own bullet, paragraph or section. The instance is the inline repetition, not the place that owns the caveat.
+5. **Adds a qualifier that constrains nothing.** A trailing phrase gestures at frequency, experience, practice or background knowledge, and names no condition that a reader could check or act on.
 
-Do **not** flag:
-- Verbatim quotations from sources.
-- Genuine boundary conditions or qualifiers that narrow a claim (e.g., *"under the stated semantics"*, *"within the stated tolerance"*).
-- A contrast or negative clause that blocks a specific misreading the positive clause leaves open.
+Find the passage that makes a unit redundant before reporting patterns 2 to 4. If you cannot point to it, the unit is not an instance.
 
-Report every instance as **WARN** with the exact quote and a one-line recommendation (delete, or fold into a specific sentence). Report **PASS** only when no removable local redundancy remains.
+Not an instance:
 
-## Example (fail)
+- Text inside a verbatim quotation from a source.
+- A qualifier that narrows the claim it is attached to, so that the claim would be false or broader without it.
+- A contrast or negative clause that blocks a misreading which no other passage blocks.
+- A sentence that introduces a list or table.
+- A whole paragraph that opens or closes a section by repeating the neighbouring section. `prose/redundant-restatement` owns those.
 
-- *"A pipeline is only as reliable as its weakest stage. Schema validation does not catch semantic drift..."* — Generic truism that does not connect to the next sentence; delete.
-- *"...supplies a rough latency estimate (ignoring queue wait time and retries)..."* when `## Limits` already has a bullet stating the estimate excludes queue wait time and retries — duplicated caveat; delete the inline parenthetical.
-- *"Both halves of the check matter. A rule that catches every syntax error can still miss broken links..."* — throat-clearing lead-in; start directly with the second sentence.
+WARN when the note has at least one instance. Report every instance, each with its exact quote, the pattern, the passage that makes it redundant where there is one, and whether to delete it or fold it into a named sentence. PASS when the note has none.

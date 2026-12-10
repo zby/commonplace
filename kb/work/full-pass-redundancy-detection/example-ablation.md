@@ -32,3 +32,18 @@ The first `codex-luna` original run is the 2026-12-09 trial, `20261209T223225Z`.
 ## Limits
 
 One to three runs per cell. The abstract variant was still written by an author who had read the fixtures, so its pattern list is informed by them even without examples. The trial shows the examples are not needed for the hits on these two notes; it does not show the gate generalizes.
+
+## Catalog gate rewritten without examples
+
+Later on 2026-12-10 the catalog gate `sentence/local-redundancy` was rewritten with no examples and with each pattern stated as a condition. [variants/catalog-revision.md](./variants/catalog-revision.md) is the tested copy; it differs from the catalog file only by `reading-scope`. Runs used the frozen notes in `tests/review-gates/notes/`.
+
+| Version | `codex-luna` | `opus` | Runs |
+|---|---|---|---|
+| first rewrite | 2, 3 | 4 | `20261210T074353Z`, `074448Z`, `074600Z` |
+| committed rewrite | 1, 2 | 4 | `20261210T074710Z`, `074823Z`, `074924Z` |
+
+- The first rewrite told the reviewer to flag a lead-in that announces how many points follow. All three runs then flagged *"Given this proxy, two analytic rules follow for comparing explanation lengths:"*. The operator's edit kept that list lead-in in shortened form, so the committed rewrite drops the clause and excludes sentences that introduce a list. The finding did not recur.
+- `opus` flagged C5 in both rewrites without a paraphrasing example, so that catch does not depend on the example.
+- R5, R7 and C3 were missed by every rewrite run, as by the earlier variants. R5 was flagged once in sixteen runs.
+- `opus` flagged *"Agreement on sampled inputs is not enough."* in both rewrites. The operator's edit left that sentence unchanged. It is unadjudicated.
+- The `codex-luna` counts of the committed rewrite (1, 2) are at the low end of the original's (2, 2, 3). Two runs do not show a loss.
