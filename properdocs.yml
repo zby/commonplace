@@ -1061,6 +1061,7 @@ plugins:
         'theory/prompt-ablation-converts-human-insight-to-deployable-framing.md': 'theory/a-known-review-miss-makes-prompt-framings-comparable-on-that-case.md'
         'theory/recovering-past-commitments-can-outweigh-code-size-in-retention.md': 'theory/regenerable-software-splits-continuity-across-durable-carriers.md'
         'theory/reliability-dimensions-map-to-oracle-hardening-stages.md': 'theory/reliability-dimensions-identify-different-verification-questions.md'
+        'theory/replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md': 'theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md'
         'theory/research/adaptation-agentic-ai-analysis.md': 'theory/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md'
         'theory/research/dir-index.md': 'theory/dir-index.md'
         'theory/retained-artifacts-enable-persistent-deployment-time-adaptation.md': 'theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md'

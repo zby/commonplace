@@ -62,4 +62,4 @@ Central versus distributed coordination is a separate choice. Either arrangement
 
 Relevant Notes:
 
-- [Replay recovery puts its determinism rule on the environment owner](./replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md) — contrasts: covers recovery from interruption by replay, which this note's Scope excludes, and explains why replay needs the program held fixed
+- [Replay recovery puts its determinism rule on the environment owner](./what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md) — contrasts: covers recovery from interruption by replay, which this note's Scope excludes, and explains why replay needs the program held fixed

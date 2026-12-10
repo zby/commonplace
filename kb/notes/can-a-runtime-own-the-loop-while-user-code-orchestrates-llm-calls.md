@@ -24,7 +24,7 @@ The source stays in direct style even when the run must outlive its process, thr
 
 ## Why the lemma is not the recipe
 
-The lemma is an analytic result about the **LLM-call projection**: the same complete call specifications in the same barrier order. Each obstacle below is one of its own stated limits, met at run time. [Replay recovery puts its determinism rule on the environment owner](../theory/replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md) gives the full argument.
+The lemma is an analytic result about the **LLM-call projection**: the same complete call specifications in the same barrier order. Each obstacle below is one of its own stated limits, met at run time. [Replay recovery puts its determinism rule on the environment owner](../theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md) gives the full argument.
 
 **Effects and determinism between calls.** The lemma does not preserve non-LLM effects. Replay re-executes the code between calls, so that code must rebuild the same intermediate state. A clock read, a random draw, a file read that feeds the next prompt, or a network response that differs on replay can make the program issue a call the journal never recorded. A sub-agent that edits files is worse: the journal returns its cached result, but the files show whatever happened since. A journal replays decisions, not the world they changed.
 
@@ -41,7 +41,7 @@ The following are vendor statements, not observed behaviour.
 
 Both keep the fixed-program condition. Temporal pins Workers to code revisions or requires patched code to stay replay-compatible. Golem keeps agents on their creation version by default, and an automatic update whose replay diverges from the recorded history fails and reverts ([Golem v1.5 agents](../sources/golem-cloud-v1-5-concepts-agents.ingest.md)). External state stays outside the record. Golem states that a request sent but not recorded before a crash is resent, and the only closure it offers is an idempotency key that the receiver honours ([Golem v1.5 reliability](../sources/golem-cloud-v1-5-concepts-reliability.ingest.md)). The Temporal pages read here do not cover that case.
 
-Claude Code dynamic workflows take a middle position. Their orchestration script has no filesystem, shell or Node APIs, and clock and random calls throw. That makes the script replay-safe without author discipline. Their sub-agents still edit files, and the journal records each agent's result, not its file changes ([replay recovery note](../theory/replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md#applying-the-claim)).
+Claude Code dynamic workflows take a middle position. Their orchestration script has no filesystem, shell or Node APIs, and clock and random calls throw. That makes the script replay-safe without author discipline. Their sub-agents still edit files, and the journal records each agent's result, not its file changes ([replay recovery note](../theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md#applying-the-claim)).
 
 ## What this means for someone building it
 
@@ -57,7 +57,7 @@ Neither the Temporal nor the Golem pages say how the completion order of concurr
 
 Relevant Notes:
 
-- [Replay recovery puts its determinism rule on the environment owner](../theory/replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md) — see-also: the full argument for why the rule falls on whoever owns the execution environment, with predictions and scope
+- [Replay recovery puts its determinism rule on the environment owner](../theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md) — see-also: the full argument for why the rule falls on whoever owns the execution environment, with predictions and scope
 - [Any barrier-delimited symbolic program with LLM calls is a batched select/call program](../theory/any-symbolic-program-with-llm-calls-is-a-select-call-program.md) — see-also: the conversion lemma, whose call-projection, barrier and fixed-interpreter limits are the three obstacles
 - [The practical scheduler is the host language, not a reified select](../theory/the-practical-scheduler-is-the-host-language.md) — see-also: why host code keeps `select` and `K` latent, and what replay requires once they are reified
 - [Workflow compatibility across implementation changes](../theory/workflow-compatibility-across-implementation-changes.md) — see-also: pin, replay-compatible, migrate and restart options for a run whose program changes
