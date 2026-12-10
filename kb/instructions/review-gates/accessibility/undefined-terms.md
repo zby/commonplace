@@ -18,7 +18,7 @@ A technical term or concept is used as if the reader already knows it, with no i
 On first encounter of each technical term, ask: does the surrounding sentence define it, paraphrase it, or give enough context to infer its meaning?
 
 Exceptions — do not flag:
-- Standard technical vocabulary (LLM, context window, prompt, token, API).
+- Standard technical, computer-science, and mathematical vocabulary (LLM, context window, prompt, token, API, Boolean, lemma, compositionality, description length, semantics function) unless the note uses the term in a non-standard KB-specific sense.
 - Terms whose opacity is already covered by the notation-opacity gate (e.g., "external symbolic state" when the real access barrier is the `K` notation it labels). Do not double-flag the English phrase alongside a notation-opacity finding for the same concept.
 
 Active vocabulary terms declared in `AGENTS.md` are NOT exempt. Authors may know these terms from loaded context, but external readers do not. On first meaningful mention in authored prose, provide both an inline gloss and a link to the definition note. The gloss lets the reader keep reading; the link lets them go deep.

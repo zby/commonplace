@@ -45,6 +45,11 @@ role. The revise workflow supplies these roles:
   replacement the operator approved earlier for the same finding when it
   still fits the text.
 
+- `finding-1`, `finding-2`, ...: review results that the assessment routed to
+  this general pass. Address each supplied finding within the pass's bounds
+  and preservation rules, or explain in the report why a finding could not be
+  applied without changing a claim.
+
 An operation's own Steps section names any further role it reads, such as
 `diff` or `findings`. Use the supplied copies; do not read their origins.
 

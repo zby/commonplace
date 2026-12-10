@@ -15,6 +15,12 @@ Effort: judgment. Structural moves need judgment; run tightening alone as simple
 
 ## Steps
 
+When the caller supplies review findings (`finding-1`, `finding-2`, ...), such
+as `compression/core-claim-obscured`, `compression/detail-overhang`,
+`compression/marginal-value-redundancy`, or `sentence/clause-packing`, address
+each supplied finding within the pass's scope and preservation rules (or
+explain in the report why it could not be applied without changing a claim).
+
 Apply these structural moves, each only where the whole read shows the need:
 
 - **Surface the divergence.** The sentence a reader would repeat when

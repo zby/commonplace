@@ -2161,3 +2161,33 @@ def test_answers_over_a_scoped_entrys_proposals_apply_in_that_scope(repo, capsys
     assert done["plan"]["passes"] == [{"pass": "plain-wording", "scope": "the opening only"}]
     call = captured_inputs(repo[2])[-1]
     assert call["pass"] == "plain-wording" and call["inputs"]["scope"] == "the opening only"
+
+
+def test_general_pass_can_carry_optional_findings_to_worker_and_continuation(repo, capsys, tmp_path):
+    start(repo)
+    first = stored(repo, "warn", found=[finding("first warning")])
+    second = stored(repo, "warn", gate=PACKING, depth=5, found=[finding("second warning")])
+    first_text, second_text = (repo[0] / first).read_text(), (repo[0] / second).read_text()
+
+    # Validation rejects `findings` on a responds-to pass and non-list `findings` on a general pass.
+    for entry, problem in (({"pass": revise_module.FIX, "finding": first, "findings": [first]}, "use `finding`, not `findings`"),
+                           ({"pass": "readability-and-flow", "findings": first}, "must be a list of review result paths")):
+        code, error, launches = revise(repo, capsys, NOTE_PATH, "--plan", str(scoped_plan(tmp_path, entry)))
+        assert code == 2 and problem in error and launches == []
+
+    # General pass receives `finding-1` and `finding-2`, and a continued entry preserves `findings`.
+    (repo[0] / "fail-readability-and-flow").touch()
+    plan = scoped_plan(tmp_path, {"pass": "readability-and-flow", "scope": "opening", "findings": [first, second]})
+    code, stopped, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(plan))
+    assert code == 1 and items_of(stopped) == [("failure", "session-agent", []), ("direct-entry", "worker", ["1"])]
+    assert len(stopped["passes"][0]["findings"]) == 2
+    (repo[0] / "fail-readability-and-flow").unlink()
+    code, done, launches = continued(repo, capsys, stopped["continuation"]["items"][1])
+    assert code == 0 and launches == [ORDINARY[0]] and done["published"]
+    call = captured_inputs(repo[2])[-1]
+    assert call["pass"] == "readability-and-flow"
+    assert call["inputs"]["finding-1"] == first_text and call["inputs"]["finding-2"] == second_text
+    assert done["passes"][0]["findings"] == [
+        f"{stopped['run-dir']}/artifact/findings/prose/residue.md",
+        f"{stopped['run-dir']}/artifact/findings/sentence/packing.md",
+    ]

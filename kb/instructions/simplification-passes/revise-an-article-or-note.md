@@ -61,7 +61,10 @@ instead of assessing again.
    Review findings may come with the artifact. Each is a stored review
    result with outcome `warn` or `fail`, and each names its criterion and
    the depth that criterion declares. Read them with the artifact. By
-   default, a finding at depth *n* points at the pass at depth *n*. A
+   default, a finding at depth *n* points at the pass at depth *n*; list
+   the review result file paths that a general pass addresses under that
+   entry's `findings` field so the pass worker receives them and the
+   workflow re-checks those criteria after publication. A
    finding whose criterion is named in a pass's `responds-to` may instead
    become a plan entry for that pass, with the result file as the entry's
    `finding`. That entry takes the depth of the finding's criterion in the
@@ -285,8 +288,9 @@ judgment; worker prompts name inputs, not additional criteria.
    `--plan FILE` supplies an explicit input or override without assessment
    or approval, including replacement of a stopped plan. The plan holds
    `purpose`, `must-keep`, `passes` in run order (each a `pass` name, an
-   optional `scope` and, for a pass that declares `responds-to`, the
-   `finding` it fixes) and `stop`. A plan with `stop` set ends the run without
+   optional `scope`, for a pass that declares `responds-to` the `finding` it
+   fixes, and for any other pass an optional `findings` list of review result
+   paths it addresses) and `stop`. A plan with `stop` set ends the run without
    editing the artifact. To run passes instead, supply a replacement with
    `stop` cleared and the desired passes through `--plan`; editing the
    retained `artifact/plan.yaml` alone is not an override.

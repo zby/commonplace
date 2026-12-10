@@ -195,6 +195,8 @@ CLAIM_TITLE = Path(edit_operations.CLAIM_TITLE_REL).stem
 CLAIM_STRENGTH = "frontmatter/claim-strength"
 FINDING = "finding"
 """The plan field, and the input role, that names a review result file."""
+FINDINGS = "findings"
+"""The optional plan field on general passes listing review result files the pass addresses."""
 FINDING_OUTCOMES = ("warn", "fail")
 """The outcomes of the stored results the assessor receives; INFO-level findings sit in `pass` results."""
 ASSESSMENT_INPUTS = "assessment-inputs.json"
@@ -409,7 +411,8 @@ def plan_checks(data: dict, known: dict[str, Pass], root: Path, artifact: str) -
 
     An entry for a pass that declares `responds-to` names one review result
     of `artifact` as `finding` and takes the depth of that result's
-    criterion; no other entry names a finding.
+    criterion; any other pass may optionally list review results it
+    addresses as `findings`.
     """
     problems = unknown_fields(data) + ([] if data["purpose"].strip() else ["`purpose` is empty"])
     if not all(isinstance(claim, str) and claim.strip() for claim in data[MUST_KEEP]):
@@ -420,7 +423,7 @@ def plan_checks(data: dict, known: dict[str, Pass], root: Path, artifact: str) -
             problems.append(f"passes item {index} must be a mapping with `pass`, optional `scope` "
                             f"and, for a pass that fixes a finding, `{FINDING}`")
             continue
-        extra = sorted(set(entry) - {"pass", "scope", FINDING})
+        extra = sorted(set(entry) - {"pass", "scope", FINDING, FINDINGS})
         if extra:
             problems.append(f"passes item {index} has unknown fields: {', '.join(extra)}")
         if not isinstance(entry.get("scope"), (str, type(None))):
@@ -430,6 +433,10 @@ def plan_checks(data: dict, known: dict[str, Pass], root: Path, artifact: str) -
             continue
         current, finding = known[entry["pass"]], None
         if current.responds_to:
+            if entry.get(FINDINGS) is not None:
+                problems.append(f"passes item {index}: `{current.name}` fixes one finding; "
+                                f"use `{FINDING}`, not `{FINDINGS}`")
+                continue
             if not isinstance(entry.get(FINDING), str):
                 problems.append(f"passes item {index}: `{current.name}` fixes one review finding; "
                                 f"name its result file as `{FINDING}`")
@@ -444,9 +451,24 @@ def plan_checks(data: dict, known: dict[str, Pass], root: Path, artifact: str) -
                 problems.append(f"passes item {index}: `{CLAIM_TITLE}` requires a warn or fail "
                                 f"result from `{CLAIM_STRENGTH}`")
                 continue
-        elif entry.get(FINDING) is not None:
-            problems.append(f"passes item {index}: `{current.name}` takes no `{FINDING}`")
-            continue
+        else:
+            if entry.get(FINDING) is not None:
+                problems.append(f"passes item {index}: `{current.name}` takes no `{FINDING}`")
+                continue
+            if entry.get(FINDINGS) is not None:
+                raw_findings = entry[FINDINGS]
+                if not isinstance(raw_findings, list) or not all(isinstance(p, str) for p in raw_findings):
+                    problems.append(f"passes item {index}: `{FINDINGS}` must be a list of review result paths")
+                    continue
+                bad = False
+                for raw in raw_findings:
+                    try:
+                        read_finding(root, artifact, raw)
+                    except ValueError as error:
+                        problems.append(f"passes item {index}: {error}")
+                        bad = True
+                if bad:
+                    continue
         name = label(current.name, finding)
         if name in seen:
             problems.append(f"`{name}` is listed twice")
@@ -466,14 +488,17 @@ def read_plan(text: str, root: Path, artifact: str, known: dict[str, Pass] | Non
         raise ValueError("invalid plan: " + "; ".join(problems))
     return {"purpose": data["purpose"], MUST_KEEP: list(data[MUST_KEEP]), "stop": data["stop"],
             "passes": [{"pass": entry["pass"], "scope": entry.get("scope"),
-                        **({FINDING: entry[FINDING]} if entry.get(FINDING) is not None else {})}
+                        **({FINDING: entry[FINDING]} if entry.get(FINDING) is not None else {}),
+                        **({FINDINGS: list(entry[FINDINGS])} if entry.get(FINDINGS) else {})}
                        for entry in data["passes"]]}
 
 
 def one_entry_plan(name: str, finding: str | None, purpose: str | None, must_keep: list[str],
-                   scope: str | None = None) -> str:
-    """The plan of a focused run: one entry for the pass `name`, with its scope and, when it takes one, finding."""
-    entry = {"pass": name, **({"scope": scope} if scope else {}), **({FINDING: finding} if finding is not None else {})}
+                   scope: str | None = None, findings: list[str] | tuple[str, ...] = ()) -> str:
+    """The plan of a focused run: one entry for the pass `name`, with its scope and any finding(s)."""
+    entry = {"pass": name, **({"scope": scope} if scope else {}),
+             **({FINDING: finding} if finding is not None else {}),
+             **({FINDINGS: list(findings)} if findings else {})}
     return yaml.safe_dump({"purpose": purpose or FOCUSED_PURPOSE, MUST_KEEP: list(must_keep), "stop": None,
                            "passes": [entry]}, sort_keys=False, allow_unicode=True)
 
@@ -486,6 +511,7 @@ class PassState:
     scope: str | None
     effort: str
     finding: str | None = None        # repository path of the review result the entry fixes
+    findings: list[str] = field(default_factory=list)  # review results addressed by a general pass
     state: str = "pending"            # applied, no-change, skipped, problem, waiting or pending (not run)
     reason: str | None = None
     profile: dict | None = None       # the answering call's profile and recorded model
@@ -588,8 +614,9 @@ DECISIONS_INTRO = ("\nThe operator's decisions on findings of this note, the rej
                    "{decisions}.\n")
 STOPS_INTRO = ("\nThe operator's decisions on the stops of earlier assessments of this note are in the section "
                "`Earlier stops` of {decisions}.\n")
-FINDING_FIELD = (", and, for a pass that fixes a finding, `finding` naming that review result file's "
-                 "repository path, as listed above")
+FINDING_FIELD = (", for a pass that fixes a finding, `finding` naming that review result file's "
+                 "repository path, and, for any other pass addressing specific review findings, optional "
+                 "`findings` listing those review result file paths, as listed above")
 
 # --- The workflow ------------------------------------------------------------------------------
 
@@ -859,20 +886,23 @@ def _passes(run: Run, root: Path, artifact: str, start: str, plan: dict, known: 
     """
     finding_answers, given = finding_answers or {}, given or {}
     text = base = start                     # `base`: the note's text, the run's last publication or `start`
-    findings = {entry[FINDING]: _kept_finding(run, root, read_finding(root, artifact, entry[FINDING]))
-                for entry in plan["passes"] if entry.get(FINDING)}
-    entries = [(known[entry["pass"]], findings.get(entry.get(FINDING))) for entry in plan["passes"]]
+    finding_paths = {path for entry in plan["passes"]
+                     for path in ([entry[FINDING]] if entry.get(FINDING) else list(entry.get(FINDINGS) or ()))}
+    findings = {path: _kept_finding(run, root, read_finding(root, artifact, path)) for path in sorted(finding_paths)}
+    entries = [(known[entry["pass"]], findings.get(entry.get(FINDING)),
+                [findings[path] for path in entry.get(FINDINGS) or ()])
+               for entry in plan["passes"]]
     report.passes = [PassState(label(current.name, finding), entry["scope"], current.effort,
-                               finding.path if finding else None)
-                     for entry, (current, finding) in zip(plan["passes"], entries, strict=True)]
-    for state, (_, finding) in zip(report.passes, entries, strict=True):    # what each entry applies
+                               finding.path if finding else None, [f.path for f in extra_findings])
+                     for entry, (current, finding, extra_findings) in zip(plan["passes"], entries, strict=True)]
+    for state, (_, finding, _) in zip(report.passes, entries, strict=True):    # what each entry applies
         decided = given.get(state.name) or (finding_answers.get(finding.path) if finding else None)
         state.answers = decided["origin"] if decided else None
     must_keep = "".join(f"- {claim}\n" for claim in plan[MUST_KEEP])
     route = {"contracts": contracts, "execution": instruction}
     told = ({EARLIER_DECISIONS: {"origin": _rel(root, run.root / EARLIER_FILE),
                                  "text": decisions.earlier_text(list(earlier))}} if earlier else {})
-    for index, (state, (current, finding)) in enumerate(zip(report.passes, entries, strict=True)):
+    for index, (state, (current, finding, extra_findings)) in enumerate(zip(report.passes, entries, strict=True)):
         if current.name in INTERACTIVE or (current.name == CONVERSATION and not must_keep):
             state.state = "skipped"
             state.reason = ("left for the interactive path: "
@@ -885,6 +915,8 @@ def _passes(run: Run, root: Path, artifact: str, start: str, plan: dict, known: 
                  **({"scope": {"origin": "plan:scope", "text": state.scope}} if state.scope else {}),
                  **({KB_ROLE: kb_role} if kb_role else {}),
                  **({FINDING: {"origin": finding.path, "text": finding.text}} if finding else {}),
+                 **{f"{FINDING}-{idx}": {"origin": f.path, "text": f.text}
+                    for idx, f in enumerate(extra_findings, 1)},
                  **({FINDING_ANSWERS: finding_answers[finding.path]}
                     if finding and finding.path in finding_answers else {}),
                  **(told if operation.decision == "per-item" or current.responds_to else {})}
@@ -1368,26 +1400,28 @@ def _recheck_pair(root: Path, artifact: str, data: dict, reviewed: dict[str, gat
 def _recheck(run: Run, root: Path, report: ReviseReport, profile: Profile, reviewed: dict[str, gates.Pair],
              entries: list[str], candidate: str, text: str, slice_name: str) -> None:
     """Judge each fixed criterion once on this slice. Keep the original and new evidence paired per entry."""
-    fixes = [state for state in report.passes if state.state == "applied" and state.finding and state.name in entries]
+    fixes = [state for state in report.passes
+             if state.state == "applied" and (state.finding or state.findings) and state.name in entries]
     if not fixes:
         return
     directory = run.root / "rechecks" / slice_name
     checks = []
     pairs = {}
     for state in fixes:
-        data = frontmatter.parse((root / state.finding).read_bytes().decode("utf-8")).data
-        if data.get("contract") == "report" or data["outcome"] == "report":
-            continue
-        check = {"entry": state.name, "candidate": candidate, "criterion": data["criterion"],
-                 "original-result": state.finding, "original-outcome": data["outcome"],
-                 "original-findings": data["findings"], "recheck-outcome": None}
-        checks.append(check)
-        try:
-            pair = _recheck_pair(root, report.artifact, data, reviewed)
-        except (OSError, ValueError, KeyError) as error:
-            check["problem"] = f"Cannot identify the original review operation: {error}"
-            continue
-        pairs[pair.criterion] = pair
+        for finding_path in ([state.finding] if state.finding else list(state.findings)):
+            data = frontmatter.parse((root / finding_path).read_bytes().decode("utf-8")).data
+            if data.get("contract") == "report" or data["outcome"] == "report":
+                continue
+            check = {"entry": state.name, "candidate": candidate, "criterion": data["criterion"],
+                     "original-result": finding_path, "original-outcome": data["outcome"],
+                     "original-findings": data["findings"], "recheck-outcome": None}
+            checks.append(check)
+            try:
+                pair = _recheck_pair(root, report.artifact, data, reviewed)
+            except (OSError, ValueError, KeyError) as error:
+                check["problem"] = f"Cannot identify the original review operation: {error}"
+                continue
+            pairs[pair.criterion] = pair
     report.rechecks.extend(checks)
     if not pairs:
         return
@@ -1584,7 +1618,7 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
             else:                   # the entry as the plan gave it, scope included, in a plan file of its own
                 own = [f"{artifact_dir}/{CONTINUE_DIR}/{len(items) + 1}.yaml"]
                 edits.write_text(root / own[0], one_entry_plan(current.name, state.finding, purpose, must_keep,
-                                                               state.scope))
+                                                               state.scope, state.findings))
                 command = shlex.join([COMMAND, artifact, "--plan", own[0]])
             if state.finding:
                 item = add("fix-entry", f"The plan entry `{state.name}` was not run: it fixes a finding made on "
@@ -1595,10 +1629,11 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
                 item = add("per-item-entry", f"The plan entry `{state.name}` was not run; " + (
                            "it applies the items the operator approved." if state.answers
                            else "its proposals then wait for the operator."), "worker", effort=state.effort,
-                           after=after, command=command, evidence=[*evidence, *own])
+                           after=after, command=command, evidence=[*evidence, *state.findings, *own])
             else:
                 item = add("direct-entry", f"The plan entry `{state.name}` was not run.", "worker",
-                           effort=state.effort, after=after, command=command, evidence=[*evidence, *own])
+                           effort=state.effort, after=after, command=command,
+                           evidence=[*evidence, *state.findings, *own])
         if state.state != "skipped":
             chain = item
     if _claim_questions(run_dir / "artifact" / ASSESSMENT):
