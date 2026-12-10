@@ -5,7 +5,7 @@ traits: [title-as-claim, has-external-sources]
 tags: [computational-model]
 ---
 
-# Replay recovery puts its determinism rule on the environment owner
+# What replay recovery demands depends on journal keys and mediation
 
 Some runtimes recover a run by re-executing its program against a journal of recorded call results. Re-execution reaches the same calls only if every value the program reads between calls comes from the run's inputs, a recorded result, or its own state. Call this the **determinism rule**. Someone has to guarantee it, and only a party that controls a channel through which the program reads from or acts on the outside world can guarantee anything about that channel. The rule therefore falls on whoever owns the execution environment.
 
