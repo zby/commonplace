@@ -134,7 +134,8 @@ def test_failed_quote_append_never_rolls_back_another_writer(pair, monkeypatch):
             failing.result()
     assert ingest.read_bytes() == after_first
     append_quotes(ingest, second, repo_root=root)
-    assert items in ingest.read_text() and second in ingest.read_text()
+    content = ingest.read_text(encoding="utf-8")
+    assert items in content and second in content
     before = ingest.read_bytes()
     snapshot.unlink()
     with pytest.raises(HandoffError, match='snapshot'):
@@ -145,14 +146,14 @@ def test_failed_quote_append_never_rolls_back_another_writer(pair, monkeypatch):
 def test_append_quotes_cli_preserves_crlf_and_refuses_other_sections(pair, tmp_path, monkeypatch):
     ingest, _, checksum = pair
     monkeypatch.chdir(tmp_path)
-    incumbent = ingest.read_text().replace('\n', '\r\n').encode()
+    incumbent = ingest.read_text(encoding="utf-8").replace('\n', '\r\n').encode()
     ingest.write_bytes(incumbent)
     quotes = _populated_quotes(checksum).split('\n\n')[1]
     items = tmp_path / 'items.md'
-    items.write_text(quotes + '\n\n## Summary\n\nAn unauthorized edit.')
+    items.write_text(quotes + '\n\n## Summary\n\nAn unauthorized edit.', encoding="utf-8")
     argv = ['append-quotes', str(ingest), str(items)]
     assert handoff_main(argv) == 1 and ingest.read_bytes() == incumbent
-    items.write_text(quotes)
+    items.write_text(quotes, encoding="utf-8")
     assert handoff_main(argv) == 0
     assert ingest.read_bytes() == incumbent.replace(
         b'No source quotes have been retained yet.', quotes.replace('\n', '\r\n').encode())

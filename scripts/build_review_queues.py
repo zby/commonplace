@@ -69,7 +69,7 @@ def main() -> None:
 
     collection = Path("kb") / args.collection
     claim_gate = "frontmatter/claim-strength"
-    criteria = {str(collection / "COLLECTION.md"): "collection",
+    criteria = {(collection / "COLLECTION.md").as_posix(): "collection",
                 f"kb/instructions/review-gates/{claim_gate}.md": "claim-strength"}
     status = subprocess.run(["commonplace-review", "status", "--fresh", "--json"], cwd=ROOT,
                             stdout=subprocess.PIPE, text=True, check=True)

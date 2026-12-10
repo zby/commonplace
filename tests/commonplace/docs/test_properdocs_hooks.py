@@ -98,7 +98,7 @@ tags: [kb-design]
     )
     from properdocs_site_assets import on_env
 
-    readme.write_text(readme.read_text() + "\n[Curated note](../notes/curated.md)\n")
+    readme.write_text(readme.read_text(encoding="utf-8") + "\n[Curated note](../notes/curated.md)\n", encoding="utf-8")
     head(notes, "stray")
     empty = head(tags, "empty")
     docs = tmp_path / "kb"
@@ -111,20 +111,20 @@ tags: [kb-design]
     properdocs_hooks.on_files(files, config)
     on_env(None, config, files)
     site = Path(config.site_dir) / "tags"
-    guide = (site / readme.name).read_text()
+    guide = (site / readme.name).read_text(encoding="utf-8")
     assert "[All 3 tagged artifacts](./kb-design-members.md) — 2 notes, 1 reference" in guide
-    assert "tagged.md" not in guide and guide.startswith(readme.read_text())
-    assert "members.md" not in readme.read_text()
-    assert "members.md" not in (site.parent / "notes/stray-README.md").read_text()
+    assert "tagged.md" not in guide and guide.startswith(readme.read_text(encoding="utf-8"))
+    assert "members.md" not in readme.read_text(encoding="utf-8")
+    assert "members.md" not in (site.parent / "notes/stray-README.md").read_text(encoding="utf-8")
     assert not (site / "stray-members.md").exists()
-    listing = (site / "kb-design-members.md").read_text()
+    listing = (site / "kb-design-members.md").read_text(encoding="utf-8")
     assert "[Back to the kb-design guide](./kb-design-README.md)" in listing
     assert "[notes](#notes)" in listing
     notes_group, reference_group = listing.split("## notes\n")[1].split("## reference\n")
     assert "curated.md" in notes_group and "tagged.md" in notes_group
     assert "doc.md" in reference_group
-    assert "[All 0 tagged artifacts](./empty-members.md)" in (site / empty.name).read_text()
-    assert "No tagged artifacts." in (site / "empty-members.md").read_text()
+    assert "[All 0 tagged artifacts](./empty-members.md)" in (site / empty.name).read_text(encoding="utf-8")
+    assert "No tagged artifacts." in (site / "empty-members.md").read_text(encoding="utf-8")
     for uri, href in ((readme.name, "kb-design-members.html"), ("kb-design-members.md", readme.stem + ".html")):
         page = Page(None, files.get_file_from_path("tags/" + uri), config)
         page.read_source(config)
