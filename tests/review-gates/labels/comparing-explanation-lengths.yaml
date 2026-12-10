@@ -1,0 +1,63 @@
+note: tests/review-gates/notes/comparing-explanation-lengths.md
+aliases:
+  - kb/work/full-pass-redundancy-detection/baselines/comparing-explanation-lengths.md
+snapshot-of: kb/theory/comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md at commit 5438ee035
+labelled-by: operator edit in 7b0b11bc1 (2026-12-09); gate assignment by the agent that recorded it
+tuned-gates: [sentence/local-redundancy]
+defects:
+  - id: C1a
+    kind: central claim buried in a 98-word opening sentence
+    quotes:
+      - "When estimating how much material an inspector must explain"
+    gates: [compression/core-claim-obscured]
+  - id: C1b
+    kind: caveat duplicated from Limits of the proxy
+    quotes:
+      - "(one component of inspection cost, separate from finding or checking an explanation)"
+    gates: [sentence/local-redundancy]
+  - id: C2
+    kind: throat-clearing lead-in
+    quotes:
+      - "Both terms in `L(H) + L(D|H)` do necessary work."
+    gates: [sentence/local-redundancy]
+  - id: C3
+    kind: defensive parenthetical
+    quotes:
+      - "formulated in terms of Kolmogorov complexity rather than Grünwald's crude two-part code"
+    gates: [sentence/local-redundancy]
+  - id: C4
+    kind: paragraph-closing restatement
+    quotes:
+      - "Low or zero residual therefore does not establish a compact or reusable explanation on its own."
+    gates: [sentence/local-redundancy]
+  - id: C5
+    kind: vague trailing filler
+    quotes:
+      - "often guided by prior knowledge of the domain"
+    gates: [sentence/local-redundancy]
+  - id: C6a
+    kind: decorative idiom
+    quotes:
+      - "prevents moving the goalposts mid-comparison"
+    gates: []
+  - id: C6b
+    kind: caveat duplicated from Limits of the proxy
+    quotes:
+      - "(it does not remove the underlying choice of vocabulary)"
+    gates: [sentence/local-redundancy]
+  - id: C7a
+    kind: repeated "not computed / not search cost" across two Limits bullets
+    quotes:
+      - "Commonplace computes neither description length nor search-and-verification cost."
+    gates: []
+  - id: C7b
+    kind: decorative idiom
+    quotes:
+      - "keeping informal cost comparisons honest"
+    gates: []
+  - id: C8
+    kind: stale attribution — opacity now lives in decomposition-class
+    quotes:
+      - "rule that opacity is path-relative"
+    gates: [sentence/concept-attribution]
+clean: []

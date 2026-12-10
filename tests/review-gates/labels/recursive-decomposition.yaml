@@ -1,0 +1,49 @@
+note: tests/review-gates/notes/recursive-decomposition.md
+aliases:
+  - kb/work/full-pass-redundancy-detection/baselines/recursive-decomposition.md
+snapshot-of: kb/theory/definitions/recursive-decomposition.md before commits ca9e47d61 and 2e5a517d7
+labelled-by: operator edits in ca9e47d61 and 2e5a517d7 (2026-12-09); gate assignment by the agent that recorded them
+tuned-gates: [sentence/local-redundancy]
+defects:
+  - id: R1
+    kind: design judgment — "rules combine" wording where "parts combine" and "behavior" are clearer
+    quotes:
+      - "how their rules combine"
+    gates: []
+  - id: R2
+    kind: design judgment — hedged non-atom statement
+    quotes:
+      - "Stopping at the module for the first question did not make it an atom."
+    gates: []
+  - id: R3
+    kind: stiff idiom
+    quotes:
+      - "to a first approximation"
+    gates: []
+  - id: R4
+    kind: design judgment — unnecessary third formal grade
+    quotes:
+      - "The parts and rules are specified, but the evidence establishes neither grade."
+    gates: []
+  - id: R5
+    kind: generic truism that does not connect to the next sentence
+    quotes:
+      - "A conclusion is only as well supported as the weakest rule or composition step it relies on."
+    gates: [sentence/local-redundancy]
+  - id: R6
+    kind: cryptic sentence not tied back to the running example
+    quotes:
+      - "but it does not give a false answer"
+    gates: []
+  - id: R7
+    kind: redundant exclusion repeating Misuse Cases
+    quotes:
+      - "a list of weights alone does not"
+    gates: [sentence/local-redundancy]
+  - id: R8
+    kind: design judgment — section carries detail that belongs to decomposition-class
+    quotes:
+      - "With four Boolean inputs, the complete input–output table has 16 rows."
+      - "The inspector's budget sets limits on a single step and"
+    gates: []
+clean: []
