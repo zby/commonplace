@@ -1,5 +1,5 @@
 ---
-description: "Definition — a recursive decomposition describes a system by parts, local rules and their composition. Whether an inspector can use it to answer a question is a separate judgment."
+description: "Definition — a recursive decomposition can reduce what each inspection step demands: a rule established for a part can stand in for its internal details at the next level."
 type: types/definition.md
 tags: [learning-theory, artifact-analysis]
 ---
@@ -8,7 +8,9 @@ tags: [learning-theory, artifact-analysis]
 
 A **recursive decomposition** describes a system in terms of its parts, what each part does, and how the parts combine. Any part can in turn be described the same way. An **atom** is a part whose behavior the decomposition takes as given rather than breaking down further. Describing the whole system directly, without splitting it into parts, is the single-atom case.
 
-Whether a decomposition is fine enough depends on the question. Suppose a decomposition treats a sorting module as an atom whose behavior is simply that its output is a permutation of its input. Can sorting drop a record? No: that guarantee settles the question without looking inside the module. Do records with equal keys keep their original order? The guarantee does not say, so answering that question requires a finer decomposition that opens the module into its parts.
+For inspection, the purpose of decomposing a system is to reduce what any one step demands. Once a rule is established for a part, the inspector can combine it with other parts’ rules without retracing how each rule was established. The same move can be repeated at the next level, provided the rules retain what matters to the question.
+
+Suppose a pipeline passes records through several sorting stages in sequence. Can the pipeline drop a record? If each stage guarantees that its output is a permutation of its input, the inspector can check the stages one at a time: after each stage the records are still a permutation of the original input. No step requires inspecting two sorters’ internals together. Do records with equal keys keep their original order? The same guarantees do not say. That question needs a stronger rule or a closer look inside the stages.
 
 ## Grade
 
@@ -27,7 +29,7 @@ When a detailed exact decomposition is too costly to work with, there are two wa
 
 A decomposition fixes the parts and how they combine, which is separate from the cost of using it to answer a question. A neural network's primitive operations, weights and wiring describe its computation exactly, yet tracing them for a behavioral question can still exceed any practical budget.
 
-Whether an inspector can afford to use a decomposition depends on both per-step limits—such as [how many rules fit in view at once](../feasibility-is-the-heaviest-forks-net-load.md)—and [total effort](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md) across the parts the question touches. Whether an available decomposition settles a question within a given budget is recorded by the [decomposition class](./decomposition-class.md).
+Assess per-step limits wherever a part’s rule must be established or several rules combined. For example, each rule may fit in view on its own while [the rules needed together](../feasibility-is-the-heaviest-forks-net-load.md) do not. Reducing the demand at the hardest step need not reduce [total effort](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md): the inspector may still have to check every part. Whether an available decomposition settles a question within a given budget is recorded by the [decomposition class](./decomposition-class.md).
 
 [Elmoznino and co-authors' complexity-based theory of compositionality](../../sources/complexity-based-theory-of-compositionality.ingest.md) formalizes a closely related structure: representations are "compressible in principle as simple functions of constituent parts, regardless of whether or not we know what that optimal compression scheme is." ([Elmoznino et al., 2024](../../sources/complexity-based-theory-of-compositionality.ingest.md), verbatim), balancing simple composing functions against prediction error—the same shape as parts, rules, and the exceptions of an idealized decomposition. The contrast matters for bounded inspection (our transfer, not the paper's framing). The paper charges only total description length in principle, and "Like Kolmogorov complexity, then, C(Z) is intractable to compute because it requires an exponentially-large search over all possible tuples (pw , W, f )." ([Elmoznino et al., 2024](../../sources/complexity-based-theory-of-compositionality.ingest.md), verbatim). By contrast, a recursive decomposition serves an inspector answering a stated question: whichever cost binds counts, per-step limits apply alongside total effort, and exceptions are judged against the question's tolerance rather than their average.
 

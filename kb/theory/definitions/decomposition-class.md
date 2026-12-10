@@ -10,7 +10,7 @@ The **decomposition class** says what an inspector can derive from a [recursive 
 
 ## Assigning the class
 
-First fix the case: name the artifact (or operative part), the consumer that executes or interprets it, and the question (the property asked about, its input domain, and any tolerance for exceptions—plus the input stream if the tolerance is a rate). State the budget and what the inspector already holds (source code, proofs, tools, or knowledge of the notation). A decomposition counts only if the inspector can obtain and use it within that budget.
+First fix the case: name the artifact (or operative part), the consumer that executes or interprets it, and the question (the property asked about, its input domain, and any tolerance for exceptions—plus the input stream if the tolerance is a rate). State the budget and what the inspector already holds (source code, proofs, tools, or knowledge of the notation). A decomposition counts only if the inspector can obtain it and use it to settle the question within the stated limits. Each required step must fit its applicable limits, including steps that combine results from several parts. The inspection as a whole must also fit any limit on total effort.
 
 - **Exact** if an exact decomposition settles the question under the stated semantics.
 - **Idealized** if no exact decomposition settles it, but an idealized decomposition answers it within the stated exception tolerance (with the parts composed).
