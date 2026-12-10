@@ -24,7 +24,7 @@ Relative to the frozen loop, two changes are enough:
 
 These two changes suffice because they restore both halves of `select` to the caller: returning hands control back, and per-call parameters let host code decide what the next call sees and does. Together they put the halt/continue and framing decisions in the caller's hands — which is exactly what owning `select` means.
 
-And once those decisions are the caller's, there is nothing left for a library to reify. The host program's control flow already *realizes* `select`, distributed across its branches and loops; its live variables already *hold* `K`. This is not a departure from the model but an instance of it: [symbolic programs with barrier-delimited LLM batches can be converted into a select/call program](./any-symbolic-program-with-llm-calls-is-a-select-call-program.md). That lemma says the conversion preserves call specifications, batch membership, and barrier order — so `select` and `K` are *already present* in the host program, latent in its control state and locals, and could be reified at any point. The practical move is to leave them latent. The library's job is not to supply `select`; it is to hand back a loop the host language can call, then get out of the way.
+And once those decisions are the caller's, there is nothing left for a library to reify. The host program's control flow already *realizes* `select`, distributed across its branches and loops; its live variables already *hold* `K`. This is not a departure from the model but an instance of it: [symbolic programs with barrier-delimited LLM batches can be converted into a select/call program](./any-symbolic-program-with-llm-calls-is-a-select-call-program.md). That lemma says the conversion preserves call specifications, batch membership, and barrier order — so `select` and `K` are *already present* in the host program, latent in its control state and locals. The lemma shows that they exist; it does not show that a library can extract them at run time behind unmodified host code, and the Scope section states what that extraction requires. The practical move is to leave them latent. The library's job is not to supply `select`; it is to hand back a loop the host language can call, then get out of the way.
 
 ## What falls out of composition
 
@@ -57,6 +57,8 @@ The host language stands in for `K` for free under one condition: a single proce
 
 That boundary is the principled reason a heavier durable-execution or externalized-state framework is justified later: not because the loop abstraction was wrong, but because the host language can no longer stand in for `K`.
 
+Reifying `K` at that point does not leave the program ordinary host code, even when its source stays in direct style. A framework that recovers a run by replaying recorded call results re-executes the code between calls. That code must therefore be deterministic and free of unrecorded effects, each call needs a stable identity, and the program must stay fixed while its record is in use unless a [compatibility policy](./workflow-compatibility-across-implementation-changes.md) covers the change. These requirements follow from the lemma's own limits: it preserves the LLM-call projection, not non-LLM effects, and it assumes a fixed interpreter.
+
 ---
 
 Relevant Notes:
@@ -66,4 +68,5 @@ Relevant Notes:
 - ["agent" is a tool loop](./agent-is-a-tool-loop.md) — mechanism: the unit this primitive returns; sub-agents are recursive calls to it
 - [any barrier-delimited symbolic program with LLM calls is a batched select/call program](./any-symbolic-program-with-llm-calls-is-a-select-call-program.md) — grounds: why a qualifying host program already is the symbolic scheduler
 - [llm-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — contrasts: not reifying `K` in code is the opposite failure mode from pushing `K` back into the conversation
+- [replay recovery puts its determinism rule on the environment owner](./replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md) — extends: says who bears the replay requirements this note's Scope lists, and what it costs to move them off the author
 - [semantic sub-goals that exceed one context window become scheduling problems](./semantic-sub-goals-that-exceed-one-context-window-become-scheduling.md) — exemplifies: a forcing case that becomes an ordinary host-language loop once `agent()` returns

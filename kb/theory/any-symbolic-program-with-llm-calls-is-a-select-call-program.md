@@ -101,6 +101,7 @@ Relevant Notes:
 
 - [Plotkin, The origins of structural operational semantics](../sources/plotkin-origins-of-sos.ingest.md) — evidenced-by: bounds the lineage sentence; SOS keeps configurations minimal and control implicit, so the explicit control state here follows the abstract-machine line
 - [orchestration model](./bounded-context-orchestration-model.md) — grounds: supplies the conditional loop and call-oriented invariants used by the lemma
+- [replay recovery puts its determinism rule on the environment owner](./replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md) — extends: applies the effects and fixed-interpreter limits to recovery by replay, the run-time form of this conversion
 - [decomposition heuristics](./decomposition-heuristics-for-bounded-context-scheduling.md) — extends: develops transformations between programs that retain the lemma's preconditions
 - [LLM-mediated schedulers are a degraded variant of the clean model](./llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — contrasts: separates an explicit symbolic handoff from progression retained inside a model-mediated loop
 - [Claude Code dynamic workflows](../agentic-systems/reviews/claude-code-dynamic-workflows.md) — evidenced-by: describes a shipped barrier-oriented workflow with symbolic host control

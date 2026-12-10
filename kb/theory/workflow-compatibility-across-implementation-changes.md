@@ -57,3 +57,9 @@ Central versus distributed coordination is a separate choice. Either arrangement
 
 - Which implementation changes invalidate continuation, and which leave the unfinished run's assumptions intact?
 - At what observed repeat cost does selective reuse become cheaper than full restart, including the cost of checking reuse validity?
+
+---
+
+Relevant Notes:
+
+- [Replay recovery puts its determinism rule on the environment owner](./replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md) — contrasts: covers recovery from interruption by replay, which this note's Scope excludes, and explains why replay needs the program held fixed

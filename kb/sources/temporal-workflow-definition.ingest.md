@@ -26,7 +26,32 @@ The page defines a Workflow Definition (the code), a Workflow Type (a name mappe
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Generally speaking, this means you must take care to ensure that any time your Workflow code is executed it makes the same Workflow API calls in the same sequence, given the same input.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Deterministic constraints
+
+> A Workflow Definition must be deterministic to support replay. To handle non-deterministic operations like API calls, LLM/AI invocations, database queries, and other external interactions, put them in Activities. Activities execute outside the replay path and are automatically retried so they don't cause non-determinism errors.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Deterministic constraints
+
+> **An Activity that already completed** doesn't run again during replay. The Workflow gets the result recorded in Event History.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Changing Activity arguments and options
+
+> Each Temporal SDK offers APIs that enable Workflow Definitions to have logic that gets and uses time, random numbers, and data from unreliable resources. When those APIs are used, the results are stored as part of the Event History, which means that a re-executed Workflow Function will issue the same sequence of Commands, even if there is branching involved.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Intrinsic non-deterministic logic
+
+> When the Workflow's code [replays](https://docs.temporal.io/workflow-execution#replay), the Commands that are emitted are compared with the existing Event History. If a corresponding Event already exists within the Event History that matches that command, then the Execution progresses.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Deterministic constraints
+
+> If a generated Command doesn't match what it needs to in the existing Event History, then the Workflow Execution returns a *non-deterministic* error.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Deterministic constraints
+
+> Temporal offers two Versioning strategies:
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Versioning Workflows
+
+> [Worker Versioning](https://docs.temporal.io#worker-versioning) : keep Workers tied to specific code revisions, so that old Workers can run old code paths and new Workers can run new code paths.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Versioning Workflows
+
+> [Versioning with patching](https://docs.temporal.io#workflow-patching) : make sure your code changes are compatible across versions of your Workflow.
+> --- `kb/sources/.snapshots/temporal-workflow-definition.md` @ `sha256:a17d30eac96a7a847660ce952def23713c388554848dfa101a919ac7d6966bb6` — Versioning Workflows
 
 ## Connections Found
 
