@@ -195,7 +195,10 @@ adds to it. One writer drafts from the sources and old note. Both writer
 and reviewer receive incoming citation passages and earlier decisions.
 A typed review judges the exact candidate: fail takes one repair;
 warn or pass accepts it. The run always holds its accepted candidate, as a revise run
-holds one with a new warning; `publish RUN` publishes it. When the operator
+holds one with a new warning; `publish RUN` publishes it. A `--full` or
+`--quick` run whose assessor stops on defects and drafts the commission
+starts this rewrite itself, as a run of its own: the report's `rewrite` is
+that run's report, and the operator decides once, on its held candidate. When the operator
 publishes exactly the judged candidate, the review becomes the note's
 current result, so `triage NOTE` presents its `warn` findings.
 `--profile` names the worker profile (default: the profile file's `effort`
@@ -665,11 +668,23 @@ def _revise(root: Path, arguments: argparse.Namespace, harnesses) -> int:
         revise.MUST_KEEP: arguments.must_keep, "plan": named_plan, "answers": [item["origin"] for item in consumed],
         "profiles": {effort: asdict(profile) for effort, profile in profiles.items()},
         "review-profile": asdict(review) if review else None})
+
+    def rewrite_route(commission: Path) -> dict:
+        """Start the rewrite a stopped plan commissioned, as its own run; it holds its candidate."""
+        profile = profiles["judgment"]
+        rewrite_dir = edits.new_run_dir(root, rewrite.WORKFLOW, artifact)
+        observations.atomic_json(rewrite_dir / SWEEP, {
+            "format": observations.VERSION, "workflow": rewrite.WORKFLOW, "profile": asdict(profile),
+            "commissioned-by": run_dir.resolve().relative_to(root.resolve()).as_posix()})
+        return rewrite.rewrite(root, artifact, rewrite_dir, profile, commission=commission,
+                               timeout=arguments.timeout, harnesses=harnesses).to_dict()
+
     report = revise.revise(root, artifact, profiles, run_dir, purpose=arguments.purpose,
                            must_keep=arguments.must_keep,
                            named_plan=named_plan if mode in ("fixed-plan", "answers") else None,
                            review=review, triage=mode == "triage", consumed=consumed, given=given,
-                           finding_answers=finding_answers, timeout=arguments.timeout, harnesses=harnesses)
+                           finding_answers=finding_answers, timeout=arguments.timeout, harnesses=harnesses,
+                           rewrite_route=rewrite_route if mode in ("full", "quick") else None)
     print(json.dumps(report.to_dict(), indent=2))
     return 0 if report.ok else 1
 

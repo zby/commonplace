@@ -10,7 +10,9 @@ receives, the checks of each output, the repair allowance, the binding of a
 review to the exact candidate and the one write to the checkout.
 
 **Commission.** The session agent writes the commission with the operator
-before the run and supplies it with `--commission FILE`. It is Markdown with
+before the run and supplies it with `--commission FILE`; a revise run whose
+assessor stops on defects supplies the one it rendered from the assessor's
+`rewrite` field (`revise.commission_text()`). It is Markdown with
 YAML frontmatter: `note` names the note to rewrite and `sources` lists the
 authorized sources, each a mapping with a repository `path` and its `role`.
 The body always has the sections of `COMMISSION_SECTIONS`. The note's write

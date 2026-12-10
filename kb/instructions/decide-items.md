@@ -62,6 +62,8 @@ The operator may answer a run's findings with a split or another structural chan
 
 A full or assessed revise run ends with nothing edited when its plan sets `stop`. The stop names proposals from the depth 1 reports and leaves `artifact/stop-answers.md` with one item. A stop is advice: the run has ended, and no command waits for the answer. It puts one question to the operator: follow the stop's proposal, or go on editing the note. The depth 1 reports are written to find the strongest objection, so a revised note gets a new one. A completed review does not show that its argument is right, and neither does a stop.
 
+When the run's continuation record has a `rewrite-candidate` item, the run already started the rewrite the stop proposes and holds its candidate: follow that item in [continue a revise pass](./continue-a-revise-pass.md) instead of the steps below.
+
 1. Read the plan's `stop`, the reports it names and the note. Do not revise the note because the run stopped.
 2. For each proposal, tell the operator its kind as the plan gives it: a defect in the claim as scoped, a choice of a different artifact, or an extension that asks the note to cover more. For a defect, state the case, the two statements or the two readings, and check it against the note yourself.
 3. Give your own recommendation for each proposal against the operator's stated purpose for the note and its write brief. Recommend a change only when its value against that purpose is clear. Say so plainly when a proposal is right in general and not needed here.

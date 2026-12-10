@@ -554,3 +554,105 @@ def test_a_changed_accepted_review_refuses_publication(repo, capsys):
     assert "is not the file the run held" in capsys.readouterr().err
     assert note_text(repo) == original and results.freshness(
         repo[0], NOTE_PATH, f"kb/{criteria.REWRITE_REL}").state == "missing"
+
+
+# --- A revise run whose assessor commissions the rewrite ---------------------------------------
+
+ASSESS = r'''
+import json, os, re, sys
+from pathlib import Path
+frame = Path(re.search(r"`([^`]+prompt\.txt)`", sys.argv[-1]).group(1)).read_text(encoding="utf-8")
+if frame.removeprefix("Task:\n").startswith("Assess one artifact"):
+    def listed(name):
+        return Path(re.search(rf"^- {re.escape(name)}: (.+)$", frame, re.MULTILINE).group(1))
+    with open(os.environ["FAKE_LOG"], "a", encoding="utf-8") as log:
+        log.write("assess\n")
+    given = {"direction": "Qualify the claim by the condition the ingest states.",
+             "sources": [{"path": "kb/sources/alpha.ingest.md", "role": "the ingest that states the claim"}],
+             "intended-contribution": "Alpha holds under a condition.", "must-keep": "The Alpha example.",
+             "must-exclude": "Any claim about beta.", "reserved-decisions": "A retitle."}
+    if Path("bad-commission").exists() and "was rejected" not in frame:
+        given["sources"] = [{"path": "kb/sources/absent.md", "role": "nothing"}]
+    if Path("no-commission").exists():
+        given = None
+    listed("assessment.md").write_text(
+        "# Assessment\n\n## Claim questions for the operator\n\nIs Alpha conditional?\n", encoding="utf-8")
+    plan = {"purpose": "p", "must-keep": [], "passes": [], "stop": "Defect: the claim drops its condition."}
+    listed("plan.md").write_text(json.dumps({**plan, **({"rewrite": given} if given else {})}), encoding="utf-8")
+    sys.exit(0)
+'''
+
+
+@pytest.fixture
+def stopping(repo, tmp_path, monkeypatch):
+    """The rewrite repository with the revise passes, and a fake whose assessor stops and commissions the rewrite."""
+    files = {f"kb/instructions/simplification-passes/{p.name}": p.read_text(encoding="utf-8") for p in PASSES.glob("*.md")}
+    files[FIX] = (REPO_ROOT / FIX).read_text(encoding="utf-8")
+    for rel, text in files.items():
+        (repo[0] / rel).parent.mkdir(parents=True, exist_ok=True)
+        (repo[0] / rel).write_text(text, encoding="utf-8", newline="\n")
+    subprocess.run(["git", "add", "."], cwd=repo[0], check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "passes"], cwd=repo[0], check=True)
+    monkeypatch.setattr(revise_module, "Run", functools.partial(Run, sleep=lambda seconds: None))
+    (tmp_path / "fake.py").write_text(ASSESS + REVIEW + REVIEW_FAKE + FAKE)
+    return repo
+
+
+def assessed(repo, capsys):
+    before = repo[2].read_text().splitlines()
+    code = revise_main([NOTE_PATH, "--quick", "--timeout", "30"], harnesses=repo[1])
+    return code, json.loads(capsys.readouterr().out), repo[2].read_text().splitlines()[len(before):]
+
+
+def test_a_stop_on_defects_starts_the_commissioned_rewrite_and_asks_the_operator_once(stopping, capsys):
+    repo, start = stopping, note_text(stopping)
+    code, report, launches = assessed(repo, capsys)
+    assert code == 0 and launches == ["assess", *STEPS] and report["outcome"] == "needs-continuation"
+    assert note_text(repo) == start and not report["published"] and report["guard"]["clean"]
+    commission = f"{report['run-dir']}/artifact/commission.md"
+    assert report["commission"] == commission and report["plan"]["stop"] == report["plan-stop"]
+    text = (repo[0] / commission).read_text()
+    assert rewrite_module.read_commission(repo[0], NOTE_PATH, text, brief=False) == [
+        {"path": SOURCE, "role": "the ingest that states the claim"}]
+    assert "## Current direction\n\nQualify the claim" in text and "The operator has not reviewed" in text
+    chained = report["rewrite"]
+    assert "/rewrite/" in chained["run-dir"] and chained["origin"] == commission and chained["held"]
+    sweep = json.loads((repo[0] / chained["run-dir"] / "sweep.json").read_text())
+    assert sweep["commissioned-by"] == report["run-dir"]
+    [item] = report["continuation"]["items"]         # no separate plan-stop or claim-questions item
+    stop_file = f"{report['run-dir']}/artifact/stop-answers.md"
+    assert (item["kind"], item["actor"], item["answers"]) == ("rewrite-candidate", "operator", [stop_file])
+    assert item["how"] == {"command": chained["held"]["command"], "record": f"commonplace-revise answers record {stop_file}",
+                           "revised": chained["held"]["revised-command"]}
+    assert {commission, chained["held"]["candidate"], chained["held"]["diff"]} <= set(item["evidence"])
+    assert report["plan-stop"] not in item["what"]
+    assert calls(repo)["candidate"]["inputs"]["commission"] == text
+    publish(repo, capsys, chained)
+    assert "Alpha, rewritten from sources" in note_text(repo)
+
+
+def test_a_rejected_commission_is_asked_again_and_a_stop_without_one_starts_nothing(stopping, capsys):
+    repo = stopping
+    (repo[0] / "bad-commission").touch()
+    code, report, launches = assessed(repo, capsys)
+    assert code == 0 and launches == ["assess", "assess", *STEPS] and report["rewrite"]["held"]
+    (repo[0] / "bad-commission").unlink()
+    (repo[0] / "no-commission").touch()
+    code, report, launches = assessed(repo, capsys)
+    assert code == 0 and launches == ["assess"] and report["commission"] is None and report["rewrite"] is None
+    assert [item["kind"] for item in report["continuation"]["items"]] == ["plan-stop", "claim-questions"]
+    assert "command" not in report["continuation"]["items"][0]["how"]
+    assert report["plan-stop"] not in report["continuation"]["items"][0]["what"]
+
+
+def test_a_blocked_rewrite_leaves_the_stop_with_the_command_that_starts_it_again(stopping, capsys):
+    repo = stopping
+    (repo[0] / "block-all").touch()
+    code, report, launches = assessed(repo, capsys)
+    assert code == 0 and launches == ["assess", *STEPS, "candidate-repair", "review-repair"]
+    assert report["rewrite"]["blocked"] and report["rewrite"]["held"] is None
+    stop, questions = report["continuation"]["items"]
+    assert (stop["kind"], questions["kind"]) == ("plan-stop", "claim-questions")
+    assert "holds no candidate" in stop["what"] and report["rewrite"]["run-dir"] in stop["evidence"]
+    assert shlex.split(stop["how"]["command"]) == ["commonplace-revise", "rewrite", NOTE_PATH, "--commission",
+                                                   report["commission"]]

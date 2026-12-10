@@ -48,6 +48,40 @@ instead of assessing again.
    `commonplace-revise rewrite NOTE --commission FILE`, with the
    commission prepared with `cp-skill-write-multistage`.
 
+   **Commission the rewrite when the stop holds only defects.** A stop on
+   defects asks the operator a question whose answer the candidate would
+   show better. When the conditions below hold, add `rewrite` beside the
+   `stop`. The workflow renders it as the commission, starts the rewrite as
+   a run of its own and holds that run's candidate, so the operator decides
+   once, on the candidate and its diff. Commission only when all of these
+   hold:
+
+   - Every stop reason is a defect, or the reach of a defect's correction
+     to a live dependent. A choice, a wrong placement and a conflict with
+     the write brief go to the operator first.
+   - For each defect, the reports, a source the artifact cites or a KB note
+     it links determine the correction. When two corrections are defensible
+     and give different contributions, that is a choice: do not commission.
+   - No earlier operator decision rejected the proposal or a candidate that
+     made the same correction.
+
+   In `direction`, state each defect with its case and the correction it
+   determines. Add each local claim defect from `Claim questions for the
+   operator` whose correction is determined in the same way; leave the
+   choices there for the operator. For each evidence gap, direct the writer
+   to claim only what the cited ingest's retained quotes support and to
+   drop the rest. When a correction rests on a counterexample that a report
+   asserts and no listed source states, direct the writer to mark it as the
+   KB's own inference. Name each live dependent the correction reaches, so
+   the candidate's report states the consequence for it. In `sources`, list
+   the cited ingests and linked KB notes the corrected claims rest on, each
+   with its role, and nothing the correction does not use. When the
+   artifact has no write brief, also give `intended-contribution`,
+   `must-keep`, `must-exclude` and `reserved-decisions` from what the
+   artifact states and the corrections leave standing; put a decision you
+   cannot settle under `reserved-decisions`. Keep the `stop` text complete:
+   the commission does not replace it.
+
    Two things the passes cannot own belong in the assessment too. For each
    candidate overclaim, propose whether the sentence is support (may be
    narrowed) or divergence (must be kept); the divergence items become the
@@ -297,6 +331,15 @@ judgment; worker prompts name inputs, not additional criteria.
    A stopped plan also leaves `artifact/stop-answers.md`, an
    [answers](../../types/answers.md) file with one item for the plan. The
    run ends; its continuation record names it in a `plan-stop` item.
+   When the assessor commissioned the rewrite beside the stop, the run
+   keeps the commission as `artifact/commission.md` and starts
+   `commonplace-revise rewrite` under it as a separate run, once. That run
+   never writes the note. If it holds a candidate, the continuation record
+   has one `rewrite-candidate` item in place of the `plan-stop`,
+   `evidence-gap` and `claim-questions` items, and the report's `rewrite` is
+   the rewrite run's report. If it holds none, the `plan-stop` item says why
+   and names the command that starts the rewrite again. A `--plan`, `apply`
+   or triage run starts no rewrite.
    A stop is advice; no command waits for its answer. Record the
    operator's decision on the proposal there once: `approved` to take the
    proposed route, or `rejected` or `deferred` with the operator's reason.

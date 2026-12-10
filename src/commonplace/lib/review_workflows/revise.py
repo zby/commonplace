@@ -35,6 +35,16 @@ command acts on a stop's output by naming the file or the run:
    kept with `commonplace-revise answers record FILE`, and a replacement plan
    runs with `--plan`. A named plan bypasses assessment but still requires
    validation.
+   Beside a stop the assessor may add `rewrite`, the commission of the
+   rewrite the stop proposes. `_rewrite_checks()` requires that it render
+   (`commission_text()`) a commission `rewrite.read_commission()` accepts;
+   the run keeps it as `artifact/commission.md` (`COMMISSION`). The caller's
+   `rewrite_route` then starts that rewrite once, as a run of its own, and
+   the report's `rewrite` is its report. When it holds a candidate, the
+   continuation record has one `rewrite-candidate` item in place of the
+   stop, evidence-gap and claim-question items: the operator decides the
+   stop on the candidate. Otherwise the `plan-stop` item names the command
+   that starts the rewrite under the kept commission.
    The assessor also receives the artifact's fresh stored review results
    with outcome warn or fail (`current_findings()`); it launches no review.
    A finding the operator rejected at a triage of that same result is
@@ -239,6 +249,15 @@ STOP_ANSWERS = decisions.STOP_ANSWERS
 STOPS_FILE = "earlier-stops.json"
 """The operator's decided stops of other runs on the note that the assessor received: a record of what it read."""
 CONTINUATION = decisions.CONTINUATION
+REWRITE = "rewrite"
+"""The assessor's optional decision field beside a stop: the commission of the rewrite the stop proposes."""
+COMMISSION = "commission.md"
+"""The commission the run rendered from the assessor's `rewrite` field, under `artifact/`."""
+COMMISSION_FIELDS = {"intended-contribution": "Intended contribution", "must-keep": "Must keep",
+                     "must-exclude": "Must exclude", "reserved-decisions": "Reserved decisions",
+                     "direction": "Current direction"}
+"""The `rewrite` field's text fields and the commission section each becomes, in the commission's order."""
+REWRITE_COMMAND = "commonplace-revise rewrite {artifact} --commission {commission}"
 REPORT = "report.json"
 """The run's report, as printed, kept in the run directory as evidence for the continuation record."""
 
@@ -541,6 +560,8 @@ class ReviseReport:
     held: dict | None = None          # the candidate held for the operator, and the commands that publish it
     evidence_gaps: list[dict] = field(default_factory=list)
     plan_stop: str | None = None      # the plan's `stop` text: the assessment is the result
+    commission: str | None = None     # the commission the assessor drafted beside a stop, in the run
+    rewrite: dict | None = None       # the report of the rewrite run this run started under that commission
     continuation: dict | None = None  # the unfinished work, as in the run's `CONTINUATION` file
     stopped: str | None = None
     conflict: str | None = None
@@ -593,7 +614,7 @@ step 1 says, each item as a claim's text; `passes` \
 lists the recommended passes in run order, each a mapping with `pass` (its \
 name) and, when the pass should touch only part of the artifact, `scope` \
 naming that part{finding_field}; `stop` is null, or the reason when the \
-instruction says to stop for an independent reason. {gap_fields} {no_writes}
+instruction says to stop for an independent reason. {gap_fields} {rewrite_field} {no_writes}
 """
 
 STOP_CHECK_PROMPT = """\
@@ -601,7 +622,8 @@ Assess only whether to stop before the remaining reviews. Apply only the stop-ch
 {criterion_input} to `{artifact}` as captured in {artifact_input}. Do not plan passes. \
 {purpose}{must_keep}{brief}{findings}
 Write the assessment and rationale to {assessment}. Write a YAML mapping to {decision}: \
-`stop` is the reason if Step 1 calls for a stop, otherwise null. {gap_fields} If unable, write {problem}. {no_writes}
+`stop` is the reason if Step 1 calls for a stop, otherwise null. {gap_fields} {rewrite_field} \
+If unable, write {problem}. {no_writes}
 """
 
 FINDINGS_INTRO = ("\nThe artifact's stored review results with outcome warn or fail are inputs. Each line gives "
@@ -614,6 +636,13 @@ DECISIONS_INTRO = ("\nThe operator's decisions on findings of this note, the rej
                    "{decisions}.\n")
 STOPS_INTRO = ("\nThe operator's decisions on the stops of earlier assessments of this note are in the section "
                "`Earlier stops` of {decisions}.\n")
+REWRITE_FIELD = ("Only beside a stop, and only when the instruction says to commission the rewrite, add `rewrite`: a "
+                 "mapping with `direction`, the text of the commission's current direction, and `sources`, a "
+                 "list of {{path, role}} mappings that name repository files other than the artifact{brief}.")
+REWRITE_BRIEF = {False: ", and with `intended-contribution`, `must-keep`, `must-exclude` and `reserved-decisions`, "
+                        "each the text of that commission section, because the artifact has no write brief",
+                 True: "; `intended-contribution`, `must-keep`, `must-exclude` and `reserved-decisions` are "
+                       "optional text that adds to the write brief"}
 FINDING_FIELD = (", for a pass that fixes a finding, `finding` naming that review result file's "
                  "repository path, and, for any other pass addressing specific review findings, optional "
                  "`findings` listing those review result file paths, as listed above")
@@ -676,6 +705,7 @@ def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep
         gap_fields='For missing passages only, add `evidence-gaps`: a list of {ingest, question} mappings, '
                    'with exact repository-relative cited ingest paths and distinct source-side questions. '
                    'Leave passes empty while evidence is pending. Keep independent stop reasons in `stop`.',
+        rewrite_field=REWRITE_FIELD.format(brief=REWRITE_BRIEF[bool(brief)]),
         findings=listed, finding_field=FINDING_FIELD if findings else "",
         assessment=output_ref("assessment"), plan=output_ref("plan"), no_writes=NO_WRITES)
     return prompt, inputs
@@ -708,21 +738,68 @@ def _gap_checks(data: dict, root: Path, artifact: str, text: str) -> list[str]:
     return []
 
 
+def commission_text(artifact: str, given: dict) -> str:
+    """The commission of a rewrite of `artifact`, rendered from the assessor's `rewrite` field `given`.
+
+    The frontmatter names the note and the sources; each text field present
+    becomes its section of `COMMISSION_FIELDS`. The first paragraph says who
+    drafted it, so no reader takes it for the operator's own commission.
+    """
+    head = yaml.safe_dump({"note": artifact, "sources": given["sources"]}, sort_keys=False, allow_unicode=True)
+    body = "".join(f"\n## {title}\n\n{given[name].strip()}\n" for name, title in COMMISSION_FIELDS.items()
+                   if name in given)
+    return (f"---\n{head}---\n\n# Commission: {Path(artifact).stem}\n\n"
+            "The assessor of a revise run drafted this commission from its stop. The operator has not reviewed "
+            f"it; the rewrite it commissions holds its candidate for the operator.\n{body}")
+
+
+def _rewrite_checks(data: dict, root: Path, artifact: str, brief: bool) -> list[str]:
+    """What the optional `rewrite` field breaks: it goes with a stop and renders a commission the rewrite accepts."""
+    given = data.get(REWRITE)
+    if given is None:
+        return []
+    if not data.get("stop"):
+        return [f"`{REWRITE}` commissions the rewrite a stop proposes; without a stop, leave it out"]
+    if not isinstance(given, dict) or set(given) - {*COMMISSION_FIELDS, "sources"}:
+        return [f"`{REWRITE}` must be a mapping with `sources` and only these text fields: "
+                + ", ".join(COMMISSION_FIELDS)]
+    texts = [name for name in COMMISSION_FIELDS if name in given]
+    if "direction" not in given or not all(isinstance(given[name], str) and given[name].strip() for name in texts):
+        return [f"`{REWRITE}` needs `direction`, and each of its text fields must be non-empty text"]
+    from commonplace.lib.review_workflows import rewrite  # rewrite imports this module
+
+    try:
+        rewrite.read_commission(root, artifact, commission_text(artifact, {"sources": None, **given}), brief=brief)
+    except ValueError as error:
+        return [f"`{REWRITE}`: {error}"]
+    return []
+
+
+def _keep_commission(run: Run, root: Path, artifact: str, data: dict, report: ReviseReport) -> None:
+    """Keep the commission of the assessor's `rewrite` field in the run; take the field out of `data`."""
+    given = data.pop(REWRITE, None)
+    if given is not None:
+        report.commission = _rel(root, run.accept(COMMISSION, commission_text(artifact, given)))
+
+
 def _assess(run: Run, root: Path, artifact: str, prompt: str, inputs: dict[str, str], known: dict[str, Pass],
-            profile: Profile, report: ReviseReport) -> str:
-    """Separate the assessor's evidence handoff from the executable plan."""
+            profile: Profile, report: ReviseReport, brief: bool) -> str:
+    """Separate the assessor's evidence handoff and its commission from the executable plan."""
+    apart = ('evidence-gaps', REWRITE)
     data, answer = decide(run, "assessment", prompt, PLAN_SCHEMA, output="plan", also=["assessment"],
                           check=lambda d, _: (_gap_checks(d, root, artifact, inputs['artifact']) +
-                              plan_checks({k: v for k, v in d.items() if k != 'evidence-gaps'}, known, root, artifact)),
+                              _rewrite_checks(d, root, artifact, brief) +
+                              plan_checks({k: v for k, v in d.items() if k not in apart}, known, root, artifact)),
                           attempts=ATTEMPTS,
                           inputs=inputs, profile=profile)
     if data is None:
         raise Stop(f"assessment: worker problem: {answer.problem}")
     run.accept(ASSESSMENT, answer.outputs["assessment"])
-    if 'evidence-gaps' in data:
-        report.evidence_gaps = data.pop('evidence-gaps')
-        return yaml.safe_dump(data, sort_keys=False)
-    return answer.outputs['plan']
+    if not any(name in data for name in apart):
+        return answer.outputs['plan']
+    report.evidence_gaps = data.pop('evidence-gaps', [])
+    _keep_commission(run, root, artifact, data, report)
+    return yaml.safe_dump(data, sort_keys=False)
 
 
 def _asks(finding: Finding) -> bool:
@@ -1062,7 +1139,8 @@ def _require_review_target(root: Path, artifact: str, start: str) -> None:
 
 
 def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pair], role: list[Finding],
-                earlier: list[dict], request, purpose: str | None, must_keep: list[str], profile: Profile) -> str | None:
+                earlier: list[dict], request, purpose: str | None, must_keep: list[str], profile: Profile,
+                brief: bool) -> str | None:
     """Assess only the first phase's evidence; adapt a stop to the ordinary stopped-plan contract."""
     findings, reports = [], []
     for row in results.status(root, [(p.note, p.criterion) for p in first]):
@@ -1082,9 +1160,11 @@ def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pa
     _require_review_target(root, report.artifact, inputs["artifact"])
 
     def check(data, _text):
-        if set(data) - {'evidence-gaps'} != {"stop"} or (data["stop"] is not None and not data["stop"].strip()):
+        if set(data) - {'evidence-gaps', REWRITE} != {"stop"} or (data["stop"] is not None
+                                                                   and not data["stop"].strip()):
             return ["supply only `stop`, either null or a non-empty reason"]
-        return _gap_checks(data, root, report.artifact, inputs['artifact'])
+        return (_gap_checks(data, root, report.artifact, inputs['artifact'])
+                + _rewrite_checks(data, root, report.artifact, brief))
 
     decision, answer = decide(run, "phase-1-assessment", prompt, {"stop": (str, type(None))}, check=check,
                               also=["assessment"], inputs=inputs, attempts=ATTEMPTS, profile=profile)
@@ -1093,6 +1173,7 @@ def _stop_check(run: Run, root: Path, report: ReviseReport, first: list[gates.Pa
     _require_review_target(root, report.artifact, inputs["artifact"])
     stop = decision["stop"]
     report.evidence_gaps = decision.get('evidence-gaps', [])
+    _keep_commission(run, root, report.artifact, decision, report)
     paused = stop or report.evidence_gaps
     run.accept(ASSESSMENT if paused else "phase-1-assessment.md", answer.outputs["assessment"])
     if paused:
@@ -1271,7 +1352,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
            must_keep: list[str] = (), named_plan: str | None = None, review: Profile | None = None,
            triage: bool = False, consumed: list[dict] = (), given: dict[str, dict] | None = None,
            finding_answers: dict[str, dict] | None = None, timeout: float | None = None,
-           harnesses=HARNESSES) -> ReviseReport:
+           harnesses=HARNESSES, rewrite_route=None) -> ReviseReport:
     """Revise the repository-relative `artifact` in the new run at `run_dir`.
 
     The artifact's current text is the start text. Validated plans run
@@ -1286,6 +1367,9 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
     before anything is launched; `given` and `finding_answers` are what
     `answers_plan()` made of them. The run ends at its first stop and writes
     its continuation record (`continuation()`) and its report (`REPORT`).
+    `rewrite_route(commission)` starts the rewrite run of a commission the
+    assessor drafted beside a stop and returns that run's report as a mapping;
+    without it the commission is kept and nothing is started.
     """
     root = root.resolve()
     if sum((named_plan is not None, review is not None, triage)) > 1:
@@ -1330,7 +1414,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                     first = [p for p in reviewed if _substantive(p)]
                     role = sweep("reviews-phase-1", first, [p for p in supplied if _substantive(p)])
                     proposed = _stop_check(run, root, report, first, role, earlier, request, purpose, must_keep,
-                                           profiles["judgment"])
+                                           profiles["judgment"], bool(brief))
                     if proposed is None:
                         synthesis = sweep("reviews-phase-2", [p for p in reviewed if not _substantive(p)],
                                           [p for p in supplied if not _substantive(p)])
@@ -1344,7 +1428,8 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                         _require_review_target(root, artifact, start)
                     _assessment_evidence(run, report, findings, reports, ASSESSMENT_INPUTS)
                     prompt, inputs = request(findings, reports)
-                    proposed = _assess(run, root, artifact, prompt, inputs, known, profiles["judgment"], report)
+                    proposed = _assess(run, root, artifact, prompt, inputs, known, profiles["judgment"], report,
+                                       bool(brief))
                     if review is not None:
                         _require_review_target(root, artifact, start)
             else:
@@ -1356,6 +1441,8 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
         report.conflict = str(conflict)
     except (Stop, OutOfAttempts, LaunchFailed) as stop:      # LaunchFailed includes UsageLimited
         report.stopped = str(stop)
+    if report.commission and report.plan_stop and report.ok and rewrite_route is not None:
+        report.rewrite = rewrite_route(root / report.commission)     # its own run; it holds its candidate
     published = report.publications[-1]["text"] if report.publications else None    # the note's last write
     report.changed = guarded_changes(root, before, artifact,
                                      (root / published).read_text(encoding="utf-8") if published else None)
@@ -1574,18 +1661,40 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
             command=_apply(files, purpose, must_keep),
             record=decisions.RECORD.format(file="FILE"), answers_files=files,
             evidence=[path for given in report.triage["results"] for path in (given["question"], given["answers"])])
+    chained = report.rewrite or {}
+    candidate = chained.get("held")
+    stop_file = f"{artifact_dir}/{STOP_ANSWERS}"
+    if candidate:
+        add("rewrite-candidate", "The plan stopped on defects and commissioned a rewrite, which holds a candidate. "
+            "The operator's decision on the candidate is the decision on the stop: the commission carries the "
+            "stop's defects, its evidence gaps and the assessment's claim questions. " + candidate["what"],
+            "operator", command=candidate["command"], revised=candidate["revised-command"],
+            record=decisions.RECORD.format(file=stop_file), answers_files=[stop_file],
+            evidence=[f"{artifact_dir}/{ASSESSMENT}", f"{artifact_dir}/{PLAN}", report.commission,
+                      candidate["candidate"], candidate["diff"], chained["accepted"]["review"]])
     gap_id = None
-    if report.evidence_gaps and not failure:
+    if report.evidence_gaps and not failure and not candidate:
         gap_id = add('evidence-gap', 'Check the cited sources before presenting claim decisions.', 'session-agent',
             evidence=[f'{artifact_dir}/{ASSESSMENT}'])
         items[-1]['questions'] = report.evidence_gaps
         items[-1]['how']['recheck'] = shlex.join(['commonplace-review', artifact, '--criteria',
                                                   'semantic/grounding-alignment', '--force'])
-    if report.plan_stop:
-        stop_file = f"{artifact_dir}/{STOP_ANSWERS}"
-        add("plan-stop", f"The plan stops with a proposal, which names its own route: {report.plan_stop}", "operator",
-            after=[gap_id] if gap_id else [], record=decisions.RECORD.format(file=stop_file), answers_files=[stop_file],
-            evidence=[f"{artifact_dir}/{ASSESSMENT}", f"{artifact_dir}/{PLAN}"])
+    if report.plan_stop and not candidate:
+        what = ("The plan stops with a proposal, which names its own route. The proposal is the report's "
+                "`plan-stop`, the `stop` of the plan.")
+        if report.commission:
+            ended = chained.get("blocked") or chained.get("stopped") or chained.get("conflict") or (
+                "its accepted candidate is the note's text" if chained.get("unchanged") else None)
+            what += (f" The rewrite the run started under the assessor's commission holds no candidate: {ended}"
+                     if chained else " The assessor drafted the commission of that route; the command starts the "
+                     "rewrite on the operator's word.")
+        add("plan-stop", what, "operator", after=[gap_id] if gap_id else [],
+            command=(REWRITE_COMMAND.format(artifact=shlex.quote(artifact), commission=shlex.quote(report.commission))
+                     if report.commission else None),
+            record=decisions.RECORD.format(file=stop_file), answers_files=[stop_file],
+            evidence=[f"{artifact_dir}/{ASSESSMENT}", f"{artifact_dir}/{PLAN}",
+                      *([report.commission] if report.commission else []),
+                      *([chained["run-dir"]] if chained else [])])
     held = None
     if report.held:
         held = add("held-candidate", "The candidate adds validation warnings the note does not have: "
@@ -1636,7 +1745,7 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
                            evidence=[*evidence, *state.findings, *own])
         if state.state != "skipped":
             chain = item
-    if _claim_questions(run_dir / "artifact" / ASSESSMENT):
+    if not candidate and _claim_questions(run_dir / "artifact" / ASSESSMENT):
         add("claim-questions", "The assessment lists claim questions for the operator.", "operator",
             evidence=[f"{artifact_dir}/{ASSESSMENT}"])
     for check in report.rechecks:
