@@ -32,7 +32,7 @@ Template expansion binds known values before execution. For instance, Commonplac
 
 Applying the equivalence equation above to prompts requires a governing reference and a stated comparison:
 
-- Under an adopted model package, precise semantics can exist. Whether a particular substitution can be checked affordably depends on the behavior of interest, available tools and budget, as the [decomposition class](./definitions/decomposition-based-answerability.md) requires.
+- Under an adopted model package, precise semantics can exist. Whether a particular substitution can be checked affordably depends on the behavior of interest, available tools and budget, as the definition of [decomposition-based answerability](./definitions/decomposition-based-answerability.md) requires.
 - Under English requirements, the caller, reviewer or stated conventions must settle the applicable reading before judging preservation. A substitution can satisfy that requirement without reproducing the original model behavior.
 - Some substitutions may admit a proof of equivalence under the chosen reference. Where no affordable proof is available, behavioral tests provide evidence for the tested cases; they do not establish the equation for every remaining input.
 

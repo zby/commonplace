@@ -68,7 +68,7 @@ Whether a particular program reaches an open case can be undecidable, so these a
 
 ## What an inspector can establish
 
-Adoption identifies the standard, not an affordable way to derive its consequences. The [decomposition class](./definitions/decomposition-based-answerability.md) depends on the question, tolerance, available rules and budget.
+Adoption identifies the standard, not an affordable way to derive its consequences. The verdict on [decomposition-based answerability](./definitions/decomposition-based-answerability.md) depends on the question, tolerance, available rules and budget.
 
 A large codebase can be opaque through scale. A one-line prompt under an adopted model package can be opaque through missing intermediate parts because the reference's numerical operations do not expose the instruction-level rule the inspector needs. Deliberate obfuscation can also obstruct inspection. The [opacity note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) develops these mechanisms, their evidence, and the gap between the path on which a reference is readable and the path on which a question is asked.
 
@@ -78,7 +78,7 @@ Three questions stay apart:
 2. What behavior the reference specifies, including variation and failure outputs.
 3. Whether that behavior satisfies the requirement.
 
-Opacity removes an affordable inspection route for the question at hand; evaluation then relies more on observations or explicitly retained uncertainty; a newly available certificate can change the class. None is a guaranteed substitute for understanding. For an adopted package, repair can mean editing the prompt or swapping the reference rather than locating and revising an instruction-level rule within it.
+Opacity removes an affordable inspection route for the question at hand; evaluation then relies more on observations or explicitly retained uncertainty; a newly available certificate can change the verdict. None is a guaranteed substitute for understanding. For an adopted package, repair can mean editing the prompt or swapping the reference rather than locating and revising an instruction-level rule within it.
 
 The adoption declares what the package specifies: the decoding procedure, the output distribution as permitted variation, and any error, refusal or clarification output the package produces. Execution either conforms to it or does not. A frozen package settles every input, so what is found on use is whether the specified behavior satisfies the requirement. An adopted package that always returns a wrong summary for one input executes exactly and fails the summarization requirement. That is an inadequacy, not a newly discovered gap in the reference.
 

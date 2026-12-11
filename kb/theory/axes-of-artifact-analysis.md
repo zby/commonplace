@@ -16,7 +16,7 @@ Artifact analysis records four fields:
 | Field | Question | Why it matters |
 |---|---|---|
 | [Storage substrate](./definitions/storage-substrate.md) | Where does retained state persist? | Access, deletion, versioning, deployment, latency, and rollback paths |
-| [Representational form](./definitions/representational-form.md) | What notation does the author edit at this layer? | Where to start looking for evidence, not what that evidence will establish |
+| [Representational form](./definitions/representational-form.md) | Which distinctions does this part express, and how does its consumer use them? | Where to start looking for evidence, not what that evidence will establish |
 | [Lineage](./definitions/lineage.md) | What sources or derivations does this retained behavior depend on? | Invalidation, regeneration, source alignment, and retirement |
 | [Behavioral authority](./definitions/behavioral-authority.md) | Who consumes it, through which channel, and with what force? | Security, precedence, activation, scope, and behavioral consequence |
 
@@ -30,15 +30,15 @@ Applying the artifact record before and after a change can describe both configu
 
 ## Representational form
 
-Representational form is the main replacement for the old opaque/natural-language/symbolic class axis.
+Start in the terms of the job the artifact is used to do. Name another level when it changes the check. If a retrieval tool must compute the specified score and return relevant evidence, check both: correct arithmetic does not establish relevance.
 
 - **Natural-language:** clauses in notes, prompts, policies or workflows. A reviewer can locate what a clause requests; predicting its effect also needs evidence about the consumer and the surrounding instructions.
-- **Formal-symbolic** (*symbolic* for short): expressions in an explicit syntax, such as code, schemas and route tables. To infer what a validator rejects, identify the predicate it enforces and check that the record reaches it.
-- **Distributed-parametric:** indexed numerical magnitudes, such as weights or embeddings. A tensor remains numerical when a runtime multiplies its entries. A computation graph may specify every operation without making a behavioral prediction affordable.
+- **Formal-symbolic** (*symbolic* for short): rules the consumer executes, such as a schema predicate applied by a validator. To infer what a validator rejects, identify the predicate it enforces and check that the record reaches it.
+- **Distributed-parametric:** parameters used together without a stated unit for the job-level distinction, as when a retrieval system ranks by learned embeddings. A computation graph may specify every operation without making a behavioral prediction affordable.
 
-A [governing reference](./definitions/governing-reference.md) fixes what counts as conforming execution. Adopting a model package changes that standard, not the notation of the English prompt. [Codifying](./definitions/codification.md) a decision instead rewrites it as a mechanically applied rule. A schema-validated Markdown file can contain both symbolic fields and natural-language instructions.
+A [governing reference](./definitions/governing-reference.md) fixes what counts as conforming execution. Adopting a model package changes that standard, not how the consumer uses the English prompt. [Codifying](./definitions/codification.md) a decision instead rewrites it as a mechanically applied rule. A schema-validated Markdown file can contain both symbolic fields and natural-language instructions.
 
-For a prediction, state the question and inspect the rules and evidence available under the actual consumer. The [decomposition class](./definitions/decomposition-based-answerability.md) reports whether those rules settle it exactly, support an answer within tolerance, or yield neither within budget. The [inspection note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) explains why even exact execution rules may be too costly to use.
+For a prediction, state the question and inspect the rules and evidence available under the actual consumer. The verdict on [decomposition-based answerability](./definitions/decomposition-based-answerability.md) reports whether those rules settle it exactly, support an answer within tolerance, or yield neither within budget. The [inspection note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) explains why even exact execution rules may be too costly to use.
 
 ## Storage substrate
 

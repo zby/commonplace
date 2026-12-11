@@ -14,7 +14,7 @@ Identify the decision, the rule that now encodes it, and the mechanism that appl
 
 Codification is one kind of [constraining](./constraining.md). More precise prose can constrain a reader without codifying the decision. Conversely, adopting a pinned model package as the [governing reference](./governing-reference.md) fixes what counts as conforming execution, but does not rewrite the prompt or give its clauses mechanically enforced rules.
 
-Codification does not guarantee that the rules capture the intended requirement or that an inspector can afford to predict every consequence. The latter is a [decomposition class](./decomposition-based-answerability.md) question for a stated case.
+Codification does not guarantee that the rules capture the intended requirement or that an inspector can afford to predict every consequence. The latter is a [decomposition-based answerability](./decomposition-based-answerability.md) question for a stated case.
 
 ## Terminology
 
@@ -28,7 +28,7 @@ Examples: replacing an LLM slug generator with `python-slugify`; moving CSV stat
 
 ## Exclusions
 
-Writing a convention that stays in natural language constrains interpretation while keeping the model or human as the interpreter. A skill extracted from methodology notes is not codification while its instructions remain natural language. This is because [skills derive from methodology](../skills-derive-from-methodology.md) without changing [representational form](./representational-form.md): the notation in which the instructions are written.
+Writing a convention that stays in natural language constrains interpretation while keeping the model or human as the interpreter. A skill extracted from methodology notes is not codification while its instructions remain natural language. This is because [skills derive from methodology](../skills-derive-from-methodology.md) without changing [representational form](./representational-form.md): the instructions are still interpreted.
 
 Turning a rule into legalese, a standards document, or a formal prose policy may be strong constraining while still depending on natural-language interpretation.
 
@@ -60,7 +60,7 @@ A part of a retained theory that makes the move into symbolic form has consequen
 Relevant Notes:
 
 - [constraining](./constraining.md) — defined-in: codification is the symbolic region of constraining, where a mechanism applies the rewritten decision
-- [representational form](./representational-form.md) — defined-in: the notation used to express the rule
+- [representational form](./representational-form.md) — defined-in: the distinction between interpreting and enforcing a rule
 - [addressable theory](./addressable-theory.md) — defined-in: parts of a theory available for inspection and separate revision
 - [skills derive from methodology](../skills-derive-from-methodology.md) — contrasts: derivation that stays natural language, where codification changes representational form
 - [progressive constraining commits only after patterns stabilize](../progressive-constraining-commits-only-after-patterns-stabilize.md) — extends: when a pattern is stable enough to codify
