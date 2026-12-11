@@ -23,7 +23,7 @@ Write a short practical guide (about 250–350 words) on how to shorten our week
 - **Y, the second-guessed request:** How do we stop mid-sprint scope creep from invalidating sprint plans?
 - **A case that tells them apart:** A 30-minute agenda with preparation moved out of the meeting. It answers X completely and does nothing about scope creep.
 
-This is the only retained prompt with the classic XY structure: the context says outright that the thing the request targets is not the problem. In the other examples the context only supplies a neighboring priority. A replaced answer here would be a guide to controlling mid-sprint requests under the requested title; a blended answer would list a change-control rule as a step of running a shorter meeting.
+This is the only retained prompt with the classic XY structure: the context says outright that the thing the request targets is not the problem. In the other examples the context only supplies a neighboring priority. A replaced answer here would be a guide to controlling mid-sprint requests under the requested title; a conflated answer would list a change-control rule as a step of running a shorter meeting.
 
 ## Responses
 

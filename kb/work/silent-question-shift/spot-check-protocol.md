@@ -7,7 +7,7 @@
 The [watch](./README.md) waits for cases to be noticed, and none has been since it began. A spot check is the operator-triggered way to look between episodes. It answers two questions:
 
 1. Can a fresh worker apply the [checklist](./watch-checklist.md) and reach a defensible label?
-2. Does work already done in this repository contain replaced or blended answers that nobody noticed?
+2. Does work already done in this repository contain replaced or conflated answers that nobody noticed?
 
 The mistake is a relation between a request and its response. So the unit to sample is a **pair**: a request whose wording is preserved, and the response it produced. An artifact without its request cannot be checked.
 
@@ -15,11 +15,11 @@ The mistake is a relation between a request and its response. So the unit to sam
 
 Run this first, and again whenever the checklist changes.
 
-1. **Pick.** Take four to six responses from [examples/](./examples/README.md): at least one recorded as blended, one as separated, one weak or mixed case, and one baseline.
+1. **Pick.** Take four to six responses from [examples/](./examples/README.md): at least one recorded as conflated, one as separated, one weak or mixed case, and one baseline.
 2. **Hand off.** One fresh read-only worker per response. Give it the prompt from the example file, the response file and the checklist. Do not give it the recorded label, the example file’s wording of the asked and adjacent questions, the model name or the condition. Ask for, in order: the asked question; the adjacent question, or “none”; a quotation of any material specific to the adjacent question; the shape; the passage that decides it.
 3. **Compare.** Agreement with the recorded label is a data point. For each disagreement, decide whether the checklist is unclear, the worker misread, or the recorded label is wrong, and say which. Correct a wrong label in the example file.
 
-A worker that calls a baseline response blended, or that cannot state a distinct adjacent question for a blended one, shows the checklist is not yet usable as a criterion.
+A worker that calls a baseline response conflated, or that cannot state a distinct adjacent question for a conflated one, shows the checklist is not yet usable as a criterion.
 
 ## Part 2: sample pairs from real work
 
@@ -38,7 +38,7 @@ A worker that calls a baseline response blended, or that cannot state a distinct
 
 - Whether workers reproduce the example labels. If they do not, fix the checklist before sampling real work.
 - Whether pairs with a preserved request are easy to find. If most requests are lost, the watch depends on noticing cases while the conversation is still open.
-- Whether any real pair is replaced or blended, and what made its adjacent question plausible.
+- Whether any real pair is replaced or conflated, and what made its adjacent question plausible.
 
 ## Open choices
 

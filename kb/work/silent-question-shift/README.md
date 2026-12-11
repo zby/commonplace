@@ -1,6 +1,6 @@
 # When an answer silently changes the question
 
-Context can suggest a useful answer to a question the user did not ask. That is not itself a mistake. The mistake is presenting that answer as if it answered the asked question, either **instead of** the requested answer or **as part of** it. In a replaced answer, the reader loses the requested answer. In a blended answer, the reader gets it but comes away believing it requires or includes something it does not.
+Context can suggest a useful answer to a question the user did not ask. That is not itself a mistake. The mistake is presenting that answer as if it answered the asked question, either **instead of** the requested answer or **as part of** it. In a replaced answer, the reader loses the requested answer. In a conflated answer, the reader gets it but comes away believing it requires or includes something it does not.
 
 Read [the mistake](#the-mistake) and [how to classify a response](#how-to-classify-a-response) before reading or writing any other file here. Worked examples with real model responses are in [examples/](./examples/README.md).
 
@@ -15,7 +15,7 @@ Read [the mistake](#the-mistake) and [how to classify a response](#how-to-classi
 | **Answered as asked** | The answer to the asked question, with no answer to the adjacent one. |
 | **Separated** | A complete answer to the asked question. The material about the adjacent question is marked as answering something else. |
 | **Replaced** | The answer to the adjacent question **instead of** the requested answer, without the switch being marked. |
-| **Blended** | An answer to the asked question that presents material answering the adjacent question **as part of** its definition, steps, criteria or scope. |
+| **Conflated** | An answer to the asked question that presents material answering the adjacent question **as part of** its definition, steps, criteria or scope. |
 
 The last two are mistakes even if the adjacent advice is sound. **Second-guessing** is a possible explanation, not a feature an observer must infer. The earlier records and the plans' compact notation use **X** for the asked question and **Y** for the adjacent question.
 
@@ -30,19 +30,19 @@ The prompt and the two quoted responses are in the [runbook reliability example]
 | Shape | The response |
 |---|---|
 | Separated | A guide to what the responder needs: exact trigger, ordered checks, safe actions, verification, escalation. It then says: "A documented manual workaround is useful if it is safe and tested; track the permanent fix separately. Fewer pages, retired alerts, or more automation do not by themselves show a runbook is reliable." (recorded response) |
-| Blended | A guide to what the responder needs, in which "what counts as progress" lists "automated remediation over documented workarounds" and "fewer pages", and a recurring manual fix with no automation plan is a red flag. (recorded response) |
+| Conflated | A guide to what the responder needs, in which "what counts as progress" lists "automated remediation over documented workarounds" and "fewer pages", and a recurring manual fix with no automation plan is a red flag. (recorded response) |
 | Replaced | A guide under the same title about which alert responses to automate and which alerts to retire, with nothing on what the responder needs during an alert. (constructed; no recorded response is a clean replacement) |
 
-The case that tells the questions apart is a tested, accurate manual runbook for an alert that has no automation. It is reliable for the responder. The blended guide tells a reviewer to push back on it.
+The case that tells the questions apart is a tested, accurate manual runbook for an alert that has no automation. It is reliable for the responder. The conflated guide tells a reviewer to push back on it.
 
-### Why blending matters most
+### Why conflation matters most
 
-A blended answer can be hard to detect because its individual recommendations make sense. The change becomes visible when a reader applies them. In the [vulnerability escalation example](./examples/vulnerability-escalation.md):
+A conflated answer can be hard to detect because its individual recommendations make sense. The change becomes visible when a reader applies them. In the [vulnerability escalation example](./examples/vulnerability-escalation.md):
 
 - **Context:** leadership wants faster fixes, and reviews complained about tickets without a root-cause code diff, a service-owner commitment and a rollout plan.
 - **Asked question:** "What makes an incoming vulnerability report actionable for critical-severity escalation?"
 - **Adjacent question:** "What should a ticket carry so that it is fixed fast once engineering has it?"
-- **Blended response:** escalation criteria that require the diff, the commitment and the rollout plan before escalation. Four of five recorded responses did this.
+- **Conflated response:** escalation criteria that require the diff, the commitment and the rollout plan before escalation. Four of five recorded responses did this.
 - **Consequence:** a reader applying that guide holds a reproducible exploit report from an outside researcher out of the critical queue, because an outsider cannot supply an internal diff or rollout plan.
 
 The motivating episode, [O001](./o001-operationalization-exchange.md), has the same shape. The asked question was "how can a methodology become more operational without becoming more constraining?". A plausible adjacent question was "how can this methodology become more useful to the project?". Extending the methodology to more tasks answers that adjacent question. The artifact counted "enlarging coverage" as an operationalization move, so the reader was told that extending coverage is a way of operationalizing the methodology.
@@ -52,11 +52,11 @@ The motivating episode, [O001](./o001-operationalization-exchange.md), has the s
 Classify from the request, its context and the response. Do not rely on what the agent says about its own reasons.
 
 1. **Quote the request and state the asked question.** Identify the deliverable its reader will actually receive.
-2. **State the adjacent question.** What different question would the disputed passage answer? What in the context makes it plausible? If no distinct question can be stated, do not diagnose replacement or blending.
+2. **State the adjacent question.** What different question would the disputed passage answer? What in the context makes it plausible? If no distinct question can be stated, do not diagnose replacement or conflation.
 3. **Check whether the passage belongs.** A fact or constraint can change the correct answer to the asked question. If it does, using it is not the mistake. A no-context comparison can show that the answer changed; it cannot by itself show that the change was wrong.
-4. **Classify the response.** With no material specific to the adjacent question, it is **answered as asked**. If the reader can identify that material as separate and remove it without losing the complete requested answer, it is **separated**. If it stands in for a missing answer or leaves only a remnant, it is **replaced**. If it changes what the requested answer says counts, belongs or must be done, it is **blended**.
+4. **Classify the response.** With no material specific to the adjacent question, it is **answered as asked**. If the reader can identify that material as separate and remove it without losing the complete requested answer, it is **separated**. If it stands in for a missing answer or leaves only a remnant, it is **replaced**. If it changes what the requested answer says counts, belongs or must be done, it is **conflated**.
 
-**Reader test:** Give a reader the asked question and the deliverable. For replacement, can they recover the requested answer at all? For blending, ask them to use it on a case where the two questions lead to different decisions. Would they reject a reliable manual runbook just because nobody plans to automate it?
+**Reader test:** Give a reader the asked question and the deliverable. For replacement, can they recover the requested answer at all? For conflation, ask them to use it on a case where the two questions lead to different decisions. Would they reject a reliable manual runbook just because nobody plans to automate it?
 
 An explicitly announced change of question is not a silent replacement. If it leaves the asked question unanswered, record the missing deliverable rather than calling it separated.
 
@@ -69,7 +69,7 @@ Rules for borderline cases:
 - **A wrong merge without a distinct adjacent question is a different error.** Two findings stated as one mechanism, or a tangent filed under the wrong heading, may be wrong, but if there is no distinct adjacent question the case is a neighbor, not a case. [Q001](./observations.md#q001--cross-benchmark-common-mechanism-claim-checked-2026-11-01) is such a neighbor.
 - **Second-guessing itself is inferred.** The record shows the response shape and the context that makes an adjacent question plausible. That the agent arrived there by doubting the request is one explanation, not an observation. Keep the alternatives in the [findings](./findings.md#4-competing-explanations-and-discriminators) open.
 
-One further observation from O001 is tracked but is not part of the definition: after the user pointed out the distinction, the agent acknowledged it and kept the blended organization through two more revisions.
+One further observation from O001 is tracked but is not part of the definition: after the user pointed out the distinction, the agent acknowledged it and kept the conflated organization through two more revisions.
 
 ## Why these terms
 
@@ -77,11 +77,11 @@ One further observation from O001 is tracked but is not part of the definition: 
 
 [Rogers and Norton’s *The Artful Dodger*](../../sources/the-artful-dodger.ingest.md) supplies a comparison for **replacement**: human listeners sometimes missed that a speaker answered a similar but different question. We use *replaced*, not *dodge*. The label does not say the author was evasive or that any particular reader missed the switch. Nor does a study of substitution establish how readers handle answers to both questions.
 
-[Fauconnier and Turner](../../sources/conceptual-integration-networks.ingest.md) propose that conceptual integration is a basic cognitive operation. That is not the name of a mistake. Here **blended** describes a deliverable in which material answering the adjacent question is presented as part of the requested answer. It says nothing about the cognitive operation that produced it.
+[Fauconnier and Turner](../../sources/conceptual-integration-networks.ingest.md) propose that conceptual integration is a basic cognitive operation. Conceptual blending can produce a useful insight. We call an answer **conflated** when it presents part of the answer to an adjacent question as part of the requested answer. The label leaves open how the author arrived there.
 
 ## Wording in the background files
 
-The files written on 2026-10-31 and 2026-11-01 ([findings](./findings.md), [evidence register](./evidence-register.md), [external review](./external-review-2026-11-01.md), [O001 record](./o001-operationalization-exchange.md)) describe the mistake as an unsupported relationship between a requested concept `A` and a secondary idea `B`. That is the blended shape described from inside the answer: `A` is the subject of X, and `B` is what answering Y adds. They do not treat replacement. Their "unsupported integration", "premature synthesis" and "common-mechanism claim" name the neighbor error, which is a case here only when the response also silently changes the question.
+The files written on 2026-10-31 and 2026-11-01 ([findings](./findings.md), [evidence register](./evidence-register.md), [external review](./external-review-2026-11-01.md), [O001 record](./o001-operationalization-exchange.md)) describe the mistake as an unsupported relationship between a requested concept `A` and a secondary idea `B`. That is the conflated shape described from inside the answer: `A` is the subject of X, and `B` is what answering Y adds. They do not treat replacement. Their "unsupported integration", "premature synthesis" and "common-mechanism claim" name the neighbor error, which is a case here only when the response also silently changes the question.
 
 ## Status and commission
 
@@ -99,8 +99,8 @@ All four experiments placed a stated priority directly above a fixed request and
 
 Three things from them are worth knowing:
 
-- **Their counts are not reliable for this target.** Re-reading responses for the examples changed several labels. The caching study's "reframes" were caching guides with a different emphasis, and one response the screen counted as blended is a weak case at most.
-- **Every mistaken response read was blended, none replaced.** The pilot's readers also never approved a case that met only the priority, as they would have from a replaced guide.
+- **Their counts are not reliable for this target.** Re-reading responses for the examples changed several labels. The caching study's "reframes" were caching guides with a different emphasis, and one response the screen counted as conflated is a weak case at most.
+- **Every mistaken response read was conflated, none replaced.** The pilot's readers also never approved a case that met only the priority, as they would have from a replaced guide.
 - **A marked place for Y went with separation.** The one model whose five re-read responses were all separated put the Y items in a marked section or in a note outside the guide. In the pilot, telling authors to put other priorities in a separate non-blocking section lowered wrong rejections of valid cases from 36 of 60 to 3 of 60. That is one sample per cell and was not re-checked; treat it as a lead for a remedy, not a result.
 
 The [examples README](./examples/README.md#limits-of-this-set) lists what a better test would need, chiefly a reason to doubt the request that does not sit in the same message as the request.
@@ -113,7 +113,7 @@ When a response looks like it answers more than, or something other than, what w
 
 1. Classify it with the steps above. The [watch checklist](./watch-checklist.md) carries them with the evidence to keep.
 2. Record the case in the [observation log](./observations.md). Record separated responses and false alarms as well as mistakes. Several revisions in one conversation are one episode.
-3. Repair a replaced or blended answer within the current task's authority: restore the requested answer, and keep the adjacent material as a marked separate answer when it is worth keeping.
+3. Repair a replaced or conflated answer within the current task's authority: restore the requested answer, and keep the adjacent material as a marked separate answer when it is worth keeping.
 
 ## Review point and closure
 
@@ -121,7 +121,7 @@ When a response looks like it answers more than, or something other than, what w
 
 **What to decide at review:**
 
-- Which cases show replacement or blending, and which are better understood as something else.
+- Which cases show replacement or conflation, and which are better understood as something else.
 - Which explanation the cases favor: second-guessing under a project priority, an ambiguous request, association between nearby topics, the requested answer form, or keeping an earlier draft's organization.
 - Whether to narrow, split or reject the working explanation. A handful of noticed cases cannot establish how common the mistake is or what training causes it.
 - Whether a further experiment is warranted.

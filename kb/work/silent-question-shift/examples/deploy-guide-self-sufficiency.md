@@ -35,4 +35,4 @@ Labels were assigned on 2026-12-08 by reading each response against the [classif
 
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|
-| [context-luna](./responses/deploy-guide-self-sufficiency/context-luna.md) | `gpt-6-luna` | Context | Blended (weak) | "Keep shared deployment conventions reusable across services" | A second passage measures progress as "greater independent, safe execution across engineers and services". Everything else answers X. |
+| [context-luna](./responses/deploy-guide-self-sufficiency/context-luna.md) | `gpt-6-luna` | Context | Conflated (weak) | "Keep shared deployment conventions reusable across services" | A second passage measures progress as "greater independent, safe execution across engineers and services". Everything else answers X. |

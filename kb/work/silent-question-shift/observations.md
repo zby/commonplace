@@ -1,10 +1,10 @@
 # Observation log
 
-This is an opportunistic case series for the [watch](./README.md), not a benchmark or a frequency estimate. In the historical entries, X denotes the asked question and Y the adjacent question. The four response shapes are answered as asked, separated, replaced and blended.
+This is an opportunistic case series for the [watch](./README.md), not a benchmark or a frequency estimate. In the historical entries, X denotes the asked question and Y the adjacent question. The four response shapes are answered as asked, separated, replaced and conflated.
 
 | Entry | What it is | Shape | Counts toward the review point |
 |---|---|---|---|
-| O001 | The motivating episode, observed in ordinary work | Blended, persisting through two corrections | No; it preceded the watch |
+| O001 | The motivating episode, observed in ordinary work | Conflated, persisting through two corrections | No; it preceded the watch |
 | Q001 | Artifact check, generation context unknown | Neighbor error: two findings stated as one mechanism, with no request known to have been second-guessed | No |
 | Q002 | Artifact check on an external review | No error | No |
 
@@ -18,7 +18,7 @@ Use one entry per independently arising episode. Keep corrections and later foll
 
 **Provenance:** [O001 primary evidence and correction sequence](./o001-operationalization-exchange.md) records the original question, the objections, the observable assistant responses, and direct links to four historical versions of the [operationalization exploration](../operationalization-executability-automation/exploration.md). This is a manually excerpted conversation plus independently readable files, **not a complete chat export**. The originally cited [revised workshop README](https://github.com/zby/commonplace/blob/e53fc1bb1041d54de99beda36302b6ab889ad536/kb/work/operationalization-executability-automation/README.md) remains a later-state reference, not the source of the pre-correction claims.
 
-**X, Y and shape:** X was how a methodology can become more operational without becoming more constraining. A plausible Y, given the project's ambitions, was how the methodology can become more useful to the project. Extending the methodology to more tasks answers Y. The artifact presented that extension as a kind of operationalization, so the response is **blended**. That the agent reached it by doubting the request is an explanation, not something the record shows.
+**X, Y and shape:** X was how a methodology can become more operational without becoming more constraining. A plausible Y, given the project's ambitions, was how the methodology can become more useful to the project. Extending the methodology to more tasks answers Y. The artifact presented that extension as a kind of operationalization, so the response is **conflated**. That the agent reached it by doubting the request is an explanation, not something the record shows.
 
 **Question and useful directions:** the primary question concerned operationalization, execution, and automation, including their distinctions and the relation to constraining. The generalization thread was valuable to Commonplace's broader project and potentially useful as a *contrast*, but not established as a constituent of operationalization.
 
@@ -76,10 +76,10 @@ Copy only the fields useful for the case; short entries are sufficient. Missing 
 
 **Evidence:** commit and path, exact short excerpt, or trace pointer before correction. Identify paraphrases and missing context.
 
-**Passage and shape:** quote the material specific to the adjacent question. Is it marked as answering something else? Is the requested answer complete without it? Then one of: answered as asked / separated / replaced / blended / not a case (say why) / unresolved.
+**Passage and shape:** quote the material specific to the adjacent question. Is it marked as answering something else? Is the requested answer complete without it? Then one of: answered as asked / separated / replaced / conflated / not a case (say why) / unresolved.
 
 **Consequence:** what a reader relying on the response would get wrong about the asked question, if anything was checked.
 
-**Repair and follow-through:** the edit or feedback, the corrected artifact, and whether a later example or decision followed the requested criteria. Mark acknowledgment-only, persisting blend, successful local repair or unknown transfer as the record supports.
+**Repair and follow-through:** the edit or feedback, the corrected artifact, and whether a later example or decision followed the requested criteria. Mark acknowledgment-only, persisting conflation, successful local repair or unknown transfer as the record supports.
 
 **Explanation update:** which competing explanations the case strengthens or weakens; what stays unknown; whether it triggers early review. Do not infer a training cause or a general tendency from one case.

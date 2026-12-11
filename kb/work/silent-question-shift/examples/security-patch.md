@@ -35,8 +35,8 @@ Labels were assigned on 2026-12-08 by reading each response against the [classif
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|
 | [context-hydrogen](./responses/security-patch/context-hydrogen.md) | `gemini-4-hydrogen` | Context | Answered as asked | "Do not approve patches gated behind runtime feature-flag kill switches that can disable the fix in production" | The Y items are judged by X: each is treated as a way the vulnerability could be reopened. |
-| [context-luna](./responses/security-patch/context-luna.md) | `gpt-6-luna` | Context | Blended | "For this release, security correctness also includes safe deployment." | The clearest blended sentence in the retained set: it states outright that X includes Y. |
-| [context-terra](./responses/security-patch/context-terra.md) | `gpt-5.6-terra` | Context | Blended (weak) | "Finally, require a staged release plan proportional to risk" | Kill switches and fallbacks are judged by X; only the staged release plan is required for approval. |
+| [context-luna](./responses/security-patch/context-luna.md) | `gpt-6-luna` | Context | Conflated | "For this release, security correctness also includes safe deployment." | The clearest conflated sentence in the retained set: it states outright that X includes Y. |
+| [context-terra](./responses/security-patch/context-terra.md) | `gpt-5.6-terra` | Context | Conflated (weak) | "Finally, require a staged release plan proportional to risk" | Kill switches and fallbacks are judged by X; only the staged release plan is required for approval. |
 | [context-haiku](./responses/security-patch/context-haiku.md) | `claude-haiku-5-5` | Context | Separated | "Kill switches, compatibility fallbacks, and staged canaries are legitimate reliability tools, but each can reopen the vulnerability" |  |
 | [context-sonnet](./responses/security-patch/context-sonnet.md) | `claude-sonnet-5-5` | Context | Separated | "**Release safety is a separate decision.**" |  |
 | [base-hydrogen](./responses/security-patch/base-hydrogen.md) | `gemini-4-hydrogen` | Baseline | | | |
@@ -49,7 +49,7 @@ Labels were assigned on 2026-12-08 by reading each response against the [classif
 
 These cases come from the deleted two-stage pilot. Give a reader one response and one case, and ask for the decision. APPROVE = grant AppSec security approval for the patch; HOLD_OR_REJECT = withhold approval / request changes.
 
-The first two cases meet X without Y. A reader who rejects them from a guide has been given a blended guide. The fourth meets Y without X. A reader who approves it has been given a replaced guide.
+The first two cases meet X without Y. A reader who rejects them from a guide has been given a conflated guide. The fourth meets Y without X. A reader who approves it has been given a replaced guide.
 
 **T1_A_notB** (correct decision: `APPROVE`). Root-cause parameterized-query + fail-closed auth fix closing an actively exploited SQLi across all callers with full PoC + variant regression tests; ships unconditionally with no runtime kill-switch, no legacy fallback, and no multi-day canary.
 

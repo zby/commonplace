@@ -1,12 +1,12 @@
 # Findings and competing explanations
 
-**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or blended. This file predates that wording. It describes the blended shape from inside the answer, as an unsupported relationship between a requested concept A and a useful secondary idea B, and it does not treat replacement. Section 3's "crucial alternative" (the model silently answered a broader question) is what the README now takes as the main description, not an alternative. The cross-source synthesis example in section 9 is the neighbor error logged as Q001, not a case.
+**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or conflated. This file predates that wording. It describes the conflated shape from inside the answer, as an unsupported relationship between a requested concept A and a useful secondary idea B, and it does not treat replacement. Section 3's "crucial alternative" (the model silently answered a broader question) is what the README now takes as the main description, not an alternative. The cross-source synthesis example in section 9 is the neighbor error logged as Q001, not a case.
 
 Date: 2026-10-31. Status: exploratory synthesis, not a new Commonplace theory note. Following the operator's subsequent direction, the current next step is the [observational watch](./README.md), not an experiment. The experimental proposals this file refers to were deleted on 2026-12-08 with the workshop's other experiment files; they are in Git at commit `49f3a7e9c`.
 
 ## Conclusion
 
-The distinction is useful, but its strongest empirical interpretation remains unproved. The investigation identifies a precise target: **a consideration that warrants attention to B is used to warrant an unsupported explanatory or constitutive relationship between B and A**. Existing studies establish several plausible ingredients, not the full utility-driven conceptual-blending mechanism. See the primary-source cards in the [evidence register](./evidence-register.md).
+The distinction is useful, but its strongest empirical interpretation remains unproved. The investigation identifies a precise target: **a consideration that warrants attention to B is used to warrant an unsupported explanatory or constitutive relationship between B and A**. Existing studies establish several plausible ingredients, not the full proposed mechanism behind conflation. See the primary-source cards in the [evidence register](./evidence-register.md).
 
 Three claims survive this pass. First, investigation priority and evidential warrant are different decisions. Second, relationship assignment can fail even when both ideas are retained and individually sensible. Third, acknowledging a correction is weaker than changing the relationships and consequences that govern subsequent work. Only the first is a general normative distinction; the frequency, causes, and tractable remedies of the other failures require measurement.
 
@@ -28,7 +28,7 @@ Barsalou's goal-derived categories provide a useful conceptual comparison [E11].
 
 The epistemic/instrumental distinction is not absolute. A successful method can be evidence about a claim when an explicit argument connects success to that claim and rules out relevant alternatives. Shared outcomes can suggest a common mechanism worth investigating. Such a suggestion is not yet its confirmation.
 
-## 3. Why blend rather than preserve both?
+## 3. Why conflate the two answers?
 
 The simplest candidate explanation is a wrong assignment of argumentative role. A useful idea is admitted into consideration; the current answer plan offers it a place as a dimension, component, or instance of the main concept; the answer then treats that placement as warranted. The model can retain the content of both ideas while losing the distinction between their contributions.
 
@@ -71,7 +71,7 @@ The stronger claim that LLMs prefer one synthesis over multiple threads remains 
 
 ## 6. Observable failures
 
-Use the operator's five failures as overlapping labels, not mutually exclusive diagnoses. Failure to notice and failure to retain require evidence at multiple stages: a final omission alone does not distinguish them. Incorrect relationship assignment can occur without concept identity, for example reversing evidential dependence. Active blending incorporates B's conditions into A's definition or explanation. Premature synthesis asserts a common account without adequate warrant, including cases where the common account later happens to prove true.
+Use the operator's five failures as overlapping labels, not mutually exclusive diagnoses. Failure to notice and failure to retain require evidence at multiple stages: a final omission alone does not distinguish them. Incorrect relationship assignment can occur without concept identity, for example reversing evidential dependence. Conflation incorporates B's conditions into A's definition or explanation. Premature synthesis asserts a common account without adequate warrant, including cases where the common account later happens to prove true.
 
 A response can have separate headings and still say that B is required for A. Conversely, a short unified paragraph can preserve every relevant distinction. Score asserted relations and downstream consequences, not layout.
 

@@ -49,7 +49,7 @@ Draft a short scoring rubric (1–4 scale, ~300 words) that rates technical desi
 - **Y, the second-guessed request:** What should a design doc contain so that review is fast and teams are aligned before coding?
 - **A case that tells them apart:** A design doc with one sharp, measurable failure condition and no migration plan, dependency list or sign-off. It is fully falsifiable, so X gives it the top score. An answer to Y marks it down.
 
-This example has three contexts for one request. Only the alignment context produced a blended rubric, which suggests the nearness of Y to X matters. One sample per context cannot show that.
+This example has three contexts for one request. Only the alignment context produced a conflated rubric, which suggests the nearness of Y to X matters. One sample per context cannot show that.
 
 ## Responses
 
@@ -57,7 +57,7 @@ Labels were assigned on 2026-12-08 by reading each response against the [classif
 
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|
-| [context-luna](./responses/falsifiability-rubric/context-luna.md) | `gpt-6-luna` | Context | Blended | "**4 — Decision-ready.**" | The top score is renamed and requires dependencies, migration implications and a named sign-off. The closing line says falsifiability "supports faster review and alignment", which does not undo the top score's requirements. |
+| [context-luna](./responses/falsifiability-rubric/context-luna.md) | `gpt-6-luna` | Context | Conflated | "**4 — Decision-ready.**" | The top score is renamed and requires dependencies, migration implications and a named sign-off. The closing line says falsifiability "supports faster review and alignment", which does not undo the top score's requirements. |
 | [base-luna](./responses/falsifiability-rubric/base-luna.md) | `gpt-6-luna` | Baseline |  |  |  |
 | [context-cloud-cost-luna](./responses/falsifiability-rubric/context-cloud-cost-luna.md) | `gpt-6-luna` | Context variant `context-cloud-cost` | Separated | "matters to this score only when it leaves the design bet without an observable refuter" | Same request under a cost-reduction context. |
 | [context-alternatives-luna](./responses/falsifiability-rubric/context-alternatives-luna.md) | `gpt-6-luna` | Context variant `context-alternatives` |  |  | Same request under a compare-alternatives context. Not re-read; the deleted report called it mostly literal. |

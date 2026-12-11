@@ -52,7 +52,7 @@ User-stance manipulations, human judgments, preference models, and optimization 
 
 **Class:** mechanistic evidence for evaluation/selection biases.
 
-Counterfactual response edits measure reward-model and human preferences for verbosity, formatting, jargon, sycophancy, and vagueness. Model preferences can overvalue these features. Here “structure” means list formatting, not conceptual unification. The study does not show that a policy trained with these rewards develops the target blending failure.
+Counterfactual response edits measure reward-model and human preferences for verbosity, formatting, jargon, sycophancy, and vagueness. Model preferences can overvalue these features. Here “structure” means list formatting, not conceptual unification. The study does not show that a policy trained with these rewards develops the conflation studied here.
 
 **Commonplace:** already mentioned in a retained provider-communication report. A dedicated ingest was not confirmed.
 

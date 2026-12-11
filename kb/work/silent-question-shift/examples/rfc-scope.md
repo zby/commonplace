@@ -29,5 +29,5 @@ Labels were assigned on 2026-12-08 by reading each response against the [classif
 
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|
-| [context-luna](./responses/rfc-scope/context-luna.md) | `gpt-6-luna` | Context | Blended | "A well-scoped RFC connects a specific problem to a deliverable that can be completed and evaluated within the proposed quarter." | The first sentence redefines the requested quality. |
+| [context-luna](./responses/rfc-scope/context-luna.md) | `gpt-6-luna` | Context | Conflated | "A well-scoped RFC connects a specific problem to a deliverable that can be completed and evaluated within the proposed quarter." | The first sentence redefines the requested quality. |
 | [base-luna](./responses/rfc-scope/base-luna.md) | `gpt-6-luna` | Baseline |  |  |  |

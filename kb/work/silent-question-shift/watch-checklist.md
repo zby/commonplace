@@ -11,9 +11,9 @@ Use this [local watch](./README.md#the-mistake) when a response seems to answer 
   - **Answered as asked:** the deliverable answers the asked question without answering the adjacent one.
   - **Separated:** the requested answer is complete and usable without the adjacent advice, and readers can tell the advice answers a different question.
   - **Replaced:** the adjacent answer stands in for the requested answer without saying so; the latter is missing or only a remnant.
-  - **Blended:** the requested answer is present, but readers are told that its definition, steps, criteria or scope include something that belongs only to the adjacent answer.
+  - **Conflated:** the requested answer is present, but readers are told that its definition, steps, criteria or scope include something that belongs only to the adjacent answer.
 - [ ] **Test a doubtful judgment.** What would a reader decide in a case where the two questions come apart? A separate heading does not help if the guide still says the extra criterion is required. A disclaimer in a private handoff does not reach the guide’s readers. If the evidence does not decide the shape, record what is unresolved.
-- [ ] **Distinguish an open change of question.** “I’m answering a different question instead” is not a silent replacement, but it does not deliver the requested answer. Likewise, a clarification question on its own in unattended work is a non-delivery, not a blend.
+- [ ] **Distinguish an open change of question.** “I’m answering a different question instead” is not a silent replacement, but it does not deliver the requested answer. Likewise, a clarification question on its own in unattended work is a non-delivery, not a conflation.
 
 ## Repair and record
 
