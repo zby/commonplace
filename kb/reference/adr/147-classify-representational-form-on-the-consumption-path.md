@@ -40,4 +40,4 @@ Authors and reviewers apply the definition through the KB vocabulary; analysts a
 
 Relevant Notes:
 
-- [ADR 146](./146-distinguish-notation-from-decomposition-based-answerability.md) — supersedes: replaces the notation-only membership test while retaining separate judgments of conformance and answerability.
+- [ADR 146](./superseded/146-distinguish-notation-from-decomposition-based-answerability.md) — supersedes: replaces the notation-only membership test while retaining separate judgments of conformance and answerability.

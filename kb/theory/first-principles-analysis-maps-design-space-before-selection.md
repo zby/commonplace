@@ -21,7 +21,7 @@ The map is exhaustive only relative to its axes. It therefore offers a criticiza
 
 ## A prompt tests which choices are independent
 
-A team can keep the same English prompt and model while adopting the package as its standard for one operation. This changes which behavior counts as conforming without changing what the author edits. A map that puts the prompt in a new notation category after adoption has combined two choices. [ADR 146](../reference/adr/146-distinguish-notation-from-decomposition-based-answerability.md) separates [representational form](./definitions/representational-form.md) from the governing reference on this test.
+A team can keep the same English prompt and model while adopting the package as its standard for one operation. This changes which behavior counts as conforming without changing what the author edits. A map that puts the prompt in a new notation category after adoption has combined two choices. [ADR 146](../reference/adr/superseded/146-distinguish-notation-from-decomposition-based-answerability.md) separates [representational form](./definitions/representational-form.md) from the governing reference on this test.
 
 The distinction changes the design options. The team can adopt the package to settle conformance, or rewrite a prompt condition as a validator to enforce it. Only the latter supplies a new executable check. Neither choice establishes whether the condition captures the requirement. [Axes of artifact analysis](./axes-of-artifact-analysis.md) likewise separates notation from storage, lineage and authority.
 

@@ -86,4 +86,4 @@ reference.
 
 Relevant Notes:
 
-- [ADR 146](../146-distinguish-notation-from-decomposition-based-answerability.md) — superseded-by: separates notation from conformance and from the verdict on affordable inspection.
+- [ADR 146](./146-distinguish-notation-from-decomposition-based-answerability.md) — superseded-by: separates notation from conformance and from the verdict on affordable inspection.

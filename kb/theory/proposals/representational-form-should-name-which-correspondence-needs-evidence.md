@@ -5,7 +5,7 @@ type: theory/types/theory-proposal.md
 
 # Representational form should name which correspondence needs evidence
 
-This proposal would restore [representational form](../definitions/representational-form.md) as a property of an artifact **on a consumption path**: which distinctions does the artifact express directly, and how does its consumer use those expressions? The definition before [ADR 146](../../reference/adr/146-distinguish-notation-from-decomposition-based-answerability.md) already distinguished the same artifact under different consumers. Restore that distinction, with one difference from the older rule: adopting an implementation as the standard of correct execution does not, by itself, change form. For analysis, start in the terms of the job the artifact is used to do. That is a reading convention, not a third field in the definition.
+This proposal would restore [representational form](../definitions/representational-form.md) as a property of an artifact **on a consumption path**: which distinctions does the artifact express directly, and how does its consumer use those expressions? The definition before [ADR 146](../../reference/adr/superseded/146-distinguish-notation-from-decomposition-based-answerability.md) already distinguished the same artifact under different consumers. Restore that distinction, with one difference from the older rule: adopting an implementation as the standard of correct execution does not, by itself, change form. For analysis, start in the terms of the job the artifact is used to do. That is a reading convention, not a third field in the definition.
 
 ## What changes form
 
