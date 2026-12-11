@@ -1,13 +1,13 @@
 ---
 description: "Classify an operative part by notation, use the governing reference for conformance, and report what an inspector can derive using decomposition-based answerability."
 type: reference/types/adr.md
-status: accepted
+status: superseded
 tags: []
 ---
 
 # 146 — Distinguish notation from decomposition-based answerability
 
-**Status:** accepted
+**Status:** superseded
 **Date:** 2026-12-09
 
 ## Context
@@ -81,3 +81,4 @@ One choice is deferred: adding a verdict field to analysis records. The method h
 Relevant Notes:
 
 - [ADR 124](./superseded/124-retire-unique-operational-semantics-as-the-form-criterion.md) — supersedes: replaces the path-relative membership test with notation at the stated layer; retains the distinction between conformance and task adequacy.
+- [ADR 147](./147-classify-representational-form-on-the-consumption-path.md) — superseded-by: restores consumption-path classification without making package adoption a change of form.
