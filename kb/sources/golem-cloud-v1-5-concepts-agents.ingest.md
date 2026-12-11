@@ -26,7 +26,18 @@ The page defines Golem's "agent" as the platform's unit of work: a running insta
 
 ## Quotes
 
-No source quotes have been retained yet.
+> When a new version of a **component** is created (by deploying a new version of the component, changing its type or installing plugins to it), the existing agents continue to run using the version they have been created with. Existing agents have to be explicitly updated to a new version if needed.
+> --- `kb/sources/.snapshots/golem-cloud-v1-5-concepts-agents.md` @ `sha256:3d4aa370a35b9cb10da74c5c6ad8c3c7bb548f66ec2d958b040c4b01f87b55d9` — Agent Update
+
+> The executor interrupts the agent, reloads it using the new component version and then replays the agent’s oplog from the beginning of time. If the replay succeeds with the new codebase, the agent continues running from where it was interrupted, but now on the new component version. If the replay fails, the agent gets reverted to the original component version and continues running with that.
+> --- `kb/sources/.snapshots/golem-cloud-v1-5-concepts-agents.md` @ `sha256:3d4aa370a35b9cb10da74c5c6ad8c3c7bb548f66ec2d958b040c4b01f87b55d9` — Automatic update details
+
+> How can the replay fail? Golem performs **divergence detection** during replay. The following situations are considered divergences:
+> --- `kb/sources/.snapshots/golem-cloud-v1-5-concepts-agents.md` @ `sha256:3d4aa370a35b9cb10da74c5c6ad8c3c7bb548f66ec2d958b040c4b01f87b55d9` — Automatic update details
+
+> - **Invocation result divergence** . If the new component produces a different result value for a past invocation than the old one
+> - **Side effect divergence** . If the new component would perform different side effects (such as HTTP requests, generating random numbers, accessing the current time, etc) than the ones that have been recorded.
+> --- `kb/sources/.snapshots/golem-cloud-v1-5-concepts-agents.md` @ `sha256:3d4aa370a35b9cb10da74c5c6ad8c3c7bb548f66ec2d958b040c4b01f87b55d9` — Automatic update details, divergence kinds
 
 ## Connections Found
 

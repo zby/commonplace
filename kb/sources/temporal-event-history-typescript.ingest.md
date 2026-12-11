@@ -26,7 +26,21 @@ Using a pizza-order Workflow, the page shows which TypeScript statements emit Co
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Commands the Worker creates during Replay are matched against the
+> Event History instead of being issued, so Activities don't run again. The Worker uses the results stored in the`ActivityTaskCompleted` Events.
+> --- `kb/sources/.snapshots/temporal-event-history-typescript.md` @ `sha256:29223a559f509fec66864b00e46cb6d0c472acf7583d8979ac7b9eb59a28aae5` — History Replay phase of the crash walkthrough
+
+> A Workflow Definition is deterministic if every execution of it produces the same Commands in the same sequence given the same input.
+> --- `kb/sources/.snapshots/temporal-event-history-typescript.md` @ `sha256:29223a559f509fec66864b00e46cb6d0c472acf7583d8979ac7b9eb59a28aae5` — determinism definition
+
+> During Replay, the Worker runs
+> the Workflow code again to produce a set of Commands which is compared against the sequence of Commands in the Event
+> History.
+> --- `kb/sources/.snapshots/temporal-event-history-typescript.md` @ `sha256:29223a559f509fec66864b00e46cb6d0c472acf7583d8979ac7b9eb59a28aae5` — non-deterministic Workflow section
+
+> During Replay, the random number is 14, so the Workflow skips the Timer and produces a
+> `ScheduleActivityTask` Command where the Event History expects `StartTimer`. That mismatch is what makes Replay fail.
+> --- `kb/sources/.snapshots/temporal-event-history-typescript.md` @ `sha256:29223a559f509fec66864b00e46cb6d0c472acf7583d8979ac7b9eb59a28aae5` — mismatch example
 
 ## Connections Found
 

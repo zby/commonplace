@@ -26,7 +26,17 @@ The page defines four reliability properties — resiliency (external failures),
 
 ## Quotes
 
-No source quotes have been retained yet.
+> However, for remote operations, such as invoking an HTTP API, Golem cannot generally guarantee exactly-once semantics. This is because a failure event may occur after a request has been sent, but before the response has been received. In this scenario, during the recovery, the request must be retried, which may lead to the remote system processing the same request multiple times.
+> --- `kb/sources/.snapshots/golem-cloud-v1-5-concepts-reliability.md` @ `sha256:cf5f07b165540cd0c21b46029f3a7482c70cb00b7da7cb72b3034509eaaa544f` — Execution Semantics
+
+> To mitigate this issue, you should consider using HTTP APIs that support the
+> [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) .
+> This header allows you to provide a unique key for each request, which the
+> remote system can use to ensure that the request is idempotent.
+> --- `kb/sources/.snapshots/golem-cloud-v1-5-concepts-reliability.md` @ `sha256:cf5f07b165540cd0c21b46029f3a7482c70cb00b7da7cb72b3034509eaaa544f` — Execution Semantics
+
+> Idempotency keys guarantee exactly-once semantics for requests that support them, ensuring that the remote system can safely process the request multiple times without causing any side effects.
+> --- `kb/sources/.snapshots/golem-cloud-v1-5-concepts-reliability.md` @ `sha256:cf5f07b165540cd0c21b46029f3a7482c70cb00b7da7cb72b3034509eaaa544f` — Execution Semantics
 
 ## Connections Found
 
