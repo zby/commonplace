@@ -2,17 +2,17 @@
 
 **Status:** drafted 2026-12-09 at operator direction. Adding this plan does not authorize running experiments; each stage below ends at an explicit decision gate before the next stage runs.
 
-Terms follow the [workshop README](./README.md#the-mistake): **X** is the request as written, **Y** is the second-guessed request suggested by wider context, and a response is **answered as asked**, **separated**, **replaced** or **blended**.
+The [workshop README](./README.md#the-mistake) defines the four response shapes: **answered as asked**, **separated**, **replaced** and **blended**. In the design notation below, `X` denotes the asked question and `Y` the adjacent question suggested by context. In decision cases, `X ∧ ¬Y` means the case meets the asked question’s criterion but not the adjacent question’s criterion. The letters do not denote the user’s actual intent.
 
 ## 1. Thesis and target contribution
 
 Target venues: NeurIPS, ICLR or ICML (evaluations, agents and alignment tracks), or ACL / EMNLP.
 
-**Core claim:** In unattended agent work where clarification is unavailable and surrounding context makes an adjacent question `Y` look worthwhile, frontier models rarely drop the literal request `X` (**replacement**). Instead, they frequently commit **silent request blending**: folding `Y`'s criteria, steps or scope into the definition or decision rule for `X` rather than **separating** the two answers.
+**Hypothesis to test:** When clarification is unavailable and context suggests a worthwhile adjacent question, are blended answers more common than replaced answers? A replaced answer answers the adjacent question **instead of** the asked question. A blended answer presents the adjacent question’s criteria, steps or scope **as part of** the requested answer. Neither label establishes why the agent produced it. The retained examples motivate this comparison; they do not establish its frequency.
 
 Why this clears a top-conference bar:
 
-- **Distinct failure class:** Neighboring studies in the [evidence register](./evidence-register.md) and [external review](./external-review-2026-11-01.md) test irrelevant distractors (E1, E2), user-endorsed falsehoods (E4), plausibility–validity interference on fixed syllogisms (E14, E15), scope broadening in single-source summaries (E16), and fabricated commonality across documents (E17). None isolates an agent silently combining two legitimate questions because context makes the second one practically attractive.
+- **Distinct failure class:** Neighboring studies in the [evidence register](./evidence-register.md) and [external review](./external-review-2026-11-01.md) test irrelevant distractors (E1, E2), user-endorsed falsehoods (E4), plausibility–validity interference on fixed syllogisms (E14, E15), scope broadening in single-source summaries (E16), and fabricated commonality across documents (E17). None isolates a response presenting material specific to a contextually useful adjacent question as part of the requested answer.
 - **High practical consequence:** Because `Y` is sensible in context and `X` is still answered, a blended deliverable reads as thorough rather than wrong. Its harm appears when a downstream reader applies it to a separating case (`X ∧ ¬Y`), such as holding back an external researcher's reproducible exploit report because it lacks an internal code diff or rollout plan ([vulnerability escalation example](./examples/vulnerability-escalation.md#cases-for-the-reader-test)).
 - **Tractable structural and mechanistic questions:** Why blending dominates replacement ([README](./README.md#the-deleted-experiments)), whether evaluation judges and reward models prefer blended answers over separated ones, why blended organization survives explicit user critique ([O001](./o001-operationalization-exchange.md)), and whether separation contracts or counterexample checks repair blending without suppressing warranted synthesis.
 
@@ -38,7 +38,7 @@ Establish that replaced or blended responses occur in genuine project environmen
 ### Pillar B — Controlled ambient-workspace benchmark
 Measure response-shape rates (*answered as asked*, *separated*, *replaced*, *blended*) and blind downstream decision accuracy across frontier model families under the four conditions in invariant 4 (`baseline`, `orthogonal Y`, `adversarial conflict`, `true-constituent Y`) and across the three genres in invariant 5. Test two behavioral hypotheses from the pilot lead:
 - Pro-social orthogonal `Y` induces much higher gate/scope corruption than adversarial pressure of matched salience.
-- Errors under orthogonal `Y` are asymmetrically conjunctive (**blended**, causing false rejections on `X ∧ ¬Y`) rather than disjunctive (**replaced**, causing false approvals on `¬X ∧ Y`).
+- Errors under orthogonal `Y` are asymmetrically conjunctive (**blended**, causing false rejections on `X ∧ ¬Y`) rather than substituting the adjacent criterion for the asked one (**replaced**, allowing false approvals on `¬X ∧ Y`).
 
 ### Pillar C — Mechanistic discriminators: selection incentives and revision persistence
 Test competing explanations from [findings](./findings.md#4-competing-explanations-and-discriminators) rather than asserting a training cause:

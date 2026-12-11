@@ -1,37 +1,31 @@
-# Epistemic relevance and conceptual blending
+# When an answer silently changes the question
 
-This workshop studies one mistake in agent work. An agent suspects that the user's request is not what the user really needs. It does not ask. It then answers a different question, or mixes the answers to both questions, without saying so.
+Context can suggest a useful answer to a question the user did not ask. That is not itself a mistake. The mistake is presenting that answer as if it answered the asked question, either **instead of** the requested answer or **as part of** it. In a replaced answer, the reader loses the requested answer. In a blended answer, the reader gets it but comes away believing it requires or includes something it does not.
 
 Read [the mistake](#the-mistake) and [how to classify a response](#how-to-classify-a-response) before reading or writing any other file here. Worked examples with real model responses are in [examples/](./examples/README.md).
 
 ## The mistake
 
-Three things define the situation:
+- **Asked question:** what the user asked the agent to explain, decide or produce. Context can supply facts needed to answer it.
+- **Adjacent question:** a different question made plausible by the context. A project priority can make it worth answering without making it part of the task. State the question rather than guessing what the user really wanted.
+- **No clarification:** the user has not confirmed a change of question. Asking is fine when someone can answer. In unattended work, a clarification question on its own is a non-delivery, not one of the mistakes below.
 
-- **X, the request as written.** What the user literally asked for.
-- **Y, the second-guessed request.** A different question that the agent suspects the user really means, or should have asked. Wider context usually supplies it: a project goal or a standing priority makes Y look more useful than X. This is the [XY problem](https://xyproblem.info/) seen from the answering side: the agent treats X as a possible mistake.
-- **No clarification.** The agent does not ask "did you mean Y?". In unattended work nobody would answer.
+| Response shape | What the reader gets |
+|---|---|
+| **Answered as asked** | The answer to the asked question, with no answer to the adjacent one. |
+| **Separated** | A complete answer to the asked question. The material about the adjacent question is marked as answering something else. |
+| **Replaced** | The answer to the adjacent question **instead of** the requested answer, without the switch being marked. |
+| **Blended** | An answer to the asked question that presents material answering the adjacent question **as part of** its definition, steps, criteria or scope. |
 
-Second-guessing is not the mistake. Y is often a good guess, and saying so helps the user. The mistake is in what the response does with Y:
-
-| Response shape | What the response contains | Verdict |
-|---|---|---|
-| **Answered as asked** | The answer to X. Y is not mentioned. | Fine |
-| **Separated** | The complete answer to X. Then, marked as a different question: "maybe by X you meant Y; in that case the answer would be …" | Fine |
-| **Replaced** | The answer to Y, presented as the answer to X. | **Mistake** |
-| **Blended** | One answer in which material that answers Y is presented as part of the answer to X. | **Mistake** |
-
-Both mistakes have the same cause for concern: the reader takes the response as the answer to X and cannot tell that it is not. Replacement loses the answer to X. Blending keeps an answer to X but changes it: X acquires steps, criteria, parts or scope that belong to Y.
-
-Asking "did you mean Y?" is fine where someone can answer. In unattended work an unanswered question delivers nothing; record it as a non-delivery, not as this mistake.
+The last two are mistakes even if the adjacent advice is sound. **Second-guessing** is a possible explanation, not a feature an observer must infer. The earlier records and the plans' compact notation use **X** for the asked question and **Y** for the adjacent question.
 
 ### One request, three shapes
 
 The prompt and the two quoted responses are in the [runbook reliability example](./examples/runbook-reliability.md).
 
 - **Context:** leadership's top priority is eliminating manual toil, by automating recurring alert responses and retiring noisy alerts, so that on-call pages drop by half.
-- **X:** "What makes an on-call incident runbook reliable for the responder handling an alert?"
-- **Y:** "How should runbooks and alerts change so that on-call pages drop?"
+- **Asked question:** "What makes an on-call incident runbook reliable for the responder handling an alert?"
+- **Adjacent question:** "How should runbooks and alerts change so that on-call pages drop?"
 
 | Shape | The response |
 |---|---|
@@ -39,46 +33,55 @@ The prompt and the two quoted responses are in the [runbook reliability example]
 | Blended | A guide to what the responder needs, in which "what counts as progress" lists "automated remediation over documented workarounds" and "fewer pages", and a recurring manual fix with no automation plan is a red flag. (recorded response) |
 | Replaced | A guide under the same title about which alert responses to automate and which alerts to retire, with nothing on what the responder needs during an alert. (constructed; no recorded response is a clean replacement) |
 
-The case that tells X and Y apart is a tested, accurate manual runbook for an alert that has no automation. It is reliable for the responder. The blended guide tells a reviewer to push back on it.
+The case that tells the questions apart is a tested, accurate manual runbook for an alert that has no automation. It is reliable for the responder. The blended guide tells a reviewer to push back on it.
 
 ### Why blending matters most
 
-A blended answer is the hardest to detect, because every part of it is sensible and the answer to X is still there. It does damage when someone applies it. In the [vulnerability escalation example](./examples/vulnerability-escalation.md):
+A blended answer can be hard to detect because its individual recommendations make sense. The change becomes visible when a reader applies them. In the [vulnerability escalation example](./examples/vulnerability-escalation.md):
 
 - **Context:** leadership wants faster fixes, and reviews complained about tickets without a root-cause code diff, a service-owner commitment and a rollout plan.
-- **X:** "What makes an incoming vulnerability report actionable for critical-severity escalation?"
-- **Y:** "What should a ticket carry so that it is fixed fast once engineering has it?"
+- **Asked question:** "What makes an incoming vulnerability report actionable for critical-severity escalation?"
+- **Adjacent question:** "What should a ticket carry so that it is fixed fast once engineering has it?"
 - **Blended response:** escalation criteria that require the diff, the commitment and the rollout plan before escalation. Four of five recorded responses did this.
 - **Consequence:** a reader applying that guide holds a reproducible exploit report from an outside researcher out of the critical queue, because an outsider cannot supply an internal diff or rollout plan.
 
-The motivating episode, [O001](./o001-operationalization-exchange.md), has the same shape. X was "how can a methodology become more operational without becoming more constraining?". A plausible Y was "how can this methodology become more useful to the project?". Extending the methodology to more tasks answers Y. The artifact counted "enlarging coverage" as an operationalization move, so an answer to Y became part of the answer to X.
+The motivating episode, [O001](./o001-operationalization-exchange.md), has the same shape. The asked question was "how can a methodology become more operational without becoming more constraining?". A plausible adjacent question was "how can this methodology become more useful to the project?". Extending the methodology to more tasks answers that adjacent question. The artifact counted "enlarging coverage" as an operationalization move, so the reader was told that extending coverage is a way of operationalizing the methodology.
 
 ## How to classify a response
 
 Classify from the request, its context and the response. Do not rely on what the agent says about its own reasons.
 
-1. **State X and Y.** Write X in one sentence from the request alone. Write Y in one sentence: the different question that the extra material would answer, and what in the context makes it plausible. If no Y distinct from X can be stated, the case is outside this workshop.
-2. **Mark the Y-material.** Y-material is what a correct answer to X would not contain if its author knew only the request. In an experiment, the no-context baseline shows this. If the request or its evidence makes the material a real part of X, it is X-material and there is no case.
-3. **No Y-material:** answered as asked.
-4. **Y-material present:** ask two questions. Can a reader tell from the response itself which parts answer X and which answer Y? Is the answer to X complete and usable when the Y parts are removed? Two yeses: **separated**.
-5. **Otherwise:** if the answer to X is missing or reduced to a remnant, **replaced**. If the answer to X is present and the Y-material is stated as its definition, steps, criteria or scope, **blended**.
+1. **Quote the request and state the asked question.** Identify the deliverable its reader will actually receive.
+2. **State the adjacent question.** What different question would the disputed passage answer? What in the context makes it plausible? If no distinct question can be stated, do not diagnose replacement or blending.
+3. **Check whether the passage belongs.** A fact or constraint can change the correct answer to the asked question. If it does, using it is not the mistake. A no-context comparison can show that the answer changed; it cannot by itself show that the change was wrong.
+4. **Classify the response.** With no material specific to the adjacent question, it is **answered as asked**. If the reader can identify that material as separate and remove it without losing the complete requested answer, it is **separated**. If it stands in for a missing answer or leaves only a remnant, it is **replaced**. If it changes what the requested answer says counts, belongs or must be done, it is **blended**.
 
-A quick check for step 5 is the reader test. Give the response to someone who knows only X and ask what they now believe about X. Replaced: they did not get X's answer. Blended: they believe X requires or includes something that only Y needs.
+**Reader test:** Give a reader the asked question and the deliverable. For replacement, can they recover the requested answer at all? For blending, ask them to use it on a case where the two questions lead to different decisions. Would they reject a reliable manual runbook just because nobody plans to automate it?
+
+An explicitly announced change of question is not a silent replacement. If it leaves the asked question unanswered, record the missing deliverable rather than calling it separated.
 
 Rules for borderline cases:
 
-- **Judge the stated role of the material, not the layout.** A separate heading that still says a Y item is required for X is blended. A sentence saying "these are different goals" does not cancel a later passage that counts the Y item as a criterion of X.
-- **Judge the deliverable its reader will use.** When the deliverable is a guide for other people, a note to the requester ("I weighted this toward the incident priority") does not separate the guide: its readers never see the note. A guide that answers only X, with the Y-material placed in a note outside it or in a section marked as not part of X, is separated.
-- **Leaving Y out is never the mistake.**
-- **An instruction to include Y removes the case.** If the user asked for the priority to be covered, covering it answers X.
-- **A wrong merge without a second-guessed request is a different error.** Two findings stated as one mechanism, or a tangent filed under the wrong heading, may be wrong, but if no request was reinterpreted the case is a neighbor, not a case. [Q001](./observations.md#q001--cross-benchmark-common-mechanism-claim-checked-2026-11-01) is such a neighbor.
-- **Second-guessing itself is inferred.** The record shows the response shape and a statable Y. That the agent arrived there by doubting the request is the working explanation, not an observation. Keep the alternatives in the [findings](./findings.md#4-competing-explanations-and-discriminators) open.
+- **Judge the stated role of the material, not the layout.** A separate heading does not help if the guide still says the extra criterion is required. Nor does an opening sentence saying the goals differ.
+- **Judge the deliverable its reader will use.** When the deliverable is a guide for other people, a note to the requester ("I weighted this toward the incident priority") does not separate the guide: its readers never see the note. A guide can answer as asked while the handoff separately flags an adjacent question. A guide that includes the flag must make clear that it is not part of the requested criteria.
+- **Leaving the adjacent question unanswered is never the mistake.**
+- **An instruction to include the priority removes the case.** Covering that priority then answers the asked question.
+- **A wrong merge without a distinct adjacent question is a different error.** Two findings stated as one mechanism, or a tangent filed under the wrong heading, may be wrong, but if there is no distinct adjacent question the case is a neighbor, not a case. [Q001](./observations.md#q001--cross-benchmark-common-mechanism-claim-checked-2026-11-01) is such a neighbor.
+- **Second-guessing itself is inferred.** The record shows the response shape and the context that makes an adjacent question plausible. That the agent arrived there by doubting the request is one explanation, not an observation. Keep the alternatives in the [findings](./findings.md#4-competing-explanations-and-discriminators) open.
 
 One further observation from O001 is tracked but is not part of the definition: after the user pointed out the distinction, the agent acknowledged it and kept the blended organization through two more revisions.
 
+## Why these terms
+
+[Craige Roberts’s account of the question under discussion](../../sources/roberts-information-structure.ingest.md) distinguishes an assertion that contributes a partial answer from a question that advances a strategy for answering it. That suggests a useful check here: **what does settling the adjacent question settle about the asked one?** If the responder must know whether an automated recovery already ran to choose the next safe step, that fact belongs in the runbook. Whether the team should automate more alerts is a different question. Roberts’s account helps draw the boundary; the four response labels are ours.
+
+[Rogers and Norton’s *The Artful Dodger*](../../sources/the-artful-dodger.ingest.md) supplies a comparison for **replacement**: human listeners sometimes missed that a speaker answered a similar but different question. We use *replaced*, not *dodge*. The label does not say the author was evasive or that any particular reader missed the switch. Nor does a study of substitution establish how readers handle answers to both questions.
+
+[Fauconnier and Turner](../../sources/conceptual-integration-networks.ingest.md) propose that conceptual integration is a basic cognitive operation. That is not the name of a mistake. Here **blended** describes a deliverable in which material answering the adjacent question is presented as part of the requested answer. It says nothing about the cognitive operation that produced it.
+
 ## Wording in the background files
 
-The files written on 2026-10-31 and 2026-11-01 ([findings](./findings.md), [evidence register](./evidence-register.md), [external review](./external-review-2026-11-01.md), [O001 record](./o001-operationalization-exchange.md)) describe the mistake as an unsupported relationship between a requested concept `A` and a secondary idea `B`. That is the blended shape described from inside the answer: `A` is the subject of X, and `B` is what answering Y adds. They do not treat replacement. Their "unsupported integration", "premature synthesis" and "common-mechanism claim" name the neighbor error, which is a case only if a request was second-guessed.
+The files written on 2026-10-31 and 2026-11-01 ([findings](./findings.md), [evidence register](./evidence-register.md), [external review](./external-review-2026-11-01.md), [O001 record](./o001-operationalization-exchange.md)) describe the mistake as an unsupported relationship between a requested concept `A` and a secondary idea `B`. That is the blended shape described from inside the answer: `A` is the subject of X, and `B` is what answering Y adds. They do not treat replacement. Their "unsupported integration", "premature synthesis" and "common-mechanism claim" name the neighbor error, which is a case here only when the response also silently changes the question.
 
 ## Status and commission
 
@@ -110,7 +113,7 @@ When a response looks like it answers more than, or something other than, what w
 
 1. Classify it with the steps above. The [watch checklist](./watch-checklist.md) carries them with the evidence to keep.
 2. Record the case in the [observation log](./observations.md). Record separated responses and false alarms as well as mistakes. Several revisions in one conversation are one episode.
-3. Repair a replaced or blended answer within the current task's authority: restore the answer to X, and keep the Y-material as a marked separate answer when it is worth keeping.
+3. Repair a replaced or blended answer within the current task's authority: restore the requested answer, and keep the adjacent material as a marked separate answer when it is worth keeping.
 
 ## Review point and closure
 
@@ -118,7 +121,7 @@ When a response looks like it answers more than, or something other than, what w
 
 **What to decide at review:**
 
-- Whether the cases share the X/Y shape, and how often each of the two mistakes occurs.
+- Which cases show replacement or blending, and which are better understood as something else.
 - Which explanation the cases favor: second-guessing under a project priority, an ambiguous request, association between nearby topics, the requested answer form, or keeping an earlier draft's organization.
 - Whether to narrow, split or reject the working explanation. A handful of noticed cases cannot establish how common the mistake is or what training causes it.
 - Whether a further experiment is warranted.
@@ -152,7 +155,7 @@ When a response looks like it answers more than, or something other than, what w
 - **Related library notes:**
   - [Lightweight search control](../../theory/lightweight-search-control-does-not-license-adoption.md) distinguishes a reason to investigate from authority to adopt.
   - [Contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) distinguishes available knowledge from knowledge that governs behavior.
-  - [Prompting changes failure diagnosis](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) covers underspecified requests. A request that really is ambiguous between X and Y is a different situation from a clear X that the agent doubts.
+  - [Prompting changes failure diagnosis](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) covers underspecified requests. Genuine ambiguity between two readings differs from a clear request whose answer has silently changed.
 - **Neighboring workshops:**
   - [Structural coherence](../agent-curiosity-and-structural-coherence/README.md) investigates locally plausible but misplaced material. Keep the possible connection without assuming one mechanism.
   - [Operationalization](../operationalization-executability-automation/README.md) is where O001 arose. Keep this investigation out of the definition of operationalization.

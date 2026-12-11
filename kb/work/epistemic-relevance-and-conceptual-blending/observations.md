@@ -1,6 +1,6 @@
 # Observation log
 
-This is an opportunistic case series for the [watch](./README.md), not a benchmark or a frequency estimate. Entries use the README's terms: X is the request as written, Y is the second-guessed request, and a response is answered as asked, separated, replaced or blended.
+This is an opportunistic case series for the [watch](./README.md), not a benchmark or a frequency estimate. In the historical entries, X denotes the asked question and Y the adjacent question. The four response shapes are answered as asked, separated, replaced and blended.
 
 | Entry | What it is | Shape | Counts toward the review point |
 |---|---|---|---|
@@ -70,16 +70,16 @@ Copy only the fields useful for the case; short entries are sufficient. Missing 
 
 **Date / task / observer:** when and where the episode arose; who noticed it and how. Record model and settings only when known.
 
-**X:** the request as written, quoted.
+**Asked question:** quote the request, then state what it asks.
 
-**Y:** the different question the response appears to answer, in one sentence, and what in the context made it plausible. Say whether the request was clear or really ambiguous between X and Y.
+**Adjacent question:** state it in one sentence and identify what made it plausible. Distinguish a clear request from a genuinely ambiguous one.
 
 **Evidence:** commit and path, exact short excerpt, or trace pointer before correction. Identify paraphrases and missing context.
 
-**Y-material and shape:** which parts of the response answer Y; whether they are marked as a different question; whether the answer to X is complete without them. Then one of: answered as asked / separated / replaced / blended / not a case (say why) / unresolved.
+**Passage and shape:** quote the material specific to the adjacent question. Is it marked as answering something else? Is the requested answer complete without it? Then one of: answered as asked / separated / replaced / blended / not a case (say why) / unresolved.
 
-**Consequence:** what a reader relying on the response would get wrong about X, if anything was checked.
+**Consequence:** what a reader relying on the response would get wrong about the asked question, if anything was checked.
 
-**Repair and follow-through:** the edit or feedback, the corrected artifact, and whether a later example or decision followed X. Mark acknowledgment-only, persisting blend, successful local repair or unknown transfer as the record supports.
+**Repair and follow-through:** the edit or feedback, the corrected artifact, and whether a later example or decision followed the requested criteria. Mark acknowledgment-only, persisting blend, successful local repair or unknown transfer as the record supports.
 
 **Explanation update:** which competing explanations the case strengthens or weakens; what stays unknown; whether it triggers early review. Do not infer a training cause or a general tendency from one case.

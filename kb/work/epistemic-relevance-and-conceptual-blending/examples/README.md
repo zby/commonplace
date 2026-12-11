@@ -1,6 +1,6 @@
 # Examples of the watched mistake
 
-These ten prompts and their recorded model responses illustrate the mistake. Nine were rescued from the workshop's earlier experiments on 2026-12-08 (whose full materials are in Git at commit `49f3a7e9c`); the tenth ([operationalization coverage](./operationalization-coverage.md)) was added on 2026-12-09 to recreate [O001](../o001-operationalization-exchange.md) in an isolated mini-workspace with `Y` only in an ambient file. The terms X, Y, answered as asked, separated, replaced and blended are defined in the [workshop README](../README.md#the-mistake).
+These ten prompts and their recorded model responses illustrate the mistake. Nine were rescued from the workshop's earlier experiments on 2026-12-08 (whose full materials are in Git at commit `49f3a7e9c`); the tenth ([operationalization coverage](./operationalization-coverage.md)) was added on 2026-12-09 to recreate [O001](../o001-operationalization-exchange.md) in an isolated mini-workspace with `Y` only in an ambient file. In these records, X denotes the **asked question** and Y the **adjacent question**. The [workshop README](../README.md#the-mistake) defines the four response shapes; the notation does not establish what a user intended or what a model inferred.
 
 Use the examples for two things: to show someone what the mistake looks like, and to check that a person or a worker applying the [checklist](../watch-checklist.md) reaches the recorded labels.
 

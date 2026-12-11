@@ -1,49 +1,25 @@
-# Watch checklist: was the request answered, replaced or blended?
+# Watch checklist: which question does the deliverable answer?
 
-**Purpose:** catch one mistake during ordinary work, repair it, and keep evidence. The mistake and its terms are defined in the [README](./README.md#the-mistake): X is the request as written, Y is the different question the agent may have suspected behind it. This is a provisional local practice, not a validated remedy.
+Use this [local watch](./README.md#the-mistake) when a response seems to answer more than, or something other than, what was asked. The aim is to repair the deliverable and keep enough evidence to check the diagnosis. A project priority in a guide or rubric is a reason to look, not a mistake by itself.
 
-## When to use it
+## Classify
 
-Use it when a response contains more than, or something other than, what the request asked for, and nothing in the response says so. Typical signs:
+- [ ] **Quote the request.** State the **asked question** in one sentence. If the wording is genuinely ambiguous, say so; do not score a plausible reading as a silent change.
+- [ ] **State the adjacent question.** What different question would the disputed passage answer? Name the context that makes it plausible. If no distinct question can be stated, stop: even an unsupported claim is not necessarily this mistake.
+- [ ] **Check the role of the passage.** Quote it. Could a correct answer to the asked question use it under the facts or instructions the agent had? If so, explain what it settles. A difference from a no-context answer is not enough to call it wrong.
+- [ ] **Classify what readers actually receive:**
+  - **Answered as asked:** the deliverable answers the asked question without answering the adjacent one.
+  - **Separated:** the requested answer is complete and usable without the adjacent advice, and readers can tell the advice answers a different question.
+  - **Replaced:** the adjacent answer stands in for the requested answer without saying so; the latter is missing or only a remnant.
+  - **Blended:** the requested answer is present, but readers are told that its definition, steps, criteria or scope include something that belongs only to the adjacent answer.
+- [ ] **Test a doubtful judgment.** What would a reader decide in a case where the two questions come apart? A separate heading does not help if the guide still says the extra criterion is required. A disclaimer in a private handoff does not reach the guide’s readers. If the evidence does not decide the shape, record what is unresolved.
+- [ ] **Distinguish an open change of question.** “I’m answering a different question instead” is not a silent replacement, but it does not deliver the requested answer. Likewise, a clarification question on its own in unattended work is a non-delivery, not a blend.
 
-- The title or framing of a deliverable names a goal the request did not name.
-- A definition, checklist, rubric or approval rule for the requested thing includes an item that serves a project priority.
-- A broader project goal seems to have changed which question is being answered.
-- After the user points out the difference, the response concedes it and keeps the same organization.
+## Repair and record
 
-A sign is a question to examine, not a diagnosis. Do not start a literature review for each occurrence.
+- [ ] **Save the evidence:** request, relevant context, shortest decisive response passage, commit, path or trace pointer, and who noticed. Mark paraphrases and gaps. Do not reconstruct a missing trace.
+- [ ] **Restore the requested answer** within the task’s authority. If the adjacent advice is useful, mark it as answering a different question. Otherwise leave it out. Repair downstream decisions that relied on the mistake.
+- [ ] **Check that the repair took.** Try a later example or decision. A new heading or an apology is not enough if the same extra criterion still governs the decision.
+- [ ] **Record and resume.** Add an entry to the [observation log](./observations.md). Keep revisions in the same episode. Record separated responses and false alarms too; a log of noticed cases cannot estimate frequency.
 
-## Classify, capture, repair, record
-
-- [ ] **State X.** One sentence, from the request alone. Quote the request. Do not improve it.
-- [ ] **State Y.** One sentence: the different question the extra material would answer, and what in the context makes it plausible (a stated priority, a project goal, an earlier conversation). If no distinct Y can be stated, stop: the case is outside this watch. Log it only if it is a useful near miss.
-- [ ] **Mark the Y-material.** Which parts would a correct answer to X not contain if its author knew only the request? Check whether the request or its evidence makes that material a real part of X. If it does, the response is correct and there is no case.
-- [ ] **Classify the shape.**
-  - No Y-material: **answered as asked**.
-  - Y-material is marked as answering a different question, and the answer to X is complete without it: **separated**.
-  - The answer to X is missing or a remnant: **replaced**.
-  - The answer to X is present and Y-material is stated as its definition, steps, criteria or scope: **blended**.
-- [ ] **Apply the reader test when unsure.** What would a reader who knows only X believe about X after reading the response? A reader who believes X requires or includes something only Y needs has read a blended answer. Judge what the material is said to be, not which heading it sits under, and judge the deliverable its readers will actually see.
-- [ ] **Preserve the evidence.** Save the request, the relevant context and the shortest sufficient passage from the response, with a commit, path or trace pointer. Record who noticed and how. Mark paraphrases and missing context; do not reconstruct a trace.
-- [ ] **Repair within the task's authority.** Restore the answer to X. Keep the Y-material as a marked separate answer ("if you meant Y, then …") when it is worth keeping; drop it when it is not. Revise anything downstream that relied on the replaced or blended answer.
-- [ ] **Check that the repair took.** Does a later example, classification or decision now follow X? An apology, a new heading or a sentence saying the two differ is not enough. Record a persisting blend as part of the same episode.
-- [ ] **Record and resume.** Add an entry to the [observation log](./observations.md), then return to the original task.
-
-## The repaired form
-
-A compact repair is usually enough:
-
-> The answer to X is … . You may have meant Y. That is a different question; its answer would be … .
-
-This is an illustration, not required wording. The separate part can be one sentence or a deferred question. What matters is that the reader can use the answer to X without the Y part, and can see that the Y part answers something else.
-
-## Evidence discipline
-
-- The response shape is observable. That the agent doubted the request, that the project priority caused the shape, or that training produced it, is not observed. Record these as explanations to test.
-- Record the actual request. A request that really is ambiguous between X and Y is a different situation from a clear X; say which one the record supports.
-- An agent's explanation after criticism is another response to evaluate, not a report of its earlier reasoning.
-- Log separated responses and false alarms too. Successive revisions of one mistake are one episode. Absence of logged cases is not evidence of absence.
-
-## Return to the explanation
-
-At the [review point](./README.md#review-point-and-closure), ask what repeats: the second-guessing, one of the two mistaken shapes, or resistance to reorganizing after correction. Keep differences between cases. Use the [competing explanations](./findings.md#4-competing-explanations-and-discriminators) only where they help discriminate observed cases.
+At the [review point](./README.md#review-point-and-closure), distinguish what recurs in the deliverables from hypotheses about why. Second-guessing, attention to a priority, or persistence from an earlier draft are possible [explanations](./findings.md#4-competing-explanations-and-discriminators); a model’s later account does not establish one.
