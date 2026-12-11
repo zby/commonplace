@@ -48,7 +48,13 @@ Not changed: an approval stays bound to the exact candidate and the inputs that 
 
 Made at the operator's direction, after the first continuations under [ADR 138](./138-a-stop-ends-the-run-and-naming-its-output-is-the-approval.md).
 
-**A plan stop's answer is recorded once.** Since ADR 138 a stop ends the run, so no command waits for the answer to a stopped plan, and approving it starts nothing. The stop is advice with one question for the operator: follow its proposal, or go on editing. The answer is recorded once, when the operator decides, and kept with `answers record`. Its remaining use is that the next run's assessor reads it and does not stop again on a proposal the operator declined. The procedure no longer adds `resolution` and `refs` to a stop's item after the work and records the file again: the operator judged the commit history and the later runs on the note sufficient. The two fields stay in the answers type as optional. The continuation record's `plan-stop` item names the recording command and no other; the route is in the stop's text, and a replacement plan runs with `--plan`.
+**A plan stop's answer is recorded once.** Since ADR 138 a stop ends the run, so no command waits for the answer to a stopped plan, and approving it starts nothing. The stop is advice with one question for the operator: follow its proposal, or go on editing. The answer is recorded once, when the operator decides, and kept with `answers record`. Its remaining use is that the next run's assessor reads it and does not stop again on a proposal the operator declined. The procedure no longer adds `resolution` and `refs` to a stop's item after the work and records the file again: the operator judged the commit history and the later runs on the note sufficient. The two fields stay in the answers type as optional. The continuation record's `plan-stop` item names the recording command; the route is in the stop's text, and a replacement plan runs with `--plan`.
+
+## Amendment (2026-12-10)
+
+Made at the operator's direction, after a full pass whose stop reasons were all defects.
+
+**A stop whose rewrite holds a candidate is asked once, on the candidate.** When the assessor drafted a commission and the run's rewrite holds a candidate ([ADR 136](./136-note-rewrites-run-as-a-workflow-that-ends-at-operator-approval.md)), the continuation record carries one `rewrite-candidate` item in place of the `plan-stop` item, the evidence gaps and the claim questions. The operator's decision on the candidate is the answer to the stop. The stop's answers file is still written; a declined candidate is recorded there as `rejected`, so the next assessor does not commission the same rewrite. When a commission exists and no candidate is held, the `plan-stop` item also names the command that starts the rewrite.
 
 ## Considered alternatives
 
