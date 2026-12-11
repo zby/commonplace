@@ -44,13 +44,13 @@ A [checked proof certificate](../../../kb/theory/an-inspector-reading-less-than-
 
 ## Misuse Cases
 
-A list of components is not yet a decomposition: it needs local rules and an account of how they combine. Conversely, having those rules does not mean they settle a particular question. Use [decomposition class](../../../kb/theory/definitions/decomposition-class.md) for the judgment about what an inspector can answer with warranted rules and a given budget.
+A list of components is not yet a decomposition: it needs local rules and an account of how they combine. Conversely, having those rules does not mean they settle a particular question. Use [decomposition class](../../../kb/theory/definitions/decomposition-based-answerability.md) for the judgment about what an inspector can answer with warranted rules and a given budget.
 
 ---
 
 Relevant Notes:
 
-- [decomposition class](../../../kb/theory/definitions/decomposition-class.md) — extends: sorts a case by which warranted grade of decomposition is available
+- [decomposition class](../../../kb/theory/definitions/decomposition-based-answerability.md) — extends: sorts a case by which warranted grade of decomposition is available
 - [sound abstractions withhold answers while idealizations accept bounded errors](../../../kb/theory/sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: the opposite failure modes of the two warranted grades
 - [probe decodability does not establish a causal part in weights](../../../kb/theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — extends: what a constructed decomposition of weights must pass
 - [domain pricing routes an exception to idealization assessment but does not decide it](../../../kb/theory/domain-pricing-routes-an-exception-to-idealization-assessment.md) — grounds: the warrant an idealized decomposition needs

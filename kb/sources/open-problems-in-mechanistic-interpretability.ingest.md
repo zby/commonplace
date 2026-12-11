@@ -100,7 +100,7 @@ problems, not as a settled account of what is impossible.
 
 For the occasion, the source plays the role of a field-level anchor for
 [recursive decomposition](../theory/definitions/recursive-decomposition.md)
-and [decomposition class](../theory/definitions/decomposition-class.md). Its
+and [decomposition class](../theory/definitions/decomposition-based-answerability.md). Its
 three-step cycle closely tracks the definitions' structure. Decomposition
 names the parts, description proposes each part's rule, and validation
 supplies the warrant that grades it. Three terms need care. The source's

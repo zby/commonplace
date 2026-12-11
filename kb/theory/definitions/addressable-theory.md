@@ -58,7 +58,7 @@ empirical question.
   language, the rule is that reader's interpretation, idealized at best, and
   the interpretation also enters the diagnosis. Whether an inspector can
   predict what an edit will do is therefore a
-  [decomposition class](./decomposition-class.md) question. Where the class is
+  [decomposition class](./decomposition-based-answerability.md) question. Where the class is
   opaque, the parts are only places to vary and outcomes must be measured: a
   prompt under an adopted model package stays separately editable, and
   predicting an edit from its clauses needs evidence about the package.
@@ -119,7 +119,7 @@ Relevant Notes:
 - [Theory builder](./theory-builder.md) — extends: the system whose condition 1 is addressability's minimum; Commonplace's design commits to finer grades
 - [Recursive decomposition](./recursive-decomposition.md) — defined-in: the parts, grain and single-atom case that addressability is stated in
 - [Representational form](./representational-form.md) — contrasts: notation supplies an editable unit, not an identifiable commitment
-- [Decomposition class](./decomposition-class.md) — contrasts: whether an edit's consequences can be predicted from the parts
+- [Decomposition class](./decomposition-based-answerability.md) — contrasts: whether an edit's consequences can be predicted from the parts
 - [Codification](./codification.md) — grounds: the crossing that fixes a part's consequences against a reference, separately from whether those consequences are affordable to inspect
 - [Reflection buys addressability](../reflection-buys-addressability.md) — extends: what addressability changes about an improvement pathway
 - [Locating an intervention point does not establish safe repair](../locating-an-intervention-point-does-not-establish-safe-repair.md) — extends: separates finding an editable unit or fault candidate from verifying that an edit preserves required invariants

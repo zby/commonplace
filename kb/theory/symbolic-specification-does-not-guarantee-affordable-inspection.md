@@ -9,7 +9,7 @@ tags: [learning-theory, artifact-analysis]
 
 A [governing reference](./definitions/governing-reference.md) fixes which executions conform. It does not fix the [notation](./definitions/representational-form.md) or guarantee that a reviewer can afford to derive what the rules imply across cases.
 
-A case is **opaque** when the inspector cannot derive an exact or sufficiently accurate answer from warranted rules within budget. This [decomposition class](./definitions/decomposition-class.md) differs from **black-box** access: an inspector may possess every byte of the code and still lack an affordable derivation. Conversely, an inspector without the source may have a checked certificate that settles a particular property. Observing an output can answer what happened without establishing a rule.
+A case is **opaque** when the inspector cannot derive an exact or sufficiently accurate answer from warranted rules within budget. This [decomposition class](./definitions/decomposition-based-answerability.md) differs from **black-box** access: an inspector may possess every byte of the code and still lack an affordable derivation. Conversely, an inspector without the source may have a checked certificate that settles a particular property. Observing an output can answer what happened without establishing a rule.
 
 ## Inspection versus single-input execution
 

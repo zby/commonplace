@@ -38,7 +38,7 @@ Representational form is the main replacement for the old opaque/natural-languag
 
 A [governing reference](./definitions/governing-reference.md) fixes what counts as conforming execution. Adopting a model package changes that standard, not the notation of the English prompt. [Codifying](./definitions/codification.md) a decision instead rewrites it as a mechanically applied rule. A schema-validated Markdown file can contain both symbolic fields and natural-language instructions.
 
-For a prediction, state the question and inspect the rules and evidence available under the actual consumer. The [decomposition class](./definitions/decomposition-class.md) reports whether those rules settle it exactly, support an answer within tolerance, or yield neither within budget. The [inspection note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) explains why even exact execution rules may be too costly to use.
+For a prediction, state the question and inspect the rules and evidence available under the actual consumer. The [decomposition class](./definitions/decomposition-based-answerability.md) reports whether those rules settle it exactly, support an answer within tolerance, or yield neither within budget. The [inspection note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) explains why even exact execution rules may be too costly to use.
 
 ## Storage substrate
 

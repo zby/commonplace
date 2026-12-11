@@ -7,7 +7,7 @@ tags: [learning-theory, artifact-analysis, evaluation]
 
 # Probe decodability does not establish a causal part in weights
 
-The `distributed-parametric` weights of a large trained model come with no task-level units in their notation ([representational form](./definitions/representational-form.md)). For a class-wide behavioral question, tracing the network's primitive operations and wiring is usually too costly, leaving its [decomposition class](./definitions/decomposition-class.md) opaque unless a higher-level decomposition—such as a causal-abstraction alignment, sparse-autoencoder dictionary, or circuit account—is constructed and validated against the network.
+The `distributed-parametric` weights of a large trained model come with no task-level units in their notation ([representational form](./definitions/representational-form.md)). For a class-wide behavioral question, tracing the network's primitive operations and wiring is usually too costly, leaving its [decomposition class](./definitions/decomposition-based-answerability.md) opaque unless a higher-level decomposition—such as a causal-abstraction alignment, sparse-autoencoder dictionary, or circuit account—is constructed and validated against the network.
 
 Interpretability discussions routinely run four distinct claims together under "finding a representation": observational decodability, single-part interventional replacement, multi-part composition, and safe lasting parameter repair. Each of the first three requires stronger evidence than the one before it. The fourth is a separate question: showing that one edit preserves a stated invariant does not establish a multi-part account of forward behavior, and a forward-behavior account does not show that a permanent weight edit is safe.
 
@@ -44,7 +44,7 @@ This boundary applies whenever an inspector constructs higher-level units over `
 
 Relevant Notes:
 
-- [decomposition class](./definitions/decomposition-class.md) — defined-in: for a class-wide behavioral question a large checkpoint is usually in the opaque class until constructed parts pass these tests
+- [decomposition class](./definitions/decomposition-based-answerability.md) — defined-in: for a class-wide behavioral question a large checkpoint is usually in the opaque class until constructed parts pass these tests
 - [representational form](./definitions/representational-form.md) — defined-in: `distributed-parametric` notation usually comes with no task-level units
 - [locating an intervention point does not establish safe repair](./locating-an-intervention-point-does-not-establish-safe-repair.md) — extends: separates Rung 2/3 forward-pass intervention handles from Rung 4 invariant preservation under lasting edits
 - [causal layer and claim modality jointly determine which tests bear](./causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md) — grounds: observational probe accuracy cannot establish interventional part rules without identifying assumptions or direct interventions

@@ -14,7 +14,7 @@ Identify the decision, the rule that now encodes it, and the mechanism that appl
 
 Codification is one kind of [constraining](./constraining.md). More precise prose can constrain a reader without codifying the decision. Conversely, adopting a pinned model package as the [governing reference](./governing-reference.md) fixes what counts as conforming execution, but does not rewrite the prompt or give its clauses mechanically enforced rules.
 
-Codification does not guarantee that the rules capture the intended requirement or that an inspector can afford to predict every consequence. The latter is a [decomposition class](./decomposition-class.md) question for a stated case.
+Codification does not guarantee that the rules capture the intended requirement or that an inspector can afford to predict every consequence. The latter is a [decomposition class](./decomposition-based-answerability.md) question for a stated case.
 
 ## Terminology
 

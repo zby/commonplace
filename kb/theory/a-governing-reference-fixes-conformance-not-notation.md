@@ -68,7 +68,7 @@ Whether a particular program reaches an open case can be undecidable, so these a
 
 ## What an inspector can establish
 
-Adoption identifies the standard, not an affordable way to derive its consequences. The [decomposition class](./definitions/decomposition-class.md) depends on the question, tolerance, available rules and budget.
+Adoption identifies the standard, not an affordable way to derive its consequences. The [decomposition class](./definitions/decomposition-based-answerability.md) depends on the question, tolerance, available rules and budget.
 
 A large codebase can be opaque through scale. A one-line prompt under an adopted model package can be opaque through missing intermediate parts because the reference's numerical operations do not expose the instruction-level rule the inspector needs. Deliberate obfuscation can also obstruct inspection. The [opacity note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) develops these mechanisms, their evidence, and the gap between the path on which a reference is readable and the path on which a question is asked.
 
