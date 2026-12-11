@@ -75,7 +75,7 @@ Relevant Notes:
 
 - [codification](./codification.md) — defined-in: the move from natural-language into symbolic form within constraining
 - [program refinement](./program-refinement.md) — defined-in: the formal reading of a checked narrowing, and the candidate status of an executor's unchecked output
-- [representational form](./representational-form.md) — defined-in: the notation of the constraint, independent of how it is enforced
+- [representational form](./representational-form.md) — defined-in: how the consumer interprets or enforces the constraint
 - [lineage](./lineage.md) — contrasts: source derivation, independent of how constrained an artifact is
 - [prompting changes failure diagnosis with the semantic reference](../prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — grounds: distinguishes permitted alternatives, disputed permission boundaries and execution that violates a settled instruction
 - [learning is not only about generality](../learning-is-not-only-about-generality.md) — grounds: Simon's criterion under which an improving constraint counts as learning
