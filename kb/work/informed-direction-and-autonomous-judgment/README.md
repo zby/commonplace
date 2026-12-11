@@ -24,7 +24,7 @@ The competing requirements are real: act autonomously, respect direction, use te
 
 ## Comparison with conceptual blending: preserving uncertainty may not permit action
 
-In a follow-up on 2026-11-08, the operator identified a possible common structure with the [conceptual-blending workshop](../epistemic-relevance-and-conceptual-blending/README.md): the agent faces a choice without the information needed to settle it, under conflicting pressures to acknowledge what it does not know and to finish the task. This is a proposed comparison, not evidence that the two failures share a cause.
+In a follow-up on 2026-11-08, the operator identified a possible common structure with the [conceptual-blending workshop](../silent-question-shift/README.md): the agent faces a choice without the information needed to settle it, under conflicting pressures to acknowledge what it does not know and to finish the task. This is a proposed comparison, not evidence that the two failures share a cause.
 
 The operator distinguished opposite errors involving a second reading of the request:
 
