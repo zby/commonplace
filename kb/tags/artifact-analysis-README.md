@@ -28,7 +28,7 @@ type: types/tag-readme.md
 - [Lineage](../theory/definitions/lineage.md) — source dependencies determine refresh and review obligations
 - [Behavioral authority](../theory/definitions/behavioral-authority.md) — consumer, channel, and force
 - [Knowledge artifact](../theory/definitions/knowledge-artifact.md) — consumed as evidence, reference, explanation, or advice
-- [Answerability](../reference/definitions/answerability.md) — nameable referent, asserted property, and correction-triggering discrepancy
+- [Knowledge admission criterion](../reference/definitions/knowledge-admission-criterion.md) — nameable referent, asserted property, and correction-triggering discrepancy
 - [System-definition artifact](../theory/definitions/system-definition-artifact.md) — consumed with binding operational force
 
 ## Applications

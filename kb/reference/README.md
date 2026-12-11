@@ -45,7 +45,7 @@ For exact implementation facts, inspect `src/commonplace/` (or locate the instal
 - [Link vocabulary](./link-vocabulary.md) — linking approach, reader-need label catalogue, and lineage semantics
 - [Vocabulary collision ledger](./vocabulary-collision-ledger.md) — tolerated near-collisions and writing decisions for new text
 - [Vocabulary unification ledger](./vocabulary-unification-ledger.md) — candidate vocabulary unifications and current writing decisions
-- Definitions: [Answerability](./definitions/answerability.md), [Collection and text contract](./definitions/collection.md), [Commonplace doctrine](./definitions/commonplace-doctrine.md), [Directory artifact](./definitions/directory-artifact.md), [Special collection](./definitions/special-collection.md)
+- Definitions: [Knowledge admission criterion](./definitions/knowledge-admission-criterion.md), [Collection and text contract](./definitions/collection.md), [Commonplace doctrine](./definitions/commonplace-doctrine.md), [Directory artifact](./definitions/directory-artifact.md), [Special collection](./definitions/special-collection.md)
 
 ## Case studies
 
