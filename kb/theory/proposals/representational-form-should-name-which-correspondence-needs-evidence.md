@@ -28,7 +28,7 @@ The three cases differ in which correspondence holds by rule and which needs evi
 
 **Code read by an interpreter.** In `if approved and verified:`, Python requires both booleans to be true before it enters the block. Meaning to behavior is exact: the interpreter supplies the conjunction rule. Python does not guarantee that this condition is the refund policy. A reviewer establishes that by checking what the booleans mean and that every refund passes through the condition.
 
-**A prompt read by a model.** “Issue a refund only if both checks pass.” Intent to meaning is cheap: the clause states the policy, and a reviewer can locate *both* and revise it. Reading the clause as a description of what the model does assumes that the model applies it as written in context. A refund issued after one check passes is an exception to that assumption. It is not evidence that the author failed to state the conjunction.
+**A prompt read by a model.** “Issue a refund only if both checks pass.” Intent to meaning is cheap: the clause states the policy, and a reviewer can locate *both* and revise it. The ordinary reading gives a testable expectation about the model: it should not issue a refund when only one check passes. A test that scores such a refund as a failure fixes the expected reading in advance. The observed failure rate estimates how reliably the model follows the clause on the tested cases, without identifying how it implements conjunction. An overall instruction-following score is not enough if the tests omit the one-check cases that distinguish *both* from *either*. Reliance on the clause as an idealization requires coverage of the intended use and consequences within the job’s tolerance.
 
 **Weights read by a tensor runtime.** The runtime performs each multiplication exactly, and no multiplication means the eligibility rule. There is no unit for either correspondence to start from. Evidence about the policy has to come from behavior, or from a decomposition someone constructs and then [has to warrant](../probe-decodability-does-not-establish-a-causal-part-in-weights.md).
 
@@ -40,10 +40,10 @@ A prompt under an adopted frozen model shows why the level has to be fixed. The 
 
 | Reading | Is the content localized at job level? | Meaning to behavior |
 |---|---|---|
-| English | Yes: the clause states the policy | Idealized: needs evidence |
+| English | Yes: the clause states the policy | An expectation that instruction-following tests can warrant |
 | The package-defined language | No: what *both* does is fixed only by the weights | Exact, by construction |
 
-Under the package-defined reading the prompt is described like the weights: exact execution, and no unit that means the policy. The exact reading does not remove the need for evidence. It moves that need from the second correspondence to the first. English stands to the package-defined language as an idealization stands to the exact account it simplifies: [English approximates the model-defined language](../english-can-approximate-a-model-defined-prompt-language.md), and the inputs where the two come apart are the idealization's exceptions.
+Under the package-defined reading the prompt is described like the weights: exact execution, and no unit that means the policy. The exact reading does not remove the need for evidence. It moves that need from the second correspondence to the first. Where tests warrant the ordinary reading for the intended use, [English can approximate the model-defined language](../english-can-approximate-a-model-defined-prompt-language.md). Inputs on which the model departs from that reading are the idealization’s exceptions.
 
 This is why adopting a package as the [governing reference](../definitions/governing-reference.md) changes conformance and leaves form alone. Adoption makes the package-defined language the standard. It does not make that language the level at which anyone states or revises the job.
 
@@ -56,7 +56,7 @@ Fix the artifact, its consumer and the job. At the default level:
 | Label | Is the content localized? | Meaning to behavior | What needs evidence by default |
 |---|---|---|---|
 | `formal-symbolic` | Yes | Exact: the consumer executes the stated rule | That the unit means the intended policy |
-| `natural-language` | Yes | Idealized | That the consumer follows the unit, within the job's tolerance |
+| `natural-language` | Yes | Idealized when supported for the intended use | How reliably the consumer follows the unit and whether departures are tolerable |
 | `distributed-parametric` | No | Not applicable | Behavior, or a constructed decomposition and its warrant |
 
 The label names are kept as conventions; the grammar they allude to is no longer the test.
