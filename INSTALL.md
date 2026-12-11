@@ -245,7 +245,7 @@ On every run it also writes its pointers into the library for this machine:
 
 Rerunning `commonplace-init` is safe. It never overwrites the project's own files: it reports which of them already match the current scaffold and which were left untouched because they differ. It rewrites only its own outputs — the stubs, `.commonplace/library.md`, and the read rule — and removes stubs for skills the package no longer has. It leaves alone any skill directory it did not write, and reports it. It does not create or inspect `.envrc`.
 
-Known limitation in 0.3.3: after the control-plane templates have been renamed or merged in step 4, rerunning init recreates `AGENTS.md.template` and `CLAUDE.md.template`. It does not replace the active control-plane files. Remove the recreated templates if they are no longer needed.
+Known limitation: after the control-plane templates have been renamed or merged in step 4, rerunning init recreates `AGENTS.md.template` and `CLAUDE.md.template`. It does not replace the active control-plane files. After an upgrade, use the recreated templates to bring the active files up to date (see [Upgrading a project created with 0.3.3 or earlier](#upgrading-a-project-created-with-033-or-earlier)); otherwise remove them.
 
 Init leaves existing KB content and review state unchanged. Converting data from an older layout is a separate maintenance task; upgrading the tool and rerunning init do not perform that conversion.
 
@@ -560,6 +560,23 @@ uv tool install --python ">=3.11" --editable .          # editable
 ```
 
 The switch moves the library root, so rerun `commonplace-init` in every project immediately afterwards. Until then the stubs and `.commonplace/library.md` may still point at the old root, and an agent can read the old library without any warning; the warning appears only when a `commonplace-*` command or `commonplace-init --check` runs.
+
+### Upgrading a project created with 0.3.3 or earlier
+
+Releases after 0.3.3 replace the review and freshness commands, change the skill set and move workflow run data. Upgrade the tool and rerun `commonplace-init` as above, then finish the project by hand. Init repairs only its own outputs.
+
+**What init does.** It creates stubs for the new skills `cp-skill-edit`, `cp-skill-review` and `cp-skill-revise`, refreshes the stubs whose skills changed, and removes the stubs for `cp-skill-validate`, `cp-skill-revise-autoreason` and `cp-skill-write-multistage`. It creates `kb/workflow-state/` and updates `.gitignore`. Afterwards `commonplace-init --check` exits zero. Until init is rerun, the check exits non-zero and every `commonplace-*` command prints a warning that lists the stale, missing and extra stubs.
+
+**What you do afterwards:**
+
+1. **Merge the new control-plane templates.** Init does not change the active `AGENTS.md` or `CLAUDE.md`, and no command warns that they are out of date. Init recreates `AGENTS.md.template` and `CLAUDE.md.template`; compare each with its active file and carry the changes over, keeping the project's own goals, collections and tags. An `AGENTS.md` from 0.3.3 still points to `<library>/reference/navigation.md` and `<library>/instructions/FIX-SYSTEM.md`, which no longer exist, and names `cp-skill-validate`. It lacks the routing to `cp-skill-edit` and `cp-skill-revise` and the rule that workflow run data belongs in `kb/workflow-state/data/current/`. Remove the templates when the merge is done.
+2. **Update references to the library's former `notes/` collection** by following [Upgrade the Theory library layout](./kb/instructions/upgrade-the-theory-library-layout.md).
+3. **Replace removed commands in project scripts and instructions.** The `commonplace-ack-*`, `commonplace-freshness-*`, `commonplace-create-review-jobs`, `commonplace-finalize-review-job`, `commonplace-review-job-list`, `commonplace-review-target-selector`, `commonplace-resolve-criteria`, `commonplace-warn-selector`, `commonplace-store-healthcheck` and `commonplace-guard-full-pass-report` commands are gone. Review now runs through `commonplace-review` and automated revision through `commonplace-revise`; see `<library>/reference/commands.md`.
+4. **Decide what to do with the old state directories.** Init leaves `kb/reports/state/` and `kb/reports/cache/` in place and does not move their contents. The current commands keep run data under `kb/workflow-state/data/current/` and do not read the old directories. Review results are not migrated; delete the old directories once nothing in the project cites them.
+5. **Compare preserved collection contracts.** Init reports the project files that differ from the current scaffold, such as `kb/sources/COLLECTION.md` and `kb/tags/COLLECTION.md`, and leaves them alone. Compare them with a fresh scaffold if the project should follow the current contracts.
+6. **Restart every running agent session.** In the check below, a Claude Code session that was resumed after the upgrade listed only the skills whose stubs had changed or been added and no longer listed the unchanged ones. A fresh session listed all of them.
+
+These steps come from one check on Linux with Claude Code on 2026-12-11: a project initialized with the published 0.3.3, then upgraded to a wheel built from the development head. The project had no review results, so the check did not exercise existing review state. The check used `uv tool install --force` with the wheel, not `uv tool upgrade`.
 
 ### Maintainer acceptance triggers
 
