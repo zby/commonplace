@@ -5,7 +5,7 @@ type: types/note.md
 
 # Operational
 
-Use `operationalized-from` only as a link label; gloss external senses on first mention with the ingest. For symbolic membership use [representational form](../../theory/definitions/representational-form.md), and for the move use [codification](../../theory/definitions/codification.md), following [ADR 146](../adr/146-separate-representational-form-from-decomposition-class.md). Do not use bare "operational" as an unregistered technical synonym for either.
+Use `operationalized-from` only as a link label; gloss external senses on first mention with the ingest. For symbolic membership use [representational form](../../theory/definitions/representational-form.md), and for the move use [codification](../../theory/definitions/codification.md), following [ADR 146](../adr/146-distinguish-notation-from-decomposition-based-answerability.md). Do not use bare "operational" as an unregistered technical synonym for either.
 
 ## Senses
 
