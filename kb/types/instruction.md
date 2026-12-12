@@ -28,11 +28,12 @@ Use `instruction` for prescriptive content: procedures, skill bodies, wrapper pr
 - State the goal first: one sentence saying what the procedure exists to make true. It is the only rationale the body keeps; an executor holding the goal can re-route around a blocked step instead of failing on it.
 - Keep the body executable on first reading.
 - State prerequisites, scope boundaries, decision points, and verification checks where they matter.
-- When supplied material covers more than the task and could change a
-  decision, state what the material was selected for and which requirements
-  bind the decision. If the executor must select among candidate criteria,
-  name the property they must assess. Inclusion alone gives a criterion no
-  authority.
+- If you supply material that covers more than the task, ask “Could the
+  executor mistake a background detail for a requirement?” If so, say why
+  you included the material and which checks are required. If the executor
+  chooses the checks, say what to assess. For example, “These notes cover
+  the whole event. Is the room free at both rehearsal times? If it is,
+  answer yes even if there are too few seats.”
 - When the instruction delegates consequential work, make the packet a delta
   from the verified Commonplace doctrine. Give the task-specific purpose,
   result and acceptance, deviations, fixed choices, and choices deliberately
