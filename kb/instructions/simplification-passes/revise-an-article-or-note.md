@@ -42,11 +42,27 @@ instead of assessing again.
 
    Before recommending a claim decision, distinguish a missing passage in an already-cited ingest from a passage that does not support the inference. For the former, list distinct `evidence-gaps` in priority order: the exact repository-relative ingest path and the source-side question. Pause without planning edits; put only independent stop reasons in `stop`. Do not ground or write as assessor. In direct use the calling agent handles the same evidence gap as in [continue a revise pass](../continue-a-revise-pass.md), including the request-wide allowance and targeted review. Run `commonplace-review NOTE --criteria semantic/grounding-alignment --force` for that recheck. Fixed passes do not assess evidence.
 
-   When the assessment finds that a claim itself is wrong or unsupported,
-   the passes cannot fix it: they do not change claims. Set the plan's
-   `stop`, name the claim, and name the rewrite route:
-   `commonplace-revise rewrite NOTE --commission FILE`, with the
-   commission prepared with `cp-skill-write-multistage`.
+   **Stop check.** Passes cannot correct a wrong or unsupported claim.
+   Test the smallest correction against the purpose and write brief. If
+   a qualification preserves the thesis and argument structure, treat it
+   as a local defect even when several passages need the qualification.
+   If correction requires rebuilding the argument, set the plan's `stop`,
+   name the claim and give the rewrite route
+   `commonplace-revise rewrite NOTE --commission FILE`.
+
+   Whenever the stop check ends the assessment early, including a pause
+   for evidence alone, collect independent local defects and lower-ranked
+   choices under the same `## Claim questions for the operator` heading
+   used in a full assessment. The continuation record detects that heading.
+   Use bullets directly below it. Omit the section when empty. Keep a
+   question that depends on a missing passage with its evidence gap.
+
+   In either assessment, draft the smallest replacement wording for each
+   local defect whose correction the evidence determines. State what
+   supports it. Group passages that need the same condition. If two
+   defensible corrections change what the reader may conclude, give the
+   distinguishing case and recommend one against the purpose. Keep that
+   choice explicit. Keep claim edits out of passes.
 
    **Commission the rewrite when the stop holds only defects.** A stop on
    defects asks the operator a question whose answer the candidate would

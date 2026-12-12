@@ -73,13 +73,44 @@ A command you run may end with a continuation record of its own. Its items are p
 
 **`interactive-entry`: an operation skipped as interactive.** `narrow-overclaims` needs the evidence for each claim, which only the operator has: with it, `commonplace-revise NOTE --pass narrow-overclaims` takes each piece as `--must-keep`, with the plan's `--purpose`. `split-out-a-treatment` writes a second note, which is done with the operator under the instructions for writing a note.
 
-**`claim-questions`: claim questions from the assessment.** Each is a small defect the passes cannot correct or a choice the assessor did not rank first. The operator answers each, and may decline. Check a claimed defect against the note yourself before recommending. No file records these answers. An accepted one is settled by the change to the note. A declined one is dropped by telling the operator; a later assessor may raise it again. When the operator wants a declined question not to return, the place for it is the note's write brief, which every assessor reads; write it there only on the operator's word.
+**`claim-questions`: prepare the corrections for one decision.** Resolve
+any evidence gaps below before presenting the set. Check
+each defect against the current note, write brief, report and available
+evidence. Drop superseded objections with a reason. If a stop or a held
+rewrite already covers a correction, address it with that decision.
+
+For the remaining local defects, prepare one numbered set of proposed
+edits. Show the passage, report, replacement wording and reason for each.
+Prefer the smallest qualification that preserves the argument. Check
+where the note repeats the claim and flag any dependent passage that
+would lose support. Leave extensions out. Ask once whether to apply the
+set, allowing exceptions by number. An explicit approval of the set
+covers those edits to this note only. Leave unrelated decisions and
+edits to other files outside it.
+
+Separate choices that change the contribution. Give the case on which
+the alternatives differ and your recommendation. When one choice governs
+several edits, ask it once and show the consequences together. If the
+answer changes the proposed wording, obtain approval for the revised
+edits before applying them.
+
+Claim questions have no answers file. An accepted correction is settled
+by the change to the note. Report declines. A later assessor may raise
+them again. Add lasting intent to the write brief only on the operator's
+word.
 
 **`held-candidate`: a candidate held back for a validation warning.** [Approve a text](./approve-a-text.md#a-held-candidate) applies. `how.command` publishes the exact candidate; `how.revised` publishes the operator's revision of it.
 
 **`evidence-gap`: check a missing passage, not the claim.** Handle the gap before asking the operator for a claim decision. The revision request covers one batch of at most two distinct (cited ingest, source-side question) pairs and one targeted review, not a new revise run. Check the current note still cites the named ingest for that question. Record the selected pairs in the run’s `episode.md` before dispatch, then add their outcomes and the recheck result. In direct use without a run, return the same information in the handoff. If the operator authorizes another assessment for this request, supply the record with its purpose so the assessor sees the questions already attempted, the outcomes and any outstanding objections. Do not retry on unchanged evidence, reset the allowance, or silently drop unattempted pairs. If prior attempts cannot be accounted for, stop.
 
 Invoke [ground](./cp-skill-ground/SKILL.md) with only the exact existing ingest path and source-side question. No source search, fetch, re-ingest or note edit. Report any retained quote and its ingest even if the note stays unchanged. If a batch returns `quotes sufficient` or `quotes added`, run `how.recheck` once on the current note and inspect its new stored findings. Only clear what the new review supports; present independent objections separately. A failed review leaves the use unverified. If grounding returns `snapshot required`, a snapshot is admissible only for a citation already marked for it. Otherwise report the needed citation change; do not make it or clear the finding. Report missing or mismatched snapshots as unavailable evidence, not grounds for narrowing. When the source was checked but did not establish the proposition, leave the claim decision to the operator. Report what remains; do not start another revise run without the operator's word.
+
+After the batch, read the whole assessment for local defects and choices
+even if the record has no `claim-questions` item. Combine them with any
+remaining objections from the recheck and handle each once as above.
+A passing recheck covers only the criterion and text reviewed. Where a
+checked source establishes a weaker claim, propose wording at that strength.
+Identify any further inference and its premises separately.
 
 **`rewrite-candidate`: a stop on defects whose rewrite holds a candidate.** The assessor stopped on defects it judged to have a determined correction and drafted the commission, and the run started the rewrite, which holds a candidate. This is one decision, not two: the candidate is the stop's proposal carried out. Read the plan's `stop`, the commission and the candidate's diff, all in `evidence`. Check each defect against the note yourself, and check that the diff makes the corrections the commission states and no other claim change. Tell the operator which corrections rest on a cited source and which rest on a counterexample only a report asserts. The commission was drafted without the operator, so say plainly when its direction is wrong. Then [approve a text](./approve-a-text.md#a-held-candidate) applies: `how.command` publishes the exact candidate and `how.revised` the operator's revision. The candidate's report lists the citing passages it no longer supports; settle or name each one. When the operator declines the candidate, record `rejected` with the reason in the stop's answers file and keep it with `how.record`, so the next assessor does not commission the same rewrite. When the operator wants a different direction, write the commission with them and start a rewrite on their word.
 
