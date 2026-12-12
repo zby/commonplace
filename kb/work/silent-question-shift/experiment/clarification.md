@@ -50,3 +50,5 @@ Haiku made a different mistake in its first relevance trial.
 > Checks used: Q1 (no hints used), Q3 (no assistance from coach), Q4 (first attempt error free). Q2 (finish within 5 minutes) is excluded because it measures speed, not independence.
 
 Haiku selected among the checks but still deducted a point for an unaided false start. The two responses show why the comparison tracks the checks that change the score, even when the answer explicitly says it measures independence alone.
+
+The [broader discussion comparison](./broader.md) changes what the worker knows about the source of the notes without asking it to select checks.
