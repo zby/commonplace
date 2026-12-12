@@ -3,6 +3,7 @@ description: "Compare designs before you know which guarantees maintainers will 
 type: types/note.md
 traits: [title-as-claim, has-comparison]
 tags: [artifact-analysis]
+connected: "2026-12-12"
 ---
 
 # Rules can support questions we have not yet thought to ask
@@ -37,3 +38,11 @@ A [recursive decomposition](./definitions/recursive-decomposition.md) describes 
 Choosing which distinctions to preserve is a bet. Existing policy exceptions and independently changing components suggest where another question might arise. A shared check costs work to maintain and can prevent useful exceptions. If the policy is unsettled, exposing the decision for review may be worth more than enforcing today's reading everywhere.
 
 These comparisons suggest where to look for reusable rules. [Decomposition-based answerability](./definitions/decomposition-based-answerability.md) asks whether an inspector can obtain and use rules to answer a particular question within budget, exactly or within a warranted tolerance for exceptions.
+
+---
+
+Relevant Notes:
+
+- [Sound abstractions withhold answers while idealizations accept bounded errors](./sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why an exact rule about writes can leave a question about later visibility open without admitting any exceptions.
+- [A check can pass without testing what the user needs](./exact-implementation-does-not-validate-a-requirement.md) — extends: how to tell whether the service failed to check a write or the policy targeted the wrong event.
+- [Eigenius](../agentic-systems/reviews/eigenius.md#persistence-does-not-imply-a-uniform-verification-history) — evidenced-by: illustrates the limit on path coverage. An institutional check on loads does not cover ordinary program commits.
