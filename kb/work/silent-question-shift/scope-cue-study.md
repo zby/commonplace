@@ -1,6 +1,6 @@
 # When background notes become requirements: a practical guide to prompting for decision rules
 
-Short paper proposal for prompt writers and designers of agentic systems. The pilots are complete. The proposed study on new tasks has not run. The [larger conference plan](./paper-plan.md) addresses a separate question.
+Short paper proposal for prompt writers and designers of agentic systems. The pilots are complete. The [model pretest](./study/ambiguity.md) is complete. Main-study generation has yet to start. The [larger conference plan](./paper-plan.md) addresses a separate question.
 
 The [draft task bank](./study/README.md) includes the designer’s key. Keep it separate from the independent reader packets.
 
@@ -81,7 +81,7 @@ Specify the decision format in every version of a task. Ask whether a named prop
 
 ### Check the baseline for ambiguity
 
-Before any model runs, give two readers the baseline requests and notes independently. Withhold the designer’s answers, alternative prompts and pilot results. For each request, ask them to record three judgments.
+Before generating study rules, give two readers the baseline requests and notes independently. Withhold the designer’s answers, alternative prompts and pilot results. For each request, ask them to record three judgments.
 
 1. What property or properties does the user want assessed?
 2. Which checks bear on those properties?

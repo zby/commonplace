@@ -42,4 +42,6 @@ The minimum tier uses eight sets and schedules 96 calls. The preferred tier keep
 
 ## Before launch
 
-Collect both independent readings. Check whether each property is understood as intended and retain disagreement about whether the wording requires every check. Verify that every example remains physically possible after the fact changes. Resolve factual problems before freezing. Time reader scoring on old examples, choose the tier and retry ceiling, and record the thresholds or the decision to report descriptive results only. The draft neither launches workers nor executes generated code.
+The [independent model readings](./ambiguity.md) are complete. Both readers selected the intended checks throughout. They disagreed about compulsory inclusion on seven combined requests. Keep all twelve sets and preserve these disagreements for reporting. The readers saw only baseline forms. Keep their answers away from workers.
+
+Time reader scoring on old examples, choose the tier and retry ceiling, and record the thresholds or the decision to report descriptive results only. The draft neither launches workers nor executes generated code.
