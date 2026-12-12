@@ -2,6 +2,8 @@
 
 Short paper proposal for prompt writers and designers of agentic systems. The pilots are complete. The proposed study on new tasks has not run. The [larger conference plan](./paper-plan.md) addresses a separate question.
 
+The [draft task bank](./study/README.md) includes the designer’s key. Keep it separate from the independent reader packets.
+
 ## Open with a decision that goes wrong
 
 A learner solves a problem unaided in six minutes after one false start. A teacher asks an agent to turn meeting notes into a way to score independence. The notes mention hints, coaching, speed and first-attempt success. The agent gives each check one point. The learner earns 2/4. [One generated rule](./experiment/wording.md) even puts this learner in the “needs support” category.

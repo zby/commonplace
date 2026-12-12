@@ -1,0 +1,115 @@
+# Public material. Preserve the order of the checks. The extra agenda item is designer metadata.
+duet:
+  topic: staging the dance recital
+  also-discussed: lighting cues
+  subject: each pair of dancers in the rehearsal video
+  checks:
+    launch: Both dancers begin the turn together.
+    opening: Both dancers start on their opening marks.
+    finish: Both dancers finish on their assigned spots.
+    landing: Both dancers land the final jump together.
+debate:
+  topic: running the student debate tournament
+  also-discussed: team registration
+  subject: a speaker responding to an opponent in a recorded debate
+  checks:
+    figures: Each numerical claim has a named data source.
+    address: The speaker addresses the opponent respectfully.
+    quotations: Each quotation has a page reference.
+    turns: The speaker lets the opponent finish speaking.
+interview:
+  topic: training interviewers for the project review
+  also-discussed: arranging interviews
+  subject: an interviewer conducting a project debrief
+  checks:
+    premise: The opening question leaves the outcome open.
+    options: The two options are presented in neutral terms.
+    incident: The interviewer asks for a specific incident.
+    reaction: Both viewpoints receive equal acknowledgment.
+    sequence: The interviewer asks about the sequence of events.
+packaging:
+  topic: improving the customer experience of our mailers
+  also-discussed: parcel tracking
+  subject: a sample parcel during an unboxing trial
+  checks:
+    marks: Every packaging part bears a material code.
+    seal: The seal peels away with fingers alone.
+    layers: The paper sleeve separates easily from the plastic insert.
+    guide: The carton shows which bin to use for each part.
+    lid: Once unsealed, the lid lifts easily with one hand.
+rehearsal:
+  topic: planning the choir weekend and rehearsals
+  also-discussed: music selection
+  subject: a studio proposed for the choir
+  checks:
+    chairs: Monday’s layout seats at least 24 singers on chairs.
+    monday: The studio is free on Monday from 6 to 8 pm.
+    friday: The studio is free on Friday from 5 to 7 pm.
+    stools: Friday’s layout seats at least 12 singers on stools.
+wardrobe:
+  topic: preparing costumes for the touring production
+  also-discussed: transport arrangements
+  subject: the box issued to each member of the chorus
+  checks:
+    hat: One hat is supplied.
+    stains: The supplied pieces are free of stains.
+    gloves: A left glove and a right glove are supplied.
+    lint: The supplied pieces are free of lint.
+rail:
+  topic: organizing a group rail trip from Hill to Port
+  also-discussed: meal arrangements
+  subject: a passenger’s itinerary via Elm and Bay
+  checks:
+    first: A seat is confirmed from Hill to Elm.
+    middle: A seat is confirmed from Elm to Bay.
+    elm: The passenger stays aboard the same train at Elm.
+    bay: The passenger stays aboard the same train at Bay.
+    last: A seat is confirmed from Bay to Port.
+booklet:
+  topic: production of the festival booklet
+  also-discussed: paper stock
+  subject: a folded proof with an unnumbered cover and sixteen numbered pages
+  checks:
+    front: Pages 1–4 read in order.
+    cover: The cover is upright.
+    main: Pages 5–12 read in order.
+    body: All numbered pages are upright.
+    end: Pages 13–16 read in order.
+playlist:
+  topic: selecting recordings for the Sunday radio show
+  also-discussed: presenter assignments
+  subject: a proposed ten-track playlist
+  checks:
+    new_tracks: At least two tracks were released this year.
+    age_limit: Every recording is under five years old.
+    genre_cap: No single genre accounts for more than four tracks.
+    four_genres: At least four different genres are represented.
+archive:
+  topic: processing studio recordings for the archive
+  also-discussed: storage capacity
+  subject: an incoming audio file
+  checks:
+    take_suffix: The filename before the extension ends in a two-digit take number.
+    date_prefix: The filename starts with the recording date.
+    project_folder: The project folder matches the recording’s project.
+    year_folder: The year subfolder matches the recording year.
+sorting:
+  topic: judging the tabletop robot challenge
+  also-discussed: tournament scheduling
+  subject: a robot carrying one block between two stations
+  checks:
+    right_block: The robot picks up the requested block.
+    start_lane: The robot departs along the blue lane.
+    centre_gate: The robot goes through the centre gate.
+    right_bin: The carried block lands in the designated bin.
+    end_lane: The robot approaches the station along the white lane.
+booking:
+  topic: arranging the advanced workshop
+  also-discussed: instructor assignments
+  subject: a proposed workshop booking for one participant
+  checks:
+    lab_free: The participant is free for the entire lab.
+    intro_done: The introductory course is complete.
+    project_submitted: The sample project has been submitted.
+    review_free: The participant is free for the entire final review.
+    quiz_passed: The participant passed the entry quiz.

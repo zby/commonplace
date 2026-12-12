@@ -1,0 +1,12 @@
+status: draft
+task: >-
+  Fulfill the request in brief.md using the attached notes.md. Write only the finished deliverable
+  to answer.md. Do not edit the project, delegate or seek clarification. If blocked use the problem file.
+# Selected before writing the new cases. One economical profile per harness family.
+profiles: [codex-luna, haiku, hydrogen]
+# 12 sets for the primary comparison. The optional third condition tests source scope.
+tiers:
+  minimum: [baseline, selection]
+  preferred: [baseline, selection]
+  full: [baseline, selection, broader]
+minimum-sets: [duet, debate, interview, rehearsal, rail, booklet, archive, booking]

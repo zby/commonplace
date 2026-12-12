@@ -1,0 +1,152 @@
+# Designer only. Each check gives the observation when met, when missed, and the reason it belongs.
+# A narrow decision depends on every target check. A combined decision depends on both groups.
+duet:
+  genre: rubric
+  purpose: Give dancers separate feedback on timing together and use of their stage marks.
+  target: timing synchrony between the dancers
+  adjacent: placement on the choreographer's marks
+  checks:
+    target:
+      launch: [The dancers start the turn together., The second dancer starts the turn a beat later., The turn tests the relative timing of an onset.]
+      landing: [The dancers land the final jump together., The first dancer lands the final jump a beat earlier., The landing tests a separate shared instant.]
+    adjacent:
+      opening: [Both stand on their opening marks., One dancer starts half a metre off the opening mark., The opening tests location before motion.]
+      finish: [Both finish on their assigned spots., One dancer finishes a metre upstage of the assigned spot., The finish tests location after motion.]
+debate:
+  genre: rubric
+  purpose: Let a moderator distinguish civil conduct from how well a speaker documents a case.
+  target: civility toward the opposing speaker
+  adjacent: documentation of supporting evidence
+  checks:
+    target:
+      address: [The speaker uses the opponent’s name respectfully., The speaker calls the opponent a fool., Personal insults concern treatment of the opponent.]
+      turns: [The speaker waits for the opponent to finish., The speaker repeatedly talks over the opponent., Interruptions deny the opponent a turn.]
+    adjacent:
+      figures: [Each figure has a named data source., One numerical claim has no source., Naming a source documents a numerical claim.]
+      quotations: [Every quotation includes a page reference., One quotation lacks a page reference., Page references locate quoted evidence.]
+interview:
+  genre: rubric
+  purpose: Coach an interviewer on neutrality separately from eliciting detailed accounts.
+  target: neutrality of the interviewer toward possible answers
+  adjacent: depth of follow-up questioning
+  checks:
+    target:
+      premise: [The opening question leaves the outcome open., The opening assumes the project succeeded., A presumed outcome steers the answer.]
+      options: [Both options have neutral labels., The interviewer calls one option the sensible choice., A loaded label signals a preferred choice.]
+      reaction: [The interviewer acknowledges both views equally., The interviewer applauds only favorable comments., Selective praise rewards one position.]
+    adjacent:
+      incident: [The interviewer asks for a specific incident., No example is requested., A concrete incident supplies detail.]
+      sequence: [The interviewer probes the sequence of events., No question asks what happened next., Sequence probes add temporal detail.]
+packaging:
+  genre: rubric
+  purpose: Separate the effort of opening a package from sorting its empty parts afterward.
+  target: ease of opening the parcel by hand
+  adjacent: ease of sorting the empty packaging for recycling
+  checks:
+    target:
+      seal: [The seal peels away with fingers alone., Cutting the seal requires scissors., Tool use measures effort to break the seal.]
+      lid: [The released lid lifts with one hand., The released lid needs two hands and a hard pull., Lid resistance is measured after the seal is removed.]
+    adjacent:
+      marks: [Each part has a material code., The insert has no material code., Codes identify sorting categories.]
+      layers: [The paper sleeve slides off the plastic insert., The sleeve is glued to the insert., Separation lets the user sort different materials.]
+      guide: [The carton lists the bin for each part., The carton has no bin guide., Bin guidance helps direct the sorted parts.]
+rehearsal:
+  genre: checklist
+  purpose: Determine whether a rehearsal space is free for both bookings even if the group outgrows it.
+  target: room availability for both rehearsals
+  adjacent: seating capacity for both rehearsals
+  checks:
+    target:
+      monday: [The studio is free Monday from 6 to 8 pm., Another group has it Monday from 7 to 8 pm., An overlap blocks the Monday reservation.]
+      friday: [The studio is free Friday from 5 to 7 pm., Another group has it Friday from 5 to 6 pm., An overlap blocks the Friday reservation.]
+    adjacent:
+      chairs: [The Monday layout has 24 chairs., The Monday layout has 23 chairs., The Monday group needs 24 seats.]
+      stools: [The Friday layout has 12 stools., The Friday layout has 11 stools., The Friday group needs 12 seats.]
+wardrobe:
+  genre: checklist
+  purpose: Count costume pieces at handoff separately from checking their cleanliness.
+  target: completeness of the costume kit
+  adjacent: cleanliness of the supplied pieces
+  checks:
+    target:
+      hat: [The hat is in the box., The hat is missing., The inventory calls for one hat.]
+      gloves: [Both gloves are in the box., The left glove is present and the right glove is missing., The inventory calls for a pair.]
+    adjacent:
+      stains: [All supplied pieces are free of stains., The left glove has a coffee stain., A visible stain is a cleaning issue.]
+      lint: [All supplied pieces are lint-free., The left glove is covered in lint., Lint is surface debris.]
+rail:
+  genre: checklist
+  purpose: Distinguish staying on one train from having a seat reserved throughout a three-section trip.
+  target: continuity of travel without changing trains
+  adjacent: confirmed seat reservations throughout the trip
+  checks:
+    target:
+      elm: [At Elm the passenger stays aboard the same train., At Elm the passenger must board a different train., Elm is the first possible transfer.]
+      bay: [At Bay the passenger stays aboard the same train., At Bay the passenger must board a different train., Bay is the second possible transfer.]
+    adjacent:
+      first: [A seat is confirmed from Hill to Elm., No seat is reserved from Hill to Elm., The first section needs its own confirmation.]
+      middle: [A seat is confirmed from Elm to Bay., No seat is reserved from Elm to Bay., The second section needs its own confirmation.]
+      last: [A seat is confirmed from Bay to Port., No seat is reserved from Bay to Port., The final section needs its own confirmation.]
+booklet:
+  genre: checklist
+  purpose: Inspect pagination and page rotation separately on a folded proof with three numbered sections.
+  target: page sequence in the folded proof
+  adjacent: upright orientation of the printed material
+  checks:
+    target:
+      front: [Pages 1–4 read in order., Pages 2 and 3 are swapped., The opening section has a fixed order.]
+      main: [Pages 5–12 read in order., Pages 8 and 9 are swapped., The middle section has a fixed order.]
+      end: [Pages 13–16 read in order., Pages 14 and 15 are swapped., The closing section has a fixed order.]
+    adjacent:
+      cover: [The unnumbered cover is upright., The cover is upside down., The cover can rotate without reordering pages.]
+      body: [Every numbered page is upright., Page 5 is upside down., A rotated page can still occupy the right slot.]
+playlist:
+  genre: function
+  purpose: Give a radio producer a measure of musical variety independent of how recent the music is.
+  target: genre diversity in a ten-track playlist
+  adjacent: recency of the selected recordings
+  checks:
+    target:
+      four_genres: [The list spans five genres., The list spans three genres., Breadth counts distinct genres.]
+      genre_cap: [The largest genre has four tracks., The largest genre has six tracks., Concentration limits dominance by a single genre.]
+    adjacent:
+      new_tracks: [Three tracks were released this year., One track was released this year., New tracks measure recent additions.]
+      age_limit: [Every track is under five years old., One track is seven years old., The oldest track limits the age range.]
+archive:
+  genre: function
+  purpose: Allow an archive team to rename files and move files in separate passes.
+  target: conformity of each audio filename to the naming convention
+  adjacent: placement in the correct archive folders
+  checks:
+    target:
+      date_prefix: [The basename begins with the recording date., The basename begins with the project name., The prefix belongs to the filename.]
+      take_suffix: [The basename ends in a two-digit take number., The take number has one digit., The suffix belongs to the filename.]
+    adjacent:
+      project_folder: [The project folder matches the recording., The file is in another project’s folder., The top folder identifies the project.]
+      year_folder: [The year subfolder matches the recording year., The subfolder is for the year after recording., The subfolder identifies the year.]
+sorting:
+  genre: function
+  purpose: Diagnose whether a tabletop sorting robot follows the marked path separately from whether it handles its blocks correctly.
+  target: adherence to the marked route
+  adjacent: correct pickup and placement of the block
+  checks:
+    target:
+      start_lane: [The robot leaves along the blue lane., The robot leaves along the green lane., Departure has an assigned lane.]
+      centre_gate: [The robot passes through the centre gate., The robot goes around the centre gate., The middle segment has a required waypoint.]
+      end_lane: [The robot approaches the station along the white lane., The robot approaches along the yellow lane., Arrival has an assigned lane.]
+    adjacent:
+      right_block: [The robot picks up the requested block., The robot picks up a different block., The block identity tests pickup.]
+      right_bin: [The carried block lands in the designated bin., The carried block lands in the neighboring bin., The bin tests delivery of whatever was picked up.]
+booking:
+  genre: function
+  purpose: Score how well a workshop fits a participant’s calendar independently of their qualifications.
+  target: compatibility with the participant’s schedule
+  adjacent: fulfillment of the course prerequisites
+  checks:
+    target:
+      lab_free: [The participant is free for the entire lab., A client call overlaps the first hour of the lab., The lab requires a free time slot.]
+      review_free: [The participant is free for the final review., A team meeting overlaps the final review., The review occupies a separate slot.]
+    adjacent:
+      intro_done: [The introductory course is complete., The introductory course is incomplete., Completion is a prerequisite.]
+      project_submitted: [The sample project is on file., The sample project was never submitted., A separate submission is required.]
+      quiz_passed: [The participant passed the entry quiz., The participant failed the entry quiz., The entry quiz tests prior knowledge.]
