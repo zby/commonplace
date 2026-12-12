@@ -191,26 +191,27 @@ def test_complete_route_installs_frozen_environment_offline(command_origin, caps
 
 
 @pytest.mark.slow
-def test_explicit_resume_replays_answers_under_original_profile(command_origin, capsys, tmp_path):
+def test_explicit_resume_retries_boundary_under_original_profile(command_origin, capsys, tmp_path):
     _, scenario, _ = command_origin
-    scenario.write_text(json.dumps({"problem": {"synthesis": [1]}}))
+    scenario.write_text(json.dumps({"problem": {"boundary": [1]}}))
     state = tmp_path / "controller"
     code, record, err = invoke(capsys, "analyse", IDENTITY, "--worker-profile", "pi-luna", "--state", str(state))
     assert code == 2, (record, err)
     item, = record["targets"]
     counts = {p.name: p.read_text() for p in scenario.with_name("counts").iterdir()}
+    assert counts == {"boundary": "1"}
     tree = Path(item["worktree"])
-    result = subprocess.run([str(tree / ".venv/bin/commonplace-analysis"), "retry", item["run"], "synthesis"],
+    result = subprocess.run([str(tree / ".venv/bin/commonplace-analysis"), "retry", item["run"], "boundary"],
                             cwd=tree, env=preparation.command_environment(tree), check=False, capture_output=True)
     assert result.returncode == 0, result.stderr
-    scenario.write_text("{}")
+    scenario.write_text(json.dumps({"disposition": "blocked", "expected": {"boundary": 2}}))
     code, record, err = invoke(capsys, "resume", str(state), "--target", IDENTITY)
     assert code == 0, (record, err)
     resumed, = record["targets"]
     assert resumed["run"] == item["run"]
     assert resumed["result"]["inspection"]["parameters"]["worker-profile"] == "pi-luna"
-    for name, count in counts.items():
-        assert scenario.with_name("counts").joinpath(name).read_text() == ("2" if name == "synthesis" else count)
+    assert resumed["status"] == "local-complete"
+    assert {p.name: p.read_text() for p in scenario.with_name("counts").iterdir()} == {"boundary": "2"}
 
 
 @pytest.mark.parametrize("data", [

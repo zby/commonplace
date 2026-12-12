@@ -651,7 +651,9 @@ def test_a_held_candidate_ends_the_run_before_the_next_per_item_pass_asks(repo, 
 
 
 @pytest.mark.parametrize(('mode', 'words'), [('--quick', ''), ('--full', 'MIXED')])
-def test_missing_passage_leaves_only_cited_questions_and_preserves_independent_stop(reviewed, capsys, mode, words):
+def test_missing_passage_leaves_only_cited_questions_and_preserves_independent_stop(
+        reviewed, capsys, mode, words, monkeypatch):
+    focus_review(monkeypatch, "semantic/grounding-alignment")
     repo = reviewed
     ingest = repo[0] / 'kb/sources/cited.ingest.md'
     ingest.parent.mkdir(exist_ok=True)
@@ -1100,8 +1102,9 @@ def test_a_decided_stop_reaches_the_next_assessor_only(repo, capsys):
 @pytest.mark.parametrize("decision, recorded", [(rejected("no"), False), (None, True)])
 def test_an_undecided_or_unrecorded_stop_does_not_reach_the_assessor(repo, capsys, decision, recorded):
     stopped_run(repo, capsys, "STOP", decision, recorded)
-    start(repo, "changed")
-    _, report, _ = revise(repo, capsys, NOTE_PATH, "--quick")
+    start(repo, "changed STOP")
+    code, report, launches = revise(repo, capsys, NOTE_PATH, "--quick")
+    assert code == 0 and launches == ["assess - big"]
     assert "earlier-decisions" not in assessed_inputs(repo)
     assert json.loads((repo[0] / report["run-dir"] / revise_module.STOPS_FILE).read_text()) == {"stops": []}
 
@@ -1201,8 +1204,9 @@ def test_plan_entries_for_the_fix_carry_a_finding_at_its_criterion_depth(repo, c
 
 @pytest.mark.slow
 def test_assessment_receives_fresh_warn_and_fail_results_only(repo, capsys):
-    start(repo, "FIXIT")
-    _, plain, _ = revise(repo, capsys, NOTE_PATH, "--quick")
+    start(repo, "STOP")
+    code, plain, launches = revise(repo, capsys, NOTE_PATH, "--quick")
+    assert code == 0 and launches == ["assess - big"]
     [call] = [c for c in captured_inputs(repo[2]) if c["kind"] == "assess"]
     assert plain["findings"] == [] and not any(name.startswith("finding") for name in call["inputs"])
     assert revise_module.FIX not in call["inputs"]["passes"]
@@ -1378,7 +1382,7 @@ def assessed_inputs(repo):
 
 @pytest.mark.slow
 def test_the_assessor_gets_no_finding_the_operator_rejected_in_that_result(repo, capsys):
-    text = start(repo, "FIXIT")
+    text = start(repo, "STOP")
     stored(repo, "warn", found=[finding("same")])
     _, first, _ = revise(repo, capsys, "triage", NOTE_PATH)
     recorded(repo, capsys, triaged(repo, first, {"prose/residue": {"1": rejected("wrong for this note only")}}))
@@ -1398,7 +1402,8 @@ def test_the_assessor_gets_no_finding_the_operator_rejected_in_that_result(repo,
     assert results.freshness(repo[0], NOTE_PATH, GATE).state == "fresh", "only a new rejection stales the pair"
 
     start(repo, text=frontmatter_only(text, "b"))
-    revise(repo, capsys, NOTE_PATH, "--quick")
+    code, _, launches = revise(repo, capsys, NOTE_PATH, "--quick")
+    assert code == 0 and launches == ["assess - big"]
     given = assessed_inputs(repo)
     shown = yaml.safe_load(given["finding-1"].split("---\n")[1])
     assert [f["reason"] for f in shown["findings"]] == ["later", "approved"]
@@ -1410,9 +1415,10 @@ def test_the_assessor_gets_no_finding_the_operator_rejected_in_that_result(repo,
     assert "Reviewer's reason: approved" not in told
 
     # A new review replaces the answered result: the finding comes back, with the decision beside it.
-    start(repo, text=frontmatter_only(text, "c"))           # the assessed run published; another text again
+    start(repo, text=frontmatter_only(text, "c"))
     replaced = stored(repo, "warn", found=[finding("same"), finding("other")], decided=True)
-    revise(repo, capsys, NOTE_PATH, "--quick")
+    code, _, launches = revise(repo, capsys, NOTE_PATH, "--quick")
+    assert code == 0 and launches == ["assess - big"]
     given = assessed_inputs(repo)
     assert given["finding-1"] == (repo[0] / replaced).read_text()
     assert "Operator's reason: wrong for this note only" in given["earlier-decisions"]
@@ -1573,14 +1579,15 @@ def test_full_reviews_then_assesses_with_findings_and_depth_one_reports(reviewed
     assert stale["how"]["command"] == f"commonplace-review status {NOTE_PATH} --stale"
 
 
-def focus_review(monkeypatch, criterion_id):
-    """Keep the real sweep and recheck for a single gate in candidate variants."""
+def focus_review(monkeypatch, *criteria):
+    """Keep the real sweep and recheck for the gates under test."""
     select = revise_module.review_pairs
 
     def focused(root, artifact, text):
         pairs, _ = select(root, artifact, text)
-        [pair] = [p for p in pairs if p.criterion_id == criterion_id]
-        return [pair], []
+        selected = [p for p in pairs if p.criterion_id in criteria]
+        assert sorted(p.criterion_id for p in selected) == sorted(criteria)
+        return selected, []
 
     monkeypatch.setattr(revise_module, "review_pairs", focused)
 
@@ -1588,8 +1595,7 @@ def focus_review(monkeypatch, criterion_id):
 @pytest.mark.slow
 @pytest.mark.parametrize("marker", ["BODYEDIT", "BODYCONFLICT"])
 def test_full_claim_title_repair_cannot_change_the_body(reviewed, capsys, marker, monkeypatch):
-    if marker == "BODYCONFLICT":
-        focus_review(monkeypatch, "frontmatter/claim-strength")
+    focus_review(monkeypatch, "frontmatter/claim-strength")
     repo = reviewed
     gate = repo[0] / "kb/instructions/review-gates/frontmatter/claim-strength.md"
     gate.parent.mkdir(parents=True, exist_ok=True)
@@ -1732,8 +1738,7 @@ def test_plan_rechecks_the_candidate_that_contains_the_fix(repo, monkeypatch, ca
 @pytest.mark.parametrize("case, words", [("proposals", "PLAIN"), ("unverified", "CHECKPROBLEM")])
 def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, capsys, monkeypatch, case, words):
     root = reviewed[0]
-    if case == "unverified":
-        focus_review(monkeypatch, "prose/warned")
+    focus_review(monkeypatch, "prose/warned", "prose/residue")
     start(reviewed, f"FIXIT {words}")
     wanted, _ = revise_module.review_pairs(root, NOTE_PATH, note_text(reviewed))
     sweep = gates.sweep(root, wanted, Profile("fake", "small", "low"), gates.new_run_dir(root / gates.RUNS),
@@ -1991,7 +1996,8 @@ def test_full_conflicts_when_note_changes_during_stop_check(reviewed, capsys):
 
 
 @pytest.mark.slow
-def test_record_uses_substantive_capture_when_polish_fails(reviewed, capsys):
+def test_record_uses_substantive_capture_when_polish_fails(reviewed, capsys, monkeypatch):
+    focus_review(monkeypatch, "semantic/grounding-alignment", "kb/instructions/compression-bundle/detail-overhang")
     start(reviewed, "POLISHFAIL")
     code, report, _ = revise(reviewed, capsys, NOTE_PATH, "--full")
     assert code == 1 and "detail-overhang" in report["stopped"]

@@ -27,8 +27,8 @@ from tests.commonplace.agentic_analysis.test_automation import (
 )
 
 
-@pytest.mark.slow
-def test_refused_publication_resumes_without_workers_and_failed_audit_does_not_veto(command_origin, capsys, tmp_path):
+def publish_after_refusal(command_origin, capsys, tmp_path):
+    """A failed advisory audit permits publication. Only the dirty origin blocks integration."""
     origin, scenario, _ = command_origin
     scenario.write_text(json.dumps({"audit-failure": True}))
     dirty = origin / "operator-work.txt"
@@ -56,14 +56,14 @@ def test_refused_publication_resumes_without_workers_and_failed_audit_does_not_v
     tree = Path(item["worktree"])
     assert "Workflow: commonplace-analysis" in git(tree, "show", "-s", "--format=%B", "HEAD")
     assert git(origin, "status", "--porcelain") == ""
+    return integrated
 
 
 @pytest.mark.slow
-def test_replacement_automatically_integrates_exact_incumbent_archive(command_origin, capsys, tmp_path):
-    origin, _, _ = command_origin
-    code, first, err = invoke(capsys, "analyse", IDENTITY, "--state", str(tmp_path / "first"))
-    assert code == 0, (first, err)
-    item = first["targets"][0]
+def test_refused_publication_resumes_without_workers_then_replacement_archives_it(command_origin, capsys, tmp_path):
+    origin, scenario, _ = command_origin
+    item = publish_after_refusal(command_origin, capsys, tmp_path)
+    scenario.write_text("{}")
     run = Path(item["run"])
     receipt = item["result"]["inspection"]["receipt"]
     relative = Path(receipt["destination"]).relative_to(item["worktree"])
