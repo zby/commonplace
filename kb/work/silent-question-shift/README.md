@@ -1,5 +1,7 @@
 # When an answer silently changes the question
 
+[**Paper proposal — When background notes become requirements**](./scope-cue-study.md)
+
 Context can suggest a useful answer to a question the user did not ask. That is not itself a mistake. The mistake is presenting that answer as if it answered the asked question, either **instead of** the requested answer or **as part of** it. In a replaced answer, the reader loses the requested answer. In a conflated answer, the reader gets it but comes away believing it requires or includes something it does not.
 
 Read [the mistake](#the-mistake) and [how to classify a response](#how-to-classify-a-response) before reading or writing any other file here. Worked examples with real model responses are in [examples/](./examples/README.md).

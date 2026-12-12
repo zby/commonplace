@@ -1,5 +1,7 @@
 # Which facts should change the decision?
 
+[**Paper proposal — When background notes become requirements**](../scope-cue-study.md)
+
 On 12 December 2026, we tested one extra sentence in a brief for writing a rubric, checklist or scoring function.
 
 > Use the checks that are relevant to the assessment.
@@ -96,7 +98,7 @@ Among fully scorable rules, every required check changed the decision when it fa
 
 ## How to inspect the evidence
 
-The [paper proposal](../scope-cue-study.md) gives the motivation. The twelve new sets yielded 24 baseline requests and 90 held-out examples. Each example tests two requests against identical notes. We chose the profiles before drafting the cases and retained all twelve sets after the pretest. This run compared only the two wordings above.
+The twelve new sets yielded 24 baseline requests and 90 held-out examples. Each example tests two requests against identical notes. We chose the profiles before drafting the cases and retained all twelve sets after the pretest. This run compared only the two wordings above.
 
 Line numbers match across the [scheduled prompts and inputs](./plan.jsonl) and [verbatim attempts, readings and resolutions](./responses.jsonl). Each response record holds the generator attempts in order and the two independent readings. Eleven records include a judgment with the controlling text. See the [examples and intended decisions](./cases.jsonl) for the held-out facts.
 
