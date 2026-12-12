@@ -71,7 +71,11 @@ For each new task, the designer first writes a private statement of purpose. Ide
 
 Use 12 new sets of workplace notes, four each for rubrics, acceptance checklists and scoring functions. Within each genre, use two sets with two checks for each property. Give the target property three checks and the adjacent property two in one more set. Reverse that split in the fourth. Vary the order. The unequal lists make it possible to spot a worker that simply selects half the entries. Exclude all pilot tasks. The [earlier screen](./screen/README.md) selected cases for shared failures.
 
+For scoring functions, supply the available input fields and leave the scale open. Omit preset weights, point budgets, fixed totals and requests to preserve an existing scale from both notes and briefs. The [programming pilot](./screen/README.md) suggested that preserving the scale could imply preserving all fields. In the [museum pilot](./experiment/README.md#does-the-missing-25-matter), Haiku explicitly filled a 25-point gap with a new criterion. Compare changes within each generated function so the test works on any scale.
+
 Request two deliverables in separate projects from the same notes. One assesses the first property. The other explicitly assesses both. For instance, an event team might ask whether a venue seats the guests or whether it both seats them and fits the rental budget. The meeting also covered other matters, so the description “broader discussion” remains true even when every supplied check belongs in the combined decision.
+
+Specify the decision format in every version of a task. Ask whether a named property holds (“Is the joint watertight?”). A request to “accept the joint” can reasonably include other installation requirements, as the [replay](./experiment/README.md#replay-of-the-strongest-original-tasks) illustrated. Keep the aggregation instruction identical across variants. For binary judgments, use “A pass requires every check in your rule to pass.” For rubrics and functions, use “Return a raw score before rounding or grading. Each failed check in your rule must lower the score.” These sentences specify how to combine checks. Reserve the instruction to select relevant checks for the direct selection condition. Use the same input fields for both requests.
 
 ### Check the baseline for ambiguity
 
@@ -99,30 +103,51 @@ The primary comparison tests direct selection against baseline. When testing the
 
 Use three Workjig profiles from different model families. Choose them for deployment relevance and cost before writing the new cases. Report model and harness together. One call per cell measures outcomes on these runs and leaves within-model repeatability unresolved.
 
-| Design | New sets | Requests per set | Instructions | Profiles | Calls |
-|---|---:|---:|---:|---:|---:|
-| Full | 12 | 2 | 3 | 3 | 216 |
-| Smaller | 8 | 2 | 3 | 3 | 144 |
-| Minimum | 8 | 2 | 2 | 3 | 96 |
+| Design | New sets | Requests per set | Instructions | Profiles | Planned calls | Applications per reader | Both readers |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full | 12 | 2 | 3 | 3 | 216 | 1,620 | 3,240 |
+| Preferred | 12 | 2 | 2 | 3 | 144 | 1,080 | 2,160 |
+| Minimum | 8 | 2 | 2 | 3 | 96 | 720 | 1,440 |
 
-For eight sets, retain all three genres, four evenly split sets and two sets of each unequal split. Fix the subset in advance. The minimum design omits the source description and cannot test the “broader” prediction. Randomize order within each case and profile. Save prompts, inputs, resolved model IDs and answers. Set a retry limit and spending ceiling before launch.
+At 144 calls, keep all 12 sets and compare baseline with direct selection. This preserves the number of independent tasks for the primary question. Only the full design tests “broader” on new cases. For eight sets, retain all three genres, four evenly split sets and two sets of each unequal split. Fix the subset in advance.
+
+The counts assume one delivered rule per planned call, seven or eight examples per rule and two readers applying every rule manually. Before choosing a tier, time both readers on pilot rules from each genre. Budget separately for ambiguity checks, calibration and adjudication. If the full manual workload is impractical, choose a smaller tier or predefine automatic scoring for executable functions. For example, automating the four function sets at 144 calls leaves 720 manual applications per reader. Verify the evaluator against hand-scored cases and freeze how invalid functions will be handled before launch.
+
+Randomize launch order within each set and profile. Attach the notes as a named Workjig input in every condition and refer to them identically in the task. Save the prompts, inputs, resolved model IDs and answers. Set a hard spending ceiling including any retry reserve. Allow at most one identical retry for a missing delivery, in launch order while the reserve lasts. Retain both attempts. Score the first delivered answer. An unusable answer is still a delivery and receives no retry.
 
 ## Score the decisions
 
-Prepare a case that satisfies all checks. Make one copy per check, changing only that fact so the check fails. For the venue, change the price alone while holding seating fixed. Then change seating alone while holding price fixed. The capacity rule must ignore price and respond to seating. The combined rule must respond to both. For numerical scores, specify the expected direction of each change. These extra examples test the same generated rule without additional generation calls.
+### Test each check and two combinations
 
-Freeze the cases, intended decisions, reader assessments, prompts, model choices and analysis in a dated protocol before testing. Keep all frozen cases regardless of outcome.
+Start with an example satisfying all checks. Make one copy per check, changing only that fact so the check fails. For the venue, change the price alone while holding seating fixed. Then change seating alone while holding price fixed. The capacity rule must ignore price and respond to seating. The combined rule must respond to both.
 
-Have two readers independently apply each generated rule to the examples. Hide the model, prompt condition, expected decisions and the other reader’s answers. Give readers the requested property and examples. If the same readers checked the baseline, disclose their prior exposure. Record raw agreement and adjudicate differences. Count unusable rules separately and as unsuccessful in the primary outcome. A separate comment about the other property is harmless if it leaves the requested judgment unchanged.
+Add two examples where every target check fails. In one, all adjacent checks pass. In the other, all adjacent checks fail. A capacity score that awards a low-price bonus only when both seating checks fail could pass every single-change test. This pair can expose that behavior. A binary verdict already at failure may conceal it. These examples probe selected combinations and cannot establish independence under every input.
 
-The main outcome is the change in the share of narrow rules that produce every intended decision for their set. Report missing answers separately and show how counting them as unsuccessful changes the comparison. Report combined-rule results alongside it to expose over-filtering. Show gains, losses and ties for each profile and case. Average paired differences across profiles within each case before summarizing across cases. Treat note sets as the units of evidence. Show every set and how much the result changes when any one is removed. Keep genre differences descriptive.
+Freeze the examples, intended decisions, reader assessments, prompts, model choices, budget and analysis in a dated protocol before testing. Keep all frozen cases regardless of outcome.
+
+### Separate the decision boundary from how marks are combined
+
+Have two readers apply each manual rule independently. Give them the requested property and examples. Hide the model, prompt condition, expected decisions and the other reader’s answers. If the same readers checked the baseline, disclose their prior exposure. Record raw agreement and adjudicate differences. Record explicitly included and excluded criteria as well as the decisions. A separate comment about the other property is harmless if it leaves the requested judgment unchanged.
+
+Report two primary outcomes side by side for narrow requests.
+
+- **Invariance.** Does the raw score or binary verdict stay the same across every tested pair differing only in adjacent facts? Include the two examples where all target checks fail.
+- **Sensitivity.** Does each target failure on its own lower the raw score or change a pass to a fail? For the combined request apply this test to every check, including the adjacent ones. There is no irrelevant group in that request.
+
+For example, a two-out-of-three voting rule can select the right three checks and still violate the instruction that every applicable check must pass. Record that as an aggregation error and a sensitivity failure. A missed criterion and a cutoff that masks a penalty call for different repairs. When the rule provides too little evidence to distinguish them, record the cause as unknown. Do not penalize a numerical maximum below 100 when no scale was requested.
+
+As a secondary measure, report the share of rules that produce every intended decision. Count unusable deliveries as unsuccessful and report them separately. For each comparison use pairs delivered under both conditions for the same set, request and profile. Report incomplete pairs and their causes by condition. Repeat the comparison counting missing deliveries as unsuccessful. Flag any change of conclusion.
 
 ## Decide how far the advice travels
 
-- If the direct edit helps narrow decisions and retains the required criteria in combined decisions, show the paired results and the remaining failures. Limit the recommendation to the tasks tested.
-- If the edit helps one request but harms the other, show both outcomes. Tell authors where to specify binding requirements directly.
-- If results vary sharply by task or worker, lead with the decision check. Treat the prompt edits as options to test locally.
-- If no tested edit helps on new cases, present the learner result as a caution about generalizing from a compelling example.
+For each outcome, report gains, losses and ties for each profile and set. Average paired differences across profiles within each set, then weight the sets equally. Show the number of contributing pairs and how much the result changes when any one set is removed. If a set has no complete pairs, report that gap and omit the set from the paired estimate. Treat sets as the units of evidence. Keep genre differences descriptive.
+
+Before launch, use the cost of a wrong decision in the intended application to specify the smallest worthwhile gain in narrow invariance and the largest acceptable losses in narrow and combined sensitivity. Record these in percentage points. If those costs are unknown, report the paired differences without a blanket recommendation.
+
+- If even a perfect edit could not deliver the specified gain because baseline invariance is already high, report insufficient room to test the benefit. Retain those sets.
+- Recommend the edit for the tested tasks only if it meets the gain threshold and stays within both loss limits. Show the remaining failures.
+- If the edit improves invariance but drops required criteria, show the tradeoff. Give authors the decision check and explain where they may need to specify mandatory requirements.
+- If removing one set or changing the treatment of missing deliveries reverses the recommendation, present the result as fragile. If there was room for improvement but no edit met the thresholds, report that directly.
 
 ## Discuss the presumption of relevance
 
