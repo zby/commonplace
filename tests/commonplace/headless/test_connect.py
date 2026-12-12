@@ -217,3 +217,30 @@ def test_connect_records_advisory_evidence(project, action, private, verdict):
     assert ("assistant.message.model" in check["sources"]) == (not private)
     recorded = json.loads((project / result["run_dir"] / "result.json").read_text())
     assert recorded["model_check"] == check
+
+
+@pytest.mark.parametrize(
+    ("args", "main", "worker"),
+    [
+        ([], "codex-astra", "codex-terra"),
+        (["--main-profile", "opus"], "opus", "sonnet"),
+        (["--main-profile", "opus", "--profile", "haiku"], "opus", "haiku"),
+    ],
+)
+def test_connect_selects_simple_unless_overridden(
+    project, monkeypatch, capsys, args, main, worker
+):
+    monkeypatch.chdir(project)
+    monkeypatch.setenv("COMMONPLACE_MAIN_PROFILE", "codex-astra")
+    selected = []
+
+    def discover_stub(root, source, profile, timeout):
+        selected.append(profile.launch_model)
+        return {"status": "published"}
+
+    monkeypatch.setattr(connect, "discover", discover_stub)
+    assert connect.main([str(SOURCE), *args]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["main_profile"] == main
+    assert result["profile"] == worker
+    assert selected == [{"codex-terra": "gpt-6.1-terra"}.get(worker, worker)]

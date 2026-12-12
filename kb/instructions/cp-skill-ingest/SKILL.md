@@ -35,7 +35,7 @@ connection discovery, drafting-worker dispatch, handoff verification, final
 validation, and user reporting. One primary fresh drafting worker owns the
 ingest analysis and writes the candidate; at most one fresh replacement
 worker may repair that candidate after a failed handoff. The parent publishes
-the accepted candidate. Use only a
+the accepted candidate. For drafting and repair, use only a
 harness-provided sub-agent or worker mechanism; never launch `codex`, `codex
 exec`, `claude`, or another agent CLI from the shell. If the harness cannot
 launch a fresh worker without carrying the parent's conversation history, stop
@@ -189,7 +189,19 @@ re_ingest_request:
      `retained_quotes_path`, and `snapshot_sha256`.
 
 2. **Run connection discovery.**
-   Invoke `cp-skill-connect` on the source snapshot path. Wait for it to finish.
+   Run `commonplace-connect <snapshot_path>` and wait for it to finish.
+   Use the same selection for Steps 2 and 7. Preserve an explicit connect
+   worker override as `--profile NAME`. Otherwise pass the ingest's original
+   `--main-profile NAME` if supplied. Without either flag, respect
+   `COMMONPLACE_MAIN_PROFILE` or let Codex detect the current turn. On other
+   harnesses pass the known ingest model's matching `--main-profile` from
+   the [worker roster](../worker-profiles.yaml) when the environment does
+   not supply one. Never infer the main profile from a drafting worker.
+   The command launches a headless worker. Request escalated execution up
+   front if the sandbox blocks network access or harness state.
+   Require zero exit and JSON status `published`. On failure close the
+   handoff under Step 6 and report the problem. Never reuse an earlier report.
+   Retain the returned `main_profile` for Step 7 unless using an exact override.
    For a source snapshot, require the completed report at
    `kb/workflow-state/data/current/connect/sources/<snapshot-name>.connect.md`. Verify that it
    exists and is non-empty. The parent does not extract connections, classify
@@ -313,8 +325,9 @@ re_ingest_request:
 
 7. **Discover connections for the accepted ingest.**
    Run this step only after Step 6 accepts a clean primary or repair candidate,
-   including a same-checksum refresh. Invoke `cp-skill-connect` on `output_path`
-   and wait for completion. This is a separate pass from snapshot discovery;
+   including a same-checksum refresh. Run `commonplace-connect <output_path>`
+   with Step 2's `--main-profile` or exact `--profile` override. Wait for
+   zero exit and JSON status `published`. This is a separate pass from snapshot discovery;
    keep its report at
    `kb/workflow-state/data/current/connect/sources/<snapshot-slug>.ingest.connect.md`.
    Require a non-empty report whose `source` is `output_path` and run
@@ -327,8 +340,8 @@ re_ingest_request:
 
    Do not author these candidates into the ingest or other library artifacts.
    If discovery or report validation fails, keep the accepted ingest, report
-   connection discovery as incomplete, and give `cp-skill-connect <output_path>`
-   as the retry. Do not repeat drafting for this failure.
+   connection discovery as incomplete, and give the same command with its
+   profile selection as the retry. Do not repeat drafting for this failure.
 
 8. **Report the result.**
    - On success, tell the user where the ingest report was saved, that drafting
@@ -345,7 +358,7 @@ re_ingest_request:
 
 ## Constraints
 
-- Run `cp-skill-connect` before classification or value extraction.
+- Run `commonplace-connect` before classification or value extraction.
 - Draft through one primary fresh harness worker using the source snapshot and
   generated connect report; on failure, allow at most one fresh replacement.
   Never pass the parent's full orchestration context.

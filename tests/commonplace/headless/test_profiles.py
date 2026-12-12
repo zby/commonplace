@@ -4,12 +4,17 @@ import json
 import tomllib
 from itertools import pairwise
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 import yaml
 
 from commonplace.headless.harness import HARNESSES
-from commonplace.headless.profiles import WORKER_PROFILES, resolve_profile
+from commonplace.headless.profiles import (
+    WORKER_PROFILES,
+    resolve_delegation,
+    resolve_profile,
+)
 
 ROSTER = Path(__file__).resolve().parents[3] / "kb" / WORKER_PROFILES
 
@@ -70,3 +75,61 @@ def test_codex_sub_worker_grants_only_the_workjig_writable_directory(tmp_path):
     assert worker.argv[worker.argv.index("--output-last-message") + 1] == "{writable_dir}/last-message.md"
     with pytest.raises(ValueError, match="writable/ launch layout"):
         worker.command({"prompt": paths["prompt"], "launch_dir": tmp_path})
+
+
+@pytest.mark.parametrize(("main", "simple"), [
+    ("codex-astra", "codex-terra"), ("codex-astra-6-3", "codex-terra"),
+    ("codex-sol", "codex-terra"), ("codex-terra", "codex-terra"), ("codex-luna", "codex-luna"),
+    ("pi-astra", "pi-terra"), ("pi-astra-6-3", "pi-terra"), ("pi-sol", "pi-terra"),
+    ("pi-terra", "pi-terra"), ("pi-luna-low", "pi-luna-low"),
+    ("fable", "sonnet"), ("opus", "sonnet"), ("sonnet", "sonnet"), ("haiku", "haiku"),
+    ("neon-low", "neon-low"),
+])
+def test_delegation_preserves_main_and_applies_worker_grants(main, simple):
+    data = ROSTER.read_bytes()
+    for role, expected in (("main", main), ("simple", simple)):
+        original, chosen, profile = resolve_delegation(data, "sub-worker", role, main_profile=main)
+        assert original == main
+        assert chosen == expected
+        assert (chosen, profile) == resolve_profile(data, expected, "sub-worker")
+
+
+def test_delegation_rejects_bad_roles_and_targets():
+    config = yaml.safe_load(ROSTER.read_bytes())
+    for name in (None, "typo"):
+        config["delegation"]["opus"]["simple"] = name
+        with pytest.raises(ValueError):
+            resolve_delegation(yaml.safe_dump(config).encode(), "sub-worker", "simple", main_profile="opus")
+    with pytest.raises(ValueError, match="role"):
+        resolve_delegation(ROSTER.read_bytes(), "sub-worker", "typo", main_profile="opus")
+    with pytest.raises(ValueError, match="no task grant"):
+        resolve_delegation(ROSTER.read_bytes(), "task", "simple", main_profile="pi-sol")
+
+
+def test_codex_detection_and_precedence(monkeypatch, tmp_path):
+    data = ROSTER.read_bytes()
+    thread = str(uuid4())
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    monkeypatch.setenv("CODEX_THREAD_ID", thread)
+    for key in ("COMMONPLACE_MAIN_PROFILE", "CLAUDECODE", "PI_CODING_AGENT_DIR"):
+        monkeypatch.delenv(key, raising=False)
+    directory = tmp_path / "sessions/2026/12/12"
+    directory.mkdir(parents=True)
+    path = directory / f"rollout-now-{thread}.jsonl"
+
+    def resolve(**options):
+        return resolve_delegation(data, "sub-worker", "simple", **options)[:2]
+
+    with pytest.raises(ValueError, match="identify main"):
+        resolve()
+    path.write_text('{"type":"turn_context","payload":{"model":"gpt-6-luna"}}\n'
+                    '{"type":"turn_context","payload":{"model":"gpt-6.3-astra"}}\n'
+                    '{"type":"event_msg","payload":{"model":"gpt-6-luna"}}\n')
+    assert resolve() == ("codex-astra-6-3", "codex-terra")
+    path.write_text('{"type":"turn_context","payload":{"model":"unknown"}}\n')
+    with pytest.raises(ValueError, match="identify main"):
+        resolve()
+    monkeypatch.setenv("COMMONPLACE_MAIN_PROFILE", "fable")
+    assert resolve() == ("fable", "sonnet")
+    assert resolve(main_profile="codex-sol") == ("codex-sol", "codex-terra")
+    assert resolve(main_profile="opus", profile="codex-luna") == ("opus", "codex-luna")

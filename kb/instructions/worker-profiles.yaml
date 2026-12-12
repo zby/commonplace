@@ -9,6 +9,9 @@ profiles:
   codex-terra: {harness: codex, launch-model: gpt-6.1-terra, effort: medium}
   codex-astra: {harness: codex, launch-model: gpt-6.2-astra, effort: medium}
   codex-astra-6-3: {harness: codex, launch-model: gpt-6.3-astra, effort: medium}
+  pi-astra: {harness: pi, launch-model: gpt-6.2-astra, effort: medium}
+  pi-astra-6-3: {harness: pi, launch-model: gpt-6.3-astra, effort: medium}
+  pi-terra: {harness: pi, launch-model: gpt-6.1-terra, effort: medium}
   pi-sol: {harness: pi, launch-model: gpt-6.2-sol, effort: medium}
   pi-ultramarine: {harness: pi, launch-model: paperinstruments/ultramarine-1-flash, effort: "off"}
   pi-luna: {harness: pi, launch-model: gpt-6-luna, effort: medium}
@@ -21,6 +24,18 @@ profiles:
   hydrogen-low: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: low}
   hydrogen-medium: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: medium}
   hydrogen-high: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: high}
+
+# The main role always keeps the original profile. Omitted simple assignments
+# also keep it, including Luna and Haiku. Resolve only once per delegation.
+delegation:
+  codex-astra: {simple: codex-terra}
+  codex-astra-6-3: {simple: codex-terra}
+  codex-sol: {simple: codex-terra}
+  pi-astra: {simple: pi-terra}
+  pi-astra-6-3: {simple: pi-terra}
+  pi-sol: {simple: pi-terra}
+  fable: {simple: sonnet}
+  opus: {simple: sonnet}
 
 # Exact response identifiers accepted for launch aliases. Keys are harness
 # and launch-model. An unlisted model is compared by its exact launch name.
