@@ -155,10 +155,10 @@ def run(tmp_path, script, sleeps):
 def test_harness_commands():
     worker = HARNESSES["claude-code"].worker(
         Profile("claude-code", "opus", "medium",
-                {"permission-mode": "acceptEdits", "add-dir": "../a, ../b"}))
+                {"permission-mode": "acceptEdits", "tools": "Read,Write", "add-dir": "../a, ../b"}))
     assert list(worker.argv) == ["claude", "--print", "--output-format", "json", "--model", "opus",
                                  "--effort", "medium", "--permission-mode", "acceptEdits",
-                                 "--add-dir=../a", "--add-dir=../b", worker.argv[-1]], worker.argv
+                                 "--tools=Read", "--tools=Write", "--add-dir=../a", "--add-dir=../b", worker.argv[-1]], worker.argv
     assert "{prompt}" in worker.argv[-1]
     assert dict(worker.env) == {"CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": "0"}
     assert worker.output_protocol == "claude-stream-json"
@@ -168,8 +168,11 @@ def test_harness_commands():
                                       "--output-last-message", "{launch_dir}/last-message.md",
                                       "--sandbox", "workspace-write"], worker.argv
     assert worker.output_protocol == "codex-json"
-    worker = HARNESSES["pi"].worker(Profile("pi", "gpt-6-luna", "low"))
-    assert list(worker.argv[:6]) == ["pi", "--print", "--mode", "json", "--model", "gpt-6-luna:low"], worker.argv
+    tools = "read,grep,find,ls,write"
+    worker = HARNESSES["pi"].worker(Profile("pi", "gpt-6-luna", "low", {"tools": tools}))
+    assert list(worker.argv[:-1]) == ["pi", "--print", "--mode", "json", "--model", "gpt-6-luna:low",
+                                      "--tools", tools]
+    assert "{prompt}" in worker.argv[-1]
     assert worker.output_protocol == "pi-json"
 
 

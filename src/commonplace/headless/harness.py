@@ -52,8 +52,10 @@ class Profile:
 
 # Variadic flags consume every following argument, so they are written as
 # --flag=value; otherwise `--add-dir x PROMPT` would take the prompt as a directory.
-VARIADIC_FLAGS = {"allowed-tools", "allowedTools", "disallowed-tools", "disallowedTools",
-                  "tools", "add-dir", "betas", "mcp-config", "plugin-dir"}
+VARIADIC_FLAGS = frozenset({
+    "allowed-tools", "allowedTools", "disallowed-tools", "disallowedTools",
+    "tools", "add-dir", "betas", "mcp-config", "plugin-dir",
+})
 
 
 def to_flag(key: str) -> str:
@@ -63,7 +65,7 @@ def to_flag(key: str) -> str:
     return f"-{key}" if len(key) == 1 else f"--{key}"
 
 
-def build_args(flags: dict) -> list[str]:
+def build_args(flags: dict, variadic_flags: frozenset[str] = VARIADIC_FLAGS) -> list[str]:
     """Each key becomes a flag. True -> the bare flag; False or None -> omitted;
     a list -> the flag repeated per value; anything else -> the flag and its value.
     Keys starting with "_" are for the builder (_subcommand, _env), not the harness;
@@ -76,11 +78,11 @@ def build_args(flags: dict) -> list[str]:
         if value is True:
             args.append(flag)
             continue
-        if isinstance(value, str) and key in VARIADIC_FLAGS:
+        if isinstance(value, str) and key in variadic_flags:
             # mdflow splits "Read,Edit" and "Bash(git commit:*), Bash(git add:*)".
             value = value.split(", ") if ", " in value else value.split(",")
         for v in value if isinstance(value, list) else [value]:
-            args.extend([f"{flag}={str(v).strip()}"] if key in VARIADIC_FLAGS else [flag, str(v)])
+            args.extend([f"{flag}={str(v).strip()}"] if key in variadic_flags else [flag, str(v)])
     return args
 
 
@@ -121,11 +123,12 @@ class Harness:
     translate: Callable[[Profile], dict]
     protocol: str | None = None
     model_used: Callable[[LaunchRecord], str | None] | None = None
+    variadic_flags: frozenset[str] = VARIADIC_FLAGS
 
     def worker(self, profile: Profile) -> CommandWorker:
         flags = {**self.defaults, **self.translate(profile), **profile.flags}
         env = {str(k): str(v) for k, v in (flags.get("_env") or {}).items()}
-        argv = (self.executable, *subcommands(flags), *build_args(flags), POINTER)
+        argv = (self.executable, *subcommands(flags), *build_args(flags, self.variadic_flags), POINTER)
         worker = CodexCommandWorker if profile.harness == "codex" else CommandWorker
         return worker(argv=argv, name=profile.harness, env=env, output_protocol=self.protocol,
                       track_native_session=flags.get("_track_native_session", False) and self.protocol is not None)
@@ -230,7 +233,9 @@ HARNESSES = {
     # Workjig's Claude parser accepts a single result record as well as a stream.
     }, _claude, "claude-stream-json", _claude_model),
     "codex": Harness("codex", {"_subcommand": "exec", "json": True}, _codex, "codex-json", _codex_model),
-    "pi": Harness("pi", {"print": True, "mode": "json"}, _pi, "pi-json", _pi_model),
+    # Pi accepts one comma-separated value after --tools, not repeated --tools=name.
+    "pi": Harness("pi", {"print": True, "mode": "json"}, _pi, "pi-json", _pi_model,
+                  variadic_flags=VARIADIC_FLAGS - {"tools"}),
     "antigravity": Antigravity(),
 }
 

@@ -351,8 +351,9 @@ def test_launch_strips_profile_flags_and_passes_exact_prompt(tmp_path):
         "output.write_text('Audit report')\n"
         "print(json.dumps({'argv': sys.argv[1:], 'frame': frame}))\n")
     (tmp_path / "prompt.txt").write_text("Exact commissioned task")
-    harness = Harness(sys.executable, {"_subcommand": str(script), "print": True, "mode": "json"},
-                      lambda profile: {"model": profile.launch_model, "thinking": profile.effort})
+    pi = HARNESSES["pi"]
+    harness = Harness(sys.executable, {**pi.defaults, "_subcommand": str(script)}, pi.translate,
+                      variadic_flags=pi.variadic_flags)
     profile = Profile("pi", "test-model", "medium", {"approve": True, "extension": "not-allowed"})
     metrics, report = module.launch(tmp_path, tmp_path, profile, harness, 3)
     assert metrics["returncode"] == 0 and metrics["workjig_status"] == "delivered"

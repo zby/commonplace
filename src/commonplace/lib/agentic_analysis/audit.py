@@ -30,7 +30,7 @@ SYSTEM_PROMPT = ("You are a read-only analysis auditor. Follow the supplied audi
 APPEND_SYSTEM_PROMPT = "The audit invocation is your complete commission. Write only its named report output."
 PI_FLAGS = {"no-context-files": True, "no-extensions": True,
             "no-skills": True, "no-prompt-templates": True, "no-themes": True,
-            "no-mcp": True,
+            "no-mcp": True, "tools": "read,bash",
             # --no-context-files disables AGENTS/CLAUDE discovery, not SYSTEM/APPEND_SYSTEM.
             "system-prompt": SYSTEM_PROMPT, "append-system-prompt": APPEND_SYSTEM_PROMPT}
 CLAUDE_CODE_FLAGS = {
@@ -145,8 +145,6 @@ def launch(directory: Path, worktree: Path, profile: Profile, harness, timeout: 
     worker = harness.worker(Profile(profile.harness, profile.launch_model, profile.effort, flags))
     if worker.output_protocol in ("pi-json", "claude-stream-json"):
         worker = replace(worker, track_native_session=True)
-    if auditor.extra_argv:
-        worker = replace(worker, argv=(*worker.argv[:-1], *auditor.extra_argv, worker.argv[-1]))
     request = Request(call_id="advisory-audit", task=(directory / "prompt.txt").read_text(encoding="utf-8"),
                       inputs={}, required_outputs=("report.md",), worker=worker,
                       timeout_seconds=timeout, max_launches=1)
@@ -164,13 +162,11 @@ def launch(directory: Path, worktree: Path, profile: Profile, harness, timeout: 
 class Auditor:
     """How one harness launches the isolated auditor; the run profile supplies model and effort."""
     flags: dict
-    extra_argv: tuple[str, ...] = ()  # inserted before the prompt pointer
     root_flag: str | None = None      # flag that allows reads outside the worktree
 
 
 AUDITORS = {
-    # Pi takes one comma-separated value, not build_args' repeated --tools=name flags.
-    "pi": Auditor(PI_FLAGS, extra_argv=("--tools", "read,bash")),
+    "pi": Auditor(PI_FLAGS),
     # File tools may refuse paths outside the working directory; --add-dir allows them.
     "claude-code": Auditor(CLAUDE_CODE_FLAGS, root_flag="add-dir"),
     # Codex has no auditor until a Codex run needs one; `--sandbox read-only` would fit.
