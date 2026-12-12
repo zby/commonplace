@@ -44,7 +44,7 @@ A part of a retained theory that makes the move into symbolic form has consequen
 
 ## Codification and relaxing
 
-[Progressive constraining](../progressive-constraining-commits-only-after-patterns-stabilize.md) commits a pattern to code once observed runs show it is stable; committing a single LLM output instead fixes an arbitrary reading. How far codification can go depends on the available checks: [hard oracles make it easier, weak oracles resist it](../oracle-strength-spectrum.md). Every codification is a bet that the committed reading stays right. [Relaxing](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) reopens choices the codification closed when the reading turns out to be a wrong proxy, or when a more general component handles the case well enough.
+[Progressive constraining](../progressive-constraining-commits-only-after-patterns-stabilize.md) uses recurrence to identify candidates. Check the pattern against the requirement before committing it: even consistent outputs can be wrong. How far codification can go depends on the available checks: [hard oracles make it easier, weak oracles resist it](../oracle-strength-spectrum.md). Every codification is a bet that the committed reading stays right. If a rule excluded useful alternatives, [relaxing](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) reopens them. This can mean widening an enum while keeping the validator.
 
 ## Misuse Cases
 
@@ -68,7 +68,7 @@ Relevant Notes:
 - [progressive constraining commits only after patterns stabilize](../progressive-constraining-commits-only-after-patterns-stabilize.md) — extends: when a pattern is stable enough to codify
 - [spec mining as codification](../spec-mining-as-codification.md) — mechanism: observe behavior, extract patterns, write deterministic code
 - [oracle strength spectrum](../oracle-strength-spectrum.md) — extends: how the available checks limit codification
-- [codification and relaxing navigate the bitter-lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: when to reverse a codification
+- [codification and relaxing navigate the bitter-lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — extends: when to reopen choices a rule excluded
 - [Exact implementation does not validate a requirement against its objective](../exact-implementation-does-not-validate-a-requirement.md) — grounds: local conformance and fitness for purpose need different checks.
 - [the verifiability gradient](../verifiability-gradient.md) — extends: the checks that decide how far constraining can go with confidence
 - [Plotkin, The origins of structural operational semantics](../../sources/plotkin-origins-of-sos.ingest.md) — see-also: the programming-language sense of operational semantics, no longer used here

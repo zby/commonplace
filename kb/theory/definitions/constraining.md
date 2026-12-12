@@ -20,7 +20,7 @@ Constraining can narrow three things, and one artifact can narrow more than one:
 - **activation** — when a requirement applies: which events or situations invoke it;
 - **response** — what counts as satisfying it: which outputs or actions are accepted.
 
-[Methodology enforcement](../methodology-enforcement-is-constraining.md) treats activation and response as independent axes. The narrowing need not happen inside the original artifact: when a spec's common interpretation is extracted into a function, the spec admits the same readings as before, but the function has replaced it for that operation.
+[Methodology enforcement](../methodology-enforcement-is-constraining.md) treats activation and response as independent axes. The narrowing need not happen inside the original artifact. If a function selects one of several previously permitted rounding conventions, it constrains that operation while the original specification still permits the alternatives.
 
 Common KB instances:
 
@@ -36,7 +36,9 @@ What a constraint leaves open depends on the rule and its consumer, not on its n
 
 **Natural-language constraining** — definitions, title conventions, structured sections, worked examples, review criteria — can make readings invalid, not only rank them lower. Where the applicable contract requires JSON-only successful responses, a Markdown wrapper violates it even if every model run adds one. By contrast, “escalate serious incidents” can leave disagreement about whether a ten-minute outage qualifies. Recording that outages longer than five minutes require escalation settles that boundary; merely observing one handler's escalation habits does not. Several outcomes can remain permitted even after the boundary is settled, and compliance remains a separate question.
 
-**[Codification](./codification.md)** — schemas, validators, route tables and code — settles what is permitted within its scope by rewriting a decision for mechanical execution. Fixed rules determine permitted behavior, including declared variation, external selection, and clarification steps. A consumer that departs from the reference fails to conform; behavior that conforms can still fail the original requirement. Compare permission before and after the rewrite for the same decision. Mechanically rejecting the Markdown wrapper already forbidden by the contract does not further constrain the response. Requiring the check on every submission where reviewers previously had discretion to skip it constrains activation. A single change can do both.
+**[Codification](./codification.md)** — schemas, validators, route tables and code — rewrites an interpreted decision for mechanical execution. Fixed rules determine permitted behavior, including declared variation, external selection, and clarification steps. A consumer that departs from the reference fails to conform; behavior that conforms can still fail the original requirement.
+
+Compare permission before and after the rewrite for the same decision. Mechanically rejecting the Markdown wrapper already forbidden by the contract does not further constrain the response. Requiring the check on every submission where reviewers previously had discretion to skip it constrains activation. A single change can do both.
 
 ## Exclusions
 
@@ -61,7 +63,7 @@ Constraining is not result selection. [Retaining one LLM output](../selecting-an
 
 Constraining [can trade generality for reliability](../constraining-and-extraction-both-trade-generality-for-reliability.md) when the committed reading fits the task: a committed reading is more predictable, but it handles poorly the cases the commitment did not anticipate. That trade makes the direction of change a design decision.
 
-**Relaxing** is the reverse: replacing a constrained component with a more general one so interpretation space reopens. It is warranted when the committed reading turns out to be a wrong proxy, or when a more capable consumer handles the general case well enough. See [codification and relaxing navigate the bitter-lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) and [operational signals that a component is a relaxing candidate](../operational-signals-that-a-component-is-a-relaxing-candidate.md).
+**Relaxing** is the reverse: reopening previously excluded choices or lifting a preference. Replacing a validator with a human reviewer under the same acceptance rule need not relax that rule. It is warranted when the committed reading turns out to be a wrong proxy, or when a more capable consumer handles the general case well enough. See [codification and relaxing navigate the bitter-lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) and [operational signals that a component is a relaxing candidate](../operational-signals-that-a-component-is-a-relaxing-candidate.md).
 
 ## Prior analogues
 

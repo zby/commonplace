@@ -1,5 +1,5 @@
 ---
-description: Create or revise a reusable instruction by codifying stable decisions while preserving execution-dependent judgment.
+description: Create or revise a reusable instruction by stating stable decision rules while preserving execution-dependent judgment.
 type: types/instruction.md
 ---
 
@@ -12,8 +12,8 @@ the work is running.
 An instruction may be abstracted from repeated operations or operationalized
 from established methodology. In either case, the evidence must identify a
 stable decision rule and its boundary. Repetition alone does not make an
-accidental sequence binding, and a single untested convenience does not earn
-codification.
+accidental sequence binding, and a single untested convenience does not justify
+a standing rule.
 
 Instructions must be [**frontloaded**](../theory/frontloading-spares-execution-context.md)
 into the context their declared consumer actually receives. They may omit a
@@ -47,7 +47,7 @@ Otherwise keep the work in a workshop or log until its boundary is understood.
    variation is irrelevant to acceptance and coupling. Anything else is a gap.
    Fix task-specific purpose, facts, commitments, interfaces, coordination
    decisions, authority, and acceptance conditions that those sources cannot
-   determine. Codify recurring choices whose inputs are stable. Leave a bounded
+   determine. State the rule for recurring choices with stable inputs. Leave a bounded
    choice to the executor when authorized live or produced evidence can change
    or construct it.
 

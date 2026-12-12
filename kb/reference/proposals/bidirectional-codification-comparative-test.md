@@ -8,7 +8,7 @@ tags: [constraining, learning-theory]
 
 [Codification and relaxing navigate the bitter lesson boundary](../../theory/codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) currently reads as design guidance: codify what stabilizes, relax what proves brittle. The guidance embeds a comparative claim nobody has tested — that the *bidirectionality* is load-bearing, not just prudent. The conjecture, stated so it can lose:
 
-> For task families containing both underspecified judgment and recurring exact regularities, a system that can move behavior from natural-language into symbolic form as it stabilizes — and relax it back when the codification proves brittle — achieves a better reliability–generality–cost frontier than a system with a fixed boundary between learned and codified behavior, and than a system that promotes one way only.
+> For task families containing both underspecified judgment and recurring exact regularities, a system that can move behavior from natural-language into symbolic form as it stabilizes — and return it to interpretation while reopening excluded choices when the rule proves brittle — achieves a better reliability–generality–cost frontier than a system with a fixed boundary between learned and codified behavior, and than a system that promotes one way only.
 
 This explains why the two readable forms are needed *together*: natural language as the provisional hypothesis surface, symbolic form as the compiled and checked surface, relaxation as the operation that keeps obsolete proxy theories from accumulating as permanent machinery. It is the mechanism-level companion to [ablation baselines for the declared objective](./ablation-baselines-for-the-declared-objective.md): that proposal compares having the framework against not having it; this one compares boundary-management regimes inside the artifact layer.
 
@@ -26,7 +26,9 @@ Design a comparison that could show a fixed or one-way boundary outperforming th
 1. **Natural-language only** — all learned behavior stays in prose artifacts; nothing is codified.
 2. **Symbolic only** — every retained lesson must be expressed as code, schema, or test at capture time.
 3. **One-way promotion** — natural-language first, codified when stable, never relaxed.
-4. **Bidirectional** — codified when stable, relaxed back on brittleness signals.
+4. **Bidirectional** — codified when stable, returned to interpretation with previously excluded choices reopened on brittleness signals.
+
+For each intervention, record separately how the decision is applied and what choices it permits or prefers before and after. Restating an unchanged validator in prose reverses codification without relaxing the rule. Widening an enum can relax it without reversing codification. When both change together, attribute the result to the combined intervention, not to the change of form alone.
 
 The task stream is the load-bearing design element: it must contain regularities that genuinely stabilize (giving codification something to earn) *and* later shifts that invalidate some of them (giving relaxation something to do). A stream without invalidating shifts cannot distinguish arms 3 and 4 and would spuriously favor one-way promotion.
 

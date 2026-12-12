@@ -36,7 +36,7 @@ Start in the terms of the job the artifact is used to do. Name another level whe
 - **Formal-symbolic** (*symbolic* for short): rules the consumer executes, such as a schema predicate applied by a validator. To infer what a validator rejects, identify the predicate it enforces and check that the record reaches it.
 - **Distributed-parametric:** parameters used together without a stated unit for the job-level distinction, as when a retrieval system ranks by learned embeddings. A computation graph may specify every operation without making a behavioral prediction affordable.
 
-A [governing reference](./definitions/governing-reference.md) fixes what counts as conforming execution. Adopting a model package changes that standard, not how the consumer uses the English prompt. [Codifying](./definitions/codification.md) a decision instead rewrites it as a mechanically applied rule. A schema-validated Markdown file can contain both symbolic fields and natural-language instructions.
+A [governing reference](./definitions/governing-reference.md) fixes what counts as conforming execution. Adopting a model package changes that standard, not how the consumer uses the English prompt. [Codifying](./definitions/codification.md) a decision instead rewrites it as a mechanically applied rule. That can change the evidence available about compliance without changing what the rule permits. [Constraining](./definitions/constraining.md) is a separate comparison: did the change narrow or rank valid choices, or settle a disputed boundary? A schema-validated Markdown file can contain both symbolic fields and natural-language instructions.
 
 For a prediction, state the question and inspect the rules and evidence available under the actual consumer. The verdict on [decomposition-based answerability](./definitions/decomposition-based-answerability.md) reports whether those rules settle it exactly, support an answer within tolerance, or yield neither within budget. The [inspection note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) explains why even exact execution rules may be too costly to use.
 
@@ -112,8 +112,8 @@ That shift explains why memory labels are too coarse. A retained lesson can beco
 
 Relevant Notes:
 
-- [codification](./definitions/codification.md) — defined-in: defines the phase transition from natural-language into symbolic form
-- [constraining](./definitions/constraining.md) — defined-in: mechanism that operates across natural-language artifacts and reaches symbolic artifacts at its far end
+- [codification](./definitions/codification.md) — defined-in: rewriting an interpreted decision for mechanical application
+- [constraining](./definitions/constraining.md) — defined-in: settling, narrowing, or ranking valid choices, whether or not representational form changes
 - [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — mechanism: lets the same natural-language content function as a knowledge artifact or system-definition artifact depending on authority path
 - [treat continual learning as representational-form coevolution](./treat-continual-learning-as-representational-form-coevolution.md) — extends: builds on the natural-language/symbolic/distributed-parametric split to ask how improvement loops should relate
 - [system-definition artifacts are crystallized reasoning under context scarcity](./system-definition-artifacts-are-crystallized-reasoning-under-context.md) — extends: system-definition artifacts split into heuristic crystallized reasoning and authority-bearing constraints

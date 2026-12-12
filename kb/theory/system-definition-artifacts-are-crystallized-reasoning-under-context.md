@@ -28,13 +28,11 @@ The mutative-vs-additive asymmetry isn't a deep ontological fact about "policy v
 
 ## Codification: partly scarcity patch, partly structural
 
-[Codification](./definitions/codification.md) has a compound motivation, and only part of it is independent of context.
+[Codification](./definitions/codification.md) rewrites a decision for mechanical application. Two reasons to do this respond differently to a larger context budget.
 
 **The scarcity part.** Map-reduce over a 10TB dataset decomposes a problem that doesn't fit in a single LLM pass into bounded operations composed by an interpreter. The LLM writes the map function (one bounded reasoning episode); the interpreter runs it across shards. This answers the same question natural-language compression does — "what do we do when the work doesn't fit the window?" — with a more powerful move: decompose across a deterministic substrate rather than compress into a shorter artifact. Under unbounded context this motivation softens: one LLM pass could in principle handle the whole dataset.
 
-**The structural part.** The rest of what codification buys is [constraining's reliability/speed/cost/verifiability compound](./definitions/constraining.md) pushed to its strongest form — and that compound is independent of context budget. Deterministic code is cheaper than reasoning at any scale, formal semantics enable exact checks that read-time re-derivation cannot replicate, and code runs the same way every invocation while reasoning drifts. These survive the thought experiment intact.
-
-The point: codification is a compound move, and the unbounded-context premise dissolves one of its components while leaving the others untouched. Part of codification's motivation is the same scarcity pressure that makes natural-language artifacts exist at all; part is independent of it.
+**The structural part.** A consumer can apply a symbolic rule without reinterpreting it on each run. A validator that implements the same acceptance rule can improve compliance without [constraining](./definitions/constraining.md) what the contract permits. If every accepted record passes through the validator, a reviewer can use its rule to rule out particular values without inspecting every producer. More context does not itself enforce the rule or supply that premise. Check separately that the validator implements the intended rule, covers the relevant paths, and is worth its execution and maintenance costs.
 
 ## Implications
 
@@ -44,14 +42,14 @@ What the diagnostic does show:
 
 - **Heuristic natural-language guidance with behavioral authority** is almost entirely scarcity-driven. Its value is conditional on the binding constraint — so whether it thins in practice tracks whether that constraint relaxes, not anything intrinsic to natural-language.
 - **Authority-bearing natural-language constraints** (permissions, safety rules, scoping, contracts, commitments) persist for reasons the thought experiment doesn't address — they bind even when facts are abundant and reasoning is free.
-- **Symbolic behavior-shaping artifacts** have a compound motivation: scale decomposition (scarcity-driven, the same dynamic as natural-language content) plus the [constraining compound](./definitions/constraining.md) (structural, independent of context). Only the structural part would persist under genuine unbounded-context conditions, if those ever arrived.
-- The [readable-artifact loop](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) evolves asymmetrically across the natural-language/symbolic boundary for reasons partly downstream of this split — symbolic has a structural component that natural-language content lacks, giving it a floor the natural-language form doesn't have — but the full asymmetry story involves iteration dynamics this note doesn't treat.
+- **Symbolic behavior-shaping artifacts** can help divide work that does not fit in context. Their mechanically applied rules can remain useful even when that reason goes away.
+- For the [readable-artifact loop](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md), more context can reduce the need to codify for decomposition without removing the reasons to enforce a rule mechanically. This does not predict which rules will move between forms.
 
 ---
 
 Relevant Notes:
 
-- [Constraining](./definitions/constraining.md) — defined-in: narrows interpretation, trading generality for reliability/speed/cost/verifiability
-- [Codification](./definitions/codification.md) — defined-in: natural-language→symbolic, where crystallization changes computational regime
+- [Constraining](./definitions/constraining.md) — defined-in: changes permission or preference rather than just the means of applying a rule
+- [Codification](./definitions/codification.md) — defined-in: rewriting an interpreted decision for mechanical application
 - [Treat continual learning as representational-form coevolution](./treat-continual-learning-as-representational-form-coevolution.md) — extends: coevolution of natural-language and symbolic forms, which this note diagnoses as differently motivated (heuristic natural-language scarcity-driven, authority-bearing natural-language independent, symbolic compound)
 - [LLM contexts interpret instructions and content through the same token medium](./llm-context-interprets-instructions-and-content-through-one-medium.md) — mechanism: the context is where knowledge and policy merge at read-time
