@@ -1,6 +1,8 @@
-# Draft tasks for the scope study
+# Scope study materials
 
 **Designer material.** The [proposal](../scope-cue-study.md) calls for independent readings before any generation. Reviewers should receive only their own generated baseline packet. The task bank and the key below reveal the intended distinctions.
+
+The [frozen protocol](./protocol.md) fixes the preferred design, [schedule](./plan.jsonl) and [examples](./cases.jsonl). The [scoring calibration](./calibration.md) used archived rules only.
 
 ## What is ready
 
@@ -40,8 +42,8 @@ uv run --no-sync python scripts/scope_cue_study.py "$root/draft" --tier preferre
 
 The minimum tier uses eight sets and schedules 96 calls. The preferred tier keeps twelve sets and schedules 144. The full tier adds the source description condition for 216. The seed fixes draft order for a given builder and Python version. Retain the exact schedule when freezing the protocol.
 
-## Before launch
+## Pretest and calibration
 
 The [independent model readings](./ambiguity.md) are complete. Both readers selected the intended checks throughout. They disagreed about compulsory inclusion on seven combined requests. Keep all twelve sets and preserve these disagreements for reporting. The readers saw only baseline forms. Keep their answers away from workers.
 
-Time reader scoring on old examples, choose the tier and retry ceiling, and record the thresholds or the decision to report descriptive results only. The draft neither launches workers nor executes generated code.
+Both readers agreed on the 21 calibration decisions. The protocol caps the main study at 438 Workjig calls including independent scoring and retries. The offline builder makes no calls.

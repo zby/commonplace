@@ -2,7 +2,7 @@
 
 Short paper proposal for prompt writers and designers of agentic systems. The pilots are complete. The [model pretest](./study/ambiguity.md) is complete. Main-study generation has yet to start. The [larger conference plan](./paper-plan.md) addresses a separate question.
 
-The [draft task bank](./study/README.md) includes the designer’s key. Keep it separate from the independent reader packets.
+The [frozen protocol](./study/protocol.md) specifies the preferred design and scoring budget. The [task bank](./study/README.md) includes the designer’s key. Keep it separate from the independent reader packets.
 
 ## Open with a decision that goes wrong
 
