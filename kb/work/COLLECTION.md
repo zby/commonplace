@@ -56,7 +56,7 @@ authority and coordination boundary may be inherited when the runtime supplies
 the root doctrine; any transfer or exception remains explicit. Parallel writers
 still need task-specific disjoint ownership or an explicit coordination rule.
 
-The Active Workshops list in [`kb/work/README.md`](./README.md) is the curated operational navigation surface — add a one-line entry when starting, remove it when the workshop closes. If the README already has unrelated uncommitted edits, do not partially stage it just to keep navigation immediately complete; commit the workshop artifacts atomically and update the README in a later navigation cleanup.
+The Active Workshops list in [`kb/work/README.md`](./README.md) is the curated operational navigation surface, ordered with the most recently edited workshops first. Put a new workshop's one-line entry at the top when starting, move an entry to the top when making a substantive edit to its workshop (ignoring mechanical link-relocation or repo-wide sweeps), and remove it when the workshop closes. If the README already has unrelated uncommitted edits, do not partially stage it just to keep navigation immediately complete; commit the workshop artifacts atomically and update the README in a later navigation cleanup.
 
 A workshop artifact may declare any valid type in the project, including
 another collection's local type, so a draft can be validated against the
