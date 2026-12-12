@@ -252,7 +252,8 @@ class Run:
             return self.records.call(request, resume_usage_stop=resume)
 
     def ask(self, job: str, prompt: str, outputs: list[str], optional: list[str] = (),
-            inputs: dict[str, str] | None = None, attempts: int = 1, profile: Profile | None = None) -> Answer:
+            inputs: dict[str, str] | None = None, attempts: int = 1, profile: Profile | None = None,
+            allowed_models: set[str] | None = None) -> Answer:
         """Ask a worker for named output files; return them, replayed if answered.
 
         `prompt` names inputs and outputs with `input_ref` and `output_ref`.
@@ -268,6 +269,8 @@ class Run:
         `profile`, when given, launches this call with that profile's worker
         in place of the run's; the worker is part of the request, so the
         profile enters the call's identity and the answer's provenance.
+        With `allowed_models`, record an advisory check on the answering
+        launch, including on replay. The allowlist is not work material.
         """
         inputs = dict(inputs or {})
         profile = profile or self.profile
@@ -305,6 +308,14 @@ class Run:
                         "model": model_used(profile, last, self.harnesses),
                         "launches": [launch.launch_dir for launch in result.launches],
                     }
+                    if allowed_models is not None and status == "delivered":
+                        check = workjig.check_model(last, protocol=worker.output_protocol, allowed_models=allowed_models)
+                        record["model_check"] = {
+                            "verdict": check.verdict,
+                            "allowed_models": sorted(allowed_models),
+                            "observed_models": sorted(check.observed_models),
+                            "sources": sorted(check.sources),
+                        }
                     if fresh:
                         self.log(event="answered", job=job, key=key, problem=problem is not None)
                     return Answer(key, produced, problem, record, spent + 1)

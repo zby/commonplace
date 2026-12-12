@@ -34,6 +34,10 @@ Audit `verbatim`-marked quotations across Markdown files or directories, includi
 
 ## Note operations
 
+### commonplace-connect
+
+Run [connection discovery](../instructions/cp-skill-connect/SKILL.md) for one Markdown source through Workjig with an explicit worker profile. The controller validates the candidate and publishes only the report. JSON identifies the run, requested profile and model when reported by the harness. For a delivered answer, `model_check` compares Workjig’s response evidence with the exact IDs in the [worker roster](../instructions/worker-profiles.yaml). Its verdict (`match`, `mismatch` or `unknown`) is advisory. A reported model can accompany `unknown` when the harness supplies only a launch setting or usage summary. Claude discovery uses verbose streaming except for targets under `.snapshots/`. Keep run logs private because they may include tool reads. A nonzero exit means no accepted report from this run.
+
 ### commonplace-note-hash
 
 Print the SHA-256 digest that connect reports record in `source_sha256`. It covers the normalized title, description, and body of `PATH`, or the whole text with line endings normalized to LF if frontmatter is missing or malformed. A match means those inputs are unchanged, not that the report's connections are current.

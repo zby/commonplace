@@ -6,7 +6,6 @@ user-invocable: true
 allowed-tools: Read, Edit, Write, Bash, Glob, Grep, Task
 argument-hint: <note-filename>
 context: fork
-model: opus
 ---
 
 ## EXECUTE NOW

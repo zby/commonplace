@@ -29,9 +29,9 @@ FRAME = (f"Read {input_ref('brief')}. Another agent requested this read-only che
          "or launch another worker.")
 
 
-def launch(root, brief, profile, timeout, *, harnesses=HARNESSES):
+def launch(root, brief, profile, timeout, *, harnesses=HARNESSES, allowed_models=None, check_checkout=True):
     directory = STATE / uuid4().hex
-    before = checkout_state(root, exclude=directory)
+    before = checkout_state(root, exclude=directory) if check_checkout else None
     report = {"run_dir": str(directory), "model": None}
     try:
         with Run(root / directory, root, profile, timeout=timeout, harnesses=harnesses) as run:
@@ -40,7 +40,9 @@ def launch(root, brief, profile, timeout, *, harnesses=HARNESSES):
                 forms = ", ".join(f"`{prefix} PATTERN PATH`" for prefix in profile.flags["allowed-commands"])
                 frame += (f" Use native file tools. For shell searches the approved forms are {forms}. "
                           "Include the literal `--` before the pattern, including when searching for backlinks.")
-            answer = run.ask("check", frame, ["answer"], inputs={"brief": brief})
+            answer = run.ask("check", frame, ["answer"], inputs={"brief": brief}, allowed_models=allowed_models)
+            if "model_check" in answer.record:
+                report["model_check"] = answer.record["model_check"]
             report["model"] = answer.record["model"]
             if answer.problem is not None:
                 report.update(status="problem", problem=answer.problem)
@@ -53,7 +55,7 @@ def launch(root, brief, profile, timeout, *, harnesses=HARNESSES):
     except (OSError, ValueError, KeyError) as error:
         report.update(status="setup-error", problem=str(error))
     finally:
-        changes = changed_paths(before, checkout_state(root, exclude=directory))
+        changes = changed_paths(before, checkout_state(root, exclude=directory)) if before is not None else []
         if changes:
             # Another session may have made the change, so the answer stays for the caller to judge.
             report.update(worker_status=report.get("status"), status="checkout-changed", changes=changes)

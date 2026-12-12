@@ -5,7 +5,6 @@ type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Write, Grep, Glob, Bash, Skill
 context: fork
-model: opus
 ---
 
 # Connect — Discovery Only
@@ -14,14 +13,20 @@ Find candidate connections for a single artifact and write them to a **discovery
 
 Connect reports are gitignored; they are immediate downstream context and can be regenerated from the source artifact plus current KB state.
 
-The skill owns execution. The type owns the report contract.
+The caller chooses the execution route. The type owns the report contract.
 Use this skill for routing, setup, tool use, delegated skill calls, and file writes.
 Use the loaded type spec for section meanings, quality standards, and the template.
 If the skill and type both mention the same report-content rule, prefer the type.
 
 ## Input
 
-Target: `$ARGUMENTS` — one artifact path or artifact name. If none provided, ask which artifact to connect. Determine the source **collection** from the artifact's path (`kb/theory/` -> theory, `kb/reference/` -> reference, etc.).
+Target: `$ARGUMENTS` — one artifact path or artifact name, optionally followed by `--profile <name>`. If none provided, ask which artifact to connect. Determine the source **collection** from the artifact's path (`kb/theory/` -> theory, `kb/reference/` -> reference, etc.).
+
+## Execution route
+
+- **Workjig worker**. When the launch brief supplies a frozen source and an answer file, use the brief for input and output. Read the source copy, the report type, the collection contract and project goals as directed. Apply Setup steps 4–6, Discovery, Reverse-edge candidates and Authored surfaces below. For raw text mark the report provisional. Write the report to the answer file only. The controller checks the source, validates and publishes. Stop after returning the candidate or a problem. Never launch another worker.
+- **Caller with an explicit worker profile**. Resolve the artifact path and run `commonplace-connect <path> --profile <name>` once. The command needs headless harness state and network access. In a restricted sandbox request escalated execution up front. On zero exit and JSON status `published`, return `Report saved: <full path>` using `report`. Otherwise give the problem and available run path. Stop without substituting a different model or reusing an old report.
+- **Interactive discovery**. With no worker brief or requested profile, follow the remaining instructions in this session.
 
 ## Setup
 

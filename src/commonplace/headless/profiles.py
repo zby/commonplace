@@ -35,3 +35,15 @@ def resolve_profile(data: bytes, name: str | None, workflow: str) -> tuple[str, 
 
 def load_profile(path: Path, name: str | None, workflow: str) -> Profile:
     return resolve_profile(path.read_bytes(), name, workflow)[1]
+
+
+def model_identifiers(path: Path, profile: Profile) -> set[str]:
+    """Resolve the acceptance policy separately from the launch configuration."""
+    config = yaml.safe_load(path.read_bytes())
+    aliases = config.get("model-identifiers", {})
+    if not isinstance(aliases, dict) or not isinstance(aliases.get(profile.harness, {}), dict):
+        raise TypeError("model-identifiers must map harnesses to launch models")
+    models = aliases.get(profile.harness, {}).get(profile.launch_model, [profile.launch_model])
+    if not isinstance(models, list) or not models or not all(isinstance(m, str) and m.strip() for m in models):
+        raise ValueError(f"expected a nonempty list of model identifiers for {profile.launch_model}")
+    return set(models)

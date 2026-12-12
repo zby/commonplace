@@ -5,7 +5,6 @@ type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash, Skill
 context: fork
-model: opus
 argument-hint: "Target: <ingest path or canonical source URL>; Claim needed: <source-side proposition or question>"
 ---
 

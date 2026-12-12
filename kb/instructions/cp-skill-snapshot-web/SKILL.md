@@ -5,7 +5,6 @@ type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Write, Grep, Glob, Bash
 context: fork
-model: sonnet
 argument-hint: "[url] [reobserve] — URL to snapshot (web page, PDF, GitHub issue/PR, or X/Twitter post); add reobserve to capture a changed source again"
 ---
 

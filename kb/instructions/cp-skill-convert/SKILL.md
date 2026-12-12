@@ -5,7 +5,6 @@ type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Edit, Grep, Glob, Bash
 context: fork
-model: sonnet
 argument-hint: "[note] — explicit artifact path or unambiguous filename in the project's KB"
 ---
 

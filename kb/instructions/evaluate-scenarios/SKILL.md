@@ -5,7 +5,6 @@ type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Grep, Glob, Bash
 context: fork
-model: sonnet
 ---
 
 ## EXECUTE NOW

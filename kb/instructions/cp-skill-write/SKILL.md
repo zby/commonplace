@@ -5,7 +5,6 @@ type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Write, Grep, Glob, Bash, Skill, Task
 context: fork
-model: opus
 argument-hint: "[collection | type | new path] [topic or claim/purpose]"
 ---
 

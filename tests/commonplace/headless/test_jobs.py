@@ -224,6 +224,10 @@ def test_compact_claude_result_preserves_completion_and_model(tmp_path, script):
         answer = run.ask("compact", "Write GOOD things.", ["report"])
         assert answer.outputs == {"report": "report: good"}
         assert answer.record["model"] == "actual-claude-model"
+        for allowed, verdict in [({"actual-claude-model"}, "unknown"), ({"other"}, "mismatch")]:
+            replay = run.ask("compact", "Write GOOD things.", ["report"], allowed_models=allowed)
+            assert replay.key == answer.key
+            assert replay.record["model_check"]["verdict"] == verdict
         assert launch_count(run.root) == 1
 
 

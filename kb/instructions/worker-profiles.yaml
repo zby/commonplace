@@ -22,6 +22,15 @@ profiles:
   hydrogen-medium: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: medium}
   hydrogen-high: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: high}
 
+# Exact response identifiers accepted for launch aliases. Keys are harness
+# and launch-model. An unlisted model is compared by its exact launch name.
+model-identifiers:
+  claude-code:
+    fable: [claude-fable-5-2]
+    opus: [claude-opus-5-5]
+    sonnet: [claude-sonnet-5-5]
+    haiku: [claude-haiku-5-5]
+
 # Grants belong to the workflow and harness, not the model. No entry means no launch.
 # Analysis additionally enforces its unattended settings in code.
 workflows:
