@@ -173,6 +173,25 @@ class Pair:
 
 
 @dataclass(frozen=True)
+class Bundles:
+    """Assign gates to calls without changing catalog or result identities."""
+    moves: dict[str, str]
+    simple: list[str]
+    simple_profile: Profile
+
+    def __post_init__(self):
+        if not isinstance(self.simple, list) or not isinstance(self.moves, dict):
+            raise TypeError("expected a simple-bundles list and a bundle-moves mapping")
+        if any(not isinstance(name, str) or not name or "/" in name for name in [*self.simple, *self.moves.values()]):
+            raise ValueError("expected bundle names in simple-bundles and bundle-moves")
+        if any(not isinstance(key, str) or key.count("/") != 1 for key in self.moves):
+            raise ValueError("bundle-moves keys must be lens/gate IDs")
+
+    def bundle(self, pair: Pair) -> str | None:
+        return self.moves.get(pair.criterion_id, pair.bundle) if pair.kind == "gate" else None
+
+
+@dataclass(frozen=True)
 class Call:
     """One worker call: a single pair, or the stale gates of one bundle on one note."""
     job: str
@@ -186,7 +205,8 @@ class Call:
                 for pair, name in ((pair, pair.criterion_id.split("/", 1)[1]) for pair in self.pairs)]
 
 
-def calls(pending: list[Pair], grouping: str = "pair", alone: frozenset[str] | set[str] = frozenset()) -> list[Call]:
+def calls(pending: list[Pair], grouping: str = "pair", alone: frozenset[str] | set[str] = frozenset(),
+          bundles: Bundles | None = None) -> list[Call]:
     """The worker calls for the pending pairs: one per pair, or one per note and bundle of gates.
 
     A pair whose job is in `alone`, one with finding decisions, is always its own call.
@@ -195,9 +215,13 @@ def calls(pending: list[Pair], grouping: str = "pair", alone: frozenset[str] | s
         raise ValueError(f"grouping must be one of {', '.join(GROUPINGS)}: {grouping}")
     groups: dict[tuple[str, str], list[Pair]] = {}
     for pair in pending:
-        bundled = grouping == "bundle" and pair.bundle and pair.job not in alone
-        key = (pair.note, pair.bundle) if bundled else (pair.job, "")
+        bundle = bundles.bundle(pair) if bundles else pair.bundle
+        bundled = grouping == "bundle" and bundle and pair.job not in alone
+        key = (pair.note, bundle) if bundled else (pair.job, "")
         groups.setdefault(key, []).append(pair)
+    for members in groups.values():
+        if len({pair.criterion_id.split("/")[-1] for pair in members}) != len(members):
+            raise ValueError("duplicate gate output name in review bundle")
     return [Call(members[0].job if len(members) == 1 else f"{note}::{bundle}/*", tuple(members))
             for (note, bundle), members in groups.items()]
 
@@ -520,7 +544,7 @@ def ask(run: Run, root: Path, wanted: list[Pair], texts: dict[str, str], *, grou
         max_workers: int | None = None, publish=None, captured_criteria: dict[str, str] | None = None,
         contracts: dict[str, bytes] | None = None,
         operational_inputs: dict[str, dict[str, str]] | None = None,
-        decided: dict[str, str] | None = None) -> tuple[list[PairReport], str | None]:
+        decided: dict[str, str] | None = None, bundles: Bundles | None = None) -> tuple[list[PairReport], str | None]:
     """Assess captured inputs, retain typed observations, and optionally publish current views.
 
     `decided` maps a pair's job to its finding decisions (`finding_decisions()`).
@@ -530,13 +554,14 @@ def ask(run: Run, root: Path, wanted: list[Pair], texts: dict[str, str], *, grou
     """
     decided = decided or {}
     run_id = run.root.resolve().relative_to(root.resolve()).as_posix()
-    profile = {"harness": run.profile.harness, "launch-model": run.profile.launch_model, "effort": run.profile.effort}
     criterion_texts = captured_criteria if captured_criteria is not None else {
         pair.criterion: results.criterion_file(root, pair.criterion).read_bytes().decode("utf-8") for pair in wanted}
     contracts = contracts if contracts is not None else result_contract.capture_contract(root)
     result_contract.preflight(root, contracts)
     # Prepare once, before parallel assessments; fixture trials set library_root.
     observations.prepare(run)
+    if bundles and any(bundles.bundle(pair) in bundles.simple for pair in wanted):
+        observations.prepare(run, bundles.simple_profile)
     operational_inputs = operational_inputs or {}
     reports = {pair: PairReport(pair.note, pair.criterion, pair.job, "not-run") for pair in wanted}
     stop = threading.Event()
@@ -547,6 +572,8 @@ def ask(run: Run, root: Path, wanted: list[Pair], texts: dict[str, str], *, grou
             return
         names = call.names()
         first = call.pairs[0]
+        worker = bundles.simple_profile if bundles and bundles.bundle(first) in bundles.simple else run.profile
+        profile = {"harness": worker.harness, "launch-model": worker.launch_model, "effort": worker.effort}
         note_text = texts[first.note]
         supplied = dict(operational_inputs)
         if len(call.pairs) == 1 and first.job in decided:
@@ -569,7 +596,8 @@ def ask(run: Run, root: Path, wanted: list[Pair], texts: dict[str, str], *, grou
         records = {}
         for pair, given, _ in names:
             directory, record = observations.begin(run, root, pair, note_text, inputs[given], contracts,
-                                                   invocation(), call.job, inputs, supplied, criterion_input=given)
+                                                   invocation(), call.job, inputs, supplied, criterion_input=given,
+                                                   profile=worker)
             records[pair] = directory, record
         candidates = {}
 
@@ -623,7 +651,7 @@ def ask(run: Run, root: Path, wanted: list[Pair], texts: dict[str, str], *, grou
         state = "interrupted"
         try:
             answer = run.checked(call.job, invocation, found,
-                                 [output for _, _, output in names], attempts=ATTEMPTS, inputs=inputs)
+                                 [output for _, _, output in names], attempts=ATTEMPTS, inputs=inputs, profile=worker)
             if answer.problem is not None:
                 state = "problem"
                 for pair in call.pairs:
@@ -672,7 +700,8 @@ def ask(run: Run, root: Path, wanted: list[Pair], texts: dict[str, str], *, grou
             for directory, record in records.values():
                 observations.refresh(run, directory, record, state=state)
 
-    gather(*(lambda call=call: one(call) for call in calls(wanted, grouping, set(decided))), max_workers=max_workers)
+    gather(*(lambda call=call: one(call) for call in calls(wanted, grouping, set(decided), bundles)),
+           max_workers=max_workers)
     return list(reports.values()), stopped[0] if stopped else None
 
 
@@ -696,7 +725,7 @@ def sweep(root: Path, wanted: list[Pair], profile: Profile, run_dir: Path, *, ma
           timeout: float | None = None, force: bool = False, grouping: str = "pair",
           harnesses=HARNESSES, publish_results: bool = True,
           operational_inputs: dict[str, dict[str, str]] | None = None,
-          targets: dict[str, str] | None = None) -> SweepReport:
+          targets: dict[str, str] | None = None, bundles: Bundles | None = None) -> SweepReport:
     """Review frozen request inputs. Resuming never silently substitutes live bytes.
 
     `targets` gives a note's text to judge in place of its file, as the
@@ -709,10 +738,11 @@ def sweep(root: Path, wanted: list[Pair], profile: Profile, run_dir: Path, *, ma
     with Run(run_dir, root, profile, timeout=timeout, harnesses=harnesses, max_workers=max_workers) as run:
         snapshot_path = run_dir / "review-request.json"
         selection = [asdict(pair) for pair in wanted]
+        routing = asdict(bundles) if bundles else None
         if snapshot_path.exists():
             snapshot = json.loads(snapshot_path.read_bytes())
             if (snapshot["pairs"] != selection or snapshot["grouping"] != grouping
-                    or snapshot["publish-results"] != publish_results):
+                    or snapshot.get("bundles") != routing or snapshot["publish-results"] != publish_results):
                 raise ValueError("resume selection differs from the captured request; start a new run")
             if timeout is not None and timeout != snapshot["timeout"]:
                 raise ValueError("resume timeout differs from the captured request")
@@ -733,6 +763,7 @@ def sweep(root: Path, wanted: list[Pair], profile: Profile, run_dir: Path, *, ma
             contracts = result_contract.capture_contract(root)
             decided = finding_decisions(root, wanted)
             snapshot = {"version": observations.VERSION, "pairs": selection, "grouping": grouping,
+                        "bundles": routing,
                         "timeout": run.timeout, "max-workers": max_workers,
                         "operational-inputs": operational_inputs or {}, FINDING_DECISIONS: decided,
                         "publish-results": publish_results, "targets": texts, "criteria": criterion_texts,
@@ -757,7 +788,7 @@ def sweep(root: Path, wanted: list[Pair], profile: Profile, run_dir: Path, *, ma
                              max_workers=max_workers,
                              publish=(lambda result: results.write_result(root, result)) if publish_results else None,
                              captured_criteria=criterion_texts, contracts=contracts, operational_inputs=operational_inputs,
-                             decided=decided)
+                             decided=decided, bundles=bundles)
     found = {(report.note, report.criterion): report for report in asked}
     reports = [found.get((pair.note, pair.criterion)) or PairReport(pair.note, pair.criterion, pair.job, "fresh")
                for pair in wanted]

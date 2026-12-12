@@ -142,8 +142,8 @@ def package_versions() -> dict[str, str]:
                                     for dist in importlib.metadata.distributions() if dist.metadata["Name"]}}
 
 
-def executor(run) -> dict:
-    harness = run.harnesses[run.profile.harness]
+def executor(run, profile=None) -> dict:
+    harness = run.harnesses[(profile or run.profile).harness]
     executable = shutil.which(harness.executable)
     versions = package_versions()
     reported_version = None
@@ -161,7 +161,7 @@ def executor(run) -> dict:
             "effective-configuration": "unassessed", "gaps": ["automatically loaded context and provider internals not verified"]}
 
 
-def prepare(run) -> dict:
+def prepare(run, profile=None) -> dict:
     """Hash the library once per open Run, before concurrent assessments.
 
     Reopening a run recomputes this baseline: there is no cross-process cache
@@ -169,7 +169,15 @@ def prepare(run) -> dict:
     """
     if not hasattr(run, "_review_provenance"):
         selected = getattr(run, "library_root", None) or library_root()
-        value = executor(run)
+        run._review_provenance = {}
+        run._review_library = {
+            "library-root": str(selected),
+            "library-policy": LIBRARY_POLICY,
+            "library-sha256": sha(json.dumps(library_files(selected), sort_keys=True).encode()),
+        }
+    key = (profile or run.profile).harness
+    if key not in run._review_provenance:
+        value = executor(run, profile)
         digest = sha(_json_bytes(value))
         name = f"provenance/{digest}.json"
         path = safe_path(run.root, name)
@@ -178,13 +186,8 @@ def prepare(run) -> dict:
                 raise ValueError(f"executor provenance changed: {path}")
         else:
             atomic_json(path, value)
-        run._review_provenance = {
-            "library-root": str(selected),
-            "library-policy": LIBRARY_POLICY,
-            "library-sha256": sha(json.dumps(library_files(selected), sort_keys=True).encode()),
-            "executor": {"path": name, "sha256": digest},
-        }
-    return run._review_provenance
+        run._review_provenance[key] = {**run._review_library, "executor": {"path": name, "sha256": digest}}
+    return run._review_provenance[key]
 
 
 def run_root(directory: Path) -> Path:
@@ -303,7 +306,7 @@ def begin(run, root: Path, pair, note: str, criterion: str, contracts: dict[str,
                         **({"input": given + ".md"} if given is not None else {})})
     data = {"version": VERSION, "id": identity, "request": request, "kb-commit": git_head(root),
             "content-state": content_state(root),
-            **prepare(run),
+            **prepare(run, profile),
             "context": "live authored KB; operational inputs confined to this run; library baseline at controller start",
             "inputs": entries, "state": "prepared", "completed-results": [], "completed-result-sha256": {}}
     atomic_json(record, data)

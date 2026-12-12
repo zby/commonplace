@@ -31,6 +31,14 @@ For a direct interactive edit, connect-report application, or an edit to a non-r
 - **Single-note only; does not fetch sources or compute decision stats.** Every editing command targets one note; `decisions` is a read-only listing with no statistics. For `rewrite`, ground sources (`cp-skill-ground`) and write the commission before launching; gitignored/`.snapshots/` sources are referenced by hash rather than copied, and changing one mid-run stops the run.
 - Use `cp-skill-review` for read-only review status and sweeps.
 
+## Worker selection
+
+For note-first runs and `apply`, pass `--main-profile NAME` when you know the original session profile and the environment does not identify it. Revise checks `COMMONPLACE_MAIN_PROFILE` and then the current Codex turn. Without a unique match it uses the [worker roster](../worker-profiles.yaml) defaults.
+
+The main profile handles judgment. Its simple delegate handles simple edits and the full review’s simple bundles. Revise moves gates between bundles as listed in the roster before choosing one model per bundle. A gate keeps that choice when checked alone. Stored results remain fresh under the usual text and contract checks.
+
+Use `--profile-simple` or `--profile-judgment` to override a class. `--profile-review` wins for all full review calls and rechecks. It leaves assessment and edits unchanged.
+
 ## Pick the procedure
 
 | Intent | Command | Headless workers launched | May write note |

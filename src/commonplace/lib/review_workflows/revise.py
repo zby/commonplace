@@ -1080,7 +1080,7 @@ def _supplied_inputs(root: Path, pair: gates.Pair, reviewed: list[gates.Pair]) -
 
 def _sweep(root: Path, run_dir: Path, wanted: list[gates.Pair], profile: Profile, timeout: float | None,
            harnesses, inputs: dict[str, dict[str, str]] | None = None, workflow: str = "revise",
-           targets: dict[str, str] | None = None) -> gates.SweepReport:
+           targets: dict[str, str] | None = None, bundles: gates.Bundles | None = None) -> gates.SweepReport:
     """Run `wanted` through the sweep in its own new run; Stop unless every pair has a result.
 
     Without `inputs`, results are published to the shared store and fresh
@@ -1093,7 +1093,7 @@ def _sweep(root: Path, run_dir: Path, wanted: list[gates.Pair], profile: Profile
                                                      "profile": asdict(profile)})
     swept = gates.sweep(root, wanted, profile, run_dir, max_workers=REVIEW_WORKERS, timeout=timeout,
                         force=inputs is not None, grouping="bundle", harnesses=harnesses,
-                        publish_results=inputs is None, operational_inputs=inputs, targets=targets)
+                        publish_results=inputs is None, operational_inputs=inputs, targets=targets, bundles=bundles)
     if swept.stopped:
         raise Stop(f"reviews in {swept.run_dir}: {swept.stopped}")
     unfinished = [pair.job for pair in swept.pairs if pair.state not in ("fresh", "reviewed")]
@@ -1108,11 +1108,12 @@ def _substantive(pair: gates.Pair) -> bool:
 
 
 def _review_phase(root: Path, run_dir: Path, directory: str, wanted: list[gates.Pair], supplied: list[gates.Pair],
-                  profile: Profile, timeout: float | None, harnesses, report: ReviseReport, start: str) -> list[Finding]:
+                  profile: Profile, timeout: float | None, harnesses, report: ReviseReport, start: str,
+                  bundles: gates.Bundles | None = None) -> list[Finding]:
     """Review the captured start text in every sweep, including role and synthesis."""
     sweep = partial(_sweep, profile=profile, timeout=timeout, harnesses=harnesses, targets={report.artifact: start})
     if wanted:
-        report.reviews.append(sweep(root, run_dir / directory, wanted).to_dict())
+        report.reviews.append(sweep(root, run_dir / directory, wanted, bundles=bundles).to_dict())
     found = []
     for pair in supplied:
         swept = sweep(root, run_dir / SUPPLIED_DIRS[pair.kind], [pair], inputs=_supplied_inputs(root, pair, wanted))
@@ -1352,7 +1353,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
            must_keep: list[str] = (), named_plan: str | None = None, review: Profile | None = None,
            triage: bool = False, consumed: list[dict] = (), given: dict[str, dict] | None = None,
            finding_answers: dict[str, dict] | None = None, timeout: float | None = None,
-           harnesses=HARNESSES, rewrite_route=None) -> ReviseReport:
+           harnesses=HARNESSES, rewrite_route=None, bundles: gates.Bundles | None = None) -> ReviseReport:
     """Revise the repository-relative `artifact` in the new run at `run_dir`.
 
     The artifact's current text is the start text. Validated plans run
@@ -1410,7 +1411,7 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                 if review is not None:
                     reviewed, supplied = review_pairs(root, artifact, start)
                     sweep = partial(_review_phase, root, run_dir, profile=review, timeout=timeout,
-                                    harnesses=harnesses, report=report, start=start)
+                                    harnesses=harnesses, report=report, start=start, bundles=bundles)
                     first = [p for p in reviewed if _substantive(p)]
                     role = sweep("reviews-phase-1", first, [p for p in supplied if _substantive(p)])
                     proposed = _stop_check(run, root, report, first, role, earlier, request, purpose, must_keep,
@@ -1421,7 +1422,8 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                         reports = [*depth_one_reports(root, artifact), *synthesis, *role]
                         if role and (section := role_section(role[0].text)):
                             kb_role = {"origin": role[0].path, "text": section}
-                        recheck = partial(_recheck, run, root, report, review, {p.criterion: p for p in reviewed})
+                        recheck = partial(_recheck, run, root, report, review,
+                                           {p.criterion: p for p in reviewed}, bundles=bundles)
                 if proposed is None:
                     findings = without_rejected(current_findings(root, artifact), earlier)
                     if review is not None:
@@ -1485,7 +1487,8 @@ def _recheck_pair(root: Path, artifact: str, data: dict, reviewed: dict[str, gat
 
 
 def _recheck(run: Run, root: Path, report: ReviseReport, profile: Profile, reviewed: dict[str, gates.Pair],
-             entries: list[str], candidate: str, text: str, slice_name: str) -> None:
+             entries: list[str], candidate: str, text: str, slice_name: str, *,
+             bundles: gates.Bundles | None = None) -> None:
     """Judge each fixed criterion once on this slice. Keep the original and new evidence paired per entry."""
     fixes = [state for state in report.passes
              if state.state == "applied" and (state.finding or state.findings) and state.name in entries]
@@ -1516,7 +1519,7 @@ def _recheck(run: Run, root: Path, report: ReviseReport, profile: Profile, revie
                                                         "profile": asdict(profile)})
     swept = gates.sweep(root, list(pairs.values()), profile, directory, timeout=run.timeout,
                         max_workers=REVIEW_WORKERS, harnesses=run.harnesses, force=True,
-                        publish_results=False, targets={report.artifact: text})
+                        publish_results=False, targets={report.artifact: text}, bundles=bundles)
     outcomes = {pair.criterion: pair for pair in swept.pairs}
     records = {}
     for path in (directory / "artifact/reviews").glob("*/observation.json"):

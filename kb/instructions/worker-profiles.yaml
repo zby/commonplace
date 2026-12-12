@@ -61,6 +61,20 @@ workflows:
   review:
     default: opus
     effort: {simple: sonnet, judgment: opus}
+    # Revise starts with one bundle per catalog lens. Move gates before
+    # selecting one worker per bundle. Unmarked bundles use judgment.
+    simple-bundles: [accessibility, structural, sentence]
+    bundle-moves:
+      frontmatter/title-as-claim: structural
+      frontmatter/title-composability: structural
+      frontmatter/description-discrimination: structural
+      prose/anthropomorphic-framing: sentence
+      prose/mannered-prose: sentence
+      prose/redundant-restatement: sentence
+      sentence/concept-attribution: prose
+      sentence/framing-mismatch: prose
+      sentence/misleading-link-text: prose
+      sentence/parsing-ambiguity: prose
     harnesses:
       claude-code:
         allowed-tools: "Read,Grep,Glob,Edit(kb/workflow-state/data/current/review/runs/**),Write(kb/workflow-state/data/current/review/runs/**)"

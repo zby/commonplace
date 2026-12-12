@@ -15,6 +15,7 @@ is given with a path prefix, such as `./status`.
 
     commonplace-revise NOTE [--full | --quick | --pass NAME | --finding RESULT | --plan FILE]
                             [--purpose TEXT] [--must-keep CLAIM ...]
+                            [--main-profile NAME] [--profile-review NAME]
                             [--profile-simple NAME] [--profile-judgment NAME] [--timeout SECONDS]
     commonplace-revise apply FILE [FILE ...]      # apply the approved items of decided answers files; writes the note
     commonplace-revise publish RUN [--revised FILE]  # publish the candidate a run held; writes the note
@@ -161,9 +162,14 @@ operator has not published the candidate already. `--revised FILE` publishes the
 read from a file outside the run's `artifact/`, after the candidate checks
 (frontmatter, H1 and validation); the run keeps it as `artifact/revised.md`
 with `artifact/revised-from-final.diff` and `artifact/revised.diff`. `publish`
-launches nothing. Each pass's `effort` picks its profile from the profile
-file's `effort` mapping; `--profile-simple` and `--profile-judgment`
-override it. An invalid plan or refused answers are a command error (exit
+launches nothing. Revise selects the main profile from `--main-profile`,
+COMMONPLACE_MAIN_PROFILE or a unique match for the current Codex model.
+Judgment uses that profile and simple work uses its delegation. Without
+a match, the roster supplies the review default and edit effort profiles.
+`--profile-simple` and `--profile-judgment` override each class.
+`--profile-review` overrides both classes for reviews and rechecks.
+
+An invalid plan or refused answers are a command error (exit
 2); the run exits 0 when it ends completed or with work left to continue, and
 1 for a failed pass or review or a conflict. The guard's finding is in the
 report and does not change the exit status.
@@ -226,11 +232,17 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+import yaml
 from workjig import RecordError
 
 from commonplace.headless.harness import HARNESSES, Profile
 from commonplace.headless.jobs import RunLocked, acknowledge_stopped, dismiss, run_lock
-from commonplace.headless.profiles import load_profile
+from commonplace.headless.profiles import (
+    identify_main_profile,
+    load_profile,
+    resolve_delegation,
+    resolve_profile,
+)
 from commonplace.lib import answers, frontmatter
 from commonplace.lib.review_workflows import (
     criteria,
@@ -335,9 +347,9 @@ def _run_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--purpose", help="who the reader is and what they should notice or be able to do")
     parser.add_argument("--must-keep", action="append", default=[], metavar="CLAIM",
                         help="a claim the passes may not narrow, beyond the write brief's Must keep; repeat for each")
+    parser.add_argument("--main-profile", help="original worker profile for judgment and simple delegation")
     for effort in edit_operations.EFFORTS:
-        parser.add_argument(f"--profile-{effort}", help=f"profile for {effort} passes (default: the profile file's "
-                            f"`effort` mapping)")
+        parser.add_argument(f"--profile-{effort}", help=f"override the {effort} worker profile")
     parser.add_argument("--timeout", type=float, help="seconds a launch may take")
 
 
@@ -358,8 +370,7 @@ def _revise_parser() -> argparse.ArgumentParser:
     mode.add_argument("--finding", metavar="RESULT",
                       help="execute a one-entry plan that fixes this review result of the artifact, without assessment")
     _run_options(rev)
-    rev.add_argument("--profile-review", help="profile for the full pass's review step (default: the profile "
-                     "file's `default`)")
+    rev.add_argument("--profile-review", help="override all full review workers, including rechecks")
     rev.set_defaults(command="revise", answers=None, triage=False)
     return rev
 
@@ -658,16 +669,31 @@ def _revise(root: Path, arguments: argparse.Namespace, harnesses) -> int:
         raise ValueError("fixed-plan execution takes purpose and must-keep from the plan; edit the --plan input, "
                          "or give them with --pass or --finding")
     names = {effort: getattr(arguments, f"profile_{effort}") for effort in edit_operations.EFFORTS}
-    profiles = edit_operations.effort_profiles(names)
+    data = gates.profiles().read_bytes()
+    main_profile = identify_main_profile(data, arguments.main_profile)
+    if main_profile is None:
+        profiles = edit_operations.effort_profiles(names, data)
+    else:
+        profiles = {effort: resolve_delegation(data, "review", "simple" if effort == "simple" else "main",
+                                               main_profile=main_profile, profile=name)[2]
+                    for effort, name in names.items()}
     if arguments.profile_review is not None and mode != "full":
         raise ValueError("--profile-review is only valid with the full pass")
-    review = load_profile(gates.profiles(), arguments.profile_review, "review") if mode == "full" else None
+    review = bundles = None
+    if mode == "full":
+        policy = yaml.safe_load(data)["workflows"]["review"]
+        if arguments.profile_review is not None or (main_profile is None and not names["judgment"]):
+            review = resolve_profile(data, arguments.profile_review, "review")[1]
+        else:
+            review = profiles["judgment"]
+        bundles = gates.Bundles(policy.get("bundle-moves", {}), policy.get("simple-bundles", []),
+                                review if arguments.profile_review is not None else profiles["simple"])
     run_dir = edits.new_run_dir(root, "revise", artifact)
     observations.atomic_json(run_dir / SWEEP, {
         "format": observations.VERSION, "workflow": "revise", "mode": mode, "purpose": arguments.purpose,
         revise.MUST_KEEP: arguments.must_keep, "plan": named_plan, "answers": [item["origin"] for item in consumed],
         "profiles": {effort: asdict(profile) for effort, profile in profiles.items()},
-        "review-profile": asdict(review) if review else None})
+        "review-profile": asdict(review) if review else None, "bundles": asdict(bundles) if bundles else None})
 
     def rewrite_route(commission: Path) -> dict:
         """Start the rewrite a stopped plan commissioned, as its own run; it holds its candidate."""
@@ -682,7 +708,7 @@ def _revise(root: Path, arguments: argparse.Namespace, harnesses) -> int:
     report = revise.revise(root, artifact, profiles, run_dir, purpose=arguments.purpose,
                            must_keep=arguments.must_keep,
                            named_plan=named_plan if mode in ("fixed-plan", "answers") else None,
-                           review=review, triage=mode == "triage", consumed=consumed, given=given,
+                           review=review, bundles=bundles, triage=mode == "triage", consumed=consumed, given=given,
                            finding_answers=finding_answers, timeout=arguments.timeout, harnesses=harnesses,
                            rewrite_route=rewrite_route if mode in ("full", "quick") else None)
     print(json.dumps(report.to_dict(), indent=2))

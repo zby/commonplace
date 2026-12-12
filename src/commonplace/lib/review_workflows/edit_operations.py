@@ -47,7 +47,7 @@ from commonplace.headless.jobs import (
     launch_outputs,
     output_ref,
 )
-from commonplace.headless.profiles import load_profile
+from commonplace.headless.profiles import resolve_profile
 from commonplace.lib import frontmatter
 from commonplace.lib.library import (
     LIBRARY_IDENTITY_PREFIX,
@@ -135,15 +135,17 @@ def load(root: Path, raw: str) -> Operation:
     return parse(found, artifact_file(root, found).read_text(encoding="utf-8"))
 
 
-def effort_profiles(overrides: dict[str, str | None]) -> dict[str, Profile]:
+def effort_profiles(overrides: dict[str, str | None], data: bytes | None = None) -> dict[str, Profile]:
     """The profile per effort: the profile file's `effort` mapping, with the operator's names in its place."""
-    config = yaml.safe_load(gates.profiles().read_text(encoding="utf-8"))
+    if data is None:
+        data = gates.profiles().read_bytes()
+    config = yaml.safe_load(data)
     mapping = config["workflows"]["review"].get("effort") or {}
     chosen = {effort: overrides.get(effort) or mapping.get(effort) for effort in EFFORTS}
     missing = [effort for effort, name in chosen.items() if not name]
     if missing:
         raise ValueError(f"no profile for effort {', '.join(missing)} in {gates.PROFILES_REL}")
-    return {effort: load_profile(gates.profiles(), name, "review") for effort, name in chosen.items()}
+    return {effort: resolve_profile(data, name, "review")[1] for effort, name in chosen.items()}
 
 
 # --- The answers ---------------------------------------------------------------------------

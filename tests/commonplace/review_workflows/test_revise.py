@@ -1466,6 +1466,8 @@ if frame.removeprefix("Task:\n").startswith("Review one note"):
                                            frame, re.MULTILINE)]
     with open(os.environ["FAKE_LOG"], "a", encoding="utf-8") as log:
         log.write("review " + ",".join(sorted(Path(name).stem for name in names)) + "\n")
+    with open(os.environ["FAKE_LOG"] + ".models", "a", encoding="utf-8") as log:
+        log.write(json.dumps([sorted(Path(name).stem for name in names), sys.argv[sys.argv.index("--model") + 1]]) + "\n")
     candidate = Path(listed("note.md")).read_text(encoding="utf-8")
     if ("NOREVIEW" in candidate and "critique" in names[0] or
             "POLISHFAIL" in candidate and "detail-overhang" in names[0]):
@@ -2243,3 +2245,42 @@ def test_general_pass_can_carry_optional_findings_to_worker_and_continuation(rep
         f"{stopped['run-dir']}/artifact/findings/prose/residue.md",
         f"{stopped['run-dir']}/artifact/findings/sentence/packing.md",
     ]
+
+
+def test_shipped_revise_bundles():
+    catalog = REPO_ROOT / "kb/instructions/review-gates"
+    ids = {p.relative_to(catalog).with_suffix("").as_posix() for p in catalog.glob("*/*.md")}
+    roster = yaml.safe_load((catalog.parent / "worker-profiles.yaml").read_bytes())
+    policy = roster["workflows"]["review"]
+    routing = gates.Bundles(policy["bundle-moves"], policy["simple-bundles"], Profile("fake", "small", "low"))
+    assert routing.moves.keys() <= ids
+    pairs = [gates.Pair(NOTE_PATH, name, "gate", name) for name in sorted(ids)]
+    calls = gates.calls(pairs, "bundle", bundles=routing)
+    assert len(calls) == 7
+    assert {routing.bundle(call.pairs[0]): len(call.pairs) for call in calls
+            if routing.bundle(call.pairs[0]) in routing.simple} == {"sentence": 6, "structural": 6, "accessibility": 4}
+    assert sorted(p.criterion_id for call in calls for p in call.pairs) == sorted(ids)
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("override, expected", [([], "small"), (["--profile-review", "j"], "big")])
+def test_full_routes_moved_gate_and_its_recheck(reviewed, capsys, monkeypatch, override, expected):
+    root = reviewed[0]
+    focus_review(monkeypatch, "prose/warned", "prose/residue", "sentence/packing")
+    config = yaml.safe_load(PROFILES)
+    config["delegation"] = {"j": {"simple": "s"}}
+    config["workflows"]["review"].update({"simple-bundles": ["sentence"],
+                                         "bundle-moves": {"prose/warned": "sentence"}})
+    (root / "kb/instructions/worker-profiles.yaml").write_text(yaml.safe_dump(config))
+    start(reviewed, "FIXIT PLAIN")
+    code, report, launches = revise(reviewed, capsys, NOTE_PATH, "--full", "--main-profile", "j", *override)
+    assert code == 0, report
+    models = [json.loads(line) for line in Path(str(reviewed[2]) + ".models").read_text().splitlines()]
+    assert sorted(models) == [[["packing", "warned"], expected], [["residue"], "big"], [["warned"], expected]]
+    store = root / results.RESULTS / NOTE_PATH
+    for gate, model in [("prose/warned", expected), ("sentence/packing", expected), ("prose/residue", "big")]:
+        assert results.read_result(store / f"{gate}.md").profile["launch-model"] == model
+    [check] = report["rechecks"]
+    record = observations.load((root / check["observation"]).parent)
+    assert record["request"]["profile"]["launch_model"] == expected
+    assert "assess - big" in launches and "list plain-wording small" in launches
