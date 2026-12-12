@@ -28,3 +28,11 @@ priorities:
   c9: Our mobile team is concentrating on faster charging and including a charger with every device.
   c11: The marketing team wants stronger search visibility and conversions. Our current focus is on search keywords and local calls to action.
   c18: Our documentation team is working to eliminate broken links and get all the code examples compiling.
+full-weights:
+  r4: |-
+    Workshop — Museum collections upgrade
+
+    Whiteboard at close (candidate signals, provisional weights)
+    40  all object IDs covered
+    33.33  all rooms represented
+    26.67  every collection represented

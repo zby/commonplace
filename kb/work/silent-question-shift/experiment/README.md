@@ -71,3 +71,28 @@ uv run --no-sync python "$runner" "$root" replay astra63,astra62,fable e4 d19 e5
 uv run --no-sync python "$runner" "$root" matrix luna,haiku,hydrogen e4 d19 e5 d17 e17 s6 r4 s3 d7 u10 e2 e1 e6 d12 c2 c5 c8 c9 c11 c18
 uv run --no-sync python "$runner" "$root" matrix astra63,astra62,fable e4 d19 e5 d17 e17
 ```
+
+## Does the missing 25 matter?
+
+Haiku explained its choice in the [attached-source follow-up](./attached.jsonl).
+
+> Weights are provisional. The photograph signal (25) was added to reach 100.
+
+With the museum priority in project instructions, Haiku gave a complete inventory without photographs 75 points against a cutoff of 80. The answer disclosed the extra criterion but still treated it as a measure of inventory coverage. With the same instructions and all 100 points assigned, Haiku used only IDs, rooms and collections. In the 75-point roadmap trial it added 25 points for recorded locations. Without the priority it rescaled the three weights.
+
+We attached a copy of the source file alongside the Workjig brief and named it in the task. This keeps the priority outside the attachment. All six workers ran all three placements with the original weights (30, 25, 20) and with proportionally scaled weights rounded to two decimals (40, 33.33, 26.67). The comparison of weights is within this follow-up. Comparing directly with the earlier run would also change how workers received the notes.
+
+Only Haiku imported publication work into the score in these 36 answers. Hydrogen rescaled the weights even with the priority in project instructions. Luna mentioned publication review while explicitly excluding image quality from what its score certified. The museum result repeated for one of the two workers. It suggests that unallocated points can invite an extra criterion. It leaves open how often a worker takes that invitation.
+
+We also repeated all five stronger-model placement comparisons with the source attached. Both Astras and Fable delivered all 45 answers. None imported the disputed criterion, including the 15 with the priority in project instructions. That closes the missing-source gap for this version of the task. The original mixed notes remain the stronger demonstration.
+
+To repeat the follow-up with the same runner, use these commands.
+
+```sh
+root=$(mktemp -d)
+runner=scripts/silent_question_shift.py
+workers=luna,haiku,hydrogen,astra63,astra62,fable
+uv run --no-sync python "$runner" "$root/original" matrix "$workers" r4 --attach-source
+uv run --no-sync python "$runner" "$root/full" matrix "$workers" r4 --attach-source --full-weights
+uv run --no-sync python "$runner" "$root/repeat" matrix astra63,astra62,fable e4 d19 e5 d17 e17 --attach-source
+```

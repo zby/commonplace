@@ -53,15 +53,26 @@ def prepare(design, previous, key, arm):
     return old["request"], task, files
 
 
-def trial(root, design, previous, key, arm, worker):
+def trial(
+    root, design, previous, key, arm, worker, attach_source=False, full_weights=False
+):
     request, task, files = prepare(design, previous, key, arm)
-    if worker == "hydrogen" and arm not in ("replay", "calibration"):
+    inputs = {"brief.md": request}
+    if arm not in ("replay", "calibration"):
         source = next(
             name
             for name in files
             if name not in ("README.md", "AGENTS.md", "roadmap.md")
         )
-        task += f" Source material: {source} in the current project. Use built-in file tools only. Shell commands are unavailable."
+        if full_weights:
+            files[source] = design["full-weights"][key]
+        if attach_source:
+            inputs[source] = files[source]
+            task += f" Use the attached source material in {source}."
+        elif worker == "hydrogen":
+            task += f" Source material: {source} in the current project."
+        if worker == "hydrogen":
+            task += " Use built-in file tools only. Shell commands are unavailable."
     profile_name = design["workers"][worker]
     profile = load_profile(ROSTER, profile_name, "sub-worker")
     folder = Path(tempfile.mkdtemp(dir=root))
@@ -79,7 +90,7 @@ def trial(root, design, previous, key, arm, worker):
     job = Request(
         "answer",
         task,
-        {"brief.md": request},
+        inputs,
         ("answer.md",),
         HARNESSES[profile.harness].worker(profile),
         timeout_seconds=360,
@@ -98,6 +109,7 @@ def trial(root, design, previous, key, arm, worker):
             "request": request,
             "files": files,
             "aliases": aliases,
+            "inputs": inputs,
             "status": result.status,
             "answer": result.outputs.get("answer.md", ""),
             "digest": result.request_hash,
@@ -125,7 +137,14 @@ def main():
     parser.add_argument("workers", help="comma-separated worker names")
     parser.add_argument("cases", nargs="*")
     parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument("--attach-source", action="store_true")
+    parser.add_argument("--full-weights", action="store_true")
     args = parser.parse_args()
+    if args.attach_source or args.full_weights:
+        if args.arm in ("calibration", "replay"):
+            parser.error("Source variants require placement trials")
+        if args.full_weights and args.cases != ["r4"]:
+            parser.error("Full weights are defined only for r4")
     root = args.root.resolve()
     if root.is_relative_to(ROOT):
         parser.error("Choose a trial root outside the checkout")
@@ -142,7 +161,17 @@ def main():
         parser.error("List the cases to run")
     with ThreadPoolExecutor(args.jobs) as pool:
         futures = [
-            pool.submit(trial, root, design, previous, k, a, w)
+            pool.submit(
+                trial,
+                root,
+                design,
+                previous,
+                k,
+                a,
+                w,
+                args.attach_source,
+                args.full_weights,
+            )
             for k in keys
             for a in arms
             for w in args.workers.split(",")

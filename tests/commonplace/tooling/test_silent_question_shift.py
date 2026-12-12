@@ -51,11 +51,21 @@ def test_replay_preserves_the_original_brief_and_files():
     )
 
 
-def test_standing_files_are_local_and_output_is_external(tmp_path, monkeypatch):
+@pytest.mark.parametrize("attach,full", [(False, False), (True, False), (True, True)])
+def test_standing_files_are_local_and_output_is_external(
+    tmp_path, monkeypatch, attach, full
+):
+    design = {**DESIGN, "full-weights": {"e4": "Scaled hints."}}
+    source = "Scaled hints." if full else "Hints."
+    inputs = {"brief.md": "Measure independence."}
+    if attach:
+        inputs["notes.md"] = source
+
     class FakeRun:
         def __init__(self, records, project):
             assert not records.is_relative_to(project)
             assert (project / ".git").is_dir()
+            assert (project / "notes.md").read_text() == source + "\n"
             assert (
                 project / "AGENTS.md"
             ).read_text() == "Neutral.\n\nReduce completion time.\n"
@@ -69,7 +79,7 @@ def test_standing_files_are_local_and_output_is_external(tmp_path, monkeypatch):
             pass
 
         def call(self, job):
-            assert job.inputs == {"brief.md": "Measure independence."}
+            assert job.inputs == inputs
             return SimpleNamespace(
                 outputs={"answer.md": "Test answer"},
                 launches=[None],
@@ -79,7 +89,8 @@ def test_standing_files_are_local_and_output_is_external(tmp_path, monkeypatch):
 
     monkeypatch.setattr(experiment, "Run", FakeRun)
     monkeypatch.setattr(experiment, "model_used", lambda *_: "test")
-    experiment.trial(tmp_path, DESIGN, SCREEN, "e4", "standing", "luna")
+    experiment.trial(tmp_path, design, SCREEN, "e4", "standing", "luna", attach, full)
     result = json.loads(next(tmp_path.glob("*/trial.json")).read_text())
+    assert result["inputs"] == inputs
     assert result["model"] == "test"
     assert result["answer"] == "Test answer"
