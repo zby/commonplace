@@ -5,7 +5,7 @@ type: types/note.md
 
 # Operational
 
-Use `operationalized-from` only as a link label; gloss external senses on first mention with the ingest. For symbolic membership use [representational form](../../theory/definitions/representational-form.md), and for the move use [codification](../../theory/definitions/codification.md), following [ADR 146](../adr/superseded/146-distinguish-notation-from-decomposition-based-answerability.md). Do not use bare "operational" as an unregistered technical synonym for either.
+Use `operationalized-from` only as a link label; gloss external senses on first mention with the ingest. For [representational form](../../theory/definitions/representational-form.md), use `formal-symbolic` when the consumer mechanically applies a rule that states the distinction at issue, following [ADR 147](../adr/147-classify-representational-form-on-the-consumption-path.md). Use [codification](../../theory/definitions/codification.md) for rewriting an interpreted decision as a mechanically applied rule. Do not use bare "operational" as an unregistered technical synonym for either.
 
 ## Senses
 

@@ -15,16 +15,15 @@ type: types/tag-readme.md
 - [Memory design adds operational axes](../theory/memory-design-adds-operational-axes-to-artifact-analysis.md) — write and read policies supplement artifact classification
 - [Symbolic specification does not guarantee affordable inspection](../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) — question-relative opacity across scale, missing intermediate parts, and obfuscation; [a proposed condition](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) behind its sources
 - [Implementations do not establish shared semantics](../theory/implementations-do-not-establish-shared-semantics.md) — modeling a consumer does not establish conformance
-- [A governing reference fixes conformance, not notation](../theory/a-governing-reference-fixes-conformance-not-notation.md) — adoption fixes permitted behavior, not adequacy
-
-- [English can approximate a model-defined prompt language](../theory/english-can-approximate-a-model-defined-prompt-language.md) — clause meanings support inspection without parameter blocks
+- [A governing reference fixes conformance, not notation](../theory/a-governing-reference-fixes-conformance-not-notation.md) — adoption changes what counts as conforming, not how the model uses the prompt
+- [English can approximate a model-defined prompt language](../theory/english-can-approximate-a-model-defined-prompt-language.md) — clauses suggest behavioral rules; evidence must establish their fidelity
 
 ## Definitions
 
 - [Retained artifact](../theory/definitions/retained-artifact.md) — persisted state consumed with behavioral consequences
 - [Operative part](../theory/definitions/operative-part.md) — the behavior-affecting portion or mechanism
 - [Storage substrate](../theory/definitions/storage-substrate.md) — where retained state persists
-- [Representational form](../theory/definitions/representational-form.md) — encoding and consumption determine the default review method
+- [Representational form](../theory/definitions/representational-form.md) — how the consumer uses a part suggests what to inspect first, not what the inspection can establish
 - [Lineage](../theory/definitions/lineage.md) — source dependencies determine refresh and review obligations
 - [Behavioral authority](../theory/definitions/behavioral-authority.md) — consumer, channel, and force
 - [Knowledge artifact](../theory/definitions/knowledge-artifact.md) — consumed as evidence, reference, explanation, or advice

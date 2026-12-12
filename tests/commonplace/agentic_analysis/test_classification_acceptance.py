@@ -105,6 +105,11 @@ CASES = [
             assessment="partial"),
     }, {"representational_form": ["natural-language", "symbolic"], "storage_substrate": ["files"]}, id="06-mixed-parts-and-opaque-provider"),
     pytest.param({
+        "representational_form": axis(
+            Part("model-read", "Model reads the JSON require_both field", "The model interprets require_both as guidance about approval and verification.", ("natural-language",)),
+            Part("service-read", "Service reads the same JSON require_both field", "The service uses require_both to select a guard requiring both approval and verification.", ("symbolic",))),
+    }, {"representational_form": ["natural-language", "symbolic"]}, id="06b-same-field-different-consumers"),
+    pytest.param({
         "behavioral_authority": axis(
             Part("answer-consumer", "Retained session object at answering agent", "One retained session object supplies reference content to an answering agent.", ("knowledge",)),
             Part("update-consumer", "Same session object at guidance updater", "The same object feeds an automatic durable-guidance update, a different consumer and effect.", ("learning",)),

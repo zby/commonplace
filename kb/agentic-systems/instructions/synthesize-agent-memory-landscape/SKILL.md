@@ -127,6 +127,14 @@ must remain auditable without ignored local run state.
    denominator. Never pool changed write-agency semantics across revisions or
    infer human control from an old caller-based value. Cross-revision contrasts
    must name the semantic differences and withhold equivalence where unproved.
+   For `representational_form`, the same `comparison_version` and labels can
+   span different method rules. Check the original rule at each included run's
+   method commit and keep the retained labels unchanged. Pool findings or
+   claim a change across rules only where the cited records establish the
+   relevant part, consumer and use, and the rule difference does not affect
+   that comparison. Otherwise report the findings separately or withhold the
+   affected conclusion; do not infer equivalence or incompatibility from the
+   labels alone.
    Count each system once per query even when its value set contains several
    stores or routes. An assessed-subset proportion must name that subset;
    a whole-population prevalence claim requires complete applicable assessment.

@@ -7,7 +7,7 @@ tags: [learning-theory, artifact-analysis]
 
 # A governing reference fixes conformance, not notation
 
-A team can keep the same English prompt and change which failures it treats as execution errors. If it adopts a frozen model and decoding procedure as the [governing reference](./definitions/governing-reference.md), another implementation that departs from that package is wrong for this operation. If the adopted package itself returns an unwanted summary, execution may have been correct and the chosen behavior inadequate. Neither change of diagnosis requires a change to the prompt's [representational form](./definitions/representational-form.md): its author still edits English clauses.
+A team can keep the same English prompt and change which failures it treats as execution errors. If it adopts a frozen model and decoding procedure as the [governing reference](./definitions/governing-reference.md), another implementation that departs from that package is wrong for this operation. If the adopted package itself returns an unwanted summary, execution may have been correct and the chosen behavior inadequate. Adoption changes neither the English notation the author edits nor the prompt's [representational form](./definitions/representational-form.md): the model still interprets the same clauses rather than mechanically enforcing them as rules.
 
 Two questions identify a mechanical standard for an operation: who holds the consumer to it, and which execution rules can be derived from it?
 
@@ -68,9 +68,9 @@ Whether a particular program reaches an open case can be undecidable, so these a
 
 ## What an inspector can establish
 
-Adoption identifies the standard, not an affordable way to derive its consequences. The verdict on [decomposition-based answerability](./definitions/decomposition-based-answerability.md) depends on the question, tolerance, available rules and budget.
+Adoption identifies the standard, not an affordable way to derive its consequences. The verdict on [decomposition-based answerability](./definitions/decomposition-based-answerability.md) depends on what an inspector can derive from the parts for a specified consumer, question, tolerance, evidence and budget. Adoption alone adds no evidence about the package's behavior.
 
-A large codebase can be opaque through scale. A one-line prompt under an adopted model package can be opaque through missing intermediate parts because the reference's numerical operations do not expose the instruction-level rule the inspector needs. Deliberate obfuscation can also obstruct inspection. The [opacity note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) develops these mechanisms, their evidence, and the gap between the path on which a reference is readable and the path on which a question is asked.
+Scale can put the derivation for a particular codebase question beyond budget. For a question about a prompt edit, a missing intermediate rule can do the same: the package's numerical operations need not state how it acts on the clause. Neither obstacle alone warrants an opaque verdict if another decomposition can answer within budget. Deliberate obfuscation can also obstruct inspection. The [opacity note](./symbolic-specification-does-not-guarantee-affordable-inspection.md) develops these mechanisms, their evidence, and the gap between the path on which a reference is readable and the path on which a question is asked.
 
 Three questions stay apart:
 
@@ -112,7 +112,7 @@ Semantic closure and universality are not premises of this classification. Wheth
 
 Relevant Notes:
 
-- [Representational form](./definitions/representational-form.md) — defined-in: notation at the layer being described
+- [Representational form](./definitions/representational-form.md) — defined-in: what the prompt expresses and how the model uses it, independently of adoption
 - [Codification](./definitions/codification.md) — defined-in: the move into symbolic form by rewriting a decision for mechanical execution
 - [Implementations do not establish shared semantics](./implementations-do-not-establish-shared-semantics.md) — grounds: formalizing a consumer supplies a model of execution, not authority or conformance to a language
 - [Symbolic specification does not guarantee affordable inspection](./symbolic-specification-does-not-guarantee-affordable-inspection.md) — extends: separates governance from affordable inspection and develops the three opacity mechanisms and probing bounds

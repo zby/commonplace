@@ -118,7 +118,7 @@ inspected display summary does not classify an opaque consumed payload.
 | Axis | Natural unit and boundary |
 |---|---|
 | `storage_substrate` | Each operative retained object/part, including opaque provider state; encoding is not substrate. |
-| `representational_form` | Notation of the operative part at the stated layer. Separate mixed natural-language, symbolic and numerical material; changing the consumer alone does not change this field. `parametric` abbreviates distributed-parametric form. |
+| `representational_form` | Each retained operative part on its consumption path. Name the part, its consumer and how the consumer uses it for the distinction at issue. Split parts or paths when their form or supporting evidence differs. |
 | `lineage` | Object/part and derivation path; a known path does not resolve initial or embedding provenance. |
 | `behavioral_authority` | Retained part, actual consumer and effect; distinct consumers/effects keep distinct findings. |
 | `write_agency` | Each write/admission mechanism, not authorship or physical I/O. |
@@ -127,6 +127,14 @@ inspected display summary does not classify an opaque consumed payload.
 | `read_back_signal` | Actual selector and selected retained part on each push operation. |
 | `trace_learning` | Each qualifying automatic trace-fed write and later consumer. |
 | `trace_source` | Original input to each qualifying trace-fed write, including mixed or opaque inputs. |
+
+Apply [representational form](../../theory/definitions/representational-form.md)
+as supplied by the record contract. Use `symbolic` for a stated rule the
+consumer mechanically applies, `natural-language` for a stated instruction
+or claim it interprets, and `parametric` for parameters it uses in combination
+without a stated unit for the distinction at issue. If the records do not
+establish the relevant use, retain the uncertainty rather than classify by
+notation or storage substrate.
 
 ### Write agency
 
