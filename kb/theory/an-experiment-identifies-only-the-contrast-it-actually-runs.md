@@ -39,6 +39,8 @@ The self-evolver study illustrates why named controls are not interchangeable. F
 
 Causal uptake is distinct from correctness or benefit. Correct behavior can occur without uptake of the named instruction. An instruction can change behavior while making the outcome worse. The contrast must therefore match the uptake claim, while utility requires its own outcome evidence.
 
+In [Search Smuggling](../sources/search-smuggling.ingest.md), Dan Shapiro reports that 42 of 131 search queries included a price in the control condition, compared with none of 190 when he added an instruction to read his linked post first. That contrast tests the whole addition, not any one warning in the post. The counts tell us how the searches changed, not whether the resulting estimates were more accurate.
+
 ## A bundle contrast stays at bundle grain
 
 Memento-Skills compares its full system with a Read-Write condition that retains skill retrieval, execution, and feedback while jointly disabling failure attribution, skill rewriting, and skill discovery. For Gemini-3.1-Flash, the full system reports 66.0% test accuracy against 52.3% for Read-Write on GAIA, and 38.7% against 17.9% on HLE ([paper](https://arxiv.org/pdf/2603.18743), [local analysis](../sources/memento-skills-let-agents-design-agents.ingest.md)).
