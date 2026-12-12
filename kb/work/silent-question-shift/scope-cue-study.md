@@ -1,8 +1,8 @@
 # When background notes become requirements: a practical guide to prompting for decision rules
 
-Short paper proposal for prompt writers and designers of agentic systems. The pilots are complete. The [model pretest](./study/ambiguity.md) is complete. Main-study generation has yet to start. The [larger conference plan](./paper-plan.md) addresses a separate question.
+Short paper proposal for prompt writers and designers of agentic systems. The [twelve-task study](./study/README.md) is complete. The selection sentence increased fully correct single-property rules from 17/36 to 29/36. Combined requests gave 35/36 under each wording, with one gain and one loss. The [larger conference plan](./paper-plan.md) addresses a separate question.
 
-The [frozen protocol](./study/protocol.md) specifies the preferred design and scoring budget. The [task bank](./study/README.md) includes the designer’s key. Keep it separate from the independent reader packets.
+The sections below preserve the proposed comparisons and budget alternatives. The [frozen protocol](./study/protocol.md) and [model pretest](./study/ambiguity.md) document the design we ran. The one-word “broader” comparison remains pilot evidence.
 
 ## Open with a decision that goes wrong
 
@@ -50,6 +50,8 @@ For a system that retrieves context, put the distinction in the handoff. A retri
 |---|---|---|
 | Ask the worker to select relevant checks. | In the [clarification pilot](./experiment/clarification.md), 27/30 answers passed with the added sentence and 0/30 passed without it. Calling the notes a starting point also gave 0/30. | Ten workers completed all versions of one task. A selection instruction still left some errors. |
 | Describe the source when it covers more than the decision. | In the [source description pilot](./experiment/broader.md), “a broader discussion” gave 21/33 passes and “a discussion” gave 0/33. | We added the one-word comparison after seeing early answers. The word alone has no demonstrated general effect. |
+
+The [new tasks](./study/README.md#what-changed-across-the-twelve-tasks) give the more useful estimate for this paper. Twelve single-property comparisons improved. Seven edited rules still included an extra criterion. The task counts and remaining failures belong beside the practical advice.
 
 Keep the pilot comparisons separate. Their workers, prompts and tasks differ. The [single reminder](./experiment/noise.md) sometimes became a scoring criterion itself. Adding noise is useful for diagnosing what the worker selects. We have no consistent basis for recommending it as a prompt edit.
 

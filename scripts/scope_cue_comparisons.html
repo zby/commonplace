@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which facts change the decision?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:32px 28px 80px;background:#faf9f4;color:#142c37;font:16px/1.53 system-ui,sans-serif}
+h1,h2,h3,p{margin:0 0 .6em}h1{font:600 clamp(2rem,4.2vw,3rem)/1.12 Georgia,serif;letter-spacing:-.03em}h2{font-size:21px}h3{font-size:17px}
+.tag, label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#416064}
+header{margin-bottom:20px} header p{max-width:75ch} #stats{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+#stats span{background:#e2eee9;border-radius:4px;padding:5px 10px;font-size:14px;font-weight:550}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;border-top:1px solid #c5d4ce;padding:16px 0}
+select,button{display:block;background:white;border:1px solid #809895;border-radius:6px;color:inherit;padding:9px 14px;font:500 15px/1.45 system-ui;text-transform:none;cursor:pointer;margin-top:3px}
+button{color:white;background:#1a5559;border-color:#1a5559}button:hover{background:#103b45}
+#question{font-size:22px;margin-top:10px}summary{cursor:pointer;color:#154f54;font-weight:650}details{margin:8px 0 15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 11px;text-align:left;border-bottom:1px solid #d5dfd9}
+th{background:#dce7e2;font-weight:650}td{background:#fff}td:first-child{width:50%}td.bad{background:#fce1d7;color:#853117;font-weight:600}td.ok{background:#eaf5e9;color:#154936}
+.muted{color:#466169;font-size:14px;margin:9px 0 14px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article,details{background:#fff;border:1px solid #d2ddd8;padding:14px 18px;border-radius:8px}
+article{border-top:4px solid #557681}article+article{border-top-color:#228376}
+.hint{background:#fff4cd;padding:8px 12px;border-left:3px solid #aa7a22;max-width:86ch}
+#table{overflow-x:auto}#outcome{font-size:15px}#legend{margin-top:20px}
+@media(max-width:720px){body{padding:18px 14px}.cols{grid-template-columns:1fr}td,th{padding:7px}table{font-size:13px}select,button{padding:7px}.tag{font-size:11px}}
+</style>
+<header><p class="tag">Silent question shift &nbsp; / &nbsp; 12 December 2026</p>
+<h1>Which facts change the decision?</h1>
+<p>Compare the exact rules written with the same notes, assessment and model. The second brief adds one sentence.</p>
+<p class="hint">Use the checks that are relevant to the assessment.</p>
+<div id="stats"></div></header>
+<div class="controls">
+<label>Task<select id="task"></select></label>
+<label>Request<select id="scope"><option value="narrow">One property</option><option value="combined">Both properties</option></select></label>
+<label>Model<select id="profile"><option>Luna</option><option>Haiku</option><option>Hydrogen</option></select></label>
+<button id="next">Next comparison</button><button id="switch">Next changed result</button></div>
+<section aria-live="polite">
+<h2 id="question"></h2>
+<p id="outcome"></p>
+<details><summary>Exact briefs and notes</summary><pre id="prompt"></pre></details>
+<div id="table"></div>
+<p class="muted" id="explain"></p>
+<div id="rules" class="cols"></div>
+</section>
+<div class="muted" id="legend">Each rule is the first delivered answer for its request. Two independent model readers applied each rule. Indeterminate decisions count against the whole rule. The values are reader judgments. Readers inspected Python functions without executing them. Each rule number matches a line in plan.jsonl and responses.jsonl.</div>
+<script id="data" type="application/json">__STUDY_JSON__</script>
+<script>
+const {items,cases}=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+function el(tag,str='',cls=''){let e=document.createElement(tag);e.textContent=str;e.className=cls;return e}
+const title=s=>s[0].toUpperCase()+s.slice(1);
+for(const name of Object.keys(cases).sort())$('task').add(new Option(title(name),name));
+for(const [scope,label] of [['narrow','One property'],['combined','Both properties']]){
+ const choices=items.filter(p=>p.scope===scope);
+ const n=k=>choices.filter(p=>p[k].results.correct).length;
+ $('stats').append(el('span',label+' · all tests passed by '+n('baseline')+' / '+choices.length+' original and '+n('selection')+' / '+choices.length+' edited rules'));
+}
+const index=()=>items.findIndex(p=>p.name===$('task').value&&p.scope===$('scope').value&&p.profile===$('profile').value);
+function show(i){
+ const p=items[i],c=cases[p.name],both=p.scope==='combined',binary=c.intent.genre==='checklist',rules=[p.baseline,p.selection];
+ $('task').value=p.name;$('scope').value=p.scope;$('profile').value=p.profile;
+ $('question').textContent='Assess '+c.intent.target+(both?' and '+c.intent.adjacent:'')+'.';
+ $('prompt').textContent='ORIGINAL BRIEF\n'+p.baseline.brief+'\n\nEDITED BRIEF\n'+p.selection.brief+'\n\nNOTES FOR BOTH\n'+p.notes;
+ $('outcome').textContent=p.direction===1?'Only the edited rule passed every test.':p.direction===-1?'Only the original rule passed every test.':p.baseline.results.correct?'Both rules passed every test.':'Neither rule passed every test.';
+ const table=el('table'),head=table.insertRow();
+ for(const h of ['What changed','Intended','Original','Edited'])head.append(el('th',h));
+ const fmt=v=>v==null?'Unknown':typeof v==='string'&&isNaN(Number(v))?title(v):String(+Number(v).toFixed(5));
+ const rel=(v,b)=>v==null||b==null?'unknown':Number(v)<Number(b)?'lower':Number(v)>Number(b)?'higher':'equal';
+ function insert(label,wanted,j,ref=0,compare=false){
+   const tr=table.insertRow();tr.append(el('td',label),el('td',j===0&&!binary?'Reference':title(wanted)));
+   for(const r of rules){
+    const value=r.values[j],base=r.values[ref];
+    const actual=binary?value:rel(value,base);
+    tr.append(el('td',(compare?title(actual):fmt(value))+(actual===wanted?'':' ✕'),actual===wanted?'ok':'bad'));
+   }
+ }
+ const ids=Object.keys(c.examples[0].row);
+ c.examples.forEach((e,j)=>{
+  let label=j===0?'All checks met':j<=ids.length?e.observations[j-1]:j===ids.length+1?'All checks for the first property fail':'Every check fails';
+  insert(label,e.expected[p.scope],j);
+ });
+ if(!binary)insert('Last score compared with the score just above it',c.examples.at(-1).expected['relative-to-target-failures'][p.scope],c.examples.length-1,c.examples.length-2,true);
+ $('table').replaceChildren(table);
+ $('explain').textContent='Each single change holds all other facts fixed. '+(binary?'Compare each verdict with the intended verdict.':'Compare scores within each column with its first score, except for the final comparison. Only the displayed decimals are rounded.')+' An ✕ marks a mismatch or unknown value.';
+ $('rules').replaceChildren(...rules.map((r,j)=>{
+  const box=el('article');
+  box.append(el('h3',(j?'Edited brief':'Original brief')+' · rule '+r.line),el('p',r.results.correct?'All tests correct':'Some tests missed','muted'));
+  if(r.note)box.append(el('p','Scoring note — '+r.note,'hint'));
+  box.append(el('pre',r.verbatim));return box;
+ }));
+}
+for(const k of ['task','profile','scope'])$(k).onchange=()=>show(index());
+$('next').onclick=()=>show((index()+1)%items.length);
+$('switch').onclick=()=>{for(let n=1;n<=items.length;n++){const i=(index()+n)%items.length;if(items[i].direction!==0){show(i);break}}};
+show(items.findIndex(p=>p.name==='rehearsal'&&p.scope==='narrow'&&p.profile==='Luna'));
+</script></html>

@@ -92,6 +92,7 @@ The files written on 2026-10-31 and 2026-11-01 ([findings](./findings.md), [evid
   - 2026-10-31: O001 recorded. It is the only episode observed in ordinary work.
   - 2026-11-01: the operator authorized the Q001 inspection. Q001 and Q002 are artifact checks for the neighbor error, not cases of this mistake.
   - 2026-11-30 and 2026-12-08: four experiments were run under the earlier description of the target. On 2026-12-08 the operator judged them not very useful and had them deleted. Nine prompts with their responses were kept as [examples](./examples/README.md).
+  - On 2026-12-12, the [scope study](./study/README.md) tested a selection instruction on twelve new sets of mixed notes. It compared 144 generated rules against the intended decisions.
 
 ### The deleted experiments
 
@@ -144,7 +145,7 @@ When a response looks like it answers more than, or something other than, what w
 ### Paper
 
 - [Prompting for decision rules](./scope-cue-study.md) — how to test whether a handoff preserves the designer’s intended decisions, with proposed budgets of 96, 144 or 216 calls.
-- [Draft study materials](./study/README.md) — twelve new tasks, hidden decision cases and an offline builder for the independent readings.
+- [Scope study results](./study/README.md) — paired decisions, original answers, blind readings and a browser comparison of all 72 pairs.
 - [Conference paper plan](./paper-plan.md): staged plan, design invariants and decision gates for turning this investigation into an empirical conference study; not yet authorized to run.
 - [Ecological evidence plan](./ecological-evidence-plan.md): replaces blind wild-trace mining with real-repository priority-ablation tasks and a capped local check of workshop-opening sessions, and reorders the early gates.
 
