@@ -243,6 +243,15 @@ def test_a_rewrite_runs_its_calls_and_holds_its_candidate_for_the_operator(repo,
         assert (run / "artifact" / name).is_file(), name
     assert json.loads((run / edits.HELD).read_text())["review"] == report["accepted"]["review"]
     found = calls(repo)
+    assert [(s["path"], s["mode"]) for s in report["sources"]] == [(SOURCE, "captured"), (SNAPSHOT, "referenced")]
+    sha = observations.sha(SNAPSHOT_TEXT.encode())
+    listing = (run / "artifact/sources.md").read_text()
+    assert f"`{SNAPSHOT}`" in listing and sha in listing and "source-1" in listing
+    writer = found["candidate"]
+    assert writer["inputs"]["source-1"] == (repo[0] / SOURCE).read_text()
+    assert not any("SNAPSHOT-MARKER" in text for text in writer["inputs"].values())
+    assert not any(b"SNAPSHOT-MARKER" in path.read_bytes() for path in run.rglob("*") if path.is_file())
+
     contracts = {"type-contract", "collection-contract"}
     shared = {"instruction", "commission", "brief", *contracts}
     assert set(found["candidate"]["inputs"]) == shared | {"sources", "source-1", "note", "inbound"}
@@ -263,20 +272,6 @@ def test_a_rewrite_runs_its_calls_and_holds_its_candidate_for_the_operator(repo,
     assert done["current-result"]["freshness"] == "fresh" and done["not-current"] is None
     stored = results.read_result(repo[0] / done["current-result"]["result"])     # validates as a review result
     assert stored.outcome == "pass" and stored.criterion == f"kb/{criteria.REWRITE_REL}"
-
-
-def test_an_ignored_source_is_referenced_by_path_and_hash_and_never_copied(repo, capsys):
-    code, report, _ = rewrite(repo, capsys)
-    assert code == 0
-    assert [(s["path"], s["mode"]) for s in report["sources"]] == [(SOURCE, "captured"), (SNAPSHOT, "referenced")]
-    sha = observations.sha(SNAPSHOT_TEXT.encode())
-    listing = (repo[0] / report["run-dir"] / "artifact/sources.md").read_text()
-    assert f"`{SNAPSHOT}`" in listing and sha in listing and "source-1" in listing
-    writer = calls(repo)["candidate"]
-    assert writer["inputs"]["source-1"] == (repo[0] / SOURCE).read_text()
-    assert not any("SNAPSHOT-MARKER" in text for text in writer["inputs"].values())
-    run = repo[0] / report["run-dir"]
-    assert not any(b"SNAPSHOT-MARKER" in path.read_bytes() for path in run.rglob("*") if path.is_file())
 
 
 def test_a_referenced_source_that_drifts_during_the_run_holds_nothing(repo, capsys):

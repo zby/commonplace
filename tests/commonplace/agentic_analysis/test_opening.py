@@ -139,7 +139,13 @@ def test_opening_refuses_a_library_outside_the_worktree(prepared):
         open_directly(prepared, library=ROOT / "kb")
 
 
-def test_opening_records_the_inspected_incumbent_digest(prepared, monkeypatch):
+def test_opening_records_the_incumbent_with_uncommitted_publications(prepared, monkeypatch):
+    # A previous run's publication and archive can still await integration.
+    for folder in ("retained/example--system", "retained-archive/prior"):
+        directory = prepared.repo / "kb/agentic-system-analyses" / folder
+        directory.mkdir(parents=True)
+        (directory / "overview.md").write_text("Earlier publication")
+
     calls = []
 
     def inspect(**arguments):

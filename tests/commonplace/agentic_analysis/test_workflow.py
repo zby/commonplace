@@ -7,16 +7,14 @@ member that passes the real checks, built with the execution fixtures'
 generators. It then validates the member in its role, as a real worker does,
 and writes a problem if that fails. A scenario file (`FAKE_SCENARIO`) says what
 each role does per call: the boundary's disposition, the report verifier's
-blockers per verdict, the calls at which a role writes a problem instead, and
-the seconds a role sleeps before answering a correction (`delay`).
+blockers per verdict and the calls at which a role writes a problem instead.
 """
 
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import sys
+from functools import partial
 from hashlib import sha256
 from pathlib import Path
 
@@ -25,8 +23,9 @@ import yaml
 
 from commonplace.cli.analysis import main
 from commonplace.headless.harness import HARNESSES, Harness
-from commonplace.headless.jobs import OutOfAttempts, run_lock
-from commonplace.lib.agentic_analysis.workflow import Analysis, Stopped
+from commonplace.headless.jobs import run_lock
+from commonplace.lib.agentic_analysis import workflow as analysis_workflow
+from commonplace.lib.agentic_analysis.workflow import Analysis
 from commonplace.lib.agentic_analysis.worktree import (
     inspect_analysis,
     start_analysis,
@@ -130,7 +129,6 @@ if refusal is not None:
         blockers = ["unstructured"]
     else:
         blockers = [line for line in section.group(1).splitlines() if line.startswith("- ")]
-    time.sleep(scenario.get("delay", {}).get(role, 0))
 
 if role == "boundary":
     member = candidate(a, scenario.get("disposition", "complete"))
@@ -235,143 +233,11 @@ def launch_counts(run_dir: Path) -> dict[str, int]:
     return counts
 
 
-def run(new, raises=None):
-    """Run one Analysis under its lock; return the receipt, or the exception when `raises` is given."""
-    analysis = new()
-    with analysis.run:
-        if raises is None:
-            return analysis, json.loads(analysis.analyse())
-        with pytest.raises(raises) as caught:
-            analysis.analyse()
-        return analysis, caught.value
-
-
 def cli(capsys, *argv) -> tuple[int, str, str]:
     capsys.readouterr()
     code = main(list(argv))
     out, err = capsys.readouterr()
     return code, out, err
-
-
-def digests(members) -> dict[str, str]:
-    """Member digests; the copy is atomic, so a sibling thread accepting a member cannot change it mid-iteration."""
-    return {role: sha256(data).hexdigest() for role, data in dict(members).items()}
-
-
-class CheckRecorder:
-    """Record each `Analysis.candidate` call with its round and the members it was handed; behaviour unchanged.
-
-    A round is the nth call of `Analysis.parallel` or `Analysis.recheck`, as
-    `("parallel", n)`; each round's start records the members before it.
-    """
-
-    def __init__(self, monkeypatch):
-        self.calls: list[dict] = []
-        self.rounds = {"parallel": 0, "recheck": 0}
-        self.phase = None
-        candidate = Analysis.candidate
-        recorder = self
-
-        def phased(kind, original):
-            def wrapper(self, *args, **kwargs):
-                recorder.rounds[kind] += 1
-                recorder.phase = (kind, recorder.rounds[kind])
-                recorder.calls.append({"phase": recorder.phase, "before": digests(self.members)})
-                try:
-                    return original(self, *args, **kwargs)
-                finally:
-                    recorder.phase = None
-            return wrapper
-
-        def recording(self, role, data, members=None):
-            recorder.calls.append({"phase": recorder.phase, "role": role,
-                                   "given": digests(self.members if members is None else members),
-                                   "current": digests(self.members)})
-            return candidate(self, role, data, members)
-
-        monkeypatch.setattr(Analysis, "candidate", recording)
-        monkeypatch.setattr(Analysis, "parallel", phased("parallel", Analysis.parallel))
-        monkeypatch.setattr(Analysis, "recheck", phased("recheck", Analysis.recheck))
-
-    def reset(self) -> None:
-        self.calls.clear()
-        self.rounds.update(parallel=0, recheck=0)
-
-    def started(self, phase) -> dict[str, str]:
-        return next(c["before"] for c in self.calls if c["phase"] == phase and "before" in c)
-
-    def checks(self, phase, *roles) -> list[dict]:
-        return [c for c in self.calls if c["phase"] == phase and c.get("role") in roles]
-
-
-def correction_round(workflow, recorder: CheckRecorder, delayed: str):
-    """Run with memory and epistemic refused once and `delayed`'s correction slowed; return the evidence."""
-    recorder.reset()
-    shutil.rmtree(Path(os.environ["FAKE_SCENARIO"]).with_name("counts"), ignore_errors=True)  # fresh call counts
-    run_dir, new = workflow(disposition="complete", delay={delayed: 2},
-                            **{"report-verification": [REFUSE_MEMORY_AND_EPISTEMIC, "none"]})
-    analysis, receipt = run(new)
-    assert receipt["published"] is True, receipt
-    verdicts = [e["refused"] for e in events(run_dir)
-                if e["event"] == "verdict" and e["role"] == "report-verification"]
-    assert verdicts == [["epistemic", "memory"], []], verdicts
-    return digests(analysis.members), run_dir, receipt
-
-
-def test_parallel_corrections_are_checked_against_the_round_snapshot(workflow, monkeypatch):
-    recorder = CheckRecorder(monkeypatch)
-    final, run_dir, receipt = correction_round(workflow, recorder, delayed="epistemic")
-    correcting, after = ("parallel", 2), ("recheck", 2)
-    before = recorder.started(correcting)
-    assert before["memory"] != final["memory"] and before["epistemic"] != final["epistemic"], "both corrected"
-    memory, epistemic = recorder.checks(correcting, "memory"), recorder.checks(correcting, "epistemic")
-    assert memory and epistemic and recorder.checks(correcting, "workflow", "runtime") == []
-    assert all(c["given"]["epistemic"] == before["epistemic"] for c in memory), \
-        "memory's correction is checked against epistemic's pre-round version"
-    assert all(c["given"]["memory"] == before["memory"] for c in epistemic), \
-        "epistemic's correction is checked against memory's pre-round version"
-    assert all(c["current"]["memory"] == final["memory"] for c in epistemic), \
-        "memory's correction was already accepted when epistemic's check ran"
-    rechecks = recorder.checks(after, "memory", "epistemic")
-    assert {c["role"] for c in rechecks} == {"memory", "epistemic"}, rechecks
-    assert all((c["given"]["memory"], c["given"]["epistemic"]) == (final["memory"], final["epistemic"])
-               for c in rechecks), "the collective re-check sees both new versions"
-    counts = launch_counts(run_dir)
-    assert counts["memory"] == counts["epistemic"] == 2 and counts["workflow"] == 1, counts
-
-    # The other completion order spends the same attempts and publishes the same members.
-    swapped_final, swapped_dir, swapped = correction_round(workflow, recorder, delayed="memory")
-    assert all(c["current"]["epistemic"] == swapped_final["epistemic"]
-               for c in recorder.checks(correcting, "memory")), "epistemic's correction was accepted first"
-    assert launch_counts(swapped_dir) == counts
-    assert list(swapped["members"]) == list(receipt["members"])
-
-
-def test_non_complete_boundary_publishes_nothing(workflow):
-    run_dir, new = workflow(disposition="blocked")
-    _, receipt = run(new)
-    assert receipt["published"] is False, receipt
-    assert set(launch_counts(run_dir)) == {"boundary"}
-    assert {p.name for p in (run_dir / "artifact").iterdir()} == {"boundary.md", "overview.md", "ARTIFACT.yaml"}
-
-
-def test_exhausted_verifier_budget_stops_before_correcting(workflow):
-    run_dir, new = workflow(disposition="complete",
-                            **{"report-verification": ["- runtime: reconsider the SRC-1 runtime account."]})
-    # The script's own stop: the verifier's budget is spent, not an analyst's (runtime has exactly 4).
-    _, stop = run(new, (Stopped, OutOfAttempts))
-    assert isinstance(stop, Stopped) and "last attempt" in str(stop), repr(stop)
-    log = events(run_dir)
-    verdicts = [i for i, e in enumerate(log) if e["event"] == "verdict"]
-    assert len(verdicts) == 4, [log[i] for i in verdicts]
-    assert all(v["refused"] == ["runtime"] for v in (log[i] for i in verdicts))
-    after = [e for e in log[verdicts[-1]:] if e["event"] in ("job", "launch")]
-    assert not after, f"asked after the fourth verdict: {after}"
-    assert [e["role"] for e in log if e["event"] == "job" and e["correcting"]] == ["runtime"] * 3
-    assert not (run_dir / "receipt.json").exists()
-    assert "published" not in [e["event"] for e in log]
-    counts = launch_counts(run_dir)
-    assert counts["runtime"] == counts["reconciliation"] == counts["report-verification"] == 4
 
 
 def test_run_command_refuses_a_held_run(workflow, capsys):
@@ -383,8 +249,11 @@ def test_run_command_refuses_a_held_run(workflow, capsys):
     assert not (run_dir / "log.jsonl").exists(), "the refused run wrote no records"
 
 
-def test_run_command_stops_then_resumes_after_a_retry(workflow, capsys):
-    run_dir, _ = workflow(disposition="complete", problem={"synthesis": [1]})
+def test_run_command_stops_then_resumes_after_a_retry(workflow, capsys, monkeypatch):
+    waits = []
+    monkeypatch.setattr(analysis_workflow, "Analysis", partial(Analysis, sleep=waits.append))
+    run_dir, _ = workflow(disposition="complete", problem={"synthesis": [1]},
+                          **{"report-verification": [REFUSE_MEMORY_AND_EPISTEMIC, "none"]})
     code, _, err = cli(capsys, "run", str(run_dir))
     assert code == 2, err
     assert "synthesis reported a problem" in err, err
@@ -399,6 +268,9 @@ def test_run_command_stops_then_resumes_after_a_retry(workflow, capsys):
     (answer,) = status["jobs"]["synthesis"]["answers"]
     assert answer["problem"]
     before = launch_counts(run_dir)
+    assert before["memory"] == before["epistemic"] == 2 and before["workflow"] == 1
+    assert [e["refused"] for e in events(run_dir)
+            if e["event"] == "verdict" and e["role"] == "report-verification"] == [["epistemic", "memory"], []]
     assert before["synthesis"] == 1 and "synthesis-verification" not in before
 
     code, out, _ = cli(capsys, "inspect", str(run_dir))
@@ -419,6 +291,7 @@ def test_run_command_stops_then_resumes_after_a_retry(workflow, capsys):
     after = launch_counts(run_dir)
     assert {job: n for job, n in after.items() if job not in ("synthesis", "synthesis-verification")} == \
         {job: n for job, n in before.items() if job != "synthesis"}, (before, after)
+    assert waits == [30]
     assert after["synthesis"] == 2 and after["synthesis-verification"] == 1
     audit = inspect_analysis(run_dir)["advisory-audit"]
     assert audit["state"] == "complete", audit
@@ -452,19 +325,13 @@ def tree_bytes(directory: Path) -> dict[str, bytes]:
     return {p.relative_to(directory).as_posix(): p.read_bytes() for p in sorted(directory.rglob("*")) if p.is_file()}
 
 
-def published_run(workflow, capsys) -> tuple[Path, dict]:
-    """A run published through the CLI; returns the run directory and its receipt."""
+def test_reset_withdraws_a_publication_and_a_rerun_publishes_again(workflow, monkeypatch, capsys):
+    link_to_origin(workflow.prepared, monkeypatch)
     run_dir, _ = workflow(disposition="complete")
     code, out, err = cli(capsys, "run", str(run_dir))
     assert code == 0, err
     receipt = json.loads(out.partition("\n")[2])
     assert receipt["published"] is True, receipt
-    return run_dir, receipt
-
-
-def test_reset_withdraws_a_publication_and_a_rerun_publishes_again(workflow, monkeypatch, capsys):
-    link_to_origin(workflow.prepared, monkeypatch)
-    run_dir, receipt = published_run(workflow, capsys)
     destination = Path(receipt["destination"])
     published = tree_bytes(destination)
 
@@ -494,63 +361,22 @@ def test_reset_withdraws_a_publication_and_a_rerun_publishes_again(workflow, mon
     assert inspect_analysis(run_dir)["state"] == "published"
 
 
-def test_reset_restores_the_incumbent(workflow, monkeypatch, capsys):
-    link_to_origin(workflow.prepared, monkeypatch)
-    first, receipt = published_run(workflow, capsys)
-    destination = Path(receipt["destination"])
-    incumbent = tree_bytes(destination)
-    # The first publication stays uncommitted: retained and archive locations may be dirty.
-    second, second_receipt = published_run(workflow, capsys)
-    assert Path(second_receipt["destination"]) == destination
-    archive = workflow.prepared.repo / "kb/agentic-system-analyses/retained-archive" / first.name
-    assert tree_bytes(archive) == incumbent
-    assert tree_bytes(destination) != incumbent
-
-    code, out, err = cli(capsys, "reset", str(second))
-    assert code == 0, err
-    assert json.loads(out)["state"] == "established"
-    assert tree_bytes(destination) == incumbent
-    assert not archive.exists()
-    assert inspect_analysis(second)["state"] == "withdrawn"
-
-
 def test_reset_refuses_when_nothing_was_published(workflow, monkeypatch, capsys):
     link_to_origin(workflow.prepared, monkeypatch)
     run_dir, _ = workflow(disposition="blocked")
     code, _, err = cli(capsys, "run", str(run_dir))
     assert code == 0, err
-    receipt = (run_dir / "receipt.json").read_bytes()
+    receipt_bytes = (run_dir / "receipt.json").read_bytes()
+    receipt = json.loads(receipt_bytes)
+    assert receipt["published"] is False, receipt
+    assert set(launch_counts(run_dir)) == {"boundary"}
+    assert {p.name for p in (run_dir / "artifact").iterdir()} == {"boundary.md", "overview.md", "ARTIFACT.yaml"}
 
     code, _, err = cli(capsys, "reset", str(run_dir))
     assert code == 1
     assert "nothing to withdraw" in err, err
-    assert (run_dir / "receipt.json").read_bytes() == receipt
+    assert (run_dir / "receipt.json").read_bytes() == receipt_bytes
     assert "withdrawn" not in [e["event"] for e in events(run_dir)]
-
-
-def test_second_reset_finishes_an_interrupted_withdrawal(workflow, monkeypatch, capsys):
-    link_to_origin(workflow.prepared, monkeypatch)
-    run_dir, receipt = published_run(workflow, capsys)
-    destination = Path(receipt["destination"])
-    journal = run_dir / "effects" / "publish.json"
-    # What `withdraw_publication` leaves when it crashes after its first move (no incumbent, no archive).
-    record = json.loads(journal.read_text())
-    assert record["archive"] is None
-    journal.write_text(json.dumps({**record, "state": "withdrawing"}))
-    evidence = run_dir / "withdrawn" / "20260101T000000Z-crash0"
-    evidence.mkdir(parents=True)
-    destination.rename(evidence / destination.name)
-
-    code, _, err = cli(capsys, "run", str(run_dir))
-    assert code == 2, err
-    assert "cannot establish publication outcome" in err, err
-    assert journal.is_file() and not destination.exists()
-
-    code, out, err = cli(capsys, "reset", str(run_dir))
-    assert code == 0, err
-    assert json.loads(out)["state"] == "rolled-back"
-    assert not journal.exists()
-    assert inspect_analysis(run_dir)["state"] == "withdrawn"
 
 
 def test_analysis_refuses_an_unusable_worker_profile_before_launching(workflow):

@@ -85,9 +85,11 @@ def test_a_changed_note_refuses_publication(held):
 def test_a_changed_run_file_refuses_publication(held, filename):
     root, run_dir, _ = held
     (run_dir / "artifact" / filename).write_text("operator saw different text\n")
-    with pytest.raises(ValueError):
+    reason = "not the candidate the run held" if filename == "final.md" else None
+    with pytest.raises(ValueError, match=reason):
         edits.publish_held(root, run_dir)
     assert (root / NOTE).read_text() == START
+    assert not (run_dir / edits.PUBLISHED).exists()
 
 
 def test_a_deleted_candidate_cannot_be_published(held):

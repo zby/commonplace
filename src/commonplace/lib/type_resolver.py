@@ -12,8 +12,9 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Mapping
+from copy import deepcopy
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
 from urllib.parse import urldefrag, urljoin, urlparse
@@ -53,11 +54,56 @@ class TypeCollisionError(ValueError):
     """A type value names two different files on the search path (ADR 088)."""
 
 
+@lru_cache(maxsize=64)
+def _pinned_template(path: Path, data: bytes) -> tuple[dict[str, Any], bool]:
+    """Reuse parsing and path-local checks. Only snapshot-owned copies reach callers."""
+    try:
+        raw = yaml.safe_load(data)
+    except yaml.YAMLError as exc:
+        raise ValueError(f"invalid pinned schema {path}: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise TypeError(f"{path}: schema must load to a mapping")
+    if raw.get("$schema", "https://json-schema.org/draft/2020-12/schema") != "https://json-schema.org/draft/2020-12/schema":
+        raise ValueError("pinned schemas require JSON Schema draft 2020-12")
+    uri = path.as_uri()
+    needs_library = False
+
+    def inspect(node: Any, *, top: bool = False) -> None:
+        nonlocal needs_library
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith(f"{SCHEMA_URI_SCHEME}:"):
+                needs_library = True
+            if "$dynamicRef" in node or "$dynamicAnchor" in node:
+                raise ValueError("pinned schemas do not support dynamic references")
+            if "$id" in node and (not top or node["$id"] != uri):
+                raise ValueError("pinned schemas require the canonical file $id")
+            for value in node.values():
+                inspect(value)
+        elif isinstance(node, list):
+            for value in node:
+                inspect(value)
+
+    inspect(raw, top=True)
+    raw = {**raw, "$id": uri}
+    if not needs_library:
+        _check_pinned_schema(path, raw)
+    return raw, needs_library
+
+
+def _check_pinned_schema(path: Path, raw: dict[str, Any]) -> None:
+    try:
+        Draft202012Validator.check_schema(raw)
+    except SchemaError as exc:
+        raise ValueError(f"invalid pinned schema {path}: {exc.message}") from exc
+
+
 class CriterionSnapshot:
     """Closed run-local contract bytes, keyed by paths relative to a KB root.
 
-    No disk, network or process-cache fallback. Alternate $id bases and
-    dynamic references are outside this bounded adapter's supported dialect.
+    Every lookup requires captured bytes. Parsed templates can be reused
+    only for the same path and bytes. Registries stay local to the snapshot.
+    Alternate $id bases and dynamic references are unsupported.
     """
 
     def __init__(self, root: Path, contents: Mapping[str, bytes]) -> None:
@@ -86,36 +132,13 @@ class CriterionSnapshot:
     def schema(self, path: Path) -> dict[str, Any]:
         path = path.resolve()
         if path not in self._schemas:
-            try:
-                raw = yaml.safe_load(self.read(path))
-            except yaml.YAMLError as exc:
-                raise ValueError(f"invalid pinned schema {path}: {exc}") from exc
-            if not isinstance(raw, dict):
-                raise TypeError(f"{path}: schema must load to a mapping")
-            raw = _library_refs_to_files(raw, self.root, preserve_fragments=True)
-            if raw.get("$schema", "https://json-schema.org/draft/2020-12/schema") != "https://json-schema.org/draft/2020-12/schema":
-                raise ValueError("pinned schemas require JSON Schema draft 2020-12")
-            uri = path.as_uri()
-
-            def inspect(node: Any, *, top: bool = False) -> None:
-                if isinstance(node, dict):
-                    if "$dynamicRef" in node or "$dynamicAnchor" in node:
-                        raise ValueError("pinned schemas do not support dynamic references")
-                    if "$id" in node and (not top or node["$id"] != uri):
-                        raise ValueError("pinned schemas require the canonical file $id")
-                    for value in node.values():
-                        inspect(value)
-                elif isinstance(node, list):
-                    for value in node:
-                        inspect(value)
-
-            inspect(raw, top=True)
-            raw = {**raw, "$id": uri}
-            try:
-                Draft202012Validator.check_schema(raw)
-            except SchemaError as exc:
-                raise ValueError(f"invalid pinned schema {path}: {exc.message}") from exc
-            self._schemas[path] = raw
+            template, needs_library = _pinned_template(path, self.read(path))
+            schema = deepcopy(template)
+            if needs_library:
+                # Resolving a library ref depends on the current root and symlinks.
+                schema = _library_refs_to_files(schema, self.root, preserve_fragments=True)
+                _check_pinned_schema(path, schema)
+            self._schemas[path] = schema
         return self._schemas[path]
 
     def registry(self, path: Path) -> Registry:

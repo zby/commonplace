@@ -2,9 +2,8 @@
 
 Publication runs for real with scripted guards; `withdraw_publication` runs
 without mocks except the preparation record naming the origin.
-`test_workflow.py` covers withdrawal through the CLI, with and without an
-incumbent, a withdrawal interrupted before any incumbent existed, and the
-refusal when nothing was published.
+`test_workflow.py` covers CLI withdrawal, republication and the refusal
+when nothing was published.
 """
 import json
 from pathlib import Path
@@ -48,7 +47,7 @@ def published(tmp_path, monkeypatch, request):
     monkeypatch.setattr(publication, "preparation_for", lambda _: {"origin": str(origin)})
     overview, manifest = f.assemble()
     assert f.publish(overview, manifest)["published"] is True
-    f.overview, f.origin = overview, origin
+    f.overview, f.manifest, f.origin = overview, manifest, origin
     return f, destination, old
 
 
@@ -59,7 +58,11 @@ def withdraw(f):
 def test_withdrawal_restores_the_incumbent_and_new_bytes_publish(published):
     f, destination, old = published
     original = effects.tree(destination)
+    archive = f.repo / publication.ARCHIVE_ROOT / OLD_ID
+    if old:
+        assert effects.tree(archive) == old and original != old
     report = withdraw(f)
+    assert not archive.exists()
     assert report["state"] == "established"
     assert effects.tree(destination) == old
     evidence = Path(report["evidence"])
@@ -120,8 +123,7 @@ def test_a_rolled_back_journal_is_set_aside_without_moving_the_destination(publi
     assert (Path(report["evidence"]) / "publish.json").is_file()
 
 
-@pytest.mark.parametrize("published", [True], ids=["incumbent"], indirect=True)
-def test_a_second_withdrawal_finishes_one_interrupted_before_the_archive_returned(published):
+def test_a_second_withdrawal_finishes_after_the_destination_was_moved(published):
     f, destination, old = published
     journal = f.run_dir / publication.JOURNAL
     record = json.loads(journal.read_text())
@@ -131,9 +133,13 @@ def test_a_second_withdrawal_finishes_one_interrupted_before_the_archive_returne
     interrupted = f.run_dir / "withdrawn" / "20260101T000000Z-crash0"
     interrupted.mkdir(parents=True)
     destination.rename(interrupted / destination.name)
+    with pytest.raises(effects.UncertainEffectError, match="cannot establish publication outcome"):
+        f.publish(f.overview, f.manifest)
+    assert journal.is_file() and not destination.exists()
     report = withdraw(f)
-    assert report["state"] == "established"
+    assert report["state"] == ("established" if old else "rolled-back")
     assert effects.tree(destination) == old
-    assert not Path(record["archive"]).exists()
+    if old:
+        assert not Path(record["archive"]).exists()
     assert not journal.exists()
     assert effects.tree(interrupted / destination.name) == original

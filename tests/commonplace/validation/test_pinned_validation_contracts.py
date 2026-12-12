@@ -88,6 +88,17 @@ def test_changed_transitive_schema_and_cross_run_cache_isolation(tmp_path):
     assert not validate_instance(p1, {})
 
 
+def test_repeated_schema_bytes_give_each_snapshot_independent_nested_values(tmp_path):
+    schema = {"properties": {"name": {"type": "string"}}}
+    first = profile(tmp_path, snapshot(tmp_path, schema))
+    first.schema["properties"]["name"]["type"] = "integer"
+    second = profile(tmp_path, snapshot(tmp_path, schema))
+    assert not validate_instance(second, {"name": "alpha"})
+    assert validate_instance(second, {"name": 1})
+    with pytest.raises(FileNotFoundError, match="missing pinned criterion"):
+        profile(tmp_path, CriterionSnapshot(tmp_path / "kb", {"types/fixture.md": TYPE}))
+
+
 def test_invalid_fragment_is_preflighted(tmp_path):
     criteria = snapshot(tmp_path, {"if": False, "then": {"$ref": "#/missing"}})
     with pytest.raises(ValueError, match="invalid pinned schema reference"):

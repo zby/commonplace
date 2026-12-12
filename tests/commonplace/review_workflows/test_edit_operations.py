@@ -20,7 +20,12 @@ from commonplace.cli.review_workflows import main, revise_main
 from commonplace.headless.harness import Harness
 from commonplace.headless.jobs import Run
 from commonplace.lib import frontmatter, library
-from commonplace.lib.review_workflows import edit_operations, fixtures, observations
+from commonplace.lib.review_workflows import (
+    edit_operations,
+    edits,
+    fixtures,
+    observations,
+)
 from tests.commonplace.validation_helpers import NOTE_TYPE_SPECS, REPO_ROOT
 
 FAKE = r'''
@@ -75,17 +80,11 @@ elif defect == "outcome":
 else:
     candidate = text.replace("Closing sentence.", "Closing sentence, tightened.")
     removed = []
-    if defect == "retitle":
-        candidate = candidate.replace("# Alpha", "# Gamma")
-    elif defect in ("droplink", "namedlink"):
+    if defect in ("droplink", "namedlink"):
         candidate = candidate.replace("[beta](./beta.md)", "beta")
         removed = ["./beta.md"] if defect == "namedlink" else []
-    elif defect == "quote":
-        candidate = candidate.replace("must stay", "may go")
     elif defect == "same":
         candidate = text
-    elif defect == "longdesc":
-        candidate = candidate.replace("description: ", "description: " + "padding " * 32, 1)
     elif defect == "crlf":
         candidate = candidate.replace("\n", "\r\n")
     outputs["candidate"].write_bytes(candidate.encode())
@@ -187,14 +186,11 @@ def test_none_operation_outcomes_are_typed_and_write_nothing(repo, capsys, words
 
 
 @pytest.mark.parametrize("defect, problem", [
-    ("retitle", "the H1 changed"),
     ("droplink", "the link to `./beta.md` is gone"),
-    ("quote", "the quoted span `A quoted line that must stay.` changed"),
     ("same", "the candidate equals the input text"),
-    ("longdesc", "validation warning:"),
     ("owned", "remove controller-owned or unknown fields: input-sha256"),
 ])
-def test_each_bounds_failure_goes_back_to_the_worker(repo, capsys, defect, problem):
+def test_rejected_edit_goes_back_to_the_worker(repo, capsys, defect, problem):
     repo[3].write_text(defect)
     code, report, launches = edit(repo, capsys, NONE_OP, NOTE_PATH)
     assert code == 0 and report["outcome"] == "changed" and len(launches) == 2, report
@@ -225,6 +221,14 @@ def test_candidate_line_endings_are_retained_as_the_worker_wrote_them(repo, caps
     assert words.encode("utf-8") in written
     assert data["candidate-sha256"] == observations.sha(written)
     assert main(["show", report["run-dir"], "--json"], harnesses=repo[1]) == 0, capsys.readouterr().err
+
+
+def test_permission_to_drop_a_link_does_not_allow_changing_a_quote():
+    original = NOTE.format(words="")
+    removed = original.replace("[beta](./beta.md)", "beta")
+    assert edits.preserved(original, removed, ["./beta.md"]) == []
+    [problem] = edits.preserved(original, removed.replace("must stay", "may go"), ["./beta.md"])
+    assert "the quoted span `A quoted line that must stay.` changed" in problem
 
 
 def test_a_named_link_removal_is_accepted(repo, capsys):

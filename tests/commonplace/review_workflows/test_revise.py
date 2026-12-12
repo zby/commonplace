@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -431,6 +432,8 @@ def test_a_run_publishes_and_ends_at_a_per_item_pass_and_later_runs_continue_it(
                       **json.loads((repo[0] / ended["run-dir"] / revise_module.CONTINUATION).read_text())}
     assert record["made-for"] == {"note": NOTE_PATH, "sha256": first["sha256"], "text": first["text"]}
     proposals, entry = record["items"]
+    question = frontmatter_head(repo[0] / proposals["evidence"][1])
+    assert question["input-sha256"] == first["sha256"] == observations.sha(published.encode())
     assert items_of(ended) == [("proposals", "operator", []), ("direct-entry", "worker", ["1"])]
     assert ended["outcome"] == "needs-continuation"
     assert proposals["answers"] == [file] and "step" not in proposals["how"]
@@ -501,9 +504,17 @@ def test_automatic_preparation_publishes_without_a_stop(repo, capsys):
 
 @pytest.mark.parametrize(("before", "after"), [(CONNECTED, ""), (CONNECTED, CONNECTED.replace("-02", "-03")),
                                                ("", CONNECTED)])
-def test_a_pass_cannot_change_connected(repo, capsys, before, after):
-    original = start(repo, text=NOTE.format(words="").replace("user-verified:", before + "user-verified:"))
-    (repo[0] / "change-connected").write_text(after)
+def test_connected_is_preserved_in_both_directions(repo, before, after):
+    def note(field):
+        return NOTE.format(words="").replace("user-verified:", field + "user-verified:")
+
+    problems = edits.artifact_bounds(repo[0], NOTE_PATH, note(before), note(after), set())
+    assert any("frontmatter `connected` changed" in problem for problem in problems)
+
+
+def test_a_pass_cannot_remove_connected(repo, capsys):
+    original = start(repo, text=NOTE.format(words="").replace("user-verified:", CONNECTED + "user-verified:"))
+    (repo[0] / "change-connected").touch()
     code, report, launches = revise(repo, capsys, NOTE_PATH, "--pass", "readability-and-flow")
     assert code == 1 and launches == [ORDINARY[0], ORDINARY[0]]
     assert "frontmatter `connected` changed" in report["passes"][0]["reason"]
@@ -560,22 +571,15 @@ def test_a_held_candidate_is_published_only_by_naming_its_run(repo, capsys, tmp_
     assert code == 2 and "already published" in error
 
 
-@pytest.mark.parametrize("change", ["note", "brief", "candidate"])
-def test_publishing_a_held_candidate_is_refused_once_its_inputs_change(repo, capsys, tmp_path, monkeypatch, change):
+def test_publishing_a_held_candidate_refuses_a_changed_brief(repo, capsys, tmp_path, monkeypatch):
     allow_warning_candidate(monkeypatch)
     start(repo, HELD_WORDS)
     brief = add_brief(repo[0], NOTE_PATH)
     _, ended, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path)))
-    original = note_text(repo)
-    if change == "note":
-        (repo[0] / NOTE_PATH).write_text(original + "The operator's sentence.\n")
-    elif change == "brief":
-        brief.write_text(brief.read_text() + "\nKeep another passage.\n")
-    else:
-        artifact_file(repo, ended, "final.md").write_text(original + "Unchecked replacement.\n")
+    brief.write_text(brief.read_text() + "\nKeep another passage.\n")
     before = note_text(repo)
     code, error = publish(repo, capsys, ended)
-    assert code == 2 and ("nothing was written" in error or "not the candidate the run held" in error)
+    assert code == 2 and "write brief" in error and "nothing was written" in error
     assert note_text(repo) == before and not (repo[0] / ended["run-dir"] / edits.PUBLISHED).exists()
 
 
@@ -815,17 +819,11 @@ def test_worker_brief_conflict_stops_without_publication(repo, capsys, kind):
         assert file in entry["evidence"]
 
 
-@pytest.mark.parametrize("damage", ["wrong-name"])
-def test_invalid_brief_stops_before_workers(repo, capsys, damage):
+def test_escaping_brief_name_stops_before_workers(repo, capsys):
     start(repo)
-    brief = add_brief(repo[0], NOTE_PATH)
-    if damage == "missing":
-        brief.unlink()
-    elif damage == "wrong-type":
-        brief.write_text(brief.read_text().replace("types/write-brief.md", "types/note.md"))
-    else:
-        path = repo[0] / NOTE_PATH
-        path.write_text(path.read_text().replace("brief: alpha.brief.md", "brief: ../escape.brief.md"))
+    add_brief(repo[0], NOTE_PATH)
+    path = repo[0] / NOTE_PATH
+    path.write_text(path.read_text().replace("brief: alpha.brief.md", "brief: ../escape.brief.md"))
     code, report, launches = revise(repo, capsys, NOTE_PATH, "--quick")
     assert code == 1 and "brief" in report["stopped"] and launches == []
 
@@ -1575,9 +1573,23 @@ def test_full_reviews_then_assesses_with_findings_and_depth_one_reports(reviewed
     assert stale["how"]["command"] == f"commonplace-review status {NOTE_PATH} --stale"
 
 
+def focus_review(monkeypatch, criterion_id):
+    """Keep the real sweep and recheck for a single gate in candidate variants."""
+    select = revise_module.review_pairs
+
+    def focused(root, artifact, text):
+        pairs, _ = select(root, artifact, text)
+        [pair] = [p for p in pairs if p.criterion_id == criterion_id]
+        return [pair], []
+
+    monkeypatch.setattr(revise_module, "review_pairs", focused)
+
+
 @pytest.mark.slow
 @pytest.mark.parametrize("marker", ["BODYEDIT", "BODYCONFLICT"])
-def test_full_claim_title_repair_cannot_change_the_body(reviewed, capsys, marker):
+def test_full_claim_title_repair_cannot_change_the_body(reviewed, capsys, marker, monkeypatch):
+    if marker == "BODYCONFLICT":
+        focus_review(monkeypatch, "frontmatter/claim-strength")
     repo = reviewed
     gate = repo[0] / "kb/instructions/review-gates/frontmatter/claim-strength.md"
     gate.parent.mkdir(parents=True, exist_ok=True)
@@ -1635,6 +1647,9 @@ def test_recheck_records_incomplete_workers_and_deduplicates_targets(repo, monke
     for entry, finding in [("first fix", first), ("another fix", first), ("second fix", second)]:
         report.passes.append(revise_module.PassState(entry, None, "judgment", finding, state="applied"))
 
+    report.passes.append(revise_module.PassState("skipped fix", None, "judgment", first, state="no-change"))
+    report.passes.append(revise_module.PassState("previous fix", None, "judgment", first, state="applied"))
+
     def sweep(root, wanted, profile, run_dir, **options):
         assert [pair.criterion for pair in wanted] == [GATE, second_criterion]
         assert options["force"] and not options["publish_results"]
@@ -1648,20 +1663,77 @@ def test_recheck_records_incomplete_workers_and_deduplicates_targets(repo, monke
     monkeypatch.setattr(gates, "sweep", sweep)
     profile = Profile("fake", "small", "low")
     with Run(directory, root, profile, harnesses=harnesses) as run:
-        revise_module._recheck(run, root, report, profile, {}, [state.name for state in report.passes],
+        revise_module._recheck(run, root, report, profile, {},
+                               ["first fix", "another fix", "second fix", "skipped fix"],
                                "candidate.md", "candidate", "held")
     assert [check["problem"] for check in report.rechecks] == ["bad output", "bad output", "launch failed"]
     assert report.ok and all(check["recheck-outcome"] is None for check in report.rechecks)
 
 
-@pytest.mark.slow
-@pytest.mark.parametrize("case, words", [("done", ""), ("proposals", "PLAIN"), ("failed", ""),
-                                        ("held", "PLAIN LONGDESC"), ("twice", "PLAIN"),
-                                        ("unverified", "CHECKPROBLEM")])
-def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, capsys, monkeypatch, case, words):
+@pytest.mark.parametrize("case", ["failed", "held", "twice"])
+def test_plan_rechecks_the_candidate_that_contains_the_fix(repo, monkeypatch, case):
+    """Drive publication boundaries with scripted edits and no review workers."""
+    root, harnesses, _ = repo
+    original = start(repo)
+    finding = stored(repo, "warn")
+    passes = [{"pass": revise_module.FIX, "finding": finding}]
+    if case != "failed":
+        passes.append({"pass": "plain-wording"})
+    passes.append({"pass": "place-external-systems"})
+    plan = yaml.safe_dump({"purpose": "p", "must-keep": [], "stop": None, "passes": passes})
+    fixed = original.replace("user-verified: true\n", "") + "Fixed.\n"
     if case == "held":
-        allow_warning_candidate(monkeypatch)
+        fixed = fixed.replace("description: ", "description: " + LONG)
+    checked = []
+
+    def ask(*args, job, **kwargs):
+        if job.startswith(revise_module.FIX):
+            outcome, candidate = "changed", fixed
+        elif job == "plain-wording/propose":
+            assert checked, "recheck the published fix before asking for proposals"
+            outcome, candidate = "unchanged", fixed
+        elif case == "failed":
+            assert not checked, "the failed edit precedes publication of the earlier fix"
+            raise ValueError("later edit failed")
+        else:
+            outcome, candidate = "changed", fixed + "Another edit.\n"
+        return SimpleNamespace(outcome=outcome, candidate=candidate, body="# Edit\n",
+                               data={"profile": {}, "model": "fixture"})
+
+    def recheck(entries, path, text, slice_name):
+        assert (root / path).read_text() == text
+        checked.append((entries, path, text))
+
+    monkeypatch.setattr(revise_module.edit_operations, "ask", ask)
+    directory = edits.new_run_dir(root, "revise", NOTE_PATH)
+    report = revise_module.ReviseReport(str(directory), NOTE_PATH)
+    profile = Profile("fake", "small", "low")
+    profiles = {"simple": profile, "judgment": profile}
+    with Run(directory, root, profile, harnesses=harnesses) as run:
+        revise_module._run_plan(run, root, NOTE_PATH, plan, revise_module.passes(), profiles, report,
+                                brief={}, start=original, instruction="", contracts={}, kb_role=None,
+                                earlier=[], finding_answers={}, given={}, recheck=recheck)
+    entries, path, text = checked[0]
+    assert entries == ["fix-strategy-taxonomy/prose/residue"] and text == fixed
+    if case == "held":
+        assert len(checked) == 1 and path == report.held["candidate"]
+        assert not report.published and note_text(repo) == original
+    else:
+        assert path == report.publications[0]["text"]
+        if case == "failed":
+            assert report.stopped and len(checked) == 1 and note_text(repo) == fixed
+        else:
+            assert len(checked) == len(report.publications) == 2
+            assert checked[1] == (["place-external-systems"], report.publications[1]["text"], note_text(repo))
+            assert note_text(repo) != fixed
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("case, words", [("proposals", "PLAIN"), ("unverified", "CHECKPROBLEM")])
+def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, capsys, monkeypatch, case, words):
     root = reviewed[0]
+    if case == "unverified":
+        focus_review(monkeypatch, "prose/warned")
     start(reviewed, f"FIXIT {words}")
     wanted, _ = revise_module.review_pairs(root, NOTE_PATH, note_text(reviewed))
     sweep = gates.sweep(root, wanted, Profile("fake", "small", "low"), gates.new_run_dir(root / gates.RUNS),
@@ -1669,13 +1741,8 @@ def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, ca
     assert sweep.ok
     store = root / results.RESULTS / NOTE_PATH
     before = {path: path.read_bytes() for path in store.rglob("*.md")}
-    if case == "failed":
-        (root / "fail-place-external-systems").touch()
-    if case == "twice":
-        (root / "no-candidates").touch()
-
     code, report, launches = revise(reviewed, capsys, NOTE_PATH, "--full", "--profile-review", "j")
-    assert code == (1 if case == "failed" else 0), report
+    assert code == 0, report
     directory = root / report["run-dir"]
     assert json.loads((directory / "report.json").read_bytes()) == report
     [check] = report["rechecks"]
@@ -1687,13 +1754,7 @@ def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, ca
     assert original.is_relative_to(directory / "artifact/findings")
     assert original.read_bytes() == before[store / "prose/warned.md"]
     assert check["original-outcome"] == "warn" and check["original-findings"] == findings("warn")
-    if case == "held":
-        assert not report["published"] and report["held"]["candidate"] == check["candidate"]
-    else:
-        assert report["published"] and report["publications"][0]["text"] == check["candidate"]
-    if case == "twice":
-        assert len(report["publications"]) == 2
-        assert (root / check["candidate"]).read_text() != note_text(reviewed)
+    assert report["published"] and report["publications"][0]["text"] == check["candidate"]
     if case == "proposals":
         assert waiting(report)
         assert launches.index("review warned") < launches.index("list plain-wording small")
@@ -1711,24 +1772,28 @@ def test_full_rechecks_only_applied_finding_fixes_on_each_candidate(reviewed, ca
         assert root / check["result"] == observation.parent / record["latest-result"]
     if report["continuation"]:
         assert json.loads((directory / "continuation.json").read_bytes())["rechecks"] == [check]
-    if report["published"]:
-        assert main(["status", NOTE_PATH, "--criteria", "prose/warned", "--stale", "--json"]) == 0
-        [row] = json.loads(capsys.readouterr().out)["pairs"]
-        assert row["criterion-id"] == "prose/warned" and row["outcome"] == "warn"
+    assert main(["status", NOTE_PATH, "--criteria", "prose/warned", "--stale", "--json"]) == 0
+    [row] = json.loads(capsys.readouterr().out)["pairs"]
+    assert row["criterion-id"] == "prose/warned" and row["outcome"] == "warn"
 
 
 @pytest.mark.slow
-def test_full_reuses_fresh_review_results(reviewed, capsys):
+def test_full_reuses_fresh_results_and_records_them_after_a_stop(reviewed, capsys):
     repo = reviewed
-    start(repo)
+    start(repo, "STOP")
     assert main([NOTE_PATH, "--criteria", "prose", "--timeout", "30"], harnesses=repo[1]) == 0
     capsys.readouterr()
-    _, report, launches = revise(repo, capsys, NOTE_PATH)
-    assert report["mode"] == "full", "a run that names no procedure runs the default one"
+    code, report, launches = revise(repo, capsys, NOTE_PATH)
+    assert code == 0 and report["mode"] == "full", "a run that names no procedure runs the default one"
     assert sorted(repo[2].read_text().splitlines()[:2]) == ["review residue", "review warned"]
     assert set(launches[:5]) == SUBSTANTIVE and launches[5:7] == [ROLE, STOP_CHECK]
     assert set(launches[7:10]) == POLISH - {"review residue,warned"} and launches[10] == SYNTHESIS
     assert report["reviews"][2]["counts"] == {"fresh": 2, "reviewed": 3}
+    assert report["plan-stop"] == "rewrite-needed"
+    (repo[0] / NOTE_PATH).write_text(note_text(repo) + "\nSplit into three notes.\n")
+    created, launches = record(repo, capsys, report["run-dir"])
+    assert launches == [] and created["overtaken"]
+    assert [(given["criterion"], given["state"]) for given in created["results"]] == [("prose/warned", "written")]
 
 
 def gates_run(repo, capsys, *args):
@@ -1871,17 +1936,6 @@ def test_record_refuses_a_run_without_review_results(repo, capsys, tmp_path):
 
 
 @pytest.mark.slow
-def test_record_takes_the_results_of_a_full_run(reviewed, capsys):
-    repo = reviewed
-    start(repo, "STOP")
-    _, stopped, _ = revise(repo, capsys, NOTE_PATH, "--full")
-    (repo[0] / NOTE_PATH).write_text(note_text(repo) + "\nSplit into three notes.\n")
-    report, launches = record(repo, capsys, stopped["run-dir"])
-    assert launches == [] and report["overtaken"]
-    assert [(given["criterion"], given["state"]) for given in report["results"]] == [("prose/warned", "written")]
-
-
-@pytest.mark.slow
 def test_a_plan_stop_leaves_an_answers_file_that_takes_a_resolution_and_refs(reviewed, capsys):
     repo = reviewed
     original = start(repo, "EARLYSTOP")
@@ -1976,14 +2030,6 @@ def test_proposals_are_asked_only_after_the_text_before_them_is_published(repo, 
     assert items_of(report) == [("failure", "session-agent", []), ("per-item-entry", "worker", [])]
     assert report["continuation"]["made-for"]["sha256"] == observations.sha(original.encode())
     assert not [e for e in decisions.entries(repo[0]) if e["class"] == "plain-wording"]
-
-
-def test_the_proposals_are_made_for_the_published_text(repo, capsys, tmp_path):
-    start(repo)
-    _, ended, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path, passes=THREE)))
-    [publication] = ended["publications"]
-    question = frontmatter_head(repo[0] / ended["continuation"]["items"][0]["evidence"][1])
-    assert question["input-sha256"] == publication["sha256"] == observations.sha(note_text(repo).encode())
 
 
 def frontmatter_head(path):

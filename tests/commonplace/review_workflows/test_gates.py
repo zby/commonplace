@@ -349,12 +349,14 @@ def test_malformed_review_in_a_bundle_reasks_the_bundle(repo, capsys):
 
 
 def test_a_review_without_criteria_covers_all_gates(repo, capsys) -> None:
-    # The same default as `status`: every bundle plus `type` and `collection`, one launch per stale pair.
-    _, harnesses, _ = repo
-    _, _, launches = review(repo, capsys, "kb/notes")
-    assert main(["status", "kb/notes", "--json"], harnesses=harnesses) == 0
+    # One note exercises the CLI default. The sweep test covers multiple notes.
+    note_path = "kb/notes/alpha.md"
+    expected = {BODY_GATE, DESCRIPTION_GATE, "kb/types/note.md", "kb/notes/COLLECTION.md"}
+    code, _, launches = review(repo, capsys, note_path)
+    assert code == 0 and sorted(launches) == sorted(f"{note_path}::{name}" for name in expected)
+    assert main(["status", note_path, "--json"], harnesses=repo[1]) == 0
     pairs = json.loads(capsys.readouterr().out)["pairs"]
-    assert len(launches) == len(pairs) > 1
+    assert len(pairs) == len(expected) and {pair["criterion"] for pair in pairs} == expected
 
 
 def compression(name: str) -> str:

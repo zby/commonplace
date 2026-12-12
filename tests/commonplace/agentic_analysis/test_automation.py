@@ -11,6 +11,8 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -66,8 +68,14 @@ def command_origin(tmp_path, prepared_template, monkeypatch):
         for name, module in (("commonplace-analysis", "commonplace.cli.analysis"),
                              ("commonplace-validate", "commonplace.cli.validate_notes")):
             script = commands / name
+            # Match the in-process fixture's clock for retry backoff only.
+            clock = (
+                "from functools import partial\n"
+                "from commonplace.lib.agentic_analysis import workflow\n"
+                "workflow.Analysis = partial(workflow.Analysis, sleep=lambda seconds: None)\n"
+            ) if name == "commonplace-analysis" else ""
             script.write_text(f"#!{sys.executable}\nimport sys\nsys.path.insert(0, {str(tree / 'src')!r})\n"
-                              f"from {module} import main\nraise SystemExit(main())\n")
+                              f"{clock}from {module} import main\nraise SystemExit(main())\n")
             script.chmod(0o755)
         # Exercise the same binding/discovery probe as the production installer.
         env = preparation.command_environment(tree)
@@ -101,14 +109,18 @@ def command_origin(tmp_path, prepared_template, monkeypatch):
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
     real_git = shutil.which("git")
     git_shim = fake / "git"
-    git_shim.write_text(f"#!{sys.executable}\n" + (
-        "import subprocess, sys\n"
-        f"result = subprocess.run([{real_git!r}, *sys.argv[1:]], capture_output=True, check=False)\n"
-        f"if sys.argv[-3:] == ['remote', 'get-url', 'origin'] and result.stdout.strip() == {str(upstream).encode()!r}:\n"
-        f"    sys.stdout.buffer.write({(IDENTITY + chr(10)).encode()!r})\n"
-        "else:\n    sys.stdout.buffer.write(result.stdout)\n"
-        "sys.stderr.buffer.write(result.stderr)\nsys.exit(result.returncode)\n"
-    ))
+    # Only the origin query needs to undo Git's insteadOf expansion.
+    assert real_git
+    git_shim.write_text(f"""#!/bin/sh
+git={shlex.quote(real_git)}
+case " $* " in
+    *" remote get-url origin ")
+        url=$("$git" "$@") || exit $?
+        if [ "$url" = {shlex.quote(str(upstream))} ]; then url={shlex.quote(IDENTITY)}; fi
+        printf '%s\\n' "$url" ;;
+    *) exec "$git" "$@" ;;
+esac
+""")
     git_shim.chmod(0o755)
     return origin, scenario, upstream
 
@@ -118,6 +130,24 @@ def invoke(capsys, *args):
     code = main(list(args))
     captured = capsys.readouterr()
     return code, json.loads(captured.out) if captured.out.strip() else None, captured.err
+
+
+def installation_members(bundle: tarfile.TarFile):
+    """Keep whole analyses referenced by shipped Markdown so the build checks their links.
+
+    Opening validates every current analysis. Unrelated corpus growth should
+    not increase the cost of checking the installed commands.
+    """
+    prefix = "kb/agentic-system-analyses/retained/"
+    shipped = tuple(f"kb/{name}/" for name in ("instructions", "theory", "reference", "tags", "types"))
+    linked = set()
+    for member in bundle.getmembers():
+        if member.isfile() and member.name.startswith(shipped) and member.name.endswith(".md"):
+            with bundle.extractfile(member) as stream:
+                linked.update(re.findall(r"agentic-system-analyses/retained/([^/)\s]+)", stream.read().decode()))
+    for member in bundle.getmembers():
+        if not member.name.startswith(prefix) or member.name.removeprefix(prefix).split("/")[0] in linked:
+            yield member
 
 
 @pytest.mark.slow
@@ -131,7 +161,7 @@ def test_complete_route_installs_frozen_environment_offline(command_origin, caps
     origin = tmp_path / "installed-origin"
     origin.mkdir()
     with tarfile.open(archive) as bundle:
-        bundle.extractall(origin, filter="fully_trusted")
+        bundle.extractall(origin, members=installation_members(bundle), filter="fully_trusted")
     shutil.rmtree(origin / "src")
     shutil.copytree(fixture_origin / "src", origin / "src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     for name in ("pyproject.toml", "uv.lock"):
