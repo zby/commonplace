@@ -540,6 +540,12 @@ Upgrade the published user-level tool:
 uv tool upgrade llm-commonplace
 ```
 
+If uv answers "Nothing to upgrade" while a newer release exists, the installation carries a constraint from its original install: an exact version such as `llm-commonplace==0.3.3`, or an `exclude-newer` date. `uv tool upgrade` keeps both. Install the latest release over it:
+
+```bash
+uv tool install llm-commonplace@latest
+```
+
 The library changes in place: a new file read at the same library root sees the updated content. Nothing needs to be copied. A running agent may still rely on earlier reads, and its harness may retain old skill metadata; an upgrade does not replace that session context automatically. If the upgrade added, removed, or renamed a skill or changed a skill's description, `commonplace-*` commands warn in each project until you rerun init there:
 
 ```bash
@@ -576,7 +582,7 @@ Releases after 0.3.3 replace the review and freshness commands, change the skill
 5. **Compare preserved collection contracts.** Init reports the project files that differ from the current scaffold, such as `kb/sources/COLLECTION.md` and `kb/tags/COLLECTION.md`, and leaves them alone. Compare them with a fresh scaffold if the project should follow the current contracts.
 6. **Restart every running agent session.** In the check below, a Claude Code session that was resumed after the upgrade listed only the skills whose stubs had changed or been added and no longer listed the unchanged ones. A fresh session listed all of them.
 
-These steps come from one check on Linux with Claude Code on 2026-12-11: a project initialized with the published 0.3.3, then upgraded to a wheel built from the development head. The project had no review results, so the check did not exercise existing review state. The check used `uv tool install --force` with the wheel, not `uv tool upgrade`.
+These steps come from one check on Linux with Claude Code on 2026-12-11: a project initialized with the published 0.3.3, then upgraded to a wheel built from the development head. The project had no review results, so the check did not exercise existing review state. That check used `uv tool install --force` with the wheel. On 2026-12-12 the tool and init steps were repeated with the published 0.4.0 and `uv tool upgrade llm-commonplace`, with the same results; the agent-session steps were not repeated.
 
 ### Maintainer acceptance triggers
 
