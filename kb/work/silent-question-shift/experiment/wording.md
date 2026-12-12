@@ -30,3 +30,5 @@ Two responses from the second round show the consequence.
 - **Opus, revised wording.** “Rating: 4 = independent; 3 = mostly independent; 0–2 = needs support.” Its four equally weighted checks place the same unaided learner in the “needs support” category.
 
 Use the revised question when presenting this example. It tells readers directly that the deliverable is a scoring method. The comparison tests the whole first sentence. Both versions still ask workers to use the notes and keep the terminology. Neither explicitly says whether to select relevant checks or formalize all four. That ambiguity remains a plausible explanation for the result.
+
+The [clarification comparison](./clarification.md) tests whether workers select different checks when the request gives them more guidance.
