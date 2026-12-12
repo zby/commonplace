@@ -137,6 +137,9 @@ When a response looks like it answers more than, or something other than, what w
 - [O001 excerpts and correction sequence](./o001-operationalization-exchange.md): the original question, the responses, four pinned Git revisions and the evidence gaps.
 - [Examples](./examples/README.md): ten prompts with labeled model responses (including an ambient-workspace recreation of O001), and reader-test cases for four of them.
 - [Spot-check protocol](./spot-check-protocol.md): draft, not run. It calibrates a checker on the examples, then samples request and response pairs from real work.
+- [Synthetic cases](./synthetic-cases.md) — the eight original tasks with separate workspace cues and tests for when the extra concern belongs.
+- [Twenty shared failures](./screen/README.md) — a staged Workjig screen with counterexamples, comparison runs and model responses.
+- [Project instructions and stronger models](./experiment/README.md) — a replay and a comparison of where the priority appears.
 
 ### Paper
 
