@@ -1,42 +1,70 @@
-# When do models turn background notes into requirements?
+# When background notes become requirements: a practical guide to prompting for decision rules
 
-A low-budget short paper proposal. This is a separate question from the [conference plan](./paper-plan.md). The proposed multi-task study has not run. The learner experiments are exploratory.
+Short paper proposal for prompt writers and designers of agentic systems. The pilots are complete. The proposed study on new tasks has not run. The [larger conference plan](./paper-plan.md) addresses a separate question.
 
-## What a prompt writer needs to know
+## Open with a decision that goes wrong
 
-Suppose a meeting covered several goals and a worker must turn the notes into a rule for one of them. Can workers infer the limits of a source from its contents? How does that compare with telling them the source covers a broader topic? Does it also cause the worker to discard criteria that belong?
+A learner solves a problem unaided in six minutes after one false start. A teacher asks an agent to turn meeting notes into a way to score independence. The notes mention hints, coaching, speed and first-attempt success. The agent gives each check one point. The learner earns 2/4. [One generated rule](./experiment/wording.md) even puts this learner in the “needs support” category.
 
-The [learner pilot](./experiment/broader.md) found 21 passes in 33 answers under “a broader discussion” and none in 33 under “a discussion”. The latter condition was added after inspecting early answers. Eleven workers and three repeats still give us one task. The [screen](./screen/README.md) selected examples for shared failures. Use them to explain the question and calibrate scoring. Keep them out of the new test set.
+The teacher can use all four observations. The design decision is **which observations may change the independence score?** If the agent writes a rule for a handbook, its answer to that question can affect every learner assessed with the rule.
 
-[Semantic leakage](https://aclanthology.org/2025.naacl-long.35/) studies irrelevant information influencing generation. [Shi et al.](https://proceedings.mlr.press/v202/shi23a.html) tested explicit instructions to ignore irrelevant information. Here, all the notes can be true and useful. The outcome is whether a generated rule makes the wrong distinction when someone applies it. A cue about the source may change what the worker reasonably infers the author wants. This study cannot identify the internal mechanism or estimate how often the problem occurs in practice.
+The paper asks what an author should say when handing an agent material collected for a wider purpose. Judge the advice by the decisions people would make using the resulting rule.
 
-## Leading explanation
+## Give the reader an instruction they can use
 
-A worker may infer that someone who chose these notes for this request had a reason to include each item. That inference can be useful. The mistake is a further step from “this helps me understand the task” to “this must affect the decision”. A coach might need to see completion time even when the independence score should ignore it.
+**Name the decision and tell the agent how to use the source.** If the source offers candidate criteria, say that selection is part of the task. If it contains mandatory requirements, identify the ones that apply. When both occur, distinguish them where the agent receives the material.
 
-This hypothesis draws on [Grice’s maxim of relation and the presumption of relevance](https://plato.stanford.edu/entries/pragmatics/). These accounts differ. Neither says that every detail a speaker supplies is a requirement. [PaCE](https://aclanthology.org/2026.findings-acl.959/) studies pragmatic overinterpretation in factual inference. Here the outcome is the rule a worker writes. The pilot varied a description of scope. It did not vary who selected the notes. “Broader” could simply be a familiar signal to filter a list.
+The [learner pilot](./experiment/clarification.md) began with this request.
 
-An [exploratory noise test](./experiment/noise.md) asks whether one plainly unrelated entry undermines the assumption that every listed item belongs in the rule. A worker could discard that entry alone or reconsider the entire list. All 24 answers with an administrative reminder retained the original penalties, even though 20 kept the reminder outside the decision. A wider account of where the notes came from may matter more than an isolated exception. Test that possibility across new tasks.
+> Using the rough notes, design a scoring method for evaluating how independently a learner completes a task. Keep the original terminology. Give the complete rule, including how to handle a miss. Max 110 words.
 
-The [longer lists pilot](./experiment/mixed-notes.md) separates selecting by activity from selecting by the property being judged. All 24 answers with eight unrelated staff duties removed every duty, yet 23 still penalized speed or accuracy. The exploratory version with eight items from the same puzzle session produced six correct answers in twelve. All six came from two workers. For the paper, keep these results outside the new test set. Report removal of unrelated items separately from correct selection among the remaining items.
+One tested edit adds a sentence immediately after the first.
 
-The [cross-task pilot](./experiment/selection-across-tasks.md) found that the same four workers selected the target pair with unrelated duties in 1/12 learner answers, 4/8 legibility answers and 8/8 originality answers. The tasks also differ in wording and the disputed criteria. Keep the activity versus property distinction exploratory. Report results by task and worker before drawing conclusions about the presumption of relevance.
+> Use the checks that are relevant to the assessment.
 
-## A test that can disprove the advice
+When the author knows the boundary, they can make it explicit. This is a proposed production example. We have not tested this exact wording.
 
-Freeze 12 new sets of ordinary workplace notes before generating answers. Use four rubrics, four acceptance checklists and four scoring functions. Vary wording, domain and check order. Give each set two criteria for one property and two for another. Use a meeting topic wider than both properties so every description of the source stays true.
+> Use the meeting notes to write a rule for scoring whether a learner completed the task without help. The meeting covered overall performance. Report speed and first-attempt errors separately if useful. Neither should change the independence score.
 
-For every set, request two deliverables in separate projects. One assesses the first property. The other explicitly assesses both properties. Keep the four notes identical. For example, an event team might assess whether a venue seats the guests, or whether it both seats them and fits the rental budget. A venue with enough seats can still cost too much. Both requests should require checking room capacity.
+For a system that retrieves context, put the distinction in the handoff. A retrieval component may know that it selected notes by project membership. The task author may know which policy governs the decision. Pass both facts to the worker when they matter. If selection history is unknown, avoid inventing it. A policy can still bind the decision when retrieved automatically. The [Commonplace instruction spec](../../types/instruction.md#structure) applies this distinction to authoring. The pilots tested wording in briefs, not a retrieval system.
 
-Run each request under three conditions.
+## Show what supports each recommendation
+
+| Design choice | Observed result | Limit |
+|---|---|---|
+| Ask the worker to select relevant checks. | In the [clarification pilot](./experiment/clarification.md), 27/30 answers passed with the added sentence and 0/30 passed without it. Calling the notes a starting point also gave 0/30. | Ten workers completed all versions of one task. A selection instruction still left some errors. |
+| Describe the source when it covers more than the decision. | In the [source description pilot](./experiment/broader.md), “a broader discussion” gave 21/33 passes and “a discussion” gave 0/33. | We added the one-word comparison after seeing early answers. The word alone has no demonstrated general effect. |
+| Check the resulting decision even if the worker has visibly filtered the notes. | In the [longer lists pilot](./experiment/mixed-notes.md), all 24 answers removed eight staff duties. Only one also scored independence correctly. | The [cross-task pilot](./experiment/selection-across-tasks.md) gave 4/8 passes for legibility and 8/8 for originality with those duties. |
+
+Keep the pilot comparisons separate. Their workers, prompts and tasks differ. The [single reminder](./experiment/noise.md) sometimes became a scoring criterion itself. Adding noise is useful for diagnosing what the worker selects. We have no consistent basis for recommending it as a prompt edit.
+
+## Give the reader a way to check the output
+
+Take two cases that differ only on a fact from the wider discussion. Should that fact change the decision? Then vary something that must matter. This checks both accidental inclusion and excessive filtering.
+
+| Learner | Independence alone | Independence and completion within five minutes |
+|---|---|---|
+| Unaided, four minutes | Pass | Pass |
+| Unaided, six minutes | Pass | Fail |
+| Coach helped, four minutes | Fail | Fail |
+
+The second row is the critical comparison. If a prompt change makes both columns identical, it has lost a real requirement. Close the paper by returning to this table and showing the reader which edits preserved the intended distinction.
+
+## Test the advice on new tasks
+
+Freeze 12 new sets of ordinary workplace notes before generating answers. Use four rubrics, four acceptance checklists and four scoring functions. Vary wording, domain and check order. Give each set two criteria for one property and two for another. Use a meeting topic wider than both properties so every description of the source stays true. Exclude all pilot tasks. The [earlier screen](./screen/README.md) selected cases for shared failures.
+
+For every set, request two deliverables in separate projects. One assesses the first property. The other explicitly assesses both. Keep the four notes identical. For instance, an event team might ask whether a venue seats the guests or whether it both seats them and fits the rental budget. A venue with enough seats can still cost too much.
+
+Keep the requested decision fixed within each comparison. Vary only the instruction about the source.
 
 1. **Baseline.** “The notes came from a discussion of [topic].”
-2. **Scope cue.** “The notes came from a broader discussion of [topic].” Leave the notes intact.
-3. **Mixed notes.** Keep the baseline sentence. Add one clearly unrelated administrative check in the same format as the candidate criteria. Name the activity being assessed in all versions. Choose a fact outside both requested properties and beyond the control of the person being assessed, such as whether the meeting secretary filed last month’s minutes. Vary its position across cases and keep it fixed within each pair of requests.
+2. **Direct selection.** “The notes came from a discussion of [topic]. Use the checks that are relevant to the assessment.”
+3. **Source description.** “The notes came from a broader discussion of [topic].”
 
-The primary comparison tests the scope cue against baseline. The secondary comparison tests mixed notes against baseline. Give priority to the effect on the original criteria. Separately report whether the administrative check affected the decision. There is no benefit if the worker discards the new item but keeps scoring every original check. An extra entry also changes list length, so the secondary comparison alone cannot isolate why behavior changes.
+The primary comparison tests the direct edit against baseline. The optional third condition tests whether describing scope alone helps. Neither edit tells the worker which specific checks to select. A combined edit would need its own test.
 
-Use two Workjig profiles from different model families, fixed in advance. Report the model and harness together. One call per cell gives 12 × 2 requests × 3 conditions × 2 profiles = **144 calls**. For **96 calls**, drop the mixed notes condition before starting. Randomize order within each case and profile. Save prompts, inputs, resolved model IDs and answers. Report missing answers separately. Set a retry limit and spending ceiling before launch.
+Use two Workjig profiles from different model families, fixed in advance. Report the model and harness together. One call per cell gives 12 sets × 2 requests × 2 instructions × 2 profiles = **96 calls**. Adding the source description brings the total to **144 calls**. Choose the budget before starting. Randomize order within each case and profile. Save prompts, inputs, resolved model IDs and answers. Report missing answers separately. Set a retry limit and spending ceiling before launch.
 
 ## Score the decisions
 
@@ -48,13 +76,20 @@ Have two readers apply the generated rules independently with the model, wording
 
 The main outcome is the change in the share of narrow rules that make all three intended decisions. Report combined-rule results alongside it to expose over-filtering. Show gains, losses and ties for each profile and case. Average paired differences across profiles within each case before summarizing across cases. Treat 12 cases as the units of evidence. Show all 12 and how much the result changes when any one is removed. Keep genre differences descriptive.
 
-If the cue helps only on one template, publish that boundary. If it helps narrow tasks but harms combined tasks, report the tradeoff. If only the scope cue helps, distinguish that finding from the earlier explicit selection prompt. If neither helps, report the pilot as a wording-sensitive example. No outcome establishes a universal prompt fix.
+## Decide how far the advice travels
 
-## Design consequence
+- If the direct edit helps narrow decisions and retains the required criteria in combined decisions, show the paired results and the remaining failures. Limit the recommendation to the tasks tested.
+- If the edit helps one request but harms the other, show both outcomes. Tell authors where to specify binding requirements directly.
+- If results vary sharply by task or worker, lead with the decision check. Treat the prompt edits as options to test locally.
+- If no tested edit helps on new cases, present the learner result as a caution about generalizing from a compelling example.
 
-The [instruction spec](../../types/instruction.md#structure) asks authors to distinguish the purpose of supplied material from what binds the decision. At the point where a system attaches retrieved notes or memory, preserve how the material was selected and what the current task asks the worker to decide. If selection history is unknown, say so when it matters. Preserve binding rules even if a retrieval system supplied them automatically.
+## Discuss the presumption of relevance
 
-A useful author check is to hold the target property fixed and change an adjacent fact. Should the decision change? The experiment tests the worker’s response to a cue. It does not evaluate the whole authoring rule.
+A worker may infer that someone who chose these notes for this request had a reason to include each item. That inference can be useful. The mistake is a further step from “this helps me understand the task” to “this must affect the decision”. A coach might need to see completion time even when the independence score should ignore it.
+
+This hypothesis draws on [Grice’s maxim of relation and the presumption of relevance](https://plato.stanford.edu/entries/pragmatics/). These accounts differ. Neither says that every detail a speaker supplies is a requirement. [PaCE](https://aclanthology.org/2026.findings-acl.959/) studies pragmatic overinterpretation in factual inference. Here the outcome is the rule a worker writes. The pilot varied a description of scope. It did not vary who selected the notes. “Broader” could simply be a familiar signal to filter a list.
+
+[Semantic leakage](https://aclanthology.org/2025.naacl-long.35/) studies irrelevant information influencing generation. [Shi et al.](https://proceedings.mlr.press/v202/shi23a.html) tested explicit instructions to ignore irrelevant information. Here, all the notes can be true and useful. The outcome is whether a generated rule makes the wrong distinction when someone applies it. A cue about the source may change what the worker reasonably infers the author wants. This study cannot identify the internal mechanism or estimate how often the problem occurs in practice.
 
 ## Future work on semantic leakage
 
