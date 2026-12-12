@@ -20,17 +20,17 @@ from commonplace.lib.project_status import ProjectStatus, load_project_status
 def format_status(status: ProjectStatus) -> str:
     git = status.git
     git_summary = (
-        f"{git.head} ({git.changed_paths} changed paths)"
+        f"{git.head or 'no commits yet'} ({git.changed_paths} changed paths)"
         if git.available
         else f"unavailable ({git.error})"
     )
+    versions = f"command {status.command_version or 'unknown'}"
+    if status.project_version is not None:
+        versions = f"project {status.project_version}; {versions}"
     lines = [
         f"COMMONPLACE STATUS {status.status.upper()}",
         f"Root: {status.repo_root}",
-        (
-            f"Versions: project {status.project_version or 'unknown'}; "
-            f"command {status.command_version or 'unknown'}"
-        ),
+        f"Versions: {versions}",
         f"Git: {git_summary}",
         (
             f"Notes validation ({status.notes_validation.scope}): "

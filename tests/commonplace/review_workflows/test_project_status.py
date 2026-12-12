@@ -109,7 +109,7 @@ def test_status_review_summary_names_review_commands(tmp_path: Path, capsys, mon
 
 
 def test_status_reports_project_command_version_skew(tmp_path: Path, monkeypatch, capsys) -> None:
-    write(tmp_path / "pyproject.toml", '[project]\nname = "example"\nversion = "1.2.3"\n')
+    write(tmp_path / "pyproject.toml", '[project]\nname = "llm-commonplace"\nversion = "1.2.3"\n')
     project(tmp_path)
     monkeypatch.setattr(project_status, "_command_version", lambda: "9.9.9")
     _, payload = status(tmp_path, capsys)
@@ -119,3 +119,23 @@ def test_status_reports_project_command_version_skew(tmp_path: Path, monkeypatch
         "reason": "project version 1.2.3 differs from active command version 9.9.9",
         "severity": "failure",
     }
+
+
+def test_status_ignores_a_consuming_projects_own_version(tmp_path: Path, monkeypatch, capsys) -> None:
+    write(tmp_path / "pyproject.toml", '[project]\nname = "example"\nversion = "1.2.3"\n')
+    project(tmp_path)
+    monkeypatch.setattr(project_status, "_command_version", lambda: "9.9.9")
+    _, payload = status(tmp_path, capsys)
+    assert payload["project_version"] is None
+    assert not any(action["action_id"] == "status.version.inspect-skew" for action in payload["actions"])
+    assert main(["--collection", "notes"], cwd=tmp_path) in (0, 1)
+    assert "Versions: command 9.9.9" in capsys.readouterr().out
+
+
+def test_status_reports_a_worktree_without_commits(tmp_path: Path, capsys) -> None:
+    project(tmp_path)
+    project_status._run_git(tmp_path, "init", "-q")
+    _, payload = status(tmp_path, capsys)
+    assert payload["git"] == {"available": True, "changed_paths": 1, "error": None, "head": None}
+    main(["--collection", "notes"], cwd=tmp_path)
+    assert "Git: no commits yet (1 changed paths)" in capsys.readouterr().out

@@ -17,6 +17,8 @@ from commonplace.lib.project_paths import (
 from commonplace.lib.review_workflows import results
 from commonplace.lib.validation import run_validation
 
+COMMONPLACE_PACKAGE = "llm-commonplace"
+
 
 @dataclass(frozen=True)
 class StatusAction:
@@ -99,14 +101,22 @@ def load_git_status(repo_root: Path) -> GitStatus:
         status_result = _run_git(repo_root, "status", "--porcelain=v1")
     except (OSError, subprocess.SubprocessError) as exc:
         return GitStatus(False, None, None, str(exc))
-    if head_result.returncode or status_result.returncode:
-        error = (head_result.stderr or status_result.stderr).strip()
+    if status_result.returncode:
+        error = status_result.stderr.strip()
         return GitStatus(False, None, None, error or "not a Git worktree")
     changed_paths = sum(bool(line) for line in status_result.stdout.splitlines())
+    if head_result.returncode:
+        # A worktree that answers `git status` but has no HEAD has no commits yet.
+        return GitStatus(True, None, changed_paths)
     return GitStatus(True, head_result.stdout.strip(), changed_paths)
 
 
 def _project_version(repo_root: Path) -> str | None:
+    """Return the version of a Commonplace source checkout at `repo_root`.
+
+    A consuming project's own `pyproject.toml` names a different package, so
+    its version is not comparable with the command version.
+    """
     pyproject = repo_root / "pyproject.toml"
     if not pyproject.is_file():
         return None
@@ -114,13 +124,16 @@ def _project_version(repo_root: Path) -> str | None:
         payload = tomllib.loads(pyproject.read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError):
         return None
-    value = payload.get("project", {}).get("version")
+    project = payload.get("project", {})
+    if project.get("name") != COMMONPLACE_PACKAGE:
+        return None
+    value = project.get("version")
     return value if isinstance(value, str) else None
 
 
 def _command_version() -> str | None:
     try:
-        return version("llm-commonplace")
+        return version(COMMONPLACE_PACKAGE)
     except PackageNotFoundError:
         return None
 
