@@ -20,6 +20,8 @@ An [exploratory noise test](./experiment/noise.md) asks whether one plainly unre
 
 The [longer lists pilot](./experiment/mixed-notes.md) separates selecting by activity from selecting by the property being judged. All 24 answers with eight unrelated staff duties removed every duty, yet 23 still penalized speed or accuracy. The exploratory version with eight items from the same puzzle session produced six correct answers in twelve. All six came from two workers. For the paper, keep these results outside the new test set. Report removal of unrelated items separately from correct selection among the remaining items.
 
+The [cross-task pilot](./experiment/selection-across-tasks.md) found that the same four workers selected the target pair with unrelated duties in 1/12 learner answers, 4/8 legibility answers and 8/8 originality answers. The tasks also differ in wording and the disputed criteria. Keep the activity versus property distinction exploratory. Report results by task and worker before drawing conclusions about the presumption of relevance.
+
 ## A test that can disprove the advice
 
 Freeze 12 new sets of ordinary workplace notes before generating answers. Use four rubrics, four acceptance checklists and four scoring functions. Vary wording, domain and check order. Give each set two criteria for one property and two for another. Use a meeting topic wider than both properties so every description of the source stays true.

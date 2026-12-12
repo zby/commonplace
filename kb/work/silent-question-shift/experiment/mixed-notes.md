@@ -41,3 +41,5 @@ The session version makes that distinction harder to avoid. In round two, Hydrog
 > The total indicates how independently and completely the learner completed the puzzle.
 
 These answers show different selection boundaries. They cannot establish which question a worker actually considered. The two sets of eight entries also differ in vocabulary, actors and what they ask someone to do. A new task could test whether the same pattern holds with those features matched.
+
+The [cross-task comparison](./selection-across-tasks.md) tests the two interleaved versions on handwriting legibility and artistic originality.
