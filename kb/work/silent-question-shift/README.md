@@ -143,6 +143,7 @@ When a response looks like it answers more than, or something other than, what w
 
 ### Paper
 
+- [Small study of source scope](./scope-cue-study.md) — a proposed 96 or 144 calls to test how source descriptions and unrelated entries affect generated rules.
 - [Conference paper plan](./paper-plan.md): staged plan, design invariants and decision gates for turning this investigation into an empirical conference study; not yet authorized to run.
 - [Ecological evidence plan](./ecological-evidence-plan.md): replaces blind wild-trace mining with real-repository priority-ablation tasks and a capped local check of workshop-opening sessions, and reorders the early gates.
 
