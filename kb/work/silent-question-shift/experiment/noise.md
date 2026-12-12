@@ -45,3 +45,5 @@ It kept a four-point score with an additional condition.
 > If Q5 is not completed, the score is 0 and log "Q5".
 
 The request left the learner's task unspecified. That makes room booking a possible reading of the task. We record this separately from giving the booking a point. Either way, Haiku still penalized slow or error-prone unaided work. For a cleaner replication, name the learner's task and use an administrative fact that the learner cannot control.
+
+The [longer lists follow-up](./mixed-notes.md) tests what happens when eight of twelve entries are outside the requested assessment.

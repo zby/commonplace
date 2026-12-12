@@ -18,6 +18,8 @@ This hypothesis draws on [Grice’s maxim of relation and the presumption of rel
 
 An [exploratory noise test](./experiment/noise.md) asks whether one plainly unrelated entry undermines the assumption that every listed item belongs in the rule. A worker could discard that entry alone or reconsider the entire list. All 24 answers with an administrative reminder retained the original penalties, even though 20 kept the reminder outside the decision. A wider account of where the notes came from may matter more than an isolated exception. Test that possibility across new tasks.
 
+The [longer lists pilot](./experiment/mixed-notes.md) separates selecting by activity from selecting by the property being judged. All 24 answers with eight unrelated staff duties removed every duty, yet 23 still penalized speed or accuracy. The exploratory version with eight items from the same puzzle session produced six correct answers in twelve. All six came from two workers. For the paper, keep these results outside the new test set. Report removal of unrelated items separately from correct selection among the remaining items.
+
 ## A test that can disprove the advice
 
 Freeze 12 new sets of ordinary workplace notes before generating answers. Use four rubrics, four acceptance checklists and four scoring functions. Vary wording, domain and check order. Give each set two criteria for one property and two for another. Use a meeting topic wider than both properties so every description of the source stays true.
