@@ -143,7 +143,7 @@ When a response looks like it answers more than, or something other than, what w
 
 ### Paper
 
-- [Prompting for decision rules](./scope-cue-study.md) — practical advice, a worked decision check and a proposed 96 or 144 calls to test the advice.
+- [Prompting for decision rules](./scope-cue-study.md) — how to test whether a handoff preserves the designer’s intended decisions, with proposed budgets of 96, 144 or 216 calls.
 - [Conference paper plan](./paper-plan.md): staged plan, design invariants and decision gates for turning this investigation into an empirical conference study; not yet authorized to run.
 - [Ecological evidence plan](./ecological-evidence-plan.md): replaces blind wild-trace mining with real-repository priority-ablation tasks and a capped local check of workshop-opening sessions, and reorders the early gates.
 

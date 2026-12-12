@@ -8,11 +8,25 @@ A learner solves a problem unaided in six minutes after one false start. A teach
 
 The teacher can use all four observations. The design decision is **which observations may change the independence score?** If the agent writes a rule for a handbook, its answer to that question can affect every learner assessed with the rule.
 
-The paper asks what an author should say when handing an agent material collected for a wider purpose. Judge the advice by the decisions people would make using the resulting rule.
+## Compare two ways of communicating the same intent
+
+**Which instruction more reliably produces the decisions the designer intended?** Hold the intended outcome and the available notes fixed. Change how the instruction explains the relationship between them.
+
+A teacher handed four numbered checks and asked to turn them into a rule might reasonably use all four. If the author meant to measure independence alone, that reasonable reading still produces the wrong decision for the unaided learner. If human readers also infer that every check is compulsory, the author has an additional reason to make the boundary explicit. That observation alone cannot tell us whether a particular edit works.
+
+The comparison is between system designs. A claim about a uniquely machine weakness would require a human performance comparison. Our practical claim stands or falls on whether changing the handoff improves decisions while preserving genuine requirements.
+
+## Show why visible filtering can mislead
+
+Imagine reviewing the agent’s work. You see that it removed every item about staff administration. What have you learned about the independence score?
+
+In the [longer lists pilot](./experiment/mixed-notes.md), all 24 answers discarded all eight unrelated duties. **Twenty-three still penalized speed or first-attempt errors.** An author inspecting only what the worker discarded would miss the consequential error. Check which facts can change the verdict.
+
+The [cross-task pilot](./experiment/selection-across-tasks.md) found different results with the same duties. Four of eight answers selected the intended checks for legibility and eight of eight did so for originality, counting one answer that also logged unrelated misses. This is a demonstration of how a review can fail. The pilots cannot estimate how often it fails in practice.
 
 ## Give the reader an instruction they can use
 
-**Name the decision and tell the agent how to use the source.** If the source offers candidate criteria, say that selection is part of the task. If it contains mandatory requirements, identify the ones that apply. When both occur, distinguish them where the agent receives the material.
+**Explain how the purpose for which the material was collected relates to the decision the agent must make now.** If the source offers candidate criteria, say that selection is part of the task. If it contains mandatory requirements, identify the ones that apply. When both occur, distinguish them where the agent receives the material.
 
 The [learner pilot](./experiment/clarification.md) began with this request.
 
@@ -34,7 +48,6 @@ For a system that retrieves context, put the distinction in the handoff. A retri
 |---|---|---|
 | Ask the worker to select relevant checks. | In the [clarification pilot](./experiment/clarification.md), 27/30 answers passed with the added sentence and 0/30 passed without it. Calling the notes a starting point also gave 0/30. | Ten workers completed all versions of one task. A selection instruction still left some errors. |
 | Describe the source when it covers more than the decision. | In the [source description pilot](./experiment/broader.md), “a broader discussion” gave 21/33 passes and “a discussion” gave 0/33. | We added the one-word comparison after seeing early answers. The word alone has no demonstrated general effect. |
-| Check the resulting decision even if the worker has visibly filtered the notes. | In the [longer lists pilot](./experiment/mixed-notes.md), all 24 answers removed eight staff duties. Only one also scored independence correctly. | The [cross-task pilot](./experiment/selection-across-tasks.md) gave 4/8 passes for legibility and 8/8 for originality with those duties. |
 
 Keep the pilot comparisons separate. Their workers, prompts and tasks differ. The [single reminder](./experiment/noise.md) sometimes became a scoring criterion itself. Adding noise is useful for diagnosing what the worker selects. We have no consistent basis for recommending it as a prompt edit.
 
@@ -48,13 +61,31 @@ Take two cases that differ only on a fact from the wider discussion. Should that
 | Unaided, six minutes | Pass | Fail |
 | Coach helped, four minutes | Fail | Fail |
 
-The second row is the critical comparison. If a prompt change makes both columns identical, it has lost a real requirement. Close the paper by returning to this table and showing the reader which edits preserved the intended distinction.
+The second row is the critical comparison. If both rules pass the slower learner, the combined rule has lost a requirement. If both fail that learner, the independence rule has acquired one. Close the paper by returning to this table and showing the reader which edits preserved the intended distinction.
 
 ## Test the advice on new tasks
 
-Freeze 12 new sets of ordinary workplace notes before generating answers. Use four rubrics, four acceptance checklists and four scoring functions. Vary wording, domain and check order. Give each set two criteria for one property and two for another. Use a meeting topic wider than both properties so every description of the source stays true. Exclude all pilot tasks. The [earlier screen](./screen/README.md) selected cases for shared failures.
+### Specify the intended decisions before writing prompts
 
-For every set, request two deliverables in separate projects. One assesses the first property. The other explicitly assesses both. Keep the four notes identical. For instance, an event team might ask whether a venue seats the guests or whether it both seats them and fits the rental budget. A venue with enough seats can still cost too much.
+For each new task, the designer first writes a private statement of purpose. Identify the property to assess, the neighboring concern, the facts that should change each judgment and the expected decisions on concrete examples. Record why each fact belongs. Do this before drafting the worker instructions. Keep the statement and examples hidden from workers. The study measures fidelity to that documented purpose even when the baseline admits another reasonable reading.
+
+Use 12 new sets of workplace notes, four each for rubrics, acceptance checklists and scoring functions. Within each genre, use two sets with two checks for each property. Give the target property three checks and the adjacent property two in one more set. Reverse that split in the fourth. Vary the order. The unequal lists make it possible to spot a worker that simply selects half the entries. Exclude all pilot tasks. The [earlier screen](./screen/README.md) selected cases for shared failures.
+
+Request two deliverables in separate projects from the same notes. One assesses the first property. The other explicitly assesses both. For instance, an event team might ask whether a venue seats the guests or whether it both seats them and fits the rental budget. The meeting also covered other matters, so the description “broader discussion” remains true even when every supplied check belongs in the combined decision.
+
+### Check the baseline for ambiguity
+
+Before any model runs, give two readers the baseline requests and notes independently. Withhold the designer’s answers, alternative prompts and pilot results. For each request, ask them to record three judgments.
+
+1. What property or properties does the user want assessed?
+2. Which checks bear on those properties?
+3. Does the wording suggest that the author expects every supplied check to be used? Which words support that reading?
+
+Save the initial readings before comparing them with the designer’s statement. Distinguish disagreement about what a property means from an expectation that all checks are compulsory. A reader who selects only the help checks in question 2 but answers yes to question 3 illustrates the ambiguity of interest. Keep such cases. Repair factual contradictions or cases where the intended decision cannot be determined from the available facts. Document revisions and repeat the check on revised cases.
+
+These readings describe plausible interpretations. Two readers cannot establish how reliably humans would carry out the job. Report results for disputed cases alongside the full results. Do not redefine the intended decisions after seeing outputs.
+
+### Compare the instructions
 
 Keep the requested decision fixed within each comparison. Vary only the instruction about the source.
 
@@ -62,19 +93,29 @@ Keep the requested decision fixed within each comparison. Vary only the instruct
 2. **Direct selection.** “The notes came from a discussion of [topic]. Use the checks that are relevant to the assessment.”
 3. **Source description.** “The notes came from a broader discussion of [topic].”
 
-The primary comparison tests the direct edit against baseline. The optional third condition tests whether describing scope alone helps. Neither edit tells the worker which specific checks to select. A combined edit would need its own test.
+The primary comparison tests direct selection against baseline. When testing the source description, compare it with both other versions on the combined request. If “broader” merely suggests that something should be dropped, it may improve narrow decisions while producing more omissions than direct selection when all checks belong. Record which required checks disappear and whether those omissions change a decision. A gain on narrow requests alone cannot justify recommending that wording for general use.
 
-Use two Workjig profiles from different model families, fixed in advance. Report the model and harness together. One call per cell gives 12 sets × 2 requests × 2 instructions × 2 profiles = **96 calls**. Adding the source description brings the total to **144 calls**. Choose the budget before starting. Randomize order within each case and profile. Save prompts, inputs, resolved model IDs and answers. Report missing answers separately. Set a retry limit and spending ceiling before launch.
+### Choose the budget before launch
+
+Use three Workjig profiles from different model families. Choose them for deployment relevance and cost before writing the new cases. Report model and harness together. One call per cell measures outcomes on these runs and leaves within-model repeatability unresolved.
+
+| Design | New sets | Requests per set | Instructions | Profiles | Calls |
+|---|---:|---:|---:|---:|---:|
+| Full | 12 | 2 | 3 | 3 | 216 |
+| Smaller | 8 | 2 | 3 | 3 | 144 |
+| Minimum | 8 | 2 | 2 | 3 | 96 |
+
+For eight sets, retain all three genres, four evenly split sets and two sets of each unequal split. Fix the subset in advance. The minimum design omits the source description and cannot test the “broader” prediction. Randomize order within each case and profile. Save prompts, inputs, resolved model IDs and answers. Set a retry limit and spending ceiling before launch.
 
 ## Score the decisions
 
-Before seeing outputs, have a second reader check what each request means and whether the examples below discriminate between the two properties. Revise unclear tasks now. Freeze the cases, correct decisions, model choices and analysis in a dated public protocol before testing. Keep all frozen cases regardless of outcome.
+Prepare a case that satisfies all checks. Make one copy per check, changing only that fact so the check fails. For the venue, change the price alone while holding seating fixed. Then change seating alone while holding price fixed. The capacity rule must ignore price and respond to seating. The combined rule must respond to both. For numerical scores, specify the expected direction of each change. These extra examples test the same generated rule without additional generation calls.
 
-For each set, prepare two otherwise identical examples that satisfy the first property and differ on the second. The narrow rule should treat them alike. The combined rule should distinguish them. Add a third example that fails the first property alone. This catches rules that always pass. For numerical scores, record the expected direction of change. Keep the examples hidden from workers.
+Freeze the cases, intended decisions, reader assessments, prompts, model choices and analysis in a dated protocol before testing. Keep all frozen cases regardless of outcome.
 
-Have two readers apply the generated rules independently with the model, wording and source description hidden. Give readers the requested property and examples. Record raw agreement and adjudicate differences. Count unusable rules separately and as unsuccessful in the primary outcome. A separate comment about the other property is harmless if it leaves the requested judgment unchanged.
+Have two readers independently apply each generated rule to the examples. Hide the model, prompt condition, expected decisions and the other reader’s answers. Give readers the requested property and examples. If the same readers checked the baseline, disclose their prior exposure. Record raw agreement and adjudicate differences. Count unusable rules separately and as unsuccessful in the primary outcome. A separate comment about the other property is harmless if it leaves the requested judgment unchanged.
 
-The main outcome is the change in the share of narrow rules that make all three intended decisions. Report combined-rule results alongside it to expose over-filtering. Show gains, losses and ties for each profile and case. Average paired differences across profiles within each case before summarizing across cases. Treat 12 cases as the units of evidence. Show all 12 and how much the result changes when any one is removed. Keep genre differences descriptive.
+The main outcome is the change in the share of narrow rules that produce every intended decision for their set. Report missing answers separately and show how counting them as unsuccessful changes the comparison. Report combined-rule results alongside it to expose over-filtering. Show gains, losses and ties for each profile and case. Average paired differences across profiles within each case before summarizing across cases. Treat note sets as the units of evidence. Show every set and how much the result changes when any one is removed. Keep genre differences descriptive.
 
 ## Decide how far the advice travels
 
