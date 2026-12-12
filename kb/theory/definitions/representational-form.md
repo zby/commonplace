@@ -8,7 +8,7 @@ tags: [learning-theory, artifact-analysis]
 
 The **representational form** of an [operative part](./operative-part.md) describes how a particular consumer uses it: which distinctions the part expresses directly and how they take effect on that consumption path. Notation names what is written.
 
-**The classification is deliberately informal.** Its purpose is to suggest what to inspect first. It sets no cutoff for how much inference makes a rule count as directly expressed. In a borderline case, describe the inference rather than force a label. If the question is whether a reviewer can complete that inference within budget, assess [decomposition-based answerability](./decomposition-based-answerability.md).
+**The classification is deliberately informal.** It helps compare designs [before individual questions are known](../rules-can-support-questions-we-have-not-yet-thought-to-ask.md). For a family of concerns such as refund eligibility, it suggests which rules an inspector can start from and which they may have to recover. The comparison needs the relevant distinctions, not a particular guarantee or inspection budget. It sets no cutoff for how much inference makes a rule count as directly expressed. In a borderline case, describe the inference rather than force a label. If the question is whether a reviewer can complete that inference within budget, assess [decomposition-based answerability](./decomposition-based-answerability.md).
 
 ## Refund service example
 

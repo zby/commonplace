@@ -11,13 +11,13 @@ tags: [learning-theory, constraining]
 
 ## How constraining can make the trade
 
-[Codification](./definitions/codification.md) — the far end of the constraining spectrum — makes this trade especially visible when a deterministic implementation fully captures the operation. Replacing an LLM validation check with a Python script doesn't change *what* gets checked — within the script's specified contract, it can change how reliably the check runs, how fast it runs, and its marginal cost once written. What you give up is generality: the script handles exactly what it handles, nothing more.
+Suppose a KB accepts dates in several local formats. Requiring `YYYY-MM-DD` lets a reviewer compare dates without first identifying the author's convention. It also rules out importing otherwise valid dates in other formats without conversion. The trade comes from changing what the KB accepts, even if the requirement stays in prose.
 
-Improvements in reliability, speed, or cost are not exclusive to codification. Constraining short of codification (storing outputs, writing conventions) can also improve one or more of them. Across the constraining spectrum, successful constraints spend semantic latitude for narrower behavior; the size and direction of each effect depend on task fit and implementation, not on a universal ranking by medium.
+[Codification](./definitions/codification.md) can accompany that change or occur separately. Replacing a model's date check with a script that applies exactly the same rule can change reliability, speed and cost without excluding any previously valid record.
 
 ## The trade-off in action
 
-As an illustration rather than a benchmark, compare assigning multiplication to a general-purpose LLM with using a dedicated calculator. Within a specified numeric representation and supported input range, the calculator can execute the operation deterministically and locally; relative to a particular LLM setup, those properties can improve reliability, latency, or marginal execution cost. The trade is a narrower task repertoire: the calculator does not also translate, summarise, or write prose. Whether the calculator is less general within multiplication itself depends on the two tools' supported input contracts.
+A narrower executor repertoire is different from a narrower requirement. For example, compare assigning multiplication to a general-purpose LLM with using a dedicated calculator. Within a specified numeric representation and supported input range, the calculator can execute the operation deterministically and locally; relative to a particular LLM setup, those properties can improve reliability, latency, or marginal execution cost. The trade is a narrower task repertoire: the calculator does not also translate, summarise, or write prose. Whether the calculator is less general within multiplication itself depends on the two tools' supported input contracts.
 
 ## How extraction can make the trade
 

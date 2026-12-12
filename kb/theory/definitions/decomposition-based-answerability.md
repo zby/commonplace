@@ -22,7 +22,7 @@ Suppose a model answers *yes* to a prompt, and its decoder enforces a grammar pe
 
 ## Scope
 
-[Representational form](./representational-form.md) describes the part on its consumption path and suggests where to look for evidence, but neither form nor consumer alone determines the verdict. Predicting what an edit will do is a question about behavior, so it belongs to decomposition-based answerability, not to the form.
+[Representational form](./representational-form.md) describes the part on its consumption path and suggests where to look for evidence, but neither form nor consumer alone determines the verdict. [Comparing designs for a family of questions](../rules-can-support-questions-we-have-not-yet-thought-to-ask.md) can identify promising rules before the questions are known. It gives no verdict on an individual case. Predicting what an edit will do is a question about behavior, so it belongs to decomposition-based answerability, not to the form.
 
 The [governing reference](./governing-reference.md) determines what counts as correct execution. Adopting a model package as that reference does not by itself change decomposition-based answerability, because it adds no new evidence about how the model behaves. By contrast, [checking that a source listing corresponds to a binary](../symbolic-specification-does-not-guarantee-affordable-inspection.md#checked-source-for-a-stripped-binary) can make a proof about the listing applicable to the binary.
 

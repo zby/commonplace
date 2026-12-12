@@ -31,6 +31,8 @@ A decomposition fixes the parts and how they combine, which is separate from the
 
 Assess per-step limits wherever a part’s rule must be established or several rules combined. For example, each rule may fit in view on its own while [the rules needed together](../feasibility-is-the-heaviest-forks-net-load.md) do not. Reducing the demand at the hardest step need not reduce [total effort](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md): the inspector may still have to check every part. Whether an available decomposition settles a question within a given budget is the question of [decomposition-based answerability](./decomposition-based-answerability.md).
 
+A designer can [prepare for several questions at once](../rules-can-support-questions-we-have-not-yet-thought-to-ask.md) by choosing intermediate rules that preserve distinctions those questions may share. A sorter that guarantees a permutation preserves record counts and membership. If later stages may rely on the order of ties, a stability guarantee gives them a further premise without exposing the sorting algorithm.
+
 ## Where a decomposition comes from
 
 Parts can come from the artifact's own structure, such as named functions in source code, or be recovered or constructed—for example, routines lifted by a decompiler or features proposed by an interpretability method. Origin does not confer warrant: how the parts were found does not establish that their rules hold.

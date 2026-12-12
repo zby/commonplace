@@ -54,7 +54,7 @@ Relevant Notes:
 
 - [constraining and extraction can trade generality for reliability, speed, or cost](./constraining-and-extraction-both-trade-generality-for-reliability.md) — extends: the two mechanisms that operate on the generality trade-off defined here
 - [constraining](./definitions/constraining.md) — defined-in: constrains the interpretation space, trading generality for reliability, speed, and cost
-- [codification](./definitions/codification.md) — defined-in: the far end of constraining where the compound gain is largest
+- [codification](./definitions/codification.md) — defined-in: mechanical application can improve reliability without narrowing the requirement
 - [first-principles reasoning selects for explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: Deutsch's reach criterion (registered here as explanatory-reach) distinguishes facts (adaptive, no explanatory-reach) from rules (explanatory, with explanatory-reach)
 - [recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — mechanism: converting facts into rules turns on recognizing what they share, which is where the cost falls
 - [memory management policy is learnable but oracle-dependent](./memory-management-policy-is-learnable-but-oracle-dependent.md) — exemplifies: AgeMem learns a policy for managing facts (when to store, retrieve, summarize) but operates entirely on facts, never producing rules or explanatory-reach

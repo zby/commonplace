@@ -24,7 +24,7 @@ Tombros and Sanderson supply a bounded human-IR instance of this branch. They co
 **Crafted at link-authoring time.** Link phrases in our system. The same note gets a different characterization at every link site:
 
 - From a compression note: `[constraining](./definitions/constraining.md) — orthogonal to compression; narrows interpretation rather than shortening`
-- From a codification note: `[constraining](./definitions/constraining.md) — codification is the far end of constraining`
+- From a codification note: `[constraining](./definitions/constraining.md) — codification can leave permission unchanged`
 - From an architecture note: `[constraining](./definitions/constraining.md) — narrows the set of valid interpretations an agent can make`
 
 Each phrase leverages the surrounding argument the agent already has loaded — not just "what is this item" but "why does it matter *here*." This is the densest pointer type, but it requires human judgment and only exists where someone authored a link.
