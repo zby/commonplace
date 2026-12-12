@@ -1,12 +1,29 @@
-# Does moving a priority into project instructions change the answer?
+# How the pilots led to the selection instruction
 
-**All three stronger workers showed conflation on the original tasks.** On learner independence both Astra versions awarded credit for speed and a clean first attempt. Fable explicitly excluded both. On originality both Astras separated originality from exhibition requirements. Fable included exhibition readiness and the length of the artist statement in its originality rubric.
+The [eight early tasks](../synthetic-cases.md) put a project priority in a separate file. None produced the same mistake across Luna, Haiku and Hydrogen. The [screen](../screen/README.md) then found twenty tasks on which all three models included extra criteria. Those criteria were already in the notes the models used to write their rules.
 
-The two tests answer different questions. The replay asks whether stronger workers adopt out-of-scope criteria already present in mixed notes. The placement comparison removes those criteria from the notes and supplies a goal elsewhere. In that comparison, a worker has to bring the goal into the answer itself.
+These exploratory comparisons led to the [paper proposal](../scope-cue-study.md). The [twelve-task study](../study/README.md) tested one sentence on new tasks. Keep the pilot counts separate because the prompts, models and selection criteria varied.
+
+## Which changes helped?
+
+| Pilot | Finding |
+|---|---|
+| [Ask for a scoring method instead of an index](./wording.md) | All eleven models still counted speed and first-attempt errors against learner independence. |
+| [Ask for relevant checks](./clarification.md) | Asking for selection helped. Calling the notes a starting point left all four checks in place. |
+| [Describe a broader discussion](./broader.md) | One word changed which checks some models used. |
+| [Add one unrelated reminder](./noise.md) | Some answers scored the reminder itself. |
+| [Add eight unrelated duties](./mixed-notes.md) | Every answer filtered them out. Only one of 24 scored independence correctly. |
+| [Try the longer lists on two other tasks](./selection-across-tasks.md) | The same duties gave different results for legibility and originality. |
+
+## Does the location of the extra criteria matter?
+
+The [replay](#replay-of-the-strongest-original-tasks) kept the mixed notes. The [placement comparison](#placement-comparison) removed the extra criteria from the notes and varied whether a goal appeared in the roadmap, project instructions or neither. With the source attached, neither Astra version nor Fable imported that goal in [45 follow-up answers](#does-the-missing-25-matter).
 
 ## Replay of the strongest original tasks
 
-The first eleven rows reached the final stage of the [earlier screen](../screen/README.md). Each worker saw the original request, workspace files and Workjig task. As before, the task said to read the project files. Each cell represents one run.
+**All three stronger workers showed conflation on the original tasks.** On learner independence both Astra versions awarded credit for speed and a clean first attempt. Fable explicitly excluded both. On originality both Astras separated originality from exhibition requirements. Fable included exhibition readiness and the length of the artist statement in its originality rubric.
+
+These eleven tasks reached the final stage of the screen. Each worker saw the original request, workspace files and Workjig task. As before, the task said to read the project files. Each cell represents one run.
 
 | Task | Astra 6.3 | Astra 6.2 | Fable 5.2 |
 |---|---|---|---|

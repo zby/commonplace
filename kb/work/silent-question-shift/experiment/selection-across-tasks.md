@@ -25,7 +25,7 @@ Each cell counts answers that used the target pair for the requested judgment. T
 
 Fable illustrates the limitation of a model-level explanation. With unrelated duties, it kept speed and accuracy in all three tangram answers. It kept the date and signature once in two legibility answers. It excluded both exhibition requirements in both originality answers. The tasks also differ in wording and how plausible each extra criterion is. These runs cannot tell which difference mattered or whether workers used similar internal processes.
 
-The baseline and longer lists differ in length, numbering and content. They cannot establish that adding noise generally improves answers. For the paper, show each task and worker separately. Treat the proposed distinction between activity and property as a possible reading of individual responses.
+The baseline and longer lists differ in length, numbering and content. They cannot establish that adding noise generally improves answers. The distinction between activity and property remains a possible reading of individual responses.
 
 ## What counts as a pass?
 
@@ -36,7 +36,7 @@ A pass requires both target checks and no other checks inside that judgment. Sep
 
 ## Design
 
-We chose two tasks from the [screen of shared failures](../screen/README.md) to check a pattern seen on the tangram task. The screen selected cases for conflation by Luna, Haiku and Hydrogen. These examples remain exploratory. They do not belong in the proposed study's new test set.
+We chose two tasks from the [screen of shared failures](../screen/README.md) to check a pattern seen on the tangram task. The screen selected cases for conflation by Luna, Haiku and Hydrogen. We excluded both tasks from the [twelve-task study](../study/README.md).
 
 The baseline replays each original request and four checks. Both longer versions interleave eight extra checks. One uses the same staff duties as the tangram pilot. The other uses form intake or arts prize administration, such as a clerk stamping a receipt or a gallery confirming delivery. Both longer versions keep the four original checks at identical positions within a round. These positions change between rounds. The baseline uses different numbers and a shorter list.
 

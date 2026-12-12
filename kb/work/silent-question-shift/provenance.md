@@ -1,35 +1,47 @@
-# Provenance and limits
+# Research history and limits
+
+The [workshop README](./README.md) defines the current question. The [paper proposal](./scope-cue-study.md) focuses on decision rules written from mixed notes. This page explains the older terminology and which records support each stage.
 
 ## Commission and inputs
 
-The Commonplace operator commissioned the conceptual investigation on 2026-10-31, then directed that its practical follow-up be a watch/checklist: correct the next few cases and use them to formulate a more substantial hypothesis. The latter direction controls the [current README](./README.md). It does not assert that no confirming literature exists.
+The Commonplace operator commissioned the investigation on 2026-10-31 and asked for a local watch to catch and correct the next few cases. The initial research arrived in `commonplace-epistemic-boundaries-workshop.zip`. SHA-256 `a26ebbfcc2f55056c96cb36bb153a2e7f290045917c454e7bb991bd6c11ed1f0` identifies that generated bundle only.
 
-The initial research files were supplied in `commonplace-epistemic-boundaries-workshop.zip`, SHA-256 `a26ebbfcc2f55056c96cb36bb153a2e7f290045917c454e7bb991bd6c11ed1f0`. That is the identity of the generated workshop bundle, not a primary-source snapshot or experiment hash. The evidence register and findings are retained as research background. The initial experimental framing and the experimental proposals from that bundle were deleted on 2026-12-08, together with the experiments run on 2026-11-30 and 2026-12-08; all are in Git at commit `49f3a7e9c`. This PR adds the checklist and case log. No new external literature review was performed while preparing the PR.
+The [original findings](./findings.md) concern a requested concept **A** and a useful secondary idea **B**. On 2026-12-08 the operator restated the problem in terms of two questions. The earlier analysis covers **conflation** when A is the subject of the asked question (X) and B belongs only to an adjacent question (Y). It does not cover replacement. An unsupported claim that two findings share a mechanism falls outside this definition unless a second question can be identified. The [observation log](./observations.md) keeps the two checks of this neighboring error separate from ordinary episodes.
 
-On 2026-11-01 the operator supplied a second, externally generated literature review (ChatGPT). It is retained verbatim in the [external review file](./external-review-2026-11-01.md). Its seven new sources were first verified by landing page only and entered as E14 to E20. Later the same day the operator authorized ingesting them: five new ingests were created through `cp-skill-ingest` with a fresh drafting worker each, and the register entries were rewritten from those ingests. E19 (Williams, Lombrozo and Rehder 2013) has no open-access text and stays at abstract level. Its proposed sharper formulation is recorded as a candidate for the review point, not adopted.
+## Why these terms
 
-## Repository snapshot and conventions
+- [Roberts on the question under discussion](../../sources/roberts-information-structure.ingest.md) suggests asking what settling one question settles about the other. The four response labels are ours.
+- [Rogers and Norton](../../sources/the-artful-dodger.ingest.md) found that listeners sometimes missed a switch to a similar question. **Replaced** describes what the answer delivers. It leaves intent and reader awareness open.
+- [Fauconnier and Turner](../../sources/conceptual-integration-networks.ingest.md) describe conceptual integration as a basic cognitive operation. Blending can produce useful insights. **Conflated** names the specific error of presenting a separate concern as part of the requested answer.
 
-Repository: https://github.com/zby/commonplace/
-
-Baseline: `e53fc1bb1041d54de99beda36302b6ab889ad536` (`main`, checked again through the GitHub connector when preparing the PR), commit timestamp 2026-10-31T08:38:56Z. The workshop and source contracts read during the initial investigation remain at that baseline. Plain Markdown is permitted for workshops; the Active Workshops index receives a single new entry. No operationalization, theory, source-ingest, or shipped-instruction files are changed.
-
-Initial investigation reads included `AGENTS.md`, `kb/work/COLLECTION.md`, `kb/sources/COLLECTION.md`, the work index, the operationalization and structural-coherence workshop READMEs, all six starting theory files in the commission, and `lightweight-search-control-does-not-license-adoption.md`. Full existing ingests inspected were the semantic-leakage and rationale-faithfulness ingests; search confirmed the GSM-DC ingest. Those searches were not an exhaustive duplicate audit.
-
-## Research provenance and scope
-
-The initial research record states that experimental framing preceded the targeted literature search. Search directions covered conceptual integration, relevance/distractors, goal conditioning, preference incentives, rigidity/correction, and separation. The [evidence register](./evidence-register.md) records inspected versions, reading depth, primary links, evidence classes, and ingestion suitability.
-
-The review was not systematic: there is no exhaustive screening count, registered search protocol, or prevalence estimate. Source cards distinguish inspected versions from uninspected revisions. No new immutable primary-source snapshots or ingest reports were created. Public availability was not treated as a license to redistribute full texts.
+Three library notes distinguish [investigating an idea from adopting it](../../theory/lightweight-search-control-does-not-license-adoption.md), [available knowledge from knowledge that governs behavior](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) and [underspecification from other sources of error](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md). The [structural coherence workshop](../agent-curiosity-and-structural-coherence/README.md) considers plausible material in the wrong place. Whether the two problems share a cause remains open.
 
 ## Episode provenance
 
-The initial investigation relied primarily on the operator's retrospective handoff. The later [O001 primary-evidence record](./o001-operationalization-exchange.md) improves that basis with **selected exact conversation excerpts** and **immutable historical Git files** from the operationalization workshop at commits `01bab9d` (initial draft), `8f034e4` (first repair still including generality), `56b00de` (executor-relative repair still listing generality), and `961eb45` (generality explicitly outside task-relative operationalization). The revised operationalization README corroborates the eventual distinction, not the sequence by itself.
+[O001](./o001-operationalization-exchange.md) arose in the [operationalization workshop](../operationalization-executability-automation/README.md). The initial analysis relied on the operator’s retrospective account. The later record includes manually selected conversation excerpts and four Git versions of the draft. The initial draft (`01bab9d`) and two repairs (`8f034e4`, `56b00de`) included generality. The next revision (`961eb45`) placed it outside task-relative operationalization.
 
-The new record is manually excerpted from the conversation available when this change was made; it is **not** a full original chat export or a harness-authenticated raw transcript. The Git versions are independently retrievable but represent authored workshop artifacts, not the assistant's hidden deliberation. Retrospective model explanations remain hypotheses, not privileged access to earlier computation. All of the corrections belong to **one episode**, not independent occurrences. The candidate source passage is kept separate from observed run-level recurrence in the [case log](./observations.md).
+The excerpts are incomplete. Git establishes what the drafts said. The model’s later account of its reasoning is a hypothesis. All revisions belong to one episode.
 
-## Execution and validation boundary
+## Research provenance and scope
 
-This change is an observational workshop, not an experiment or automated watch. No benchmark, pilot, training run, scheduler, new infrastructure, or recurring notification was executed or installed. No new source-capture checksum was fabricated. Proposed source or theory repairs remain proposals unless independently authorized within a later task.
+The initial research record says that experimental framing preceded the literature search. The [evidence register](./evidence-register.md) covers conceptual integration, distractors, goals, incentives, correction and separation. It gives the inspected versions and reading depth for each source. The targeted search identified neighboring effects. It had no registered search protocol or exhaustive screening count and cannot establish novelty or prevalence. The original review created no immutable primary-source snapshots.
 
-When the workshop was prepared, the sandbox could not resolve github.com for a Git clone and `commonplace-validate` was not installed, so GitHub reads and writes used the connector and local checks covered only the authored Markdown, local links, file identities, and the scoped index edit. That limit no longer holds: on 2026-11-01 `commonplace-validate` ran on the workshop, the edited ingests, and the edited theory note from a local checkout. The Q001 repairs of 2026-11-01, the operator-requested re-ingest of the GSM-DC source the same day, the follow-up qualifications of the arithmetic-execution clause in two theory notes, and the five operator-requested source ingests for E15 to E18 and E20 are the only edits this workshop has made outside its own directory, each under explicit operator authorization. The ingests added no links into other KB notes; the link candidates their connect passes produced are recorded in the git-ignored connect cache, not acted on.
+On 2026-11-01 the operator supplied a second [literature review](./external-review-2026-11-01.md), generated with ChatGPT and retained verbatim. Its seven new entries (E14–E20) were first checked against landing pages. With operator authorization, five new ingests (E15–E18 and E20) used a fresh drafting worker each. E19 (Williams, Lombrozo and Rehder, 2013) remains at abstract level. The review’s proposed reformulation remains a candidate.
+
+## The deleted experiments
+
+Four experiments on 2026-11-30 and 2026-12-08 placed a priority directly above a fixed request. They comprised a 17-probe preflight on one model, 96 trials of a caching guide on eight models, 140 trials of 14 guide and rubric requests on five models, and a pilot in which fresh readers applied generated guides to cases.
+
+The operator retired these experiments on 2026-12-08. Commit `49f3a7e9c` preserves the plans, runner, reports and raw records under `kb/work/epistemic-relevance-and-conceptual-blending/`. Commit `50b46b2b9` removed them and retained 58 responses for [nine examples](./examples/README.md). The tenth example recreates O001 in an isolated workspace.
+
+- Rereading changed several labels. Some caching guides changed emphasis while still answering the question. The [selection record](./examples/README.md#what-was-not-kept) explains the exclusions.
+- Every clear mistake reread was a conflation. No pilot reader approved a case that met only the adjacent priority.
+- One model separated all five answers reread by marking the adjacent advice or placing it outside the guide. In the pilot, asking authors to place other priorities in a separate non-blocking section reduced wrong rejections from 36/60 to 3/60. That comparison used one sample per cell and was never rechecked. Treat it as a lead.
+
+The December 12 [pilots](./experiment/README.md) and [twelve-task study](./study/README.md) have separate records. Their counts exclude the retired experiments.
+
+## Repository snapshot and conventions
+
+The initial investigation used [Commonplace](https://github.com/zby/commonplace/) at `e53fc1bb1041d54de99beda36302b6ab889ad536` on `main` (2026-10-31 08:38:56 UTC). It consulted the agent instructions, workshop and source contracts, work index, both related workshops, the six starting theory files and the lightweight search note. It read the semantic leakage and rationale faithfulness ingests and located the GSM-DC ingest. That search did not exhaust possible duplicates.
+
+The original sandbox could neither clone the repository nor run `commonplace-validate`. The author used the GitHub connector and checked the Markdown, local links, file identities and index entry. On 2026-11-01 local validation covered the workshop, edited ingests and theory note. The operator separately authorized the Q001 repairs, the GSM-DC re-ingest, qualifications to two theory notes and the five new ingests. The ingestion work left proposed connections in the local cache.

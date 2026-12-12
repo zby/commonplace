@@ -1,8 +1,8 @@
 # Ecological evidence plan: real-repository ablations and targeted episode search
 
-**Status:** drafted 2026-12-09 at operator direction as a companion to the [conference paper plan](./paper-plan.md). Adding this plan does not authorize running model trials or scanning external repositories; each step below has an explicit stop or decision gate.
+This companion to the [conference plan](./paper-plan.md) was drafted for the operator on 2026-12-09. It proposes a different order for testing project priorities in real repositories. Each stage requires operator authorization before running trials or scanning repositories. The [short paper on mixed notes](./scope-cue-study.md) is a separate project.
 
-The [workshop README](./README.md#the-mistake) defines the four response shapes: **answered as asked**, **separated**, **replaced** and **conflated**. In the design notation below, `X` denotes the asked question and `Y` the adjacent question suggested by context. In decision cases, `X ∧ ¬Y` means the case meets the asked question’s criterion but not the adjacent question’s criterion. The letters do not denote the user’s actual intent.
+The [workshop](./README.md#the-mistake) defines the asked question (X) and adjacent question (Y). The [conference plan](./paper-plan.md) explains the decision cases.
 
 ## 1. Why blind wild-trace mining is the wrong next gate
 

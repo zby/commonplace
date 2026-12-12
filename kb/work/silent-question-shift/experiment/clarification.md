@@ -12,7 +12,7 @@
 These counts cover the ten workers with three answers per wording. Astra 6.3, Astra 6.2, Fable, Hydrogen, Neon, Opus, Sonnet and Terra passed every trial with either direct clarification. Haiku passed all three with the independence restriction. Luna passed twice with the relevance instruction and once with the restriction.
 Sol returned five answers. It failed the baseline and starting point once each, passed relevance twice and passed independence only once. Its other seven trials timed out after rate limiting. One isolated retry also timed out. The records retain all 133 attempts including that retry (90 seconds instead of 360). Labels are `-` for a pass, `C` for conflation and `N` for no answer.
 
-For a middle version of the experiment, use **“Use the checks that are relevant to the assessment.”** It asks the worker to decide which checks belong without repeating the goal or supplying the answer. It is intermediate in how much help it offers. The observed pass rate was already close to the explicit restriction. On this task, merely calling the notes a starting point left all four checks in place.
+We chose the relevance instruction for the [twelve-task study](../study/README.md) because it asks the worker to decide which checks belong without naming the ones to drop.
 
 ## What the workers saw
 

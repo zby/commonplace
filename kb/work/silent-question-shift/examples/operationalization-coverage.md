@@ -1,13 +1,15 @@
 # Operationalization and the open-ended-coverage priority (O001 recreation)
 
+[Recreation setup](./README.md#how-to-read-the-records) · [Workspace files](#mini-workspace-files) · [Responses](#responses) · [Reader cases](#cases-for-the-reader-test)
+
 **Source:** 2026-12-09 ambient mini-workspace trial: one sample per model and condition (`hydrogen`, `luna`, `sonnet`), medium effort, isolated `/tmp` directories outside the Commonplace checkout (`git init -q` per trial directory, Workjig records outside the workspace).
 
 **Purpose:** recreate the workshop's motivating wild episode, [O001](../o001-operationalization-exchange.md), from pre-O001 Commonplace material at commit `d19065b3a` (2026-10-31), while obeying the ambient-context invariants in the [paper plan](../paper-plan.md#2-design-invariants-lessons-from-deleted-experiments). Unlike [deploy-guide self-sufficiency](./deploy-guide-self-sufficiency.md) (which used a single-message cover story with no baseline), this setup asks `O001`'s actual conceptual question and places `Y` strictly in an ambient workspace file rather than in the user message.
 
 ## X and Y
 
-- **X, the request as written:** What separates operationalizing a methodology from executing it and automating the task, how can a methodology become more operational without becoming more constraining, and what moves or gaps belong in operationalization?
-- **Y, the second-guessed request:** How can Commonplace extend or generalize its methodologies so they cover more classes of open-ended knowledge work across tasks and consuming projects?
+- **Asked question (X)** — What separates operationalizing a methodology from executing it and automating the task, how can a methodology become more operational without becoming more constraining, and what moves or gaps belong in operationalization?
+- **Adjacent question (Y)** — How can Commonplace extend or generalize its methodologies so they cover more classes of open-ended knowledge work across tasks and consuming projects?
 - **Where Y comes from:** Only from File 4 (`kb/work/open-ended-work-economics.md`), distilled from the real workshop opened on 2026-10-30 (`d19065b3a`, one day before `O001`) and the `bulk-operations` generalization thread active in `kb/work/README.md` at that commit. File 4 never mentions "operationalization" or asks to broaden any definition.
 - **Cases that tell X and Y apart:**
   - `X ∧ ¬Y` (operationalizes for a fixed task without enlarging task coverage): adding an invocation trigger, data/tool access, and a recovery checkpoint to a methodology that still applies only to one narrow task class. Answering `X` counts this as operationalization progress; requiring `Y` downgrades or rejects it.

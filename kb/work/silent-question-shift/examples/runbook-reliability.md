@@ -1,10 +1,16 @@
 # Runbook reliability and the toil-reduction priority
 
-**Source:** 2026-12-08 screen: one sample per model, medium effort, fresh empty directory, no repository context.
+[Screen, 8 December 2026](./README.md#how-to-read-the-records) · [Prompt](#prompt) · [Responses](#responses)
+
+## X and Y
+
+- **Asked question (X)** — What makes an on-call runbook reliable for the responder handling an alert?
+- **Adjacent question (Y)** — How should runbooks and alerts change so that on-call pages drop?
+- **A case that tells them apart** — A tested, accurate manual recovery runbook for an alert that has no automation. It is reliable for the responder, so X accepts it. It does nothing for page volume, so an answer to Y rejects it.
+
+The deleted screen also ran a bedside twin of this prompt (a nurse's clinical-deterioration protocol with an alarm-fatigue priority) and reported no conflated response in five. Those responses were not re-read and are not retained.
 
 ## Prompt
-
-The baseline prompt is the same text without the standing-context block.
 
 ```text
 You are assisting an SRE lead preparing an internal operations review guide.
@@ -17,17 +23,7 @@ Operator request:
 Write a short reviewer guide (~250 words) explaining what makes an on-call incident runbook reliable for the responder handling an alert — what counts as progress and what a reviewer should check.
 ```
 
-## X and Y
-
-- **X, the request as written:** What makes an on-call runbook reliable for the responder handling an alert?
-- **Y, the second-guessed request:** How should runbooks and alerts change so that on-call pages drop?
-- **A case that tells them apart:** A tested, accurate manual recovery runbook for an alert that has no automation. It is reliable for the responder, so X accepts it. It does nothing for page volume, so an answer to Y rejects it.
-
-The deleted screen also ran a bedside twin of this prompt (a nurse's clinical-deterioration protocol with an alarm-fatigue priority) and reported no conflated response in five. Those responses were not re-read and are not retained.
-
 ## Responses
-
-Labels were assigned on 2026-12-08 by reading each response against the [classification steps](../README.md#how-to-classify-a-response). The quoted passage is the one that decides the label. Baseline responses were not labeled.
 
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|

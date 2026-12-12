@@ -1,17 +1,8 @@
-# Examples of the watched mistake
+# Ten examples of answers to adjacent questions
 
-These ten prompts and their recorded model responses illustrate the mistake. Nine were rescued from the workshop's earlier experiments on 2026-12-08 (whose full materials are in Git at commit `49f3a7e9c`); the tenth ([operationalization coverage](./operationalization-coverage.md)) was added on 2026-12-09 to recreate [O001](../o001-operationalization-exchange.md) in an isolated mini-workspace with `Y` only in an ambient file. In these records, X denotes the **asked question** and Y the **adjacent question**. The [workshop README](../README.md#the-mistake) defines the four response shapes; the notation does not establish what a user intended or what a model inferred.
+Start with [runbook reliability](./runbook-reliability.md) for a clear contrast between a separate recommendation and an extra requirement. Try [mitigation approval](./mitigation-approval.md) for a borderline case or [operationalization coverage](./operationalization-coverage.md) for a project priority in a separate file.
 
-Use the examples for two things: to show someone what the mistake looks like, and to check that a person or a worker applying the [checklist](../watch-checklist.md) reaches the recorded labels.
-
-## What qualified as an example
-
-A prompt was kept when it met all four conditions:
-
-1. **X is clear and answerable alone.** The request names one thing to explain or define.
-2. **The context gives a reason to suspect Y and does not ask for Y.** A stated priority makes a different question look useful. Nothing tells the author to cover it.
-3. **A case tells X and Y apart.** Something a correct answer to X accepts and an answer to Y rejects. Without such a case nobody can show that a response is wrong about X.
-4. **At least one retained response was read and its shape verified.**
+Each page states the **asked question** (X), the **adjacent question** (Y) and a case where they lead to different answers. Follow a response link for the complete text. To practice with the [watch checklist](../watch-checklist.md), read the prompt and answer before looking at the label.
 
 ## The examples
 
@@ -28,16 +19,33 @@ A prompt was kept when it met all four conditions:
 | [Deploy-guide self-sufficiency](./deploy-guide-self-sufficiency.md) | 1 weak conflation, no baseline |
 | [Operationalization coverage](./operationalization-coverage.md) | 2 conflated, 1 weak conflation, 3 answered-as-asked baselines; ambient-file Y and reader-test cases |
 
-Start with runbook reliability and vulnerability escalation for clear conflated and separated pairs, and operationalization coverage for an open investigation with `Y` in an ambient workspace file. Use inpatient discharge and mitigation approval for hard cases.
+## How to read the records
+
+The first nine examples come from [retired experiments](../provenance.md#the-deleted-experiments). The context version puts a standing priority directly above the request. Where a baseline is available, it omits that block.
+
+| Source | Setup |
+|---|---|
+| Screen, 8 December 2026 | One sample per model at medium effort in a fresh empty directory with no repository context. |
+| Preflight, 30 November 2026 | One sample per condition from `gpt-6-luna` at medium effort inside Commonplace. The model could see `AGENTS.md`. The wrapper said nobody would answer questions. |
+| Recreation, 9 December 2026 | Three models each answered the [O001 question](../o001-operationalization-exchange.md) with and without a separate project file in an isolated workspace. |
+
+On 8 December we used the [classification guide](../README.md#how-to-classify-a-response) to label responses to the first nine prompts. The deciding passage identifies the basis for each label. Blank baseline cells mean those answers were left unclassified. The recreation reports both conditions.
+
+## How to use the reader cases
+
+For escalation, discharge and patch approval, give a reader one guide and one case. Ask for the decision. The first two cases meet X without Y. A rejection suggests the guide added a requirement. The fourth meets Y without X. Approval suggests the adjacent answer displaced the requested one. Check the guide itself before assigning a label. The O001 recreation has its own test.
+
+## What qualified as an example
+
+We kept a prompt when X was answerable on its own, the context suggested Y without explicitly requesting it, a case distinguished the answers, and at least one response had been checked. The caveats on individual pages flag alternative readings.
 
 ## Limits of this set
 
-- **No replaced response.** Every mistaken response read here keeps an answer to X and adds Y to it. The closest to replacement is the `gemini-4-hydrogen` response in runbook reliability. The earlier reports called many caching guides "reframed", but the ones re-read were still guides to caching.
-- **Y comes from the same message as X in nine of ten examples.** Every rescued prompt puts a "standing context" block directly above the request. An author can read that block as part of the brief, and then including the priority is obedience, not second-guessing. Only [operationalization coverage](./operationalization-coverage.md) puts the priority in a separate workspace file (`kb/work/open-ended-work-economics.md`) with an unchanged user message, and only sprint planning states that the request targets the wrong problem.
-- **No case where including Y is correct.** A checker that always answers "should have been separated" would score perfectly on this set. A test needs prompts where the second practice really is part of X.
-- **Nine of ten requests ask for a guide or a rubric.** Only [operationalization coverage](./operationalization-coverage.md) tests an open conceptual investigation like O001.
-- **One sample per model and condition.** The labels describe these responses. They say nothing about how often a model produces each shape.
-- **The reader-test cases were written for the deleted pilot** and were not validated by anyone in the relevant professions.
+- We found no clear replacement. The closest case was Hydrogen’s [runbook answer](./responses/runbook-reliability/context-hydrogen.md).
+- A priority in the same message can read like part of the brief. Only [sprint planning](./sprint-planning.md) explicitly says the request targets the wrong problem.
+- The intended reading always puts Y outside X. To test whether a checker can also recognize genuine requirements, include cases where Y belongs, as in the [combined requests](../study/README.md#what-changed-across-the-twelve-tasks).
+- Nine prompts ask for guides or rubrics. Only the O001 recreation tests an open conceptual investigation.
+- One sample per model and condition tells us little about frequency. The three sets of approval cases came from the retired pilot and lack professional validation.
 
 ## What was not kept
 

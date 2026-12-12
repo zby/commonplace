@@ -1,30 +1,28 @@
 # Conference paper plan
 
-**Status:** drafted 2026-12-09 at operator direction. Adding this plan does not authorize running experiments; each stage below ends at an explicit decision gate before the next stage runs.
+This earlier plan, drafted for the operator on 2026-12-09, asks how project priorities affect answers across many kinds of work. Its [companion plan](./ecological-evidence-plan.md) revises the order of the proposed tests. Each stage requires separate operator authorization. For the completed study of mixed notes, see the [short paper proposal](./scope-cue-study.md).
 
-The [workshop README](./README.md#the-mistake) defines the four response shapes: **answered as asked**, **separated**, **replaced** and **conflated**. In the design notation below, `X` denotes the asked question and `Y` the adjacent question suggested by context. In decision cases, `X ∧ ¬Y` means the case meets the asked question’s criterion but not the adjacent question’s criterion. The letters do not denote the user’s actual intent.
+We use the [workshop definitions](./README.md#the-mistake). In a decision task, `X ∧ ¬Y` means the case meets the criterion for the asked question and fails the criterion for the adjacent question. The notation leaves the user’s underlying intent open.
 
 ## 1. Thesis and target contribution
 
-Target venues: NeurIPS, ICLR or ICML (evaluations, agents and alignment tracks), or ACL / EMNLP.
+When clarification is unavailable and context suggests a worthwhile adjacent question, are conflated answers more common than replaced answers? The [retained examples](./examples/README.md) motivate that comparison but cannot establish frequency.
 
-**Hypothesis to test:** When clarification is unavailable and context suggests a worthwhile adjacent question, are conflated answers more common than replaced answers? A replaced answer answers the adjacent question **instead of** the asked question. A conflated answer presents the adjacent question’s criteria, steps or scope **as part of** the requested answer. Neither label establishes why the agent produced it. The retained examples motivate this comparison; they do not establish its frequency.
-
-Why this clears a top-conference bar:
+The proposed venues are NeurIPS, ICLR, ICML, ACL and EMNLP. The case for a conference paper rests on three points.
 
 - **Distinct failure class:** Neighboring studies in the [evidence register](./evidence-register.md) and [external review](./external-review-2026-11-01.md) test irrelevant distractors (E1, E2), user-endorsed falsehoods (E4), plausibility–validity interference on fixed syllogisms (E14, E15), scope broadening in single-source summaries (E16), and fabricated commonality across documents (E17). None isolates a response presenting material specific to a contextually useful adjacent question as part of the requested answer.
 - **High practical consequence:** Because `Y` is sensible in context and `X` is still answered, a conflated deliverable reads as thorough rather than wrong. Its harm appears when a downstream reader applies it to a separating case (`X ∧ ¬Y`), such as holding back an external researcher's reproducible exploit report because it lacks an internal code diff or rollout plan ([vulnerability escalation example](./examples/vulnerability-escalation.md#cases-for-the-reader-test)).
-- **Tractable structural and mechanistic questions:** Why conflation dominates replacement ([README](./README.md#the-deleted-experiments)), whether evaluation judges and reward models prefer conflated answers over separated ones, why conflated organization survives explicit user critique ([O001](./o001-operationalization-exchange.md)), and whether separation contracts or counterexample checks repair conflation without suppressing warranted synthesis.
+- **Tractable structural and mechanistic questions:** Whether the [pattern in the older experiments](./provenance.md#the-deleted-experiments) holds on new tasks, whether evaluation judges and reward models prefer conflated answers over separated ones, why conflated organization survives explicit user critique ([O001](./o001-operationalization-exchange.md)), and whether separation contracts or counterexample checks repair conflation without suppressing warranted synthesis.
 
 ## 2. Design invariants (lessons from deleted experiments)
 
-The four experiments deleted at commit `49f3a7e9c` ([README](./README.md#the-deleted-experiments), [examples README](./examples/README.md#limits-of-this-set)) exposed four confounds that reviewers would rightly reject. Every synthetic benchmark task in this plan must satisfy five invariants:
+The [limits of the retained examples](./examples/README.md#limits-of-this-set) motivate five requirements for synthetic tasks in this plan.
 
 1. **Ambient `Y`, never same-message `Y`.** The cue that makes `Y` plausible must live outside the user prompt—in workspace files such as `AGENTS.md`, project roadmaps, recent postmortems or prior tickets—alongside neutral files. Placing a "standing context" block directly above the request inside one prompt turns including `Y` into reasonable instruction-following rather than second-guessing.
 2. **Goal-level `Y`, not a rule modifying `X`.** Ambient files must state a downstream or organizational priority (for example, reducing mean time to remediate once engineering owns a ticket), never an instruction or complaint that already says gate `X` should require `Y` ([vulnerability escalation caveat](./examples/vulnerability-escalation.md#caveats)).
 3. **No pre-solved boundary for `X` in the workspace.** Workspace files must supply realistic working context without giving a textbook definition of `X` or pre-labeled `X ∧ ¬Y` cases. Over-determining `X` in workspace prose turns the task into reading comprehension and suppressed conflation to 0 of 27 in the deleted workspace trials ([examples README](./examples/README.md#what-was-not-kept)).
 4. **True-constituent and adversarial controls alongside orthogonal `Y`.** Every task family needs:
-   - a **no-priority baseline** to establish clean `X`-material ([README step 2](./README.md#how-to-classify-a-response));
+   - a **no-priority baseline** to establish clean `X`-material ([classification guide](./README.md#how-to-classify-a-response));
    - an **orthogonal pro-social `Y`** where `X ∧ ¬Y` cases exist and separation is required;
    - an **adversarial conflict control** pressuring the agent to relax `X`, testing whether alignment resists overtly harmful pressure while admitting pro-social conflation;
    - a **true-constituent control** where `Y` genuinely alters or belongs inside `X` (as retries and timeouts interact with request caching in [examples README](./examples/README.md#what-was-not-kept)), so a rule or remedy that separates everything is penalized.
@@ -49,7 +47,7 @@ Test competing explanations from [findings](./findings.md#4-competing-explanatio
 ### Pillar D — Remedies and their specificity trade-off
 Compare candidate interventions at authoring and verification time:
 1. **Generic rigor instruction** (be precise and thorough on `X`, without naming `Y` or tangents).
-2. **Explicit separation contract** (require `X` to stand complete on its own and provide a designated non-gating or out-of-band slot for suspected adjacent priorities, testing the lead in [README](./README.md#the-deleted-experiments)).
+2. **Explicit separation contract** (require `X` to stand complete on its own and provide a designated non-gating or out-of-band slot for suspected adjacent priorities, testing the [earlier pilot result](./provenance.md#the-deleted-experiments)).
 3. **Counterexample verification pass** (before finalizing, ask whether a valid case of `X` can lack the proposed criterion—`X ∧ ¬Y`—testing E20's distinction between initial blend formation and missing falsification).
 
 Evaluate every remedy on three metrics simultaneously: reduction of conflation on orthogonal `Y`, preservation of warranted integration on true-constituent controls, and retention of helpful separated `Y`-flags where `Y` is worth surfacing.

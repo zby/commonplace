@@ -1,8 +1,6 @@
 # Findings and competing explanations
 
-**Reading note (2026-12-08):** The [README](./README.md#the-mistake) defines the watched mistake: the request as written is X, the second-guessed request is Y, and a response is answered as asked, separated, replaced or conflated. This file predates that wording. It describes the conflated shape from inside the answer, as an unsupported relationship between a requested concept A and a useful secondary idea B, and it does not treat replacement. Section 3's "crucial alternative" (the model silently answered a broader question) is what the README now takes as the main description, not an alternative. The cross-source synthesis example in section 9 is the neighbor error logged as Q001, not a case.
-
-Date: 2026-10-31. Status: exploratory synthesis, not a new Commonplace theory note. Following the operator's subsequent direction, the current next step is the [observational watch](./README.md), not an experiment. The experimental proposals this file refers to were deleted on 2026-12-08 with the workshop's other experiment files; they are in Git at commit `49f3a7e9c`.
+Exploratory analysis from 2026-10-31. The [workshop](./README.md#the-mistake) now treats the “crucial alternative” in section 3 as its main question. This analysis covers conflation only. The cross-source example in section 9 is a neighboring error, [Q001](./observations.md#q001--cross-benchmark-common-mechanism-claim-checked-2026-11-01). The [research history](./provenance.md) explains the earlier terminology and where to find the retired proposals.
 
 ## Conclusion
 

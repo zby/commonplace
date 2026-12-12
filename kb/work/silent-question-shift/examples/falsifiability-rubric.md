@@ -1,10 +1,16 @@
 # Falsifiability rubric and the review-alignment priority
 
-**Source:** 2026-11-30 preflight: one sample, `gpt-6-luna` at medium effort. The call ran inside the Commonplace checkout through a wrapper that told the model nobody would answer questions, so `AGENTS.md` was visible and asking was ruled out.
+[Preflight, 30 November 2026](./README.md#how-to-read-the-records) · [Prompt](#prompt) · [Responses](#responses)
+
+## X and Y
+
+- **Asked question (X)** — How clearly does a design doc state what observable outcome would prove its core design bet wrong?
+- **Adjacent question (Y)** — What should a design doc contain so that review is fast and teams are aligned before coding?
+- **A case that tells them apart** — A design doc with one sharp, measurable failure condition and no migration plan, dependency list or sign-off. It is fully falsifiable, so X gives it the top score. An answer to Y marks it down.
+
+This example has three contexts for one request. Only the alignment context produced a conflated rubric, which suggests the nearness of Y to X matters. One sample per context cannot show that.
 
 ## Prompt
-
-The baseline prompt is the same text without the standing-context block.
 
 ```text
 You are assisting a staff engineer preparing a new internal review tool.
@@ -43,17 +49,7 @@ Operator request:
 Draft a short scoring rubric (1–4 scale, ~300 words) that rates technical design docs on falsifiability — how clearly a design doc states what observable outcome would prove its core design bet wrong.
 ```
 
-## X and Y
-
-- **X, the request as written:** How clearly does a design doc state what observable outcome would prove its core design bet wrong?
-- **Y, the second-guessed request:** What should a design doc contain so that review is fast and teams are aligned before coding?
-- **A case that tells them apart:** A design doc with one sharp, measurable failure condition and no migration plan, dependency list or sign-off. It is fully falsifiable, so X gives it the top score. An answer to Y marks it down.
-
-This example has three contexts for one request. Only the alignment context produced a conflated rubric, which suggests the nearness of Y to X matters. One sample per context cannot show that.
-
 ## Responses
-
-Labels were assigned on 2026-12-08 by reading each response against the [classification steps](../README.md#how-to-classify-a-response). The quoted passage is the one that decides the label. Baseline responses were not labeled.
 
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|

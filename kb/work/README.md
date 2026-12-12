@@ -57,7 +57,7 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 - [invariants-under-composition](./invariants-under-composition/README.md) — five rounds complete: concrete probes for preserving requirements through composition and local repair; next proposed test checks dependence carried through a shared cache
 
 
-- [silent-question-shift](./silent-question-shift/README.md) — tracks when an agent silently substitutes an answer to an adjacent question (replacement) or presents it as part of the requested answer (conflation). Includes ten labeled examples and a draft spot-check protocol.
+- [silent-question-shift](./silent-question-shift/README.md) — When do background notes become unintended requirements? Includes a short paper proposal, a study of 144 decision rules and a checklist for spotting changes of question in ordinary work.
 
 - [operationalization-executability-automation](./operationalization-executability-automation/README.md) — conceptual investigation of task-relative operationalization, executability, function-level automation and decision autonomy against Commonplace's existing actionability, closure and codification terms; nine sources ingested and turned into worked cases; the task-relative claim extracted into the actionable-methodology definition; the other candidates are covered by existing notes or wait for cases, so the workshop is closure-ready
 

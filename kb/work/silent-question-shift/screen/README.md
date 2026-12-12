@@ -4,6 +4,8 @@ All eight models treated speed and first-attempt success as measures of [learner
 
 The common situation is a narrow request against a broader set of project notes. The notes supply plausible criteria for an adjacent question. The answer turns them into checks on the requested property. These examples show what can happen when agents convert mixed notes into working rules. The evidence for a background priority alone is much weaker.
 
+We selected these twenty tasks for shared failures. The [follow-up pilots](../experiment/README.md) tested where the pressure came from. The [study](../study/README.md) used twelve new tasks selected before seeing any answers.
+
 ## Results from 12 December 2026
 
 **Luna, Haiku and Hydrogen each conflated the two questions in every row.** Follow a task link for the exact request, project files, a case that separates the two questions, the full responses and the comparison runs. “No shift” means the answer avoided the disputed conflation. It may have other errors. “Unrun” means the task did not advance to that stage.

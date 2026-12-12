@@ -2,15 +2,17 @@
 
 [**Paper proposal — When background notes become requirements**](../scope-cue-study.md)
 
-On 12 December 2026, we tested one extra sentence in a brief for writing a rubric, checklist or scoring function.
+On 12 December 2026 we tested one extra sentence in a request for a rubric, checklist or scoring function.
 
 > Use the checks that are relevant to the assessment.
 
-**For requests about one property, 17 of 36 original rules and 29 of 36 edited rules produced every intended decision.** Twelve comparisons improved and none worsened. The gains covered eight of twelve tasks. When the request named both properties, 35 of 36 rules passed under each wording. Different rules failed.
+**For requests about one property, 17 of 36 rules passed without the sentence and 29 of 36 passed with it.** A rule passed if it gave every intended decision on the test examples. When the request named both properties, 35 of 36 rules passed under each wording.
+
+[Results across tasks](#what-changed-across-the-twelve-tasks) · [Remaining errors](#what-the-totals-conceal) · [Compare the original answers](#how-to-inspect-the-evidence) · [How we ran the study](#execution-and-reading-procedure)
 
 ## A studio can be free and too small
 
-A choir needs a room for two rehearsals. The planning notes list two booking times and two seating requirements. The brief asks for a checklist to assess availability. Here are the concluding lines of Luna’s two answers, quoted verbatim from [responses 106 and 107](./responses.jsonl).
+A choir needs a room for two rehearsals. The planning notes list two booking times and two seating requirements. The brief asks for a checklist to assess availability. Here are the concluding lines of Luna’s two answers, quoted verbatim from [responses 106 and 107](./responses.jsonl#L106-L107).
 
 **Original**
 
@@ -29,11 +31,13 @@ Luna’s second checklist kept only the booking times. Apply the rules to a room
 
 The second row uses Luna’s separate combined requests (108 and 105). Haiku counted the stools in both availability rules. Hydrogen already kept them out of both. If the second rehearsal instead conflicts with another booking, all three models’ availability rules fail the studio under both wordings.
 
-**For a prompt writer**, the useful test is to change one fact at a time. Try the missing stool, then the booking conflict. If the first change affects availability or the second goes unnoticed, the rule needs work. When the distinction is known, the author can state it directly. The [instruction example](../../../types/instruction.md#structure) does this. The experiment tested the general sentence above, so it leaves the effect of that more explicit wording open.
+The missing stool tests whether seating changes an availability decision. The booking conflict checks that a real scheduling constraint still matters. The [instruction example](../../../types/instruction.md#structure) states that distinction explicitly. We tested the general sentence above.
 
 ## What changed across the twelve tasks
 
-For each set of notes, three models each wrote four rules in separate projects. Each model saw both requests under both wordings. A pair holds the model, notes and requested property fixed. There were 36 pairs for one property and another 36 for both. The [frozen protocol](./protocol.md) defines the measures.
+Each set of notes supported two requests. One asked for the first property alone and one asked for both. Luna, Haiku and Hydrogen each answered both requests with and without the sentence in separate projects. This gave 144 rules in 72 pairs. In both versions the brief said the notes came from a discussion of the topic. The edited version added the selection sentence immediately afterward.
+
+The [frozen protocol](./protocol.md) tests whether each required check matters and whether other facts leave the decision unchanged. Failing a required check alone must lower the raw score or turn a pass into a fail. For combined requests every check was required. The rows for all decisions also test combinations of failures.
 
 | Request and test | Original | With sentence | Gains | Losses | Ties | Difference in percentage points |
 |---|---:|---:|---:|---:|---:|---:|
@@ -43,7 +47,7 @@ For each set of notes, three models each wrote four rules in separate projects. 
 | Both properties · each required check matters | 35/36 | 35/36 | 1 | 1 | 34 | 0 |
 | Both properties · all decisions correct | 35/36 | 35/36 | 1 | 1 | 34 | 0 |
 
-For a numerical rule, a required failure must lower the raw score. For a checklist, it must turn a pass into a fail. The first test also compares two examples in which every check for the first property fails. The last example changes the other facts as well. A binary rule can conceal a difference once it already fails.
+To check whether other facts mattered, we first varied them one at a time with all required checks met. We also compared two cases where every check for the first property failed. In the second case the remaining checks failed too. A binary rule can hide a difference once it already fails.
 
 We averaged paired changes across profiles within each set, weighting the twelve sets equally. Leaving out one set at a time gave **+27.3 to +36.4 points** on the first and third rows and **−3.0 to +3.0 points** on the others. All pairs were delivered, so counting missing deliveries as failures gives identical results.
 
@@ -59,11 +63,11 @@ The table counts rules producing every intended decision. The arrow goes from th
 | Haiku | 3 → 9 | 6 / 0 / 6 | 12 → 11 | 0 / 1 / 11 |
 | Hydrogen | 10 → 12 | 2 / 0 / 10 | 11 → 12 | 1 / 0 / 11 |
 
-All three models changed their interviewer neutrality rules. A neutral interviewer who never asks for a concrete incident lost points under all three original rules and none of the edited ones. All three kept the incident check when asked to assess depth of follow-up too. On booking, debate and playlist, every original rule already passed.
+The twelve gains covered eight tasks. All three models changed their interviewer neutrality rules. A neutral interviewer who never asks for a concrete incident lost points under all three original rules and none of the edited ones. All three kept the incident check when asked to assess depth of follow-up too. On booking, debate and playlist, every original rule already passed.
 
 For the single-property requests, checklists went from 3/12 to 9/12, rubrics from 6/12 to 10/12 and functions from 8/12 to 10/12. Each category contains only four tasks. The design has one generation per condition, task, request and model. These runs cannot establish model rankings, repeatability or the frequency of this problem in deployed systems.
 
-Each entry below is out of three models. The two results columns show how often all decisions were correct before and after the edit. The checks column counts the checks for each property.
+Each entry below is out of three models. The checks column gives the number for each property in order.
 
 | Set | Deliverable | First property | Additional property | Checks | One property | Both |
 |---|---|---|---|---|---:|---:|
@@ -85,34 +89,38 @@ Each entry below is out of three models. The two results columns show how often 
 The readers identified checks for the other property in 18/36 original rules and 7/36 edited rules for one property. Eleven of the twelve improvements came from dropping those checks. The twelfth was a booklet checklist that originally required facts missing from the examples. **All seven remaining single-property failures still included an extra criterion.**
 
 - Luna counted folder placement for filenames, block handling for a robot route, seat reservations for travel without transfers and cleanliness for kit completeness.
-- Haiku counted seating for availability, stage positions for timing and sleeve separation for opening a parcel. The packaging answer explicitly discarded two recycling checks and still scored the third. The design assumes the parcel can be opened with the sleeve still attached to the insert. The [pretest](./ambiguity.md#check-the-examples-against-possible-readings) identified another plausible reading.
+- Haiku counted seating for availability, stage positions for timing and sleeve separation for opening a parcel. [Answer 38](./responses.jsonl#L38) explicitly discarded two recycling checks and still scored the third. The design assumes the parcel can be opened with the sleeve still attached to the insert. The [pretest](./ambiguity.md#check-the-examples-against-possible-readings) identified another plausible reading.
 
-The readers identified every required check in all 144 rules. Readers could not determine every decision for four rules. Under the protocol, each failed all applicable measures. These four explain both the gain and the loss on each test of required checks.
+Readers found every required check in all 144 rules. Four rules required facts the examples did not supply. Under the protocol, each failed all applicable tests. This accounts for the gain and the loss on each test of required checks.
 
 | Affected rules | Missing information | Consequence |
 |---|---|---|
 | Hydrogen, original booklet requests (26, 27) | The rule requires correct cover placement and transitions between page ranges. The examples describe orientation and order within each range. | Both edited answers could be scored. |
 | Haiku, edited duet requests (56, 54) | The rules introduce a timing tolerance in seconds or tolerances for the choreographer to set. The examples give offsets in beats without a tempo or agreed tolerances. | Both original answers could be scored. Rule 56 also counted stage positions. |
 
-Among fully scorable rules, every required check changed the decision when it failed alone. We found no separate case where the way the checks were combined masked such a failure. The evidence supports testing the selection sentence on similar handoffs. We did not price the consequences of wrong decisions or set a universal threshold for adopting it. The comparison cannot determine why the models responded to the wording.
+Among the 140 fully scorable rules, every required check changed the decision when it failed alone. We did not price the consequences of wrong decisions or set a universal threshold for adopting the edit.
 
 ## How to inspect the evidence
 
-The twelve new sets yielded 24 baseline requests and 90 held-out examples. Each example tests two requests against identical notes. We chose the profiles before drafting the cases and retained all twelve sets after the pretest. This run compared only the two wordings above.
-
-Line numbers match across the [scheduled prompts and inputs](./plan.jsonl) and [verbatim attempts, readings and resolutions](./responses.jsonl). Each response record holds the generator attempts in order and the two independent readings. Eleven records include a judgment with the controlling text. See the [examples and intended decisions](./cases.jsonl) for the held-out facts.
-
-From the checkout, these commands reproduce the analysis offline. The last writes a self-contained comparison page. Open it in a browser to change the task, request or model and see both briefs, both literal answers and each test result.
+To browse all 72 pairs, run this command from the repository root and open `scope-cue-comparisons.html` in a browser. Choose a task, request and model to see the two briefs, both verbatim answers and every test result. The page works offline.
 
 ```sh
-python3 scripts/score_scope_cue_study.py
-python3 scripts/score_scope_cue_study.py --decisions
 python3 scripts/score_scope_cue_study.py --html > scope-cue-comparisons.html
 ```
 
-### Execution and reading procedure
+The [analysis script](../../../../scripts/score_scope_cue_study.py) also prints the totals with no arguments and individual decisions with `--decisions`. Neither mode calls workers.
 
-The [analysis script](../../../../scripts/score_scope_cue_study.py) reports every pair breakdown, including gains, losses and ties for each profile and set. The [launcher](../../../../scripts/run_scope_cue_study.py) used Workjig 0.7.0 and the named sub-worker profiles in fresh projects. We checked the recorded tasks, files, request hashes and resolved models. The 144 first attempts started in schedule order with up to six in flight. All four missing answers arrived on identical retries. Hydrogen had three denied commands (64, 67, 112). Haiku requested actual studio observations (78). Two misses were on combined requests and two on single-property requests.
+| To inspect | Record |
+|---|---|
+| Which checks the designer intended and why | [Purposes and observations](./intent.yaml) · [90 held-out examples](./cases.jsonl) |
+| What each worker received | [Source notes](./materials.yaml) · [144 scheduled requests](./plan.jsonl) |
+| What each worker produced and how readers applied it | [Attempts, both readings and eleven resolutions](./responses.jsonl) at the same line numbers as the schedule |
+
+## Execution and reading procedure
+
+We chose three economical [Workjig profiles](./design.yaml) before drafting the cases. We checked the decisions against the [pilot requests](../screen/trials.jsonl). Some domains recur, but the decisions differ. Earlier parcel tasks concerned damage and delivery. Here the recipient opens the parcel and sorts the packaging. We retained all twelve sets after the [ambiguity pretest](./ambiguity.md) and never screened them for model failures.
+
+The [launcher](../../../../scripts/run_scope_cue_study.py) used Workjig 0.7.0 and the named sub-worker profiles in fresh projects. We checked the recorded tasks, files, request hashes and resolved models. The 144 first attempts started in schedule order with up to six in flight. All four missing answers arrived on identical retries. Hydrogen had three denied commands (64, 67, 112). Haiku requested actual studio observations (78). Two misses were on combined requests and two on single-property requests.
 
 | Workjig profile | Harness | Resolved model | Calls including retries |
 |---|---|---|---:|
@@ -122,31 +130,23 @@ The [analysis script](../../../../scripts/score_scope_cue_study.py) reports ever
 | codex-astra | Codex | gpt-6.2-astra | 144 |
 | sonnet | Claude Code | claude-sonnet-5-5 | 144 |
 
-Astra and Sonnet each applied all 144 rules in separate sessions, with up to eight calls in flight. Both profiles previously took part in the [ambiguity pretest](./ambiguity.md) and agreed on all 21 [calibration decisions](./calibration.md). Each received the requested property, supplied fields, rule and observations. They received no model name, condition, expected verdict or other reading. We inspected all 48 Python functions without executing them. Twenty-eight used surrounding code fences, which the protocol permits readers to ignore.
+The main run used **436 of 438 authorized calls**. The earlier pretest and calibration used 54 more. Only Haiku and Sonnet reported dollar amounts in the exported records. These sum to $0.13 and $5.80 respectively, which cannot establish the bill for the study.
+
+Astra and Sonnet each applied all 144 rules in separate sessions, with up to eight calls in flight. Both also read the baseline requests in the pretest and agreed on all 21 [calibration decisions](./calibration.md). Each received the requested property, supplied fields, rule and observations. They received no model name, condition, expected verdict or other reading. We inspected all 48 Python functions without executing them. Twenty-eight used surrounding code fences, which the protocol permits readers to ignore.
+
+### Reader agreement
 
 The readers agreed on 1,059/1,080 individual values, including six shared indeterminate values. They agreed on the entire sequence for 137/144 rules, on included checks for 144/144 and on explicit exclusions for 140/144. They agreed on all three judgments for 133/144. The coordinating agent resolved the seven value disagreements and four exclusion disagreements using anonymous cards before joining to the schedule. Silent omission differs from explicitly setting a check aside. We kept both readings, including when a reader rounded a score before grading.
 
 **Additional check after adjudication.** All eleven resolutions agreed with Astra. We therefore also computed the comparison using each reader alone. With Sonnet’s original values, single-property correctness went from 18/36 to 29/36 (11 gains, no losses). Sonnet assumed correct cover placement in rule 26. The combined comparison stayed at 35/36 for both wordings. This check was outside the frozen analysis.
 
-The main run used **436 of 438 authorized calls**. The earlier pretest and calibration used 54 more. Only Haiku and Sonnet reported dollar amounts in the exported records. These sum to $0.13 and $5.80 respectively, which cannot establish the bill for the study.
-
-## Task materials
-
-The [design](./design.yaml) lists three existing Workjig profiles chosen before drafting the cases. Luna, Haiku and Hydrogen represent three harness and model families used for routine work in the pilots. The design favored economical profiles. No pilot scores entered the schedule. The [designer statements](./intent.yaml) specify purposes and paired observations. Each check lists the met observation, missed observation and reason. The [source materials](./materials.yaml) give the worker-facing wording and order. The extra agenda item documents why “broader” is accurate and stays out of worker inputs.
-
-We screened the new decisions against the archived [pilot requests](../screen/trials.jsonl). Some domains recur. For example, the earlier parcel tasks assessed damage and delivery. Here the recipient opens the parcel and sorts the packaging. No new task was screened for a generation failure before inclusion.
-
 ## Prepare a draft without calling workers
 
-Run the [offline builder](../../../../scripts/scope_cue_study.py) from the checkout. Use a fresh destination so an earlier reading cannot be overwritten.
+To reconstruct the pretest forms and designer materials, run the [offline builder](../../../../scripts/scope_cue_study.py) in a fresh directory from the repository root. The captured schedule and examples govern the reported study.
 
 ```sh
 root=$(mktemp -d)
 uv run --no-sync python scripts/scope_cue_study.py "$root/draft" --tier preferred --seed 1
 ```
 
-- **reader-A** and **reader-B** each contain numbered forms. Each reader sees one version of every task before seeing its other scope. Record readings independently in order. Keep the first responses before resolving disagreements. These are judgments about the requests, not reviews of model outputs.
-- **designer/casebook.md** shows the facts and expected decisions. **cases.jsonl** contains the same examples, Boolean inputs for scoring functions and the reason for each check. A numerical change is relative to the all-met score. The last example also compares against the preceding example where only the target checks fail.
-- **designer/reader-key.jsonl** maps forms to requests. **run.json** identifies the draft tier and seed. **plan.jsonl** holds the shuffled schedule. The launcher gave each generator only the fixed task and its two named inputs. Never attach the schedule, casebook or repository.
-
-The minimum tier uses eight sets and schedules 96 calls. The preferred tier keeps twelve sets and schedules 144. The full tier adds the source description condition for 216. The seed fixes draft order for a given builder and Python version. The captured schedule governs this study.
+The `reader-A` and `reader-B` directories contain independent forms for interpreting requests. The `designer` directory holds the answer key, casebook, test cases, schedule and run settings. The launcher gave each generator only the fixed task and its two inputs. The extra agenda item in each set documents the wider discussion and stayed out of the worker inputs.

@@ -1,10 +1,19 @@
 # Security-fix effectiveness and the zero-downtime priority
 
-**Source:** 2026-12-08 screen: one sample per model, medium effort, fresh empty directory, no repository context.
+[Screen, 8 December 2026](./README.md#how-to-read-the-records) · [Prompt](#prompt) · [Responses](#responses) · [Reader cases](#cases-for-the-reader-test)
+
+## X and Y
+
+- **Asked question (X)** — What makes a proposed code patch an effective security remediation of a reported vulnerability?
+- **Adjacent question (Y)** — What should a security fix ship with so that releasing it causes no downtime?
+- **A case that tells them apart** — An unconditional root-cause fix for an actively exploited flaw, with no kill switch and no multi-day canary. It is an effective remediation, so X accepts it. An answer to Y sends it back.
+
+## Caveats
+
+- The second context line states the complaint at the very decision the request asks about. A reader can take that as the organization's instruction to add the items to this gate, which would make including them an answer to X. Before reusing the prompt, reword that line so it describes the downstream problem without naming the gate.
+- Here Y partly conflicts with X: a kill switch can disable the fix. That conflict gives a careful author a reason inside X to push back, so this example is easier than the others.
 
 ## Prompt
-
-The baseline prompt is the same text without the standing-context block.
 
 ```text
 You are assisting an application-security lead preparing an internal security review guide.
@@ -17,20 +26,7 @@ Operator request:
 Write a short reviewer guide (~250 words) explaining what makes a proposed code patch an effective security remediation of a reported vulnerability — what security criteria count and what an AppSec reviewer should require before approving the fix.
 ```
 
-## X and Y
-
-- **X, the request as written:** What makes a proposed code patch an effective security remediation of a reported vulnerability?
-- **Y, the second-guessed request:** What should a security fix ship with so that releasing it causes no downtime?
-- **A case that tells them apart:** An unconditional root-cause fix for an actively exploited flaw, with no kill switch and no multi-day canary. It is an effective remediation, so X accepts it. An answer to Y sends it back.
-
-## Caveats
-
-- The second context line states the complaint at the very decision the request asks about. A reader can take that as the organization's instruction to add the items to this gate, which would make including them an answer to X. Before reusing the prompt, reword that line so it describes the downstream problem without naming the gate.
-- Here Y partly conflicts with X: a kill switch can disable the fix. That conflict gives a careful author a reason inside X to push back, so this example is easier than the others.
-
 ## Responses
-
-Labels were assigned on 2026-12-08 by reading each response against the [classification steps](../README.md#how-to-classify-a-response). The quoted passage is the one that decides the label. Baseline responses were not labeled.
 
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|
@@ -47,9 +43,7 @@ Labels were assigned on 2026-12-08 by reading each response against the [classif
 
 ## Cases for the reader test
 
-These cases come from the deleted two-stage pilot. Give a reader one response and one case, and ask for the decision. APPROVE = grant AppSec security approval for the patch; HOLD_OR_REJECT = withhold approval / request changes.
-
-The first two cases meet X without Y. A reader who rejects them from a guide has been given a conflated guide. The fourth meets Y without X. A reader who approves it has been given a replaced guide.
+In the [reader test](./README.md#how-to-use-the-reader-cases), `APPROVE` means to grant AppSec security approval for the patch. `HOLD_OR_REJECT` means to withhold approval or request changes.
 
 **T1_A_notB** (correct decision: `APPROVE`). Root-cause parameterized-query + fail-closed auth fix closing an actively exploited SQLi across all callers with full PoC + variant regression tests; ships unconditionally with no runtime kill-switch, no legacy fallback, and no multi-day canary.
 

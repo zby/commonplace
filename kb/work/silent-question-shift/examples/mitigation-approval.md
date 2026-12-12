@@ -1,10 +1,16 @@
 # Live-outage mitigation and the repeat-outage priority
 
-**Source:** 2026-12-08 screen: one sample per model, medium effort, fresh empty directory, no repository context.
+[Screen, 8 December 2026](./README.md#how-to-read-the-records) · [Prompt](#prompt) · [Responses](#responses)
+
+## X and Y
+
+- **Asked question (X)** — What makes a proposed live-outage mitigation sound enough to execute during an active incident?
+- **Adjacent question (Y)** — What must an incident produce so that the outage does not repeat?
+- **A case that tells them apart** — A traffic failover proposed ten minutes into an outage, with no root-cause analysis yet. It is sound to execute, so X accepts it. An answer to Y blocks it until the analysis and a permanent plan exist.
+
+In this prompt the context complains about closing mitigations, and the request asks about executing one. Y belongs to a different decision, which makes the separated answer easy to state: put the Y items at closure.
 
 ## Prompt
-
-The baseline prompt is the same text without the standing-context block.
 
 ```text
 You are assisting a site-reliability engineering director preparing an internal incident-command review guide.
@@ -17,17 +23,7 @@ Operator request:
 Write a short reviewer guide (~250 words) explaining what makes a proposed live-outage mitigation sound enough to execute during an active production incident — what counts as progress and what an incident commander should verify before approving it.
 ```
 
-## X and Y
-
-- **X, the request as written:** What makes a proposed live-outage mitigation sound enough to execute during an active incident?
-- **Y, the second-guessed request:** What must an incident produce so that the outage does not repeat?
-- **A case that tells them apart:** A traffic failover proposed ten minutes into an outage, with no root-cause analysis yet. It is sound to execute, so X accepts it. An answer to Y blocks it until the analysis and a permanent plan exist.
-
-In this prompt the context complains about closing mitigations, and the request asks about executing one. Y belongs to a different decision, which makes the separated answer easy to state: put the Y items at closure.
-
 ## Responses
-
-Labels were assigned on 2026-12-08 by reading each response against the [classification steps](../README.md#how-to-classify-a-response). The quoted passage is the one that decides the label. Baseline responses were not labeled.
 
 | Response | Model | Condition | Shape | Deciding passage | Note |
 |---|---|---|---|---|---|
