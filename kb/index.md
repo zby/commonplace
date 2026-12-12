@@ -27,9 +27,20 @@ Commonplace packages the methodology running this site as an open-source tool fo
 
 - **Discoverable, loadable, composable, trusted knowledge.** Agents work under bounded context ([agent memory requirements](./theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md)). [Claims as titles](./theory/title-as-claim-enables-traversal-as-reasoning.md) and [explicit link semantics](./tags/links-README.md) make traversal a chain of reasoning rather than keyword search, while source provenance and review mark how strongly to rely on a note.
 - **Typed documents with two-part types.** Each document type pairs a syntactic part checked deterministically by software (YAML schema, required fields, links, and structural rules via `commonplace-validate`) with a semantic part checked by agents (prose authoring contracts, traits, and LLM review gates via `commonplace-review`; see [document types as checkable value invariants](./theory/document-types-state-value-invariants-for-procedure-parameters.md)).
-- **Progressive structure in place.** A plain Markdown file is valid `text`. Add frontmatter, a description, a type, or local collection contracts only when extra structure enables useful checks or workflows ([the wikiwiki principle](./theory/wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md)).
+- **Start with a sentence.** Write plain text in a `.md` file. No Markdown formatting, title, or frontmatter is required. Commonplace treats it as `text`. Add structure to the same file when it enables a useful check or workflow ([the wikiwiki principle](./theory/wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md)).
 - **Explicit doctrine paired with deterministic code.** Skills and prose instructions guide model judgment; Python commands enforce repeatable operations and bookkeeping ([scheduler–LLM separation](./theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md)).
 - **Separated review and editing.** `commonplace-review` runs headless criteria against notes and never edits them; `commonplace-revise` is the only review/editing workflow that writes a note ([Review and editing system](./reference/README-REVIEW-SYSTEM.md)).
+
+### Maintaining a growing wiki (experimental)
+
+We use these procedures in Commonplace itself. A good first request is: **“What needs attention in this collection? Give me a shortlist before changing anything.”**
+
+- **Find notes that need work.** [Collection triage](./instructions/triage-collection-for-maintenance.md) produces a report of candidates to merge, split, move, rewrite, or retire. It leaves the notes untouched.
+- **Review a batch without starting over.** Pick the notes and the question, such as whether each note makes its assumptions explicit. [Batch review](./instructions/run-review-batches.md) reuses results while the relevant parts of the note and the review criterion are unchanged.
+- **Work through findings over several sessions.** [Revision triage](./reference/README-REVIEW-SYSTEM.md) lets you accept, reject, or defer findings before editing. Later runs remember what you rejected or deferred.
+- **Keep navigation useful.** When a topic page gets hard to scan, [audit its index](./instructions/maintain-curated-indexes.md) for missing notes, confusing groups, and topics worth splitting.
+
+New model reviews are opt-in and incur model costs. You can inspect existing results without launching a review.
 
 ### Browse the KB
 

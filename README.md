@@ -1,17 +1,40 @@
 # Commonplace
 
-**Research on knowledge systems, running as one.**
+**An LLM wiki you and your agent maintain together, in Markdown and Git.**
 
-LLM-written text can be useful even when no person reads it directly, because it can improve how an LLM answers your questions. Commonplace is a **living doctrine for agent-operated knowledge systems, developed and tested by running one**.
+Commonplace gives your agent tools to turn sources and project work into linked notes, check what those notes claim, and keep them useful as the project changes. Install it in your own repository or [browse ours](https://zby.github.io/commonplace/). We use it daily to maintain the research and instructions behind Commonplace itself.
 
-Commonplace combines two things:
+## What you can ask your agent to do
 
-- **A research direction — [continual learning with fixed model weights](./kb/articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) (draft).** A deployed system can learn while its model weights stay fixed by changing what it retains between tasks—procedures, rules, notes, and scripts—through updates that are proposed, evaluated on whether they make later work better, and can be rejected. Our empirical bet is that fixed-weight LLMs can help search for candidate updates and perform that selection for open-ended knowledge work where no single score settles a change, allowing the loop to run without per-update human judgment. No automated end-to-end test of that bet has been run yet.
-- **A practical system — an agent-operated LLM wiki.** In the sense [Andrej Karpathy sketched](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), a persistent, linked Markdown-and-Git layer where agents, directed by people, turn a project's work and sources into retained, connected notes, backed by installable types, skills, validators, and review workflows.
+- **“Where did we get this claim?”** Keep a local snapshot when you ingest a source. Retain the passages that support a claim and use `commonplace-verify-quotes` to check verbatim quotes against the source.
+- **“Which rough notes get linked to most?”** `commonplace-promotion-candidates` ranks unstructured files by incoming links so you can decide which to develop first.
+- **“What else in the wiki bears on this?”** `cp-skill-connect` proposes connections in a separate report. You choose which links to add.
+- **“Can we rename this note without breaking links?”** `commonplace-relocate-note` previews the move and backlink updates before you apply them.
 
-They reinforce each other because memory is about learning: a note earns its keep when it changes what the system does next. A wiki that agents read and edit is the kind of addressable store a selection-based learner needs, and [real use supplies the problems and criticism](./kb/theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) its judgments draw on. Commonplace also keeps its own operating rules—how it writes, links, validates, and revises notes—inside the store it edits ([reflection](./kb/theory/definitions/reflective-system.md)). When a method improves, [later work reuses it](./kb/theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md). People still perform many of its operations; the work is moving them to computation.
+## Maintaining a growing wiki (experimental)
 
-This repository holds the KB and the installable `llm-commonplace` package (types, conventions, skills, schemas, validators, and CLI commands) for running a knowledge base of the same kind in your own project. Browse the theory and articles on the [rendered site](https://zby.github.io/commonplace/); this README covers installing, operating, and developing the tool.
+We use these procedures in Commonplace itself. A good first request is: **“What needs attention in this collection? Give me a shortlist before changing anything.”**
+
+- **Find notes that need work.** [Collection triage](./kb/instructions/triage-collection-for-maintenance.md) produces a report of candidates to merge, split, move, rewrite, or retire. It leaves the notes untouched.
+- **Review a batch without starting over.** Pick the notes and the question, such as whether each note makes its assumptions explicit. [Batch review](./kb/instructions/run-review-batches.md) reuses results while the relevant parts of the note and the review criterion are unchanged.
+- **Work through findings over several sessions.** [Revision triage](./kb/reference/README-REVIEW-SYSTEM.md) lets you accept, reject, or defer findings before editing. Later runs remember what you rejected or deferred.
+- **Keep navigation useful.** When a topic page gets hard to scan, [audit its index](./kb/instructions/maintain-curated-indexes.md) for missing notes, confusing groups, and topics worth splitting.
+
+To see which notes lack a current review of their premises, run this local check. It launches no model calls:
+
+```bash
+commonplace-review status kb/notes --criteria premises --stale
+```
+
+### Get a second opinion before editing
+
+Suppose a note recommends a database for every project, but the evidence comes from one small deployment. A link checker can tell you whether the benchmark file is still there. A reviewer can question whether it supports the recommendation.
+
+> Review this note for claims that go beyond the evidence. Show me the warnings and leave the note unchanged.
+
+`commonplace-review` saves findings separately and tracks which checks need repeating after edits. You can also ask about hidden assumptions, confusing terms, or what could be cut. If you agree with one finding, ask your agent to use `commonplace-revise` to fix just that one and inspect the change with `git diff`.
+
+New reviews are opt-in and use paid model calls. A pass means that check found nothing to flag. [See how review and revision work](./kb/reference/README-REVIEW-SYSTEM.md).
 
 ## Quick start
 
@@ -65,7 +88,7 @@ Run lint with `uv run ruff check .`. For tests, start with `uv run pytest tests/
 
 - **Claims form a network.** Note titles are assertions, not topics, and links state how claims relate — such as `grounds`, `extends`, `contradicts`, or `exemplifies` — turning traversal into reasoning under bounded context. See [title as claim](./kb/theory/title-as-claim-enables-traversal-as-reasoning.md) and [link methodology](./kb/tags/links-README.md).
 - **Typed documents with two-part types.** Each document type pairs a syntactic part checked deterministically by software (YAML schema, required fields, links, and structural validation via `commonplace-validate`) with a semantic part checked by agents (prose authoring contracts, traits, and LLM review criteria via `commonplace-review`). See [document types as checkable value invariants](./kb/theory/document-types-state-value-invariants-for-procedure-parameters.md).
-- **Structure is earned progressively.** A frontmatter-free Markdown file is valid `text`. Add a description and note type when material deserves a durable claim; specialize further only when extra structure enables useful checks or workflows. See [the wikiwiki principle](./kb/theory/wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md).
+- **Start with a sentence.** Write plain text in a `.md` file. No Markdown formatting, title, or frontmatter is required. Commonplace treats it as `text`. Add structure to the same file when it enables a useful check or workflow. See [the wikiwiki principle](./kb/theory/wikiwiki-principle-lowest-friction-capture-then-progressive-refinement.md).
 - **Authored knowledge and review state stay file-backed.** Markdown and Git supply a universal interface, versioning, diffs, and rollback. Derived views handle scale without replacing authored files. Review state is stored as one hash-checked result file per `(note, criterion)` pair ([ADR 127](./kb/reference/adr/127-review-runs-as-workflows-over-result-files.md)).
 - **Local contracts stay revisable.** Task-specific types and link conventions stay local to each collection so structures can evolve as questions, evidence, or model capabilities change; shared rules are reserved for cross-cutting invariants ([current task fit does not warrant costly entrenchment](./kb/theory/current-task-fit-alone-does-not-warrant-costly-entrenchment.md)).
 - **Explicit doctrine paired with deterministic code.** Skills and prose instructions direct model judgment; Python commands enforce repeatable operations and bookkeeping ([scheduler–LLM separation](./kb/theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md)).
@@ -78,13 +101,13 @@ Run lint with `uv run ruff check .`. For tests, start with `uv run pytest tests/
 Commands are deterministic Python entry points installed on `PATH` by `llm-commonplace`. Examples:
 
 ```bash
-commonplace-status
+commonplace-status --collection notes --review
 commonplace-validate kb/notes
 commonplace-init --root .
 commonplace-github-snapshot https://github.com/owner/repo/issues/123
 ```
 
-`commonplace-review` evaluates notes against criteria with headless workers without editing files; `commonplace-revise` runs simplification passes, finding fixes, triage, or source-grounded rewrites. See the full [CLI command catalogue](./kb/reference/commands.md) and the [review and editing system overview](./kb/reference/README-REVIEW-SYSTEM.md).
+`commonplace-review` evaluates notes against criteria with headless workers without editing the notes; `commonplace-revise` runs simplification passes, finding fixes, triage, or source-grounded rewrites. See the full [CLI command catalogue](./kb/reference/commands.md) and the [review and editing system overview](./kb/reference/README-REVIEW-SYSTEM.md).
 
 ### Installed skills
 
@@ -107,6 +130,8 @@ Skills (`cp-skill-*`) are agent procedures auto-loaded by compatible harnesses w
 Explicitly invoked Markdown procedures and review gates live under [`kb/instructions/`](./kb/instructions/README.md).
 
 ## Research: selection-based learning
+
+Commonplace is also a research project on [continual learning with fixed model weights](./kb/articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) (draft). The [LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) holds both our research notes and the rules agents follow to write, link, and review them. When [real use exposes a problem](./kb/theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) in a rule, we can edit it in the wiki and [later work reuses the change](./kb/theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md). We have not yet tested the whole loop without human judgment.
 
 Standard machine learning updates opaque weights against a scalar loss or reward. At the opposite extreme, Schmidhuber's [Gödel machine](./kb/theory/goedel-machines-are-a-proof-governed-case-of-self-modification.md) rewrites its own code only when it can formally prove higher expected utility, which leaves most real-world improvements out of reach. Commonplace uses **reflective self-improvement by selection**—proposing and judging edits to the instructions and checks that govern its own later work, currently with human maintainers inside the boundary for both search and selection—and explores whether fixed-weight LLMs can run that loop autonomously, relying on reversibility and later evidence to catch mistakes.
 
