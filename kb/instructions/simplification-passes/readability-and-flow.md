@@ -26,6 +26,12 @@ Apply these structural moves, each only where the whole read shows the need:
 - **Surface the divergence.** The sentence a reader would repeat when
   recommending the artifact belongs in the opening or the claim section, not
   two-thirds in.
+- **State the point before the example.** Technical writing exists to inform,
+  not to build suspense or impress the reader. Unless the operator explicitly
+  requests a narrative hook or teaser, rewrite a riddle, teaser, or worked
+  case that withholds the claim, leaves the reader to infer which details are
+  irrelevant, or forces mental calculation before the conclusion; state the
+  claim or failure first, then show the example.
 - **Group comparison cases.** Formal and empirical comparisons sit in one
   section, formal first, so the argument section runs without interruption.
 - **State the comparison basis.** A section that says what a route gains

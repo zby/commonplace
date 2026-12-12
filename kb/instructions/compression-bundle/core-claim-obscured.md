@@ -11,7 +11,7 @@ depth: 4
 
 ## Failure mode
 
-The note contains a strong claim, but the reader has to dig through setup, caveats, analogies, terminology, or related-note machinery to find it. The support may be individually defensible, but the artifact's shape hides the sentence that should be doing the work.
+The note contains a strong claim, but the reader has to dig through setup, caveats, analogies, terminology, or related-note machinery to find it. The support may be individually defensible, but the artifact's shape hides the sentence that should be doing the work. Unless the operator explicitly requested a narrative hook or teaser, this includes suspense or riddle openings that lead with a teaser or worked case and withhold the claim or key distinction for effect: technical writing states the point before the example rather than trying to build suspense or impress.
 
 This gate is about reader uptake. If the main claim is not easy to state after reading the note once, the note is carrying too much apparatus in front of or around it.
 
