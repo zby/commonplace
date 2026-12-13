@@ -7,7 +7,7 @@ type: types/tag-readme.md
 
 A compiler that optimizes a program changes its product. A compiler pipeline that uses results to rewrite its own optimizer can change how it works next time. A [self-improving system](../theory/definitions/self-improving-system.md) makes changes to its own [behavior-determining organization](../theory/definitions/behavior-determining-organization.md) in response to evidence about an improvement objective. The changes must affect later operation, but they can turn out badly.
 
-Use this tag for substantive work on whether or how systems make such changes: definitions, mechanisms, limits and evidence of improvement. Ordinary automation alone doesn't qualify. [Learning theory](./learning-theory-README.md) covers learning more broadly, even when someone else changes the learner.
+Use this tag for substantive work on whether or how systems make such changes: definitions, mechanisms, limits and evidence of improvement. Ordinary automation alone doesn't qualify. This is a child of [learning theory](./learning-theory-README.md). Members keep both tags. The parent also covers learning when someone else changes the learner.
 
 ## Which child area fits?
 

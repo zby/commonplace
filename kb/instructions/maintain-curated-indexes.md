@@ -65,6 +65,7 @@ For both modes ask:
 
 - **Can a writer decide placement from the opening?** It must state what an artifact must substantively address to qualify and distinguish confusing neighboring tags. Mention or background use is insufficient. Check a clear member and a nearby non-member against the wording; when both tags fit, allow both. Curated background links do not themselves assert membership.
 - **Do the groupings still make sense?** Sections should reflect natural clusters. If a section has grown to 15+ entries, it may need sub-grouping or splitting into its own index.
+- **Can a writer still tell which tags go together?** Compare explicit parent and child declarations before and after the edit, including any rule to keep both tags. Preserve the direction and membership rule unless a change is commissioned. Keeping a link but calling its parent a broader topic loses the instruction to assign it. Check the other head for conflicting or one-sided declarations and report gaps rather than inferring hierarchy from a related link.
 - **Are the context phrases still accurate?** A note's role in the topic may have shifted since the phrase was written.
 - **What would a reader miss?** For each important distinction, can a reader recognize a route from the words on this page? For each proposed entry, name the choice it adds. An unlisted member with a clear route may need no direct link.
 - **Are there entries that no longer belong?** A curated entry whose note has drifted away from the topic should be removed (the note stays reachable through the build-time listing and the membership collector).
@@ -118,7 +119,7 @@ Add a new head to `kb/tags/README.md`, the hub readers use to browse by tag. It 
 
 ### 6. Validate the tag collection
 
-Validate each changed head and run `commonplace-validate kb/tags`. Check structure, weight and links. Report routes gained, lost or left uncertain, not just the entry count.
+Validate each changed head and run `commonplace-validate kb/tags`. Check structure, weight and links. Report routes gained, lost or left uncertain, including any change to a declared relationship, not just the entry count.
 
 For a substantial reorganization, check representative reader questions against both versions. Include questions served by the incumbent and, when available, a prior miss. Freeze the expected benefit before testing. Where authorized, use fresh readers with one anonymous guide each, the same questions and the same reading allowance. Record the first choice, useful alternatives and any extra reads. Distinguish a guide never opened from one that failed to direct the reader. If only a desk check was possible, say so.
 
