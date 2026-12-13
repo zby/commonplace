@@ -4,9 +4,14 @@
 
 Keep the [conversation findings](findings.md) available for later development. Use them to investigate how to retain a high volume of ideas cheaply, recover the right ones later and decide which deserve more work. The operator rejects treating findings and knowledge as separate substances. Do not assume that a new document type, an exhaustive classification or one note per finding is needed.
 
+## Current development
+
+- [The revised guard note](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) incorporated the main results from [When can we learn whether a guard was needed?](when-can-we-learn-whether-a-guard-was-needed.md) (precondition evidence, replay distortion and rescue-on-first-incompatibility).
+- [Contrived examples and avoidable bundling](contrived-examples-and-avoidable-bundling.md) diagnoses why most `theory-trial` and `direction-trial` drafts drifted into toy puzzles and records four guardrails for future trials.
+
 ## Trials
 
-- **Proposed:** [One hour to decide what to develop](one-hour-to-decide-what-to-develop.md). Two independent investigators choose what merits further work across the four drafts and carry their choices through.
+- **Completed:** [One hour to decide what to develop](one-hour-to-decide-what-to-develop.md) and [the two investigations](direction-trial/README.md). Both independently chose the audit example.
 - **Closed:** [Conclusions from the first two hours](two-hour-conclusions.md) and [full trial records](field-trial/README.md), preserved for comparison.
 - **Completed:** [One hour to develop an idea](one-hour-theory-trial.md) and [the four contributions](theory-trial/README.md), starting again from the original findings.
 - [What Git history suggests for the next trial](what-git-history-suggests-for-the-next-trial.md) compares the drafts with four weeks of revisions and recorded operator decisions. It proposes letting an investigator choose what to develop across contributions.
