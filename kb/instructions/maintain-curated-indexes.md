@@ -12,7 +12,7 @@ For the head size limits and split rules, see the [tag-readme type spec](../type
 ## Choose the scope
 
 - **Ordinary maintenance:** for a new or changed member, a stale phrase or a broken route, check the affected entries and their neighbors in step 2. No reconstruction is needed.
-- **Substantial maintenance:** when growth, repeated misses or a new distinction calls the organization into question, use steps 1 and 2, including blind reconstruction. Work on one head at a time.
+- **Substantial maintenance:** when growth, repeated misses or a new distinction calls the organization into question, use steps 1 and 2, including blind reconstruction and membership checks. Work on one head at a time.
 - Use steps 3–5 only for a commissioned membership audit, split or hub change. A head edit does not authorize retagging, changing the topic boundary or revising member notes. Always finish with step 6.
 
 ## Steps
@@ -44,9 +44,18 @@ Use the membership collector from step 1 with the selected tag. Export each memb
 
 Use a fresh editor with no prior conversation when delegation is authorized. Supply only the inventory, tag name, tag contract, head type, topic menu (`kb/tags/README.md`), size budget and private output location. Withhold the incumbent, known misses, test questions and other drafts. Give this brief:
 
-> Draft one selective tag head from the supplied materials only. Infer the problems readers bring, the mechanisms and distinctions that separate them, and where each reader should start. Choose groupings and context phrases that help readers who use unfamiliar words. State what qualifies and distinguish neighboring topics. Use paths relative to `kb/tags/`. Stay near the supplied size budget and below the type's warning threshold. Check bytes and return only the private candidate or a blocker. Do not search elsewhere, edit the library or delegate.
+> Draft one selective tag head from the supplied materials only. Infer the problems readers bring, the mechanisms and distinctions that separate them, and where each reader should start. Choose groupings and context phrases that help readers who use unfamiliar words. State what qualifies and distinguish neighboring topics. Use paths relative to `kb/tags/`. Stay near the supplied size budget and below the type's warning threshold. Separately flag any current members whose title or description gives you a concrete reason to doubt their fit. Give the path and reason, or report none. Not choosing a member for the guide is not a reason. Check bytes and return only the private candidate and flags, or a blocker. Do not search elsewhere, edit the library or delegate.
 
 Reuse an independent draft if its inputs and scope still match. If isolation is unavailable, report that limitation and offer a direct comparison with membership instead. Do not call a rewrite informed by the incumbent blind.
+
+#### Check current assignments (substantial review only)
+
+After the blind pass, read the incumbent's inclusion rule and explicit child declarations. Check two things:
+
+- **Inheritance:** for each declared direct child, subtract the parent's member paths from the child's using the same step 1 inventory. Check the reviewed tag against its own parent too when explicitly declared. Report ambiguous relationships rather than inferring them from links or overlap. Parent-only members are allowed. Do not recurse.
+- **Precision:** read each flagged artifact against the actual inclusion rule, including any qualifying child condition. Check inheritance discrepancies the same way: the child assignment itself may be wrong. Separate likely missing or misplaced assignments from justified ones and unresolved cases. A blind editor infers the boundary and can miss whole qualifying areas.
+
+Report paths and reasons. These checks do not authorize retagging. Keep audit findings separate from decisions about what merits a direct route.
 
 #### Consolidate, don't replace by default
 
@@ -60,7 +69,13 @@ For both modes ask:
 - **What would a reader miss?** For each important distinction, can a reader recognize a route from the words on this page? For each proposed entry, name the choice it adds. An unlisted member with a clear route may need no direct link.
 - **Are there entries that no longer belong?** A curated entry whose note has drifted away from the topic should be removed (the note stays reachable through the build-time listing and the membership collector).
 
-### 3. Find eligible notes with no tags
+### 3. Search for missing members (commissioned recall audit only)
+
+Which eligible artifacts substantively meet the inclusion rule but lack this tag? State the collections, artifact classes and search bounds. Check their contracts. Search outside the step 1 member set, including artifacts with other tags **and** those with none. The membership collector alone cannot supply that population.
+
+Use the topic's mechanisms, neighboring terminology and child conditions to guide discovery. Choose a search suited to the scope. Read promising artifacts against the actual rules before recommending an assignment. A mention, link or shared term is not enough. Report candidates and reasons, distinguishing new finds from inheritance discrepancies. Say what you screened, what you read and what remains unchecked. Finding nothing is valid; a bounded search does not establish complete recall.
+
+#### Example: find eligible notes with no tags
 
 Choose the artifact class before treating an absent tag as a gap. This example covers `types/note.md` in `kb/theory/`, including subdirectories. It checks parsed frontmatter, so an absent field and an empty list both qualify. Other types are not implicitly candidates. Before extending the search, read the tag and destination contracts; instructions and ADRs, for example, are intentionally untagged in Commonplace.
 
@@ -82,7 +97,7 @@ for path in list_collection_validation_paths(root / 'kb/theory'):
 PY
 ```
 
-Treat the output as a reading list, not a tagging backlog. Assign a tag only if the note meets its head’s inclusion condition and the assignment would help a reader find it. Clarify an ambiguous condition before assigning.
+Treat the output as a reading list, not a tagging backlog. If assignment is separately authorized, assign a tag only if the note meets its head’s inclusion condition and the assignment would help a reader find it. Clarify an ambiguous condition before assigning.
 
 ### 4. Split or promote
 

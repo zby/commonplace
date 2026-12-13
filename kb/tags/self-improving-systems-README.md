@@ -1,49 +1,53 @@
 ---
-description: "Curated head for the self-improving-systems tag — systems that make operative, evidence-responsive changes to their own organization; definition, objective, accumulation, and its child areas"
+description: "Self-improving systems: what changes besides the product, how feedback shapes later behavior, who judges a change and whether one improvement makes the next easier."
 type: types/tag-readme.md
 ---
 
 # Self-improving systems
 
-A [self-improving system](../theory/definitions/self-improving-system.md) makes operative, evidence-responsive changes to its own [behavior-determining organization](../theory/definitions/behavior-determining-organization.md), read against a declared frame of boundary, horizon, and improvement objective. Assign this tag to work on whether or how systems make such changes: their definition and classification, mechanisms, limits, or evidence of improvement. It also includes work that meets a child area's inclusion condition, as specified below. Ordinary task execution or automation alone is insufficient. Tagging an analysis does not certify that the analyzed system improves. [Learning-theory](./learning-theory-README.md) covers learning more broadly, whether or not the learner changes its own organization.
+A compiler that optimizes a program changes its product. A compiler pipeline that uses results to rewrite its own optimizer can change how it works next time. A [self-improving system](../theory/definitions/self-improving-system.md) makes changes to its own [behavior-determining organization](../theory/definitions/behavior-determining-organization.md) in response to evidence about an improvement objective. The changes must affect later operation, but they can turn out badly.
 
-The child areas are [software-factory](./software-factory-README.md), [improvement-loop](./improvement-loop-README.md), [reflection](./reflection-README.md), [warranted-autonomy](./warranted-autonomy-README.md), and [theory-builder](./theory-builder-README.md). Substantive fit to any of these heads also qualifies for this parent tag. This includes their definitions, boundary cases, and evaluation questions without requiring a separate claim that a system changes itself. The hierarchy groups areas of inquiry; it does not assert that every factory, theory, or autonomous actor is a self-improving system.
+Use this tag for substantive work on whether or how systems make such changes: definitions, mechanisms, limits and evidence of improvement. Ordinary automation alone doesn't qualify. [Learning theory](./learning-theory-README.md) covers learning more broadly, even when someone else changes the learner.
 
-## Child areas
+## Which child area fits?
 
-- [software-factory](./software-factory-README.md) — factories and houses: family-specific production machinery, factory development and learning, universality, task versus product families
-- [improvement-loop](./improvement-loop-README.md) — the proposal-selection architecture and selection-based learning, with the bet Commonplace tests: search control, what to learn, oracle accumulation, diagnostic richness, false-positive filtering, omitted versus frozen loop functions
-- [reflection](./reflection-README.md) — reflective systems: addressability, second-order lessons, graded coverage, retrieval misses, Gödel machines, and the Commonplace reflective-trace evidence
-- [warranted-autonomy](./warranted-autonomy-README.md) — which decisions a computational actor is warranted to take over from humans, the oracle domain that bounds it, closure, and measuring autonomy
-- [theory-builder](./theory-builder-README.md) — an earlier definition and its companions, stated before selection-based learning was defined and due for rewriting
+Work that meets any of these five child areas' inclusion rules also qualifies, including definitions, boundary cases and evaluation questions. No separate claim of self-improvement is needed.
 
-## Definition and objective
+- [Improvement loop](./improvement-loop-README.md) — who proposes alternatives, who can say no and what makes an accepted change stick? Compare [selection-based learning](../theory/definitions/selection-based-learning.md) with direct updates that need no separate acceptance decision.
+- [Reflection](./reflection-README.md) — how does the system inspect and revise itself through a representation of its own workings? [Locating a specific rule to challenge](../theory/reflection-buys-addressability.md) is different from adjusting behavior indirectly.
+- [Warranted autonomy](./warranted-autonomy-README.md) — which human decisions can we justify handing over to a program? [Removing an approval wait](../theory/removing-approval-waits-can-leave-required-human-evaluation-in-place.md) may leave the need for human judgment intact.
+- [Software factory](./software-factory-README.md) — what production machinery can a family of products share? [Building a factory](../theory/factory-construction-does-not-establish-knowledge-acquisition.md) doesn't show that the builder learned how to produce that family.
+- [Theory builder](./theory-builder-README.md) — how can a system state, criticize and revise the theories it uses? This earlier account is due for revision. For the current account of how changes are selected, start with the improvement loop.
 
-- [Operative change](../theory/definitions/operative-change.md) — a change counts when it affects later operation over the declared horizon through a behavioral-authority path
-- [Evidence bearing on an improvement objective](../theory/definitions/evidence-bearing-on-an-improvement-objective.md) — gradients, rewards, errors, viability signals, tests, judgments: what carries information about the criterion
-- [The definition classifies its boundary cases without ad hoc exceptions](../theory/the-self-improving-system-definition-classifies-its-boundary-cases.md) — ten cases run against the criteria; the stress falls on declaring the boundary, not on the definition
-- [Self-improvement is relative to a declared objective](../theory/self-improvement-is-relative-to-a-declared-objective.md) — the objective is a declared parameter beside boundary and horizon, indexed by the analyst and antecedent in the pathway
-- [Revising an improvement objective is licensed from outside it](../theory/revising-an-improvement-objective-is-licensed-from-outside-it.md) — objective change is improvement only against a level outside both objectives
-- [A proximate target is checked for achievement, not for warrant](../theory/a-proximate-target-is-checked-for-achievement-not-for-warrant.md) — between objective and oracle sits a target level whose linking claim no check in the loop tests
+## What changed besides the answer?
 
-## Accumulation and compounding
+- [Ten boundary cases](../theory/the-self-improving-system-definition-classifies-its-boundary-cases.md) — does the answer change if you count the trainer or operator as part of the system? Specify the boundary, time horizon and objective before judging.
+- [Operative change](../theory/definitions/operative-change.md) — saving a fix isn't enough. What later decision depends on it? [Feedback with frozen model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) can change a prompt, rule or tool instead.
+- [Compound Engineering](../agentic-systems/reviews/compound-engineering-plugin.md) — separate a better product, more project knowledge and changes to the agent's own instructions.
+- [Commonplace's declared boundary](../reference/commonplace-declared-frame.md) — which people and tools count? Trace [where proposed changes come from](../reference/case-studies/where-change-candidates-come-from-in-commonplace.md) and [how a tag guide influenced its own revision](../theory/evidence/tag-readme-trace-observed-causal-connection.md).
 
-- [An optimal long-run learning strategy invests in its own machinery](../theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md) — a lasting machinery improvement can repay its cost across later learning episodes, without fixing its representational form
-- [Accumulation counts dependence through the retained result](../theory/accumulation-counts-dependence-through-the-retained-result.md) — cumulativity is later dependence on what was retained, not on the evidence it caused
-- [Improvements can accumulate without compounding](../theory/improvements-can-accumulate-without-compounding.md) — compounding needs an earlier benefit to counterfactually improve a later episode
-- [Compounding is tested in later improvement, not by the accepting metric](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) — displaced productivity measures and causal traces, not the metric that accepted the change
+## What if the score improves but the work gets worse?
 
-## Casebooks and records
+- [State the objective](../theory/self-improvement-is-relative-to-a-declared-objective.md) — better at what, and for whom? Ask [what the evidence says about that objective](../theory/definitions/evidence-bearing-on-an-improvement-objective.md), whether it comes from a reward, test, error or judgment.
+- [Check the target as well as the result](../theory/a-proximate-target-is-checked-for-achievement-not-for-warrant.md) — a test can accurately measure progress toward the wrong target. What connects that target to the goal?
+- [Single-loop and double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md) — can the system change the criterion it uses to accept proposals? [Changing the goal itself](../theory/revising-an-improvement-objective-is-licensed-from-outside-it.md) requires a standard outside both the old goal and the new one.
+- [An accepted edit is not a general rule](../theory/an-accepted-edit-verifies-the-change-not-the-rule.md) — what else would justify turning one user's correction into standing instructions?
 
-- [Real self-improving systems occupy combinations no single rung captures](../theory/evidence/real-self-improving-systems-occupy-combinations-no-rung-captures.md) — thirteen placements from the Homeostat to Commonplace on the profile fields
-- [Six reported self-improvement paths expose bounded redesign surfaces](../theory/evidence/six-reported-self-improvement-paths-expose-bounded-redesign-surfaces.md) — operative redesign separated from revision of governing machinery and from declared editability
-- [The declared Commonplace frame](../reference/commonplace-declared-frame.md) — the boundary under which Commonplace's own attributions are assessed
-- [Where change candidates come from in Commonplace](../reference/case-studies/where-change-candidates-come-from-in-commonplace.md) — problem-noticing and candidate-drafting beyond a maintainer's judgment
-- External systems read as whole systems: [Exo](../agentic-systems/reviews/exo.md) (a rewritable executor over a protected substrate), [Autogenesis](../agentic-systems/reviews/autogenesis.md) (versioned mutation with rollback), [Compound Engineering](../agentic-systems/reviews/compound-engineering-plugin.md) (a compounding claim separated into its parts), [Agno AgentOS](../agentic-systems/reviews/agno-agentos.md) (a control plane, not a learner), and [AI Agents in Depth](../agentic-systems/reviews/ai-agent-book.md) (book-level convergence and divergence)
+## Did the system get better at improving?
+
+- [Accumulation](../theory/accumulation-counts-dependence-through-the-retained-result.md) — does later work rely on the retained result, or only on evidence the earlier work produced?
+- [Accumulation versus compounding](../theory/improvements-can-accumulate-without-compounding.md) — keeping earlier gains is one claim. Would the next improvement have cost more or achieved less without them? [Look at later productivity](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md), not just the score that won acceptance.
+- [Waiting for Gödel](../sources/waiting-for-godel-self-improving-agents.ingest.md) — an experiment compares agents as editors on the same target. Doing better on a task after self-editing doesn't establish that the agent became a better editor.
+- [Investing in the learning machinery](../theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md) — when can a lasting change repay the effort diverted from learning now? A [gain that closes off further changes](../theory/an-improvement-can-close-the-path-to-further-improvement.md) can cost the system its next opportunity.
+
+## Compare real systems
+
+- [Thirteen contrasting systems](../theory/evidence/real-self-improving-systems-occupy-combinations-no-rung-captures.md) — compare what carries forward, what the system can inspect and who does the work without putting all three on one scale.
+- [Six redesign paths](../theory/evidence/six-reported-self-improvement-paths-expose-bounded-redesign-surfaces.md) — separate what the system actually changed from what it could edit. Compare [Exo](../agentic-systems/reviews/exo.md), a rewritable executor over a protected base, with [Autogenesis](../agentic-systems/reviews/autogenesis.md), which versions changes and supports rollback.
+- [Agno AgentOS](../agentic-systems/reviews/agno-agentos.md) — coordinating agents doesn't make the coordinator a learner. [AI Agents in Depth](../agentic-systems/reviews/ai-agent-book.md) distinguishes accepting a change from demonstrating that it took effect in production.
 
 ## Related Tags
 
-- [continual-learning](./continual-learning-README.md) — what deployment reveals and the responses, from human maintenance to self-improvement
-- [learning-theory](./learning-theory-README.md) — the parent area for how systems learn; the child areas above are also its routes into self-revision
-- [robust-comparison](./robust-comparison-README.md) — the comparison that says whether a change improved the system
-- [computational-model](./computational-model-README.md) — the execution substrate these systems run on
+- [Continual learning](./continual-learning-README.md) — how systems adapt across successive experiences, including through human maintenance.
+- [Robust comparison](./robust-comparison-README.md) — how to compare two versions when several measures of improvement are defensible.
+- [Computational model](./computational-model-README.md) — how instructions, state and control flow shape execution across model calls.
