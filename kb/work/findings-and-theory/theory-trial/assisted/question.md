@@ -1,0 +1,9 @@
+# Question for E: Can we get the same assurance without opening the old rule?
+
+**Lead.** “Reflection under weak feedback” in `a8453dabb:kb/work/findings-and-theory/findings.md`. Both investigators already know the failure, the conflicting rules involved, the purpose, and what must not be lost. Does inspecting the system’s existing commitments make it cheaper to **choose a repair over leaving it alone**? I care because a system might have good reasons not to lose an old capability and very little feedback about how good its work is overall.
+
+My starting conjecture: inspection can establish *where the alternatives cannot differ*, leaving very little to judge. Two registrations both claim a job. Either deletion clears the collision, but one silently withdraws service from an unrelated job. The current service record need not show which registration is doing that work. Reading the actual selectors might settle it; testing the two deletions one job at a time might be expensive.
+
+**Difficulty.** Why compare deletions? Someone with access to outcomes alone could leave the old mechanism intact everywhere except on the known collision, using a wrapper that dispatches that job correctly. That gives the same assurance by construction. Is the apparent advantage only an artifact of restricting the available repairs?
+
+I'd value a rival argument, a case or a sharper formulation that changes how to handle this objection. Feel free to leave the registrations behind. Give both sides the same purpose, authority and opportunity to try repairs; don't let inspection win by supplying the desired answer only to the inspector. A good counterexample to my conjecture is as useful as a rescue.
