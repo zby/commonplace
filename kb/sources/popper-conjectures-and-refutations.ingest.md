@@ -54,6 +54,15 @@ Popper argues that knowledge grows through tentative solutions to problems, crit
 > a serious but unsuccessful attempt to falsify the theory. (I now speak in such cases of 'corroborating evidence'.)
 > --- `kb/sources/.snapshots/popper-conjectures-and-refutations.md` @ `sha256:cb19d59a36bf26e3b4b5bfcd3759b937e2bab4ef046d87a3d03319981dd4eb41` — Chapter 1, 'Science: Conjectures and Refutations', section I, numbered conclusion 6, printed p. 36.
 
+> Can we perhaps explain gravity by deducing Newton's theory, or a good approximation of it, from a more general theory (which should be independently testable)?
+> --- `kb/sources/.snapshots/popper-conjectures-and-refutations.md` @ `sha256:cb19d59a36bf26e3b4b5bfcd3759b937e2bab4ef046d87a3d03319981dd4eb41` — Chapter 3, discussion of Newton and Cotes
+
+> For, secondly, we require that the new theory should be independently testable. 25 That is to say, apart from explaining all the explicanda which the new theory was designed to explain, it must have new and testable consequences (preferably consequences of a new kind); it must lead to the prediction of phenomena which have not so far been observed.
+> --- `kb/sources/.snapshots/popper-conjectures-and-refutations.md` @ `sha256:cb19d59a36bf26e3b4b5bfcd3759b937e2bab4ef046d87a3d03319981dd4eb41` — Chapter 10, section XVIII, p. 241
+
+> We require that the theory should pass some new, and severe, tests.
+> --- `kb/sources/.snapshots/popper-conjectures-and-refutations.md` @ `sha256:cb19d59a36bf26e3b4b5bfcd3759b937e2bab4ef046d87a3d03319981dd4eb41` — Chapter 10, section XVIII, p. 242
+
 ## Connections Found
 
 The source supplies a philosophical anchor for [narrowing bought to survive review is paid for in content](../theory/narrowing-bought-to-survive-review-is-paid-for-in-content.md). Chapter 1's numbered conditions connect informative theories to forbidden outcomes and identify rescue by reinterpretation as a loss of scientific standing. Chapter 10 adds a stronger demand: a successor theory should have testable consequences beyond the facts it was constructed to explain. This supports the note's concern about empty repair; it does not establish the note's account of review incentives or its local witness.

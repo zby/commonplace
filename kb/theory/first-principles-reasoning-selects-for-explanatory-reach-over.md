@@ -7,9 +7,9 @@ tags: [learning-theory, discovery, document-system]
 
 # First-principles reasoning selects for explanatory-reach over adaptive fit
 
-**Explanatory-reach** is the ability of an explanation to constrain answers to questions beyond the one it was developed to solve. Commonplace favors first-principles reasoning because making the premises explicit lets a reader work out what else follows and where the argument stops.
+**Explanatory-reach** is the ability of an explanation to constrain answers to questions beyond the one it was developed to solve. In [*The Reach of Explanations*](../sources/deutsch-the-reach-of-explanations.ingest.md), David Deutsch describes reach as solving further problems and locates it in the content of the explanation. Commonplace counts a partial answer too. Ruling out one proposed repair can matter even when several others remain possible.
 
-A rule can cover many cases yet leave the next design choice open. Conversely, an explanation of one workflow failure can tell us which proposed repair would leave the failure intact. That consequence gives us a way to test the explanation. Deriving it and seeing it survive a test are separate achievements.
+First-principles reasoning makes the premises explicit so a reader can work out what else follows. In [*Conjectures and Refutations*, chapter 10, section XVIII](../sources/popper-conjectures-and-refutations.ingest.md), Karl Popper separates two demands on a new theory. It should yield testable consequences beyond the facts it was designed to explain. It should also survive some severe new tests. Deriving a new testable prediction meets only the first demand.
 
 **Adaptive information** helps a system cope with the world. A genome, a neural network's weights, or a local rule of thumb can encode something useful without explaining why it works or where it stops working.
 
@@ -21,9 +21,11 @@ Partial cases sit between the poles. A rule can transfer across a narrow family 
 
 **A regularity that remains unexplained at one level can contribute to an explanation at another level.** In a [recursive decomposition](./definitions/recursive-decomposition.md), we can take a component’s behavior as given and explain how the arrangement of components produces a result. The argument needs a rule for how the parts combine and grounds for applying each premise in that arrangement.
 
+We can still ask what explains the component rule itself. [Popper asks in chapter 3](../sources/popper-conjectures-and-refutations.ingest.md) whether a more general, independently testable theory could yield Newton's theory of gravity or a good approximation to it. That is a question about explanatory depth. We can explore the consequences of a premise while its own explanation remains open.
+
 For example, [the overlap between two reviewers’ findings](./empirical-regularities-can-support-higher-level-explanations.md) can explain why a second reviewer adds little coverage. If the workflow starts requiring agreement, only the shared findings in those reports survive. The rule for combining reports applies to any batch. The measured overlap may change with the task mix or model.
 
-This distinction can [change what an experiment needs to measure](./questions/how-can-we-design-experiments-to-accumulate-explanatory-knowledge.md). Keeping only the number of defects each reviewer found can leave the overlap unknown.
+Suppose the first reviewer finds 80 defects. A second reviewer adds five new defects. How many would reach the editor if both reviewers had to agree? If the second reviewer found only those five, none would. If the second reviewer also found 75 of the first reviewer's defects, 75 would. The same gain in coverage allows both answers. This [changes what the experiment needs to record](./questions/how-can-we-design-experiments-to-accumulate-explanatory-knowledge.md). Keeping the individual findings lets us reconstruct the overlap.
 
 ## Why this matters for the KB
 
@@ -35,7 +37,7 @@ The [computational-model](../tags/computational-model-README.md) area is an expl
 
 ## The negative test
 
-This adapted distinction provides a quality check orthogonal to the KB's type system. A well-formed note can pass every structural check while still recording a pattern without explaining the mechanism. The test:
+Commonplace uses four questions to assess explanations. A well-formed note can pass every structural check while still recording a pattern without explaining the mechanism.
 
 1. **Can you vary a load-bearing premise?** Which part of the conclusion depends on it? A prediction about an intervention also needs a reason to expect the other premises to hold under that intervention. If any premise can move while the conclusion stays rhetorically intact, the derivation may be decorative.
 2. **Does it reach?** What further question does the explanation answer, even in the same domain? Identify the premise that carries over and what supports its reuse. For transfer across domains, say what stays invariant.

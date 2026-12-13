@@ -1,5 +1,5 @@
 ---
-description: Controlled prompt variation either decorrelates checks or measures brittleness under fixed task semantics; Deutsch's variation test instead changes the explanation to test mechanism and explanatory-reach
+description: Controlled prompt variation either decorrelates checks or measures brittleness under fixed task semantics. Commonplace varies premises to explore what else an explanation predicts
 type: types/note.md
 traits: [has-external-sources]
 tags: [evaluation, llm-reliability, learning-theory]
@@ -12,7 +12,7 @@ tags: [evaluation, llm-reliability, learning-theory]
 - **verification** — vary the prompt to create less-correlated checks or judges
 - **diagnosis** — vary the prompt while holding task semantics fixed to measure brittleness
 
-Both vary what the model sees. Deutsch's explanatory-reach test does something different: it varies the **explanation itself** — change a premise and ask whether the conclusion changes predictably. That tests whether an idea captures causal structure. Prompt variation tests the behavior of the interpreter under alternative framings.
+Both vary what the model sees. To assess [explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md), Commonplace asks what else follows from a proposed explanation. A prompt change can test a prediction once the explanation says what difference that change should make.
 
 ## Verification: prompt variation as decorrelation machinery
 
@@ -26,11 +26,9 @@ In [operational signals that a component is a relaxing candidate](./operational-
 
 The success criterion here **is invariance**. If the task is unchanged, large output swings indicate the system is tracking surface cues instead of underlying structure — a diagnostic signal that a component is overfit to prompt format rather than task specification.
 
-## Deutsch's explanatory-reach test varies the explanation, not the prompt
+## What follows from the explanation?
 
-The [explanatory-reach note](./first-principles-reasoning-selects-for-explanatory-reach-over.md) uses "can you vary it?" in a different sense. Deutsch's test asks: Can you change a premise in the explanation? Can you predict what changes in the conclusion? Does that reveal causal structure that transfers beyond the original case?
-
-This is a quality test for **ideas**, not for model behavior. The desired result is **structured sensitivity**: if the explanation captures mechanism, changing one premise should change downstream predictions in an intelligible way. Neither stability under paraphrase nor decorrelated disagreement is the goal.
+[Deutsch](../sources/deutsch-the-reach-of-explanations.ingest.md) asks how hard it would be to change an explanation's reach while preserving its explanatory force. Commonplace also asks what changes in the conclusion when we vary a premise. The first question tests how tightly the explanation fixes its consequences. The second helps us work out what those consequences are.
 
 The three operations separate cleanly:
 
@@ -64,4 +62,4 @@ The common meta-pattern is **controlled variation as an epistemic tool**. The ob
 Relevant Notes:
 
 - [error-correction-works-above-chance-oracles-with-decorrelated-checks](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — grounds: prompt variation as a way to decorrelate weak oracles for verification
-- [first-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — contrasts: Deutsch's "vary" test changes the explanation to test mechanism and explanatory-reach, not the prompt to test model behavior
+- [first-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — contrasts: the four questions Commonplace uses to assess an explanation
