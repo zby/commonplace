@@ -1,36 +1,50 @@
 ---
-description: "Curated head for the context-engineering tag — getting the right knowledge into a bounded LLM context at the right time: routing, loading, scoping, context budgets, scheduling, and what to retain for later loading"
+description: "Context engineering: what to load into a model call, why usable context can shrink even when everything fits, and how to divide work across calls."
 type: types/tag-readme.md
 ---
 
 # Context engineering
 
-This tag gathers work on getting the right knowledge into a bounded LLM context at the right time: routing and retrieval, loading and prompt assembly, scoping, context budgets and degradation, scheduling work across context windows, and deciding what to store so it can be loaded later. The defining note is [context engineering](../theory/definitions/context-engineering.md), which names routing, loading, scoping, and maintenance as the operational core. Members span `kb/theory/`, reference proposals for write-context assembly, and system analyses in `kb/agentic-systems/`. Nearby but different: [agent-memory](./agent-memory-README.md) covers what an agent retains across sessions and under what authority; a note belongs here when its question is how knowledge reaches a bounded call, whether or not it was retained as memory. This head is selective; use a scoped tag search for full membership.
+[Context engineering](../theory/definitions/context-engineering.md) asks how the right knowledge reaches the right model call under limits on what that call can use. Assign this tag when the artifact examines how those limits shape retrieval, loading, scoping, scheduling or maintenance. Decisions about what to store qualify when they address what a later call needs to load. Storing records or mentioning a prompt is not enough.
 
-## Core Claims
+## Everything fits. Why did performance drop?
 
-- [Context engineering](../theory/definitions/context-engineering.md) - the definition: the discipline of designing systems around bounded-context calls, with routing, loading, scoping, and maintenance as its core
-- [Context efficiency is the central design concern in agent systems](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) - why context is the scarce resource, and why per-window degradation binds before token cost
-- [Context isolation for focus conflicts with global prioritization](../theory/context-isolation-for-focus-conflicts-with-global-prioritization.md) - why scoping context for per-window focus removes the live comparison set global prioritization requires, forcing a narrow-deep execution versus wide-shallow triage split
-- [Design for the first-time human, except on access cost](../theory/design-for-the-first-time-human-except-on-access-cost.md) - explains why human-facing materializations and agent-facing query paths can share a source of truth while following different access modes
-- [semantic sub-goals that exceed one context window become scheduling problems](../theory/semantic-sub-goals-that-exceed-one-context-window-become-scheduling.md) - explains when context limits force orchestration instead of a single larger prompt
-- [A context-operation interface bounds the projections its policy can realize](../theory/context-operation-interface-bounds-context-policy.md) - separates structural projection reach from policy success within one interface
-- [Addressability grain, not compression ratio, sets a matched selective-read floor](../theory/addressability-grain-sets-a-matched-selective-read-floor.md) - isolates the retrieval-floor condition for a known question that maps to one discriminating unit on each path, while leaving fan-out, sufficiency, reliability, and net value separate
-- [Opposed recompute factors do not decide documentation segmentation](../theory/opposed-recompute-factors-do-not-decide-documentation-segmentation.md) - why crossed savings and recurrence rankings do not order cache value, and why cache value alone does not decide whether a second content layer pays
-- [Checking retained results trades cost against reliance risk](../theory/checking-retained-results-trades-cost-against-reliance-risk.md) - retaining results amortizes discovery and derivation across uses; checking frequency trades that saving against the risk of relying on stale or wrong content
+- [Soft degradation before the hard cap](../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) — distinguish volume, interference and complexity. Material can fit in the window yet be hard to use together.
+- [Context efficiency](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) — separate what one call can handle from the total cost of all calls.
+- [Instructions without local scope](../theory/llm-context-is-composed-without-scoping.md) — why a name or instruction intended for one passage can affect another.
 
-## Methodology Activation
+## The knowledge was there. Why didn't the agent use it?
 
-- [Capable agents need methodology selection](../theory/capable-agents-need-methodology-selection.md) - relevant but incompatible approaches force choosing a governing methodology, not just supplying knowledge
-- [A compact cue can activate a methodology already in model weights](../theory/a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) - a compact cue can activate a methodology already in the weights, at the cost of exact specification
+- [Storage, retrieval and activation](../theory/knowledge-storage-does-not-imply-contextual-activation.md) — check whether the information existed, reached the call and changed the decision.
+- [Following a link versus searching](../theory/link-following-and-search-impose-different-metadata-requirements.md) — what a search result needs to say when the reader lacks the surrounding text that explains a link.
+- [Choosing a method](../theory/capable-agents-need-methodology-selection.md) — when several relevant approaches conflict, decide which one governs the task.
+- [Using a short cue](../theory/a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — when a model already knows a method, a reminder can save space at the cost of precise control.
 
-## Write-Context Assembly
+## What should each call receive?
 
-- [Deterministic write-context assembly](../reference/proposals/deterministic-write-context-assembly.md) - proposal: code assembles a target's fixed authoring context with closed input roles
-- [ADR 092: Write briefs are optional sidecars named by a validated pointer](../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md) - decision: keep an artifact-specific commission beside its document and deliver it to writers
+- [What belongs in AGENTS.md?](../theory/agents-md-should-be-organized-as-a-control-plane.md) — weigh how often an instruction applies against the cost of missing it.
+- [Rule-based selection](../theory/rule-based-context-selection-needs-a-pre-existing-signal.md) — can the system recognize the relevant case before loading the material that would reveal it?
+- [Limits of the available operations](../theory/context-operation-interface-bounds-context-policy.md) — distinguish choosing the wrong inputs from lacking a way to load the right combination.
+- [Frontloading](../theory/frontloading-spares-execution-context.md) — compute known instruction inputs in advance rather than making each call derive them.
+- [Deterministic write-context assembly](../reference/proposals/deterministic-write-context-assembly.md) — a proposal for code to supply an author's fixed inputs. [ADR 092](../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md) specifies how to keep a document's particular commission in a companion brief.
+
+## Would a shorter version save work?
+
+- [Access costs for humans and agents](../theory/design-for-the-first-time-human-except-on-access-cost.md) — why a page that people skim cheaply can be costly for an agent that must load it all.
+- [Smallest readable unit](../theory/addressability-grain-sets-a-matched-selective-read-floor.md) — for a question answered by one passage, compare what each route must load, not whole documents.
+- [When a summary adds a step](../theory/an-insufficient-summary-precedes-the-source-rather-than-replacing.md) — if the reader must still check the source, count only the work the summary removes.
+- [Splitting documentation by audience](../theory/opposed-recompute-factors-do-not-decide-documentation-segmentation.md) — when one audience reads more often and another saves more per read, assess both savings and the cost of maintaining separate versions.
+- [Rechecking retained results](../theory/checking-retained-results-trades-cost-against-reliance-risk.md) — balance the cost of checking against the risk of acting on stale or wrong information.
+
+## How should work cross calls?
+
+- [Work too large for one window](../theory/semantic-sub-goals-that-exceed-one-context-window-become-scheduling.md) — divide a judgment into smaller ones and schedule how their results will be combined.
+- [The busiest worker](../theory/feasibility-is-the-heaviest-forks-net-load.md) — check whether the largest remaining load actually fell after splitting the task.
+- [Focus versus prioritization](../theory/context-isolation-for-focus-conflicts-with-global-prioritization.md) — isolated workers can lose sight of competing tasks when setting priorities.
+- [Session history](../theory/session-history-should-not-be-the-default-next-context.md) — keeping a record does not mean replaying it. [Active work state](../theory/active-work-state-is-not-retrospective-memory-or-chat-history.md) identifies what a successor needs to resume unfinished work and recognize completion.
 
 ## Related Tags
 
-- [Agent memory](./agent-memory-README.md) - the retention side: what agents keep across sessions and how it is activated; most memory-requirements notes carry both tags
-- [Computational model](./computational-model-README.md) - the bounded-call substrate context engineering operates on, including framework-owned loops and when scheduling must become explicit
-- [Continual learning](./continual-learning-README.md) - the post-release change that context machinery helps absorb without retraining
+- [Agent memory](./agent-memory-README.md) — what persists across sessions and under whose authority. Both tags can apply when retention affects what reaches a later call.
+- [Computational model](./computational-model-README.md) — how the system interprets instructions, maintains state and schedules calls.
+- [Continual learning](./continual-learning-README.md) — how experience changes later behavior, including through updates to the material agents load.
