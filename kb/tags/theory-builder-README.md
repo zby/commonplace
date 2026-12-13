@@ -1,61 +1,47 @@
 ---
-description: "Curated head for the theory-builder tag — systems that apply conjecture and refutation to stated theories: addressable and tentative theory, criticism, theory fit, program theory, assessing explanatory-reach"
+description: "How systems act on stated theories, criticize their assumptions and revise them. How to tell whether a theory guided a decision or helped the system learn."
 type: types/tag-readme.md
 ---
 
-# theory-builder
+# Theory builder
 
-This definition and its companions were written before [selection-based learning](../theory/definitions/selection-based-learning.md) was defined, and they are due for rewriting. Start at the [improvement-loop](./improvement-loop-README.md) head for the current program.
+After a failure, did the agent reconsider an assumption or just try another option? A [theory builder](../theory/definitions/theory-builder.md) acts on theories it states in natural or formal language. It can locate those statements, criticize what they say and let the result shape the next round. Whether it learns is a separate question.
 
-Systems that apply Popper's conjecture and refutation to theories they state: the theories sit in localized units of natural or formal language, guide what the system does through what they say, meet criticism aimed at what they say, and the result of criticism shapes the next round. The defining note is [theory builder](../theory/definitions/theory-builder.md); whether such a builder learns is the hypothesis under test, not part of the definition. Notes here cover its theories, their criticism, and program theory; the search, evaluation, and retention loop belongs to [improvement-loop](./improvement-loop-README.md). A child of [self-improving-systems](./self-improving-systems-README.md).
+Use this tag for substantive work on these systems, their theories, how they criticize them and what it means to understand a program. This is a child of [self-improving systems](./self-improving-systems-README.md). Keep both tags.
 
-## Definitions and the research program
+The definition and its companions predate [selection-based learning](../theory/definitions/selection-based-learning.md) and are due for revision. For the current research program on how systems search for proposals, evaluate them and retain changes, start with [improvement loop](./improvement-loop-README.md).
 
-- [Theory builder](../theory/definitions/theory-builder.md) — localized theories guide action, meet criticism, and shape later rounds
-- [Tentative theory](../theory/definitions/tentative-theory.md) — all retained theories remain open to criticism
-- [Addressable theory](../theory/definitions/addressable-theory.md) — separately inspectable and revisable assumptions, scope, and parts
-- [Commonplace's theory-builder program](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — membership and learning are separate claims
-- [Distinct theory-building precedents](../theory/theory-building-has-distinct-precedents.md) — epistemic, structural, and implementation comparisons
-- [Popperian KB practices](../theory/mechanistic-constraints-make-popperian-kb-recommendations-actionable.md) — falsifiers, contradiction checks, and rejected interpretations
-- [Missing rationale versus weight-only retention](../theory/evidence/missing-rationale-does-not-exclude-a-builder-weights-do-across-runs.md) — boundary checks across three external reports
+## What can a critic point to?
 
-## Criticizing and assessing theories
+- [Tentative theory](../theory/definitions/tentative-theory.md) — even a theory that has survived every test remains open to criticism. [Addressable theory](../theory/definitions/addressable-theory.md) asks a different question: can you revise one assumption without rewriting the rest?
+- [How expensive is revision?](../theory/prototype-standing-is-revision-cost-binding-plus-lost-investment.md) — count what depends on the current theory and what investment a change would discard, regardless of how the theory is written.
+- [Missing rationale or retention in weights alone?](../theory/evidence/missing-rationale-does-not-exclude-a-builder-weights-do-across-runs.md) — compare three external reports. When an agent keeps reasons, [misleading reasons](../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) can send the next repair to the wrong premise.
+- [Popperian KB practices](../theory/mechanistic-constraints-make-popperian-kb-recommendations-actionable.md) — record what would refute a claim, check contradictions and preserve rejected interpretations. For precedents, distinguish [criticism, self-representation and persistent editing](../theory/theory-building-has-distinct-precedents.md).
 
-- [Disconnected theory-path witnesses](../theory/disconnected-witnesses-do-not-establish-a-causal-path-through-theory.md) — theory use, criticism, and later operation must connect
-- [Competing causal theories](../theory/competing-causal-theories-can-guide-distinguishing-experiments.md) — rivals guide discriminating experiments
-- [Test record and theory fit](../theory/a-claims-test-record-does-not-determine-its-fit-in-a-working-theory.md) — distinct questions require separate assessment
-- [System use selects theory fit without a fixed oracle](../theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) — live use selects for fit where no oracle decides it
-- [System use provides evidence of theory fit, not an independent test](../theory/system-use-provides-evidence-of-theory-fit-not-an-independent-test.md) — the limit of that selection: warrant still needs independent evidence
-- [Faithful rationale](../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) — a legible but misleading dependency can misdirect repair
-- [A theory's prototype standing is its revision cost](../theory/prototype-standing-is-revision-cost-binding-plus-lost-investment.md) — external binding plus lost investment, independent of representational form
-- [Assessing explanatory-reach](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — judging generality across representational forms
-- [Causal and proof obligations assess explanatory-reach formally](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) — symbolic causal and proof routes
-- [World models assess explanatory-reach through action-conditioned prediction](../theory/world-models-assess-explanatory-reach-through-action-conditioned.md) — action-conditioned prediction in learned models
-- [Selecting theories by explanatory-reach](../theory/selecting-theories-by-explanatory-reach-should-beat-source-fit.md) — conjecture comparing explanatory-reach with fit and coding
-- [Cost-sensitive formalisms for tentative theory search](../theory/cost-sensitive-formalisms-for-tentative-theory-search.md) — exploratory map of models that expose search budgets
+## Two explanations fit. What would distinguish them?
 
-## Program theory and use
+- [Competing causal theories](../theory/competing-causal-theories-can-guide-distinguishing-experiments.md) — choose an experiment where accounts of the same observations predict different outcomes. For limits on how much search you can afford, see [models of search cost](../theory/cost-sensitive-formalisms-for-tentative-theory-search.md).
+- [Assess explanatory-reach](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — does the mechanism answer questions beyond the original case? Compare [formal proofs and causal tests](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) with [testing a learned world model's predictions under different actions](../theory/world-models-assess-explanatory-reach-through-action-conditioned.md).
+- [Which theory will transfer?](../theory/selecting-theories-by-explanatory-reach-should-beat-source-fit.md) — a conjecture that choosing by explanatory-reach can beat choosing by fit to the original evidence or by coding cost.
 
-- [A theory path does not establish improvement](../theory/a-complete-theory-path-does-not-establish-improved-capacity.md) — separates membership, mediation, criticism, and capacity
-- [Theory coordinates factory development](../theory/addressable-theory-can-coordinate-heterogeneous-factory-development.md) — stated explanations guide search and remain open to revision
-- [Naur and computational theory possession](../theory/naur-equates-machine-execution-with-formulated-criteria.md) — functional tests keep the human-only inference contestable
-- [Theory and factory learning](../theory/open-ended-theory-learning-and-factory-learning-close-the-same.md) — recurrent criticism connects theory use to production changes
-- [Open-ended construction builds an object and a theory of it](../theory/open-ended-construction-builds-an-object-and-a-theory-of-it.md) — why construction that discovers an object's organization also produces a theory of it
-- [Holding a program theory means sustaining coherent search under delayed feedback](../theory/program-theory-sustains-search-under-delayed-feedback.md) — possession is tested by coherent search, not a right first change
-- [Project-theory possession compares new demands with existing organization](../theory/project-theory-relates-new-demands-to-existing-organization.md) — relating a demand to existing responsibilities before adding parallel structure
-- [Natural-language project state may specialize weight-resident search heuristics](../theory/natural-language-project-state-specializes-search-heuristics.md) — stated theory and history steer heuristics the model already holds
-- [Methodology and its live theory fallback form a two-layer execution system](../theory/theory-and-methodology-form-a-two-layer-execution-system.md) — where theory still executes once methodology exists
-- [Theory building and capacity building make the same kind of fallible commitment](../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md) — explanatory and constructive commitments differ in how they are retracted
-- [Under structured shifts, revising a theory should take fewer observations than reconstructing it](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — the open payoff conjecture for retaining theories
-- [Citing retained theory at the decision point is a mediation trace](../theory/citing-retained-theory-at-the-decision-point-is-a-mediation-trace.md) — cheap evidence a theory was consumed, not that it was used well
-- [A retained-theory intervention isolates one surface](../theory/retained-theory-intervention-isolates-one-explicit-surface.md) — what an ablation can show, and what it cannot
-- [The 2026-08-30 Commonplace revision used retained theory to guide computational search](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md) — observed episode; the operator selected for global fit
+## The agent cited the theory. Did it matter?
+
+- [A citation at the decision point](../theory/citing-retained-theory-at-the-decision-point-is-a-mediation-trace.md) is evidence the agent consulted the theory, not that it used it well. [Withhold or replace the text](../theory/retained-theory-intervention-isolates-one-explicit-surface.md) to test its contribution without assuming it was the only place the idea survived.
+- [Truth, test record and fit](../theory/a-claims-test-record-does-not-determine-its-fit-in-a-working-theory.md) — a claim can [help a system choose what to try](../theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) when no fixed check settles the issue. [Usefulness is not an independent test](../theory/system-use-provides-evidence-of-theory-fit-not-an-independent-test.md) of the claim.
+- [Disconnected evidence](../theory/disconnected-witnesses-do-not-establish-a-causal-path-through-theory.md) — do the examples of use, criticism and later revision belong to the same sequence of decisions? [Even a connected sequence](../theory/a-complete-theory-path-does-not-establish-improved-capacity.md) need not show improved capacity.
+- [Commonplace's research questions](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) separate building theories from learning. One proposed payoff: after conditions change, [revising a theory may take fewer observations than starting over](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md).
+
+## Does the coding agent understand the project?
+
+- [Naur's human-only conclusion](../theory/naur-equates-machine-execution-with-formulated-criteria.md) — what would rule out computational understanding? When feedback is delayed, look for [coherent search across retries](../theory/program-theory-sustains-search-under-delayed-feedback.md), not just a correct first patch.
+- [A new request or an existing responsibility?](../theory/project-theory-relates-new-demands-to-existing-organization.md) — check how the agent relates the demand to the current design before it builds a parallel implementation.
+- [How project history could steer search](../theory/natural-language-project-state-specializes-search-heuristics.md) — the model may already know how to search but lack the project's assumptions and failed attempts. In [one Commonplace revision](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md), theory guided the agent's search while a human judged overall fit.
+- [Building an object and a theory of it](../theory/open-ended-construction-builds-an-object-and-a-theory-of-it.md) — what must a builder discover about the object's organization? Compare [retracting an explanation with undoing a design commitment](../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md).
+- [When the procedure runs out](../theory/theory-and-methodology-form-a-two-layer-execution-system.md) — why the underlying theory may still be needed during execution. Compare [coordinating factory development](../theory/addressable-theory-can-coordinate-heterogeneous-factory-development.md) with [learning from production by revising the theory](../theory/open-ended-theory-learning-and-factory-learning-close-the-same.md).
 
 ## Related Tags
 
-- [self-improving-systems](./self-improving-systems-README.md) — the parent: one way a system changes its own organization
-- [improvement-loop](./improvement-loop-README.md) — the search and retention machinery; shares the theory-guided-search notes
-- [software-factory](./software-factory-README.md) — an open-domain theory builder becomes a software house when new domains require changes to its production machinery
-- [reflection](./reflection-README.md) — a reflective builder's method texts meet the same conditions
-- [warranted-autonomy](./warranted-autonomy-README.md) — which of a builder's decisions computation can take without a human
-- [continual-learning](./continual-learning-README.md) — learning over time, without the requirement to criticize stated content
+- [Software factory](./software-factory-README.md) — how a team builds and changes production machinery for a family of products.
+- [Reflection](./reflection-README.md) — when the system can inspect and revise its own methods.
+- [Warranted autonomy](./warranted-autonomy-README.md) — which of the builder's decisions a program can take over from a person.
+- [Continual learning](./continual-learning-README.md) — learning across experiences without necessarily criticizing stated theories.

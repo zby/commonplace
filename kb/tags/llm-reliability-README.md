@@ -1,59 +1,50 @@
 ---
-description: "Diagnosing and correcting LLM output deviations through specification, conformance and execution checks, with the governing reference made explicit."
+description: "Why an LLM answer missed a requirement, when to retry or rewrite, which checks can catch the error and where to intervene in a workflow."
 type: types/tag-readme.md
 ---
 
 # LLM reliability
 
-How LLM outputs depart from intended requirements, and how to prevent, detect or correct those departures. Assign this tag to substantive accounts of specification gaps, interpreter conformance, execution variation or their remedies, including oracles and architectural separation. [Evaluation](./evaluation-README.md) covers what a check establishes; this tag requires a connection to deviation or correction. Diagnosis must name the governing reference.
+Use this tag for substantive work on how model outputs depart from requirements or how to prevent, detect or correct those departures. This includes gaps in the specification, failures to follow it, variation across runs, checks on results and ways to separate responsibilities in the system. [Evaluation](./evaluation-README.md) asks what a check establishes. This tag requires a connection to deviation or correction.
 
-## The Taxonomy
+Name the standard the answer is being judged against. [Three-way diagnosis](../theory/llm-output-deviation-requires-three-way-diagnosis.md) separates what the user wanted, what the instructions allowed and what the model produced. Different repairs target different gaps.
 
-- [LLM output deviation requires three-way diagnosis](../theory/llm-output-deviation-requires-three-way-diagnosis.md) — the synthesis: the three diagnostic questions, why prompt narrowing, error correction, and sampling control target different relations and so cannot completely substitute for one another, and how to tell the three apart empirically
-- [Prompting changes failure diagnosis with the semantic reference](../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — distinguishes package conformance, the adjudicated English requirement and behavioral prediction
-- [Clear instructions can compose into an unsettled contract](../theory/clear-instructions-can-compose-into-an-unsettled-contract.md) — the JSON/exception case exposes uncertainty in which obligations apply before diagnosing interpreter failure
-- [out-of-spec-output-is-a-failure-of-the-interpreter-not-the-spec](../theory/out-of-spec-output-is-a-failure-of-the-interpreter-not-the-spec.md) — source 2, interpreter failure: the output falls outside what the spec allows; a property of the interpreter, with the worked failure catalogue
-- [traditional-software-can-bracket-executor-conformance-llm-systems](../theory/traditional-software-can-bracket-executor-conformance-llm-systems.md) — scopes the executor-conformance comparison to ordinary English instruction execution
-- [execution-indeterminism-is-a-property-of-the-sampling-process](../theory/execution-indeterminism-is-a-property-of-the-sampling-process.md) — source 3: the same prompt gives different outputs across runs; a property of the sampling process, theoretically eliminable
-- [LLM debugging separates specification gaps, instruction violations, and run-to-run variation](../theory/llm-debugging-starts-with-retry-versus-rewrite-triage.md) — three checks for choosing a debugging move; failure frequency alone cannot identify the defect
+## Should I rewrite the prompt, retry or check the output?
 
-## Error Correction Theory
+- [Debug a failed run](../theory/llm-debugging-starts-with-retry-versus-rewrite-triage.md) — could the model follow the instructions and still disappoint the user? Did this answer violate them? What changes on a retry? The failure rate alone can't tell you.
+- [Which meaning governs?](../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — distinguish a requirement stated in English from behavior defined by a particular model and decoding procedure. [Why the executor matters](../theory/traditional-software-can-bracket-executor-conformance-llm-systems.md) compares following English instructions with running conventional software.
+- [Two clear rules collide](../theory/clear-instructions-can-compose-into-an-unsettled-contract.md) — does an exception override a JSON-only instruction? A [successful guess](../theory/silent-disambiguation-is-the-semantic-analogue-of-tool-fallback.md) can hide the fact that nobody settled the question.
+- [The rule already excludes the answer](../theory/out-of-spec-output-is-a-failure-of-the-interpreter-not-the-spec.md) — look for a failure to follow the specification rather than a missing requirement.
+- [What changed between runs?](../theory/execution-indeterminism-is-a-property-of-the-sampling-process.md) — even without random sampling, check for changes in the assembled input and in numerical results under different batching conditions.
 
-- [error-correction-works-above-chance-oracles-with-decorrelated-checks](../theory/error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — the core theory: error correction is viable when oracles have discriminative power (TPR > FPR) and checks are decorrelated; amplification cost scales with 1/(TPR-FPR)²
-- [systematic-prompt-variation-serves-verification-and-diagnosis-not-explanatory-reach-testing](../theory/systematic-prompt-variation-serves-verification-and-diagnosis-not.md) — controlled framing changes do two different jobs here: decorrelate weak checks for verification and expose brittleness under semantically fixed prompts; distinct from Deutsch's explanatory-reach test
+## The answer sounds right. What could be wrong?
 
-## Oracle Theory
+- [A shared finding](../sources/from-single-to-multi-llm-hallucination-mds.ingest.md) may appear in only one of the documents being summarized. In [science summaries](../sources/peters-chin-yee-llm-generalization-bias.ingest.md), a finding about one sample can turn into a general claim.
+- [Plausibility versus logical validity](../sources/llm-validity-plausibility-conflation-content-effects.ingest.md) — does a familiar conclusion make weak reasoning look stronger? [Assigned personas](../sources/persona-assigned-llms-motivated-reasoning.ingest.md) can also change how a model judges evidence.
+- [The model rejected the distraction](../theory/context-contamination-operates-below-an-agents-compliance-reasoning.md) — a controlled test still found shifts in stance. Refusing an instruction and escaping its influence are different outcomes.
+- [The handbook already has the rule](../theory/knowledge-storage-does-not-imply-contextual-activation.md) — first ask whether the agent saw it, then whether it affected the decision. [Maintaining review questions](../theory/elicitation-requires-maintained-question-generation-systems.md) can help elicit knowledge the agent rarely uses unprompted.
 
-- [oracle-strength-spectrum](../theory/oracle-strength-spectrum.md) — oracle strength as a gradient from hard (deterministic) to no oracle (vibes); the engineering move is to harden oracles progressively
-- [reliability-dimensions-map-to-oracle-hardening-stages](../theory/reliability-dimensions-identify-different-verification-questions.md) — Rabanser et al.'s four reliability dimensions each target a different oracle question; each can be hardened independently
-- [the-augmentation-automation-boundary-is-discrimination-not-accuracy](../theory/the-augmentation-automation-boundary-is-discrimination-not-accuracy.md) — crossing from augmentation to automation requires per-instance discrimination, which is empirically stagnant; external oracle construction is the practical path
-- [knowledge-storage-does-not-imply-contextual-activation](../theory/knowledge-storage-does-not-imply-contextual-activation.md) — relevant knowledge can be present but remain unelicited; activation failure appears when probe retrievability is high but spontaneous emergence is low
-- [elicitation-requires-maintained-question-generation-systems](../theory/elicitation-requires-maintained-question-generation-systems.md) — strategies for closing the activation gap, ordered by expertise required; composes probes into maintained review architectures
-- [the-boundary-of-automation-is-the-boundary-of-verification](../theory/the-boundary-of-automation-is-the-boundary-of-verification.md) — synthesis: three independent lines of evidence (oracle theory, labor economics, frontier-lab predictions) converge on verification cost as the structural determinant of automation
-- [evaluation automation is phase-gated by comprehension](../theory/evaluation-automation-is-phase-gated-by-comprehension.md) — phase model inside evaluation loops: automation only generalizes after manual comprehension and calibrated specification produce discriminative judges
+## Can I trust the judge on this case?
 
-## Aggregation & Correction
+- An [oracle](../theory/oracle-strength-spectrum.md) is a way to check a result. How cheaply and reliably can it check the property you need? [Consistency, robustness, predictability and safety](../theory/reliability-dimensions-identify-different-verification-questions.md) call for different checks.
+- [Confidence in the next token](../theory/generation-confidence-does-not-by-itself-certify-soundness.md) does not certify truth or valid reasoning. [Two thresholds on the same signal](../theory/thresholding-monotone-transforms-does-not-add-an-independent-check.md) can tighten acceptance without providing an independent check.
+- [When can the judge take over?](../theory/the-augmentation-automation-boundary-is-discrimination-not-accuracy.md) — a high average score doesn't identify which individual answers to reject. Compare [what verification costs](../theory/the-boundary-of-automation-is-the-boundary-of-verification.md) with [what you need to understand before automating evaluation](../theory/evaluation-automation-is-phase-gated-by-comprehension.md).
+- [Extract checks from observed behavior](../theory/spec-mining-as-codification.md) when a pattern can become a deterministic test. For content errors that pass structural validation, see [semantic review](../theory/semantic-review-catches-content-errors-that-structural-validation.md).
 
-- [synthesis-is-not-error-correction](../theory/synthesis-is-not-error-correction.md) — merging agent outputs propagates errors; voting discards minorities and corrects them; the aggregation operation must match the decomposition structure
+## Would a second opinion catch the mistake?
 
-## Architectural Responses
+- [When repeated checks can correct errors](../theory/error-correction-works-above-chance-oracles-with-decorrelated-checks.md) — does the judge pass good answers more often than bad ones? How often do the checks fail together?
+- [Merging versus voting](../theory/synthesis-is-not-error-correction.md) — a synthesis can preserve a lone error. Voting can discard it when agents answer the same question, but cannot recover a missing contribution from a different subtask.
+- [Varying a prompt](../theory/systematic-prompt-variation-serves-verification-and-diagnosis-not.md) can test sensitivity to wording or try to make checks fail differently. Keep the task fixed. In [Ma et al.'s coding study](https://arxiv.org/pdf/2509.13680), a high score did not guarantee stability under changes in tone. See the [study analysis](../sources/prompt-stability-code-llms-emotion-personality-variations.ingest.md) for sample size and uncertainty.
 
-- [scheduler-llm-separation-exploits-an-error-correction-asymmetry](../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — separation works because bookkeeping admits cheap error correction (hard oracles) while semantic work resists it; mixing forces bookkeeping onto the expensive substrate (also [computational-model](./computational-model-README.md))
-- [specification-level-separation-recovers-scoping-before-it-recovers-error-correction](../theory/specification-level-separation-recovers-scoping-before-it-recovers.md) — OpenProse-like DSLs recover frame isolation before gaining hard-oracle bookkeeping; an intermediate regime (also [computational-model](./computational-model-README.md))
+## Where should the workflow intervene?
 
-## Related notes in other areas
-
-- [enforcement-without-structured-recovery-is-incomplete](../theory/enforcement-without-structured-recovery-is-incomplete.md) (learning-theory, constraining) — the enforcement gradient covers detection and blocking but not recovery; oracle strength constrains viable recovery strategies
-- [semantic-review-catches-content-errors-that-structural-validation-cannot](../theory/semantic-review-catches-content-errors-that-structural-validation.md) (kb-maintenance) — four semantic checks that are decorrelated weak oracles for content errors
-- [spec-mining-as-codification](../theory/spec-mining-as-codification.md) (learning-theory) — the manufacturing step: extracting deterministic checks from observed behavior to construct oracles
-- [silent disambiguation is the semantic analogue of tool fallback](../theory/silent-disambiguation-is-the-semantic-analogue-of-tool-fallback.md) (observability, computational-model) — adjacent distinction: some bad outcomes come from hidden semantic recovery after an ambiguous spec, not from interpreter failure inside a clear spec
-
-## Sources
-
-- [Ma et al. (Sep 2025) — Prompt Stability in Code LLMs](https://arxiv.org/pdf/2509.13680) — empirical evidence: separates all three phenomena methodologically; performance-stability decoupling confirms they are independent
+- [Inspect the handoff to code](../theory/llm-code-boundaries-are-natural-checkpoints.md) — replay the arguments. A deterministic program can faithfully execute the wrong request.
+- [Move bookkeeping into code](../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) when state transitions admit cheap checks. [Making control flow explicit](../theory/specification-level-separation-recovers-scoping-before-it-recovers.md) can isolate work without ensuring the model enforces every transition.
+- [After blocking a bad result](../theory/enforcement-without-structured-recovery-is-incomplete.md) — choose between correction, fallback and escalation based on what the check tells you.
 
 ## Related Tags
 
-- [prompt-semantics](./prompt-semantics-README.md) — neighbour: which reference governs a prompt
-- [learning-theory](./learning-theory-README.md) — the parent: oracle and verification theory applied here to LLM output deviations
-- [computational-model](./computational-model-README.md) — the scheduling architecture that separation notes describe; error correction explains *why* it works
+- [Learning theory](./learning-theory-README.md) — the parent area. Keep both tags for work on LLM reliability, even if the system never learns.
+- [Prompt semantics](./prompt-semantics-README.md) — what fixes the meaning of an instruction and how to inspect it.
+- [Computational model](./computational-model-README.md) — how instructions, state and scheduling shape execution across calls.
