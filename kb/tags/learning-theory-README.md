@@ -1,45 +1,56 @@
 ---
-description: "Curated head for the learning-theory tag — how systems learn, verify, and improve: accumulation, continual learning, verification, memory, and self-improvement, anchored on selection-based learning, with routes through its child areas"
+description: "How systems learn, verify and improve: what changes across runs, which lessons to keep, why mistakes recur and what a check can establish."
 type: types/tag-readme.md
 ---
 
 # Learning theory
 
-This tag gathers theory of how systems learn, verify, and improve: accumulation and generalization, continual learning after deployment, verification and error correction, memory architecture, and self-improvement. The anchor is [selection-based learning](../theory/definitions/selection-based-learning.md): each change to what a system retains for its later work is proposed, judged and can be rejected, with whether a change made the system better left as a separate question. Its members span notes and external system analyses, and apply to any system that adapts through retained artifacts, not only to KBs. [Continual learning](./continual-learning-README.md) includes learning from successive experiences, whether through weight updates or changes elsewhere in the system. Nearby but different: [self-improving-systems](./self-improving-systems-README.md) holds systems that make operative changes to their own organization, while this tag covers learning in general, whether or not the learner revises itself.
+Use this tag for substantive work on how systems learn, verify or improve. It covers accumulation and generalization, learning after deployment, memory, error correction and self-improvement. In [selection-based learning](../theory/definitions/selection-based-learning.md), each proposed change to what the system keeps for later work can be rejected. Acceptance alone doesn't show that later work improved. Learning can also happen through direct updates, and the learner need not revise its own organization.
 
-Work also qualifies when it substantively meets the inclusion condition of a declared child: [continual-learning](./continual-learning-README.md), [constraining](./constraining-README.md), [discovery](./discovery-README.md), [artifact-analysis](./artifact-analysis-README.md), [agent-memory](./agent-memory-README.md), [llm-reliability](./llm-reliability-README.md), or [self-improving-systems](./self-improving-systems-README.md). Their definitions, mechanisms, and boundary analyses belong here without a separate claim of learning or retained improvement. This is inclusion in a subject area, not evidence that the system under discussion learns.
+Work that meets any of the seven child areas' inclusion rules below also qualifies. That includes definitions, mechanisms and boundary cases, even when the system under study never learns. Mention alone doesn't qualify. For how to design a comparison, see [evaluation](./evaluation-README.md); for what to put in one model call, see [context engineering](./context-engineering-README.md). Neither question alone establishes a learning-theory topic.
 
-**Accumulation** — adding knowledge to the store — is the most basic learning operation, with [explanatory-reach](../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md) as its key property: facts sit at the low end, theories at the high end. Accumulated knowledge is transformed by [constraining](../theory/definitions/constraining.md) and by working use-shaped artifacts out from it ([theory and methodology form a two-layer execution system](../theory/theory-and-methodology-form-a-two-layer-execution-system.md)); the conjecture phase of the [discovery lifecycle](../theory/definitions/discovery-lifecycle.md) posits the high-explanatory-reach theories that are accumulation's most valuable items, and [recognition](../theory/recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) is the expensive step in getting there.
+## Which child area fits?
 
-## Major child areas
+- [Continual learning](./continual-learning-README.md) — what changes or gets forgotten across successive experiences, in the model's weights or elsewhere?
+- [Self-improving systems](./self-improving-systems-README.md) — when does evidence change how the system itself operates? Start here for improvement loops, reflection and autonomy.
+- [Agent memory](./agent-memory-README.md) — what survives a session, how is it retrieved and when can it contaminate later work?
+- [Artifact analysis](./artifact-analysis-README.md) — where does a retained instruction live, what form does it take, where did it come from and what gives it authority?
+- [Discovery](./discovery-README.md) — how do we propose, test and accept an explanation that goes beyond the examples?
+- [Constraining](./constraining-README.md) — which choices should a convention settle, which should code enforce and which should we reopen?
+- [LLM reliability](./llm-reliability-README.md) — how do model outputs depart from requirements, and how can we detect, prevent or correct those errors?
 
-These child tags route major parts of the area. A few fundamentals carry only the parent tag: [Learning is not only about generality](../theory/learning-is-not-only-about-generality.md) (Simon's definition of learning) and [LLM learning phases fall between human learning modes](../theory/llm-learning-phases-fall-between-human-learning-modes.md). Outside the notes collection, [trace-learning techniques in related systems](../agent-memory-systems/trace-learning-techniques-in-related-systems.md) compares the external systems that learn from their own traces.
+## What changed if the model stayed the same?
 
-- [continual-learning](./continual-learning-README.md) — learning across successive experiences, including changes selected in response to use
-- [constraining](./constraining-README.md) — narrowing the interpretation space, from conventions to deterministic code; codification, relaxing, and the decision heuristics
-- [discovery](./discovery-README.md) — positing a general concept and recognizing particulars as its instances; explanatory-reach as what it produces
-- [artifact-analysis](./artifact-analysis-README.md) — the four-field vocabulary (substrate, form, lineage, authority) for retained behavior-shaping artifacts
-- [agent-memory](./agent-memory-README.md) — memory architecture: spaces, contamination, policy learnability, and the crosscutting decomposition
-- [llm-reliability](./llm-reliability-README.md) — oracle theory, error correction, and the deviation taxonomy; the area applies verification concepts to LLM output deviations
-- [self-improving-systems](./self-improving-systems-README.md) — systems that make operative, evidence-responsive changes to their own organization, from gradient learners to selection-based learners; its children cover selection-based learning, the improvement loop, reflection and warranted autonomy
+- [Did the system learn?](../theory/learning-is-not-only-about-generality.md) — Simon's definition includes doing the same job faster, more cheaply or more reliably, even if the system handles no new cases.
+- [Follow feedback across runs](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — a failure can change a prompt, rule or tool that later runs use without changing model weights. [Personalization](../theory/memory-backed-personalization-can-look-like-model-improvement.md) can make a model appear more capable when the system just knows more about one user.
+- [Compare learning timescales](../theory/llm-learning-phases-fall-between-human-learning-modes.md) — how training and adaptation within a conversation compare with human learning. For a historical comparison of systems that reuse their own run records, see [trace-learning techniques](../agent-memory-systems/trace-learning-techniques-in-related-systems.md).
+- [Reassess old notes after a model upgrade](../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) — a stronger model may no longer need a reminder, but it still needs a record of local decisions.
 
-## Start here
+## A run succeeded. What should we keep?
 
-- [Selection-based learning](../theory/definitions/selection-based-learning.md) — learning by decided changes to what a system retains for its later work; names the process Commonplace runs, not an improved outcome
-- [Program refinement](../theory/definitions/program-refinement.md) — one artifact's permitted behaviors inside another's; a checked narrowing is a refinement step, an unchecked output a candidate
-- [Deployed systems can learn from feedback with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) — persistent cross-session adaptation through retained behavior-shaping artifacts, without weight updates
-- [Learning is not only about generality](../theory/learning-is-not-only-about-generality.md) — accumulation with explanatory-reach as its key property; Simon's definition grounds the decomposition
-- [Prompting changes failure diagnosis with the semantic reference](../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — reference choice separates conformance, requirement adequacy and the inspection burden
-- [The verifiability gradient](../theory/verifiability-gradient.md) — compares task-specific checks, reset conditions and retry costs
-- [Constraining and extraction can trade generality for reliability, speed, or cost](../theory/constraining-and-extraction-both-trade-generality-for-reliability.md) — how the two transforming mechanisms relate
-- [Recognition, not linking, is the hard problem in knowledge systems](../theory/recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — where connecting knowledge actually costs, and how naming amortizes it
-- [Implementations do not establish shared semantics](../theory/implementations-do-not-establish-shared-semantics.md) — agreement on tests supports scoped conformance claims, not the inference from formalized consumers to symbolic inputs
-- [A governing reference fixes conformance, not notation](../theory/a-governing-reference-fixes-conformance-not-notation.md) — selecting a reference fixes the test for conformance, not adequacy to the requirement
-- [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — conjectured structural condition for block-and-interface inspection and classification of opacity obstacles
-- [Locating an intervention point does not establish safe repair](../theory/locating-an-intervention-point-does-not-establish-safe-repair.md) — separates locating an interpretable feature or editable unit from verifying that a repair preserves required invariants
+- [Keep the case or teach a rule?](../theory/checked-outcome-licenses-episode-retention-not-abstraction.md) — a checked result can justify saving the episode. Did the recorded steps produce it, and where else would that explanation hold?
+- [Does the lesson add anything?](../theory/choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md) — even sound advice may duplicate a capability the learner already has.
+- [Recognition before linking](../theory/recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — seeing the same structure in different cases costs more than recording the connection. Naming it can make the next match cheaper.
+- [Explanatory-reach](../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md) — what questions beyond the original one can the explanation help answer? The [discovery lifecycle](../theory/definitions/discovery-lifecycle.md) follows a conjecture from proposal through testing.
+- [From theory to procedure](../theory/theory-and-methodology-form-a-two-layer-execution-system.md) — when routine instructions don't cover the case, return to the theory behind them. Compare [constraining](../theory/definitions/constraining.md) with [extracting a specialized procedure](../theory/constraining-and-extraction-both-trade-generality-for-reliability.md) when trading breadth for speed, cost or reliability.
+
+## We recorded a fix. Why did the mistake recur?
+
+- [Storage, retrieval and use](../theory/knowledge-storage-does-not-imply-contextual-activation.md) — was the lesson available, did the agent see it, and did seeing it change the decision?
+- [Turn the incident into a check](../theory/oracle-accumulation-improves-the-selection-environment.md) — compare telling the next agent what to do with screening future proposals for the same defect.
+- [Which instruction should change?](../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) — trace a failure back through interacting rules when the result doesn't identify the culprit.
+- [Single-loop and double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md) — can the learner change the criterion for accepting a proposal or only find better ways to meet it?
+- [Accumulation or compounding?](../theory/improvements-can-accumulate-without-compounding.md) — did earlier gains persist, or did they also make the next improvement easier? Look for [evidence in later work](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md), beyond the score that won acceptance.
+
+## What did the check actually establish?
+
+- [The verifiability gradient](../theory/verifiability-gradient.md) — how hard is it to check the answer, reset and retry? Even a [cheap, reliable check](../theory/oracle-strength-spectrum.md) can target the wrong property.
+- [Diagnose a prompt failure](../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) — did execution deviate from the agreed meaning, or did the request itself miss the need? [Choosing a reference](../theory/a-governing-reference-fixes-conformance-not-notation.md) fixes what counts as conformance, regardless of notation.
+- [Do two implementations mean the same thing?](../theory/implementations-do-not-establish-shared-semantics.md) — agreement on tests supports a limited claim, not shared meaning for all inputs.
+- [Program refinement](../theory/definitions/program-refinement.md) — does the new version permit only behaviors the old one allowed? An unchecked rewrite is still a candidate.
+- [When can I inspect one part in isolation?](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — a conjecture about dependencies visible before inspection and the accuracy of interface summaries.
+- [Finding a fault versus verifying a repair](../theory/locating-an-intervention-point-does-not-establish-safe-repair.md) — locating an editable unit doesn't show that changing it preserves everything else that must still work.
 
 ## Related Tags
 
-- [evaluation](./evaluation-README.md) — where learning claims meet oracles, warrant, and experiment design
-- [document-system](./document-system-README.md) — the type ladder (text→note→structured-claim) instantiates the constraining gradient for documents
-- [context-engineering](./context-engineering-README.md) — where in-context learning meets the system layer that selects and organizes knowledge
+- [Document system](./document-system-README.md) — how document types and schemas constrain what a writer can express and what a validator can check.
