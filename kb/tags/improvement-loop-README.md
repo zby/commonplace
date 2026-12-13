@@ -1,58 +1,65 @@
 ---
-description: "Curated head for the improvement-loop tag — proposal-selection loops: search for candidates, reject-capable evaluation, operative retention, search control, backtracking, and oracle quality"
+description: "How systems find possible improvements, decide which changes to reject and put accepted changes to work. Includes search control, backtracking and failures of evaluation."
 type: types/tag-readme.md
 ---
 
 # improvement-loop
 
-How improvement candidates are searched for, evaluated with the possibility of rejection, and retained so that later operation depends on them. Assign this tag to work on these functions, their coordination and failure, or their boundary with direct updates that adopt a change without a separate candidate-admission decision. The establishing note is [a proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md). A recurring task loop alone is insufficient: the subject must be how a change becomes a candidate, is selected, or affects later operation. [Theory-builder](./theory-builder-README.md) covers the stated theories guiding the work and criticism of their content; work on how that criticism controls candidate search can carry both tags. A child of [self-improving-systems](./self-improving-systems-README.md).
+How does a possible change become part of what a system does next time? In a [proposal-selection improvement loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), search produces candidates, evaluation can reject them and retention puts accepted changes to work. Learning this way is [selection-based learning](../theory/definitions/selection-based-learning.md).
 
-The distinction from [continual-learning](./continual-learning-README.md) is **how changes are selected** versus **what a system learns across successive experiences**. Candidate search, rejection, backtracking, and acceptance belong here even when the retained form is unspecified. A durable artifact alone does not establish a proposal-selection loop. Assign both tags when the note develops both how a change is selected and what the system learns across experiences.
+Use this tag for substantive work on any of these functions, how they work together or fail, or how they differ from direct updates with no separate acceptance decision. Work on finding candidate improvements qualifies even if the form of retention is unknown. Repeating a task or saving a record is not enough.
 
-## Loop structure
+This is a child of [self-improving-systems](./self-improving-systems-README.md). Keep both tags. Add [continual-learning](./continual-learning-README.md) for work that also examines what the system learns across experiences. Use [theory-builder](./theory-builder-README.md) for work on stated theories and criticism of their content; use both when that criticism directs candidate search.
 
-- [Test-gated reuse of orchestration strategies](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — candidate strategies pass separate fit and promotion checks before later reuse
-- [Testing model-generated instructions can yield a reusable choice of procedure](../theory/testing-model-generated-instructions-can-yield-a-reusable-choice.md) — testing chooses a candidate procedure and retention preserves that evaluated choice for reuse
+## Trace a change from proposal to reuse
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — the three required functions
-- [An omitted improvement-loop function and a frozen one need different repairs](../theory/an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md) — five systems with frozen functions, and why a direct update lacks a gate without omitting one
-- [False-positive generation is filtered; false-positive acceptance becomes operative](../theory/false-positive-generation-is-filtered-before-retention.md) — why errors at acceptance cost more than errors at generation
-- [Distinct residue classes require distinct functions in a self-improving architecture](../theory/residue-classes-need-different-mechanisms-so-architecture-is-mixed.md) — different reasons a decision stays untransferred point to different missing functions
+- [A change to tag guides](../theory/evidence/tag-readme-trace-as-self-improving-loop.md) — follow the division of work between maintainer, agent and validator through adoption and later use.
+- [Missing or frozen?](../theory/an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md) — distinguish a required step nobody performs from one the system cannot revise. A direct update needs no acceptance gate.
+- [Decisions still left to people](../theory/residue-classes-need-different-mechanisms-so-architecture-is-mixed.md) — distinguish missing information, inadequate checks, unresolved authority and decisions that arise too late.
+- [Tested instructions](../theory/testing-model-generated-instructions-can-yield-a-reusable-choice.md) — why keep the winning procedure if the model can regenerate every option?
+- [Reusable orchestration strategies](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — proposed checks for task fit and promotion to a library, rather than saving a whole run.
 
-## Selection-based learning
+## What should we try next?
 
-Learning by this loop is [selection-based learning](../theory/definitions/selection-based-learning.md). Commonplace bets that a fixed-weight language model can do the selecting unaided; the [lead article](../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) argues it, untested so far.
+- [Choosing experiments before the evidence is in](../theory/open-ended-improvement-allocates-search-before-evaluation.md) — even proof requirements leave open which proofs to pursue.
+- [Lightweight search control](../theory/lightweight-search-control-does-not-license-adoption.md) — when a hunch justifies investigation but not adoption.
+- [Backtracking](../theory/backtracking-keeps-lightweight-search-control-provisional.md) — restore a usable earlier state and try another branch when evidence turns against a choice.
+- [Did the postmortem matter?](../theory/failure-explanation-changes-later-branch-decisions.md) — look for a later change in scope, priority, test or decision to stop.
+- [How project notes might steer a model](../theory/natural-language-project-state-specializes-search-heuristics.md) — intent and branch history may specialize search heuristics already in its weights.
+- [Theory-guided search in Commonplace](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md) — a revision where the model explored changes and the operator judged overall fit.
+- [Judging a search controller](../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) — compare what reaches deeper testing, including informative failures.
+- [Cost per yield](../reference/proposals/cost-per-yield-records-for-routine-controllers.md) — proposed records of cost, context and results for unattended controllers.
 
-- [Selection-based learning needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md) — costly search limits candidates to a few at a time, so a local comparison suffices even without a global value function
-- [Single-loop and double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md) — can the learner revise its criterion
-- [Revising an improvement objective is licensed from outside it](../theory/revising-an-improvement-objective-is-licensed-from-outside-it.md) — its limit
-- [Gödel machines are a proof-governed case of reflective self-modification](../theory/goedel-machines-are-a-proof-governed-case-of-self-modification.md) — a proof decides each rewrite
+## Which changes should we keep?
 
-## Search and search control
+- [Local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md) — choose among the few alternatives found without scoring every possible change.
+- [Validity and learning value](../theory/choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md) — what would a trustworthy candidate add to current capabilities?
+- [From accepted edit to general rule](../theory/an-accepted-edit-verifies-the-change-not-the-rule.md) — what a person's approval establishes here and what still needs testing elsewhere.
+- [When learned rules slow a solver](../sources/minton-utility-of-ebl-aaai88.ingest.md) — Minton weighs search savings against the recurring cost of checking whether rules apply.
+- [Bad proposals versus bad approvals](../theory/false-positive-generation-is-filtered-before-retention.md) — a rejected mistake costs effort; an accepted one can compound through reuse.
+- [Gödel machines](../theory/goedel-machines-are-a-proof-governed-case-of-self-modification.md) — what a proof must establish before the machine rewrites itself.
 
-- [Open-ended improvement must allocate search before decisive evaluation is available](../theory/open-ended-improvement-allocates-search-before-evaluation.md) — even a proof-gated loop must first choose what to develop
-- [Lightweight search control allocates further search without licensing adoption](../theory/lightweight-search-control-does-not-license-adoption.md) — the authority of a search judgment stops short of an operative change
-- [Backtracking keeps lightweight search control provisional](../theory/backtracking-keeps-lightweight-search-control-provisional.md) — restoring an earlier state keeps a heuristic branch choice revisable
-- [A search controller is tested by what it brings to stronger evaluation](../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) — judge the controller by the branches it routes on, not as acceptance claims
-- [Cost-per-yield records for routine controllers](../reference/proposals/cost-per-yield-records-for-routine-controllers.md) — proposal: record each unattended controller run's yield and context regime so controllers of unequal cost can be compared
-- [A failure explanation becomes search control only when it changes a later branch decision](../theory/failure-explanation-changes-later-branch-decisions.md) — the operative test for a retained failure explanation
-- [Natural-language project state may specialize weight-resident search heuristics](../theory/natural-language-project-state-specializes-search-heuristics.md) — intent, theory, and branch history steer heuristics the model already holds
-- [The 2026-08-30 Commonplace revision used retained theory to guide computational search](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md) — an observed loop: computational search, operator selection
+## Why do failures persist despite better scores?
 
-## Evaluation and selection
+- [When to automate evaluation](../theory/evaluation-automation-is-phase-gated-by-comprehension.md) — analyze errors and test the judge's ability to tell cases apart before optimizing.
+- [What the judge barely notices](../theory/weakly-discriminated-qualities-tend-to-be-underselected.md) — why some qualities may improve less, not necessarily decline.
+- [Beyond picking a winner](../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md) — what evidence about failed attempts could guide the next proposal?
+- [Which instruction caused the regression?](../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) — why interacting rules and hard-to-reproduce failures complicate debugging.
+- [Turn a lesson into a check](../theory/oracle-accumulation-improves-the-selection-environment.md) — a maintained test can catch a recurring fault even when nobody recalls the lesson.
 
-- [Choosing what to learn requires both validity and learning-value gates](../theory/choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md) — trustworthy to learn from is a different check from worth learning
-- [Diagnostic richness constrains outer-loop learning quality](../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md) — selection needs inspectable failure evidence, not only a winner-picking oracle
-- [Evaluation automation is phase-gated by comprehension](../theory/evaluation-automation-is-phase-gated-by-comprehension.md) — error analysis and judge discrimination come before automated optimization
-- [Weakly discriminated qualities tend to be underselected](../theory/weakly-discriminated-qualities-tend-to-be-underselected.md) — what an oracle cannot tell apart, selection does not enrich
-- [Oracle accumulation improves selection for later candidates in its maintained domain](../theory/oracle-accumulation-improves-the-selection-environment.md) — a failure kept as a maintained check improves later selection
+## Can the system change how it improves?
+
+- [Single-loop or double-loop learning?](../theory/definitions/single-loop-and-double-loop-learning.md) — for a given class of changes, can the learner revise the criterion governing later decisions?
+- [Changing the objective](../theory/revising-an-improvement-objective-is-licensed-from-outside-it.md) — distinguish repairing a proxy from replacing the goal. What outside standard could justify the latter?
+- [Can we revise again?](../theory/an-improvement-can-close-the-path-to-further-improvement.md) — a faster successor might disable the very process that produced it. Would the comparison catch that loss?
+- [Commonplace's untested bet](../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) — can a fixed-weight model with checks and tools sustain learning without human judgment on each update?
 
 ## Related Tags
 
-- [self-improving-systems](./self-improving-systems-README.md) — the parent: evidence-responsive changes to a system's own organization, whether by proposal selection or direct update
-- [theory-builder](./theory-builder-README.md) — the theories that guide search; shares the notes on theory-guided search
-- [software-factory](./software-factory-README.md) — factory revision is one target a loop can retain changes into
-- [reflection](./reflection-README.md) — loops whose retained changes pass through a self-representation
-- [warranted-autonomy](./warranted-autonomy-README.md) — which evaluation and acceptance decisions a computational actor is warranted to take
-- [robust-comparison](./robust-comparison-README.md) — one way to evaluate a candidate
-- [continual-learning](./continual-learning-README.md) — learning across successive experiences can use either proposal selection or direct updates
+- [self-improving-systems](./self-improving-systems-README.md) — parent; includes direct changes to the system's own organization in response to evidence.
+- [continual-learning](./continual-learning-README.md) — learning across experiences by selection or direct updates.
+- [theory-builder](./theory-builder-README.md) — how a system states, uses and criticizes theories.
+- [software-factory](./software-factory-README.md) — revising reusable software production machinery.
+- [reflection](./reflection-README.md) — changing a system through its representation of itself.
+- [warranted-autonomy](./warranted-autonomy-README.md) — which acceptance decisions an agent can justifiably take over.
+- [robust-comparison](./robust-comparison-README.md) — when no compatible measure favors the rival and at least one favors the candidate.

@@ -1,60 +1,67 @@
 ---
-description: Tag README — PL concepts (scoping, homoiconicity, partial evaluation, typing) applied to LLM instructions, plus the scheduling architecture that follows from context scarcity
+description: "How LLM programs run: what instructions mean, where scope is enforced, who schedules bounded calls and how state survives interruption."
 type: types/tag-readme.md
 ---
 
 # Computational model
 
-Instruction interpretation, scoping, state and orchestration of bounded LLM calls. Assign this tag to explanations or comparisons of those execution mechanisms and their limits. Merely using an LLM or tools is insufficient. [Context-engineering](./context-engineering-README.md) asks what knowledge reaches a call; this tag asks how execution works. [Learning-theory](./learning-theory-README.md) covers learning and improvement.
+Assign this tag to explanations or comparisons of how bounded LLM calls interpret instructions, how scope and state work, or how a system orchestrates calls. Include limits of these mechanisms and all members of the child tag prompt-semantics. Merely using a model or tools is insufficient. What knowledge reaches a call, how components are arranged and how systems learn are neighboring questions. Use both tags when both subjects receive substantive treatment.
 
-**The formal computational model with the LLM inside is [Bounded-context orchestration model](../theory/bounded-context-orchestration-model.md):** closed-world orchestration with explicit state and barriered batches of independent LLM calls, in a conditional select/call normal form; its generality lemma is [any symbolic program with LLM calls is a select/call program](../theory/any-symbolic-program-with-llm-calls-is-a-select-call-program.md).
+Start small with [the agent as a tool loop](../theory/agent-is-a-tool-loop.md): prompt, available actions and stopping condition. For the formal account, the [bounded-context orchestration model](../theory/bounded-context-orchestration-model.md) describes closed-world workflows with explicit state and symbolic control. The scheduler selects independent calls and waits for the batch to finish. The [select/call lemma](../theory/any-symbolic-program-with-llm-calls-is-a-select-call-program.md) gives the conditions for rewriting a program in this form and what the conversion preserves.
 
-## Foundations
+## What does the model interpret?
 
-- [Prompt semantics](./prompt-semantics-README.md) — child tag: which reference fixes a prompt's meaning, English as an approximation of model-defined behavior, and the evidence a claim about prompt behavior needs
-- [Context efficiency](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) — why context is the scarce resource; cost has two dimensions (volume and complexity) that drive the mechanisms below
-- [Bounded-context orchestration](../theory/bounded-context-orchestration-model.md) — gives closed-world orchestration with explicit state and barriered independent call batches a conditional select/call normal form
-- [LLM contexts interpret instructions and content through the same token medium](../theory/llm-context-interprets-instructions-and-content-through-one-medium.md) — instructions and data share the same representation, enabling extensibility but removing structural guardrails
-- [Context scoping](../theory/llm-context-is-composed-without-scoping.md) — selected frame inputs limit direct access; scope among supplied instructions remains a separate question
+- [Instructions and data](../theory/llm-context-interprets-instructions-and-content-through-one-medium.md) — why shared text makes extension easy but quoted content can still steer behavior.
+- [Scope](../theory/llm-context-is-composed-without-scoping.md) — restricting what enters a call need not keep a rule local within it.
+- [Code as text or operation](../theory/code-complements-weight-prompt-with-symbolic-operations.md) — distinguish who wrote a snippet from whether the model reads it or a runtime executes it.
+- [One interface for prompts and code](../theory/a-unified-interface-lets-programmers-choose-prompts-or-code.md) — what changes in input strictness and execution even when callers keep the same name.
 
-## Scheduling & Orchestration
+## How much work does an instruction leave to the call?
 
-- [agent orchestration occupies a multi-dimensional design space](../theory/a-comparison-map-for-agent-orchestration.md) — scheduler placement, persistence, coordination form, guarantee, and return artifacts vary independently
-- [agent orchestration needs coordination guarantees, not just coordination channels](../theory/agent-orchestration-needs-coordination-guarantees-not-just.md) — contamination, inconsistency, and amplification arise from different missing guarantees
-- [Statecharts and programs differ in what they show, not in what they can compute](../theory/statecharts-and-programs-differ-in-what-they-show-not-compute.md) — control visibility: recursion and data-dependent fan-out read as code; fixed reactive control reads as a chart
-- [Decomposition heuristics](../theory/decomposition-heuristics-for-bounded-context-scheduling.md) — practical rules: separate selection from joint reasoning, choose representations not subsets, save reusable intermediates
-- [LLM-mediated schedulers](../theory/llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — when the scheduler lives in an LLM conversation it degrades; three recovery strategies
-- [session history should not be the default next context](../theory/session-history-should-not-be-the-default-next-context.md) — stored history and next-context loading are separate decisions; `select` should decide what to load
-- [A context-operation interface bounds the projections its policy can realize](../theory/context-operation-interface-bounds-context-policy.md) — models context assembly as legal interface traces whose reachable projections remain distinct from policy quality
-- [What replay recovery demands depends on journal keys and mediation](../theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md) — how a replay journal matches calls and which channels the runtime mediates decide whether unrecorded input is a hazard or a cost, and who carries the rule
-- [Can a runtime own the loop while user code orchestrates LLM calls?](../notes/can-a-runtime-own-the-loop-while-user-code-orchestrates-llm-calls.md) — reply to the runtime-as-operating-system proposal: replay realizes the select/call conversion only under a restricted programming model
-- [Claude Code dynamic workflows](../agentic-systems/reviews/claude-code-dynamic-workflows.md) — shipped instance of the cluster: a harness exposing a returning `agent()` plus host-language composition beneath its frozen loop
+- [Writing styles](../theory/writing-styles-are-strategies-for-managing-underspecification.md) — five ways context files narrow the range of interpretations.
+- [Indirection](../theory/model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) — when to spell out a value depends on whether code or the model resolves the reference.
+- [Frontloading](../theory/frontloading-spares-execution-context.md) — compute known inputs before the call and insert the results to save context.
+- [Local materialization](../theory/local-materialization-should-outperform-distant-declarations.md) — would it help to render a canonical fact beside each use instead of declaring it once at a distance? An untested conjecture.
 
-## Instruction Properties
+## What should run together?
 
-- [Instruction writing styles](../theory/writing-styles-are-strategies-for-managing-underspecification.md) — five observed context-file writing styles as strategies for narrowing the interpretation space
-- [Code and prompts can share a unified interface so programmers choose between them as systems evolve](../theory/a-unified-interface-lets-programmers-choose-prompts-or-code.md) — hiding prompt versus code behind one name-bound interface avoids call-site churn while leaking strictness and runtime regime asymmetrically
-- [Local materialization should outperform distant natural-language declarations](../theory/local-materialization-should-outperform-distant-declarations.md) — untested comparison of declaration-only context with generated point-of-use views, under a single canonical maintenance authority
-- [Model-resolved indirection adds interpretation work to LLM execution](../theory/model-resolved-indirection-adds-interpretation-work-to-llm-execution.md) — distinguishes references resolved by the model from aliases expanded by a deterministic executor and makes literalization conditional on token and lifecycle costs
-- [frontloading spares execution context](../theory/frontloading-spares-execution-context.md) — partial evaluation applied to instructions: precompute known inputs and insert results to spare the consuming call's context budget
+- [Context efficiency](../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) — what one call can handle versus what all calls cost.
+- [Retrieval or reasoning?](../theory/access-burden-and-transformation-burden-are-distinct-query-dimensions.md) — would the work still be difficult with exactly the right inputs?
+- [Decomposition](../theory/decomposition-heuristics-for-bounded-context-scheduling.md) — separate selection from joint judgment, choose extracts or full inputs and save reusable results.
+- [The heaviest branch](../theory/feasibility-is-the-heaviest-forks-net-load.md) — after delegation, check the largest remaining load, including complexity and interference.
+- [Coordination guarantees](../theory/agent-orchestration-needs-coordination-guarantees-not-just.md) — distinguish contamination, disagreement across agents and errors amplified by combining results.
 
-## Error Correction & Reliability
+## Who decides what runs next?
 
-Dual-tagged with [LLM reliability](./llm-reliability-README.md), which provides the broader error theory; these claims are about the scheduling architecture.
+- [Trace a bad step](../theory/agent-runtime-analysis-should-separate-scheduling-context-state.md) — did the system choose the wrong action, assemble the wrong inputs or rely on incorrect external state?
+- [Compare runtimes](../theory/a-comparison-map-for-agent-orchestration.md) — scheduler location, coordination, guarantees and returned artifacts vary independently. Reusing a strategy differs from resuming a run.
+- [Statechart or program?](../theory/statecharts-and-programs-differ-in-what-they-show-not-compute.md) — which makes fixed reactions, recursion or data-dependent branching easier to see?
+- [Scheduling in conversation](../theory/llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — what summarizing, saving state externally and moving control into code each recover.
+- [Host language as scheduler](../theory/the-practical-scheduler-is-the-host-language.md) — compose loops that return to the caller and take different tools and stop conditions per call.
+- [Claude Code dynamic workflows](../agentic-systems/reviews/claude-code-dynamic-workflows.md) — which decisions a model-written JavaScript program controls and which the harness keeps.
 
-- [LLM output deviation requires three-way diagnosis](../theory/llm-output-deviation-requires-three-way-diagnosis.md) — specification, interpreter and execution variation require different diagnostic questions
-- [Scheduler–LLM error-correction asymmetry](../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — symbolic operations are error-correctable through redundancy while LLM bookkeeping compounds errors silently
-- [specification-level separation recovers scoping before it recovers error correction](../theory/specification-level-separation-recovers-scoping-before-it-recovers.md) — an intermediate regime where OpenProse-like DSLs recover frame isolation without hard-oracle bookkeeping
+## What survives between calls or across restarts?
 
-## Tensions
+- [Session history](../theory/session-history-should-not-be-the-default-next-context.md) — keeping a transcript need not mean loading it into the next call.
+- [Context operations](../theory/context-operation-interface-bounds-context-policy.md) — can the interface even assemble the desired view of stored state, regardless of policy?
+- [Runtime-owned loop](../notes/can-a-runtime-own-the-loop-while-user-code-orchestrates-llm-calls.md) — why replaying ordinary user code to recover orchestration requires programming restrictions.
+- [Replay journals](../theory/what-replay-recovery-demands-depends-on-journal-keys-and-mediation.md) — when an unrecorded input risks a wrong result rather than extra work. Check call matching and which channels the runtime controls.
+- [Changing code mid-run](../theory/workflow-compatibility-across-implementation-changes.md) — keep old code, preserve replay, migrate state or restart? Account for effects already produced.
 
-- Shared text supports extension but does not itself enforce scope. Explicit runtime boundaries can supply specific guarantees; adopting a model reference alone does not.
+## Did execution follow the plan?
+
+- [Three-way diagnosis](../theory/llm-output-deviation-requires-three-way-diagnosis.md) — distinguish specification gaps, interpreter errors and variation across runs.
+- [Scheduler bookkeeping](../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — when enforcing transitions in code might cost less than checking and repairing model decisions.
+- [OpenProse](../theory/specification-level-separation-recovers-scoping-before-it-recovers.md) — how a model-interpreted workflow can isolate calls without enforcing bookkeeping rules in code.
+- [Success by fallback](../theory/final-task-success-does-not-establish-intended-path-health.md) — what to record when a workaround could produce the same result.
 
 ## Related Tags
 
-- [llm-reliability](./llm-reliability-README.md) — error correction theory, oracle hardening, and reliability dimensions; explains *why* the scheduling architecture works
-- [learning-theory](./learning-theory-README.md) — how systems learn through constraining, codification, and source-derived reshaping; the computational model explains *what kind of programs* these mechanisms operate on
-- [context-engineering](./context-engineering-README.md) — the practical side: frontloading and indirection cost applied to what reaches the context
+- [Prompt semantics](./prompt-semantics-README.md) — child tag; keep computational-model on every member. Does English or an adopted model package fix meaning? What evidence supports predictions?
+- [Context engineering](./context-engineering-README.md) — routing and loading knowledge for each call.
+- [Architecture](./architecture-README.md) — how components divide responsibility.
+- [Learning theory](./learning-theory-README.md) — how systems learn and improve.
+- [LLM reliability](./llm-reliability-README.md) — detecting and correcting deviations from requirements.
 
 ---
 

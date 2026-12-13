@@ -1,59 +1,68 @@
 ---
-description: "Curated head for the artifact-analysis tag — the four-field vocabulary (substrate, form, lineage, authority) for classifying retained behavior-shaping artifacts, plus its applications"
+description: "How retained state shapes later behavior: classify its storage, form, lineage and authority to decide what to inspect, regenerate or replace."
 type: types/tag-readme.md
 ---
 
-# artifact-analysis
+# Artifact analysis
 
-[Artifact analysis](../theory/axes-of-artifact-analysis.md) classifies retained artifacts by substrate, form, lineage and authority. Assign this tag to definitions, tests or design consequences of the scheme or a field. A field distinction must change a design or maintenance conclusion; merely filling in a record is insufficient. [Document-system](./document-system-README.md) covers writing and checking documents; this tag covers retained artifacts. A child of [learning-theory](./learning-theory-README.md).
+What did the system keep, and how can it change what happens next? Use this tag for definitions, tests or design consequences of [artifact analysis](../theory/axes-of-artifact-analysis.md) or one of its fields: storage, form, lineage or authority. A field distinction must change a design or maintenance conclusion. Merely filling in the record doesn't qualify.
 
-## The scheme
+Writing or checking documents alone belongs under document-system. Use both tags when both tests hold. This is a child of learning-theory; keep both child and parent tags.
 
-- [Axes of artifact analysis](../theory/axes-of-artifact-analysis.md) — the four fields and the operative part being classified
-- [Map a design space before selecting](../theory/first-principles-analysis-maps-design-space-before-selection.md) — derive form options before inherited packages narrow the search
-- [What the four-field record exposes](../theory/the-four-field-record-exposes-an-efficiency-security-and-sovereignty.md) — efficiency, security, and sovereignty questions
-- [Memory design adds operational axes](../theory/memory-design-adds-operational-axes-to-artifact-analysis.md) — write and read policies supplement artifact classification
-- [Symbolic specification does not guarantee affordable inspection](../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) — question-relative opacity across scale, missing intermediate parts, and obfuscation; [a proposed condition](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md) behind its sources
-- [Implementations do not establish shared semantics](../theory/implementations-do-not-establish-shared-semantics.md) — modeling a consumer does not establish conformance
-- [A governing reference fixes conformance, not notation](../theory/a-governing-reference-fixes-conformance-not-notation.md) — adoption changes what counts as conforming, not how the model uses the prompt
-- [English can approximate a model-defined prompt language](../theory/english-can-approximate-a-model-defined-prompt-language.md) — clauses suggest behavioral rules; evidence must establish their fidelity
+## What should I classify?
 
-## Definitions
+A [retained artifact](../theory/definitions/retained-artifact.md) can affect later behavior. For each [operative part](../theory/definitions/operative-part.md) that makes a difference, ask:
 
-- [Retained artifact](../theory/definitions/retained-artifact.md) — persisted state consumed with behavioral consequences
-- [Operative part](../theory/definitions/operative-part.md) — the behavior-affecting portion or mechanism
-- [Storage substrate](../theory/definitions/storage-substrate.md) — where retained state persists
-- [Representational form](../theory/definitions/representational-form.md) — how the consumer uses a part suggests what to inspect first, not what the inspection can establish
-- [Lineage](../theory/definitions/lineage.md) — source dependencies determine refresh and review obligations
-- [Behavioral authority](../theory/definitions/behavioral-authority.md) — consumer, channel, and force
-- [Knowledge artifact](../theory/definitions/knowledge-artifact.md) — consumed as evidence, reference, explanation, or advice
-- [Knowledge admission criterion](../reference/definitions/knowledge-admission-criterion.md) — nameable referent, asserted property, and correction-triggering discrepancy
-- [System-definition artifact](../theory/definitions/system-definition-artifact.md) — consumed with binding operational force
+- [Storage substrate](../theory/definitions/storage-substrate.md) — where does it persist?
+- [Representational form](../theory/definitions/representational-form.md) — which distinctions does it express and how does the consumer apply them?
+- [Lineage](../theory/definitions/lineage.md) — which source changes invalidate it?
+- [Behavioral authority](../theory/definitions/behavioral-authority.md) — who uses it, through which channel, with what force?
 
-## Applications
+Use the record to [review cost, security and owner control](../theory/the-four-field-record-exposes-an-efficiency-security-and-sovereignty.md), including who can roll back a change. For a KB, [classify regions separately](../theory/artifact-classification-separates-content-kind-lineage-and-authority.md) from the document's writing contract.
 
-- [Action models and consumption paths](../theory/an-action-model-matters-only-through-its-consumption-path.md) — direct execution and model-mediated use have different authority
-- [Crystallized reasoning under context scarcity](../theory/system-definition-artifacts-are-crystallized-reasoning-under-context.md) — retained instructions avoid repeating reasoning in context
-- [Content kind, lineage, and authority](../theory/artifact-classification-separates-content-kind-lineage-and-authority.md) — separate region-level classification from whole-artifact contracts
-- [Superseded choices and beliefs](../theory/superseded-choices-are-retained-superseded-beliefs-are-not.md) — content kind determines retention and rewrite obligations
-- [Local materialization](../theory/local-materialization-should-outperform-distant-declarations.md) — conjectures benefits of generated local views over distant declarations
-- [Consumption channels deliver force](../theory/a-consumption-channel-delivers-force-without-the-history-that.md) — channel position can confer authority without earned provenance
-- [Six Commonplace paths](../reports/retained/six-commonplace-paths-establish-broad-addressability-not-completeness.md) — broad authority-path coverage leaves completeness open
-- [Fixed triple, changed use](../theory/evidence/consumer-channel-and-force-can-stay-fixed-while-the-governed-use.md) — consumer, channel and force do not identify a path without its applicability
-- [Stale self-description](../theory/stale-self-description-conceals-its-own-staleness.md) — the detecting process consults the artifact that drifted
-- [Attempted recovery identifies informational gaps](../theory/documentation-generates-the-system-rather-than-describing-it.md) — recoverability alone establishes neither provenance nor authority
-- [Seven documentation cases](../theory/evidence/seven-documentation-cases-left-routing-and-synthesis.md) — dependency and drift checks distinguish copies from useful synthesis
-- [Verification needs a typed target](../theory/verification-needs-a-typed-target-before-it-needs-an-oracle.md) — classification supplies the domain for reusable checks
-- [Strategies and run state](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — different consumption roles justify different retention policies
-- [Continuity across durable carriers](../theory/regenerable-software-splits-continuity-across-durable-carriers.md) — software regeneration splits behaviour and rationale across tests, contracts and explanations while preserving unrecoverable history
-- [RLM, λ-RLM, Tendril, and llm-do](../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) — restriction and persistence distinguish generated capabilities
-- [Adaptation survey and memory governance](../theory/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md) — the four fields expose governance gaps
-- [Compiled memory views](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) — lineage and authority govern regeneration and drift checks
-- [Code as prompt or symbolic operation](../theory/code-complements-weight-prompt-with-symbolic-operations.md) — consumption path changes what the same artifact does
-- [Commitment creates new ground truth](../theory/commitment-not-derivation-creates-new-ground-truth.md) — added resolutions require supersession rather than recomputation
-- [Schema deferral and database authority](../theory/files-defer-centralized-schema-commitment-until-invariants-stabilize.md) — centralization and canonicality are separate commitments
-- [Edge ownership and storage choice](../theory/many-to-many-edge-state-is-where-files-yield-to-a-database.md) — moving a record changes substrate, not its authority
-- [Explicit retention and selective revision](../theory/only-explicit-retention-is-durable-writable-and-addressable.md) — compare forms through available operations and collateral effects
-- [Reproduction does not transfer authority](../theory/parametric-reproduction-cannot-replace-an-authoritative-record.md) — replacement needs governed identity and revision guarantees
-- [Production methods and representational forms](../theory/the-bitter-lesson-selects-production-methods-not-representational.md) — learning an artifact does not determine its form
-- [Representational-form coevolution](../theory/treat-continual-learning-as-representational-form-coevolution.md) — forms differ in update pace, review, and credit assignment
+## Does it advise or direct action?
+
+- One file can be a [knowledge artifact](../theory/definitions/knowledge-artifact.md) when consulted as evidence and a [system-definition artifact](../theory/definitions/system-definition-artifact.md) when it routes or validates work.
+- [Knowledge admission](../reference/definitions/knowledge-admission-criterion.md) — what does the claim answer to, and what would trigger correction?
+- [Action models](../theory/an-action-model-matters-only-through-its-consumption-path.md) — does the agent consult one to choose an action or act directly?
+- [Playbooks](../theory/system-definition-artifacts-are-crystallized-reasoning-under-context.md) — which rules save reasoning and which still bind with unlimited context?
+- [Unauthorized promotion](../theory/a-consumption-channel-delivers-force-without-the-history-that.md) — did anyone authorize this version as instruction? Even with [the same consumer, channel and force](../theory/evidence/consumer-channel-and-force-can-stay-fixed-while-the-governed-use.md), the trigger or affected group can change.
+- [Six Commonplace paths](../reports/retained/six-commonplace-paths-establish-broad-addressability-not-completeness.md) — what reviewers could find and revise, without claiming complete coverage.
+
+## What counts as correct execution?
+
+- [Code in a prompt or a runtime](../theory/code-complements-weight-prompt-with-symbolic-operations.md) — who executes it, regardless of who wrote it?
+- [Map design choices](../theory/first-principles-analysis-maps-design-space-before-selection.md) — adopting a model as the standard versus adding a validator.
+- [Implementations](../theory/implementations-do-not-establish-shared-semantics.md) can be modeled without proving agreement. The [governing reference](../theory/a-governing-reference-fixes-conformance-not-notation.md) decides which differences count as errors.
+- [English as prediction](../theory/english-can-approximate-a-model-defined-prompt-language.md) — how well do prompt clauses describe what the adopted model does?
+
+## Can I check or change just one part?
+
+- [Reusable checks](../theory/verification-needs-a-typed-target-before-it-needs-an-oracle.md) need a target class. [Publication rules](../theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md) show how to design for questions not yet known.
+- [Decomposition-based answerability](../theory/definitions/decomposition-based-answerability.md) — can the parts settle a specific question within budget, exactly or with bounded exceptions?
+- [Opacity despite full source](../theory/symbolic-specification-does-not-guarantee-affordable-inspection.md) — why explicit rules can be too costly to check.
+- [What justifies skipping the rest?](../theory/an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md) See also a [conjecture about local reading](../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md): when do interface summaries suffice?
+- [Model probes](../theory/probe-decodability-does-not-establish-a-causal-part-in-weights.md) — detecting a concept versus showing causal influence. [Safe repair](../theory/locating-an-intervention-point-does-not-establish-safe-repair.md) asks what else an edit must preserve.
+- [Explicit retention](../theory/only-explicit-retention-is-durable-writable-and-addressable.md) — what a named edit target buys you.
+
+## Which copy should I fix?
+
+- [Commitment or derivation?](../theory/commitment-not-derivation-creates-new-ground-truth.md) Recompute a copy; supersede a decision the source left open.
+- [Reconstructing docs from code](../theory/documentation-generates-the-system-rather-than-describing-it.md) tests for missing information, not which governs. [Seven documentation cases](../theory/evidence/seven-documentation-cases-left-routing-and-synthesis.md) — why navigation and synthesis survived cuts.
+- [Stale self-description](../theory/stale-self-description-conceals-its-own-staleness.md) — the checker trusts the outdated account.
+- [Generate facts beside their uses?](../theory/local-materialization-should-outperform-distant-declarations.md) An untested prediction. [Compiled views](../notes/checklist-for-agentic-memory-systems.md#keep-compiled-views-aligned) need drift checks.
+- [When does a database become canonical?](../theory/files-defer-centralized-schema-commitment-until-invariants-stabilize.md) A shared schema isn't enough. [Many-to-many records](../theory/many-to-many-edge-state-is-where-files-yield-to-a-database.md) need a complete key, not necessarily a database.
+
+## What should survive replacement or a new task?
+
+- [Old decisions versus refuted beliefs](../theory/superseded-choices-are-retained-superseded-beliefs-are-not.md) — when history needs a witness.
+- [Regenerated software](../theory/regenerable-software-splits-continuity-across-durable-carriers.md) — preserving behavior, rationale and historical evidence separately.
+- [Model recall](../theory/parametric-reproduction-cannot-replace-an-authoritative-record.md) — reciting a record doesn't transfer its authority.
+- [Schedulers](../theory/orchestration-strategies-and-run-state-have-opposite-persistence.md) — reuse strategies across tasks, not run state. [RLM variants, Tendril and llm-do](../theory/rlm-tendril-and-llm-do-place-symbolic-work-at-different-persistence.md) separate language restrictions from persistence.
+- [Memory design](../theory/memory-design-adds-operational-axes-to-artifact-analysis.md) adds capture and activation policies. [Adaptation taxonomies](../theory/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md) can omit governance.
+- [The bitter lesson](../theory/the-bitter-lesson-selects-production-methods-not-representational.md) — learning doesn't dictate form. [Coevolution](../theory/treat-continual-learning-as-representational-form-coevolution.md) links updates to weights, prose and code.
+
+## Related Tags
+
+- [Learning theory](./learning-theory-README.md) — parent: learning, verification and improvement.
+- [Document system](./document-system-README.md) — writing and checking KB documents.
