@@ -1,5 +1,5 @@
 ---
-description: First-principles reasoning selects explanations with explanatory-reach, accountable to observed fit, premise variation, and rival-practice tests
+description: "How to test explanatory-reach by deriving a consequence beyond the original problem, including when a component rule rests on experiments."
 type: types/note.md
 traits: [has-external-sources]
 tags: [learning-theory, discovery, document-system]
@@ -7,13 +7,23 @@ tags: [learning-theory, discovery, document-system]
 
 # First-principles reasoning selects for explanatory-reach over adaptive fit
 
-Commonplace's first-principles methodology is valuable because it selects for explanations with **explanatory-reach**: claims that keep working outside the case that produced them because they capture why a pattern works, not just that it worked. This note treats adaptive fit and explanatory-reach as a local polarity rather than a hard binary.
+**Explanatory-reach** is the ability of an explanation to constrain answers to questions beyond the one it was developed to solve. Commonplace favors first-principles reasoning because making the premises explicit lets a reader work out what else follows and where the argument stops.
+
+A rule can cover many cases yet leave the next design choice open. Conversely, an explanation of one workflow failure can tell us which proposed repair would leave the failure intact. That consequence gives us a way to test the explanation. Deriving it and seeing it survive a test are separate achievements.
 
 **Adaptive information** helps a system cope with the world. A genome, a neural network's weights, or a local rule of thumb can encode something useful without explaining why it works or where it stops working.
 
-**Explanatory knowledge** gives a criticizable account of why the pattern works. It can be deliberately varied: change a load-bearing premise, and the explanation should constrain what changes in the conclusion. That variation is what gives an explanation its explanatory-reach.
+**Explanatory knowledge** gives a criticizable account of why the pattern works. It can be deliberately varied: change a load-bearing premise, and the explanation should constrain what changes in the conclusion. Varying a premise can reveal a consequence that was easy to miss in the original case.
 
 Partial cases sit between the poles. A rule can transfer across a narrow family of cases because it captures shared structure, while still falling short of a full generative model. The point is not to demote every local observation; local fit is the evidence a later explanation must organize, predict, and improve.
+
+## Where an explanation can stop
+
+**A regularity that remains unexplained at one level can contribute to an explanation at another level.** In a [recursive decomposition](./definitions/recursive-decomposition.md), we can take a component’s behavior as given and explain how the arrangement of components produces a result. The argument needs a rule for how the parts combine and grounds for applying each premise in that arrangement.
+
+For example, [the overlap between two reviewers’ findings](./empirical-regularities-can-support-higher-level-explanations.md) can explain why a second reviewer adds little coverage. If the workflow starts requiring agreement, only the shared findings in those reports survive. The rule for combining reports applies to any batch. The measured overlap may change with the task mix or model.
+
+This distinction can [change what an experiment needs to measure](./questions/how-can-we-design-experiments-to-accumulate-explanatory-knowledge.md). Keeping only the number of defects each reviewer found can leave the overlap unknown.
 
 ## Why this matters for the KB
 
@@ -27,8 +37,8 @@ The [computational-model](../tags/computational-model-README.md) area is an expl
 
 This adapted distinction provides a quality check orthogonal to the KB's type system. A well-formed note can pass every structural check while still recording a pattern without explaining the mechanism. The test:
 
-1. **Can you vary a load-bearing premise?** If changing one premise lets you predict a constrained change in the conclusion, the note is exposing causal structure. If any premise can move while the conclusion stays rhetorically intact, the derivation may be decorative.
-2. **Does it reach?** Would the insight apply in a domain you have not considered, and can you say which invariant carries it there? If yes, the mechanism is deeper than the original case. If no, the note may be context-fitted.
+1. **Can you vary a load-bearing premise?** Which part of the conclusion depends on it? A prediction about an intervention also needs a reason to expect the other premises to hold under that intervention. If any premise can move while the conclusion stays rhetorically intact, the derivation may be decorative.
+2. **Does it reach?** What further question does the explanation answer, even in the same domain? Identify the premise that carries over and what supports its reuse. For transfer across domains, say what stays invariant.
 3. **Can it be criticized?** Is there a specific way the explanation could be wrong, not just incomplete? The [falsifier blocks](./mechanistic-constraints-make-popperian-kb-recommendations-actionable.md) practice operationalizes this.
 4. **Does observed fit discipline the explanation?** Local success is not second-class residue; it is evidence. If the explanation cannot account for where the pattern actually works, fails, or costs too much to maintain, it has verbal explanatory-reach without operational grip.
 

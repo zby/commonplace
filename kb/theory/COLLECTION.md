@@ -74,15 +74,15 @@ and do not corroborate it. A particular system may still appear as the case a
 universal claim is applied to: the claim supplies the law, and the system's
 selections supply the initial conditions (§12).
 
-Quality goal is **explanatory-reach** — the most general formulation the argument supports, with boundaries mapped. A note with explanatory-reach compresses many situations into one explanation.
+The quality goal is [**explanatory-reach**](./first-principles-reasoning-selects-for-explanatory-reach-over.md). Seek explanations that constrain answers to questions beyond the problem that prompted them. State the most general claim the argument supports and map its boundaries. A consequence for a new design in the same domain can show reach.
 
 Tests for explanatory-reach:
-- Change one premise — can you predict the change in the conclusion?
-- Would the insight apply in a different domain?
-- Could someone say exactly how it's wrong, not just that it's incomplete?
-- Does it account for where the pattern actually works and fails, not just why it should?
+- Which premise can you change, and what change in the conclusion follows?
+- What else follows? Which premise carries over to the new question, and what supports its reuse?
+- What specific result would count against the explanation?
+- Does the explanation account for where the pattern works and fails? Distinguish consequences already tested from predictions still open.
 
-Notes that only record "X works" are adaptive — useful but brittle. Explaining *why* X works gives explanatory-reach. Explanatory-reach is a direction, not a gate.
+When an explanation uses an empirical regularity about a component, state what the evidence covers, how the parts combine and how uncertainty affects the conclusion. The component’s own behavior can remain unexplained. A [bounded empirical finding](#evidence-placement) can supply a premise for later explanations. Explanatory-reach is a direction, not a gate.
 
 Apply explanatory-reach to claim formulation:
 - State the claim under the weakest assumptions the argument actually uses.
