@@ -4,6 +4,11 @@
 
 Keep the [conversation findings](findings.md) available for later development. Use them to investigate how to retain a high volume of ideas cheaply, recover the right ones later and decide which deserve more work. The operator rejects treating findings and knowledge as separate substances. Do not assume that a new document type, an exhaustive classification or one note per finding is needed.
 
+## Trials
+
+- **Closed:** [Conclusions from the first two hours](two-hour-conclusions.md) and [full trial records](field-trial/README.md), preserved for comparison.
+- **Proposed:** [One hour to develop an idea](one-hour-theory-trial.md), starting again from the original findings. Awaiting authorization.
+
 ## Questions the case should settle
 
 - **What changes between a finding and a theory note?** Start with [reflection under weak feedback](findings.md#reflection-under-weak-feedback). Compare what the finding already claims with what a reader would still have to reconstruct or test. Check actual older and newer notes against the [theory contract](../../theory/COLLECTION.md), not their age, length or polish. Distinguish a new explanation from a new application, an objection, a duplicate and a useful observation with no theoretical claim.
