@@ -1,19 +1,19 @@
 ---
-description: Audit and maintain curated tag-index pages — evaluate editorial groupings, check for orphaned notes, and split or merge indexes where needed.
+description: Maintain a tag guide after a local change, substantial growth or a missed route. Compare a blind reconstruction with the existing guide before reorganizing it.
 type: types/instruction.md
 ---
 
 # Maintain curated indexes
 
-Audit curated tag READMEs (`kb/tags/<tag>-README.md`, type `tag-readme`) for editorial quality and coherence. A tag README is the tag's curated head: a hand-written editorial body with groupings and context phrases, small by type contract (weight gates). The complete per-tag listing is not committed — it is generated at ProperDocs build time for the published site (ADR 025); agents reconstruct it with the same membership collector the site uses.
+Help readers decide whether a topic fits and where to start, even when they do not know the KB's terms. Preserve the inclusion rule writers use to assign the tag. A curated head (`kb/tags/<tag>-README.md`) is a selective guide, not the membership list. A useful revision makes a reader's next choice easier without hiding another important route.
 
 For the head size limits and split rules, see the [tag-readme type spec](../types/tag-readme.md).
 
-## When to use
+## Choose the scope
 
-- During periodic KB hygiene
-- After a batch of new notes have been added to a tag
-- When navigating an index feels disoriented — too many entries, unclear groupings, missing context
+- **Ordinary maintenance:** for a new or changed member, a stale phrase or a broken route, check the affected entries and their neighbors in step 2. No reconstruction is needed.
+- **Substantial maintenance:** when growth, repeated misses or a new distinction calls the organization into question, use steps 1 and 2, including blind reconstruction. Work on one head at a time.
+- Use steps 3–5 only for a commissioned membership audit, split or hub change. A head edit does not authorize retagging, changing the topic boundary or revising member notes. Always finish with step 6.
 
 ## Steps
 
@@ -32,18 +32,32 @@ for tag in sorted(space.heads.keys() | space.notes_by_tag.keys()):
 PY
 ```
 
-A tag on an eligible artifact needs a head. If validation reports a missing head, write the head or drop the tag. Indexes that haven't been updated after significant tag growth may need revision.
+A tag on an eligible artifact needs a head. If validation reports a missing head, flag it for creation or tag removal unless authorized to resolve it. Indexes that haven't been updated after significant tag growth may need revision.
 
-### 2. For each curated index, evaluate editorial quality
+### 2. Check what readers can find
 
-Load the head. Run the [exact-membership recipe](../types/tag-readme.md#checking-exact-membership) with its tag name. This listing, not a text match on a `tags:` line, is the comparison set for the curated links. For source evidence beyond already tagged ingests, search `kb/sources/` directly.
+For ordinary maintenance, read the head and the affected notes. For a substantial review, first obtain an independent candidate, then compare it with the existing head. Read `kb/tags/COLLECTION.md` and `kb/types/tag-readme.md` before editing.
 
-Ask:
+#### Reconstruct without seeing the incumbent (substantial review only)
+
+Use the membership collector from step 1 with the selected tag. Export each member's path, title and description from `space.notes_by_tag[tag]`. Include every collection represented. If useful, add counts of distinct incoming and outgoing links among those members, excluding self-links. Counts suggest places to look; they do not decide inclusion. Keep packets and drafts outside the library. Membership is not a census of source evidence: if that search is in scope, check `kb/sources/` directly during consolidation.
+
+Use a fresh editor with no prior conversation when delegation is authorized. Supply only the inventory, tag name, tag contract, head type, topic menu (`kb/tags/README.md`), size budget and private output location. Withhold the incumbent, known misses, test questions and other drafts. Give this brief:
+
+> Draft one selective tag head from the supplied materials only. Infer the problems readers bring, the mechanisms and distinctions that separate them, and where each reader should start. Choose groupings and context phrases that help readers who use unfamiliar words. State what qualifies and distinguish neighboring topics. Use paths relative to `kb/tags/`. Stay near the supplied size budget and below the type's warning threshold. Check bytes and return only the private candidate or a blocker. Do not search elsewhere, edit the library or delegate.
+
+Reuse an independent draft if its inputs and scope still match. If isolation is unavailable, report that limitation and offer a direct comparison with membership instead. Do not call a rewrite informed by the incumbent blind.
+
+#### Consolidate, don't replace by default
+
+Compare the questions each version serves. Check omissions in both directions, including routes through related heads. Read the actual destinations before adopting, changing or dropping their context phrases. Confirm the inclusion boundary against the existing contract rather than inferring a new one from the membership sample. Prefer a more informative phrase over another entry when it gives the reader the same choice. Keep the existing head if no change earns its cost.
+
+For both modes ask:
 
 - **Can a writer decide placement from the opening?** It must state what an artifact must substantively address to qualify and distinguish confusing neighboring tags. Mention or background use is insufficient. Check a clear member and a nearby non-member against the wording; when both tags fit, allow both. Curated background links do not themselves assert membership.
 - **Do the groupings still make sense?** Sections should reflect natural clusters. If a section has grown to 15+ entries, it may need sub-grouping or splitting into its own index.
 - **Are the context phrases still accurate?** A note's role in the topic may have shifted since the phrase was written.
-- **Are important notes missing?** Compare the curated entries against the tag's full membership from the listing above. Tagged notes absent from the index are either: (a) not important enough to curate, which is fine, or (b) missing editorial placement, which should be fixed.
+- **What would a reader miss?** For each important distinction, can a reader recognize a route from the words on this page? For each proposed entry, name the choice it adds. An unlisted member with a clear route may need no direct link.
 - **Are there entries that no longer belong?** A curated entry whose note has drifted away from the topic should be removed (the note stays reachable through the build-time listing and the membership collector).
 
 ### 3. Find eligible notes with no tags
@@ -89,7 +103,9 @@ Add a new head to `kb/tags/README.md`, the hub readers use to browse by tag. It 
 
 ### 6. Validate the tag collection
 
-Run `commonplace-validate kb/tags`. Check the edited heads for structure, weight and link warnings.
+Validate each changed head and run `commonplace-validate kb/tags`. Check structure, weight and links. Report routes gained, lost or left uncertain, not just the entry count.
+
+For a substantial reorganization, check representative reader questions against both versions. Include questions served by the incumbent and, when available, a prior miss. Freeze the expected benefit before testing. Where authorized, use fresh readers with one anonymous guide each, the same questions and the same reading allowance. Record the first choice, useful alternatives and any extra reads. Distinguish a guide never opened from one that failed to direct the reader. If only a desk check was possible, say so.
 
 ## Principles
 
