@@ -43,7 +43,7 @@ Assign the tag when learning across experiences, or a mechanism or limit of that
 ## Related Tags
 
 - [self-improving-systems](./self-improving-systems-README.md) — the case where the system changes its own organization.
-- [Learning theory](./learning-theory-README.md) — the broader area.
+- [Learning theory](./learning-theory-README.md) — the parent area. Keep both tags for work on learning across successive experiences.
 - [Abstract an experience only when you can state where the lesson stops](../theory/abstract-an-experience-only-when-you-can-state-the-boundary.md) — deciding what to carry forward from an episode.
 - [reflection](./reflection-README.md) — whether the retained changes are represented and selectively revisable
 - [warranted-autonomy](./warranted-autonomy-README.md) — who may authorize the behavior-changing writes

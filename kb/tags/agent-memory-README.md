@@ -43,6 +43,6 @@ For current cross-system results and the table behind them, start at [Memory com
 
 ## Related Tags
 
-- [Learning theory](./learning-theory-README.md) — memory only matters when retained artifacts change future behavior
+- [Learning theory](./learning-theory-README.md) — the parent area. Keep both tags for work on agent memory, even when the analysis does not show that the agent learns.
 - [Context engineering](./context-engineering-README.md) — the wider area: retained memory becomes useful only through selection and activation into bounded context; most requirements notes carry both tags
 - [Computational model](./computational-model-README.md) — agent memory is loaded through bounded calls and scheduling decisions
