@@ -1,6 +1,6 @@
 ---
 name: cp-skill-connect
-description: Discover connections for a single artifact. Writes a connect-report under kb/workflow-state/data/current/connect/<collection>/ without mutating library artifacts or indexes. Use with an artifact path or artifact name.
+description: Discover candidate links and topic tags for a single artifact. Writes a connect-report under kb/workflow-state/data/current/connect/<collection>/ without mutating library artifacts or indexes. Use with an artifact path or artifact name.
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Grep, Glob, Bash
@@ -9,7 +9,7 @@ argument-hint: "<artifact> [--main-profile NAME] [--profile NAME]"
 
 # Run connection discovery
 
-Save a validated report of candidate links for one artifact without editing the artifact or applying any links.
+Save a validated report of candidate links and topic tags for one artifact without editing the artifact or applying any links.
 
 Resolve `$ARGUMENTS` to a single Markdown path. Ask for the target if missing or ambiguous. Run `commonplace-connect <path>` once from the project root. The command launches a headless worker. Request escalated execution up front if the sandbox blocks network access or harness state.
 

@@ -1,5 +1,5 @@
 ---
-description: "Use before drafting a new substantive KB claim or changing a claim's scope or attributions. Find existing notes that constrain, contradict, narrow, or cover it."
+description: "Use before drafting a new substantive KB claim or changing a claim's scope or attributions. Find existing notes that constrain, contradict, narrow, or cover it. Suggest topic tags for eligible new documents."
 type: types/instruction.md
 ---
 
@@ -11,7 +11,7 @@ The writer or its calling session loads this procedure after resolving the commi
 
 ## Input
 
-The caller supplies the invoking workspace and target collection, plus the incumbent path for an edit. It assembles the following four parts from the settled commission and any declared brief.
+The caller supplies the invoking workspace and target collection, plus the incumbent path for an edit. For a new document, pass the target type and whether its collection and type permit topic tags when known. It assembles the following four parts from the settled commission and any declared brief.
 
 1. Governing question or target claim.
 2. Scope and explicit exclusions.
@@ -30,8 +30,9 @@ The handoff omits raw source prose and preselected search terms. If an input nee
    ```
 
    If output is truncated, recover the rest in batches. Resolve promising titles to paths with `rg -l -F -x -- '# <title>' kb/<collection>/`.
-3. Decompose the handoff into concepts. Run focused `rg` queries over titles, frontmatter descriptions, relevant tag heads under `kb/tags/` when present, and note bodies. Query alternate terminology, adjacent mechanisms, and competing attributions. Use tag-head links to locate candidates and include any newly implicated collection in the title scan.
-4. Treat a match in `x.brief.md` as a match on `x.md`. Read the authored note to verify its bearing and quote its decisive passage. Read promising candidates to establish their status and authority (for example, accepted ADR, live or archived design proposal, theory note, or collection contract). The incumbent on an edit supplies context and does not count as independent coverage of the proposed change.
+3. For a new document known to permit tags, follow [Discover topic tags](./discover-topic-tags.md) using the proposed contribution. Reuse the heads in the search below. Skip this assessment for edits or unknown eligibility; the writer can assess tags later.
+4. Decompose the handoff into concepts. Run focused `rg` queries over titles, frontmatter descriptions, relevant tag heads under `kb/tags/` when present, and note bodies. Query alternate terminology, adjacent mechanisms, and competing attributions. Use tag-head links to locate candidates and include any newly implicated collection in the title scan.
+5. Treat a match in `x.brief.md` as a match on `x.md`. Read the authored note to verify its bearing and quote its decisive passage. Read promising candidates to establish their status and authority (for example, accepted ADR, live or archived design proposal, theory note, or collection contract). The incumbent on an edit supplies context and does not count as independent coverage of the proposed change.
 
 ## Return
 
@@ -43,3 +44,5 @@ Identify the question or claim, scope, and key premises and attributions searche
 - `covers` — already makes the commissioned contribution.
 
 If no match survives a completed search, return `none found` with the collections scanned and actual queries run. If a required search could not be completed, return any verified findings and identify the gap.
+
+When you assessed tags, return a separate `Tag Membership` section with provisional names and reasons or `None`, even if no claim match survived. Report an incomplete assessment explicitly. A topical match alone is not a constraint on the claim.

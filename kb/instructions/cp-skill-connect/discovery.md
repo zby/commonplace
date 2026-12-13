@@ -1,11 +1,11 @@
 ---
 type: types/instruction.md
-description: "Use inside a commonplace-connect Workjig launch to discover candidate links for the supplied frozen source and return a report."
+description: "Use inside a commonplace-connect Workjig launch to discover candidate links and topic tags for the supplied frozen source and return a report."
 ---
 
 # Discover candidate connections
 
-Write one discovery report that helps a future writer decide which links serve a concrete reader need.
+Write one discovery report that helps a future writer decide which links serve a concrete reader need and which topics the artifact substantively addresses.
 
 The Workjig brief supplies the source copy, original path, collection contract, report metadata and final report location. Use the designated answer file only. If blocked, use the named problem file. The controller checks the source, validates the answer and saves it. Never launch another worker or invoke the skill.
 
@@ -28,6 +28,14 @@ The Workjig brief supplies the source copy, original path, collection contract, 
 The source and this KB may describe the same problem in very different terms. A search using the source's vocabulary can miss the relevant work. Decide how to handle that risk using what you learn about the source and how this KB organizes knowledge. Keep the same standard for recommending a link. Finding none is fine.
 
 After understanding the source and before choosing searches, read the optional `discovery` fields at the top of the permitted destinations' `COLLECTION.md` files. They describe local navigation and approximate costs (Markdown file count and kilobytes of titles without paths). They do not change link permissions. If absent, use the local landing. Choose a bounded search for each destination; a lead is not an obligation to continue.
+
+## Discover topic tags once per source
+
+Consider tag membership even when the source has no tags or no useful links. Check whether the authored artifact's collection and type permit tags. For a source snapshot, consider the future ingest, never the snapshot. If tagging is inapplicable, write `None` under `Tag Membership`.
+
+When tags are permitted, follow [Discover topic tags](../discover-topic-tags.md). Reuse those guides for link discovery where permitted.
+
+Recommend supported assignments in `Tag Membership`. For an existing artifact, report missing tags and concrete doubts about current assignments, not a restatement of its tags. For a snapshot, explain what the ingest would need to address for each recommendation to hold. A mention, a source-specific search term or a linked note's tags do not establish fit. No quota; record the menu and heads consulted in the trace.
 
 ## Discovery — per destination
 

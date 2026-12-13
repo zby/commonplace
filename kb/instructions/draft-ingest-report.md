@@ -59,8 +59,9 @@ The snapshot and connect report are the complete source and discovery inputs.
 Do not browse the web, rerun connection discovery, or run broad KB searches.
 Read a conditional instruction linked below when its trigger applies, and any
 note that instruction requires. When the installed source collection contract
-allows topic search tags, you may read candidate tag heads under `kb/tags/`
-to assign optional tags; do not run broader discovery for this purpose.
+allows topic search tags, read the heads under `kb/tags/` for Connect's
+recommendations and any existing tags under consideration. Do not run
+broader discovery for this purpose.
 You may also open a durable local
 artifact explicitly named in the connect report only when needed to verify a
 connection you may keep. Never follow or cite a local snapshot link in the
@@ -147,7 +148,13 @@ durable report.
    Otherwise skip this step and omit the `Learning Claims (our opinion)`
    section.
 
-6. Write only `candidate_path` under the ingest-report contract. The report
+6. When tags are permitted, apply the connect report's `Tag Membership`
+   recommendations to the ingest's frontmatter where the analysis actually
+   meets the head's inclusion rule. Omit unsupported suggestions. An empty
+   or absent section is not a request to remove existing tags. Never tag
+   the snapshot.
+
+   Write only `candidate_path` under the ingest-report contract. The report
    will be published at `output_path`, so write every relative link as it
    must read from `output_path`'s directory, not from the candidate's. Do not
    create a `capture_metadata` field or cite a machine-local checkout such as

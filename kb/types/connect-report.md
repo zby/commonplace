@@ -42,7 +42,7 @@ A connect report records evidence for future KB authoring; it is not itself a du
 
 ## Sections
 
-All sections list **candidates** — recommended edges, not committed ones. Whoever consumes the report decides which to author and where.
+Recommendations are candidates, not committed changes. The consumer decides which links and tags to author.
 
 - Put candidate outbound edges from the source under `Connections Found`. For an authored source, these are recommendations for a future edit of the source. For an immutable source (e.g. a snapshot under `kb/sources/`), these are recommendations for whichever artifact carries the source's authored surface (typically the matching `.ingest.md`).
 - Put return links worth adding from the target side under `Bidirectional Candidates`.
@@ -50,6 +50,7 @@ All sections list **candidates** — recommended edges, not committed ones. Whoe
 - Put candidates that pass the articulation test but have no authorised label for the source→destination pair under `Off-authorisation Candidates`. Each entry should suggest either extending the destination's authorised set in `COLLECTION.md` or rejecting as off-scope.
 - Put candidate targets without frontmatter under `Raw Text Candidates`, not under `Connections Found`.
 - Include weak matches in `Rejected Candidates` when they explain why obvious search hits were not kept.
+- Include `Tag Membership` in new reports. Give each proposed tag name and a short reason tied to the head's inclusion rule. Use `Add` for missing assignments or prospective ingest tags and `Review` for questionable existing ones. Use `None` if neither applies. These are frontmatter recommendations, not curated entries or links. They need no edge label or candidate origin. An older report without this section gives no tag assessment.
 - Use `Index Membership` for indexes where the source might belong (a future writer would add the entry; connect does not).
 - Use `Synthesis Opportunities` only for higher-order claims implied by multiple notes; do not create the synthesis note during connect.
 - Use `Flags` for split candidates, unresolved tensions, no-connections findings, or other follow-up work.
@@ -145,6 +146,11 @@ depth: standard
 ## Rejected Candidates
 
 - [rejected](../../../../theory/rejected.md) -- {reason rejected}
+
+## Tag Membership
+
+- Add `{tag-name}` — {substantive fit or condition for the future ingest}
+- Review `{existing-tag}` — {specific doubt about fit}
 
 ## Index Membership
 
