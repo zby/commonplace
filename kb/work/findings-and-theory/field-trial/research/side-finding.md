@@ -1,0 +1,19 @@
+# Which uses fall outside a maintenance plan?
+
+**A possible extra test, not an objection to the proposed tag structure.** While checking the working tree for concurrent changes, I noticed a [new proposal for declaring child tags](../../../../reference/proposals/declaring-child-tags-for-recursive-maintenance.md). It asks which narrower guides need inspection when maintaining a parent guide. It explicitly treats inspection as distinct from edit authority and from completeness. It also asks what a parent reader would lose by substituting a child route. The [historical check](link-check.md) suggests a further question: can a reader starting *outside* the planned subtree lose a short path even when every reader starting at the parent keeps one?
+
+## A case found after the original calculation
+
+Freeze at `5cc6bfbe5` rather than the changing working tree. In that tree:
+
+1. `kb/tags/document-system-README.md:51` links to the learning-theory head. The reason given is about the type ladder and constraining, not finding every member.
+2. `kb/tags/learning-theory-README.md:12` links directly to the note defining [explanatory-reach](../../../../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md). The head also names discovery as a child (lines 10, 20).
+3. `kb/tags/discovery-README.md:8,25` links to that same note. Its tags include all three topics.
+
+Suppose a maintainer relies on discovery instead of that direct learning-theory link. Starting at learning theory, the target could still be found by visiting one more head. Starting at document system, a reader would now need **two** intermediate heads instead of one if confined to ordinary links between heads followed by a link to the note. No alternative of the previous length appeared. Nobody proposed this specific cut. It would also require rethinking the parent’s opening explanation; bare path length ignores that cost.
+
+**How selected.** I took the two examples in the proposal: the seven named child areas of learning theory and the robust-comparison child of evaluation. At this snapshot, using the [same Markdown target extraction](link-check.md#reproduce), intersect each parent's distinct non-head links with the union printed by its named children. Ten of eighteen links matched for learning theory, none of twenty-six for evaluation. For each match, consider other starting heads outside that parent and its immediate children that link to the parent, and whose tag the note carries. Remove only the parent's direct pointer and check for a surviving direct pointer or one through any directly linked head. Two outside-start cases met those conditions. Only the example above lost that option. The other, starting at `computational-model`, retained a short alternative. The two topics were not randomly sampled. This is a new application of the earlier test, not independent evidence about actual use.
+
+**Decision this might change.** If trialing a bottom-up maintenance pass, look for one upstream use worth protecting before claiming the reviewed subtree contains all affected readers. A short list of changed destinations and referring heads might suffice. Don't recursively enlist all neighbours or classify them as children. A declared scope can correctly identify everything to inspect for one purpose without identifying every potential consequence of edits.
+
+**Why not act on it?** The upstream link's actual explanation gives no reason to think readers want this particular note through this route. Membership is only a way of narrowing the search. An exact collector or search may work better. No reader demand, commission to edit, or benefit from maintaining a new declaration was established. Drop the example as a routing requirement if no real task values that path. The distinction between choosing the work area and checking effects across its boundary remains available even if declarations are abandoned.

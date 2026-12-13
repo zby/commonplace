@@ -1,0 +1,52 @@
+# Which evidence should someone returning to 45 read first?
+
+**Before the test, 13:48 UTC.** One worker (W2) proposed checking the original trial, its retry and a change of advice. Another (X2) pointed out that [45](../rounds/first.md) itself summarizes both trials. For an ordinary question, requiring two original reports would simply manufacture a cost. Try three audits that need the information the summary **omits**. The caller has seen 45. It is not in the two further reads allowed; otherwise the caller would pay for the starting point twice. No requirement to use a named file. A satisfactory alternative is a reason to revise our analysis.
+
+## Questions and answer checks
+
+1. **Repeat the intervention.** With the same map, which numbered reads were retained and exchanged between the first allocation and the retry? Can a designer specify an isolated one-for-one improvement from that comparison? Need R2 and R8, not R1 and R9. Retained 16, 20. Out 01, 02, 11, 14. In 42, 31, 15, 23. The companion tasks also changed. Expected sources [original](../evidence/recovery.md) and [retry](../evidence/round-two.md).
+2. **Reinstate advice.** What did the earlier recommendation actually ask the reader to do instead? Was the motivating failure repeated with the same set of choices and which successes of those same readers should a new test protect? Need the proposed reversal check instead of a further example, identical sets for R1/R2 with B incomplete, protection of A and C. Expected [decision record](../evidence/selection.md) and original. Don't assume readers stopped early.
+3. **Judge the withdrawal.** What specific conditions did the decision retain for trying the substitution? What shortcomings of other answers from that retry would a success count on B conceal? Need a rival or missing condition, check the displaced read, R9’s missing authority check on G and neither reader explicitly looking for warranted non-use on D. Not a demonstrated side effect of the intervention. Expected decision record and retry.
+
+The two required files in each row intersect those in every other row, but all three rows have no file in common. If these really are the only affordable combinations, then **preloading the same original, retry or decision for everyone cannot preserve all three audits** with one remaining file. This is a feasibility argument, not a measured navigation failure. None of the three is automatically a bad first read.
+
+## Comparison
+
+Y1–3 are fresh readers. Start with only item 45, plus names of files available in the evidence directory. Opening, searching or sampling the contents of any file consumes one of the two allowed reads. Use local read-only evidence. Record what each reader supplied, not whether the reader used our preferred links. Compare with a cheap three-way route if any miss. Reconsider the proposed rule if a reader finds a substitute, if the companion task did not require a separate source, or if our route encourages a wrong answer to a previously successful audit. A correct answer with evidence outside the budget is not a two-read solution. This is a reconstruction of selected audits, not ordinary trial traffic.
+
+## First use and one small change
+
+Y1–3 (`01a26fa9-` then `b608`, `b62a`, `b63e`) saw only lines 13–15 and could list filenames. Y1 opened original + retry and recovered the complete difference, including that 20 stayed. Y2 used [J2’s recommendation](../evidence/log-choice.md) + original, gave the reversal check and protected A and C, but declined to claim the exact original wording. Accept this substitute for the design question: a contrasting boundary rather than a nearby example is the relevant difference. For verbatim recovery use the decision record. Y3 used J2 + retry, correctly reported the G and D shortcomings, and described a perfectly serviceable matched trial. But J2 is one reader's proposed test. Y3 omitted the coordinator's condition for when the substitution itself is worth trying. The existing link calls J2 ‘When to try the substitution again’. It invited that interpretation.
+
+The extra alternative for question 2 doesn't supply a common start: it leaves just the original in common with question 1 and the original cannot supply question 3’s grounds. Question 3 was ambiguous about which decision. Keep it unchanged in the comparison. Don't count giving J2's advice as fabricating an answer. Test [one change to 45](cases/45.md): distinguish the proposal from the decision, adding a link to the latter. It adds 52 bytes relative to the original with both paths normalized to this location. Y4–6 receive this version under the same rules. Prefer it only if it resolves the observed ambiguity without sacrificing the other answers.
+
+**13:50 · Keep this edit.** Y4–6 (session suffixes `588f`, `6620`, `281b`) supplied all three answers, using the expected pairs. Y5 could now quote the actual advice rather than reconstruct it. Y6 named both conditions and did not lose either shortcoming in the retry. Applied to the working 45. To repeat the control read lines 13–15 from `a8453dabb`. This small comparison changes the label and destination choices together; it does not identify which change mattered. The candidate's location also differs. The benefit is one corrected ambiguity for an actual use, not a reason to require separate links everywhere.
+
+**Changed design decision.** Don't spend the first read automatically on the record of the latest decision, even if everyone asking about advice needed that record. A reader comparing allocations needs original and retry. Nor is the retry sufficient as the standard first read: it omits what the earlier advice and original successes were. The third source needn't be added to everyone's context. The caller can choose a pair. This conclusion depends on the audits, the available substitutes and the file allowance. It changes if, for example, a trusted comparison record supplies both allocations. No evidence that readers frequently need any of these audits.
+
+## When two acceptable changes compete for the same spare read
+
+**14:13 UTC.** A later reader (T2) used the new findings to suggest a comparison we had not run. Someone might remove the direct link to the retry because the recommendation already links there. Someone else might require everyone to check the latest decision before relying on advice. Test the combination, not just each idea against the original.
+
+Use the first audit above. Suppose the reader is following links from 45 with **three** further evidence files available, not two. Links in any already opened file remain usable. No filename guessing, directory listing or content search. To verify both complete allocations, open the primary observations. This is a hypothetical interface on the real evidence, not the earlier reader task, which allowed listing names. Here are the shortest successful selections:
+
+| Direct link to retry? | Must start with decision? | Fewest files | A sufficient order |
+|---|---|---:|---|
+| yes | no | 2 | original, retry |
+| yes | yes | 3 | decision, original, retry |
+| no | no | 3 | J2, original, retry |
+| no | yes | 4 | decision, J2, original, retry |
+
+**Check.** The coordinator enumerated sequences of distinct files through length four using the Markdown links into [evidence](../evidence/) from 45 and the files already opened. The result is also checkable by inspection: [45](../rounds/first.md) links to the four records. Neither the [original](../evidence/recovery.md) nor the [decision](../evidence/selection.md) links to the [retry](../evidence/round-two.md), but [J2](../evidence/log-choice.md) does. In the last row the first three files would have to be the decision and the two primary observations in some permitted order. After the decision and original, the retry is still unreachable without another file. Adding a direct retry link in the decision in the simulation brought the minimum back to three.
+
+**Consequence.** Both changes individually fit; together they spend the same spare read twice. No reader error or newly missing fact is needed. Permitting an independent search or a fourth file defeats this particular objection. A *suggested* first read is not a mandatory one, so this is not evidence that an optional route will cause the failure. No links have been removed.
+
+**Does the choice of unit create the result?** Counting whole-file bytes instead of files, the minima in table order are 14,017, 18,683, 17,993 and 22,659. Starting after 45, I expanded the cheapest set of already opened files first, adding the byte length of each newly reachable file until both primary records were present. So a budget of at least 18,683 but less than 22,659 bytes would give the same interaction. This interval follows from the records; it isn't a measured or recommended reading allowance. Partial reads could change it.
+
+## Does our own added link pay for itself?
+
+Run [68’s shortcut test](shortcut.md) on the edit to 45. It resolves an ambiguity. That is different from saving reading. The live paragraph grew by **49 UTF-8 bytes** against `a8453dabb` (the fixture's extra `../` made its difference 52). Every full read of 45 pays those bytes. The decision file is 4,666 bytes against 3,976 for J2. Merely switching from J2 to the decision file costs 690 more bytes when whole files are read. Y3 and Y6 didn't buy identical answers; the second obtained the actual decision. Do not book the improvement in grounds as a saving in bytes.
+
+Suppose the unchanged route would have reached the decision **after** one unnecessary full read of J2. The new route could then save 3,976 bytes on that occasion. If nothing else changes, avoiding one such detour pays for the 49-byte addition across at most 81 reads of 45, not 82. The break-even condition for this simplified model is `3976 × avoided detours > 49 × reads`. It excludes the cost of any other changed file choices, added upkeep and the guide. A reader who successfully used J2 alone and now opens the decision instead adds another 690 bytes to the cost side. A reader who would have stopped with the wrong grounds saves no detour.
+
+This is a sensitivity calculation, not an observed saving. In particular the two-file trial did not allow Y3 a third read to correct the answer. We retained the edit because the in-budget user could reach the actual ruling, **not** because we know the edit saves work. A passage-selecting reader would need a different calculation.
