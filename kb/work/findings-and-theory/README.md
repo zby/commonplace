@@ -1,0 +1,17 @@
+# What should we keep when findings outpace theory development?
+
+**Posed by the operator on 2026-12-13.** One discussion of Agno produced more promising lines of inquiry than we could pursue. The operator reports that Astra 6.3 can readily produce findings as developed as many earlier theory notes. Current notes often receive substantially more development, but the collection mixes both. Meanwhile, connection discovery already struggles at its present size. These are the motivating observations, not a measured model comparison, collection audit or diagnosis of missed links.
+
+Keep the [conversation findings](findings.md) available for later development. Use them to investigate how to retain a high volume of ideas cheaply, recover the right ones later and decide which deserve more work. The operator rejects treating findings and knowledge as separate substances. Do not assume that a new document type, an exhaustive classification or one note per finding is needed.
+
+## Questions the case should settle
+
+- **What changes between a finding and a theory note?** Start with [reflection under weak feedback](findings.md#reflection-under-weak-feedback). Compare what the finding already claims with what a reader would still have to reconstruct or test. Check actual older and newer notes against the [theory contract](../../theory/COLLECTION.md), not their age, length or polish. Distinguish a new explanation from a new application, an objection, a duplicate and a useful observation with no theoretical claim.
+- **What needs to be independently retrievable?** Can a later agent find a relevant idea without knowing its original vocabulary or rereading every conversation? Can it recover why the idea mattered, the evidence against it and its relation to existing work? Which decisions require inspecting the original reasoning?
+- **Which costs can we defer?** Compare cheap capture followed by selective development with immediate note writing and connection discovery. Count missed useful ideas, mistaken reliance on preliminary claims, duplicate work and operator effort as well as search cost. Include cases where the best outcome is to amend an existing argument or do nothing.
+
+## Boundaries and closure
+
+The [conjecture-store plan](../conjecture-store/README.md) already proposes selection by evidential threshold. Check whether a finding is even formulated well enough to enter that process and what development changes its content rather than its standing. The [missed-links workshop](../connect-missed-links/README.md) investigates retrieval and reporting within connection discovery; neither collection size nor a proposed second store by itself explains or fixes a miss. [Goals and work discovery](../goals-and-work-discovery/README.md) owns how combined evidence changes what work is actionable.
+
+Keep case evidence here. For a finding taken up later, record what was developed, merged, rejected or left open and why, with a pointer to any result. This investigation does not authorize bulk promotion, reclassification of the existing library or production workflow changes. Close when worked cases support a recommendation on capture, recovery and development, including where existing mechanisms suffice, and the remaining leads have a deliberate disposition. Preserve still-useful material before [retiring the workshop](../COLLECTION.md#closing-a-workshop).

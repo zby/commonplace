@@ -1,0 +1,34 @@
+# Third round · use, not just question answering
+
+The [use-and-outcome workshop](../../../use-and-outcome-records/README.md#information-efficiency-direction-to-test) suggests asking what evidence could change the next real decision before requesting an experiment. Apply that to this very trial. A clean answer on invented cases does not justify another mandatory step. Reuse does not imply a beneficial outcome. The [learning-loop workshop](../../../closing-learning-loop-gaps/README.md) already distinguishes missing evidence from errors in filtering available candidates. We are not running its tracks.
+
+## Which decision is still live?
+
+A large bank of fresh material needs a way to choose the next investigation. Can a reader use the [latest practice](guide-three.md) on an actual, unfamiliar source without a coordinator deciding the categories and distilling the material first? Can another reader find the reason to use the result, check the origin and say when to leave it alone? What should no longer have to be done by hand?
+
+- Give a new user the job of finding **one decision our experiment should make differently** using underused parts of the store and existing work. No quota for new entries. Keep the actual countercase or ambiguity. Another user must be able to check it. Reject additions that restate the guide.
+- Give another user a raw case with a different occasion. Let the intake rule guide what to retain. No full discovery sweep. Test which of the proposed items should have been an addition to an existing one. Exercise the authority boundary: a pointer is not a warrant to copy a historical decision into the trial unchanged.
+- Try one focused check of how a later investigator reaches evidence, not just what they can infer from a packet. Keep the case where the procedure gets in the way. A verification failure has priority over navigation polish. If records with and without a short pointer take similar work, consider dropping indexing obligations before adding software.
+
+Independent assignments go in [dispatch](dispatch.md). Select at most one organizational intervention per observed failure before testing it again. New evidence can overturn this budget allocation; the fixed stop cannot move.
+
+## Decisions from use, 12:25 UTC
+
+1. [L1](self-use.md) borrowed an *upgrade* check from Quotes C6: try to do the next thing starting with a prior address. Its reverse path to 48 was known in advance. V0 made the test blind: starting at 02, v3’s map plus one follow-up body produced 44. That is a relevant example of comparing two ways to organize material, but the worked question of which protection to retain in 48 went missing. Try the four words `worked repair for 02` on the existing lead, not a new index.
+2. [L2](field-intake.md) checked a log observation against current instructions and found adoption had overtaken the observation, not that the adopted rule worked. Use this check before naming a procedure gap, not for every entry. F0, given F1/F2 in that packet, correctly treated a historical dependency as an inference. F1, also allowed one source, supplied no source result and called the policy missing from the packet. I located an explicit instruction at `4d85b5e2dc:kb/instructions/simplification-passes/revise-an-article-or-note.md:217–234` (role report paragraph). For a later user, add the direct locator and the fact that archive-only reliance is excluded. Permission to look something up did not produce the missing basis. Do not copy the whole procedure.
+3. [L3](source-check.md) reached the primary records from Quotes but had to find the comparison boundaries. Add one correction by the active locator: the preserved pairs concern ingests, not every analysis citation, and a repaired range need not preserve an original file-line fragment. Keep the historical packet intact. [M2’s attribution concerns](basis.md) similarly merit short source-specific qualifiers rather than one long attribution on every claim.
+4. [L4](boundaries.md) found an actual counterexample to 47’s title: one observation can challenge the existing cap and favor another for allowing a particular read. Correct the overclaim even if it did not mislead H0, who correctly distinguished 350 allowing row 301 from universal success. Also add the possibility that a supposed miss is correct behavior to 46. Do not fuse these questions or add a new classification field. An isolated reader’s success is not a warrant to keep mistaken wording.
+
+**Prior state of 46/47.** `rounds/first.md` originally hashed to `d486fea841aba877bfb6176a6079fb42eb1f336d053aa1f615704297d1e29c79`. The original title ended `need different evidence` in place of `ask different questions`; the two paragraphs introduced by `Revision after use:` were absent (remove each paragraph and its following blank line to reconstruct). All other first-round text is unchanged. The original intake packets remain the evidence for what the readers actually received.
+
+## Reuse after revision 4 · 12:27 UTC
+
+The repair checks used fresh agents, one per condition, not matched human participants. The [v3 guide](guide-three.md) cost 2,290 bytes. [Revision 4](../use.md) cost 3,215, a 925-byte increase for routes, two source qualifications and guidance. It changed several things at once. The reconstructed earlier 46/47 text matches the hash above.
+
+| Job | Before | After | Consequence |
+|---|---|---|---|
+| V, resume 02, one further section | V0 chose 44, a useful analogy, not the specific distinction | V1 explicitly used the new `worked repair for 02` phrase to reach 48 and distinguished the check from the writer, plus two limitations | Keep the local return path. It solved one real lookup, not a demonstration that every relation deserves a link. |
+| F, apply a new meaning of ‘ready’ to a dependency that skips reconciliation | F0 and F1 correctly inferred the historical branch, but did not substantiate it from the live rule | F2 named the precise frozen-history exclusion and the remaining independent argument check | A basis improved; routing did not switch. The extra guide contained the locator *and* the answer. We do not know that it triggered further lookup. |
+| H, 300-row scan blocked known unpriced row 301; dashboard only covered regional submissions | H0 already allowed that correct use could include searching and favored 350 over 300 for permitting a read | H1 explicitly credited the same observation for both decisions and also withheld a claim of actual use | Keep the logical correction; no new compulsory test or claim of improved accuracy. |
+
+**After this use:** the added qualifications belong beside the affected findings. Keeping them only in a guide risks both an ever longer entry point and stale readings by users who start at the stored item. Test separation of daily material from historical experiment inputs before increasing the population.

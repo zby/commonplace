@@ -1,0 +1,45 @@
+# Findings from the Agno discussion, 2026-12-13
+
+Working record, not accepted conclusions. The initial occasion was [Bedi’s proposal](../../sources/the-proactive-agent-platform-2131797572226351178.ingest.md). The operator supplied the research directions and corrections below. The proposed mechanisms, examples and tests are leads from the discussion, not results from Agno. Headings group related questions for this reading; they are not a proposed taxonomy.
+
+## Reflection under weak feedback
+
+Point 5 of the discussion about [reflection](../../theory/definitions/reflective-system.md): **when the overall outcome is hard to score, can inspecting a system’s own commitments make a useful local comparison possible or cheaper?**
+
+Suppose two instructions require incompatible responses to the same case. If the system can establish that both apply, neither takes precedence and the case can occur, it can identify a conflict without measuring the overall quality of its work. A poor outcome alone might not have identified which commitments to examine. Conversely, if the scopes do not overlap, the apparent conflict disappears.
+
+The interesting step is still missing. Finding a conflict does not tell us which instruction to change. An agent could remove it by dropping a necessary safeguard. What evidence would let it prefer a particular repair to leaving things alone? Does access to the commitments reduce the work required to obtain that evidence compared with access to outcomes alone?
+
+[Local comparison suffices for selection](../../theory/selection-based-learning-needs-only-a-local-comparison.md) already says how much ordering is required. [Reflection buys addressability](../../theory/reflection-buys-addressability.md) already explains how a prior commitment becomes a target of criticism. A contribution beyond both would identify when that access changes the cost or feasibility of **deciding between repairs**. Compare diagnoses and repair choices separately, including the cost of checking applicability and the effects on other cases. A gain in diagnosis alone would narrow the claim.
+
+## Other possible advantages of reflection
+
+- **Using the same skills on the system and its subject.** An agent that can criticize an external procedure may be able to criticize its own procedure in the same terms. Does this transfer depend on the fit between what the agent can reason about and how the procedure is expressed? Compare diagnosing the same failure from instructions, executable rules and behavior alone.
+- **Correcting earlier learning.** Can a later lesson narrow an earlier generalization while preserving cases where it worked? [Revising a prior commitment](../../theory/reflection-makes-retained-lessons-second-order.md) is distinct from merely changing behavior. Test whether the original evidence and adoption reasons help identify what should survive.
+- **Maintenance as a second use.** Two procedures might perform equally well today but differ in how cheaply a later agent can locate a fault, predict collateral effects or compare variants. A named part is not a prediction of what editing it will do. Which future questions can [reuse established rules](../../theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md)?
+- **Transfer and cooperation.** Can an independent agent, or a later model generation, exploit or criticize an earlier agent’s retained work without its conversation? Separate the cost of finding it, interpreting it and checking whether it still applies. A readable lesson that nobody retrieves cannot help on that occasion.
+- **Improving the improvement process.** Does a stronger model improve execution alone, or also the design of searches, tests and evaluators? Follow a change to an improvement method through the later work it actually changed. The [ADR 026 case](../../theory/evidence/commonplace-as-a-reflective-system.md) includes decisive human judgment; do not infer autonomous improvement from it.
+
+## Learning the categories and the machinery
+
+- **From instances to concepts.** The operator proposed learning the categories used to organize discoveries. For example, mistaking an example for a requirement and a draft for policy might share a mechanism: assigning authority the source lacks. Would that grouping predict a better intervention on new cases than existing labels? Can the system discover where the grouping fails?
+- **Revise the division of work.** Improving every classifier cannot recover distinctions lost before classification. Can the system split, merge or remove stages, or replace classification itself? See [learning inside a fixed decomposition](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md).
+- **A scalable operation?** Review, synthesis and criticism all search for significant claims, but a common verb proves little. As budgets rise, compare general search and selection with specialized procedures on later useful discoveries per unit of evaluation and operator effort. Can the system learn where to search and which candidates deserve criticism? More output alone could make selection worse.
+- **Bootstrap without privilege.** The operator wants to test whether [human-designed machinery can help produce its successors](../../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md), not presume superiority or eventual architectural continuity. Distinguish a part that survives comparison from one the learner cannot replace.
+- **Vision comparison.** Does a learned system replace an edge detector, rediscover its function or use a different division of labor? Separate [how a distinction takes effect](../../theory/definitions/representational-form.md), [what rules explain the parts together](../../theory/definitions/recursive-decomposition.md) and [what an inspector can establish within budget](../../theory/definitions/decomposition-based-answerability.md). A response correlated with edges does not establish how later computation uses it.
+
+## Why a finding might matter
+
+- **Existing knowledge, new consequence.** The operator challenged the distinction between findings and knowledge. A claim can already be in the library while its bearing on a new problem goes unrecognized. Is the useful addition a claim, a relation, a change in retrieval or simply a timely communication? Novel to which consumer?
+- **Compression and direct use.** [Schmidhuber’s compression progress](../../sources/schmidhuber-formal-theory-creativity.ingest.md) compares performance before and after learning on the same material. A common explanation may reduce independent assumptions; a lemma may save repeated reasoning without shortening the description. An anomaly can expose a worse fit before any better theory exists. The operator emphasized that a useful opportunity can advance a goal without improving the system’s intelligence.
+- **Search versus recognition.** The operator’s [DayDreaming experiment](https://github.com/zby/DayDreamingDayDreaming) sought an existence demonstration with much weaker models. Even random search can reach a finite target given sufficient coverage and a good oracle. Which generation aids still improve efficiency today? Can we recognize value [without a known answer](../../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md)? Try using goals to evaluate combinations that were not generated with those goals in mind.
+- **Selection and later use.** An agent can find something worth communicating without proposing work. Another agent may combine it with independent evidence much later. Under [selection-based learning](../../theory/definitions/selection-based-learning.md), saving everything is not selection and choosing a one-off task is not a retained change. What later use would show that selecting a finding altered the system’s capabilities? The [connect-report mining case](../connect-report-mining/preliminary-analysis.md) offers material for checking what individual reports missed.
+
+## Operational leads from Agno
+
+The [goals workshop](../goals-and-work-discovery/README.md) retains the source-first and goal-first routes to discovering work, including proactive synthesis. Keep these other questions available when revisiting Bedi:
+
+- Which system-wide responsibilities fall outside every local commission? Which events should prompt reconsideration, and what needs periodic search because no event reliably signals it?
+- Separate finding new work from following up on old work. Did the action achieve its purpose? Would limiting concurrent work improve completion, or merely hide worthwhile dormant investigations?
+- Which findings should agents retain silently, summarize together or raise immediately? Can they prepare a decision, incorporate the answer and verify completion without making the operator coordinate every step?
+- When should a recurring task lead to a new procedure? What would justify expanding or withdrawing a continuing responsibility rather than just assigning another task? Compare specialized supervision with a single supervisor; the article does not settle that choice.
