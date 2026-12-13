@@ -1,5 +1,10 @@
 ---
 type: types/collection-contract.md
+discovery:
+  approximate-files: 280
+  approximate-title-kb: 13
+  navigation: >-
+    Titles usually name a topic. The landing groups shipped features; numbered decisions explain choices and definitions identify local terms. Check status before relying on a proposal or decision.
 ---
 
 # Writing conventions for kb/reference/

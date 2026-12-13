@@ -1,5 +1,10 @@
 ---
 type: types/collection-contract.md
+discovery:
+  approximate-files: 175
+  approximate-title-kb: 2.4
+  navigation: >-
+    This historical survey is frozen. Reviews are organized by system; the collection root also has cross-system comparisons. System names alone may not reveal the relevant behavior.
 ---
 
 # Writing conventions for kb/agent-memory-systems/

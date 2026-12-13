@@ -1,5 +1,10 @@
 ---
 type: types/collection-contract.md
+discovery:
+  approximate-files: 155
+  approximate-title-kb: 4.5
+  navigation: >-
+    Descriptive titles name systems or features. Comparison titles name questions and scope. Search descriptions for behavior shared by differently named systems.
 ---
 
 # Writing conventions for kb/agentic-systems/

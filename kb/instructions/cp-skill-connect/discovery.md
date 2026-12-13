@@ -23,13 +23,19 @@ The Workjig brief supplies the source copy, original path, collection contract, 
 5. Use the project’s `AGENTS.md` goals to decide whether a candidate is in scope; the collection contract decides whether its label is authorised. In a forked invocation, rely on inherited goals only if the runtime supplied them. Otherwise read the project’s goals before applying the scope check.
 6. Use repo-local discovery only: curated indexes, scoped `rg`, and link following. Do not call external semantic-search tools or MCP search services; connect must work in Codex without external search state. Complete generated listings (`dir-index.md`, `<tag>-members.md`) are build-time site artifacts and do not exist in the repo (ADR 025).
 
+## Choose how to search
+
+The source and this KB may describe the same problem in very different terms. A search using the source's vocabulary can miss the relevant work. Decide how to handle that risk using what you learn about the source and how this KB organizes knowledge. Keep the same standard for recommending a link. Finding none is fine.
+
+After understanding the source and before choosing searches, read the optional `discovery` fields at the top of the permitted destinations' `COLLECTION.md` files. They describe local navigation and approximate costs (Markdown file count and kilobytes of titles without paths). They do not change link permissions. If absent, use the local landing. Choose a bounded search for each destination; a lead is not an obligation to continue.
+
 ## Discovery — per destination
 
-`cp-skill-write` orients qualifying claims before drafting and checks for near-duplicates when a new write skips orientation. Connect handles post-write graph placement and runs the full prospecting procedure on every local destination collection the source's `COLLECTION.md` permits.
+`cp-skill-write` orients qualifying claims before drafting and checks for near-duplicates when a new write skips orientation. Connect handles post-write graph placement and considers every local destination collection the source's `COLLECTION.md` permits.
 
 Active depth: **standard** (quick: index-only single pass; deep: full discovery, multiple passes, synthesis detection).
 
-Capture discovery trace throughout — indexes read, actual query strings, candidate evaluations, and links followed. A trace with only keywords is insufficient.
+Capture discovery trace throughout — indexes read, actual query strings, candidate evaluations, and links followed. For title searches, distinguish a complete listing read from filtered or partial results. A trace with only keywords is insufficient.
 
 When a candidate first appears, note which discovery surface exposed it, and note any later surface that exposes it again. The report's `Candidate origins` subsection records these per kept candidate; origins reconstructed after discovery are unreliable.
 
@@ -43,13 +49,11 @@ The reserved `external` destination is authorization for already-known targets, 
 
 ### 2. Prospect using repo-local tools
 
-Use the native search tools when shell commands are unavailable. For each listing, search the full destination and page through truncated results. Record the queries actually used.
-
-In order of cost:
+Use native search tools when shell commands are unavailable. Choose the most useful combination of the following routes. Record actual queries and limits on coverage; recover truncated results if claiming a complete scan.
 
 - **A brief is part of its document.** A match in a write brief `x.brief.md` ([write-brief type](../../types/write-brief.md)) counts as a match on `x.md`. Link the document, never the brief.
 - **Curated heads.** Read the destination's `README.md` and, when the source carries `tags:`, the matching tag heads at `kb/tags/<tag>-README.md` — their editorial groupings and context phrases capture routing signal a flat listing misses. Heads are selective. Use their picks for orientation, not as a reason to skip a destination search.
-- **Full titles listing.** Generate the complete claim-title surface for the destination collection once, fresh (nothing is stored, so nothing can go stale) — titles are claims in this KB, so this is the cheapest complete recall surface for candidate discovery, roughly a quarter of the description listing's size:
+- **Titles.** Choose between searching selected titles and reading the complete listing. To generate a fresh path-free listing:
 
   ```bash
   rg -N --no-filename -m1 '^# (.*)' -r '$1' kb/<destination>/ --glob '*.md' --glob '!*.brief.md'

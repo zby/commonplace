@@ -59,6 +59,13 @@ Unlisted destinations are unauthorized. The wildcard `any` authorizes every dest
 - `type`: `types/collection-contract.md`.
 - `description` (optional): what the collection holds, for agents choosing
   where to read or write.
+- `discovery` (optional): guidance for readers searching **this** collection.
+  Use `navigation` to explain what titles reveal, where to find other clues
+  and how to use local guides. Give rounded estimates in `approximate-files`
+  (visible Markdown files, excluding write briefs) and `approximate-title-kb`
+  (kilobytes of first H1 titles without paths) when scale affects the choice
+  of search. Refresh estimates when growth changes that choice, not after
+  every edit. These hints neither grant link permissions nor set search quotas.
 - `unquoted-source-limit` (optional): the most distinct tracked sources an
   artifact in the collection may cite without a verified verbatim quotation
   paired to each. Set it where the collection holds its artifacts to a

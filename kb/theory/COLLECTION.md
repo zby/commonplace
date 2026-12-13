@@ -1,5 +1,10 @@
 ---
 type: types/collection-contract.md
+discovery:
+  approximate-files: 460
+  approximate-title-kb: 29
+  navigation: >-
+    Titles often state claims. Descriptions give scope and mechanisms. Topic guides lead to selected starting notes; their links and the tags on those notes can reveal adjacent questions.
 unquoted-source-limit: 5
 outbound-links:
   - label: extends

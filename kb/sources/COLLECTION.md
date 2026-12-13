@@ -1,5 +1,10 @@
 ---
 type: types/collection-contract.md
+discovery:
+  approximate-files: 670
+  approximate-title-kb: 39
+  navigation: >-
+    Titles often name external works. Ingest descriptions say what the source contributes here. Domains carry source-specific terms; many ingests have no topic tags.
 ---
 
 # Writing conventions for kb/sources/

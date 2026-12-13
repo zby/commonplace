@@ -13,6 +13,20 @@ properties:
       description:
         type: string
         minLength: 1
+      discovery:
+        type: object
+        minProperties: 1
+        additionalProperties: false
+        properties:
+          navigation:
+            type: string
+            minLength: 1
+          approximate-files:
+            type: integer
+            minimum: 0
+          approximate-title-kb:
+            type: number
+            minimum: 0
       participating:
         not: {}
         description: "Remove the retired list; tag membership is grouped by collection automatically."

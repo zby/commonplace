@@ -1,5 +1,10 @@
 ---
 type: types/collection-contract.md
+discovery:
+  approximate-files: 35
+  approximate-title-kb: 0.6
+  navigation: >-
+    The landing maps topics to selective guides. A guide can point to narrower topics, related guides and starting notes. These links can cycle and do not enumerate all members.
 ---
 
 # Tag heads for kb/tags/
