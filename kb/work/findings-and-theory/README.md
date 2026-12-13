@@ -6,8 +6,10 @@ Keep the [conversation findings](findings.md) available for later development. U
 
 ## Trials
 
+- **Proposed:** [One hour to decide what to develop](one-hour-to-decide-what-to-develop.md). Two independent investigators choose what merits further work across the four drafts and carry their choices through.
 - **Closed:** [Conclusions from the first two hours](two-hour-conclusions.md) and [full trial records](field-trial/README.md), preserved for comparison.
-- **Proposed:** [One hour to develop an idea](one-hour-theory-trial.md), starting again from the original findings. Awaiting authorization.
+- **Completed:** [One hour to develop an idea](one-hour-theory-trial.md) and [the four contributions](theory-trial/README.md), starting again from the original findings.
+- [What Git history suggests for the next trial](what-git-history-suggests-for-the-next-trial.md) compares the drafts with four weeks of revisions and recorded operator decisions. It proposes letting an investigator choose what to develop across contributions.
 
 ## Questions the case should settle
 
