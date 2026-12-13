@@ -12,7 +12,7 @@ ingested: "2026-12-08"
 occasion: "What does the Living Memory article claim about failure modes when agent memory is not separated by function?"
 type: types/ingest-report.md
 domains: [three-space memory, search pollution, session transcript mining, methodology drift]
-tags: [agent-memory]
+tags: [agent-memory, learning-theory]
 learning_claims: true
 ---
 

@@ -2,7 +2,7 @@
 description: "Combines claim modality (logical refuter form) with Pearl's causal layers (observational, interventional, counterfactual), showing how both jointly fix a claim's lower-layer entailed consequences and where lower-layer tests stop bearing."
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
-tags: [claims-and-grounding, evaluation]
+tags: [claims-and-grounding, evaluation, kb-maintenance]
 ---
 
 # Causal layer and claim modality jointly determine which tests bear

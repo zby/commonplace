@@ -2,7 +2,7 @@
 description: "Separates note functions stronger models can absorb—activation cues, weight-resident knowledge, and multi-step scaffolding—from durable functions such as commitments, local history, and preserved search work."
 type: types/note.md
 traits: [title-as-claim, has-comparison]
-tags: [learning-theory, context-engineering, curation]
+tags: [learning-theory, context-engineering, curation, kb-maintenance]
 ---
 
 # Model upgrades obsolete notes by function rather than uniformly

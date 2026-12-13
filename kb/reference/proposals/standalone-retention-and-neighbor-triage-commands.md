@@ -1,7 +1,7 @@
 ---
 description: "Proposal: try standalone read-only commands for KB retention value and unlinked-neighbor duplication before deciding whether either belongs in commonplace-revise --full"
 type: reference/types/design-proposal.md
-tags: [review-system, curation]
+tags: [review-system, curation, kb-maintenance]
 ---
 
 # Standalone retention and neighbor-duplication commands

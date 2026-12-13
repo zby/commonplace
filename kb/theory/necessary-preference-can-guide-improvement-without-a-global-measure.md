@@ -2,7 +2,7 @@
 description: "Proposes asymmetric necessary preference across compatible measures as one formal way to make on-balance judgments without a global score, admitting Pareto wins with four verdicts"
 type: types/note.md
 traits: [title-as-claim, has-comparison, has-external-sources]
-tags: [evaluation, self-improving-systems, robust-comparison]
+tags: [evaluation, self-improving-systems, robust-comparison, learning-theory]
 ---
 
 # Necessary preference can guide improvement without a global measure

@@ -1,7 +1,7 @@
 ---
 description: "The declared boundary and program objective under which Commonplace's self-improvement, reflectivity, and allocation attributions are assessed — what is inside, what is outside, what counts as progress, and how to cite or depart from it"
 type: types/note.md
-tags: [computational-model, self-improving-systems, learning-theory]
+tags: [self-improving-systems, learning-theory]
 ---
 
 # The declared Commonplace frame

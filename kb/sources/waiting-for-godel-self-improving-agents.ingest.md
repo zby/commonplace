@@ -9,7 +9,7 @@ snapshot_sha256: 0ea1ce74ebd3f4f2af8f380cae33ce8cae3cb37047d624d59166afc82b970fd
 ingested: "2026-12-05"
 type: types/ingest-report.md
 domains: [recursive-self-improvement, editor-advantage, harness-self-modification, hyperagents-ablation]
-tags: [self-improving-systems, evaluation]
+tags: [self-improving-systems, evaluation, learning-theory]
 learning_claims: true
 ---
 

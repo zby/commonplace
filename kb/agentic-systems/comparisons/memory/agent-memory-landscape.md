@@ -2,7 +2,7 @@
 description: "Commit-bound comparison of 243 current agentic-system analyses: memory admission, read-back, curation and trace-fed updates, with existence counts, grounded mechanisms and explicit coverage limits"
 type: types/note.md
 traits: [has-comparison, has-external-sources]
-tags: [agent-memory]
+tags: [agent-memory, learning-theory]
 ---
 
 # What the 243 current agentic-system analyses show about agent memory mechanisms (November 2026)

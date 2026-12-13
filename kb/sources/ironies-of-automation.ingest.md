@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 1ea884d6fd3d03cc575005bf6ad6630a0304f655ec1935b4c32f09cdbaa398c3
 ingested: "2026-07-22"
 type: types/ingest-report.md
+tags: [warranted-autonomy, self-improving-systems, learning-theory]
 domains: [automation, human-oversight, deskilling, verification-boundary]
 ---
 

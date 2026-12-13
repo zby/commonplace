@@ -2,7 +2,7 @@
 description: "Conjectured statistical tendency: across model upgrades, hard-to-discover, cheap-to-verify discriminating examples retain a larger share of their marginal lift than standalone restatements of familiar abstract principles."
 type: types/note.md
 traits: [title-as-claim, has-comparison]
-tags: [learning-theory, document-system, curation]
+tags: [learning-theory, document-system, curation, kb-maintenance]
 ---
 
 # Discriminating examples may outlast principles across upgrades

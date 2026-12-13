@@ -2,7 +2,7 @@
 description: "Statistical conjecture: among comparably fitting candidate theories, selecting by estimated explanatory-reach should beat final source fit on shifted transfer, and more strongly beat source prequential code length"
 type: types/note.md
 traits: [title-as-claim, has-external-sources, has-comparison]
-tags: [learning-theory, discovery, evaluation, theory-builder]
+tags: [learning-theory, discovery, evaluation, theory-builder, self-improving-systems]
 connected: "2026-12-08"
 ---
 

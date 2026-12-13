@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 83b19caa1558642ad10c4bbe05c39eb32bc8ab78a35498f0f05523350dd043e5
 ingested: "2026-07-21"
 type: types/ingest-report.md
+tags: [warranted-autonomy, self-improving-systems, learning-theory]
 domains: [human-automation, autonomy, function-allocation, evaluation]
 ---
 

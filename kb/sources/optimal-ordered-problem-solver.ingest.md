@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 05715d839523e20777a37bc4ad77d65b5b29d5be64588b43ca7916c4ab66d39a
 type: types/ingest-report.md
+tags: [self-improving-systems, learning-theory]
 domains: [program-search, incremental-learning, self-improving-systems]
 learning_claims: true
 ---

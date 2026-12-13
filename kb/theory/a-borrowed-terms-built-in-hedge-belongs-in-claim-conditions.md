@@ -2,7 +2,7 @@
 description: "Why borrowing a hedged technical term such as Simon's near-decomposability without its source measure conceals missing structural refuters and mixed modalities, and what converting the KB's own note showed."
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
-tags: [claims-and-grounding, document-system]
+tags: [claims-and-grounding, document-system, kb-maintenance]
 connected: "2026-12-05"
 ---
 

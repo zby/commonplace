@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: b1e4a82c0aaefdfd531d805f1a8ab68e03067a6b0e9150ea3ee29f29ef8ed4c2
 ingested: "2026-06-15"
 type: types/ingest-report.md
+tags: [self-improving-systems, learning-theory]
 domains: [agent-memory, distillation, verification, llm-agents]
 ---
 

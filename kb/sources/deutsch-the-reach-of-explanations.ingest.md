@@ -10,7 +10,7 @@ ingested: "2026-12-13"
 occasion: "How should Commonplace assess the explanatory value of empirical findings about agent workflows?"
 type: types/ingest-report.md
 domains: [hard-to-vary explanations, axial tilt, inductivism, fallibilism]
-tags: [discovery]
+tags: [discovery, learning-theory]
 learning_claims: true
 ---
 

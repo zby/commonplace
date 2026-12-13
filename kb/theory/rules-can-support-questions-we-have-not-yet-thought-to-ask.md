@@ -2,7 +2,7 @@
 description: "Compare designs before you know which guarantees maintainers will need. A publication rule shows how to anticipate useful distinctions and what a later inspector can leave out."
 type: types/note.md
 traits: [title-as-claim, has-comparison]
-tags: [artifact-analysis]
+tags: [artifact-analysis, learning-theory]
 connected: "2026-12-12"
 ---
 

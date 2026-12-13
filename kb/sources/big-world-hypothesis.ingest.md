@@ -9,7 +9,7 @@ snapshot_sha256: 89d301e7d7c437e61eb746d719b52a818ebd0086b4f263c897bc2dea2b5d7a6
 ingested: "2026-12-04"
 type: types/ingest-report.md
 domains: [big-world-hypothesis, tracking, temporal-coherence, resource-bounded-reinforcement-learning]
-tags: [continual-learning]
+tags: [continual-learning, learning-theory]
 learning_claims: true
 ---
 
