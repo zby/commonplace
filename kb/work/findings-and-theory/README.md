@@ -6,6 +6,8 @@ Keep the [conversation findings](findings.md) available for later development. U
 
 ## Current development
 
+- [How do we discover a better division of work?](how-do-we-discover-a-better-division-of-work.md) — proposed Codex inquiry with a persistent conversation, a solo investigation and a fresh continuation of the same exchange.
+- [Clarifying co-evolution](clarifying-co-evolution.md) preserves six leads on how human-designed machinery could help invent its successors, including the first trial and pre-write orientation as cases of rethinking the division of work.
 - [The revised guard note](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) incorporated the main results from [When can we learn whether a guard was needed?](when-can-we-learn-whether-a-guard-was-needed.md) (precondition evidence, replay distortion and rescue-on-first-incompatibility).
 - [Contrived examples and avoidable bundling](contrived-examples-and-avoidable-bundling.md) diagnoses why most `theory-trial` and `direction-trial` drafts drifted into toy puzzles and records four guardrails for future trials.
 
