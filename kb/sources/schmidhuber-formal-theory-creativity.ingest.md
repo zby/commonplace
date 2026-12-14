@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 260f63e52578ab7c128cdd2fd7ab5b4d450d5e9aa6830a3e5173efdbdf4f73a6
 ingested: "2026-11-06"
 type: types/ingest-report.md
+tags: [goal-prioritization, learning-theory, continual-learning, evaluation]
 domains: [intrinsic-motivation, compression-progress, exploratory-learning]
 learning_claims: true
 ---

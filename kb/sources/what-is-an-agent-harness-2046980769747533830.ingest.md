@@ -10,6 +10,7 @@ conversation_id: 2046980769747533830
 post_count: 7
 ingested: "2026-04-23"
 type: types/ingest-report.md
+tags: [architecture, context-engineering]
 domains: [agent-systems, harness-engineering, permission-and-safety, framework-vs-harness]
 ---
 

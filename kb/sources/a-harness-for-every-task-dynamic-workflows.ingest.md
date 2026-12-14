@@ -10,6 +10,7 @@ conversation_id: 2061907337154367865
 post_count: 7
 ingested: "2026-06-03"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, learning-theory, llm-reliability]
 domains: [agent-orchestration, sub-agent-coordination, context-engineering, verification]
 ---
 

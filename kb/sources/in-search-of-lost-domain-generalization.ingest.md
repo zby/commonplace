@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: b0de7578ed2bdc5465c762aead40220c0191756743224fb9215b9813ac1425ec
 ingested: "2026-07-26"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory]
 domains: [domain-generalization, evaluation-protocol, reach-assessment]
 ---
 

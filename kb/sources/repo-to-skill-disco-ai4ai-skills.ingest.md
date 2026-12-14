@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 8ea10c5161292fe87f5de64a45084940bafdbdb561239582e91b3cdb4775b866
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory, constraining, self-improving-systems, theory-builder, trace-learning, evaluation, failure-modes]
 domains: [agent-skills, context-engineering, deploy-time-learning, evaluation]
 learning_claims: true
 ---

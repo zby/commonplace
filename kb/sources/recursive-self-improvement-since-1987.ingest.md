@@ -1,6 +1,7 @@
 ---
 description: "Schmidhuber's RSI retrospective distinguishes reward-based retention, proof-authorized rewrites, and learned update rules, without establishing sustained compounding or a preferred KB design."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, reflection, theory-builder]
 source: https://people.idsia.ch/~juergen/recursive-self-improvement.html
 captured: "2026-09-20"
 ingested: "2026-09-20"

@@ -10,6 +10,7 @@ ingested: "2026-09-17"
 occasion: "Tasks, methods, domain models, ontologies, adapters; what bridges and refiners make explicit; how far configuration was automated."
 learning_claims: true
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory, self-improving-systems, warranted-autonomy]
 domains: [knowledge-engineering, component-reuse, adaptation, ontologies]
 ---
 

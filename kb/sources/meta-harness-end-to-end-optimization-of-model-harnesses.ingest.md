@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: a4b0731ef434a7734ac5ce37ce9a88aee5105c9b48f28a2cc683b68ea568bf73
 ingested: "2026-03-30"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, trace-learning, context-engineering, evaluation]
 domains: [learning-theory, context-engineering, evaluation, harness-engineering]
 ---
 

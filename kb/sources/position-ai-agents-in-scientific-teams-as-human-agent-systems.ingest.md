@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: d05d9328ff1b26a37a032e1b43a597baa6f91995d07a7c0a50ffc81f1203ff34
 ingested: "2026-08-20"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, self-improving-systems, warranted-autonomy]
 domains: [human-agent-systems, scientific-discovery, agent-evaluation, function-allocation]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 78ad34c8c17ce3fa267ae0c559023ce5fc9705c255040c9827116d407c9bb0ed
 ingested: "2026-04-23"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [llm-generation-diversity, latent-space-conditioning, oracle-gap]
 ---
 

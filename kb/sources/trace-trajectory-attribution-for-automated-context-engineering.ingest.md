@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: c3337943e62f33b10e2492dd506137ef2129678fee1f3549911e19cc5665c35d
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [observability, kb-maintenance, learning-theory, self-improving-systems, improvement-loop, evaluation]
 domains: [context-engineering, evaluation, kb-maintenance, trace-learning]
 ---
 

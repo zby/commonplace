@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 3290ede5241dcd8d2ae3c1e52c126a5cab202880335cde5703e360661d2b2232
 type: types/ingest-report.md
+tags: [context-engineering, learning-theory, self-improving-systems, improvement-loop, trace-learning, theory-builder, evaluation, architecture]
 domains: [agent-memory, context-engineering, learning-theory, semantic-layers]
 learning_claims: true
 ---

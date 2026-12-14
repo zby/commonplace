@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 579c450260d8523c465141f87c6ba52430ad821e3fa990b6b60255a04a51565d
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, self-improving-systems, warranted-autonomy]
 domains: [self-improving-systems, evaluation, foundations]
 ---
 

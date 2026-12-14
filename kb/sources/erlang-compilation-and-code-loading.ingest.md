@@ -7,6 +7,7 @@ genre: technical-documentation
 snapshot_sha256: 0f6eba3efa03463c61731bdc3ef479939bf9d949bf4e20cf373bcb7ef9d45d87
 ingested: "2026-08-19"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [erlang-otp, code-replacement, deployment-governance]
 ---
 

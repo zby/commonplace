@@ -9,6 +9,7 @@ snapshot_sha256: a4220a12a0237a4af1dfad95ca86cd5774f24cb404057aa4063727f0ca9879f
 ingested: "2026-09-26"
 occasion: "the operator is making the KB more Popperian by linking corroboration to claims, distinguishing internal evidence (session traces, reports, ADRs) from external sources, and moving claims about Commonplace (kb/reference) to universal claims (kb/notes) by removing particulars. Priority content: §8 (objectivity as intersubjective testability), §12 (causal explanation = universal laws + singular initial conditions), §§13–15 (strictly vs numerically universal statements; universal vs individual names; generalization), §22 (falsification requires a reproducible effect / falsifying low-level hypothesis), ch. V on basic statements and their acceptance by decision, the chapter on degrees of universality and precision, and ch. X on corroboration (severity, background knowledge, corroboration by evidence used to construct a theory). This primary-text ingest supersedes kb/sources/the-logic-of-scientific-discovery-wikipedia.ingest.md as the grounding source for Popper quotes."
 type: types/ingest-report.md
+tags: [learning-theory, discovery, kb-maintenance, claims-and-grounding, self-improving-systems, theory-builder, evaluation, failure-modes]
 domains: [epistemology, scientific-method, knowledge-maintenance, evidence]
 learning_claims: true
 ---

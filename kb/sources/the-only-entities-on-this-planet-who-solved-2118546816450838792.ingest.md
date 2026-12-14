@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: bc8714801c3d8e2f67148ba8116d7b08c6ec001a473fd1eb51f78ca1fb0525af
 ingested: "2026-11-06"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [model-generated-code, complexity-management, maintainability]
 status_id: 2118546816450838792
 conversation_id: 2118546816450838792

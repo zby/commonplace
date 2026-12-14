@@ -1,5 +1,6 @@
 ---
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, theory-builder]
 description: "Self-modifying policies retain changes by lifelong reward rate; their checkpoint guarantee bounds claims about learned learning rules and compounding."
 source: https://nic.schraudolph.org/pubs/SchZhaSch98.pdf
 captured: "2026-09-20"

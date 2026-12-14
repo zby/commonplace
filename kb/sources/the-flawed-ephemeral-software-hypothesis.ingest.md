@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 569727d9440d06e70abc00f016bec7c1c628b2c10148bf129172372d09fabaca
 ingested: "2026-03-19"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [software-engineering, agent-systems, verification, artifact-durability]
 ---
 

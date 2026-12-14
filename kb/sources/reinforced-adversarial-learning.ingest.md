@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 4e361683a492928d6302b079304f06e59656e0ae6a07cfa2148572ae41c58cb1
 ingested: "2026-11-15"
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 domains: [adversarial-post-training, reference-answer-supervision, learned-rewards]
 learning_claims: true
 ---

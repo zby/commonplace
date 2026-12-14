@@ -11,6 +11,7 @@ ingested: "2026-09-17"
 occasion: "Maintaining conclusions relative to assumption sets and recording dependencies; what it does not establish."
 learning_claims: true
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, learning-theory]
 domains: [truth-maintenance, dependency-tracking, learning-theory]
 ---
 

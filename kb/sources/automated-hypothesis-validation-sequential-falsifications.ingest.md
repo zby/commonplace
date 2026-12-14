@@ -1,5 +1,6 @@
 ---
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, theory-builder, evaluation, llm-reliability]
 description: "POPPER adapts statistical tests for a supplied hypothesis; its conditional error guarantee exposes the gap between executable checks and warranted consequences."
 source: https://arxiv.org/abs/2502.09858
 captured: "2026-09-19"

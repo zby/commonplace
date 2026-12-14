@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 47bee8d1ad84671a0cb46af380e6eabbb4c66b32ba3be65a996b674a1d3d692f
 ingested: "2026-11-30"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, theory-builder]
 learning_claims: true
 domains: [agent optimization, coding harnesses, skill optimization, benchmark shortcuts]
 ---

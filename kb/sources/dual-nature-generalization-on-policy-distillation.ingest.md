@@ -1,6 +1,7 @@
 ---
 description: "On-policy distillation transfers capabilities and regressions beyond routed prompt domains, supporting broader validation of shared-weight updates while leaving the alignment mechanism unresolved."
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 source: https://arxiv.org/abs/2608.16647
 captured: "2026-09-24"
 ingested: "2026-09-25"

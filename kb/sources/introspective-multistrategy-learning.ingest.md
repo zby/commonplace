@@ -11,6 +11,7 @@ ingested: "2026-09-17"
 occasion: "What the failure-to-strategy loop requires of the self-representation; what the learning-goal ablation showed and under what conditions; whether the strategy library is fixed or extensible."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection, trace-learning, method-guided-action, continual-learning, evaluation]
 domains: [learning-theory, reflection, multistrategy-learning, failure-diagnosis]
 ---
 

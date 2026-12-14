@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb
 ingested: "2026-12-02"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, continual-learning, evaluation, trace-learning]
 domains: [agentic log search, DolphinBench, sleep-time wiki, cross-session transfer]
 learning_claims: true
 ---

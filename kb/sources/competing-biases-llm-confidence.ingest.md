@@ -9,6 +9,7 @@ genre: scientific-paper
 snapshot_sha256: 8a64bd13d0353016b2bcbcfe3901328f629132bb87bfe3b39918b72aae95a525
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation, context-engineering]
 domains: [llm-reliability, confidence-calibration, context-engineering]
 learning_claims: true
 ---

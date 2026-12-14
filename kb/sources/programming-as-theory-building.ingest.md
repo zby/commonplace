@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: e4b48420870823fc180b9c048215e5900994859c12e7ad41fac1a35690e922b4
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder, method-guided-action]
 domains: [programming-methodology, design-rationale, maintainability, knowledge-transfer]
 ---
 

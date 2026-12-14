@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 66b0d3530ecbc5cee5bdb829ae7be86a3f5014f3ddd3daa4d464f57c57c56734
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, links]
 domains: [research-provenance, knowledge-graphs, evidence-retention]
 ---
 

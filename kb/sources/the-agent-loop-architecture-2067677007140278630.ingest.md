@@ -10,6 +10,7 @@ conversation_id: 2067677007140278630
 post_count: 1
 ingested: "2026-06-19"
 type: types/ingest-report.md
+tags: [architecture, computational-model, learning-theory, artifact-analysis]
 domains: [agent-orchestration, durable-execution, deploy-time-learning]
 ---
 

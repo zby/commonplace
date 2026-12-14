@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: cb19d59a36bf26e3b4b5bfcd3759b937e2bab4ef046d87a3d03319981dd4eb41
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, theory-builder, evaluation]
 domains: [epistemology, learning-theory, scientific-method, knowledge-maintenance]
 learning_claims: true
 ---

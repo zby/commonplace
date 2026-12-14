@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: c381abf662a98ecfc76d86ac1cdb39ef2e974552b591546fb5b6eb17e4b167a2
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, llm-reliability, continual-learning, context-engineering, observability]
 domains: [agent-systems, context-engineering, constraining, code-generation]
 ---
 

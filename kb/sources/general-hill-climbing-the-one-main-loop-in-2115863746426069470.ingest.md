@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 25aa8841542ac959714236c72a80537a494f579ff1201b0367d5c3168959ee75
 ingested: "2026-10-30"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, llm-reliability]
 domains: [hill-climbing, ideal-state-articulation, evaluator-revision]
 status_id: 2115863746426069470
 conversation_id: 2115863746426069470

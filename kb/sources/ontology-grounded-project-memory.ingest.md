@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: d8cb18d5b3961976a89845634a2836864eec8c61441b829d830c254f8c0dc252
 ingested: "2026-10-30"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, evaluation, observability]
 domains: [ontology-grounded memory, coding-agent project memory, structural queries, supersession]
 ---
 

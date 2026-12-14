@@ -1,6 +1,7 @@
 ---
 description: "A world-models editorial separates information, causal prediction and agency, and points to representation revision without establishing a unified architecture."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder]
 source: https://static1.squarespace.com/static/5f29a430a2b6a34680879cc0/t/6a06392b70af613cf631f5d0/1778792747560/rsta.2024.0533.pdf
 captured: "2026-09-24"
 ingested: "2026-09-25"

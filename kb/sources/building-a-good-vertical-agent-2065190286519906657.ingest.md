@@ -10,6 +10,7 @@ conversation_id: 2065190286519906657
 post_count: 13
 ingested: "2026-06-12"
 type: types/ingest-report.md
+tags: [context-engineering, architecture]
 domains: [agent-architecture, context-engineering, vertical-agents, tool-design]
 ---
 

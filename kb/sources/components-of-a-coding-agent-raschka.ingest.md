@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 15974823b396cbb1cbb6d33f7f22df60704a058a0df86444f64d0fd653d93d19
 ingested: "2026-04-05"
 type: types/ingest-report.md
+tags: [context-engineering, architecture]
 domains: [agent-architecture, context-engineering, coding-agents]
 ---
 

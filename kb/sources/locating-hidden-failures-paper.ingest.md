@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 3fda26e49c0da45e65ca0a668b54b2df57ea372ea421ccfe7a2b16e31cc0cd7f
 ingested: "2026-09-26"
 type: types/ingest-report.md
+tags: [observability, evaluation, learning-theory, llm-reliability]
 domains: [agent-evaluation, failure-localization, trajectory-selection]
 learning_claims: true
 ---

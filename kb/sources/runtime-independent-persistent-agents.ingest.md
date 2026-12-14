@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 8702b77968491be7ed2b3fd01487a4f48eb19c4106ad5a8deb01a38c752ba5a6
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, agent-memory, computational-model, evaluation]
 domains: [agent-memory, runtime-portability, checkpointing, agent-identity]
 ---
 

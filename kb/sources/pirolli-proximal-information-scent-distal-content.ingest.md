@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 37818993dacf91b7a45cedda36be797eeaf692b4efd1118fc647c11577125b13
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [links, goal-prioritization]
 domains: [information-foraging, navigation, context-engineering, cognitive-modeling]
 ---
 

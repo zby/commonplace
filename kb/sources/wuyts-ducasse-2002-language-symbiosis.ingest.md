@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: f75be766d774977db861fbdc919e5485351fbbd8c64a8439aaa23e74c5c05eba
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection]
 domains: [reflection, language-symbiosis, source-lineage]
 ---
 

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 74810f28661543559a10ef8778d6e52eb8e654ad88a3e188842ff63433cd0d45
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [computational-model, evaluation, learning-theory, self-improving-systems, theory-builder, trace-learning]
 domains: [agent-security, context-engineering, tool-use, reinforcement-learning]
 learning_claims: true
 ---

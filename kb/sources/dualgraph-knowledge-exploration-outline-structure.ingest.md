@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: b92dd189600c11290089b9df751d1e6ba44a61c75471ad347511c829bd6affb6
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [architecture, goal-prioritization, learning-theory, self-improving-systems, improvement-loop, theory-builder, evaluation]
 domains: [agent-memory, knowledge-graphs, deep-research, context-engineering]
 learning_claims: true
 ---

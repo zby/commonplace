@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 81a902fd56612efe8897950534ea38b6df646c8bc93d1954e757af6e33a0b213
 ingested: "2026-07-17"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, computational-model, evaluation]
 domains: [multi-agent-systems, scholarly-review, evaluation, synthesis]
 ---
 

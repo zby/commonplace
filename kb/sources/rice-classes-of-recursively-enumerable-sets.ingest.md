@@ -10,6 +10,7 @@ snapshot_sha256: 196228eff97362bc5611dc33f00c83a9199e3fccc6cfb7cb9b142832b7f5e33
 ingested: "2026-12-10"
 occasion: "Grounding kb/theory/definitions/recursive-decomposition.md and decomposition-based-answerability.md, which are the KB's basis for distinguishing LLMs from programs. Question: what exactly does Rice's theorem establish about deciding behavioural properties of arbitrary programs, and what does it not establish about programs written to be inspected?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, evaluation]
 domains: [rice-theorem, index-sets, decidability, recursively-enumerable-sets]
 ---
 

@@ -9,6 +9,7 @@ snapshot_sha256: 09870949502994c12d5c1d0f4eb6d186075ce2bb623cc52849c10c4ca722266
 ingested: "2026-09-24"
 occasion: "What does constraint-satisfaction search say about the order in which interdependent decisions should be committed, and when that ordering rule stops helping? (For a KB note on solving low-degree-of-freedom subproblems first.)"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop]
 domains: [computational-model, search-control, constraint-satisfaction]
 ---
 

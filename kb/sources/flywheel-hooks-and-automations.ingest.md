@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: c0f6c08434e21929a993493ddbab4b01a22ecad7ce7a18e42cb444cd7617c7a5
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, constraining]
 domains: [workflow-automation, enforcement, observability]
 ---
 

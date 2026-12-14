@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 8fab63de5cfa53a21b27b5637e3a690e6274f2f9537ee7c3eef4660b4a069bee
 ingested: "2026-08-14"
 type: types/ingest-report.md
+tags: [architecture]
 domains: [runtime-composition, harness-engineering, effect-systems, self-improving-systems]
 ---
 

@@ -1,6 +1,7 @@
 ---
 description: RuleMem uses induced conversational rules for evidence retrieval and answer generation; its ablations support the tested pipeline while exposing limits of likelihood-based rule admission.
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, self-improving-systems, theory-builder, evaluation]
 source: https://arxiv.org/abs/2609.03915
 captured: "2026-09-17"
 ingested: "2026-09-17"

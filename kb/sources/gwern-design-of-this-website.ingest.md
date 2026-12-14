@@ -10,6 +10,7 @@ snapshot_sha256: 2bf275ce666df339236617cd4a08a19699ffd334e1ec65de0801381151e92e1
 ingested: "2026-09-22"
 occasion: "Find the design of Gwern’s tag system, ingest it, and consider whether similar mechanisms should be implemented in Commonplace."
 type: types/ingest-report.md
+tags: [kb-maintenance, curation, links]
 domains: [knowledge-organization, tags, hypertext, context-engineering]
 learning_claims: true
 ---

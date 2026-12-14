@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 55d0626b5137120961d2cbfa17a1d15d86a763dcf05ce550939d0e4b4e2695e8
 ingested: "2026-06-22"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation, llm-reliability, observability]
 domains: [agent-evaluation, oracle-theory, contextual-activation, agent-benchmarks]
 ---
 

@@ -10,6 +10,7 @@ snapshot_sha256: 7ff7e05807a3ef24e8afa73ee4bf3539100910ce58313f20ffea7b8d2281806
 ingested: "2026-12-09"
 occasion: "How can a change in layout make the same inference cheaper?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [diagrammatic reasoning, computational equivalence, perceptual inference]
 ---
 

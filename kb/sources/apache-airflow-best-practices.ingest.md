@@ -9,6 +9,7 @@ snapshot_sha256: 0f23bf98fa39fa0204b7a350a5b5d74a406dd35ae38e2e04769fddf9135c9f4
 ingested: "2026-10-07"
 occasion: "We need a simple model that can support all of these interactions."
 type: types/ingest-report.md
+tags: [architecture, observability]
 domains: [workflow-orchestration, retry-safety, task-communication, observability]
 ---
 

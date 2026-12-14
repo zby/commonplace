@@ -10,6 +10,7 @@ conversation_id: 2015174818497437834
 post_count: 1
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, artifact-analysis, context-engineering, constraining, evaluation]
 domains: [agent-architecture, context-engineering, skills-as-product, filesystem-first]
 ---
 

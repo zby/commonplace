@@ -9,6 +9,7 @@ snapshot_sha256: 8fa3788f87467cc2bb422fd435a12f1871ed88c0096603c55c39dcc9044f750
 ingested: "2026-12-10"
 occasion: "Grounding kb/theory/definitions/recursive-decomposition.md and decomposition-based-answerability.md, which are the KB's basis for distinguishing LLMs from programs: both are built from exact primitive parts, but source code supplies intermediate levels with warranted, composable rules. Question: what exactly does von Neumann claim about whether a sufficiently complex automaton (his example is the visual brain and \"visual analogy\") has any description simpler than its own connection pattern, how does that relate to the McCulloch-Pitts result, and is it stated as a conjecture or a result?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [von Neumann automata theory, McCulloch-Pitts formal neural networks, description simpler than the object, self-reproducing automata]
 ---
 

@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 5a8a893a699d50afee19fab88b0c729d35b55e7fe3a80515c2f74719ef4b9c97
 ingested: "2026-03-25"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, learning-theory, llm-reliability]
 domains: [multi-agent-systems, error-correction, test-time-scaling, agent-orchestration]
 ---
 

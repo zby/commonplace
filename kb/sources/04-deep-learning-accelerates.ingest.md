@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 002f4686b8ad56a5569c34119000ca9489deb34d7a34dea0e55f62913b6966b9
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 domains: [learning-theory, evaluation, constraining]
 ---
 

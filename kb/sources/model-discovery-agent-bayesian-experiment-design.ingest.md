@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: bbe89d938f996eed1f9426549985f5968701f41d8ecb7180d6a055e04285456a
 ingested: "2026-08-12"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, theory-builder, architecture, evaluation]
 domains: [scientific-discovery, bayesian-experiment-design, mechanistic-world-models, learning-theory]
 ---
 

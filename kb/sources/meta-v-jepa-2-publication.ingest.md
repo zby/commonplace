@@ -9,6 +9,7 @@ snapshot_sha256: e91e0783af43dffc7f865aa578d8b36349b82aaff1fbe26aa0b9cd015d4a3b2
 ingested: "2026-08-31"
 occasion: "Split a legacy source review that combined two source URLs and analysis into one snapshot and ingest pair per primary source."
 type: types/ingest-report.md
+tags: [learning-theory]
 domains: [world-models, self-supervised-learning, robot-planning]
 ---
 

@@ -9,6 +9,7 @@ snapshot_sha256: 0d88d2d38e97c9768ce98f16f44c44eed6d934f567e0005a1801219115402cf
 ingested: "2026-12-10"
 occasion: "Grounding kb/theory/definitions/recursive-decomposition.md and decomposition-based-answerability.md, which are the KB's basis for distinguishing LLMs from programs. Question: does Dijkstra argue that programmers should restrict themselves to programs they can reason about, so that the decomposability of human-written source is a result of how it was written rather than of what programs are made of?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, constraining]
 domains: [structured-programming, step-wise-refinement, sequencing-discipline, program-correctness]
 ---
 

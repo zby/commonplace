@@ -10,6 +10,7 @@ conversation_id: 2068306794116501544
 post_count: 1
 ingested: "2026-06-30"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, architecture]
 domains: [agent-memory, context-engineering, obsidian, skills]
 ---
 

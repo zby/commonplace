@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 5bd196a1a8effb625c54c04494bf084dbdfa23dc014642cf849be16b485b6fb6
 ingested: "2026-07-28"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, trace-learning, self-improving-systems, improvement-loop, artifact-analysis]
 domains: [representational-form, harness-learning, post-training, trace-learning]
 ---
 

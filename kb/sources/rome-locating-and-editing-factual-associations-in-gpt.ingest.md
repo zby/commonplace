@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 1567e3a99679e5cea2679ea920b47d4809bc6ef43d412b7cbf0453073c9b7860
 ingested: "2026-07-26"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, self-improving-systems, reflection, evaluation]
 domains: [learning-theory, artifact-analysis, self-improving-systems, interpretability]
 ---
 

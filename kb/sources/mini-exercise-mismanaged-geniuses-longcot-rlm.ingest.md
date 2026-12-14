@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 6d4c99fa5f02d0145df78c392caac4ead7490ea52a667ba7984cf6cf1cbcf4af
 ingested: "2026-06-25"
 type: types/ingest-report.md
+tags: [computational-model, learning-theory, llm-reliability, trace-learning]
 domains: [orchestration, rlm, decomposition-policy, trajectory-analysis]
 ---
 

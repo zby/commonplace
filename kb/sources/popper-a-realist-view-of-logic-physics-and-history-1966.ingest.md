@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 78c9f6ccc6a713c9bea7c49f9fa94edb47ec3dffc63bd4a4ea7a70b4932ecec5
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, theory-builder]
 domains: [epistemology, learning-theory, critical-rationalism]
 ---
 

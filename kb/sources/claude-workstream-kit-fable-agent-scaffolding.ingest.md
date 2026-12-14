@@ -10,6 +10,7 @@ conversation_id: 2065234780497883259
 post_count: 1
 ingested: "2026-06-12"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, constraining]
 domains: [agent-memory, context-engineering, workstreams, claude-code]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 915a2fd038a11d369f15f95b61bbe57f6c40f86e582b4025b24aa6cb76299ef6
 ingested: "2026-07-06"
 type: types/ingest-report.md
+tags: [observability, learning-theory, artifact-analysis, llm-reliability]
 domains: [interpretability, activation, learning-theory, observability]
 ---
 

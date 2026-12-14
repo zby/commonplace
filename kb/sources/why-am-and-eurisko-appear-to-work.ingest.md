@@ -11,6 +11,7 @@ ingested: "2026-09-17"
 occasion: "The representation-productivity claim in its own terms; why learning new heuristics was harder than adding heuristics as a subject; what people intervened to do."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, discovery, self-improving-systems, improvement-loop, warranted-autonomy, theory-builder]
 domains: [learning-theory, knowledge-representation, discovery-systems]
 ---
 

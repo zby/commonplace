@@ -1,6 +1,7 @@
 ---
 description: "MAC evaluates autonomous agent development on held-out tasks; gains are uncommon, and artifact revision does not establish recursive improvement or a Popperian learning commitment."
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, self-improving-systems, theory-builder]
 source: https://arxiv.org/abs/2606.04455
 captured: "2026-09-19"
 ingested: "2026-09-19"

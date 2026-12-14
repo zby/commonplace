@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 8fccaeb521aa5226dd078d9c897fd3111ce2b76166ed49b8b88123b293040071
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, self-improving-systems, theory-builder, evaluation]
 domains: [multi-agent-systems, cumulative-learning, evaluation, artifact-provenance]
 learning_claims: true
 ---

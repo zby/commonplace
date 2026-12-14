@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 6726a088e6a9cffab1e60eaf2702d437910963b958ea4efe1dec18e3e85df631
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [methodology-transfer, delegation, organisational-culture]
 ---
 

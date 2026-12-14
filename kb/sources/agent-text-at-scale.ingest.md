@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: b6593910b606e717463b87ead232c7db5347b8a78512588aa6a89d269b84b637
 ingested: "2026-11-19"
 type: types/ingest-report.md
+tags: [document-system, prose-readability, type-system]
 domains: [generated text feeds, dashboard readability, session titles]
 ---
 

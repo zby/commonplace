@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: be9c7b7e713b44748971ee4ce11350bb8a8151cc30fd6915f3802aa3fdcc2a49
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [peer-review, knowledge-dissemination, evaluation]
 ---
 

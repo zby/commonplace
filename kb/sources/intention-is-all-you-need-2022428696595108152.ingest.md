@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 9138701147a17af82cfc6fd3b0415049ed78229c79a4d684a69aa2b2a3236f4a
 ingested: "2026-08-25"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder, method-guided-action]
 domains: [agent-orchestration, specification, verification, enterprise-systems]
 status_id: 2022428696595108152
 conversation_id: 2022428696595108152

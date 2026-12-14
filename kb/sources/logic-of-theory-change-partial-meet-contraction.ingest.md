@@ -10,6 +10,7 @@ ingested: "2026-09-17"
 occasion: "The postulates as a citation for what contraction and revision are; explicitly what they do not supply (discovery, empirical reliability)."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory]
 domains: [belief-revision, theory-change, formal-logic]
 ---
 

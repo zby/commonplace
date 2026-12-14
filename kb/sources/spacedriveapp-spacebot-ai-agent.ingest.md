@@ -7,6 +7,7 @@ genre: tool-announcement
 snapshot_sha256: 91176773809b214709abf01c8b8f26955286c608d51731b3f1d9e14bd2f800ef
 ingested: "2026-04-20"
 type: types/ingest-report.md
+tags: [architecture, computational-model, context-engineering, learning-theory, agent-memory]
 domains: [agent-architecture, orchestration, context-engineering, memory-systems]
 ---
 

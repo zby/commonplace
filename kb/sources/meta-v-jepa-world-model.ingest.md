@@ -9,6 +9,7 @@ snapshot_sha256: 5adc8ede5ce421822604c26ba043f4de7fa24ad21f0a2f8ba6dca1023747c96
 ingested: "2026-08-31"
 occasion: "Split a legacy source review that combined source identity and analysis into the required snapshot and ingest roles."
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 domains: [world-models, representation-learning, self-supervised-learning]
 ---
 

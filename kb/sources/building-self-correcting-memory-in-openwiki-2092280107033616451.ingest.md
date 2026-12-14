@@ -10,6 +10,7 @@ genre: practitioner-report
 snapshot_sha256: 2765579aed188d5abbd04ddf3f90427f8e9ec6964c6a7bc798a44fb3cbc7e484
 ingested: "2026-08-25"
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, learning-theory, artifact-analysis, observability, agent-memory]
 domains: [agent-memory, provenance, freshness, knowledge-maintenance]
 ---
 

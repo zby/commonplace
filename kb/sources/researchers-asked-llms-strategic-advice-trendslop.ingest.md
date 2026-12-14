@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: e3145f72d28db7f3e17f61f6f0c12bd30327fcc4605707db0af4b421358dd51d
 ingested: "2026-04-21"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation, self-improving-systems, warranted-autonomy]
 domains: [llm-reasoning, prompt-sensitivity, strategy, evaluation]
 ---
 

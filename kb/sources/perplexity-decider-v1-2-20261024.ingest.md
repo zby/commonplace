@@ -8,6 +8,7 @@ genre: tool-announcement
 snapshot_sha256: 6c782c27e5971fee23451a5d4da0f8b2124a0fef24509a4c5d57f62123d5d112
 ingested: "2026-10-24"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, evaluation]
 domains: [decision-models, evaluation, calibration]
 learning_claims: true
 ---

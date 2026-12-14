@@ -1,6 +1,7 @@
 ---
 description: "SIFT uses cheap pairwise code judgments to guide asynchronous harness search; its experiments distinguish search guidance, final selection, and the cost of stronger evaluation."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, goal-prioritization, evaluation, theory-builder, trace-learning]
 source: https://arxiv.org/abs/2609.19526
 captured: "2026-09-24"
 ingested: "2026-09-25"

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: b399ab548400d1d9a1cf08a15a7497b05eaf7d79db04f9be7e889cb3727ff6b8
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection, evaluation]
 domains: [self-modeling, neural-networks, regularization, learning-theory]
 learning_claims: true
 ---

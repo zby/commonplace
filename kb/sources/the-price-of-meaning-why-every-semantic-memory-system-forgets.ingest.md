@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 02a09490d4f9a3c612843d62162f288058b14842092a49d54a59729ea8d0d3ee
 ingested: "2026-04-10"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, failure-modes, architecture]
 domains: [agent-memory, retrieval-architecture, forgetting, learning-theory]
 ---
 

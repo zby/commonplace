@@ -10,6 +10,7 @@ conversation_id: 2030416758138634583
 post_count: 14
 ingested: "2026-04-20"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, llm-reliability, constraining]
 domains: [agent-systems, harness-engineering, cybernetics, verification]
 ---
 

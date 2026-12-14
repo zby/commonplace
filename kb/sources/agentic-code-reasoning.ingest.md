@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 19f33415923cf24ea366560df5f62c897f6ef94c5cee0891c54abfeae2e37a76
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, constraining, evaluation]
 domains: [execution-free-verification, structured-reasoning, agentic-code-analysis, oracle-approximation]
 ---
 

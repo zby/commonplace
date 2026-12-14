@@ -10,6 +10,7 @@ conversation_id: 2085784422339768686
 post_count: 6
 ingested: "2026-08-10"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, agent-memory, context-engineering, artifact-analysis]
 domains: [agent-architecture, context-engineering, agent-memory, orchestration]
 ---
 

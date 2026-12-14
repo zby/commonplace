@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: abf998a2c3341e93cd2255e70f957a25ab53be57d555103674647a3286740aa6
 ingested: "2026-08-31"
 type: types/ingest-report.md
+tags: [evaluation, method-guided-action, learning-theory, discovery]
 domains: [agent-evaluation, scientific-agents, instruction-design, benchmark-methodology]
 ---
 

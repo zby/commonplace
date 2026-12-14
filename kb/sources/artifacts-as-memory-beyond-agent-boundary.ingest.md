@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: dadb934dbf02a3f3dcfb5b9a2f44e36e68f8033650bb686214986049eee2eaa1
 ingested: "2026-06-30"
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 domains: [agent-memory, learning-theory, situated-cognition, reinforcement-learning]
 ---
 

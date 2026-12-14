@@ -10,6 +10,7 @@ snapshot_sha256: d894f7412d22bf24c3084ade0d1f8f066b3d0fd964772c495b71a56d6d3fee3
 ingested: "2026-02-26"
 occasion: "What human-reader evidence can inform the planned Commonplace note about figurative wording and reasoning?"
 type: types/ingest-report.md
+tags: [document-system, prose-readability]
 domains: [metaphor, framing, reasoning, cognitive-psychology]
 ---
 

@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 1233d0528d3eee497afc0fd3b0a5451c3497b57ba1da5523ab3c9b4eee07303e
 ingested: "2026-08-07"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, self-improving-systems, warranted-autonomy, evaluation]
 domains: [self-improving-systems, harness-optimization, compounding, evaluation]
 ---
 

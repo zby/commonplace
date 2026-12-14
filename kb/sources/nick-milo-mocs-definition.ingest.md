@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 10b80411e30f98716fbd592b3c8a224f576336a7553545e98cb920c669f3a5d0
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [kb-maintenance, curation]
 domains: [navigation, indexing, kb-maintenance]
 ---
 

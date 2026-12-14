@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: c3350fd5a80cf1ca762d998ffd178120fb64113734f76ec5126568fdc8084339
 ingested: "2026-11-09"
 type: types/ingest-report.md
+tags: [document-system, context-engineering, evaluation]
 domains: [agent-wiki-economics, repository-maps, marginal-token-cost, staleness-lint]
 ---
 

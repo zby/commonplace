@@ -9,6 +9,7 @@ snapshot_sha256: b0ce76ed16e941a5cfe9da3352f4eb63718af2c1f5f837b0f22f2bec6f7a1aa
 ingested: "2026-12-07"
 occasion: "It is not an authority - but maybe it does have good ideas? Check what we currently have on the unresolved frontier"
 type: types/ingest-report.md
+tags: [goal-prioritization, learning-theory, self-improving-systems, improvement-loop]
 domains: [harness releases, cross-repository delivery, decision tickets]
 ---
 

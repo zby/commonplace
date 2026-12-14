@@ -11,6 +11,7 @@ snapshot_sha256: 411944cbe26e885662278b45ab118c1eede22f65cc33521737d2a961fd80530
 ingested: "2026-09-08"
 occasion: "What does AlphaDev establish about program search, theory use, and theory refinement, and which comparisons remain justified when theory refinement is used broadly without requiring explanatory content or a particular reasoning mechanism?"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, artifact-analysis, evaluation]
 domains: [program-synthesis, reinforcement-learning, theory-refinement]
 ---
 

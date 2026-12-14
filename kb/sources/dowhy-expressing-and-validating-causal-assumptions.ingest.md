@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: b932c5b444675e9b0db8aed388b76c3e7c6ef10424cfe71e59fa6fc68996fd12
 ingested: "2026-07-16"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation]
 domains: [causal-inference, assumptions, reach-assessment]
 ---
 

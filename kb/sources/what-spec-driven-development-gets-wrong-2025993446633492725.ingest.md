@@ -10,6 +10,7 @@ conversation_id: 2025993446633492725
 post_count: 1
 ingested: "2026-03-10"
 type: types/ingest-report.md
+tags: [architecture, observability, failure-modes]
 domains: [spec-driven-development, agent-architecture, documentation-maintenance]
 ---
 

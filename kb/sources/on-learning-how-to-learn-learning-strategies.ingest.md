@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 2806d9def71c6aab16e515655a0c91854143d78aba4b12d6d759df46cb411802
 ingested: "2026-04-29"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, continual-learning]
 domains: [learning-theory, self-improvement, oracle-theory, agent-memory]
 ---
 

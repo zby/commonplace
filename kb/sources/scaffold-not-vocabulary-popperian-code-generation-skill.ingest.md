@@ -1,5 +1,6 @@
 ---
 type: types/ingest-report.md
+tags: [evaluation, computational-model, prompt-semantics, learning-theory, self-improving-systems, theory-builder, llm-reliability]
 description: "A controlled coding-skill study finds no separable benefit from added Popperian procedure in two settings; its controls bound prompt claims without testing persistent theory refinement."
 source: https://arxiv.org/abs/2606.06454
 captured: "2026-09-19"

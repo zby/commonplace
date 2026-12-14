@@ -7,6 +7,7 @@ genre: official-statement
 snapshot_sha256: 970921e9f1c065a204e5832c3f4b0dd5a402cc676dc4759eeb984ee62358bd65
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [epistemic-investigation, knowledge-bases, evaluation, interoperability]
 ---
 

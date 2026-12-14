@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 3444a5de9c8066117d8fdcb2e0d5af606d8e98f7891962338b8adcac1825979b
 ingested: "2026-07-22"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, improvement-loop]
 domains: [discovery-lifecycle, improvement-loops, scientific-method]
 ---
 

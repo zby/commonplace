@@ -10,6 +10,7 @@ conversation_id: 2116857257245987236
 post_count: 1
 ingested: "2026-11-01"
 type: types/ingest-report.md
+tags: [architecture, computational-model, context-engineering, evaluation]
 domains: [event-driven agents, router-worker architecture, multi-hop context recall, asynchronous execution]
 ---
 

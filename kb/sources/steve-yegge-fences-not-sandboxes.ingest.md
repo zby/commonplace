@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 4e2543d98342ee36d8e6953ee02c247b93dc6972ab2a8c283df101fb687d1337
 ingested: "2026-08-31"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, constraining, kb-maintenance, curation, architecture]
 domains: [agent-governance, context-engineering, deploy-time-learning, kb-maintenance]
 ---
 

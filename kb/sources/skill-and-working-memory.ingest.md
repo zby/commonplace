@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: d6758de5279a6a08bad7b425754f8a6a43436e5384cdac849da028776e98bf1c
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, evaluation]
 domains: [human-memory, learning-theory, knowledge-access]
 learning_claims: true
 ---

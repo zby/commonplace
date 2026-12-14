@@ -9,6 +9,7 @@ snapshot_sha256: 5c2f1859a30e913d1ec6fc0783efb1a96cad50c368e3b26d6d2c80717df809c
 ingested: "2026-09-19"
 occasion: "Assess 2026 computational implementations and evaluations of conjecture, criticism, revision, and persistence for a learning paradigm grounded directly in Popper; distinguish epistemic commitments, implementation choices, and demonstrated effects."
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation, self-improving-systems, theory-builder]
 learning_claims: true
 domains: [agentic-science, falsification, learning-theory, evaluation]
 ---

@@ -9,6 +9,7 @@ genre: scientific-paper
 snapshot_sha256: 73681b8da6caa3125c6bec4d71debec15fe21c81e796dbb7a60b3c34a040df95
 ingested: "2026-09-27"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, continual-learning]
 domains: [connectionism, knowledge-representation, learning, cognitive-modeling]
 learning_claims: true
 ---

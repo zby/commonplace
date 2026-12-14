@@ -10,6 +10,7 @@ conversation_id: 2033303156340240481
 post_count: 8
 ingested: "2026-03-16"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, llm-reliability, artifact-analysis, context-engineering]
 domains: [spec-driven-development, agent-architecture, context-engineering, constraining]
 ---
 

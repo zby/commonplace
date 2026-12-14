@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 8baea27b4ad5245c385480388977e77a02b0cc6f20eff544a2f7e1053b4166b4
 ingested: "2026-08-18"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [model-architecture, parametric-memory, reasoning, learning-theory]
 ---
 

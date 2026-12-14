@@ -9,6 +9,7 @@ snapshot_sha256: a147580e3ba588f653e0be99fc39f011e2513c59c555868068aeb09abd1570f
 ingested: "2026-09-25"
 learning_claims: true
 type: types/ingest-report.md
+tags: [goal-prioritization, learning-theory, self-improving-systems, improvement-loop, evaluation, theory-builder]
 domains: [self-improvement, goal-operationalization, evaluation, agent-harnesses]
 ---
 

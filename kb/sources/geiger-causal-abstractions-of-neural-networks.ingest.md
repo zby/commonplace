@@ -9,6 +9,7 @@ snapshot_sha256: 20830e480493be6c4d424b7ac311d3767c690010f196e584e8d553c01c891b5
 ingested: "2026-12-09"
 occasion: "What evidence distinguishes an encoded relation from one the model uses?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, evaluation]
 learning_claims: true
 domains: [causal abstraction, interchange interventions, natural language inference]
 ---

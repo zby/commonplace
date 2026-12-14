@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 96fd135e5337c3adad1cc7fc3dede93aae987e852865d71d980eccd41dbb3919
 ingested: "2026-08-18"
 type: types/ingest-report.md
+tags: [learning-theory, context-engineering, evaluation]
 domains: [machine-studying, deploy-time-learning, agent-memory, evaluation]
 ---
 

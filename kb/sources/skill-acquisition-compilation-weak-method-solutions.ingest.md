@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 01c84e201aa23e93b67e985ec28024e977dedfc49520b7c42fad6a703b0f99b6
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, method-guided-action, self-improving-systems, theory-builder]
 domains: [skill-acquisition, knowledge-compilation, learning-theory]
 learning_claims: true
 ---

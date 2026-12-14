@@ -10,6 +10,7 @@ snapshot_sha256: 1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d40
 ingested: "2026-08-31"
 occasion: "Determine what this source establishes about learning reusable executable abstractions that restructure later search, including the relation between the learned library and learned search guidance. Distinguish reusable program knowledge from a theory of the learner's own purposes, architecture, or improvement machinery."
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, self-improving-systems, improvement-loop, evaluation]
 domains: [program-induction, library-learning, search-guidance, neuro-symbolic-learning]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: d6e5e15f4b2c2cd8d9a120d82f302637357bc0d8a6a50049dccf2d425952d56c
 ingested: "2026-08-18"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability]
 domains: [instruction-following, agent-evaluation, harness-engineering, llm-reliability]
 ---
 

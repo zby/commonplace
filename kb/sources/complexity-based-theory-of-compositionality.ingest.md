@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 7f00a769cde18f29da67a84d6de44b90c4de0888b97758dfd7af8e6964c06734
 ingested: "2026-12-08"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory]
 learning_claims: true
 domains: [representational compositionality, Kolmogorov complexity, prequential coding, iterated learning]
 ---

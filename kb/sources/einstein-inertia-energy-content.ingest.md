@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 4e576f9a92982336960621b47514d34152448ed14d2bbaf4ccfc6fa600897e12
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding]
 domains: [scientific-reasoning, evidence, epistemic-status]
 ---
 

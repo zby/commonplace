@@ -10,6 +10,7 @@ ingested: "2026-09-17"
 occasion: "Evaluating a program relative to architecture and environment rather than an ideal reasoner; which classes the results cover."
 learning_claims: true
 type: types/ingest-report.md
+tags: [evaluation, learning-theory]
 domains: [bounded-optimality, agent-evaluation, real-time-systems, learning-theory]
 ---
 

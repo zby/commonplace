@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: ecc3085b24304fddc5ca1f127091f5f6fdacb561da5f6a6793fe72b20e23ed54
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection]
 domains: [computational-reflection, object-oriented-reflection, meta-objects]
 ---
 

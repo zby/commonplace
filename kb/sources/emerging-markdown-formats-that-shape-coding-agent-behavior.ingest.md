@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: f8d30143f32a928c5d9611ffc59b623b71796000c2ba6c263500846837506c7e
 ingested: "2026-08-03"
 type: types/ingest-report.md
+tags: [document-system, type-system, learning-theory, agent-memory, artifact-analysis, architecture]
 domains: [agent-instructions, context-engineering, document-systems, agent-memory]
 ---
 

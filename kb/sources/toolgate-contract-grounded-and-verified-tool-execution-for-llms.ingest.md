@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: aa7160481fbe1895d7ec8a87c0a597053a6a6adcdb52b0682d26cf501ee65d9a
 ingested: "2026-07-28"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, architecture, computational-model]
 domains: [tool-use, formal-methods, runtime-verification, agent-reliability]
 ---
 

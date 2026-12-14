@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 59b38ce811ad1a056c6234349174d455bf5d10325e612b21bda9faa9135a40c0
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [kb-maintenance, curation]
 domains: [foundations, learning-theory, self-improving-systems]
 ---
 

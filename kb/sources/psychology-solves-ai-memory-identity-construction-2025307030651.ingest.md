@@ -10,6 +10,7 @@ author: Robert Youssef (@rryssf_)
 source_url: https://x.com/rryssf_/status/2025307030651871631
 ingested: "2026-04-04"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, method-guided-action]
 domains: [memory-architecture, learning-theory, context-engineering]
 ---
 

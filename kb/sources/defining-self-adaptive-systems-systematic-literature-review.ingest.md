@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: f84ebc1176e9cfeb0f354e1772950965daf1379916c53afd5a5cd2ae3592245a
 ingested: "2026-07-21"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems]
 domains: [self-adaptation, definitions, systematic-review, uncertainty]
 ---
 

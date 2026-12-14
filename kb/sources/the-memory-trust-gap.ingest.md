@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 8a64360a9d47e6b493a02c5c8be732428954866925636f2d99dcbea7c1ce2634
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, llm-reliability, context-engineering, evaluation]
 domains: [agent-memory, context-engineering, evaluation]
 ---
 

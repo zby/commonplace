@@ -10,6 +10,7 @@ conversation_id: 2006384049485484145
 post_count: 1
 ingested: "2026-07-06"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, architecture, observability]
 domains: [agent-memory, trace-learning, ontology, context-engineering]
 ---
 

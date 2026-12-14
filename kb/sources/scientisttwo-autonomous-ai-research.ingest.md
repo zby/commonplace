@@ -1,6 +1,7 @@
 ---
 description: "ScientistTwo revises research methods through experiments and criticism; its reported gains and audits distinguish successful revision from validation of an original explanation."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder, discovery, improvement-loop, trace-learning, evaluation]
 source: https://arxiv.org/abs/2609.19644
 captured: "2026-09-25"
 ingested: "2026-09-25"

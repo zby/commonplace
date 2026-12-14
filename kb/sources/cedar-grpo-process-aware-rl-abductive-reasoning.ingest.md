@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: bda3b2fbd652ba45beda9470f58da2e0fe571112c5b6d64ebcddf4298400f409
 ingested: "2026-08-20"
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 domains: [reinforcement-learning, abductive-reasoning, llm-evaluation, learning-theory]
 ---
 

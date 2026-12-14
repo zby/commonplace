@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 0198c2f7b84a4505daa29915661580d43ed037d79da79ffdfdba3b9a47d9d8fc
 ingested: "2026-04-06"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy, goal-prioritization]
 domains: [automation-boundary, oracle-theory, research-methodology, writing-quality]
 ---
 

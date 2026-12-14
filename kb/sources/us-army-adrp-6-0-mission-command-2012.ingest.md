@@ -8,6 +8,7 @@ genre: official-statement
 snapshot_sha256: a98d483e2243174293d6077359f600108e5f0ac44fd2ffbc19da09eacb7a88f9
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [agent-orchestration, delegation, intent, coordination]
 ---
 

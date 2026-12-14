@@ -9,6 +9,7 @@ snapshot_sha256: 5207c0abb218e20972dc46c774efde31194ac9a3cc2c55f7d6aca8229c23a14
 ingested: "2026-09-18"
 occasion: "what compression progress contributes to an account of creativity, and how far that account applies to current LLMs."
 type: types/ingest-report.md
+tags: [learning-theory, discovery, goal-prioritization, self-improving-systems, evaluation]
 domains: [intrinsic-motivation, creativity, learning-theory]
 learning_claims: true
 ---

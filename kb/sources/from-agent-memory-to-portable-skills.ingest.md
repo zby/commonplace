@@ -8,6 +8,7 @@ genre: tool-announcement
 snapshot_sha256: ccd307924b85d1991c9a267bf713626f931dd2a5519f89603a280f93c456524e
 ingested: "2026-08-29"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, trace-learning, artifact-analysis, evaluation]
 domains: [agent-memory, skill-distillation, provenance, lifecycle-governance]
 ---
 

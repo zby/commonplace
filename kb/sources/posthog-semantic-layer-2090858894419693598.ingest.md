@@ -10,6 +10,7 @@ conversation_id: 2090858894419693598
 post_count: 1
 ingested: "2026-08-22"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, agent-memory, observability, evaluation, architecture]
 domains: [context-engineering, agent-memory, data-governance, lineage]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 1af017684204de5ebdcb806eb5c2b876b8113c137a3fe3e43aea0c851ec5b7a4
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection]
 domains: [procedural-reflection, self-reference, programming-language-semantics]
 ---
 

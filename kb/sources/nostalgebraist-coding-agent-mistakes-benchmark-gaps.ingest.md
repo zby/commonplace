@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: 912b32f81520bf70339afd492e509bafe66ed240ef9953cf2cbb4c0772c9c716
 ingested: "2026-11-19"
 type: types/ingest-report.md
+tags: [goal-prioritization, learning-theory, self-improving-systems, warranted-autonomy, continual-learning]
 domains: [coding-agent reliability, operator steering, benchmark optimization, cross-session carryover]
 learning_claims: true
 ---

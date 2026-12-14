@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 37669e4757f836dc2708f9ec6e862f5812e55635d934f07602eff41d591f9892
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory]
 domains: [ml-architecture, state-tracking, data-efficiency, inductive-bias]
 ---
 

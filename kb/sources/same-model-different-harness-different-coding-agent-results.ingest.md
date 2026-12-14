@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 70653adf62a3f76455d9eb1af9ef5463c8bccc8d00df2c622c8e6121fef4c9a0
 ingested: "2026-08-31"
 type: types/ingest-report.md
+tags: [context-engineering, evaluation]
 domains: [coding-agents, context-engineering, evaluation]
 ---
 

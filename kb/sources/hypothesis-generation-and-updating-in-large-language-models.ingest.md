@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 3a48fd21ec417ca9faf3c5dc8d72ba5e285a83bfa5f1668cddb430bd3a4a2a98
 ingested: "2026-08-20"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation]
 domains: [llm-evaluation, inductive-reasoning, scientific-discovery, learning-theory]
 ---
 

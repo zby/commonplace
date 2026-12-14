@@ -9,6 +9,7 @@ snapshot_sha256: c099591707df1352d907aca025aff617e9464d096a3c09585f569746b68e370
 ingested: "2026-11-16"
 occasion: "What can requirements engineering contribute, and what are its limits, for understanding operationalization, goal authority, and revisable knowledge in agent-operated knowledge work?"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [requirements-engineering, environmental-assumptions, operationalization, control-and-observability]
 ---
 

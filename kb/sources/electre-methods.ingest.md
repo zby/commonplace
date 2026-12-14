@@ -10,6 +10,7 @@ snapshot_sha256: ce6b94ad6bb94a4b9e4b27f17133329a51851d1cbe581cf41a851bd9f853126
 ingested: "2026-11-24"
 occasion: "How do concordance and vetoes decide whether one alternative outranks another, and when does neither outrank the other?"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [ELECTRE, multicriteria decision aiding, outranking, veto thresholds]
 ---
 

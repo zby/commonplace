@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 40dca54fe17d0c81c66b441250f4d3faeca8baae325d1e2edb9ebc440f772036
 ingested: "2026-12-12"
 type: types/ingest-report.md
+tags: [observability, evaluation, learning-theory, llm-reliability]
 domains: [search smuggling, web search queries, percentile estimation, sampling bias]
 ---
 

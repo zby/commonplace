@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 9a4c01f7256f504f4d7febc0f14cda2d1a3fd95c3dcc64d3e20a0069a09bec0b
 ingested: "2026-08-23"
 type: types/ingest-report.md
+tags: [observability, evaluation, learning-theory, llm-reliability]
 domains: [agent-evaluation, autonomous-research, llm-reliability, scientific-discovery]
 ---
 

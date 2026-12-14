@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: f59b9422f2ac403deef153800dde408e06fbbf1c303756887ef97fe0e030e585
 ingested: "2026-08-04"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [learning-theory, inductive-bias, generalisation, formal-methods]
 ---
 

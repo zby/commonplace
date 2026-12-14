@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 6d0301160ced2a74f9c88f44eb3aa19acb5a0d1f19b757a378fceeb63c8abccb
 ingested: "2026-08-19"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, architecture, artifact-analysis]
 domains: [agent-memory, context-engineering, harness-portability, storage-architecture]
 ---
 

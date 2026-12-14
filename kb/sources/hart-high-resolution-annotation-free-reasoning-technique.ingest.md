@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 873192a2a3d31b0f8cbeb76fba7f825242ce3eebccbfe9daf79a9844c137126f
 ingested: "2026-08-21"
 type: types/ingest-report.md
+tags: [evaluation, context-engineering, learning-theory, llm-reliability]
 domains: [reinforcement-learning, context-selection, oracle-theory, multimodal-reasoning]
 ---
 

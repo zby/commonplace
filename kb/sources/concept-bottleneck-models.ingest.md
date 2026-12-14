@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 6f2346692b5a758d18c5021b8952475e9164c668c5fcc2da91980c713e8ea4b1
 ingested: "2026-07-26"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, evaluation]
 domains: [interpretability, addressability, human-oversight]
 ---
 

@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 4379b864609c81b2de1b88a0b47d66a088bf6a91a1e51a2139b9306c17072fcb
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, theory-builder, evaluation, context-engineering]
 domains: [self-improving-systems, agent-evaluation, context-engineering]
 learning_claims: true
 occasion: "Prepare source evidence for adding Weco/AIDE² to which-existing-self-improving-systems-are-theory-builders.md, examining reflective improvement, fixed-model learning, outer/inner loops, criticism, evaluation and compounding without presupposing theory-builder membership."

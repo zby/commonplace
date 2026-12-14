@@ -7,6 +7,7 @@ genre: tool-announcement
 snapshot_sha256: 2b0ecfbda0aed76b2b70b0c99d85e56ec7b9e59b524d7139c26e1ece25a3b340
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, architecture]
 domains: [agent-memory, knowledge-graphs, pipeline-architecture, LLM-extraction]
 ---
 

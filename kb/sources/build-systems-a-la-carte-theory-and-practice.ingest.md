@@ -10,6 +10,7 @@ snapshot_sha256: a0401a9afec98f4e22577877038e85ac3dafb6d0d468291afaa7e1ee7468474
 ingested: "2026-10-07"
 occasion: "Which build-system class does a workflow engine belong to when it replays its definition from the top on every step, records an input hash and output hash per accepted job, and reruns each job's acceptance validator on replay; and what is the smallest change that keeps an accepted job's recheck stable when the validator reads files the job did not declare as inputs?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, evaluation, discovery]
 domains: [build-systems, incremental-computation, staleness-detection, workflow-replay]
 ---
 

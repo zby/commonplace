@@ -10,6 +10,7 @@ conversation_id: 2025286163641118915
 post_count: 12
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [context-engineering, learning-theory, agent-memory, architecture]
 domains: [context-engineering, agent-architecture, knowledge-management, file-based-systems]
 ---
 

@@ -10,6 +10,7 @@ snapshot_sha256: 7359d6a069e5cedf3b9458e093ea80f686edfb0f11666e0965983e535d4bfcc
 ingested: "2026-11-01"
 occasion: "the epistemic-relevance-and-conceptual-blending workshop (kb/work/epistemic-relevance-and-conceptual-blending/) screened this paper as evidence-register entry E20 from an operator-supplied external review; the workshop needs the paper's own account of what role goals play in its theory of conceptual blending, and what it proposes as the corresponding mechanism in language models."
 type: types/ingest-report.md
+tags: [learning-theory, discovery, llm-reliability]
 domains: [conceptual-blending, proxy-goals, predictive-processing, embodied-cognition]
 learning_claims: true
 ---

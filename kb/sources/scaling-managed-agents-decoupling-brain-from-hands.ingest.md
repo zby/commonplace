@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 4d46625f45f799ebbc24a6e759388e2b97679dfa14acf4d8ff4f7a45969d673d
 ingested: "2026-04-11"
 type: types/ingest-report.md
+tags: [architecture, computational-model, context-engineering]
 domains: [agent-runtime, context-engineering, orchestration, isolation]
 ---
 

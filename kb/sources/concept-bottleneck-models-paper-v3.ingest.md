@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 27520275d8164589630d8e6367c79ee9b96afefb56d61ef2b5f3f1137f77ae84
 type: types/ingest-report.md
+tags: [evaluation, learning-theory]
 domains: [interpretability, supervised-learning, intervention, concept-representations]
 learning_claims: true
 ---

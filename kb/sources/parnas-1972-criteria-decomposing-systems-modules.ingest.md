@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 820720a28224882dce1f7daf4d2827e407ee2876d51ef376d3b97b4485cc5295
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [software-architecture, modularity, information-hiding]
 ---
 

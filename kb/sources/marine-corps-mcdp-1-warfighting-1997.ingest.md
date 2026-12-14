@@ -8,6 +8,7 @@ genre: official-statement
 snapshot_sha256: cd8efdb2a46b50fb92ab618e1ac39544909e1de662adae399a078f4811f670be
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [method-guided-action, goal-prioritization]
 domains: [delegation, decentralized-command, context-engineering]
 ---
 

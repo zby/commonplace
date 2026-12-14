@@ -10,6 +10,7 @@ conversation_id: 2087241401649996149
 post_count: 1
 ingested: "2026-08-12"
 type: types/ingest-report.md
+tags: [architecture, computational-model, learning-theory, constraining]
 domains: [agent-orchestration, context-engineering, analytical-systems, knowledge-graphs]
 ---
 

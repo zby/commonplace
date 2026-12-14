@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: a0097c11f7973836cace664afea6b8808a68a36d932f6f093e938d908cbe9c4d
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, trace-learning, self-improving-systems, reflection, improvement-loop, evaluation, agent-memory]
 domains: [harness-learning, self-improvement, representational-form, embodied-agents]
 ---
 

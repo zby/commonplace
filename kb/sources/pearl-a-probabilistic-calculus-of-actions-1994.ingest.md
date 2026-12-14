@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: b62dfaef8950a8a2fe44be013729a457f2859d018507dc7070d1d9a0aecc048c
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [causal-inference, action-semantics, formal-reasoning]
 ---
 

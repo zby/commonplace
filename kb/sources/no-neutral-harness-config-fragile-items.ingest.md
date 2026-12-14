@@ -1,6 +1,7 @@
 ---
 description: "A multiple-choice harness grid traces ranking changes to unstable items, supporting diagnostic prompt variation while limiting scoring attribution and robust-only comparisons."
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability]
 source: https://arxiv.org/abs/2608.21382
 captured: "2026-09-24"
 ingested: "2026-09-25"

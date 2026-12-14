@@ -10,6 +10,7 @@ snapshot_sha256: d83b4d54f6f2b76505b963e630b5e60b76729bf94cd93ccd120e39fc665d416
 ingested: "2026-12-09"
 occasion: "What evidence licenses using source code as a checked proxy for a particular translated artifact, for a stated question?"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, constraining]
 domains: [translation validation, clocked simulation, SIGNAL, compiler verification]
 ---
 

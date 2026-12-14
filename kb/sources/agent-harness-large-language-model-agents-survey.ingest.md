@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 457e6c35dcb24051092c4a0c8a02a1bde1a96de3f78f266b1bc6482c21e4098f
 ingested: "2026-05-28"
 type: types/ingest-report.md
+tags: [architecture]
 domains: [harness-engineering, agent-runtime, context-engineering, agent-reliability]
 ---
 

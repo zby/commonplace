@@ -9,6 +9,7 @@ snapshot_sha256: d4e114a31a636b08527907d4612ab6b29e0fc5d3a7adf321fe192d8a295db14
 ingested: "2026-09-26"
 occasion: "Explain how retaining competing causal theories can guide the search for evidence that distinguishes them when current observations do not."
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation, self-improving-systems, theory-builder]
 domains: [causal-inference, causal-models, experiment-design]
 learning_claims: true
 ---

@@ -11,6 +11,7 @@ secondary_sources:
     source: https://github.com/Gen-Verse/Recuris/commit/f54c9dabfa370c0da495ddabe8ccbe8702b3eae7
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, trace-learning, self-improving-systems, improvement-loop, reflection, architecture]
 domains: [agent-memory, context-engineering, long-horizon-agents, self-improving-systems]
 ---
 

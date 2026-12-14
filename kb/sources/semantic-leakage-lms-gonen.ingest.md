@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 09cd3f08809132f1007b98ac94ca47e63e414be75b6cc75fab8ef10e7801a820
 ingested: "2026-07-13"
 type: types/ingest-report.md
+tags: [context-engineering, learning-theory, llm-reliability, evaluation]
 domains: [context-degradation, reasoning-robustness, llm-bias, evaluation-benchmarks]
 ---
 

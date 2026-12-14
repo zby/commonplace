@@ -9,6 +9,7 @@ genre: scientific-paper
 snapshot_sha256: e7797566f6eabfca88cdc2b51def7351ba824b6718044a51cc86328c03dab317
 ingested: "2026-10-18"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, evaluation]
 learning_claims: true
 domains: [agent-memory, temporal-reasoning, context-engineering, evaluation]
 ---

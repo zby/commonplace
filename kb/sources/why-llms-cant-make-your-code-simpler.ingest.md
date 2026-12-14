@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 033fee915d6f5b3044037c97f294e179dea0dec3b1ebc61fb73341734eaf0bce
 ingested: "2026-08-20"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, self-improving-systems, improvement-loop, theory-builder, goal-prioritization]
 domains: [agentic-coding, maintainability, evaluation, design-rationale]
 ---
 

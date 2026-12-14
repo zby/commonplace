@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 632eb67316f27331f11e7c03cbaec1d6dc1613a902ed949887e84be127188568
 ingested: "2026-04-13"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, artifact-analysis, context-engineering, method-guided-action, agent-memory]
 domains: [agent-architecture, context-engineering, agent-memory, harness-engineering]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 2751fe09eb19f139f1a798d931235ecba06dcd28774a719a75eafddee7e6c44a
 ingested: "2026-06-11"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, learning-theory, constraining]
 domains: [computational-model, context-engineering, tool-loop, orchestration]
 ---
 

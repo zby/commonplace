@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 981588b910584e815cbf4939f7a80f57bd2870bb413ab5deead074c71e278515
 ingested: "2026-04-11"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, trace-learning]
 domains: [agent-memory, context-engineering, learning-theory, enterprise-ai]
 ---
 

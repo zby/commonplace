@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 493255e0852af7d09b307a576e5d76aba3315fa41960b6c91a90937e260727cb
 ingested: "2026-08-30"
 type: types/ingest-report.md
+tags: [architecture, computational-model]
 domains: [agent-orchestration, software-factories, agent-verification, agent-runtime]
 status_id: 2094075909242294713
 conversation_id: 2094075909242294713

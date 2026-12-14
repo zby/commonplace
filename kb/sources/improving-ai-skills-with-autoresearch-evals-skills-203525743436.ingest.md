@@ -10,6 +10,7 @@ conversation_id: 2035257434365976671
 post_count: 1
 ingested: "2026-03-21"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, self-improving-systems, improvement-loop, warranted-autonomy]
 domains: [evals, verification, skill-optimization]
 ---
 

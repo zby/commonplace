@@ -10,6 +10,7 @@ conversation_id: 2090411367819809047
 post_count: 2
 ingested: "2026-08-20"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, evaluation, agent-memory, observability]
 domains: [self-improving-systems, agent-memory, evaluation, harness-engineering]
 ---
 

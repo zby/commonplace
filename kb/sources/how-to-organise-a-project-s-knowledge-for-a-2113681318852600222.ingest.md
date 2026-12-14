@@ -8,6 +8,7 @@ snapshot_sha256: 7bdda042d3c00dce7f307a2226bbbdfd7bc131585a094d7fef55a579bbab58e
 ingested: "2026-10-24"
 occasion: "we have a very different approach - I wonder how we could put both on the same canvas. Like they write: \"Raw documents produce facts, facts produce artifacts, and the three are chained. A fact is one chunk of a raw document made readable, with the original words kept beside the rewrite. Every fact points at the span it came from and every artifact points at the facts it was built from, so when a raw document is updated, everything that depends on it is updated as well.\" - is that sound epistemic approach?"
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, learning-theory, artifact-analysis, links, review-system]
 domains: [knowledge-management, derived-artifact-freshness, context-engineering, file-based-systems]
 status_id: 2113681318852600222
 conversation_id: 2113681318852600222

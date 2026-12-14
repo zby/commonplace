@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 909b0b8f5fd6ba38f2c491d92d981870e00ee5c5f21a2b4cd8fcb089e68ab921
 ingested: "2026-07-06"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, kb-maintenance, review-system, discovery]
 domains: [build-systems, incremental-computation, staleness-detection, caching]
 ---
 

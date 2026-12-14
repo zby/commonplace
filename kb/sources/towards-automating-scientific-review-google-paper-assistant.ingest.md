@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: c5971d61f99c696c6035983a3360a05cb9adc795a91bed46f08758a6c5e4df87
 ingested: "2026-07-01"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy, evaluation, computational-model]
 domains: [peer-review, agent-orchestration, oracle-theory, agent-reliability]
 ---
 

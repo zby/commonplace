@@ -10,6 +10,7 @@ conversation_id: 2026894188516696435
 post_count: 1
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [links, kb-maintenance, curation, failure-modes]
 domains: [knowledge-architecture, link-semantics, embedding-critique, curation-scaling]
 ---
 

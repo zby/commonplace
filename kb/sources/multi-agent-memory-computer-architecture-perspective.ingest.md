@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 0c41404c45cd9b7d141c6159d73480f8716c2949900c10e8f73340550e9023f8
 ingested: "2026-03-13"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, architecture]
 domains: [multi-agent-systems, memory-architecture, context-engineering, agent-coordination]
 ---
 

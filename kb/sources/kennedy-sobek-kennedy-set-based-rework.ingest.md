@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: fed998b5171e42c035603653748dc9e25797129e89a1e92595c08fa48702d6ff
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [goal-prioritization, learning-theory, constraining]
 domains: [systems-engineering, product-development, decision-making, rework]
 ---
 

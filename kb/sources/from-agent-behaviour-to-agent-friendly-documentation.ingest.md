@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: e34418e0d8b1260aa6dbcf8937226d386fcd50235eb7a406b8f3fd8c9692c848
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [document-system, observability, evaluation]
 domains: [coding-agents, agent-documentation, context-engineering]
 ---
 

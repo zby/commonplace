@@ -10,6 +10,7 @@ ingested: "2026-09-17"
 occasion: "Convergence guarantees versus current warrant, the distinction the README's source checks require."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [learning-theory, epistemology, evaluation]
 ---
 

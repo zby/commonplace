@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 918e06e7cf9068daa8797a79e9b241deb68c21071f10c536c589f3a5b99d2d65
 ingested: "2026-04-20"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, goal-prioritization, trace-learning, evaluation]
 domains: [learning-theory, continual-learning, oracle-theory, trace-learning]
 ---
 

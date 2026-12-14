@@ -7,6 +7,7 @@ genre: official-statement
 snapshot_sha256: b7ddce114e71695b8330d419beeb36300707ecfeec1d65453c4374a216e44a47
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [kb-maintenance, curation]
 domains: [indexing, zettelkasten, kb-maintenance]
 ---
 

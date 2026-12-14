@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 1f95670d42c3357345c2d549a304cdb34c1343ba0dbe0c938de2590131e967c9
 ingested: "2026-09-24"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [mathematics, harmonic-analysis, cross-domain-transfer]
 ---
 

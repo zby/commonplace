@@ -9,6 +9,7 @@ snapshot_sha256: 0b64114283705ab160e92846fc5d792afa40c16e309ae46cfac43e037aa282a
 ingested: "2026-08-29"
 occasion: "What does von Hippel mean by an ‘advanced analog field,’ and what would authoritative use of the concept require?"
 type: types/ingest-report.md
+tags: [method-guided-action, evaluation]
 domains: [innovation-search, lead-users, analogical-transfer]
 ---
 

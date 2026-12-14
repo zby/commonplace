@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: b20c79b955773923a26afe5fb8aab694a9cf560be7941cc92269fb6a392b1d49
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder, llm-reliability, computational-model, evaluation]
 domains: [multi-agent-coordination, mathematical-reasoning, knowledge-reuse, learning]
 learning_claims: true
 ---

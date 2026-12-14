@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 93b8554304bd552cff1f26283e987a8be0a0a4017720c3b36af0058389587b85
 ingested: "2026-06-09"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, agent-memory, artifact-analysis, evaluation]
 domains: [agentic-adaptation, learning-theory, agent-memory, evaluation-methodology]
 ---
 

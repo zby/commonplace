@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: 25fb8ea0a572738a986e31a30d7f01e1d5c83059ca5274ee0a5e714b5c522286
 ingested: "2026-10-30"
 type: types/ingest-report.md
+tags: [document-system]
 domains: [llm-prose, writing-as-thinking, reader-reception, writing-accessibility]
 learning_claims: true
 ---

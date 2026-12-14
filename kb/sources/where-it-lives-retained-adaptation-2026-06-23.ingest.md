@@ -9,6 +9,7 @@ snapshot_sha256: 70005a9b761dbf7fb4df70464707fe04bfa5e2a87e30aff4415eb12989005e6
 original_title: 'Where It Lives Is Not What It Is: An Architectural Vocabulary for Retained Adaptation in Agentic Systems'
 ingested: "2026-06-23"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, agent-memory]
 domains: [artifact-analysis, agent-memory, software-architecture]
 ---
 

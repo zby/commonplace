@@ -1,6 +1,7 @@
 ---
 description: "Frozen small-model falsification operators show limited selection gains; extraction recovery supplies a bounded positive and separates search coverage from criticism."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, llm-reliability, theory-builder]
 source: https://arxiv.org/abs/2606.16999
 captured: "2026-09-19"
 ingested: "2026-09-19"

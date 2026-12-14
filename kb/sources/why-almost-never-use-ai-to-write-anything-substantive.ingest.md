@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 822609ae23cd8f770a7d896c33563a8524e073359b4c00fc7b0f9c4767245188
 ingested: "2026-08-06"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, self-improving-systems, warranted-autonomy, goal-prioritization]
 domains: [writing-as-thinking, llm-reliability, human-ai-collaboration, authorship]
 ---
 

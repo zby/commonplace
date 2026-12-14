@@ -9,6 +9,7 @@ snapshot_sha256: bc66c232c031d825bc6bb7271e3919ad844247949e08411aa69c44d0b76ba6c
 ingested: "2026-09-27"
 occasion: "Prepare source evidence for adding Weco/AIDE² to which-existing-self-improving-systems-are-theory-builders.md, examining reflective improvement, fixed-model learning, outer/inner loops, criticism, evaluation and compounding without presupposing theory-builder membership."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder, improvement-loop, observability]
 domains: [agentic-systems, automated-machine-learning, learning-theory]
 learning_claims: true
 ---

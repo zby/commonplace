@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: b48cc4467467b986b319e8594c26946e678c18124cbba3e59da119036b8b3baa
 ingested: "2026-11-17"
 type: types/ingest-report.md
+tags: [architecture, context-engineering, evaluation]
 domains: [subagent-consolidation, progressive-disclosure, architecture-evaluation]
 ---
 

@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: 0e4f78e3868ed9636af11e019062708c0b0c7733e3876ea7a6fa95e9451a4227
 ingested: "2026-11-07"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [invariant-first reasoning, engineering intuition, uncertainty tolerance]
 ---
 

@@ -9,6 +9,7 @@ snapshot_sha256: a6a25b25c97c641aef61283653706ab5428d142470d041ce0c64ac461784161
 ingested: "2026-11-04"
 occasion: "how nondeterministic choice is made a language construct with a weakest-precondition semantics, so that a program can denote a closed set of permitted outcomes rather than one; retain the definition of the guarded command set, the alternative and repetitive constructs' nondeterminacy, and the Law of the Excluded Miracle."
 type: types/ingest-report.md
+tags: [learning-theory, constraining, artifact-analysis]
 domains: [guarded-commands, weakest-precondition, nondeterminism, program-derivation]
 ---
 

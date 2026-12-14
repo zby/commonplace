@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 9c25c0a1bc9a7ec6afd6ec8f659fc190f902337e3b9f8a78c25a2bade10a02d1
 ingested: "2026-03-28"
 type: types/ingest-report.md
+tags: [architecture, computational-model, learning-theory, constraining, evaluation]
 domains: [agent-orchestration, harness-engineering, specification-level-separation, deploy-time-learning]
 ---
 

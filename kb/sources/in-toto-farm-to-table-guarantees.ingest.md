@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 8e8d6cf8c1445ea068931bbbda34644e6b3d7c0865717d2c9b8cf64b2f8d7ea4
 ingested: "2026-07-06"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, self-improving-systems, warranted-autonomy, artifact-analysis]
 domains: [supply-chain-security, provenance, verification, lineage]
 ---
 

@@ -10,6 +10,7 @@ conversation_id: 2060069083878408689
 post_count: 2
 ingested: "2026-05-29"
 type: types/ingest-report.md
+tags: [architecture, computational-model]
 domains: [agent-harness, orchestration, composability, calling-conventions]
 ---
 

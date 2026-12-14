@@ -9,6 +9,7 @@ snapshot_sha256: a6058cdbe823de1bc3804d4f3b26b71b710a0959a522d9fd3425f109802a4c1
 ingested: "2026-10-24"
 occasion: "Investigate Jev and Basal model strengths, weaknesses and suitable bounded KB uses before future Commonplace use; no model selection or deployment is commissioned."
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation, self-improving-systems, warranted-autonomy]
 domains: [typed-decisions, uncertainty, model-evaluation]
 ---
 

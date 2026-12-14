@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: f52b7368087e53707eeaa25230689b3d9efc0d8a34c4196bb67933f3cd9c1da1
 ingested: "2026-11-08"
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory, llm-reliability]
 domains: [semantic-contradiction-detection, agent-software-design, RLVR]
 learning_claims: true
 ---

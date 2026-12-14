@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 30039326a8a20447520366924f33589d57459ad71fbe385d1b5402497864bdf8
 ingested: "2026-08-06"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, discovery, goal-prioritization, self-improving-systems, improvement-loop, warranted-autonomy]
 domains: [agent-evaluation, scientific-discovery, oracle-theory, context-engineering]
 ---
 

@@ -11,6 +11,7 @@ genre: reference-lexicon
 snapshot_sha256: f80154ac9ebcb7ece155b00548d53f4cf2854f407a44fff78efbeecb2b07e2f5
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [project-management, planning, context-engineering]
 ---
 

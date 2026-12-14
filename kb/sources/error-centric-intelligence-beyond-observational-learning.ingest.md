@@ -9,6 +9,7 @@ snapshot_sha256: 6a64e2cd4cf7b05ad29f9f5ae9f327700ff43243fc8d66160e291c030920bd5
 ingested: "2026-09-19"
 occasion: "Reconsider the learning paradigm from Popperian epistemology: compare the epistemic process, computational realization, changeable representations and tests, fixed-model learning, reflection, and supporting evidence."
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, theory-builder, evaluation]
 domains: [learning-theory, critical-rationalism, causal-reasoning]
 learning_claims: true
 ---

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 44e5bd5ae933cd35e777a11e51a4b22a7cad1d0272e5ee2b17d636ebac9f8828
 ingested: "2026-09-04"
 type: types/ingest-report.md
+tags: [trace-learning, learning-theory, continual-learning, agent-memory, self-improving-systems, improvement-loop, computational-model, evaluation]
 domains: [agent-orchestration, deploy-time-learning, trace-learning, long-horizon-agents]
 ---
 

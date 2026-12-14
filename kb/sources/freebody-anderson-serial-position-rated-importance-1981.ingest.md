@@ -9,6 +9,7 @@ snapshot_sha256: 83aaecfecbf1c345abcfcba4a7a2f7dff426219767624aafa336a2b17a8f2a2
 ingested: "2026-02-28"
 occasion: "What human-reader evidence can inform the planned Commonplace note about position, proportion, and what readers retain?"
 type: types/ingest-report.md
+tags: [document-system, prose-readability]
 domains: [text-recall, serial-position, memory, primacy-recency]
 learning_claims: true
 ---

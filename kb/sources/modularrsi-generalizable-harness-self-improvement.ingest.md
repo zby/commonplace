@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 3a46bf64c02f9279d07db3883d879554c04c5e03753575c9c1cb45dae3afa6a6
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [trace-learning, learning-theory, self-improving-systems, improvement-loop, reflection, theory-builder, evaluation]
 domains: [agent-harnesses, learning-theory, evaluation]
 learning_claims: true
 ---

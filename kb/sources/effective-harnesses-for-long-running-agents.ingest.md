@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 4a5788553fb66a66c7d305584ddfae593ff9f2837c992b3f217009d2e435d239
 ingested: "2026-07-28"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, architecture, llm-reliability]
 domains: [context-engineering, agent-memory, agent-harnesses, verification]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 976844fe4e20555d18387612840244dc0d12a0fca27457b3fdaff66d8f867624
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [autonomy, autopoiesis, organizational-closure]
 ---
 

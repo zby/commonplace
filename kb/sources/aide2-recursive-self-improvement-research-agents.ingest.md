@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 6d6c8cece888fa9c53c26d5664802927df26352c66ab403522fc9739c2e3bc49
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, context-engineering]
 domains: [self-improving-systems, context-engineering, agent-evaluation]
 learning_claims: true
 ---

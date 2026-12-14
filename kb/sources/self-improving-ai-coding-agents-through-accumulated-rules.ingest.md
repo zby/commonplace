@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: b754d93c6daff262c6cbb9364c55ec624299f9b7df3ff427b2c653cb4ce43d5a
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, agent-memory, self-improving-systems, improvement-loop, evaluation]
 domains: [deploy-time-learning, agent-memory, evaluation, software-engineering]
 ---
 

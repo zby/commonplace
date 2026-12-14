@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 5277cce73d2a942dd421ad8d52493aca29819124b6f5c1950e83e016df4d8b6d
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [learning-theory]
 domains: [learning-theory, foundations, evaluation]
 ---
 

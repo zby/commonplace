@@ -9,6 +9,7 @@ snapshot_sha256: e2b16c301b13a818d2089bef08b6f845b9281a3dfca5d6fd6b69b01f9a99696
 ingested: "2026-11-21"
 occasion: "Which parts of deliberative learning, if any, have precedents in BDI agent deliberation and its retention judgments?"
 type: types/ingest-report.md
+tags: [architecture, goal-prioritization]
 domains: [belief-desire-intention, intention-reconsideration, resource-bounded-reasoning, air-traffic-management]
 ---
 

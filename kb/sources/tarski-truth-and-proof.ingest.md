@@ -9,6 +9,7 @@ snapshot_sha256: 870b717aeb0fa47b4b81b150e1743382fbc7a4bb52287bcd67f3098e0d3c700
 ingested: "2026-11-01"
 occasion: 'What does Tarski 1969 establish about (1) the common language as universal and semantically universal, (2) scientific languages not needing semantic universality and formalized languages as precisely specified natural-language fragments, and (3) reconstruction of the liar if semantic universality is admitted? What are the conditions and causal steps behind his restriction of truth definitions to formalized languages? What does the relation of truth to proof add to or change in the Tarski 1944 audit of the KB''s combined Tarski/Gödel/halting impossibility appeal? The course-site copy substitutes for poorly scanned copies of the 1933 monograph; its authorization is unverified.'
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, evaluation]
 domains: [semantic-universality, liar-antinomy, truth-vs-provability, tarski]
 ---
 

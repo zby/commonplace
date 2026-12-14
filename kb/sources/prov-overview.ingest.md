@@ -7,6 +7,7 @@ genre: design-proposal
 snapshot_sha256: ea66375e7f01671e8178c5433835c58c2158a58148fb095e951c8c7b135fce67
 ingested: "2026-07-06"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [provenance, lineage, standards]
 ---
 

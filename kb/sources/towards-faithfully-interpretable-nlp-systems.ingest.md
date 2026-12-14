@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 6aa4cd943530f2b94cae51e3aa7e02b42bc30469bf50655a0876b6390ea72cc1
 ingested: "2026-07-23"
 type: types/ingest-report.md
+tags: [evaluation, observability]
 domains: [interpretability, faithfulness, explanation-evaluation, oversight]
 ---
 

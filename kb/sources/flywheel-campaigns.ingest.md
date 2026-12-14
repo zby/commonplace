@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 6023a22b00ba40f2536a485e4b1ba1dbdebaec24da1d41b66e8de39a7aca86c0
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, observability]
 domains: [artifact-validation, workflow-state, observability]
 ---
 

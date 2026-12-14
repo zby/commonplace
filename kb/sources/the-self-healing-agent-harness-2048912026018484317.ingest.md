@@ -10,6 +10,7 @@ conversation_id: 2048912026018484317
 post_count: 7
 ingested: "2026-04-29"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, llm-reliability, observability]
 domains: [agent-evaluation, harness-engineering, deployment-reliability, oracle-theory]
 ---
 

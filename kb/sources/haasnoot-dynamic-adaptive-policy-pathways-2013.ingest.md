@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 7aec62ded21d0e6ba30949a1e3c42b204d29f93473aa452bb00cab1b40d08fa0
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [goal-prioritization, method-guided-action]
 domains: [adaptive-planning, deep-uncertainty, decision-making]
 ---
 

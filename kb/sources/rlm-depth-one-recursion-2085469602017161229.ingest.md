@@ -10,6 +10,7 @@ conversation_id: 2085469602017161229
 post_count: 5
 ingested: "2026-08-07"
 type: types/ingest-report.md
+tags: [computational-model]
 domains: [computational-model, orchestration, context-engineering, tool-loop]
 ---
 

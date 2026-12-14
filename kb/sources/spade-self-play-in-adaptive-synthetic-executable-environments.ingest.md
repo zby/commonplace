@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: aa9f1314446d6b05f31ab58df0e037d99fee6acc36f631b70e71bad00caa6d19
 ingested: "2026-08-21"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, goal-prioritization, evaluation]
 domains: [self-improving-systems, learning-theory, evaluation, agent-memory]
 secondary_sources:
   - role: implementation

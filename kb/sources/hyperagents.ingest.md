@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 711535cbc1fbb83aef299fe544c521498d159a7ee67cc63f9fed51973e039ad2
 ingested: "2026-08-04"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection, improvement-loop, trace-learning, evaluation]
 domains: [self-improving-systems, reflective-systems, agentic-systems, trace-learning]
 ---
 

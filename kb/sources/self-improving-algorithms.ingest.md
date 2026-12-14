@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: cbba9379376d523543dd0a2dd1637c947efd3691334726b7a3807c8ebcbd8c2b
 ingested: "2026-07-21"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, continual-learning]
 domains: [self-improvement, online-learning, algorithms, entropy]
 ---
 

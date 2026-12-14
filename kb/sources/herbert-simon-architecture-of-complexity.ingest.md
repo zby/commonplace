@@ -10,6 +10,7 @@ ingested: "2026-11-03"
 occasion: "what near-decomposability says about why a question about a hierarchical system localizes to one subsystem with the rest entering through short interfaces, as a candidate mechanism for the inspection-cost measure behind the opaque modifier in kb/theory/definitions/representational-form.md and kb/theory/opacity-depends-on-the-inspection-question-and-budget.md."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [near-decomposability, hierarchy, complex-systems, interaction-locality]
 ---
 

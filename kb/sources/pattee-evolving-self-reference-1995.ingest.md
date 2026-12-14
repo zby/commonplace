@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 2fd976813467ce8ba30c89c25bfbb1661c1ddfe4ef7d0d05bc66b71402e7cfec
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [semantic-closure, self-reference, representational-regimes]
 ---
 

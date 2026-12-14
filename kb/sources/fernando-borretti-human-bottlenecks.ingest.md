@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 0227d2b44f87a9f801b305fff9ff6155c5f901040b0a0314e2af18d8807929da
 ingested: "2026-06-15"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy]
 domains: [human-llm-differences, augmentation-automation, context-engineering]
 ---
 

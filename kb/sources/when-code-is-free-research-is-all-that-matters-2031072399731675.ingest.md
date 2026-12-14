@@ -10,6 +10,7 @@ conversation_id: 2031072399731675269
 post_count: 1
 ingested: "2026-03-10"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy, goal-prioritization]
 domains: [automation-boundary, research-methodology, oracle-theory, labor-economics]
 ---
 

@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: b8553dacf53894e9f3b05cd0fae9df122a125005e4f7e74303c651cd44d3dac4
 ingested: "2026-09-26"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation]
 domains: [explanatory-reach, formal-derivation, model-architecture, ai-safety]
 learning_claims: true
 ---

@@ -11,6 +11,7 @@ ingested: "2026-09-17"
 occasion: "The belief-base versus belief-state distinction and its advantages for repeated change; what a base needs to record."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [belief-revision, knowledge-representation, learning-theory]
 ---
 

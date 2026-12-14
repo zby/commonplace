@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 53db65d35f605205e92a8dea7183acab5d1b370ff7e9902800d3d29ea6612e94
 ingested: "2026-07-26"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, discovery, artifact-analysis, continual-learning]
 domains: [self-improving-systems, program-synthesis, abstraction, compression]
 ---
 

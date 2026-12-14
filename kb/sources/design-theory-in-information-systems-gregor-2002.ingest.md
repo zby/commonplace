@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 1b39eebe6c3529caa48b5ffddb163ff1e3b2ac453a43360892594f085ff308b7
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [design-theory, theory-taxonomy, actionable-knowledge, information-systems]
 ---
 

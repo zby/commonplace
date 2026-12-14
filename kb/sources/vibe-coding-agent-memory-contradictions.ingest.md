@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 6fe7130a1ffe8727de955bb51665e4701e9591ea88f119f47456ef9b3da947da
 ingested: "2026-11-08"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, artifact-analysis, self-improving-systems, theory-builder, evaluation]
 domains: [agent-memory, contradiction-detection, proposition-canonicalization, formal-verification]
 learning_claims: true
 ---

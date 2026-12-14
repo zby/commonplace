@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: aa08605ae37bac4477f2de7624c593f2c8b5ec5d7e08f34f6c578c029957dac5
 ingested: "2026-09-27"
 type: types/ingest-report.md
+tags: [learning-theory, constraining]
 domains: [symbolic-vs-neural, codification, mathematical-reasoning, bitter-lesson]
 learning_claims: true
 ---

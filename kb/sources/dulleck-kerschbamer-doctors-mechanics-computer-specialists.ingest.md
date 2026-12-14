@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: a2874c53a0a9edd6190e99f84abec9fc1dd2d1c958700ea9b02a676425bb78eb
 ingested: "2026-07-06"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [verification, information-asymmetry, mechanism-design]
 ---
 

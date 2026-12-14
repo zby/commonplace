@@ -9,6 +9,7 @@ snapshot_sha256: 3231304bb8a84e529435f04265e8cb9201a463b015cc396781e3acdfe9011aa
 ingested: "2026-08-31"
 occasion: "Provide durable source grounding for the bounded ARC worked case in the behavioral-authority decomposition proposal."
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, architecture]
 domains: [behavioral-authority, action-execution, runtime-controls]
 ---
 

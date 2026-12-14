@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: f50c57423a80a4a0d65137fc9dde8e60719c71f4fd9cf11dfb11a2630260da05
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, continual-learning]
 domains: [context-engineering, agentic-systems, open-source, software-artifacts]
 ---
 

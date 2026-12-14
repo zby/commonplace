@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: eb10a3e840560dbdfd64881aee90673295ee8717f6323b2439626455d48a7d4a
 ingested: "2026-07-23"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, observability, evaluation]
 domains: [chain-of-thought, faithfulness, evaluation, content-bias]
 ---
 

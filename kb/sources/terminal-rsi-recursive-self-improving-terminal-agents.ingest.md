@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 4e7cc0d46166e75f9102d7d82c89c36dcd16e9d8c78b02b71db0389ee6dd71e8
 ingested: "2026-10-18"
 type: types/ingest-report.md
+tags: [trace-learning, learning-theory, self-improving-systems, improvement-loop, evaluation, warranted-autonomy, theory-builder]
 domains: [self-improving-systems, reinforcement-learning, evaluation, trace-learning]
 learning_claims: true
 ---

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: bdf74a8fab5418bb5a9db5c6cc1235aff94a6dc71a0c4c8e6777a03adb829168
 ingested: "2026-03-26"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability]
 domains: [evaluation-methodology, learning-theory, algorithmic-information-theory, LLM-limitations]
 ---
 

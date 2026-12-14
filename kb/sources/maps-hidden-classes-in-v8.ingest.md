@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: dc7a59cf2b9afe42690be254906a9da590a75576f11511c9fb2ccb98967b1160
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [object-shapes, hidden-classes, deoptimization, runtime-pricing]
 ---
 

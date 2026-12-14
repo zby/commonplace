@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: fdec2c0b51587b6b1e051f77e697ee5db2da7306ee2353650093ca4c9c0c0b4c
 ingested: "2026-06-17"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability]
 domains: [evaluation, oracle-theory, reasoning, llm-reliability]
 ---
 

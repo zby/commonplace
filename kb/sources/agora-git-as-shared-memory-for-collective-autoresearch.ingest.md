@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: da7e3203a19f32e0da1e67e866a11197e8f1effcace91eda80556dfd79b967c2
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, architecture, self-improving-systems, improvement-loop, goal-prioritization, evaluation]
 domains: [multi-agent-systems, shared-memory, autonomous-research, learning-theory]
 learning_claims: true
 ---

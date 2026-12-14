@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 6401ce22ed8cf02b43920a1e5b8fa7bcf4940f14e648621ff5b17271786b2e3e
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, llm-reliability]
 domains: [constraining, classification-systems, LLM-integration, domain-driven-design]
 ---
 

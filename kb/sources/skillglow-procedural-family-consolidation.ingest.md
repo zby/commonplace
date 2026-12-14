@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 7364590247ccf7146a7355c07f2f07c3da59a38b4e5bf94fdf09b5ddb89879ef
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, trace-learning, discovery, self-improving-systems, theory-builder, improvement-loop, evaluation]
 domains: [procedural-memory, skill-consolidation, deploy-time-learning, transfer]
 learning_claims: true
 ---

@@ -10,6 +10,7 @@ snapshot_sha256: 8d77d9b384656fcde0df1ced2193dd14b7e93bcb03d1ec0d6cddc93bb66227f
 ingested: "2026-12-09"
 occasion: "Which questions can a coarser abstraction still answer exactly?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, evaluation]
 domains: [abstract interpretation, static semantics, fixpoint approximation, interval analysis]
 ---
 

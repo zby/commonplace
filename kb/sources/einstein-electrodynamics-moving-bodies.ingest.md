@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: f7716789176b4352bbdac0a486238af012a9adfcd0b13b3879d704e1255ca63e
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, learning-theory, discovery]
 domains: [scientific-method, theory-evaluation, measurement]
 ---
 

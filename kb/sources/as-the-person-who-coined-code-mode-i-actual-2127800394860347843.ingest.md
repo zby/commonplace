@@ -10,6 +10,7 @@ genre: conceptual-essay
 snapshot_sha256: 4312aa40cc93f60659daff596cd33a793a05ce3d8f573c064b021dc708d73a75
 ingested: "2026-12-02"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, computational-model]
 learning_claims: true
 domains: [code mode, file editing, tool-call syntax]
 ---

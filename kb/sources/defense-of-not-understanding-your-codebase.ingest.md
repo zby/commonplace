@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: f7e13d62e58a7bcbe7465a0827d390020544547e4ff94093cc2fa02df10597bc
 ingested: "2026-10-15"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder]
 learning_claims: true
 domains: [program-theory, knowledge-retention, software-maintenance]
 ---

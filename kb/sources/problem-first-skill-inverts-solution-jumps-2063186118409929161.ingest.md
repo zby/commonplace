@@ -10,6 +10,7 @@ conversation_id: 2063186118409929161
 post_count: 1
 ingested: "2026-06-17"
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory, constraining]
 domains: [skills, process-structure, product-management]
 ---
 

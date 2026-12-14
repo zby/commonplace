@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 1b07162bb90d7bdbda3203be8b359739f81144394f8d7585e5d463cb4660c128
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory, discovery, evaluation]
 domains: [context-engineering, learning-theory, evaluation]
 ---
 

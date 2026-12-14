@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 4a89ca5b102f76d5696fb3853a01de53e70ec5232880f891fb3979147184ee7e
 ingested: "2026-09-24"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, self-improving-systems, theory-builder, trace-learning]
 domains: [agent-evaluation, agent-memory, long-horizon-agents, deploy-time-learning]
 learning_claims: true
 ---

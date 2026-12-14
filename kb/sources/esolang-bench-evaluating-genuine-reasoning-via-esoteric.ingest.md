@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 46d057b5ced2497c4258b1b45b4fc1f20afb263de8b2cc23cf575b79d03e68e4
 ingested: "2026-03-19"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability]
 domains: [benchmarking, out-of-distribution-generalization, agentic-scaffolding, code-generation]
 ---
 

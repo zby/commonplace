@@ -8,6 +8,7 @@ genre: official-statement
 snapshot_sha256: f46a058b4cb0085f0d3e065a8edc89f56a7a0ec836671c3521c992d2989c134e
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, document-system, learning-theory, self-improving-systems, theory-builder]
 domains: [knowledge-management, research-workflows, theory-refinement]
 learning_claims: true
 ---

@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 35e9fd6fdd81095718165011b44342da11431a1194c3b5734fa7d6017503115f
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, architecture, observability]
 domains: [agent-memory, research-workflows, evidence-management]
 ---
 

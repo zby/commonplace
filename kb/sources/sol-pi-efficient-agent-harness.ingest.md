@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 52f3070013bedcf9ec6b2227509b96e141d4a6d35a8c9e29d3c88846ebd1955b
 type: types/ingest-report.md
+tags: [context-engineering, learning-theory, self-improving-systems, improvement-loop, theory-builder, evaluation]
 domains: [agent-harnesses, context-engineering, automated-research, learning]
 learning_claims: true
 ---

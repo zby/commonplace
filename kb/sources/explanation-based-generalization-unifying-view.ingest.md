@@ -10,6 +10,7 @@ snapshot_sha256: 3ed140a5aee293774754e1677fe68b356a09685be680c63fa291dfb17e29adc
 ingested: "2026-08-31"
 occasion: "Determine what this source establishes about learning from an explicit but fallible theory: how theory guides inference, search, or generalization; how empirical success or failure bears on the theory; how defects are localized and repaired; and whether the revised theory changes later learning. Distinguish a theory of an external problem domain from a reflective theory of the learner's own software organization. This is source ingestion, not a request to confirm the proposed synthesis."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder]
 domains: [learning-theory, explanation-based-learning, concept-generalization]
 ---
 

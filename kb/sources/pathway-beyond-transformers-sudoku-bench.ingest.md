@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: f8382eddda7d3ca7775cb58c206bbb4ee75d0ad8b6ae42d2f9b8d6c426c51b35
 ingested: "2026-03-26"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability]
 domains: [ml-architecture, constraint-satisfaction, reasoning-benchmarks]
 ---
 

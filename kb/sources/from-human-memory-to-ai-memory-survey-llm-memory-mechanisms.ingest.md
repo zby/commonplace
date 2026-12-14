@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 206586c212d99cd571d3a8cb15da1e471707a6f18adedbb39ae2205d93bdc282
 ingested: "2026-06-09"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, artifact-analysis, method-guided-action]
 domains: [agent-memory, learning-theory, memory-taxonomy]
 ---
 

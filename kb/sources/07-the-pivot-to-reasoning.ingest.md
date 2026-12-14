@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 3485d213e1327ecbd6c9eb7aae0abde3b2ed7a82b45e6d877cb88688de85f221
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation]
 domains: [evaluation, learning-theory, self-improving-systems]
 ---
 

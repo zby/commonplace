@@ -9,6 +9,7 @@ snapshot_sha256: a88bf373ae756d30b0359e08b243601fa1a3f047279e2ac16a3baa32db305d4
 ingested: "2026-10-30"
 occasion: "The workshop kb/work/open-ended-work-economics/ runs a discriminating test (test 1, \"controller cost\"): add opportunity or computation cost to the evaluation of a search controller and check whether that changes which controller is preferred on recorded Commonplace episodes (connect-report routing, review bundle ordering). The KB needs from this source, as the paper that defines value of computation: (a) the decision-theoretic definition of the value of a computation (benefit to the object-level decision minus cost) and the net value with time cost; (b) how a metalevel controller is evaluated; (c) the meta-greedy and single-step assumptions and their stated limits; (d) whether and how the framework compares two controllers that consume different resources or have unequal cost; (e) what the framework assumes that Commonplace's setting may lack, such as numerical utilities, known cost models and a fixed object-level decision. Keep claims to what the text says."
 type: types/ingest-report.md
+tags: [goal-prioritization, learning-theory, self-improving-systems, improvement-loop, evaluation]
 domains: [metareasoning, search-control, bounded-rationality, decision-theory]
 ---
 

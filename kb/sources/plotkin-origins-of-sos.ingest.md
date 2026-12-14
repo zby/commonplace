@@ -9,6 +9,7 @@ snapshot_sha256: 03d678b27f5e834bfc020379b8f4dea7efcdc135ea55172a488768b92958082
 ingested: "2026-10-31"
 occasion: "How does making knowledge usable for a defined task and executor relate to execution, function-level automation, and decision autonomy?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [structural-operational-semantics, programming-language-semantics, abstract-machines, specification]
 ---
 

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: c590ea4de38763f4400abf4faee26f52b9dd0db59e52e80d87ff88642afab053
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [trace-learning, learning-theory, artifact-analysis, computational-model, evaluation]
 domains: [agent-learning, action-chunking, procedural-memory]
 learning_claims: true
 ---

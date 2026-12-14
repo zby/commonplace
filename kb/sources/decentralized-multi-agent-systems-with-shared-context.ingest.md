@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: de0acaa5ee43bbaad9b12fbcd30da942548dd9d3940bddb8c48032a362a57b68
 ingested: "2026-08-12"
 type: types/ingest-report.md
+tags: [computational-model, architecture, context-engineering, evaluation]
 domains: [multi-agent-systems, agent-orchestration, context-engineering, test-time-scaling]
 ---
 

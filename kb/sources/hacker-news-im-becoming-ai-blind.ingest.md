@@ -7,6 +7,7 @@ genre: conversation-thread
 snapshot_sha256: ae28b226f0bbd80c882220fa8787ab9a5ce7d33ff232021475339dffa7a4c167
 ingested: "2026-08-22"
 type: types/ingest-report.md
+tags: [document-system, prose-readability, learning-theory, discovery]
 domains: [ai-writing, substantive-writing, review-burden]
 ---
 

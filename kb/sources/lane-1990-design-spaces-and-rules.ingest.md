@@ -9,6 +9,7 @@ snapshot_sha256: 7eb0d2c1547b3ae45109ebcbfd6334ae103de2564a4ac22874a03ac70474550
 ingested: "2026-10-28"
 occasion: "Designing a reusable design-space study for Commonplace: an evidence-bearing, revisable map of decision axes, compatibility rules and candidate regions that sits between a problem statement and an implemented ADR."
 type: types/ingest-report.md
+tags: [learning-theory, discovery, constraining, evaluation]
 domains: [design-space-analysis, software-architecture, decision-support]
 ---
 

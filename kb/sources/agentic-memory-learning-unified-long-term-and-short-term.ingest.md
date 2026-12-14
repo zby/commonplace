@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: aeefbe955b8823d85d42dbd7b30935406ef76b811e34a5c8766bf660e3609ccd
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, evaluation]
 domains: [agent-memory, reinforcement-learning, context-management, llm-agents]
 ---
 

@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: ed86ab8442af4580fb6633bc325f548faa334d617c430273597070ef36fd84f4
 ingested: "2026-08-04"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation]
 domains: [harness-engineering, self-improvement, context-engineering, evaluation]
 ---
 

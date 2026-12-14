@@ -1,5 +1,6 @@
 ---
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder, discovery, observability, evaluation]
 description: "HEP records evidence-linked hypothesis revision in materials simulations; its audit trail supports inspection, while self-assessed beliefs and bundled comparisons limit epistemic claims."
 source: https://arxiv.org/abs/2607.09195
 captured: "2026-09-19"

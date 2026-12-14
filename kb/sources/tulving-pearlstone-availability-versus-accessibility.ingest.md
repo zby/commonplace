@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 658fe144fe1ab9d523e74083814790cd34fb7c606b1db6adc2b6eb6f88f656a4
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 domains: [human-memory, retrieval, evaluation]
 ---
 

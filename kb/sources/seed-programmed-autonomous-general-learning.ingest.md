@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 1d4fa5725aca0fedc462610358610c3d4052374e338b33c8be602d33553e25de
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, discovery, self-improving-systems, reflection, theory-builder]
 domains: [learning-theory, cumulative-learning, cognitive-architecture, autonomous-systems]
 learning_claims: true
 ---

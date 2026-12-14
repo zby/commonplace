@@ -8,6 +8,7 @@ genre: official-statement
 snapshot_sha256: 0cbf939eb38fa046c232098540d9cd24dd8b045ea4fdb5fb66471d80b106cb74
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [architecture, observability]
 domains: [knowledge-graphs, state-management, recovery]
 ---
 

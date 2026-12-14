@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 8f6cc3cd4a0cb876bc79748d5e48f9a703ecb31f41f182fb8fc3bd04026615dd
 ingested: "2026-04-20"
 type: types/ingest-report.md
+tags: [learning-theory]
 domains: [ai-philosophy, scaling, learning-theory, system-design]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: efd32d16c0fb1d6482b71cabbd423faf790175493e517a03027d047663092da7
 ingested: "2026-04-20"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [information-theory, learning-theory, context-engineering, computational-complexity]
 ---
 

@@ -10,6 +10,7 @@ conversation_id: 2084779496549548323
 post_count: 1
 ingested: "2026-08-18"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, warranted-autonomy]
 domains: [scientific-discovery, auto-research, automation-boundary]
 ---
 

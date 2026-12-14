@@ -7,6 +7,7 @@ genre: design-proposal
 snapshot_sha256: 7f81bce289ce57ec28337e152d96250e7238013c84654fbf6d4e59ce1b548c6c
 ingested: "2026-06-28"
 type: types/ingest-report.md
+tags: [computational-model, architecture, learning-theory, llm-reliability, context-engineering]
 domains: [agent-orchestration, scheduling-theory, failure-recovery]
 ---
 

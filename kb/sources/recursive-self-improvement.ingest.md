@@ -8,6 +8,7 @@ genre: reference-article
 snapshot_sha256: b3f857e37b7492bf8d4a6b66838052a1d6d640d46ce3785a29cd68191034cb02
 ingested: "2026-09-17"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop]
 domains: [self-improving-systems, artificial-intelligence, learning-theory]
 learning_claims: true
 ---

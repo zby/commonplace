@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 7f14dfaea617ad39dc14b3ced339fd46e4d046130d955e0406da54d9eb64fbcd
 ingested: "2026-03-16"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy, architecture, computational-model]
 domains: [agent-orchestration, delegation, verification, multi-agent-coordination]
 ---
 

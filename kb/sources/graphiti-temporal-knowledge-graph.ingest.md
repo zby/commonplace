@@ -7,6 +7,7 @@ genre: design-proposal
 snapshot_sha256: 74490b84c5164f1b0e151fd0c57231df3a4f9315107236ded2d6c2f40f4eca65
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, artifact-analysis, architecture]
 domains: [agent-memory, knowledge-graphs, temporal-data, retrieval-systems]
 ---
 

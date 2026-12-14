@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: c4a1ae71f3071fa60e6c4a9a9c8273b38772851d1487533f2fd78510d608b93b
 ingested: "2026-07-26"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation]
 domains: [scientific-discovery, evaluation, reasoning, learning-theory]
 ---
 

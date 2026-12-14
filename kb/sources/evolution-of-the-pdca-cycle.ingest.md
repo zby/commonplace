@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 77a551ad8ac15bf2c4a33ef0fd2c57bf226d7e65ad6d0ddce76aba4062c103b4
 ingested: "2026-07-22"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, improvement-loop]
 domains: [discovery, improvement-cycles, scientific-method]
 ---
 

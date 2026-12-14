@@ -9,6 +9,7 @@ snapshot_sha256: 16b40b478dfac05357d083e8720ed8af912277307678915a4e545ae2f360fa8
 ingested: "2026-08-29"
 occasion: "determine whether each system supplies existence evidence for the register’s selected-localized cell, without borrowing its mechanism, and therefore whether the shared response is an `instance`"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, discovery]
 domains: [program-search, agent-learning, scientific-discovery]
 ---
 

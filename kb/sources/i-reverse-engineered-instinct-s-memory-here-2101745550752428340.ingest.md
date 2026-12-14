@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 0080de58680e65634615cd08035c3403daa243bce4f87c61feed5bdab7935713
 ingested: "2026-09-21"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, failure-modes, observability]
 domains: [agent-memory, context-engineering, memory-evaluation]
 learning_claims: true
 status_id: 2101745550752428340

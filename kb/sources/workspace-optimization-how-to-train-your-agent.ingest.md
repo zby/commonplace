@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 4c7ee4e92b1156828eba82a18be8bf7f2e31a7d6f0cc8140037902f501dbe253
 ingested: "2026-08-30"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, self-improving-systems, reflection, improvement-loop, observability]
 domains: [deploy-time-learning, agent-memory, world-models, multi-agent-systems]
 ---
 

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: e2ec7f32a8f36dc57ba321f4f806d9fd6e2fe55777304cd7fde29aa4694a268a
 ingested: "2026-09-24"
 type: types/ingest-report.md
+tags: [evaluation, observability]
 domains: [agent-evaluation, long-horizon-agents, verification]
 ---
 

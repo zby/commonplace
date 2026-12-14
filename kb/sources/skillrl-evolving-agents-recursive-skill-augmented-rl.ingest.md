@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 03e977e783831359114209026fbf63e547586b7ef289310d1eb76a2fca1ff4bc
 ingested: "2026-06-30"
 type: types/ingest-report.md
+tags: [trace-learning, learning-theory, continual-learning, agent-memory, method-guided-action]
 domains: [skill-learning, trace-learning, reinforcement-learning, deploy-time-learning]
 ---
 

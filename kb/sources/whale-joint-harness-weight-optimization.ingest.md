@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: aa6b42e8ade1556234c58bf75507da78aa4f7abc21f379c334a9a9526d2d2df1
 ingested: "2026-09-04"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, continual-learning, evaluation]
 domains: [agent-learning, harness-optimization, model-weight-training]
 ---
 

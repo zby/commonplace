@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 38421522d91f93a698a1f1f28ef9f8be8a2d029386bf4664cd84c561333a65f8
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, trace-learning, theory-builder, llm-reliability, evaluation, constraining]
 domains: [agent-harnesses, learning-theory, failure-diagnosis]
 learning_claims: true
 ---

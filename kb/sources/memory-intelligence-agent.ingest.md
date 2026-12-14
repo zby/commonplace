@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 20109a1d41f8deeaf351847389af9a59d51c22b57123349c51ca8caeb9b17593
 ingested: "2026-04-11"
 type: types/ingest-report.md
+tags: [trace-learning, learning-theory, agent-memory, continual-learning, self-improving-systems, architecture, context-engineering]
 domains: [agent-memory, trace-learning, test-time-learning, reinforcement-learning]
 ---
 

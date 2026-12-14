@@ -10,6 +10,7 @@ conversation_id: 2042588627260018751
 post_count: 5
 ingested: "2026-04-10"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, learning-theory, constraining]
 domains: [agent-architecture, orchestration, test-time-scaling, model-harness-coevolution]
 ---
 

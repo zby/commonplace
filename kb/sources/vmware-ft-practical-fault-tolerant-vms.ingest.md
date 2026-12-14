@@ -9,6 +9,7 @@ snapshot_sha256: 5b77fd84fe86318f80614ecc7089cb92609babb2a8794a2921bcc553b3c9219
 ingested: "2026-12-10"
 occasion: 'Evidence for a rewrite of kb/theory/replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md. A review found the note claim "moving the determinism rule from the author to the host costs a restricted execution environment" false for whole-machine deterministic replay. Attend to: how the hypervisor captures all nondeterministic inputs and events of an unmodified guest (deterministic replay, the logging channel); that the guest operating system and applications need no modification; the output rule and what it guarantees about externally visible effects after failover (including possible duplicated output); what it costs instead (performance overhead figures, logging bandwidth, the uniprocessor-VM restriction and why multiprocessor replay is hard); and stated limits. Record the paper own figures and restrictions precisely.'
 type: types/ingest-report.md
+tags: [computational-model]
 domains: [deterministic-replay, primary-backup-replication, output-commit, fault-tolerant-virtual-machines]
 ---
 

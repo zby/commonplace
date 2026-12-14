@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: f55060fbd9c74257fdceac34ed7d9a26defa5f86b2bbb374b15698cb7f2bbe78
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [links]
 domains: [information-seeking, navigation, context-engineering]
 ---
 

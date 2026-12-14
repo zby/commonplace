@@ -9,6 +9,7 @@ snapshot_sha256: 998ab341851dfcdddf60f8e0e3cfb064a412d606fa0e57d90f896a917e5558d
 ingested: "2026-10-07"
 occasion: "A single-coordinator workflow produces a closed set of model-written documents where later verifications judge a specific version of an earlier member and corrections replace that member. Is this the main path Dagster's asset versioning was designed for, or a departure from it, and what is the smallest part of its model (data versions, code versions, staleness) that would serve such a workflow without adopting the rest of the system?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, observability, kb-maintenance, review-system]
 domains: [derived-artifact-freshness, staleness-detection, workflow-orchestration, provenance]
 ---
 

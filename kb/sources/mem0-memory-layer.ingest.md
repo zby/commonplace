@@ -7,6 +7,7 @@ genre: tool-announcement
 snapshot_sha256: 3b95d39da75f32783e815ca02501afc2dc98b9881d8f4ed6b42dc7c022de0ad9
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, trace-learning, architecture]
 domains: [agent-memory, vector-retrieval, LLM-mediated-curation, personalization]
 ---
 

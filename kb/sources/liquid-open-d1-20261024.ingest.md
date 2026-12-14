@@ -8,6 +8,7 @@ genre: tool-announcement
 snapshot_sha256: b3d6180f06d1c5ddb0a1e46b2359dbf094fc175eacfc7e7c651e3fce254c7854
 ingested: "2026-10-24"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory]
 domains: [decision-models, model-training, edge-inference]
 learning_claims: true
 ---

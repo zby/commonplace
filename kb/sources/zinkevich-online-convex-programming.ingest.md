@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: b830b36d362f2c173740eb28cb6e09f13b329d5343b2b9f7837b8eaeb8f869b8
 ingested: "2026-07-21"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, continual-learning]
 domains: [online-learning, regret, self-improving-systems, optimization]
 ---
 

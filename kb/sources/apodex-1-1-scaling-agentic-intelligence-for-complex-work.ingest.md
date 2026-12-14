@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 563a2237e59024725398c4e974e46670939f63cc7cd4ced44b1e5caccc32fde0
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [architecture, computational-model, evaluation, trace-learning]
 domains: [agent-orchestration, agent-runtime, agent-evaluation, agent-learning]
 secondary_sources:
   - role: implementation

@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 650c7705e17da05ab20e0fa2fb7e4f31f1b3d3ec5bf68b7b3b78daa34020088d
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection]
 domains: [second-order-cybernetics, system-boundaries, observers]
 ---
 

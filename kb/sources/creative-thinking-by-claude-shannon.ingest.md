@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: f44340bbd8c031e00cbe89a5f3d3e4ee05e385571f218ad0433de8079760c1e3
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [creativity, problem-solving, research-methods, agent-orchestration]
 ---
 

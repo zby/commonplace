@@ -10,6 +10,7 @@ conversation_id: 2029332670115614799
 post_count: 10
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [domain-onboarding, vocabulary-bootstrapping, learning-theory, prompt-engineering]
 ---
 

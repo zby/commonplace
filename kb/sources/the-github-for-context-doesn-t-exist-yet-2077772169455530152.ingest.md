@@ -10,6 +10,7 @@ conversation_id: 2077772169455530152
 post_count: 3
 ingested: "2026-07-17"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, architecture, artifact-analysis, trace-learning]
 domains: [context-engineering, agent-memory, governance, deploy-time-learning]
 ---
 

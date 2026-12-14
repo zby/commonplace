@@ -10,6 +10,7 @@ snapshot_sha256: 401426d736a5e6a82bff8cb0294dea93b881ac6f7fefc83729bf92e36bcc351
 ingested: "2026-09-17"
 occasion: "The three construction stages and the commitments each exposes; which stages the framework leaves to the designer."
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory, constraining]
 domains: [knowledge-engineering, methodology, problem-solving-methods]
 ---
 

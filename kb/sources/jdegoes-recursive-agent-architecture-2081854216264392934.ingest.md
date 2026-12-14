@@ -10,6 +10,7 @@ conversation_id: 2081854216264392934
 post_count: 1
 ingested: "2026-07-28"
 type: types/ingest-report.md
+tags: [computational-model, architecture, learning-theory, llm-reliability]
 domains: [computational-model, self-improving-systems, constraining, agentic-systems]
 ---
 

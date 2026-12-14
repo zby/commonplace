@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 1b0831ee1b2209bfb15b69189e707f1ebbafffd270f001ccc2ca1890532d43a9
 ingested: "2026-11-06"
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, evaluation]
 domains: [test-time-training, relevance-feedback, cross-encoder-retrieval]
 learning_claims: true
 ---

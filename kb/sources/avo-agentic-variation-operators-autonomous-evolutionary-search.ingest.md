@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 0753c64d8d89d65e9c40c6d46a65251235991d47fcb8cdda0d534fef00f407ea
 ingested: "2026-08-21"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, goal-prioritization, evaluation, warranted-autonomy]
 domains: [evolutionary-search, artifact-learning, evaluation, agentic-optimization]
 ---
 

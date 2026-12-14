@@ -10,6 +10,7 @@ snapshot_sha256: c21c3462537ab42498d65008dc43aa729199076a203e10929629ea2b26c6c34
 ingested: "2026-11-16"
 occasion: "What can requirements engineering contribute, and what are its limits, for understanding operationalization, goal authority, and revisable knowledge in agent-operated knowledge work?"
 type: types/ingest-report.md
+tags: [observability, evaluation, goal-prioritization]
 domains: [awareness-requirements, requirements-monitoring, goal-oriented-requirements-engineering, self-adaptive-systems]
 learning_claims: true
 ---

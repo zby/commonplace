@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 688c59fc062517775883d6ea23d380d73e99afc81b79e683d4e385fd5928cc8a
 ingested: "2026-09-03"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, evaluation]
 domains: [agent-plugins, software-maintenance, instruction-artifacts, empirical-software-engineering]
 ---
 

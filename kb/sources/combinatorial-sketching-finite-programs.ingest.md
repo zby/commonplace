@@ -9,6 +9,7 @@ snapshot_sha256: 1e3990da5a22d26f9b5e1b548f037f1a92d453fb01c9db3dd693f51657a7707
 ingested: "2026-09-24"
 occasion: "How does a propose-and-counterexample synthesis loop keep repairs honest — what stays fixed outside the loop while candidates are revised? (For KB notes on review/revise loops that drift toward empty claims.)"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, warranted-autonomy, theory-builder]
 domains: [program-synthesis, counterexample-guided-search, verification, oracle-design]
 learning_claims: true
 ---

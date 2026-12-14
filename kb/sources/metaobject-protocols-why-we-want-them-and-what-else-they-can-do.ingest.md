@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 5829d712867655d092e5e36fa7800e6dbdf834720aaea34ac4042522353adfa4
 ingested: "2026-08-19"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection]
 domains: [metaobject-protocols, reflective-architecture, language-extensibility]
 ---
 

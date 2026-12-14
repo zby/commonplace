@@ -1,5 +1,6 @@
 ---
 type: types/ingest-report.md
+tags: [learning-theory, discovery, self-improving-systems, theory-builder, evaluation]
 description: "FALSIFYBENCH links negative testing to semantic rule recovery under deliberately narrow initial hypotheses; it measures within-game revision, not persistent theory learning."
 source: https://arxiv.org/abs/2606.04751
 captured: "2026-09-19"

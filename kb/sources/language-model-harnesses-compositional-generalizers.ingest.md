@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 6497ccfb147bdd01f3a4335a555d52732c45dbb7472f75d1a95a38fe251a25ec
 ingested: "2026-11-20"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, learning-theory, evaluation]
 domains: [compositional generalization, recursive language models, surrogate harness training]
 learning_claims: true
 ---

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 326994f9b8f4f589a5926cbcf31f9370e944513d880f7b83735e2aa0f2c4fdda
 ingested: "2026-08-06"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, continual-learning, trace-learning, self-improving-systems, improvement-loop]
 domains: [self-evolving-agents, trajectory-learning, agent-governance, representational-form]
 ---
 

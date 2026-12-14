@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 16bfe6ec268d3d18b9f42da0fe6afbbdac5d4c555e3efaad83cbe9620d33bcf6
 ingested: "2026-04-13"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation]
 domains: [evaluation, self-refinement, oracle-theory, agent-orchestration]
 ---
 

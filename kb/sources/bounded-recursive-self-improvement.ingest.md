@@ -9,6 +9,7 @@ snapshot_sha256: 546afb7b51be8874313510e436c81eefa814da2d86fab878132c9973b3d53dd
 ingested: "2026-09-17"
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, continual-learning, self-improving-systems, improvement-loop, theory-builder, goal-prioritization]
 domains: [self-improving-systems, cognitive-architecture, online-learning, resource-allocation]
 ---
 

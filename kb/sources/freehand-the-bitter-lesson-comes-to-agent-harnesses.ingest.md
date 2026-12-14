@@ -9,6 +9,7 @@ genre: scientific-paper
 snapshot_sha256: b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906
 ingested: "2026-12-05"
 type: types/ingest-report.md
+tags: [context-engineering, evaluation, architecture]
 domains: [agent harnesses, model capability, context compaction, terminal benchmarks]
 learning_claims: true
 ---

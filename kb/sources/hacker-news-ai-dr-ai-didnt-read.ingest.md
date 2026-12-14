@@ -7,6 +7,7 @@ genre: conversation-thread
 snapshot_sha256: c46326cc89ce164041bcbdc35628471baaffe787989354fb5c24928a2e7ae2b0
 ingested: "2026-08-18"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, context-engineering]
 domains: [llm-writing, review, maintenance, human-ai-collaboration]
 ---
 

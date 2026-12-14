@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: a3668436d4b3ea59580555139fece248601e854e6981aa167e19ea88735e3009
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, self-improving-systems, theory-builder, evaluation]
 domains: [world-models, representation-learning, scientific-discovery]
 learning_claims: true
 ---

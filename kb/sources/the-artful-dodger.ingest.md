@@ -10,6 +10,7 @@ snapshot_sha256: 0cb0cb5a8a8dbbdf47520ea51eea0a94cf91330500f697729d7178708401f3c
 ingested: "2026-12-09"
 occasion: "What vocabulary should the workshop use for how responses handle the asked question and an adjacent question?"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [question dodging, question recall, conversational relevance, speaker fluency]
 ---
 

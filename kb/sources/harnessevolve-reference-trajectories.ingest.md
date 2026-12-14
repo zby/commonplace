@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: bb5d2bd5c7abf4319985d1a4700924d2b5e8d5351dae1fa60110cf50b59593a4
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, trace-learning, theory-builder, evaluation, reflection]
 domains: [agent-harnesses, learning-theory, evaluation]
 learning_claims: true
 ---

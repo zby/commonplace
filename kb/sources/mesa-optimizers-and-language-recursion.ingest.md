@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 3ea4e6beee302704ef0e10b046d3f3fc0113ccb60137a5632ce5a16cebcc737d
 ingested: "2026-03-31"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [mesa-optimization, language-theory, capability-emergence, learning-theory]
 ---
 

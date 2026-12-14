@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: fc7cdf349f575a0a3aa32b434f1ef958f074ce67c72437a74198a588587053cd
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, links, kb-maintenance, curation, evaluation]
 domains: [agent-memory, knowledge-management, llm-agents, zettelkasten]
 ---
 

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 4fcd21f042f8073d2afcf964f93f0ebd092987c90e761f4d49930eaac2fe4c34
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation, self-improving-systems, theory-builder, warranted-autonomy]
 domains: [autonomous-research, verification, evaluation, learning]
 learning_claims: true
 ---

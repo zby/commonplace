@@ -9,6 +9,7 @@ snapshot_sha256: bce8433c7f49766dc57865aaa43db84e2877c9b46100bc8458a0716e529c573
 ingested: "2026-11-21"
 occasion: "What starts reconsideration, and how does a reasoner choose among competing revisions?"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder]
 domains: [reason maintenance, belief revision, dialectical deliberation, skill modification]
 learning_claims: true
 ---

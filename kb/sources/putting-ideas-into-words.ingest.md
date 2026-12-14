@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 8609c8514c87a8a8bb0148d20d00b17fb286cd106508a804552c2a344d0b2292
 ingested: "2026-08-10"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [writing-as-thinking, epistemic-writing, human-agent-transfer, tacit-knowledge]
 ---
 

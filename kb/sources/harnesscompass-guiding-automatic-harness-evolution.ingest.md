@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: ae80284267a95d7fafbdf28b0d973cd2ff7b060c92087625ce13303bc56c6044
 ingested: "2026-08-06"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, trace-learning, reflection, evaluation]
 domains: [harness-evolution, self-improvement, diagnostic-feedback, evaluation]
 ---
 

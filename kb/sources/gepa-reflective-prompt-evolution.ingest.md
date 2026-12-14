@@ -10,6 +10,7 @@ ingested: "2026-09-17"
 occasion: "What the natural-language reflection retains and whether it functions as a theory under the workshop's definition; what the comparison with scalar-reward search established."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, trace-learning, reflection, theory-builder, evaluation]
 domains: [prompt-optimization, learning-theory, deploy-time-learning]
 ---
 

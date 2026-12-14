@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: dc7cb47689817f1680a9ef427ce21332aa993f786ec0a0a869b175e667139235
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy, constraining, llm-reliability]
 domains: [agentic-coding, developer-practices, task-suitability, human-ai-collaboration]
 ---
 

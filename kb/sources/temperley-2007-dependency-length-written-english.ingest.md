@@ -10,6 +10,7 @@ snapshot_sha256: f6ae5fff8a98c76918267cfafe3f9b27f7a7cd87745a8d1535e0e886a1c7da9
 ingested: "2026-10-26"
 occasion: "Commonplace is considering adding dependency-length-minimization guidance to its writing instructions for natural-language output (KB notes, instructions, operator messages) that is read by humans inside and outside the project and also by LLM agents. What does this source establish about the relation between syntactic dependency distance and processing cost, what operational word-ordering rules for writers does it support, and what are the limits of its evidence?"
 type: types/ingest-report.md
+tags: [document-system, prose-readability, evaluation]
 domains: [writing-conventions, psycholinguistics, dependency-length, word-order]
 ---
 

@@ -11,6 +11,7 @@ ingested: "2026-09-17"
 occasion: "The theorist, experimentalist, and runner roles and their shared state; what users supply; what the framework does not invent."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy, discovery]
 domains: [automated-science, closed-loop-research, learning-systems]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: f246ab7c631db5d43d39c81f3596ef0a74d4d90f2785ab5a48e83d87e8796322
 ingested: "2026-07-21"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems]
 domains: [self-adaptation, feedback-loops, uncertainty, systems-engineering]
 ---
 

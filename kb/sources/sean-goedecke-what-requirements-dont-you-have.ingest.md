@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: 418ec6aaec2fe66cc0a637912faaf23302e60df0c72e93f7cfa0a0e5eeb50599
 ingested: "2026-10-19"
 type: types/ingest-report.md
+tags: [goal-prioritization, learning-theory, constraining, llm-reliability]
 domains: [agentic-coding, specification, maintainability, llm-reliability]
 ---
 

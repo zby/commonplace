@@ -10,6 +10,7 @@ genre: design-proposal
 snapshot_sha256: 1d49866185eaadff9ef1e8c810bd1e0b9d055a60e242850fd127fbf461398dd4
 ingested: "2026-12-13"
 type: types/ingest-report.md
+tags: [goal-prioritization, architecture]
 domains: [Agno, CompanyOS, Super Agent, proactive agents]
 ---
 

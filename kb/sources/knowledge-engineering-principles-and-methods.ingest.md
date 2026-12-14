@@ -10,6 +10,7 @@ snapshot_sha256: ad58874bc604d98909b77f52061a87fea31f6abcd68ae6850b37fe1ab5fa002
 ingested: "2026-09-17"
 occasion: "The domain, inference, and task knowledge layers; the problem-solving method as a reusable unit and its applicability assumptions; the reuse assumption's dependence on human construction."
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [knowledge-engineering, problem-solving-methods, knowledge-reuse]
 ---
 

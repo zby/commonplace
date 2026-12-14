@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 3783f1bf1f838a0a4bb42d8c4ef5687577c2f84d55e4de00a5e0923e2eb1d747
 ingested: "2026-10-18"
 type: types/ingest-report.md
+tags: [context-engineering, computational-model, learning-theory, self-improving-systems, theory-builder, evaluation, architecture]
 learning_claims: true
 domains: [multi-agent-coordination, retrieval, context-engineering, curation]
 ---

@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 2369acdaab95957501d5c4528450ea63f159fbfce5e3b6ac7fde32f852c991dd
 ingested: "2026-08-19"
 type: types/ingest-report.md
+tags: [observability]
 domains: [monkey-patching, runtime-modification, domain-pricing]
 ---
 

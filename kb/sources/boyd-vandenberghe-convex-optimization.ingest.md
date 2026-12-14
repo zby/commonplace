@@ -9,6 +9,7 @@ snapshot_sha256: 3577749434d7d57007ee467608d876b13882bc17a5ee3d4f9639129a773251d
 ingested: "2026-11-24"
 occasion: "Which comparisons between routing changes can a cone settle and when must the choice remain open?"
 type: types/ingest-report.md
+tags: [evaluation, robust-comparison]
 domains: [convex optimization, proper cones, partial orders, Pareto optimality]
 ---
 

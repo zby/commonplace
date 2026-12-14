@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: eb2870ca9d29d864acd6f7b0f9cdbef311701599f2fe93ee7f12c92209f9c7d6
 ingested: "2026-03-12"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, architecture]
 domains: [agent-architecture, context-engineering, orchestration, episodic-memory]
 ---
 

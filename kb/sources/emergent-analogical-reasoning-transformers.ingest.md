@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: d2887dd07fa062be428d8530104deb56a6804dbec02028d26b45285edab98038
 ingested: "2026-05-26"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, method-guided-action]
 domains: [learning-theory, analogical-reasoning, transformer-mechanisms, discovery]
 ---
 

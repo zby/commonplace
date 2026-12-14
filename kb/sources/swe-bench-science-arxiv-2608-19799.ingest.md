@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 444db8357dce9eb23ff93fc8ee62bb99e5946fb0d2989947914a82bc0cb788d9
 ingested: "2026-08-25"
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability, context-engineering]
 domains: [coding-agents, evaluation, scientific-software, context-engineering]
 ---
 

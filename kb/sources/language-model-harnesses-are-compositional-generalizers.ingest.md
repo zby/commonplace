@@ -8,6 +8,7 @@ snapshot_sha256: 78a80c61767667b202ba35a36445de0ce4b61ee93cebaf273fe557235ec880c
 capture_note: Main argumentative text captured; interactive plots, image assets, and the appendix's detailed metric table were omitted.
 ingested: "2026-07-21"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, learning-theory, artifact-analysis]
 domains: [harness-design, recursive-language-models, context-engineering, compositional-generalization]
 ---
 

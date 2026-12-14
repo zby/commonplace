@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 4009c3a2b94a7415ed067b005e4509aaee2ccd16425f4e0523f9b7e8f71cec3a
 ingested: "2026-06-14"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, goal-prioritization, discovery]
 domains: [writing-is-thinking, reverse-compression, vibe-noting, constraining]
 ---
 

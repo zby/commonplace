@@ -10,6 +10,7 @@ conversation_id: 2081823472016335059
 post_count: 5
 ingested: "2026-07-28"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, warranted-autonomy, trace-learning, agent-memory]
 domains: [self-improving-systems, agent-memory, evaluation, software-engineering]
 ---
 

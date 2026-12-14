@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 3238d35b5946ca5655688c33fa537177fa9a7acb39e4482e1fb32277585a219d
 ingested: "2026-07-22"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [pdsa, scientific-method, discovery-lifecycle, quality-improvement]
 ---
 

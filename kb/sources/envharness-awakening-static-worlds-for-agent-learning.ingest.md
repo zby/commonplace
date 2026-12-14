@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: be6c0fbdab7c3503acb634ec436920b88a8dd1f00065b4554d9c4c1c9fd07919
 ingested: "2026-08-22"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, self-improving-systems, improvement-loop, trace-learning, continual-learning, evaluation]
 domains: [learning-theory, deploy-time-learning, self-improving-systems, evaluation]
 ---
 

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: ffca8729ea408acb560112c0a05209fa1d213622ab8d385fa6373c9b4903aa22
 ingested: "2026-08-18"
 type: types/ingest-report.md
+tags: [architecture, computational-model, learning-theory, self-improving-systems, improvement-loop, context-engineering, evaluation]
 domains: [agentic-systems, long-horizon-agents, context-engineering, autonomous-research]
 secondary_sources:
   - role: implementation

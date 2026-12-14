@@ -10,6 +10,7 @@ conversation_id: 2084301728363462919
 post_count: 1
 ingested: "2026-08-03"
 type: types/ingest-report.md
+tags: [trace-learning, learning-theory, self-improving-systems, improvement-loop, evaluation]
 domains: [self-improving-systems, harness-engineering, evaluation, deploy-time-learning]
 ---
 

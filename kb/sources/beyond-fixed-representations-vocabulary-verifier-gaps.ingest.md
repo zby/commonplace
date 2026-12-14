@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: f32380b3058afcd37ba90932662e24079b418e4bdae6f24bbaf4f44fa57f41f6
 ingested: "2026-08-31"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, evaluation, self-improving-systems, warranted-autonomy]
 domains: [open-ended-ai, representation, verification, agent-memory]
 ---
 

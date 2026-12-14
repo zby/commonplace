@@ -9,6 +9,7 @@ snapshot_sha256: 882a86a970a82e446d3f51c9d7a14c93fff875e121e125e27c4fb47243b05d9
 ingested: "2026-11-02"
 occasion: "How does N1570 classify behavior left open by the specification, and which obligations distinguish implementation-defined, undefined and unspecified behavior?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis]
 domains: [C-language, behavior-categories, implementation-conformance]
 ---
 

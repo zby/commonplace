@@ -7,6 +7,7 @@ genre: practitioner-report
 snapshot_sha256: 78e2f33e1cb2fe0d392bc45af9ae6123ec35d1202a8d8aaebe282f8d4f9a902e
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, llm-reliability, evaluation]
 domains: [prompt-design, evaluation, response-policy]
 ---
 

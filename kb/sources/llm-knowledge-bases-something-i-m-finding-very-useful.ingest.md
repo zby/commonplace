@@ -10,6 +10,7 @@ conversation_id: 2039805659525644595
 post_count: 1
 ingested: "2026-04-03"
 type: types/ingest-report.md
+tags: [context-engineering, kb-maintenance, curation, architecture]
 domains: [knowledge-management, context-engineering, file-based-systems, agentic-workflows]
 ---
 

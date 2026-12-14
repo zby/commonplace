@@ -9,6 +9,7 @@ snapshot_sha256: 6606aefe23eace5f97867ed4a7f358e4f4a9d6d6cdcfb9e655250496f94870b
 ingested: "2026-08-31"
 occasion: "bound the coherent meaning of a universal software factory by showing that synthesis consumes user intent through specifications/examples and may require interaction to disambiguate, without claiming this source proves an impossibility theorem."
 type: types/ingest-report.md
+tags: [learning-theory, constraining, self-improving-systems, software-factory]
 domains: [program-synthesis, specification, human-computer-interaction]
 ---
 

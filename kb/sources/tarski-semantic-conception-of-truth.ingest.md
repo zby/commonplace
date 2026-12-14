@@ -9,6 +9,7 @@ snapshot_sha256: 3efc7f9394fa51e3a5e43dcdca1c462e9a3f0d26f26fc99e40412b33bd953a5
 ingested: "2026-11-01"
 occasion: 'What does Tarski 1944 establish, in his own wording and under his stated assumptions, about (1) exactly specified structure as a precondition for precise semantics and its absence in natural, spoken languages, (2) semantic closure and the decision not to use closed languages, (3) universality and everyday language, and (4) truth defined in an essentially richer metalanguage? Does he assert that natural language cannot have a consistent semantics, and how do classical logic and full disquotation enter the antinomy? What can the combined Tarski/Gödel/halting impossibility appeal in the KB''s underspecified-instructions note draw from this paper, and what can it not draw?'
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding]
 domains: [semantic-theory-of-truth, liar-antinomy, object-language-metalanguage, tarski]
 ---
 

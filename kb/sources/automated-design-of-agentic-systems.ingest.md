@@ -10,6 +10,7 @@ ingested: "2026-09-17"
 occasion: "How the meta-agent's archive is consumed; whether discovered agents transfer across domains; where people intervene."
 learning_claims: true
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, warranted-autonomy]
 domains: [agentic-system-design, meta-learning, transfer]
 ---
 

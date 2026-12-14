@@ -9,6 +9,7 @@ snapshot_sha256: d87252086e28a2b7688ea5d983bfcd6930029a53d06ff82be48d7c86a0f9ed8
 ingested: "2026-12-10"
 occasion: "Evidence for rewriting kb/theory/replay-recovery-puts-its-determinism-rule-on-the-environment-owner.md: does OS-level record/replay of unmodified native programs move the determinism rule from program author to host without requiring a restricted execution environment, and what does it cost instead (what is recorded vs not, recording/replay overhead, single-core scheduling, hardware and kernel requirements, unsupported features, stated limits)?"
 type: types/ingest-report.md
+tags: [observability]
 domains: [record-and-replay, deterministic-replay, rr-debugger, syscall-interception]
 ---
 

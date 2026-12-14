@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 261fcb37bf71ced7f7b6e6f0b7d5c736273a6cd5b1abf67045f95e862aaf253c
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation]
 domains: [cognitive-science, llm-reasoning, human-ai-comparison, dual-process-theory]
 ---
 

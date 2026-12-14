@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: f7130abdff8b52a9bb5c8e16955cdb6e74de59a9afd688c4f1ed185f11cce067
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, self-improving-systems, theory-builder, constraining, evaluation]
 domains: [specification-strategy, code-generation, context-engineering]
 learning_claims: true
 ---

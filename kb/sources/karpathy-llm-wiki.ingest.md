@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 0ab225113cf3ed5eb66add4b59caebfda1390ce6f478d0eef044023b2b600fa5
 ingested: "2026-04-04"
 type: types/ingest-report.md
+tags: [architecture, kb-maintenance, curation, learning-theory, agent-memory, context-engineering]
 domains: [knowledge-management, context-engineering, file-based-systems, agentic-workflows]
 ---
 

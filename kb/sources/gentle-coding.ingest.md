@@ -7,6 +7,7 @@ genre: code-repository
 snapshot_sha256: 1fae2fdf3ebf90fa8ff6d181e672c6ace6229d08bedea4d80f0c0a489d0972f5
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [learning-theory, constraining, llm-reliability]
 domains: [ai-coding, prompt-framing, context-engineering, llm-evaluation]
 ---
 

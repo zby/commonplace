@@ -10,6 +10,7 @@ conversation_id: 2035040781074145412
 post_count: 7
 ingested: "2026-03-22"
 type: types/ingest-report.md
+tags: [computational-model, context-engineering, architecture]
 domains: [agent-architecture, context-engineering, orchestration]
 ---
 

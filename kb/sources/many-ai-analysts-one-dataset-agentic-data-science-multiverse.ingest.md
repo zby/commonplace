@@ -9,6 +9,7 @@ capture_via: https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC
 capture_note: The PNAS ePDF endpoint returned HTTP 403; the article text was captured from its open-access NCBI PMC BioC mirror. The mirror omits some inline mathematical glyphs.
 ingested: "2026-08-18"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation]
 domains: [agentic-analysis, research-reproducibility, prompt-sensitivity, llm-evaluation]
 ---
 

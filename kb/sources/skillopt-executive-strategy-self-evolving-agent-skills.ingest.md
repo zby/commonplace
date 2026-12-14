@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 3b94b0ac73b247ddc6bef9c685e9e7da3f204c477f8efb6bd841c1313fe3de35
 ingested: "2026-05-28"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, trace-learning, continual-learning, reflection]
 domains: [skill-optimization, deploy-time-learning, trace-learning, readable-artifacts]
 ---
 

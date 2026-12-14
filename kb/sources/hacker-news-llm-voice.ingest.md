@@ -11,6 +11,7 @@ snapshot_sha256: efa2a6fb27cf4693b51b0512f5c5198b1b1c5bc3a8db50c89e375a7281f8b52
 ingested: "2026-10-30"
 occasion: "there is also my own comment (#50301386)"
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, self-improving-systems, theory-builder, document-system]
 learning_claims: true
 domains: [LLM voice, writing workflows, reader trust, gap filling]
 ---

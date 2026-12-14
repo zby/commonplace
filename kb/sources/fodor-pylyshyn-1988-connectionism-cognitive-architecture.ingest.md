@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 028059c1fccb4ef6146dbed5cc1a30ffdc3b24f5ed9d98c114f308a3939d0828
 ingested: "2026-09-27"
 type: types/ingest-report.md
+tags: [learning-theory]
 domains: [cognitive-architecture, systematicity, representation, learning-theory]
 learning_claims: true
 ---

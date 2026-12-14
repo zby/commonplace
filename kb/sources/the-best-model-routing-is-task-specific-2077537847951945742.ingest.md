@@ -10,6 +10,7 @@ conversation_id: 2077537847951945742
 post_count: 1
 ingested: "2026-07-17"
 type: types/ingest-report.md
+tags: [architecture, computational-model, evaluation]
 domains: [context-engineering, model-routing, vertical-agents, evaluation]
 ---
 

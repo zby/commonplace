@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: b7488c193898cad521afe68e441533d4ad633f78664ab66568ddd53ae0610b60
 ingested: "2026-11-07"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, continual-learning, trace-learning, self-improving-systems, theory-builder, evaluation]
 domains: [agent-memory, offline-memory-correction, knowledge-wikis, memory-evaluation]
 learning_claims: true
 ---

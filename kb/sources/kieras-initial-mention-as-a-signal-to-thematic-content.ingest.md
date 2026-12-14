@@ -10,6 +10,7 @@ snapshot_sha256: 58875401f1bf2ea1fdc91ac3883c25caf994b272abf73c228a9f55eff22db34
 ingested: "2026-02-28"
 occasion: "What human-reader evidence can inform the planned Commonplace note about position, proportion, and what readers retain?"
 type: types/ingest-report.md
+tags: [document-system, prose-readability, evaluation]
 domains: [prose-comprehension, position-effect, thematic-content, reading-cues]
 ---
 

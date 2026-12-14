@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 7aefc5f3d334b814513536678ae09ba454b31278a95996c04a3a98b95689db17
 ingested: "2026-07-18"
 type: types/ingest-report.md
+tags: [observability, learning-theory, llm-reliability, evaluation]
 domains: [mechanistic-interpretability, monitorability, reasoning, evaluation]
 ---
 

@@ -10,6 +10,7 @@ conversation_id: 2054246434506199529
 post_count: 1
 ingested: "2026-08-11"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, context-engineering, failure-modes]
 domains: [agent-memory, context-engineering, retrieval, knowledge-bases]
 ---
 

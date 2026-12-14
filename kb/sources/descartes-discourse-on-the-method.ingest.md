@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: 532a7afab3e36ad64850c74adb8944a24fc4d850d6880f4c7de10c5b95d66fba
 ingested: "2026-08-27"
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory]
 domains: [decomposition, method-of-inquiry, epistemology, first-principles]
 ---
 

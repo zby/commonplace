@@ -9,6 +9,7 @@ snapshot_sha256: 04084f4e43625d9a17d2d0b5b1c0a9f76dcee762b548917b85dd49be5f9193b
 ingested: "2026-12-09"
 occasion: "What vocabulary should the workshop use for how responses handle the asked question and an adjacent question?"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [conceptual blending, mental spaces, selective projection, emergent inference]
 ---
 

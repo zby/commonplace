@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 22f9b2f2d03e8165869a75ee480de54a063cd726174006a57746c08a5d0bc38b
 ingested: "2026-04-20"
 type: types/ingest-report.md
+tags: [learning-theory]
 domains: [in-context-learning, meta-learning, transformer-mechanisms, learning-theory]
 ---
 

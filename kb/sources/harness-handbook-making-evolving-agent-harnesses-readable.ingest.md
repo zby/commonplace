@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 9ae39f1a134195adff8895dfc7a4f1807fc6e33e8a47f48d0da0eddc8c4d1f90
 ingested: "2026-07-21"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection, artifact-analysis, context-engineering, evaluation]
 domains: [harness-evolution, behavior-localization, progressive-disclosure, reflective-systems]
 ---
 

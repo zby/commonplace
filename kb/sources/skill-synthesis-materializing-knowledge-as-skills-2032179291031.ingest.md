@@ -9,6 +9,7 @@ status_id: 2032179291031806408
 linked_url: https://cra.mr/skill-synthesis
 ingested: "2026-03-13"
 type: types/ingest-report.md
+tags: [method-guided-action, learning-theory, continual-learning, artifact-analysis]
 domains: [skill-synthesis, security-automation, deploy-time-learning, context-engineering]
 ---
 

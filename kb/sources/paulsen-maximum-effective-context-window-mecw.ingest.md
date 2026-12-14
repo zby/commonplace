@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 7360671bf3be0d0e6cadfe2ad6f5ec426d367d111dbf5fd31c85df3d558ae933
 ingested: "2026-03-16"
 type: types/ingest-report.md
+tags: [context-engineering, evaluation]
 domains: [context-windows, llm-evaluation, rag-systems, agent-architecture]
 ---
 

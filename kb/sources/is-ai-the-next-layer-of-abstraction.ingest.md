@@ -8,6 +8,7 @@ genre: conceptual-essay
 snapshot_sha256: 9af5aced42e5d6a4104427df9beeacf544e2b106a42c329e9eda782cb966fd29
 ingested: "2026-11-02"
 type: types/ingest-report.md
+tags: [computational-model, prompt-semantics]
 domains: [programming-language-abstraction, llm-code-generation, translation-semantics]
 ---
 

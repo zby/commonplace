@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 5840dd3c4c69e0f48f0a8a8fc340f2072af4fae5ec74192936fb64bd380bd7d8
 ingested: "2026-08-22"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, trace-learning, continual-learning, evaluation, failure-modes, llm-reliability]
 domains: [agent-memory, agent-evaluation, deploy-time-learning, reliability]
 ---
 

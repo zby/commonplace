@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 1225e7d9c137124157314cc2ed554ca599af03d3cf4d44c2e0d730dc73cd8eb3
 ingested: "2026-09-04"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, continual-learning, observability]
 domains: [agent-harnesses, agent-evaluation, harness-evolution, executor-transfer]
 ---
 

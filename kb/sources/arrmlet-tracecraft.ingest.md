@@ -7,6 +7,7 @@ genre: tool-announcement
 snapshot_sha256: d63ae8c1e0e03564a964ed93d12aa48d40852dba61d23154ca854dafadd65337
 ingested: "2026-04-04"
 type: types/ingest-report.md
+tags: [architecture, computational-model]
 domains: [multi-agent-coordination, agent-infrastructure, distributed-systems]
 ---
 

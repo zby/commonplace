@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: aec867c520079a10b08db683a559f53516c7cf277826f5d9a29e14702305cfbd
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [architecture, learning-theory, self-improving-systems, theory-builder, continual-learning, evaluation, warranted-autonomy]
 domains: [formal-verification, multi-agent-coordination, knowledge-reuse, learning]
 learning_claims: true
 ---

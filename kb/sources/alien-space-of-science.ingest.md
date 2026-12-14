@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 79e53b1eff303bd36ebbb020a15e0a599f9e8007038697963b9265b7f93faeec
 ingested: "2026-10-23"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, goal-prioritization, self-improving-systems, improvement-loop, evaluation]
 domains: [scientific-discovery, oracle-theory, ideation, evaluation]
 ---
 

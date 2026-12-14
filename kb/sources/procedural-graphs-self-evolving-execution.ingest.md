@@ -1,6 +1,7 @@
 ---
 description: "Procedural Graphs combine localized action guidance with validated graph revision; their experiments separate consumption choices while leaving the surrounding learning machinery fixed."
 type: types/ingest-report.md
+tags: [context-engineering, method-guided-action, learning-theory, self-improving-systems, improvement-loop, theory-builder, evaluation, trace-learning]
 source: https://arxiv.org/abs/2609.09153
 captured: "2026-09-21"
 ingested: "2026-09-21"

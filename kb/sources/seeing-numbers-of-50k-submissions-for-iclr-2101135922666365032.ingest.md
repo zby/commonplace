@@ -10,6 +10,7 @@ conversation_id: 2101135922666365032
 post_count: 2
 ingested: "2026-09-19"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy, evaluation]
 domains: [evaluation, llm-reliability, scholarly-review]
 ---
 

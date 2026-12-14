@@ -1,6 +1,7 @@
 ---
 description: "SSA retains reversible policy changes by lifetime reward-rate comparisons; maze and program-learning cases bound its value as evidence for reject-capable retention."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, continual-learning, evaluation]
 source: https://link.springer.com/content/pdf/10.1023/A:1007383707642.pdf
 captured: "2026-09-20"
 ingested: "2026-09-21"

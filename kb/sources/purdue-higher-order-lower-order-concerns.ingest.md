@@ -9,6 +9,7 @@ snapshot_sha256: 6b53eb2ba265e7a57f404dccc45bd23a5bec40b44a52b44058bc0e14e9aae06
 ingested: "2026-11-13"
 occasion: "How should Commonplace order revision concerns, and does ordering by what a change invalidates differ from ordering by degrees of freedom?"
 type: types/ingest-report.md
+tags: [goal-prioritization, document-system]
 domains: [revision-priority, higher-order-concerns, lower-order-concerns]
 ---
 

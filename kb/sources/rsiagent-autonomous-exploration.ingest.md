@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: acbe60dcc00c71aa4914de1fdbd15ac748a621a2648fb6761f46af197e923d72
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, trace-learning, continual-learning, self-improving-systems, theory-builder, failure-modes, evaluation]
 domains: [agent-memory, recursive-self-improvement, learning-evaluation, computer-use]
 learning_claims: true
 ---

@@ -9,6 +9,7 @@ snapshot_sha256: 65204765b229d093f49528b7ffd8984479115061f69a9eda5fcb41f3826d5b9
 ingested: "2026-10-28"
 occasion: "Designing a reusable design-space study for Commonplace: an evidence-bearing, revisable map of decision axes, compatibility rules and candidate regions that sits between a problem statement and an implemented ADR."
 type: types/ingest-report.md
+tags: [evaluation, goal-prioritization]
 domains: [architecture-evaluation, quality-attributes, design-space, scenario-analysis]
 ---
 

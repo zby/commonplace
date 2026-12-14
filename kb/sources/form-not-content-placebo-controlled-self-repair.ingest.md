@@ -1,6 +1,7 @@
 ---
 description: "PoPE tests error-conditioned code repair against prompt and adapter placebos; bounded nulls and a withdrawn allocation positive supply controls for Popperian learning claims."
 type: types/ingest-report.md
+tags: [evaluation, learning-theory, llm-reliability, self-improving-systems, theory-builder]
 source: https://arxiv.org/abs/2607.12962
 captured: "2026-09-19"
 ingested: "2026-09-19"

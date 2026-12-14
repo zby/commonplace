@@ -9,6 +9,7 @@ snapshot_sha256: 5d1c4f89d687f46f675bba6c174e7f4988c0a93425871089200b2d60122ba03
 ingested: "2026-11-01"
 occasion: "Can this secondary encyclopedia source, used in place of poorly scanned copies of Tarski's 1933 monograph, support (1) Tarski's definition of semantic closure, (2) an attribution to Tarski of the natural-language unclosed-or-inconsistent disjunction and the object-language/metalanguage response, and (3) Kripke's partial truth predicate with gaps and its relation to undefinability? Which claims are quoted from Tarski, attributed to him, or asserted in the entry's own voice? Which classical-logic and bivalence assumptions are named? As with the KB's Church–Turing and operationalism SEP ingests, the secondary-source boundary limits the attribution."
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding]
 domains: [liar-paradox, semantic-closure, truth-value-gaps, undefinability-theorem]
 ---
 

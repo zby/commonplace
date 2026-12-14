@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 550b7e13635aae95dede5af87ecb18020a15feb871fda16c0bea6e7d32a5d238
 ingested: "2026-09-03"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [agent-evaluation, benchmark-design, agent-reliability, workflow-execution]
 ---
 

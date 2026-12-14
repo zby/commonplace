@@ -9,6 +9,7 @@ snapshot_sha256: bb8b55fa09dd9f7fced5fb0b1158e3946a2762197a4125ba884f058c4a90ff5
 ingested: "2026-12-10"
 occasion: "grounding kb/theory/definitions/recursive-decomposition.md and decomposition-based-answerability.md, which are the KB's basis for distinguishing LLMs from programs: both are built from exact primitive parts, but source code supplies intermediate levels with warranted, composable rules. Question: how does this source frame decomposing a network into parts, describing them and validating the descriptions, and what does it say remains unsolved?"
 type: types/ingest-report.md
+tags: [learning-theory, artifact-analysis, discovery, evaluation]
 domains: [mechanistic interpretability, sparse dictionary learning, circuit discovery, neural network decomposition]
 ---
 

@@ -9,6 +9,7 @@ snapshot_sha256: 2388e13c532e9057d31c52b8ccaa0ad5c055f9b4847d000f5bb871979269a2e
 ingested: "2026-09-02"
 occasion: "for kb/work/factory-theory-restart we need to ground the failure claim - snapshot and ingest a retrospective"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [model-driven-engineering, software-factories, industrial-adoption]
 ---
 

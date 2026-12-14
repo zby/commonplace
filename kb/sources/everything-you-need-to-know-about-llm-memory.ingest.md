@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 61583232b9608f8a885f2fbeb9f040e637f5b11e4822e717e51d63d3a2458882
 ingested: "2026-04-13"
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, artifact-analysis, context-engineering]
 domains: [agent-memory, context-engineering, memory-evaluation, knowledge-lifecycle]
 ---
 

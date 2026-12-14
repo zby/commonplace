@@ -9,6 +9,7 @@ snapshot_sha256: 8c2c3c97737fede2530b5e29195f66f55b676ee80e18d1824306cd63fd8e57c
 ingested: "2026-09-24"
 occasion: "How do SAT solvers choose which decision to make next when the candidates cannot be ranked by how many options each has left? (For a KB note on solving low-degree-of-freedom subproblems first.)"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, evaluation, theory-builder]
 domains: [sat-solving, search-heuristics, variable-ordering, search-control]
 learning_claims: true
 ---

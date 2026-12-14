@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: dfa2916f7043cdc027d93d1a16ab7f227689c29d23c6cceb38b51156f99086ef
 type: types/ingest-report.md
+tags: [learning-theory, llm-reliability, evaluation, self-improving-systems, theory-builder]
 domains: [llm-reliability, symbolic-planning, adaptive-execution]
 learning_claims: true
 ---

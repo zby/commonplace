@@ -8,6 +8,7 @@ genre: reference-article
 snapshot_sha256: 1b87862391175f4662eaee3b594b15f61c2ee2a144a1cf3245a302aea9ddfe4d
 ingested: "2026-09-26"
 type: types/ingest-report.md
+tags: [kb-maintenance, claims-and-grounding, learning-theory, discovery, evaluation]
 domains: [epistemology, scientific-method, falsifiability, claim-modality]
 learning_claims: true
 ---

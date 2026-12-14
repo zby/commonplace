@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: ca19802560d198f58728dad829035a82ab59df8955d33238d806a493f9167e85
 ingested: "2026-04-20"
 type: types/ingest-report.md
+tags: [computational-model, architecture, learning-theory, llm-reliability, context-engineering, evaluation]
 domains: [multi-agent-systems, agent-architecture, scaling-laws, coordination]
 ---
 

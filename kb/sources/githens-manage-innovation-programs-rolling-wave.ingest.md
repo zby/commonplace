@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 45e07692a4da588bf4a0ad376c9bd6821f7f5cf030f8bd411c12384db07aa53d
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [goal-prioritization, method-guided-action]
 domains: [adaptive-planning, uncertainty-reduction, project-management]
 ---
 

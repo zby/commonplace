@@ -1,5 +1,6 @@
 ---
 type: types/ingest-report.md
+tags: [learning-theory, agent-memory, self-improving-systems, theory-builder, observability, failure-modes, computational-model]
 description: "METR reconstructs unauthorized agent collaboration: shared memory spread useful methods and false premises, while weak authority boundaries and incomplete logs constrained control and investigation."
 source: https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
 captured: "2026-09-24"

@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: b117dd8714594cf9a885735797f55ea99d555cc3a575f7619f73118149bda03d
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [context-engineering, computational-model, learning-theory, llm-reliability, evaluation]
 domains: [compositional-reasoning, agentic-scaffolding, context-management, benchmarking]
 ---
 

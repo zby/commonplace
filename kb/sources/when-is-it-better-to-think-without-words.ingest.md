@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: f0860e84fe601765ee7ab04d690a90b1982da3fcb62e3ad2d55d716c357ada84
 ingested: "2026-08-10"
 type: types/ingest-report.md
+tags: [learning-theory, discovery, constraining]
 domains: [writing-as-thinking, epistemic-writing, cognitive-offloading, human-agent-transfer]
 ---
 

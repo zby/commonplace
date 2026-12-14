@@ -10,6 +10,7 @@ snapshot_sha256: 4d1100c02e2b5e0fd50761b4edac63d77c05c8534f7163beef88463b25d0f2a
 ingested: "2026-08-30"
 occasion: "Determine what this source establishes about runtime representations of a software system's own structure, behavior, requirements, goals, or architecture; how those representations are causally connected to adaptation; what remains designer-supplied or fixed; and what evidence supports the claims. This is source ingestion for positioning theory-mediated system learning, not a request to confirm that the source is its predecessor."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, reflection]
 domains: [requirements-engineering, self-adaptive-systems, runtime-models, reflection]
 ---
 

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: a7564cc164e11c1aa3b110b5d89cda4fc94d7efe02fdf27369385e043b23d371
 ingested: "2026-12-08"
 type: types/ingest-report.md
+tags: [learning-theory, evaluation]
 learning_claims: true
 domains: [intrinsic curiosity, in-context learning, Bayesian experimental design, information gain]
 ---

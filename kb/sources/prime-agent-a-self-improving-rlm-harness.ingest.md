@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 590eab043fd9d7564b11675c7796db4653e33a59e00243c327d915a3b0325288
 ingested: "2026-08-26"
 type: types/ingest-report.md
+tags: [computational-model, architecture, trace-learning, learning-theory, self-improving-systems, reflection, agent-memory, evaluation]
 domains: [agentic-systems, self-improving-systems, orchestration, evaluation]
 secondary_sources:
   - role: implementation

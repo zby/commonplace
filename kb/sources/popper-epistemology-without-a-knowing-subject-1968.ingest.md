@@ -10,6 +10,7 @@ snapshot_sha256: 11d8a52e58a660a115f877db34a4472af0b52c9a851ba7883dfdc95f49efca2
 ingested: "2026-09-19"
 occasion: "Reconsider the learning paradigm from Popperian epistemology: clarify the relations among conjectures, their representations, objective knowledge, criticism, and learning without requiring symbolic formalization or external artifacts."
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, theory-builder, discovery]
 learning_claims: true
 domains: [epistemology, learning-theory, knowledge-representation]
 ---

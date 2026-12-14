@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: 8639afd19b29c0d0702d8492df1ee7347229b7ebc5ca3d9cab8a34490d9edac8
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [goal-prioritization]
 domains: [decision-theory, irreversible-commitment, uncertainty]
 ---
 

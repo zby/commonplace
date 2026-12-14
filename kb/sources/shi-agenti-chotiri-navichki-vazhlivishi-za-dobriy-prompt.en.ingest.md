@@ -12,6 +12,7 @@ translator: Codex
 license_note: Source states the article is under Creative Commons BY-NC-SA 4.0.
 ingested: "2026-06-22"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, warranted-autonomy]
 domains: [ai-fluency, context-engineering, orchestration, verification]
 ---
 

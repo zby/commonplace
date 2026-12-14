@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: d66ae45be21aff8cbfa868d3550b9bad0569857304a5c98b2c2f974f3851ea9f
 ingested: "2026-07-14"
 type: types/ingest-report.md
+tags: [method-guided-action]
 domains: [design-theory, theory-structure, artifact-design, implementation]
 ---
 

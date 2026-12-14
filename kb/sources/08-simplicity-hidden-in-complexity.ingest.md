@@ -7,6 +7,7 @@ genre: conceptual-essay
 snapshot_sha256: 9c0f7e7ea6cc6dfc052f38044c9e86bd52416c9f4953aecdf60e7dec56e5a671
 ingested: "2026-08-02"
 type: types/ingest-report.md
+tags: [learning-theory, discovery]
 domains: [learning-theory, discovery, self-improving-systems]
 ---
 

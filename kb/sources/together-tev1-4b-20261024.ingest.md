@@ -8,6 +8,7 @@ genre: tool-announcement
 snapshot_sha256: 8a66921ea1c907c09dca81e38f01141f5a9764dcd080f7c8a6d07d0b3b1a5332
 ingested: "2026-10-24"
 type: types/ingest-report.md
+tags: [computational-model, evaluation]
 domains: [typed-decisions, model-evaluation, supervised-fine-tuning]
 learning_claims: true
 ---

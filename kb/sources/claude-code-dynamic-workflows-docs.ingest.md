@@ -7,6 +7,7 @@ genre: tool-announcement
 snapshot_sha256: 18dc4cb3dd097ccdc70aad42aa34f6b288d16bd626e8f59f286e131e098e311d
 ingested: "2026-06-03"
 type: types/ingest-report.md
+tags: [computational-model, architecture, context-engineering, learning-theory, artifact-analysis]
 domains: [orchestration, sub-agents, persistence, context-engineering]
 ---
 

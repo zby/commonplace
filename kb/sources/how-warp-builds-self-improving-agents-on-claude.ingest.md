@@ -8,6 +8,7 @@ genre: practitioner-report
 snapshot_sha256: 6339cdd0117d692b1abf482befcbad51d8c188885af556443ca0cb562395a300
 ingested: "2026-08-28"
 type: types/ingest-report.md
+tags: [learning-theory, self-improving-systems, improvement-loop, continual-learning, agent-memory, evaluation]
 domains: [agent-learning, human-feedback, instruction-update]
 ---
 
