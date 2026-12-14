@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: fc2a9e63f8202af628d850c8985764699da2a85bdbde1edc63823755cf52f646
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [llm-reliability, learning-theory]
 domains: [multi-agent-systems, error-correction, scaling-laws, reliability-engineering]
 ---
 

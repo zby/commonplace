@@ -1,6 +1,7 @@
 ---
 description: Code-grounded review of Eigenius's typed execution substrate and manually loaded host-agent reasoning protocol, with their distinct control and verification limits.
 type: types/note.md
+tags: [evaluation]
 traits:
   - has-external-sources
   - has-implementation

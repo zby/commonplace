@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 00ca9c51286009b1300b2813bfe7095f8663630bfbe92d881ae286629d3aa9f1
 ingested: "2026-03-09"
 type: types/ingest-report.md
+tags: [llm-reliability, learning-theory]
 domains: [agent-reliability, evaluation-methodology, safety-engineering, deployment-governance]
 ---
 

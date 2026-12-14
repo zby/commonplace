@@ -10,6 +10,7 @@ snapshot_sha256: 95e29665ab558db1bc0159a0781cc0bddae396416d7e5b8d43755ff93a52cfa
 ingested: "2026-11-02"
 occasion: "Is indeterminism incidental to LLM operation, and what should that change in how we discuss LLM-based systems?"
 type: types/ingest-report.md
+tags: [llm-reliability, learning-theory]
 domains: [batch-invariant-inference, floating-point-reductions, numerical-reproducibility, on-policy-RL]
 learning_claims: true
 ---

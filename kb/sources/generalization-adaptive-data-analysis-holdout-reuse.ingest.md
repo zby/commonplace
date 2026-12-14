@@ -10,6 +10,7 @@ ingested: "2026-09-17"
 occasion: "Why a sequence of evaluations that each guides the next revision invalidates ordinary generalization arguments; what protocols restore it; what this implies for reusing review criteria across revisions."
 learning_claims: true
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [adaptive-data-analysis, generalization, evaluation, theory-refinement]
 ---
 

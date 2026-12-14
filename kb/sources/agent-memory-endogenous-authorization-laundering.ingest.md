@@ -8,6 +8,7 @@ capture_scope: full-source
 genre: scientific-paper
 snapshot_sha256: 7f86ce53d079cc0b81e691955fe03888dcc05af9a84ba0b5ce564bffa1fce1ad
 type: types/ingest-report.md
+tags: [agent-memory, learning-theory]
 domains: [agent-memory, authorization, evaluation]
 learning_claims: true
 ---

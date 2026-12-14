@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 44e3d8f1d85db0e1eba8786a1ce84b7f135e75132fb6948ca60a674b0a35a76f
 ingested: "2026-08-24"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [llm-evaluation, production-monitoring, recommendation-systems, text-optimization]
 ---
 

@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: fcfe9f4c19d83454456e81a510e683851d6802f17d21e9ee10202f2e8aa6ca96
 ingested: "2026-10-26"
 type: types/ingest-report.md
+tags: [evaluation]
 domains: [agent-evaluation, measurement-validity, trajectory-analysis, evaluator-independence]
 ---
 

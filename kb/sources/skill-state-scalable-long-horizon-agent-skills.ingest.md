@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: cdcabbf1cf31570202db6e138059fb205521cc13ad9ea0da447f501579856230
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [context-engineering]
 domains: [context-engineering, agent-runtime, execution-state]
 ---
 

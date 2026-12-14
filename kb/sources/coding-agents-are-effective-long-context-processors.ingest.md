@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 252d7159849a7ed8269ac6b4fe4b61c2b80f5e4c2d2c015809bec07edde5142b
 ingested: "2026-03-31"
 type: types/ingest-report.md
+tags: [context-engineering]
 domains: [context-engineering, long-context, tool-loop, evaluation]
 ---
 

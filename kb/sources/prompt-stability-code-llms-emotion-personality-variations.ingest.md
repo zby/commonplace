@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: d29f22a52f74d5469e11d11c2ed3e446b60190ee2f7d4fe94116a03521e016fc
 ingested: "2026-03-12"
 type: types/ingest-report.md
+tags: [llm-reliability, learning-theory]
 domains: [prompt-sensitivity, llm-evaluation, code-generation, reliability]
 ---
 

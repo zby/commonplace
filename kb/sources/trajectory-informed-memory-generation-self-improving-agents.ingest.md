@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 120c608afd1c03641b1ea573d825ec8d9a79ab7a929162a0159457ab519827a0
 ingested: "2026-03-13"
 type: types/ingest-report.md
+tags: [agent-memory, learning-theory]
 domains: [agent-memory, deploy-time-learning, trajectory-analysis, memory-generation]
 ---
 

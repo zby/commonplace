@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: ba327bbcb9bbce6354fbf9da4f50af7046e9e7de1bd4819d844c9386470fba3f
 ingested: "2026-08-27"
 type: types/ingest-report.md
+tags: [context-engineering]
 domains: [context-engineering, agent-memory, long-horizon-agents, evidence-preservation]
 ---
 

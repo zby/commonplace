@@ -8,6 +8,7 @@ genre: scientific-paper
 snapshot_sha256: a0563b67667a867108c5cb74c399cf14ef23f1377fcf5a0cc62d1097fe50c654
 ingested: "2026-09-25"
 type: types/ingest-report.md
+tags: [context-engineering]
 domains: [context-engineering, agent-memory, reinforcement-learning]
 learning_claims: true
 ---

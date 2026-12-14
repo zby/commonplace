@@ -7,7 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 5232e2e8752164c05b571900ef4730cde410e5ce071fd59eefae5144b7a5bf75
 ingested: "2026-08-04"
 type: types/ingest-report.md
-tags: [self-improving-systems, learning-theory]
+tags: [self-improving-systems, learning-theory, evaluation]
 domains: [self-improvement, harness-evolution, agent-capability, evaluation]
 ---
 

@@ -1,6 +1,7 @@
 ---
 description: "ABA audits benchmark prompts, environments, and graders; sampled confirmation supports defect discovery, while hidden acceptance conditions and score sensitivity inform KB evaluation design."
 type: types/ingest-report.md
+tags: [evaluation]
 source: https://arxiv.org/abs/2605.26079
 captured: "2026-09-19"
 ingested: "2026-09-19"

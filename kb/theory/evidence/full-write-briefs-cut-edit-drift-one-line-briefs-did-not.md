@@ -2,7 +2,7 @@
 description: "Pre-registered pilot, 95 edit runs on 10 KB documents: a full retained write brief cut dropped commission items by about two thirds, a brief rebuilt from the commissioned document did nearly as well, and a one-line brief matched no brief"
 type: types/note.md
 traits: [title-as-claim, has-comparison]
-tags: [evaluation, document-system]
+tags: [evaluation, document-system, llm-reliability, learning-theory]
 ---
 
 # Full write briefs cut edit drift; one-line briefs did not

@@ -1,5 +1,6 @@
 ---
 type: types/ingest-report.md
+tags: [agent-memory, learning-theory]
 description: "MemoryLACE tests sparse lifecycle relations over atomic memories; its ablations separate historical retrieval, temporal interpretation, and the cost of compact merging."
 source: https://arxiv.org/abs/2609.03201
 captured: "2026-09-17"

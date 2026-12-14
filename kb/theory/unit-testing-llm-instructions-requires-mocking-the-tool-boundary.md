@@ -3,7 +3,7 @@ description: Mock tools can record attempted writes without changing files. To r
 type: types/note.md
 brief: unit-testing-llm-instructions-requires-mocking-the-tool-boundary.brief.md
 traits: [title-as-claim]
-tags: [document-system, constraining, learning-theory]
+tags: [document-system, constraining, learning-theory, llm-reliability, evaluation]
 ---
 
 # Recording attempted tool actions can expose instruction violations that output checks miss

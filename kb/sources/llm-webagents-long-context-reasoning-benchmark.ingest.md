@@ -7,6 +7,7 @@ genre: scientific-paper
 snapshot_sha256: 0eb221540513993cd4d47af8cde126489ade937c025aa328d3d5db2dc29c3522
 ingested: "2026-03-26"
 type: types/ingest-report.md
+tags: [context-engineering]
 domains: [context-degradation, agent-systems, web-agents, long-context-evaluation]
 ---
 

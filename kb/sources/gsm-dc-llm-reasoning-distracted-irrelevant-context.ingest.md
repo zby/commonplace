@@ -8,7 +8,7 @@ snapshot_sha256: 4ca8f78f9c59c7ae2b4d95be21b2e9d42c7ae1458b4947452f60940ba07f3de
 ingested: "2026-11-01"
 type: types/ingest-report.md
 domains: [irrelevant-context, distractor-robustness, synthetic-math-benchmark, process-reward-model]
-tags: [context-engineering]
+tags: [context-engineering, llm-reliability, learning-theory]
 learning_claims: true
 ---
 

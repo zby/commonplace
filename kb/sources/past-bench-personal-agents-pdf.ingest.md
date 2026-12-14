@@ -1,6 +1,7 @@
 ---
 description: "PAST-Bench separates fresh-session persistence gains from pathway evidence; its Hermes interventions offer bounded tests for memory activation, correction, and evaluation."
 type: types/ingest-report.md
+tags: [agent-memory, learning-theory]
 source: https://arxiv.org/abs/2608.04003
 captured: "2026-09-17"
 ingested: "2026-09-17"
