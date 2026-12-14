@@ -29,6 +29,8 @@ The source and this KB may describe the same problem in very different terms. A 
 
 After understanding the source and before choosing searches, read the optional `discovery` fields at the top of the permitted destinations' `COLLECTION.md` files. They describe local navigation and approximate costs (Markdown file count and kilobytes of titles without paths). They do not change link permissions. If absent, use the local landing. Choose a bounded search for each destination; a lead is not an obligation to continue.
 
+A large or fast-growing collection can dominate search results without offering the most useful connections. Decide how much effort to spend on each collection by what it offers the reader, not by how many matches it returns. Consider whether another collection explains the same problem more directly.
+
 ## Discover topic tags once per source
 
 Consider tag membership even when the source has no tags or no useful links. Check whether the authored artifact's collection and type permit tags. For a source snapshot, consider the future ingest, never the snapshot. If tagging is inapplicable, write `None` under `Tag Membership`.
@@ -90,6 +92,7 @@ Use native search tools when shell commands are unavailable. Choose the most use
   rg -n "term" kb/<destination>/ --glob "*.md"
   ```
 
+- **Incoming links.** Other artifacts may already discuss this one in different terms. A body search for its filename can reveal those discussions. An incoming link does not by itself justify a reciprocal link.
 - **Link following.** From promising candidates, follow their existing links one hop, then re-filter. Look for clusters and chains the source should join.
 
 ### 3. Articulation test

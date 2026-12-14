@@ -4,7 +4,7 @@ discovery:
   approximate-files: 670
   approximate-title-kb: 39
   navigation: >-
-    Titles often name external works. Ingest descriptions say what the source contributes here. Domains carry source-specific terms; many ingests have no topic tags.
+    Titles often name external works. Ingest descriptions say what the source contributes here. Domains carry source-specific terms. Broad topic tags can match hundreds of ingests. Narrow the search by the mechanism, comparison or evidence sought.
 ---
 
 # Writing conventions for kb/sources/
@@ -130,6 +130,10 @@ checksums. Never author a durable link to
 **Ingest reports and source reviews** carry the active outbound surface — the analysis cites where the source lands in the rest of the KB. Inline for strongest commitment, with a connective word that fits (e.g. `as in [title](path)`); footer for labelled — `- [title](path) — label: context phrase`.
 
 Scan `kb/theory/`, `kb/reference/`, `kb/agent-memory-systems/`, `kb/agentic-systems/`, `kb/tags/`, and other sources for link targets. Do not link into `kb/work/` (workshop layer — value is consumed, not imported) or `kb/instructions/` (executing readers don't follow source links).
+
+Prioritize connections that show where the source contributes to the KB. Which claims does it support, challenge, qualify or extend? Which design decisions or proposed mechanisms does it bear on?
+
+Ingests accumulate faster than the KB's own treatments. Search other sources selectively for a distinct comparison, a competing explanation, independent evidence or provenance. A shared topic alone does not justify a link.
 
 **Labels (apply to ingest reports and source reviews; the snapshot itself is never the link author):**
 
