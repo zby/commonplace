@@ -64,7 +64,7 @@ partial theory
   -> changed theory and later search
 ```
 
-A theory that never risks revision is not made stronger by surviving only the evidence it selected for itself. Independent tests, later demands, rival explanations, and negative transfer can challenge plausible guidance and support this longitudinal claim. Learning requires that criticism improve capacity for future action; these are possible criticism and evidence routes, not a mandatory set of tests or a requirement for a separate critic.
+A theory that never risks revision is not made stronger by surviving only the evidence it selected for itself. Independent tests, later demands, rival explanations, and negative transfer can challenge plausible guidance and support this longitudinal claim. To show that criticism helped, show that it improved capacity for future action. The examples above are possible ways to criticize the theory and gather evidence, not a mandatory set of tests or a requirement for a separate critic.
 
 ## Theory guides search; it does not replace it
 
