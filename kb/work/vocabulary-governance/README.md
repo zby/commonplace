@@ -14,7 +14,7 @@ Part of the workshop has landed:
 
 The unresolved part is collection and type scope: how a KB should declare collection-local vocabulary, type-specific terminology, imports, collisions, and validation expectations without hardcoding this repo's terms into framework skills.
 
-A second unresolved thread is how to migrate a load-bearing term after its boundary changes. The completed `prose` → `natural-language` workshop produced a [terminology migration method candidate](./terminology-migration-method-candidate.md). It remains provisional: the next vocabulary shift should test the candidate and determine whether a recurring core deserves promotion to an instruction.
+A second unresolved thread is how to migrate a load-bearing term after its boundary changes. The completed `prose` → `natural-language` workshop produced a [terminology migration method candidate](./terminology-migration-method-candidate.md). The learning and improvement sweep tested it on a bare word. Independent review caught errors in both migrations, but the second did not test a change to an executable contract. The candidate remains provisional.
 
 A constraint on that design arrived from the distillation migration and is now a library note: [vocabulary collisions are prevented at write time, not resolved at read time](../../theory/vocabulary-collisions-prevented-at-write-time-not-read-time.md) (promoted 2026-07-17 from this workshop's [prose-has-no-scope.md](./prose-has-no-scope.md), which retains the evidence pointers and open policy items). Prose offers no read-time scoping and context assembly is concatenation without a linker, so two senses of one term merge silently whenever notes co-load — and the sub-agent isolation remedy cannot apply to library artifacts that exist to be co-loaded. Consequence for the candidate model: imports, qualified names, and shadowing have no prose implementation; collision *handling* must mean collision *prevention* — a one-term-one-sense invariant across all vocabulary sources that can co-load, with multi-word coinages as the collision-free naming path.
 
@@ -158,4 +158,4 @@ Close this workshop when we have a concrete policy proposal that answers:
 - [Writing skill](../../instructions/cp-skill-write/SKILL.md) — current generic write path.
 - [Link vocabulary](../../reference/link-vocabulary.md) — current relationship-label catalogue, including `defined-in`.
 - [Pavel Terminology Tutorial ingest](../../sources/pavel-terminology-tutorial.ingest.md) — external terminology practice read against this workshop's synonym, status and import questions.
-- [Terminology migration method candidate](./terminology-migration-method-candidate.md) — provisional procedure extracted from one fully verified migration and awaiting a second test.
+- [Terminology migration method candidate](./terminology-migration-method-candidate.md) — compares a controlled-vocabulary migration with a bare-word wording sweep.

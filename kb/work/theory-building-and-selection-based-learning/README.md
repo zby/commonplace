@@ -47,7 +47,7 @@ These checks were added by an agent from a sibling workshop and address the firs
 
 ## Dependents of "theory builder" (counted 2026-12-15)
 
-The [wording migration handoff](./wording-migration-exclusions.md) lists 22 files left untouched for this work, including four whose ownership needs confirmation. This is a copy of the [migration inventory](../learning-and-improvement/exclusions.md), not a request to rewrite every file. Where a claim concerns better later work, write “improvement” rather than “learning”.
+The [wording migration handoff](./wording-migration-exclusions.md) lists 22 files left untouched for this work, including four whose ownership needs confirmation. This is a coordination list, not a request to rewrite every file. Where a claim concerns better later work, write “improvement” rather than “learning”.
 
 Files containing the term, outside `kb/work/`, `kb/workflow-state/`, `kb/reports/` and `kb/sources/`:
 
@@ -93,4 +93,4 @@ The [targeted rollouts proposal](../targeted-rollouts/README.md) would give inve
 
 - Evaluation boundary: claims about external usage rest on `orientation.md` and inherit its limits. Claims about the KB should cite the file read.
 - Commits for this workshop carry `Workshop: kb/work/theory-building-and-selection-based-learning`.
-- A change to the vocabulary table, the tag, or the analysis record schema is the operator's decision and is not delegated by this framing.
+- The operator delegated the two [theory-builder tag wording fixes](./wording-migration-exclusions.md#tag-wording) to this workshop. Include them in the resulting edits or name their owner. Do not change the tag name or membership criteria. Changes to the vocabulary table and analysis record schema are outside this workshop.
