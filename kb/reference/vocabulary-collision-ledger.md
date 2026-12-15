@@ -13,6 +13,7 @@ Follow the matching term for its writing decision.
 | [deliberative](./vocabulary-collisions/deliberative.md) | The retired name deliberative learning, the deliberative agent of agent architectures, and group deliberation |
 | [double-loop](./vocabulary-collisions/double-loop.md) | Revision of a working criterion, Argyris's questioning of objectives, and nested loops |
 | [higher-order concerns / second-order lessons](./vocabulary-collisions/higher-order-concerns-second-order-lessons.md) | Revision dependencies and reflection on prior commitments |
+| [learning](./vocabulary-collisions/learning.md) | A retained change that alters later behavior, improved capacity, and the ordinary verb |
 | [operational](./vocabulary-collisions/operational.md) | Lineage label, programming-language semantics, measurement, and practical use |
 | [projection](./vocabulary-collisions/projection.md) | Executor choice, context view, LLM call, installed skill, and mathematical map |
 | [provisional](./vocabulary-collisions/provisional.md) | Revocable search judgment and ordinary uncertainty |
