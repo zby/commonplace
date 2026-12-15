@@ -6,7 +6,6 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
-- [Connect discovery benchmark](./connect-discovery-benchmark/README.md) — Compare reference-link recovery, useful alternatives and review burden before changing Connect again.
 - [silent-question-shift](./silent-question-shift/README.md) — When do background notes become unintended requirements? Includes a short paper proposal, a study of 144 decision rules and a checklist for spotting changes of question in ordinary work.
 - [agent-runtime-design](./agent-runtime-design/README.md) — deriving what an agent runtime must provide, starting with capability requests, scoped grants, and durable suspension for approval, while separating runtime guarantees from CLI, TUI, API, and host-application control surfaces
 - [unresolved-work-reconsideration](./unresolved-work-reconsideration/README.md) — posed 2026-11-08; reconciled 2026-11-09: single-task and batch selection trials retained; four batch recommendations led to retirement, rewrite, a separate experiment workshop and a declined naming-time check; next decide adoption, revision or another bounded pilot, with broader coverage and recurring-work selection untested
