@@ -14,11 +14,12 @@ The operator expects the answer to change more than one artifact. That is why th
 - **The main line is the article** [Continual learning with fixed model weights](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md). Work on the theory-builder term is secondary to it.
 - **Inventing a concept that compresses the knowledge base is something Commonplace wants.** Such a concept should be proposed and selected like any other change.
 - **Reflection connects to theory building.** The operator holds this as an intuition and has not stated the connection.
+- **The boundary decides which features the system has.** Commonplace is built by bootstrapping and relies on operator interventions. The current system with the operator inside the boundary is to be called a selection-based learner and a theory builder. The technical system without the operator need not have every feature of either. Added 2026-12-15. This agrees with the definition's rule that every claim names its system boundary, with the theory-builder checks, which place "Commonplace today" inside as reflective and not autonomous because "operators performing internal operations are inside", and with the main article, which says human maintainers still sit inside the boundary for both search and selection.
 - **Whether to keep "theory builder" is undecided.** The operator agrees that Commonplace's learner is a theory builder and doubts that the term illuminates anything. Public interest in theory building after the late-2026 mathematics announcements is a reason to reconsider, not a decision.
 
 ## What would close it
 
-1. A statement of the specialized system as the base definition plus named further commitments, placed where the main article and the definitions can both use it.
+1. A statement of the specialized system as the base definition plus named further commitments, placed where the main article and the definitions can both use it. The statement names its boundary: which commitments hold only with the operator inside, and which the technical system has alone.
 2. A decision on "theory builder" and "theory building": keep, redefine, demote to a class of changes, or retire. The decision must come with an account of the dependents listed below.
 3. A stated relation between reflection and theory building, or a recorded finding that none holds beyond what the definitions already say.
 4. The resulting library edits made, or a list of them with an owner. Then this directory is deleted.
