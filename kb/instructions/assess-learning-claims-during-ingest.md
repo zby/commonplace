@@ -52,13 +52,14 @@ Procedure:
    criticism is kept and shapes the next round, including rounds within
    one run. Record separately how far results persist (within an episode, a
    run, across runs, or across problems); persistence is graded, not a
-   condition. Judge learning, meaning improved
-   capacity for future action, as a separate claim: meeting the conditions
-   does not establish it, and failing one does not rule out other
-   improvement. Choose the further analytical distinctions that matter for
+   condition. Distinguish two questions: does a retained change alter
+   later behavior (learning), and does it improve capacity for future
+   action (improvement)? Judge each from the evidence. Meeting the four
+   conditions does not establish improvement, and failing one does not
+   rule it out. Choose the further analytical distinctions that matter for
    this source and the KB's goals. Where relevant, the current account
    distinguishes using a theory from revising it.
-   When they affect the learning judgment, identify the signals and histories
+   When they affect either judgment, identify the signals and histories
    available to the learner, the operations it can compose, the mappings its
    hypothesis class can express, and the representations or partitions fixed
    outside its effective update space. Separate improvement within that space
@@ -79,5 +80,5 @@ Procedure:
 
 Relevant Notes:
 
-- [Theory builder](../theory/definitions/theory-builder.md) — rests-on: the four conditions judged one by one, with learning as a separate claim
+- [Theory builder](../theory/definitions/theory-builder.md) — rests-on: the four conditions judged one by one, without treating membership as evidence of improvement
 - [Learning inside a fixed decomposition inherits its mistakes](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — rests-on: learning assessments distinguish improvements within an effective update space from evidence for choices fixed outside it
