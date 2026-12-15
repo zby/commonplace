@@ -60,7 +60,7 @@ kb/sources/form-not-content-placebo-controlled-self-repair.ingest.md	41	rewrite	
 kb/sources/form-not-content-placebo-controlled-self-repair.ingest.md	60	keep	into one overall learning gain would erase their different endpoints	Gain or improvement already explicit
 kb/sources/framework-for-software-product-line-engineering.ingest.md	51	keep	evolution without establishing learning.** Feasibility feedback between domain	Process, mechanism or capacity to change; not an assertion that change helped
 kb/sources/from-harness-lock-in-to-portable-context-layer.ingest.md	41	keep	the KB's stronger learning claim. [just-a-reference]	Process, mechanism or capacity to change; not an assertion that change helped
-kb/sources/general-hill-climbing-the-one-main-loop-in-2115863746426069470.ingest.md	43	defer	between iteration and demonstrated learning.	Iteration contrast: unclear whether missing evidence concerns uptake or benefit
+kb/sources/general-hill-climbing-the-one-main-loop-in-2115863746426069470.ingest.md	43	rewrite	It therefore offers a plausible human-involved adaptation pattern, not a demonstration of autonomous evaluator criticism or a reason to revise Commonplace's distinction between iteration and demonstrated learning.	The essay proposes a plausible way for people to guide adaptation. It does not show autonomous criticism of evaluators, trace how revised checks change later work, or test whether that work improves.
 kb/sources/gepa-reflective-prompt-evolution.ingest.md	40	rewrite	As a separate learning claim,	Separately,
 kb/sources/gepa-reflective-prompt-evolution.ingest.md	42	keep	prompt update. Improvement therefore shows learning inside that decomposition, not that	Process, mechanism or capacity to change; not an assertion that change helped
 kb/sources/gibson-2019-how-efficiency-shapes-language.ingest.md	182	rewrite	Whether languages learn, in the sense of improving capacity for future communication,	Whether languages improve their capacity for future communication
@@ -146,7 +146,7 @@ kb/sources/sound-agentic-science-requires-adversarial-experiments.ingest.md	39	k
 kb/sources/sound-agentic-science-requires-adversarial-experiments.ingest.md	45	keep	an illustration, not as demonstrated Popperian learning. [quick-win] 2. **Match the criticism	Source usage or specialized compound
 kb/sources/space-skill-guided-adaptive-action-chunking.ingest.md	40	rewrite	a separate learning claim	a separate claim
 kb/sources/stellar-colosseum-many-agent-research-harness.ingest.md	40	rewrite	Learning	Improvement
-kb/sources/swarmworld-stigmergic-technological-evolution.ingest.md	2	defer	that does not establish learning through criticism." source:	Provenance: unclear whether the missing link is uptake or a gain caused by criticism
+kb/sources/swarmworld-stigmergic-technological-evolution.ingest.md	2	rewrite	provenance that does not establish learning through criticism	records of artifact reuse that do not isolate gains caused by criticism
 kb/sources/swarmworld-stigmergic-technological-evolution.ingest.md	40	rewrite	Learning	Improvement
 kb/sources/swarmworld-stigmergic-technological-evolution.ingest.md	46	keep	Value 1. **Separate provenance from learning attribution.** The observation,	Process, mechanism or capacity to change; not an assertion that change helped
 kb/sources/swe-bench-science-arxiv-2608-19799.ingest.md	37	keep	that the labels improve a later learning loop. [just-a-reference] 3. **Separate	Process, mechanism or capacity to change; not an assertion that change helped
@@ -156,7 +156,7 @@ kb/sources/the-bitter-lesson-for-agent-memory.ingest.md	42	rewrite	Learning	Impr
 kb/sources/the-what-and-when-of-self-evolving-agents.ingest.md	53	keep	is not mistaken for proof of learning or autonomy.	Process, mechanism or capacity to change; not an assertion that change helped
 kb/sources/theory-refinement-analytical-empirical-methods.ingest.md	11	keep	what this source establishes about learning from an explicit but fallible theory:	Process, mechanism or capacity to change; not an assertion that change helped
 kb/sources/theory-refinement-analytical-empirical-methods.ingest.md	45	keep	7. **Changed later learning is not established** -- EITHER runs in batch mode and	Process, mechanism or capacity to change; not an assertion that change helped
-kb/sources/think-before-you-act-popperian-expectations-abstract.ingest.md	2	defer	changes, and reflective learning unestablished." source:	Abstract: unclear whether reflective change or improved capacity is at issue
+kb/sources/think-before-you-act-popperian-expectations-abstract.ingest.md	2	rewrite	the abstract motivates reuse but leaves refutation, representation changes, and reflective learning unestablished.	the abstract does not show refutation, changes to the formalism, or revision of a model of the agent's own operation.
 kb/sources/think-before-you-act-popperian-expectations-abstract.ingest.md	40	rewrite	a separate learning claim	a separate claim
 kb/sources/towards-causal-representation-learning.ingest.md	85	keep	problems; it does not show that causal representation learning is solved or that current deep models	Source usage or specialized compound
 kb/sources/trajectory-informed-memory-generation-self-improving-agents.ingest.md	36	keep	The paper demonstrates a closed learning loop (execute -> analyze -> extract ->	Source usage or specialized compound

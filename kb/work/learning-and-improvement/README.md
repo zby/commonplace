@@ -13,13 +13,23 @@ Baseline: `f2155d84d`. Check the [theory-builder exclusion list](./exclusions.md
 | Theory | 1 | 28 | 0 |
 | Articles | 0 | 2 | 0 |
 | Instructions | 1 | 0 | 0 |
-| Sources | 88 | 74 | 3 |
+| Sources | 91 | 74 | 0 |
 | Tags | 0 | 2 | 1 |
 | Reference | 0 | 2 | 0 |
 | Analysis instructions | 0 | 1 | 1 |
-| **Total** | **90** | **109** | **5** |
+| **Total** | **93** | **109** | **2** |
 
-The instruction row covers the judgment and its two dependent explanations. Reference counts exclude the maintenance update to the vocabulary record. In 85 ingests, 86 changes were in the assessment, one in Connections Found and one in a description. No source was re-ingested. Three ambiguous judgments need evidence review: see the source rows marked `defer`. No change to a heading, field, tag or filename was authorized.
+The instruction row covers the judgment and its two dependent explanations. Reference counts exclude the maintenance update to the vocabulary record. In 86 ingests, 87 changes were in the assessment, one in Connections Found and three in descriptions. No source was re-ingested. No change to a heading, field, tag or filename was authorized.
+
+## Reassessment of the three deferred ingests
+
+All three name-paired Markdown snapshots matched the SHA-256 recorded by their reports. These edits clarify existing judgments. They do not add findings or change the source boundaries.
+
+- [General Hill-Climbing](../../sources/general-hill-climbing-the-one-main-loop-in-2115863746426069470.ingest.md), snapshot lines 91–99: distinguish the proposed iteration from both a trace of later use and evidence of benefit. Neither is shown.
+- [SwarmWorld](../../sources/swarmworld-stigmergic-technological-evolution.ingest.md), supplement S2.6 and vignette S2 (lines 5932–5943 and 7539–7562): reuse is observed. What the comparisons do not isolate is improvement caused by criticism.
+- [Think Before You Act](../../sources/think-before-you-act-popperian-expectations-abstract.ingest.md), abstract line 19: updating causal expectations is proposed. The unresolved reflection question concerns a model of the agent's own operation, not a measured gain. No inference about the uncaptured full paper.
+
+The [theory-building workshop](../theory-building-and-selection-based-learning/README.md) received a copy of the exclusion list. The four ownership questions remain open.
 
 ## How to check coverage
 

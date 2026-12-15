@@ -1,5 +1,5 @@
 ---
-description: "Mills and Lewis propose retaining causal expectations from internal simulations; the abstract motivates reuse but leaves refutation, representation changes, and reflective learning unestablished."
+description: "Mills and Lewis propose retaining causal expectations from internal simulations; the abstract does not show refutation, changes to the formalism, or revision of a model of the agent's own operation."
 source: https://www.trustworthyai.ca/publication/think-before-you-act-popperian-expectations-for-adaptive-agents/
 captured: "2026-09-19"
 capture: trafilatura

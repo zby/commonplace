@@ -1,5 +1,5 @@
 ---
-description: "SwarmWorld tests shared artifact accumulation against isolated search: stronger simulated portfolios, mixed cultural benefits, and provenance that does not establish learning through criticism."
+description: "SwarmWorld tests shared artifact accumulation against isolated search: stronger simulated portfolios, mixed cultural benefits, and records of artifact reuse that do not isolate gains caused by criticism."
 source: https://arxiv.org/abs/2608.26081
 captured: "2026-09-24"
 capture: pdftotext
