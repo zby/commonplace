@@ -21,6 +21,20 @@ Answering takes background knowledge. The short description *the first six integ
 
 The next draw is no easier to predict. But the same software runs for every draw. That gives the learner a reason to compare the official results, display history and feed logs. A single rule about delays might account for many discrepancies. It would make the report less surprising, an instance of what [Dessalles calls second-order relevance](../sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md). It would deliver [compression progress](../sources/schmidhuber-formal-theory-creativity.ingest.md) only if it saved more on the same observations than it cost to describe the rule and the remaining exceptions.
 
+## Why this result and not another
+
+The suspicion rests on two premises, and neither is about lotteries. What follows reconstructs the argument for this one example. It is our reading, not a result proved by the authors cited.
+
+**The first premise is that the learner works by conjecture and criticism.** [Karl Popper](../sources/popper-conjectures-and-refutations.ingest.md) writes that all theories "remain essentially tentative, or conjectural, or hypothetical, even when we feel unable to doubt them any longer". He describes knowledge as growing through tentative solutions to problems, which criticism then tests. Applied here, *the draw is uniform* and *the screen is faithful* are conjectures. A report that fits them badly is a problem, and the learner answers a problem by proposing a rival process. It is not limited to the faults it already knows.
+
+This premise applies to every result equally. It gives no reason to look twice at `1–2–3–4–5–6` and not at `4–13–19–27–32–46`.
+
+**The second premise is the progress criterion, which works here as a conditional Occam's razor.** A rival account yields compression progress only if it shortens the description of the same observations, counting the rival itself and what it leaves unexplained. A longer rival can still win if it removes enough exceptions. The short description of `1–2–3–4–5–6` supplies a first rival: something carries out that description. *Each slot shows its own position* is short [in the learner's vocabulary](./comparing-explanation-lengths-requires-fixing-the-unit-vocabulary.md), and it makes the report nearly certain. The rivals we can think of that make `4–13–19–27–32–46` nearly certain do so by naming those six numbers. [A premise that encodes the outcome moves the cost into the account](./conversational-interest-favors-cases-likelier-to-shorten-explanations.md) and saves nothing on that report alone.
+
+So in the lottery case the two premises pick out the results Dessalles calls unexpected as the ones that warrant a conjecture: those the current account makes unlikely and the learner can describe briefly. The first premise tells the learner to propose a rival. The criterion says which results a rival could explain at a saving. Whether the inquiry pays off is a separate question, taken up under Scope. Maguire and colleagues already connect the cue to curiosity and compression progress. This section adds the epistemic premises that make following it reasonable.
+
+The cue can miss a cheap rival. Suppose the draw is rigged with a simple pseudo-random generator. A learner who lacks the seed may see no pattern in one draw, although over many draws the generator and its seed could cost less than listing the results.
+
 ## Scope
 
 Dessalles explains why the report attracts attention. Schmidhuber’s criterion gives a reason to investigate the process that produced the *report*, even when the learner expects no progress in predicting the *draw*. The record might confirm the display, and other inquiries might promise more progress for the time spent.
