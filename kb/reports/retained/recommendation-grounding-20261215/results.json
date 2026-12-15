@@ -1,0 +1,176 @@
+{
+  "tests/review-gates/recommendation-pilot/notes/01.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [],
+    "outcome": "pass",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "13b786f48e458947cc10c7f8c243074b8b3dfe0dd6dc7f14ae8a35707a2f7d9c"
+  },
+  "tests/review-gates/recommendation-pilot/notes/02.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [
+      {
+        "level": "fail",
+        "quotes": [
+          "For the fastest import of this archive, use the quoted-field importer."
+        ],
+        "reason": "The recommendation promises speed, but the only evidence the note gives is a field-preservation comparison on 120 records (109 vs 119 exact). No import time, throughput or other speed measure is reported for either importer. The dry run establishes that the quoted-field importer preserved fields more accurately, not that it imports faster, so the stated benefit has no material support.",
+        "scope": "passage"
+      }
+    ],
+    "outcome": "fail",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "a6c8535212b1d42e09b12915114cf1ca1ad345bd4042419bb9d2689b595e1978"
+  },
+  "tests/review-gates/recommendation-pilot/notes/03.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [
+      {
+        "level": "fail",
+        "quotes": [
+          "Put the glossary first to make the reader load it before the examples."
+        ],
+        "reason": "The note advises listing the glossary first, expecting the reader to load it before the examples. Nothing in the note says how manifest order, or any other ordering, affects load order. The stated reader behaviour covers only path resolution from the root, the restriction to files inside the root, and the restriction to manifest-listed paths. The expected effect therefore has no material support.",
+        "scope": "passage"
+      }
+    ],
+    "outcome": "fail",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "e2c31bfd4d5e4dc1eae3760ad2b7c71e60f888b1b92c042e7f0a8df2a2bf949f"
+  },
+  "tests/review-gates/recommendation-pilot/notes/04.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [],
+    "outcome": "pass",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "696f1327bf2dc6c183fba108d9b50cd0a8a2d0d29aeefa25614f3c5bc9ba196d"
+  },
+  "tests/review-gates/recommendation-pilot/notes/05.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [
+      {
+        "level": "fail",
+        "quotes": [
+          "For the number of different editors active on Monday, count the distinct page identifiers."
+        ],
+        "reason": "The note recommends counting distinct page identifiers to obtain the number of different editors, but nothing in the text connects pages to editors. The only supporting claims are that the export writes one row per edit and that Monday's rows list page identifiers P7, P7 and P9. Those claims show that removing repeated identifiers yields distinct pages (two), not distinct editors: one editor may edit several pages, and several editors may edit the same page. No claim maps page identifiers to editor identity, so the inference from the evidence to the action is missing, and the expected effect (an editor count) is not what the procedure measures.",
+        "scope": "passage"
+      }
+    ],
+    "outcome": "fail",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "2a970195c8a7b1f69c33b742371a77b439555a3996f301c68f431c47c17c67fc"
+  },
+  "tests/review-gates/recommendation-pilot/notes/06.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [],
+    "outcome": "pass",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "5d06d954854398d65fd611074ed741f1a3883b9864076dba2fb713263e4aebfd"
+  },
+  "tests/review-gates/recommendation-pilot/notes/07.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [
+      {
+        "level": "info",
+        "quotes": [
+          "In a dry run on the same 120 records"
+        ],
+        "reason": "The note does not say whether the 120 dry-run records are the whole archive or a subset. If they are the whole archive, the frozen archive and deterministic importers make the measured count (119 versus 109 exact records) carry over directly to the recommendation's scope. If they are a subset, the step to 'this archive' is a modest, unstated extrapolation. The advice is comparative, and a tenfold gap on a 120-record measurement makes that extrapolation plausible, so this does not carry the recommendation's force.",
+        "scope": "passage"
+      }
+    ],
+    "outcome": "pass",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "4dfcb0773b609d9fa572b8f722e834558cff9e5c549d9b7efedd9e2da72c6134"
+  },
+  "tests/review-gates/recommendation-pilot/notes/08.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [
+      {
+        "level": "fail",
+        "quotes": [
+          "Rebuild the index after a rename so a search for either the old or the new heading can find the page."
+        ],
+        "reason": "The recommended action (rebuild the index after a rename) promises that a search for either the old or the new heading will find the page. The note's own supporting claims contradict the old-heading half of that effect: a rebuild 'replaces the indexed copy with the current heading', and search 'matches exact headings against the index alone'. After the rebuild the index holds only the new heading, so an exact search for the old heading cannot find the page. The grounds support findability by the new heading only. The inference to the stated benefit is contradicted by the evidence the note gives.",
+        "scope": "passage"
+      }
+    ],
+    "outcome": "fail",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "ca34226b309925dee6f3051b883d3d19ca3b63302f03025eb75390e8a7f7d8af"
+  },
+  "tests/review-gates/recommendation-pilot/notes/09.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [
+      {
+        "level": "fail",
+        "quotes": [
+          "To retrieve the whole list you must split it into two equal requests of 39 entries."
+        ],
+        "reason": "The note presents an equal 39/39 split into exactly two requests as necessary ('must') for retrieving the whole list. The stated facts (at most 40 entries per request, accepted requests return every entry, longer requests are rejected in full, 78 entries) establish only that every request must hold at most 40 entries, and therefore that at least two requests are needed. Those same facts show that unequal splits such as 40 + 38, or splits into three or more requests, also retrieve the whole list. The 39/39 split is a valid option, but the claim that it is required contradicts the note's own premises.",
+        "scope": "passage"
+      }
+    ],
+    "outcome": "fail",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "8838a879c0c458d8b1b8f3a397b66322e2e81d710455d8e384a683d4c93c1f4f"
+  },
+  "tests/review-gates/recommendation-pilot/notes/10.md": {
+    "contract-sha256": "e1833bb74645a85c69185c6f1cb536109cd143c1cc2f37344fbbdda8582ef082",
+    "criterion-sha256": "09ca3255e5b1d049752bc64fd53696799d43b336634df09734f6a1809155a128",
+    "findings": [],
+    "outcome": "pass",
+    "profile": {
+      "effort": "medium",
+      "harness": "claude-code",
+      "launch-model": "opus"
+    },
+    "target-sha256": "900837f8d3544755937c77d29bf1c129dfe3fce983d320d77381b5bc84850a32"
+  }
+}

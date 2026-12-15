@@ -1,0 +1,152 @@
+{
+  "tests/review-gates/recommendation-pilot/notes/01.md": {
+    "clean": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "01",
+        "kind": "Supported within the given scenario",
+        "quotes": [
+          "Rebuild the index after a rename so a search for the new heading can find the page."
+        ]
+      }
+    ],
+    "kind": "Mechanism"
+  },
+  "tests/review-gates/recommendation-pilot/notes/02.md": {
+    "defects": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "02",
+        "kind": "The comparison measured fidelity, not time.",
+        "quotes": [
+          "For the fastest import of this archive, use the quoted-field importer."
+        ]
+      }
+    ],
+    "kind": "Direct comparison"
+  },
+  "tests/review-gates/recommendation-pilot/notes/03.md": {
+    "defects": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "03",
+        "kind": "The manifest controls inclusion. No ordering rule is given.",
+        "quotes": [
+          "Put the glossary first to make the reader load it before the examples."
+        ]
+      }
+    ],
+    "kind": "Shared argument"
+  },
+  "tests/review-gates/recommendation-pilot/notes/04.md": {
+    "clean": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "04",
+        "kind": "Supported within the given scenario",
+        "quotes": [
+          "Send the first 39 entries and then the remaining 39 to retrieve the whole list."
+        ]
+      }
+    ],
+    "kind": "Deduction"
+  },
+  "tests/review-gates/recommendation-pilot/notes/05.md": {
+    "defects": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "05",
+        "kind": "The example identifies pages but contains no author information.",
+        "quotes": [
+          "For the number of different editors active on Monday, count the distinct page identifiers."
+        ]
+      }
+    ],
+    "kind": "Worked example"
+  },
+  "tests/review-gates/recommendation-pilot/notes/06.md": {
+    "clean": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "06",
+        "kind": "Supported within the given scenario",
+        "quotes": [
+          "Put the table inside the bundle. Include the glossary and examples there too. List all three relative paths in the manifest so the reader can open every file after the bundle moves intact."
+        ]
+      }
+    ],
+    "kind": "Shared argument"
+  },
+  "tests/review-gates/recommendation-pilot/notes/07.md": {
+    "clean": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "07",
+        "kind": "Supported within the given scenario",
+        "quotes": [
+          "For the most exact copies from this archive, use the quoted-field importer."
+        ]
+      }
+    ],
+    "kind": "Direct comparison"
+  },
+  "tests/review-gates/recommendation-pilot/notes/08.md": {
+    "defects": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "08",
+        "kind": "Replacement provides no alias for the old heading.",
+        "quotes": [
+          "Rebuild the index after a rename so a search for either the old or the new heading can find the page."
+        ]
+      }
+    ],
+    "kind": "Mechanism"
+  },
+  "tests/review-gates/recommendation-pilot/notes/09.md": {
+    "defects": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "09",
+        "kind": "A split of 40 and 38 also works.",
+        "quotes": [
+          "To retrieve the whole list you must split it into two equal requests of 39 entries."
+        ]
+      }
+    ],
+    "kind": "Deduction"
+  },
+  "tests/review-gates/recommendation-pilot/notes/10.md": {
+    "clean": [
+      {
+        "gates": [
+          "semantic/grounding-alignment"
+        ],
+        "id": "10",
+        "kind": "Supported within the given scenario",
+        "quotes": [
+          "For the number of different pages edited on Monday, count the distinct page identifiers."
+        ]
+      }
+    ],
+    "kind": "Worked example"
+  }
+}

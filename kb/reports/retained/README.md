@@ -7,6 +7,8 @@ a library claim or system definition.
 
 Current retained sets:
 
+- [Grounding recommendations in ten synthetic notes, 2026-12-15](./recommendation-grounding-20261215/README.md) — Opus flagged five planted gaps and passed five controls. One control drew an informational finding.
+
 - [Collection triage with open maintenance leads, 2026-12-07](./collection-triage-open-leads-20261207/README.md) — the revised procedure found and read both previously missed notes.
 
 - [Collection prototype catalogue replay](./collection-prototype-catalogue-replay.md) — all 24 Sol reviewers recommended the retired catalogue; six described how authors could use the templates without it and still recommended linking to it.
