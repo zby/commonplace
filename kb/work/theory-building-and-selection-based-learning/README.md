@@ -67,6 +67,7 @@ Two notes carry a banner saying they were written before selection-based learnin
 - [Fernando et al. 2012](../../sources/fernando-selectionist-evolutionary-approaches-brain-function.ingest.md) and [Darden and Cain 1989](../../sources/darden-cain-selection-type-theories.ingest.md) — the two sources behind that note.
 - [Reflection makes retained lessons second-order](../../theory/reflection-makes-retained-lessons-second-order.md) and [Theory building has distinct precedents](../../theory/theory-building-has-distinct-precedents.md) — read; see reading.md.
 - [reading.md](./reading.md) — what the library already says about the two definitions, reflection, the boundary and the article series, with a condition-by-condition mapping.
+- [substitution-test.md](./substitution-test.md) — a first fruitfulness test: each use of "theory builder" in the theory notes read with "selection-based learner" in its place.
 - [orientation.md](./orientation.md) — how "theory building" is used outside the KB in December 2026, with the verification status of each source.
 
 ## Background only — not actionable in this cleanup
