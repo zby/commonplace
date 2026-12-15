@@ -2,7 +2,7 @@
 description: "When to discount the lifetime of agent instructions that compensate for general model weaknesses, and an experiment to test which published failures persist across releases."
 type: types/note.md
 traits: [title-as-claim]
-tags: [kb-maintenance, curation]
+tags: [kb-maintenance, curation, learning-theory, llm-reliability]
 connected: "2026-11-11"
 ---
 

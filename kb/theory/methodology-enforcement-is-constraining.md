@@ -2,7 +2,7 @@
 description: "Compares enforcement along activation and response, and distinguishes more reliable compliance from a change in what the methodology permits."
 type: types/note.md
 traits: [has-comparison, title-as-claim]
-tags: [learning-theory, constraining, method-guided-action]
+tags: [learning-theory, constraining, method-guided-action, llm-reliability]
 ---
 
 # Methodology enforcement can constrain activation or response

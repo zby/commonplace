@@ -2,7 +2,7 @@
 description: "Model-authored REPL orchestrators move inner sub-agent bookkeeping out of context without custom per-task orchestration code, but forfeit direct reuse across queries when the REPL discards state after each run"
 type: types/note.md
 traits: [has-external-sources, title-as-claim]
-tags: [computational-model]
+tags: [computational-model, learning-theory, context-engineering, agent-memory]
 ---
 
 # RLM can run model-written orchestrators without keeping them for reuse

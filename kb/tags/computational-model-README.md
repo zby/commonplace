@@ -34,7 +34,7 @@ Start small with [the agent as a tool loop](../theory/agent-is-a-tool-loop.md): 
 ## Who decides what runs next?
 
 - [Trace a bad step](../theory/agent-runtime-analysis-should-separate-scheduling-context-state.md) — did the system choose the wrong action, assemble the wrong inputs or rely on incorrect external state?
-- [Compare runtimes](../theory/a-comparison-map-for-agent-orchestration.md) — scheduler location, coordination, guarantees and returned artifacts vary independently. Reusing a strategy differs from resuming a run.
+- [What does a completed step guarantee?](../theory/a-comparison-map-for-agent-orchestration.md) — when composing skills or comparing runtimes, distinguish who schedules each call, what the next step receives and what the caller can infer from completion. Reusing a strategy differs from resuming a run.
 - [Statechart or program?](../theory/statecharts-and-programs-differ-in-what-they-show-not-compute.md) — which makes fixed reactions, recursion or data-dependent branching easier to see?
 - [Scheduling in conversation](../theory/llm-mediated-schedulers-are-a-degraded-variant-of-the-clean-model.md) — what summarizing, saving state externally and moving control into code each recover.
 - [Host language as scheduler](../theory/the-practical-scheduler-is-the-host-language.md) — compose loops that return to the caller and take different tools and stop conditions per call.

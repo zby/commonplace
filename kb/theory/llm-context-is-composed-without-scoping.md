@@ -2,7 +2,7 @@
 description: "Flat context concatenation lacks local scope and permits name collision, contamination, and spooky action at a distance; selected invocation inputs limit direct access without establishing scope within the supplied context"
 type: types/note.md
 traits: [has-external-sources, title-as-claim]
-tags: [computational-model, context-engineering]
+tags: [computational-model, context-engineering, learning-theory, llm-reliability]
 ---
 
 # LLM context is composed without scoping

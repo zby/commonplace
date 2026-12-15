@@ -2,7 +2,7 @@
 description: "A specific agent miss caught by a human supplies a local scoring target for comparing prompt framings under fixed inputs and tools; narrower heuristic framings are conjectured to beat direct higher-order prompts on hit rate."
 type: types/note.md
 traits: [title-as-claim]
-tags: [evaluation]
+tags: [evaluation, learning-theory, llm-reliability]
 ---
 
 # A known review miss makes prompt framings comparable on that case
