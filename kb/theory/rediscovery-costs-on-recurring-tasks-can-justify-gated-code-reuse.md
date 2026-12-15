@@ -2,7 +2,7 @@
 description: "Conjecture: on streams of recurring tasks, search, debugging, re-verification and trace-excavation costs can repay gating, indexing and maintaining generated code instead of regenerating it from scratch."
 type: types/note.md
 traits: [title-as-claim, has-comparison, has-external-sources]
-tags: [learning-theory, continual-learning, self-improving-systems]
+tags: [learning-theory, continual-learning, self-improving-systems, agent-memory]
 ---
 
 # Rediscovery costs on recurring tasks can justify gated code reuse

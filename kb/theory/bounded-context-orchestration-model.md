@@ -2,7 +2,7 @@
 description: Defines the formal computational model with the LLM inside — a conditional batched select/call form for closed-world LLM orchestration, including its state, barrier, feasibility, and comparison boundaries
 type: types/note.md
 traits: [has-external-sources]
-tags: [computational-model]
+tags: [computational-model, context-engineering]
 ---
 
 # Bounded-context orchestration model

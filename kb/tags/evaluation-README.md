@@ -5,7 +5,9 @@ type: types/tag-readme.md
 
 # Evaluation
 
-Tag work that examines how to judge claims, changes or outputs, what a test establishes or what worked under stated conditions. Running a check alone is not enough. LLM reliability asks why outputs depart from requirements and how to correct them. Both tags can apply.
+Tag work that examines how to judge claims, changes or outputs, what a test establishes or what worked under stated conditions. Running a check, reporting a score or listing a limitation is not enough on its own. For example, noting that an experiment lacks a control is different from explaining which competing explanations the missing control would distinguish.
+
+LLM reliability asks why outputs depart from requirements and how to correct them. Both tags can apply.
 
 ## Did it pass, score well or improve?
 

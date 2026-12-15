@@ -5,7 +5,13 @@ type: types/tag-readme.md
 
 # Agent memory
 
-This tag gathers what agents retain across sessions and how that retention becomes useful: persistence and storage, recall and activation, extracting memory from traces, authority over what is kept, lifecycle operations such as retiring and superseding, and comparisons of external agent memory systems. The anchor is [Designing a Memory System for LLM-Based Agents](../theory/designing-agent-memory-systems.md), the synthesis from which the memory-system requirements are derived. Members span `kb/theory/`, the external memory-system comparisons in `kb/agent-memory-systems/`, and system analyses in `kb/agentic-systems/`. Nearby but different: [context-engineering](./context-engineering-README.md) covers getting knowledge into any bounded call; a note belongs here when its question is what is retained between sessions and under what authority, not only how a call is assembled. This head is selective; use a scoped tag search for full membership.
+What can an agent carry from one session into another? Use this tag for work on what persists, who can change it, how agents extract memory from traces, when they recall and use it, and how they retire or supersede it. Comparisons of external agent memory systems belong here too.
+
+Ask what information or procedure a fresh agent session can inherit and how the artifact addresses its retention, loss or use. The mechanism can establish the session boundary without naming it. A saved procedure that a new agent can retrieve qualifies even if retrieval sometimes fails. A later decision, a retry within one run or a record kept for human audit does not by itself establish cross-session agent memory.
+
+[Context engineering](./context-engineering-README.md) asks what a bounded call needs to load. Both tags fit when a note also examines what should survive between sessions and why.
+
+Start with [Designing a Memory System for LLM-Based Agents](../theory/designing-agent-memory-systems.md), the synthesis behind the requirements. This guide is selective. For full membership, check the tag’s member list by collection. It includes theory notes, source ingests, historical comparisons in `kb/agent-memory-systems/` and analyses in `kb/agentic-systems/`.
 
 ## Core Frame
 

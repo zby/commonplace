@@ -1,7 +1,7 @@
 ---
 description: Links are decision points; link quality is the reduction of navigation uncertainty per token of context consumed. Grounds our relationship vocabulary, title-as-claim, and position-encodes-strength practices under one model.
 type: types/note.md
-tags: [links]
+tags: [links, context-engineering]
 ---
 
 # Linking theory

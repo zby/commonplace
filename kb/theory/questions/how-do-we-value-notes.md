@@ -2,7 +2,7 @@
 type: types/note.md
 description: "Standing query on judging which KB notes earn retention as autonomous production grows and models upgrade, beyond repo and collection goals."
 traits: [has-external-sources]
-tags: [kb-maintenance, curation, evaluation]
+tags: [kb-maintenance, curation, evaluation, learning-theory, agent-memory]
 ---
 
 # How do we value notes?

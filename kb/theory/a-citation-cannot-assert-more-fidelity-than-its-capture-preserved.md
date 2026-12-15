@@ -1,7 +1,7 @@
 ---
 description: "Deciding whether retained material supports a citation: a paraphrase keeps the idea but not the words, quotation marks cannot restore them, and a passing wording check certifies only a match against the text it compared"
 type: types/note.md
-tags: [document-system, claims-and-grounding, kb-maintenance]
+tags: [document-system, claims-and-grounding, kb-maintenance, evaluation]
 ---
 
 # A citation cannot assert more fidelity than its capture preserved
