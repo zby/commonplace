@@ -22,11 +22,13 @@ adds. That rewrite flipped case 14 and settled cases 21 and 23. Later the
 same day the definition adopted the loop note's causal wording for
 evaluation, which settled case 22.
 
-On 2026-12-15 the operator added the horizon as a third thing every claim
-names, and placed a product inside the system when the system stores it and
+On 2026-12-15 the operator added the horizon over which a claim is read. It
+defaults to the system's whole future, or until the system removes the
+change on purpose, and is stated only when readings conflict. The operator
+also placed a product inside the system when the system stores it and
 its later work consumes it. Permanence is no longer a membership condition.
 That change flipped case 12 at the level of the current schedule. Cases that
-state no horizon are read across occasions, as they were written, and none of
+state no horizon are read at the default, as they were written, and none of
 them flips.
 
 ## Tests for any change to the definition
@@ -39,8 +41,9 @@ them flips.
    evaluation across several measures both count. A proposed condition that
    puts a system outside because it evaluates by one simple measure, or
    because it never revisits a kept change, is a scope decision.
-3. **Name the system, the level and the horizon.** Run the checks on the named
-   system, the named class of changes and the declared horizon. A placement
+3. **Name the system and the level; state the horizon when it is not the
+   default.** Run the checks on the named system and the named class of
+   changes, at the default horizon unless the case states a shorter one. A placement
    at a short horizon is not a placement across tasks. Selection done outside the named system still
    makes its learning selection-based. It does not make the system
    self-improving or double-loop. Do not credit an automated loop with

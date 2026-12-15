@@ -34,9 +34,9 @@ Like reinforcement learning, the term names a process rather than a successful o
 
 ## System boundary, class of changes and horizon
 
-Every claim of selection-based learning names the **system** that changes, the **class of changes** it covers and the **horizon** over which the change is retained. A wiki that imports pages automatically and lets editors delete wrong ones is outside for imports and inside for deletions.
+Every claim of selection-based learning names the **system** that changes and the **class of changes** it covers. It is read over a **horizon**, which is stated only when the default does not fit. A wiki that imports pages automatically and lets editors delete wrong ones is outside for imports and inside for deletions.
 
-The horizon is declared, as it is for an [operative change](./operative-change.md), because "later" has no fixed length. Someone who learned a procedure last year and has since forgotten it learned it over a month and did not over a year. The question whether they learned it has an answer only once the horizon is named. Learning across tasks is the usual reading. A shorter horizon, such as the rest of one run, can be the relevant one and must be stated.
+The default horizon is the system's whole future, or the time until the system removes the change on purpose, for example to save cost. Most claims need no more. State the horizon, as for an [operative change](./operative-change.md), when readings conflict: the change was lost without being rejected, or it is kept only for part of the system's work, such as the rest of one run. Someone who learned a procedure last year and has since forgotten it learned it over a month and did not over a year. The question whether they learned it has an answer only once the horizon is named.
 
 The boundary decides whether a product of the system's work can be a retained change. A product that is only delivered to a user is outside the system, and producing it changes nothing the system retains. A product that the system stores and its later work consumes is part of its [behavior-determining organization](./behavior-determining-organization.md) for the horizon over which it is consumed. A schedule handed to a customer is not learned. A schedule the scheduler keeps and builds on can be.
 
@@ -55,7 +55,7 @@ Proposals may come from outside the boundary; selection is the step that must si
 - Applying the term to action selection or replanning whose result is only delivered, so that nothing the system retains changes.
 - Citing learning over a short horizon, such as within one task, as evidence of learning across tasks.
 - Assuming the learner must perform the selection itself; external selection still makes the learning selection-based, though not self-improvement.
-- Omitting the system, the class of changes or the horizon.
+- Omitting the system or the class of changes, or leaving the horizon unstated when it is shorter than the default.
 
 ---
 
