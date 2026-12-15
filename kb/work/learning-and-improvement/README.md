@@ -6,20 +6,20 @@ Baseline: `f2155d84d`. Check the [theory-builder exclusion list](./exclusions.md
 
 ## Results
 
-[Candidate decisions](./decisions.tsv) use one row per flagged passage or separately decided occurrence, not per token. [Ingest coverage](./ingests.tsv) lists all 180 tracked reports with the assessment section. Seven untracked additions explain the original count of 187. They were not edited. A concurrent quote addition in the Dessalles report did not change its assessment.
+[Candidate decisions](./decisions.tsv) use one row per flagged passage or separately decided occurrence, not per token. [Ingest coverage](./ingests.tsv) lists all 180 tracked reports with the assessment section and one additional report edited in Limitations. Seven untracked additions explain the original count of 187. They were not edited. A concurrent quote addition in the Dessalles report did not change its assessment.
 
 | Collection | Rewritten | Kept | Deferred |
 |---|---:|---:|---:|
 | Theory | 1 | 28 | 0 |
 | Articles | 0 | 2 | 0 |
 | Instructions | 1 | 0 | 0 |
-| Sources | 91 | 74 | 0 |
+| Sources | 94 | 72 | 0 |
 | Tags | 0 | 2 | 1 |
 | Reference | 0 | 2 | 0 |
 | Analysis instructions | 0 | 1 | 1 |
-| **Total** | **93** | **109** | **2** |
+| **Total** | **96** | **107** | **2** |
 
-The instruction row covers the judgment and its two dependent explanations. Reference counts exclude the maintenance update to the vocabulary record. In 86 ingests, 87 changes were in the assessment, one in Connections Found and three in descriptions. No source was re-ingested. No change to a heading, field, tag or filename was authorized.
+The instruction row covers the judgment and its two dependent explanations. Reference counts exclude the maintenance update to the vocabulary record. In 89 ingests, 89 changes were in the assessment, one in Connections Found, one in Limitations and three in descriptions. No source was re-ingested. No change to a heading, field, tag or filename was authorized.
 
 ## Reassessment of the three deferred ingests
 
@@ -39,7 +39,7 @@ Start with the handoff search. For the broader screen, prefilter tracked Markdow
 whether (?:\w+ ){0,5}learns\b|(?:establish\w*|guarantee\w*|evidence of|proof of|demonstrate\w*|settle\w*|prove\w*|shows?) (?:\w+ ){0,3}learning\b|\blearning (?:is |was |remains |has |as |means? |requires? |here |in )?(?:not |un)?(?:establish|demonstrat|shown|prov|improv|better|unsupported)|\blearning[, :*(—-]+(?:in the sense of |meaning |as |an? |the )*(?:improv|better|increase|gain)|\blearns?, in the sense|learning claim\b|\blearn(?:s|ing)?\b.{0,45}\bcapacity for future action
 ```
 
-Of 384 initial hits, 36 belonged to excluded notes and 180 to historical or generated agentic-systems material (58 table, 108 archived reports and 14 archived reviews). No live agentic-systems prose surfaced in that pass. The separate retained analysis collection is out of scope. The remaining 168 candidates plus 36 additional ingest decisions make up the table. The broader search is a screen, not proof that every paraphrase was found.
+Of 384 initial hits, 36 belonged to excluded notes and 180 to historical or generated agentic-systems material (58 table, 108 archived reports and 14 archived reviews). No live agentic-systems prose surfaced in that pass. The separate retained analysis collection is out of scope. The remaining 168 candidates plus 36 additional ingest decisions and one independent review finding make up the table. The broader search is a screen, not proof that every paraphrase was found.
 
 Check `learns` in theory and screen each Learning Claims section for uses of the bare word, especially sentence openings, labels and judgments of a “separate claim”. Search beyond the section for assessments near improvement, capacity and evidence. The baseline has 574 ingest reports containing a search word, not 574 reports read end to end. Compound terms, routine source language, titles and navigation need no individual record unless flagged. The factory notes use “learning” as shorthand for the locally defined factory-level learning, which requires improvement. Keep that local definition; reconsider its shorthand separately if readers confuse it with the general process.
 
@@ -52,7 +52,12 @@ Check `learns` in theory and screen each Learning Claims section for uses of the
 
 Pinning the baseline separated seven new reports from the commissioned inventory. Classification protected source wording and the narrower factory term. Updating the instruction first prevents new reports from following its old direction; this run did not test whether order affected the edits. The residual pass caught cases on lines already matched for another reason and the MerchantBench description. A section-only pass missed the Popper Connections Found judgment. An occurrence ledger for every compound would have added cost; a section checklist plus locators for decisions was enough to reconcile the edited passages.
 
-Replaying the 88 selected replacements against baseline bytes reproduced all 85 edited reports. Structural validation alone would not have detected a changed quote or an omitted judgment. Validation reported a pre-existing genre warning in `recursive-self-improvement.ingest.md`. This was a same-session check, not independent verification. An independent semantic check and the effect of any future contract change remain untested. Do not promote the method to an instruction on this evidence alone.
+Replaying the 88 selected replacements against baseline bytes reproduced all 85 edited reports. Structural validation alone would not have detected a changed quote or an omitted judgment. Validation reported a pre-existing genre warning in `recursive-self-improvement.ingest.md`. The operator requested a fresh read-only check after the first pass. A separate reviewer (session `01a27bab-8cf7-7064-a672-ea0dd6639fe9`) compared 86 changed passages in 83 ingests through `eab786588`, excluding the three reassessments and concurrent work. The reviewer found no clear shift in evidential strength or attribution, but a targeted search caught two overly broad negatives and one missed contrast:
+
+- MemoryLACE and RuleMem: distinguish use of retained material from revising the policy or rules in response to errors. Both were initially marked keep.
+- Fences Not Sandboxes: a retained mistake can change behavior too. Contrast mistakes with useful corrections. This report has no Learning Claims section.
+
+The reviewer also suggested clarifying the memory checklist. Its questions already separate behavioral uptake from final outcomes, so it was left unchanged. This check did not cover the later edits or test any contract change. Do not promote the method to an instruction on this evidence alone.
 
 ## Closure
 

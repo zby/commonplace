@@ -93,7 +93,7 @@ kb/sources/llms-scientific-method-hypothesis-to-discovery.ingest.md	42	rewrite	a
 kb/sources/long-horizon-agents-levels-ticks-cascaded-intelligence.ingest.md	40	rewrite	Learning	Improvement
 kb/sources/long-horizon-terminal-bench.ingest.md	31	keep	to a later proposer improves learning. Alongside [oracle	Process, mechanism or capacity to change; not an assertion that change helped
 kb/sources/longmemeval-benchmarking-chat-assistants-long-term-memory.ingest.md	37	keep	they are not a learning claim about the system. The effective	Process, mechanism or capacity to change; not an assertion that change helped
-kb/sources/memorylace-lifecycle-aware-consolidation-evidence-retrieval.ingest.md	40	keep	errors, so there is no learning claim. The boundary described in [Learning	Process, mechanism or capacity to change; not an assertion that change helped
+kb/sources/memorylace-lifecycle-aware-consolidation-evidence-retrieval.ingest.md	40	rewrite	The benchmark gains compare fixed configurations with a fixed backbone; no feedback loop revises the consolidation policy from answer errors, so there is no learning claim.	The benchmark compares fixed configurations with a fixed backbone. Stored memories change later answers, but no feedback loop uses answer errors to revise the consolidation policy.
 kb/sources/merchantbench-long-term-coherence.ingest.md	2	rewrite	from demonstrated learning	from demonstrated improvement
 kb/sources/merchantbench-long-term-coherence.ingest.md	38	rewrite	Learning	Improvement
 kb/sources/meta-agent-challenge-autonomous-agent-development.ingest.md	2	keep	establish recursive improvement or a Popperian learning commitment." type:	Source usage or specialized compound
@@ -125,7 +125,7 @@ kb/sources/repo-to-skill-disco-ai4ai-skills.ingest.md	42	rewrite	As a separate l
 kb/sources/requirements-reflection-runtime-entities.ingest.md	2	keep	without evidence of conjectural learning." source:	Source usage or specialized compound
 kb/sources/rsiagent-autonomous-exploration.ingest.md	42	rewrite	Learning	Improvement
 kb/sources/rsiagent-autonomous-exploration.ingest.md	44	keep	it does not itself demonstrate continued criticism or learning. The [effective update-space	Process, mechanism or capacity to change; not an assertion that change helped
-kb/sources/rulemem-active-rule-memory.ingest.md	40	keep	they are not a learning claim. Its effective update space is	Process, mechanism or capacity to change; not an assertion that change helped
+kb/sources/rulemem-active-rule-memory.ingest.md	40	rewrite	The reported gains support the admission filter within this pipeline; they are not a learning claim.	The reported gains support the admission filter within this pipeline, not the repair of admitted rules in response to errors.
 kb/sources/s3gym-self-testing-self-judging-self-improvement.ingest.md	40	rewrite	Learning is uneven	Improvement is uneven
 kb/sources/sakana-mass-multi-agent-self-supervision.ingest.md	59	rewrite	Learning judgment	Evidence of improvement
 kb/sources/schmidhuber-formal-theory-creativity.ingest.md	78	rewrite	Learning as improved capacity	Improved capacity
@@ -146,6 +146,7 @@ kb/sources/sound-agentic-science-requires-adversarial-experiments.ingest.md	39	k
 kb/sources/sound-agentic-science-requires-adversarial-experiments.ingest.md	45	keep	an illustration, not as demonstrated Popperian learning. [quick-win] 2. **Match the criticism	Source usage or specialized compound
 kb/sources/space-skill-guided-adaptive-action-chunking.ingest.md	40	rewrite	a separate learning claim	a separate claim
 kb/sources/stellar-colosseum-many-agent-research-harness.ingest.md	40	rewrite	Learning	Improvement
+kb/sources/steve-yegge-fences-not-sandboxes.ingest.md	66	rewrite	retained rules can preserve mistakes as well as learning	retained rules can preserve mistakes as well as useful corrections
 kb/sources/swarmworld-stigmergic-technological-evolution.ingest.md	2	rewrite	provenance that does not establish learning through criticism	records of artifact reuse that do not isolate gains caused by criticism
 kb/sources/swarmworld-stigmergic-technological-evolution.ingest.md	40	rewrite	Learning	Improvement
 kb/sources/swarmworld-stigmergic-technological-evolution.ingest.md	46	keep	Value 1. **Separate provenance from learning attribution.** The observation,	Process, mechanism or capacity to change; not an assertion that change helped
