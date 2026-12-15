@@ -91,6 +91,23 @@ There are now two testing articles, [Testing whether a theory builder learns](..
 
 The survey article restates the four conditions and adds a distinction the hypotheses lack: "We distinguish how a revision is produced from how it is accepted." A system may diagnose and revise by criticism and then accept on an outcome gate, so "a gate does not settle condition 3". *Reading:* criticism can sit in the proposing step as well as in the evaluating step. The note on rejection places examination of content only in the evaluation. That is a gap in the note's level two, not an error, since the note is about what the evaluation uses.
 
+## "Learns" has two senses in the library
+
+Found 2026-12-15 when the operator asked why a theory builder is said not to be a learner.
+
+- **Strong sense, in the theory-builder notes.** The definition leaves open "whether a theory builder learns, in the sense of improving its capacity for future action". The checks say "Improvement is never a condition: a definition that required it would settle the program's main question by stipulation", and case 17 keeps a builder whose revisions "never improve later work".
+- **Weak sense, in the definition of selection-based learning.** Learning is "changes that alter what a system can do on later occasions", and the term "names a process rather than a successful outcome".
+- **Simon, as the library quotes him.** "Learning is any change in a system that produces a more or less permanent change in its capacity for adapting to its environment." That names a change in capacity, not an improvement. Both families cite him; the wording supports the weak sense.
+
+Consequences:
+
+- Under the weak sense, a theory builder that persists across occasions learns by definition, since its conditions require that theories guide later action and that the result of criticism shapes the next round. What stays open is whether the change is an improvement.
+- "A theory builder need not learn" is therefore true in the older notes' vocabulary and false in the vocabulary of the definition the program is now stated in. The six surviving sentences in [substitution-test.md](./substitution-test.md) are all of this form.
+- The deliberate design choice is sound and should be kept: no success condition in either definition. Only the word for the open question differs.
+- *Proposed wording decision, not adopted:* "learning" for the process, a retained change that alters later behaviour; "improvement" for the outcome, tested by comparing the system with and without the change. The older sentences would then say that being a theory builder does not establish improvement.
+- A search for the strong-sense phrasing found 20 hits in 15 files across `kb/theory/`, `kb/articles/`, `kb/tags/` and the analysis instructions. The pattern was narrow, so this is a lower bound.
+- "Learning" has no entry in the vocabulary collision ledger. The `AGENTS.md` vocabulary table says only that "Learned" is ordinary English.
+
 ## What this changes in the workshop's hypotheses
 
 - **H1** should say that Commonplace sits in the overlap of the two definitions and name the graded commitments the library already names: high addressability, high persistence, reflective, fixed weights as a study condition, and autonomy as the target. "Addressable theories" in H1 stood in for condition 3, which it does not cover.
