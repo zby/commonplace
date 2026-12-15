@@ -22,6 +22,13 @@ adds. That rewrite flipped case 14 and settled cases 21 and 23. Later the
 same day the definition adopted the loop note's causal wording for
 evaluation, which settled case 22.
 
+On 2026-12-15 the operator added the horizon as a third thing every claim
+names, and placed a product inside the system when the system stores it and
+its later work consumes it. Permanence is no longer a membership condition.
+That change flipped case 12 at the level of the current schedule. Cases that
+state no horizon are read across occasions, as they were written, and none of
+them flips.
+
 ## Tests for any change to the definition
 
 1. **Process, not outcome.** No condition may require that a change improved
@@ -32,8 +39,9 @@ evaluation, which settled case 22.
    evaluation across several measures both count. A proposed condition that
    puts a system outside because it evaluates by one simple measure, or
    because it never revisits a kept change, is a scope decision.
-3. **Name the system and the level.** Run the checks on the named system and
-   the named class of changes. Selection done outside the named system still
+3. **Name the system, the level and the horizon.** Run the checks on the named
+   system, the named class of changes and the declared horizon. A placement
+   at a short horizon is not a placement across tasks. Selection done outside the named system still
    makes its learning selection-based. It does not make the system
    self-improving or double-loop. Do not credit an automated loop with
    selections or criterion revisions its designers make elsewhere.
@@ -63,6 +71,10 @@ place the case on the ladder.
   next candidate.
 - **Level.** The class of changes. One system can be outside for one class
   and inside for another.
+- **Horizon.** The period over which the change is retained and consumed.
+  One system can be inside at one horizon and outside at a longer one. A
+  product that is only delivered is outside the system at every horizon;
+  case 4 already applies this test to the repaired documents.
 - **Ladder.** *Self-improving* when the named system also does the
   selecting. *Double-loop* when the named system can revise what it selects
   by, so that a different criterion governs later decisions of the class
@@ -118,17 +130,20 @@ time. The feasibility check can overturn a particular commitment. The
 question for the definition is what changes as a result.
 
 - **Level: the current schedule.** The schedule is kept for later work, a
-  feasibility check evaluates it, and the check can reject it. The quoted
-  condition alone would admit ordinary replanning. It is excluded because the
-  definition calls both selection and direct update learning in
-  [Simon's sense](../learning-is-not-only-about-generality.md): a more or
-  less permanent change in capacity. Keeping one schedule is not such a
-  change.
+  feasibility check evaluates it, and the check can reject it. The sequencer
+  stores the schedule and its later sequencing consumes it, so the schedule
+  is inside the system for the horizon of the sequencing session. R and S
+  hold at that horizon. Across sessions nothing is retained. **Flipped
+  2026-12-15:** the case was outside at this level, on the reading that
+  learning is "a more or less permanent change in capacity"; the horizon is
+  now declared.
 - **Level: the scheduling procedures.** The reported feasibility check
   decides whether to keep this schedule, not whether to retain or reject a
   procedure for later scheduling. The paper does not show S at this level.
 
-**Expected placement:** outside at both levels. The described episode shows
+**Expected placement:** inside for the current schedule at the horizon of
+the sequencing session; outside at that level across sessions; outside for
+the scheduling procedures at either horizon. The described episode shows
 commitment management, not learning a scheduling procedure. This is not a
 claim that no BDI architecture learns. The placement would change if the
 sequencer retained a revised feasibility rule because of what happened, and

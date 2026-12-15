@@ -5,7 +5,7 @@ type: types/note.md
 
 # Learning
 
-Write "learning" and "learns" for the process: a retained change that alters what a system does on later occasions. Write "improvement" or "improved capacity" for the outcome, and never "learns" to mean "improves". "Learned" and "we learned that" stay ordinary English.
+Write "learning" and "learns" for the process: a retained change that alters what a system does on later occasions, over a horizon the claim declares. Write "improvement" or "improved capacity" for the outcome, and never "learns" to mean "improves". "Learned" and "we learned that" stay ordinary English.
 
 ## Senses
 

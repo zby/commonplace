@@ -18,7 +18,7 @@ This term was named "deliberative learning" until 2026-11-22 and
 
 [AlphaGo Zero](https://www.nature.com/articles/nature24270) illustrates the boundary. Each newly trained network played the current best one and replaced it only if it won by a margin of 55%. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent—moving from network-level selection to direct updates alone.
 
-That contrast divides learning in [Simon's sense](../learning-is-not-only-about-generality.md)—changes that alter what a system can do on later occasions, rather than one-off plans for the current task—into two modes. In a **direct update**, evidence determines the change directly and nothing is proposed or rejected. In **selection-based learning**, a **selection-based learner** changes through a [proposal-selection improvement loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) with two requirements:
+That contrast divides learning in [Simon's sense](../learning-is-not-only-about-generality.md)—changes that alter what a system can do on later occasions, rather than output that is only delivered—into two modes. In a **direct update**, evidence determines the change directly and nothing is proposed or rejected. In **selection-based learning**, a **selection-based learner** changes through a [proposal-selection improvement loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) with two requirements:
 
 - **Retained change.** The change alters something the learner keeps and draws on in later work. Where that retained content lives does not matter: a handbook, code, a team's working habits, and a model checkpoint all qualify, so a readable store is not required.
 - **Reject-capable evaluation.** Evaluation is causally distinct from proposing, though it need not be a separate stage or actor and may be automatic. Its verdict decides whether the change is made—or undone if already made—and rejection is its own event rather than the arrival of the next candidate.
@@ -32,9 +32,13 @@ Like reinforcement learning, the term names a process rather than a successful o
 - **One fixed measure (inside).** Keeping a patch that passes a validator, deploying the checkpoint with the best validation score, or keeping a mutation in evolutionary search all evaluate a candidate and can reject it. The gradient steps that produced each checkpoint stay outside.
 - **Several measures (inside).** A team or judge that weighs a score alongside other considerations and can reject a change even when the score rises.
 
-## System boundary and class of changes
+## System boundary, class of changes and horizon
 
-Every claim of selection-based learning names the **system** that changes and the **class of changes** it covers. A wiki that imports pages automatically and lets editors delete wrong ones is outside for imports and inside for deletions.
+Every claim of selection-based learning names the **system** that changes, the **class of changes** it covers and the **horizon** over which the change is retained. A wiki that imports pages automatically and lets editors delete wrong ones is outside for imports and inside for deletions.
+
+The horizon is declared, as it is for an [operative change](./operative-change.md), because "later" has no fixed length. Someone who learned a procedure last year and has since forgotten it learned it over a month and did not over a year. The question whether they learned it has an answer only once the horizon is named. Learning across tasks is the usual reading. A shorter horizon, such as the rest of one run, can be the relevant one and must be stated.
+
+The boundary decides whether a product of the system's work can be a retained change. A product that is only delivered to a user is outside the system, and producing it changes nothing the system retains. A product that the system stores and its later work consumes is part of its [behavior-determining organization](./behavior-determining-organization.md) for the horizon over which it is consumed. A schedule handed to a customer is not learned. A schedule the scheduler keeps and builds on can be.
 
 Who performs the selection does not affect membership, but it separates three levels. Take a deployed model whose checkpoint is picked by a validation score:
 
@@ -48,9 +52,10 @@ Proposals may come from outside the boundary; selection is the step that must si
 
 - Citing the term as evidence that the system improved or corrects itself.
 - Restricting the term to readable stores or to prose.
-- Applying the term to ordinary in-task action selection or replanning that does not alter what the system retains for later occasions.
+- Applying the term to action selection or replanning whose result is only delivered, so that nothing the system retains changes.
+- Citing learning over a short horizon, such as within one task, as evidence of learning across tasks.
 - Assuming the learner must perform the selection itself; external selection still makes the learning selection-based, though not self-improvement.
-- Omitting the system or the class of changes.
+- Omitting the system, the class of changes or the horizon.
 
 ---
 
