@@ -44,6 +44,17 @@ or an acknowledged gap in tentative advice. Marking a suggestion untested
 alone cannot close a gap. PASS this part when the grounds justify the advice
 at the strength offered or the author gives no advice.
 
+When a recommendation depends on an unresolved factual claim, end the
+finding’s `reason` with one research question whose answer could change
+the advice. Name the action, the relevant conditions and an observable
+outcome. Include the alternative when the claim depends on a comparison.
+Use the author’s scope and leave the direction of the result open.
+
+If the given facts already refute the claim, show the contradiction or
+counterexample. If the note merely omits a step in a derivation or a source
+passage, identify what is missing. In these cases skip the research question.
+Keep the verdict based on the support available now.
+
 **Citations.** Apply the following checks independently, including to links
 used to support advice. Return the more severe verdict across both checks.
 
@@ -118,7 +129,9 @@ that are not airtight.
 
 “Use paired cases because they catch more errors than ordinary inspection.”
 The study used paired cases to score every answer. It measured no comparison
-with inspection.
+with inspection. A finding could end with “On the same set of rules, how
+many known errors do reviewers catch with paired cases versus ordinary
+inspection?”
 
 ## Example (pass)
 
