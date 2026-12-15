@@ -178,7 +178,7 @@ criticism. Low-scoring branches are pruned, and the retained frontier shapes
 the next expansion. That meets the content-directed criticism and iteration
 conditions only within an episode, and the results do not persist across
 problems. Whether the PRM scores discriminate distractor use specifically,
-rather than general step quality, is not reported. The learning claim that
+rather than general step quality, is not reported. The claim that
 is actually supported is improved future capacity of the fine-tuned 1B model
 on GSM-DC-like distributions, including deeper out-of-distribution problems.
 That is an observed improvement, not a demonstrated mechanism.

@@ -151,7 +151,7 @@ iteration on the override policy across episodes but gives no mechanism.
 Persistence is therefore within a run for plans, and only proposed beyond it
 for thresholds.
 
-**Learning.** The paper makes no claim that the agent improves its capacity
+**Improvement.** The paper makes no claim that the agent improves its capacity
 for future action, and provides no evidence. Footnote 10 is the one learning
 proposal: a scalar threshold adjusted from two outcome signals (fruitless
 deliberation, missed opportunities). That adjustment happens inside a fixed

@@ -107,7 +107,7 @@ learns compounds", with no evidence that criticism results shape the next
 round. Persistence is claimed across runs and across days; persistence across
 problems or teams is not stated.
 
-**Learning as a separate claim.** The page asserts improved future capacity
+**Improvement as a separate claim.** The page asserts improved future capacity
 ("smarter", "sharper", "compounds into your edge") without any measurement.
 There is no observed improvement, let alone evidence that the nightly
 mechanism caused one. The effective update space appears to be memories and

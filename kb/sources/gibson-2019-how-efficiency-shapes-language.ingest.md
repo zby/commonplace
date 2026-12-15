@@ -179,8 +179,8 @@ The research program that the review describes, on the other hand, fits the
 community case of a theory builder. It states conjectures, tests them against
 counterfactual baselines and records open problems.
 
-Whether languages learn, in the sense of improving capacity for future
-communication, is not established by this source. The corpus results show that
+Whether languages improve their capacity for future
+communication is not established by this source. The corpus results show that
 present languages are more efficient than chosen baselines. They do not trace
 an improvement history or isolate the transmission bottleneck as its cause.
 In the terms of

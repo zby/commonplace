@@ -94,7 +94,7 @@ The paper supports the first only through critic explained variance, which stays
 
 The closest content-directed criticism in the whole system is human. The authors read the offline rescoring, diagnosed that partial credit was misallocated, stated why, and revised the reward. They also chose stage-specific learning rates and selected checkpoints. That human loop states its reasons in the paper, so the researchers plus the training pipeline could be read as a human-staffed builder over the training recipe. The paper does not present it that way, and its reward revision was fitted with the later steps already visible.
 
-**Learning as a separate claim.** Benchmark scores, LHTB strict completion, and training-disjoint SWR100 all improve, so improved capacity for future action is supported for this backbone and these task distributions. The caveats are that checkpoint selection used benchmark feedback and that there is only one training run. Attribution to individual components is not supported.
+**Improvement as a separate claim.** Benchmark scores, LHTB strict completion, and training-disjoint SWR100 all improve, so improved capacity for future action is supported for this backbone and these task distributions. The caveats are that checkpoint selection used benchmark feedback and that there is only one training run. Attribution to individual components is not supported.
 
 **Fixed decomposition.** The effective update space is the policy and critic weights, under these fixed choices:
 

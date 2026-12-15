@@ -197,7 +197,7 @@ criticism that cannot be stated or argued with. *Iteration* is met: each update
 is used in the next round of games. Persistence lasts for one training run per
 game. A separate instance is trained for each game, and nothing carries across
 games except the fixed recipe. The system is a strong parametric learner, not a
-theory builder. Learning, in the sense of improved capacity for future action,
+theory builder. Improved capacity for future action
 is well supported by the Elo curves and the match results. That judgment is
 separate from the condition-by-condition one.
 

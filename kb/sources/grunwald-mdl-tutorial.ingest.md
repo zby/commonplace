@@ -96,7 +96,7 @@ It sits beside [Popper's *Logic of Scientific Discovery*](./popper-logic-of-scie
 
 Persistence: none within the method. Results persist only as the chosen model. The theory-builder loop lives one level up, in the research program. Grünwald's own history is an example: crude two-part codes were criticized for arbitrary L(H) and replaced by refined MDL, and misspecification failures are recorded as open problems (§1.7, §2.10.2). That loop is human scientific work, not an MDL mechanism.
 
-**Learning judgment.** The evidence for improved future capacity is conditional. Consistency and good convergence rates hold when some distribution in the model class generates the data (§1.5, §2.10.1). Empirical failures are reported under misspecification (§2.10.2). So the source supports "MDL selects well inside a well-specified class". It does not support "compression-based selection improves predictions in general". It adds nothing about revising the decomposition itself.
+**Evidence of improvement.** The evidence for improved future capacity is conditional. Consistency and good convergence rates hold when some distribution in the model class generates the data (§1.5, §2.10.1). Empirical failures are reported under misspecification (§2.10.2). So the source supports "MDL selects well inside a well-specified class". It does not support "compression-based selection improves predictions in general". It adds nothing about revising the decomposition itself.
 
 ## Extractable Value
 
