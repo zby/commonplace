@@ -7,7 +7,7 @@ lens: semantic
 watches: [title, description, body]
 staleness: changed
 depth: 2
-requires_trait: title-as-claim
+requires_trait: [title-as-claim, title-as-recommendation]
 ---
 
 ## Failure mode
@@ -19,6 +19,8 @@ A claim's content is what it rules out. Widening the vocabulary extends the clas
 This is the mirror of `semantic/load-bearing-qualifiers`, which catches a qualifier that **narrows** a claim without doing work in the argument. A note can fail both, in different terms.
 
 ## Test
+
+For a recommendation title, take the central claim to be that the advised choice serves the stated purpose under the indicated conditions. Check whether abstract wording extends the advice beyond the choices or situations the argument addresses.
 
 Identify the central claim from the title, description, and opening argument. For each abstract term in it:
 

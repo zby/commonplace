@@ -135,7 +135,9 @@ Add the `title-as-claim` trait when using one, so review gates check the promise
 
 Exception: notes with the `synthesis` trait weave multiple cited claims into a single argument and are cited as a unit. Component claims that need to stand as citable premises should be extracted into their own notes.
 
-Exceptions to claim titles: multi-claim specs, definitions, indexes, standing questions, and exploratory drafts not ready to assert.
+**Recommendation titles.** When the main contribution is advice, name the choice in the title and use `title-as-recommendation` in place of `title-as-claim`. A reader should be able to cite the title as advice and find the claims that justify it in the note.
+
+Other exceptions to claim titles: multi-claim specs, definitions, indexes, standing questions, and exploratory drafts not ready to assert.
 
 ## Outbound links
 

@@ -16,7 +16,7 @@ The note carries the `title-as-claim` trait, but the title is not actually a pro
 
 ## Test
 
-Ask whether the title states something that could be true or false.
+Ask whether the title states something that could be true or false. WARN if it directs the reader to take an action. A recommendation may imply a proposition about the outcome while leaving that proposition unstated.
 
 Topic labels, category names, bare artifact names, and navigation headings fail this gate even if they are useful titles in other contexts. This gate only checks whether the title fulfills the promise made by the trait.
 
@@ -30,5 +30,5 @@ WARN when the title reads like a topic or label rather than an assertion. PASS w
 
 ## Example (pass)
 
-- `deterministic validation should be a script`
+- `scripted validation gives repeatable verdicts on fixed inputs`
 - `context efficiency is the central design concern in agent systems`

@@ -1,7 +1,7 @@
 ---
 description: Behaviour change spans distributed-parametric, natural-language, and symbolic forms, so the question is how their improvement loops relate — not which is the real locus of learning
 type: types/note.md
-traits: [title-as-claim]
+traits: [title-as-recommendation]
 tags: [learning-theory, self-improving-systems, continual-learning, artifact-analysis]
 ---
 

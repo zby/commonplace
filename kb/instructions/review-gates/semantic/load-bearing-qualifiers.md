@@ -7,7 +7,7 @@ lens: semantic
 watches: [title, description, body]
 staleness: changed
 depth: 2
-requires_trait: title-as-claim
+requires_trait: [title-as-claim, title-as-recommendation]
 ---
 
 ## Failure mode
@@ -21,6 +21,8 @@ Common signals include adjectives such as "finite", "deterministic", "symbolic",
 Special case: LLM-specific wording may be intentional domain scoping. Report INFO, not WARN, when the proof could generalize beyond LLM calls but the note is plainly scoped to LLM orchestration. Report WARN only when the note's central purpose is to establish the broader execution-class theorem and the LLM wording obscures that broader claim.
 
 ## Test
+
+For a recommendation title, take the central claim to be that the advised choice serves the stated purpose under the indicated conditions. Keep a condition if removing it changes when the action serves its purpose.
 
 For each central claim:
 

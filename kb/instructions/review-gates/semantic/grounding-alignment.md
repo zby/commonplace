@@ -1,10 +1,10 @@
 ---
 gate_id: semantic/grounding-alignment
 name: Grounding alignment
-description: 'The note cites sources or linked notes as if they ground a claim more directly or more broadly than they actually do.'
+description: 'A citation overstates its support or the note recommends an action without grounding the expected benefit.'
 type: types/review-gate.md
 lens: semantic
-watches: [body]
+watches: [title, description, body]
 staleness: changed
 depth: 2
 ---
@@ -12,9 +12,40 @@ depth: 2
 ## Failure mode
 
 The note cites sources or linked notes as if they ground a claim more directly
-or more broadly than they actually do.
+or more broadly than they actually do. Or it advises a choice without showing
+why that choice serves the intended purpose.
 
 ## Test
+
+**Recommendations.** Check every substantive recommendation the author endorses
+in the title, description or body, including uncited advice and suggestions
+labelled untested. No trait is required. Skip instructions merely quoted or
+reported, binding requirements stated as such and proposals solely to
+investigate whether an action works.
+
+For each choice, identify the purpose, conditions and expected effect. Include
+a comparison or tradeoff only where the advice depends on it. Locate the
+explicit supporting claims in the text or linked material. One argument or
+worked example can support several steps in any narrative order. Check the
+inference from those claims to the action. Evidence of a problem alone leaves
+the remedy open. A derivation can justify a consequence. A claim of measured
+improvement needs evidence measuring that improvement.
+
+Check the force of the overall advice separately from its individual steps.
+If the author says a procedure requires several steps, what establishes that
+omitting any one defeats the purpose? If the procedure promises prevention,
+what connects detecting the problem to preventing it? Do not demand proof
+of necessity for an optional technique or a comparison the author never implies.
+
+Report each distinct gap with the action, the unsupported claim and what
+the available support establishes. FAIL for missing material support or an
+inference the evidence contradicts. WARN for a plausible but unclear inference
+or an acknowledged gap in tentative advice. Marking a suggestion untested
+alone cannot close a gap. PASS this part when the grounds justify the advice
+at the strength offered or the author gives no advice.
+
+**Citations.** Apply the following checks independently, including to links
+used to support advice. Return the more severe verdict across both checks.
 
 For each material claim or conclusion that the note presents as grounded by a
 link, extract the route the note gives: the claim, the cited material, and the
@@ -82,3 +113,15 @@ linked material. Return WARN for support that is plausible but whose
 qualification, modest scope extension, or transfer is not articulated clearly
 enough to verify. Report INFO for plausible but non-load-bearing inferences
 that are not airtight.
+
+## Example (fail)
+
+“Use paired cases because they catch more errors than ordinary inspection.”
+The study used paired cases to score every answer. It measured no comparison
+with inspection.
+
+## Example (pass)
+
+“To check whether speed alone changes a verdict, compare two otherwise
+identical cases that differ in speed.” With a fixed deterministic rule, any
+difference in verdict on that pair must come from the only changed input.

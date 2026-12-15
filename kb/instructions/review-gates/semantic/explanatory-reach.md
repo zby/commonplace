@@ -4,10 +4,10 @@ name: Explanatory-reach
 description: 'The note records a pattern or outcome without a mechanism that constrains why it holds or what would make it fail.'
 type: types/review-gate.md
 lens: semantic
-watches: [body]
+watches: [title, description, body]
 staleness: changed
 depth: 2
-requires_trait: title-as-claim
+requires_trait: [title-as-claim, title-as-recommendation]
 ---
 
 ## Failure mode
@@ -15,6 +15,8 @@ requires_trait: title-as-claim
 The note records a pattern or outcome without explaining why it holds. The claim is easy to vary — you could swap the evidence or change a premise and the conclusion would still sound plausible, because nothing in the argument constrains it.
 
 ## Test
+
+For a recommendation title, take the central claim to be that the advised choice serves the stated purpose under the indicated conditions. Vary a premise connecting the action to the outcome. Check whether the explanation predicts when the advice would stop working.
 
 For the central claim:
 

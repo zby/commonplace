@@ -7,7 +7,7 @@ lens: semantic
 watches: [title, description, body]
 staleness: changed
 depth: 2
-requires_trait: title-as-claim
+requires_trait: [title-as-claim, title-as-recommendation]
 ---
 
 ## Failure mode
@@ -17,6 +17,8 @@ The central claim's scope — the class of cases over which the note invites rel
 This is a different threshold from `semantic/explanatory-reach`. That gate asks whether a criticizable mechanism exists — whether the claim *could* have reach. This gate asks whether the scope actually claimed is supported — whether the reliance invited is earned.
 
 ## Test
+
+For a recommendation title, take the central claim to be that the advised choice serves the stated purpose under the indicated conditions. Include the people and situations the advice invites to rely on that outcome.
 
 For the central claim (title, description, opening argument):
 
@@ -29,7 +31,7 @@ For the central claim (title, description, opening argument):
 
 WARN when the central claim invites reliance over cases its support does not exercise and neither a transfer relation nor a conjecture marking covers the surplus. INFO when a transfer relation is gestured at but not articulated, or when only a supporting (non-central) claim overreaches.
 
-Do not flag here: a cited source misrepresented or stretched (`semantic/grounding-alignment` — that gate audits the claim-to-citation route; this one audits claimed scope against the union of presented support, including uncited derivation and argument); abstraction that widens the claim's vocabulary (`semantic/unearned-generality`); a scope left ambiguous between materially different readings (`semantic/underspecified-assertions` — ambiguity about *what is claimed* goes there; a scope that is broad but clearly stated is judged here); a conjecture presented as established fact (`semantic/epistemic-status-blur` — that is a status failure even when the scope is right).
+Do not flag here: a cited source misrepresented or stretched (`semantic/grounding-alignment` — that gate checks citation support and the basis for each recommendation; this one audits claimed scope against the union of presented support, including uncited derivation and argument); abstraction that widens the claim's vocabulary (`semantic/unearned-generality`); a scope left ambiguous between materially different readings (`semantic/underspecified-assertions` — ambiguity about *what is claimed* goes there; a scope that is broad but clearly stated is judged here); a conjecture presented as established fact (`semantic/epistemic-status-blur` — that is a status failure even when the scope is right).
 
 ## Example (fail)
 

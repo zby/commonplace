@@ -43,6 +43,7 @@ Traits route semantic review. They do not change structural validation.
 | Trait | What it asserts |
 |---|---|
 | `title-as-claim` | The title is a proposition that can be true or false. |
+| `title-as-recommendation` | The title advises a concrete choice for a purpose the note explains. |
 | `definition` | The note pins a term's operational meaning. |
 | `has-comparison` | The note compares alternatives. |
 | `has-external-sources` | The note cites material outside the project. |
@@ -53,6 +54,8 @@ Traits route semantic review. They do not change structural validation.
 
 - Use the title as the strongest compressed handle for the note.
 - Put the main claim or mechanism near the top.
+- Choose at most one title trait according to what the title asks readers to accept. Use `title-as-recommendation` when it asks them to adopt a practice or perspective.
+- Give each substantive recommendation an explicit basis in claims stated here or in linked material. Show how the action serves the goal under the relevant conditions. A shared argument or worked example can support several steps. The reasoning can precede or follow the advice.
 - Link to adjacent notes where the relationship helps traversal.
 - Keep design rationale in notes; keep imperative procedure in instructions.
 - State the claim's limits under their own heading (`## Scope`): assumptions, applicability conditions, known failure cases. A limit with its own section can be narrowed by a rescoping edit without rewriting the claim, and the review gates that test scope look for it. Omit the section when no limit is known. `structured-claim` notes use `## Caveats` for the same role.
