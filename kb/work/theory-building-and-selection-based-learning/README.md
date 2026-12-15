@@ -46,6 +46,8 @@ These checks were added by an agent from a sibling workshop and address the firs
 
 ## Dependents of "theory builder" (counted 2026-12-15)
 
+The [wording migration handoff](./wording-migration-exclusions.md) lists 22 files left untouched for this work, including four whose ownership needs confirmation. This is a copy of the [migration inventory](../learning-and-improvement/exclusions.md), not a request to rewrite every file. Where a claim concerns better later work, write “improvement” rather than “learning”.
+
 Files containing the term, outside `kb/work/`, `kb/workflow-state/`, `kb/reports/` and `kb/sources/`:
 
 | Location | Files | Note |
