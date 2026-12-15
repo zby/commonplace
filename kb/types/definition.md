@@ -74,6 +74,8 @@ Before adopting a definition, or changing the sense of one that other notes depe
 2. Search the library for each word with `rg` and read enough hits to see whether an existing use carries a different sense that a claim depends on. Record the search pattern and the count in the workshop or the commit message.
 3. For each conflicting use, either rewrite it or add an entry to the [vocabulary collision ledger](../reference/vocabulary-collision-ledger.md) that keeps both senses and says when to reconsider. When the rewrite is too large for the same change, add the ledger entry now and leave a handoff for the rewrite.
 
+Carry a technical sense on a compound of two or more words where you can, because an exact-string search then finds its uses. A definition should avoid fixing the sense of a bare common word. Where it must, as with "learning", give the bare word a ledger record that states the exception and the reason.
+
 A search that finds no conflict is a result: record it. This check concerns words whose misreading would change a claim. Ordinary variation in wording needs no entry.
 
 ## Frontmatter
