@@ -64,6 +64,18 @@ An agent revising a definition tends to answer each objection by adding somethin
 
 Correct for this. When an objection arrives, give leaving the definition unchanged, making it more general, and removing a condition the same consideration as adding to it. Not every objection deserves an answer in the text.
 
+## Words A Definition Fixes
+
+A definition fixes more than its own term. Its defining sentence uses a broader word in a particular sense, and later notes read that broader word with the new sense. The definition of selection-based learning is an example. Its term is a compound and collided with nothing. Its defining sentence fixed "learning" as a process, while about forty earlier notes wrote "learns" for an improved outcome. A check of the term alone found nothing, and the conflict surfaced three weeks later.
+
+Before adopting a definition, or changing the sense of one that other notes depend on:
+
+1. List the words it fixes: the term, the broader word in its defining sentence, and any ordinary word the body gives a stated sense.
+2. Search the library for each word with `rg` and read enough hits to see whether an existing use carries a different sense that a claim depends on. Record the search pattern and the count in the workshop or the commit message.
+3. For each conflicting use, either rewrite it or add an entry to the [vocabulary collision ledger](../reference/vocabulary-collision-ledger.md) that keeps both senses and says when to reconsider. When the rewrite is too large for the same change, add the ledger entry now and leave a handoff for the rewrite.
+
+A search that finds no conflict is a result: record it. This check concerns words whose misreading would change a claim. Ordinary variation in wording needs no entry.
+
 ## Frontmatter
 
 | Field | Required | Use |
