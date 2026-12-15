@@ -34,6 +34,8 @@ A partial result is useful. Item 1 alone would let the main article proceed.
 - **H4. Reflection and theory building meet in one named loop.** The system criticizes its stated account of what one of its own criteria or methods should achieve, revises that account, and later runs use the revision. Two nearby cases are not this loop. A system that explains why its review criterion fails and then reviews as before has built an explanation that nothing consumes. A system that adjusts a threshold from feedback has changed its method by direct update, with no theory criticized. The theory-builder definition agrees that the connection "is not kept up automatically". A claim that Commonplace is reflective in this sense must name the method or criterion that takes part. The review gates under `kb/instructions/review-gates/` are a candidate; whether their revisions come from criticism of a stated account has not been checked. *Revised 2026-12-15 after the third check below. The earlier wording inferred the connection from the fact that retained theories are what later runs consume.*
 - **H5. The system-kind definition may be redundant.** The four theory-builder conditions and the reflective qualifier may be covered by H1's terms. The agent proposed retiring the definition before counting its dependents. The count below makes that proposal expensive, and the revised H2 moves "theory building" back toward the definition's process sense, so the checks give no support for retirement. It needs a fresh judgment.
 
+**Status after the reading of 2026-12-15.** [reading.md](./reading.md) checks these hypotheses against the library. It finds that H5 fails, that H1, H2 and H4 need restating in terms the library already has, and that H3 is untouched. The hypotheses above are left as written until the operator rules on the candidate cases that reading lists.
+
 ## Three checks on the proposed wording
 
 These checks were added by an agent from a sibling workshop and address the first wording of H1 to H4. H2, H3 and H4 above were rewritten in response. H1 still needs the third check applied: its word "reflective" is only as good as the named loop in H4. The checks stay as the record of why the wording changed.
@@ -63,7 +65,8 @@ Two notes carry a banner saying they were written before selection-based learnin
 
 - [Selection-based learning turns on rejection, not on covariance or replication](../../theory/selection-based-learning-turns-on-rejection-not-covariance.md) — written 2026-12-15. It separates three kinds of evidence an evaluation can use: outcomes after adoption, runs on stored cases, and examination of content. H1 to H3 rest on that separation.
 - [Fernando et al. 2012](../../sources/fernando-selectionist-evolutionary-approaches-brain-function.ingest.md) and [Darden and Cain 1989](../../sources/darden-cain-selection-type-theories.ingest.md) — the two sources behind that note.
-- [Reflection makes retained lessons second-order](../../theory/reflection-makes-retained-lessons-second-order.md) and [Theory building has distinct precedents](../../theory/theory-building-has-distinct-precedents.md) — not yet read for this workshop.
+- [Reflection makes retained lessons second-order](../../theory/reflection-makes-retained-lessons-second-order.md) and [Theory building has distinct precedents](../../theory/theory-building-has-distinct-precedents.md) — read; see reading.md.
+- [reading.md](./reading.md) — what the library already says about the two definitions, reflection, the boundary and the article series, with a condition-by-condition mapping.
 - [orientation.md](./orientation.md) — how "theory building" is used outside the KB in December 2026, with the verification status of each source.
 
 ## Background only — not actionable in this cleanup
@@ -79,7 +82,7 @@ The [targeted rollouts proposal](../targeted-rollouts/README.md) would give inve
 ## Not done, and known limits
 
 - Campbell's "Evolutionary Epistemology" (1974) was identified as the source most likely to bear on selection by criteria applied before use. It is not freely downloadable and was not read. Nothing here may be attributed to it.
-- The agent read only the opening and the Qualifiers section of the theory-builder definition, and none of the three theory-builder articles.
+- The reading of 2026-12-15 covered the theory-builder definition in full, its check cases, the reflection and precedents notes, and parts of the program note and the articles. [reading.md](./reading.md) lists what was and was not read. The 46 theory notes that use the term were not read.
 - No library file was changed for this workshop.
 
 ## Bookkeeping
