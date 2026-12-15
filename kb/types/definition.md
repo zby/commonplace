@@ -54,7 +54,7 @@ A good definition note should answer:
 - Do not write a philosophical survey unless the survey changes how agents should use the term.
 - Do not define ordinary terms that are already unambiguous in context or already have a cheap, focused glossary target.
 - Prefer short operational contrasts over exhaustive taxonomies.
-- Link to related definition notes when the boundary matters.
+- When you write or revise a definition and some case could fall under both it and another definition, state the relation: one contains the other, they overlap, or the relation is undecided. Name a case on each side where you can. Record an undecided relation in both definitions and in the [vocabulary unification ledger](../reference/vocabulary-unification-ledger.md). Sharing a broader word such as "system" does not by itself call for this.
 - Use examples only when they sharpen future usage.
 - Keep technique guidance subordinate to term guidance. If a section mainly says when or how to perform an operation, move it to an instruction, ADR, workshop, or ordinary note and link it.
 
