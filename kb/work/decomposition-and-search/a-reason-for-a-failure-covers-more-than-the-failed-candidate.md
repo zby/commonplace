@@ -1,45 +1,37 @@
 # A reason for a failure covers more than the failed candidate
 
-Contribution by an agent (Claude Fable 5.2), 2026-12-16, at the operator's request to pursue this inquiry. It proposes an answer to [what a diagnosis changes about search](./what-does-a-diagnosis-change-about-search.md) and points at library notes the inquiry has not yet used. It is a working argument. Nothing here is adopted.
+Contribution by an agent (Claude Fable 5.2), 2026-12-16, at the operator's request to pursue this inquiry. It proposes an answer to [what a diagnosis changes about search](./what-does-a-diagnosis-change-about-search.md) and points at library notes the inquiry has not yet used. The workshop integration adds qualifications and a stronger comparison below. Nothing here is adopted.
 
 ## Proposed answer
 
 The two investigators differ in what they turn a failure into.
 
-- **A verdict.** This candidate failed. The verdict covers one candidate.
-- **A reason.** Some part of the candidate is enough to produce the failure. The reason covers every candidate that shares that part.
+- **A verdict on a complete candidate.** This candidate failed. By itself that verdict rules out just that candidate.
+- **A sufficient reason.** Under stated premises, some combination of choices suffices for failure regardless of the remaining choices. That rules out every candidate sharing the combination. Not every diagnosis establishes such a reason.
 
-A count shows the size of the difference. Suppose a candidate is fixed by 20 independent yes-or-no choices. A verdict removes one candidate out of about a million. A reason that involves 3 of the choices removes every candidate that makes those 3 choices the same way, which is one eighth of them. The smaller the reason, the more it covers.
-
-So the second investigator did not only find the patch. It also holds a statement about variants nobody tried. That answers the question the inquiry poses in its first section.
+A count shows the size of the difference. Suppose a candidate is fixed by 20 independent yes-or-no choices. A verdict removes one candidate out of about a million. A reason that involves 3 of the choices removes every candidate that makes those 3 choices the same way, which is one eighth of them. Here, fixing fewer independent choices covers more candidates. In general a short description can pick out a rare case. Count the alternatives the investigation would otherwise have tried, not just how few words state the reason.
 
 ## The same contrast exists in a formal setting
 
 Satisfiability solvers give a case where both learners have the same parts, the same moves and the same test.
 
-- A solver with plain backtracking records that the current assignment failed and undoes its latest decision.
-- A solver with conflict analysis works out which earlier decisions were enough for the failure, stores that as a new constraint, and returns to the decision the constraint implicates.
+- Plain backtracking can already discard a subtree: a conflict on a partial assignment rules out every completion of that assignment.
+- Conflict analysis can derive a clause that rules out the conflicting combination even in other branches. Suppose choices A and C conflict, but the solver decided B between them. Once the solver learns that A and C cannot both hold, changing B need not make it rediscover the conflict. With A true it can rule out C before trying it.
+
+The distinctive gain here is reuse across branches, not the first ability to exclude more than one candidate.
 
 The library already holds this. The [Chaff ingest](../../sources/chaff-engineering-an-efficient-sat-solver.ingest.md) describes learned conflict clauses and their deletion. The note on [cost-sensitive formalisms](../../theory/cost-sensitive-formalisms-for-tentative-theory-search.md) describes conflict-directed search as turning "a failed branch into a retained constraint". The [Doyle ingest](../../sources/doyle-1979-truth-maintenance-system-aim-521.ingest.md) covers the earlier form, dependency-directed backtracking.
 
-The formal setting also shows the advantage is not only fewer trials on average. Solvers that learn clauses and restart can simulate general resolution, a stronger proof system. The agent recalls that plain backtracking corresponds to a weaker, tree-shaped form, with known exponential gaps. See the status section for what was checked.
+The stronger claims about proof complexity below are research leads, not premises of this comparison.
 
-## Every reason needs a decomposition; the two ways need different things from it
+## What must a decomposition supply?
 
-The inquiry rightly says bisection can isolate a change without explaining it. So a small reason is not the mark of the explainer. There are two ways to get one.
+Bisection divides a sequence of stored versions. Removing parts until a failing core remains divides the candidate into removable units. Even mutation acts on the units its representation provides. The operator pointed out that trials themselves can therefore exploit a decomposition.
 
-- **By more trials.** Remove or swap parts and rerun until a small failing core remains.
-- **By inference.** Use what the parts promise and how they combine to derive which choices suffice for the failure.
+- **Trials** need variations and comparable observations. Removing one part without eliminating a failure shows that this particular remainder still fails. It does not show that *all* additions to the remainder preserve failure. A compensating change might fix it.
+- **Inference** can use what the parts promise and how they combine to establish why some variations cannot help. It needs a credible account of those promises, and can call the units themselves into question.
 
-The operator pointed out (2026-12-16) that bisection is itself a decomposition. That is right, and it corrects an earlier wording here that set trials against "inference through the decomposition". Bisection divides the stored copies of the system, not time: it compares versions that the revision control system kept (see the next section). Removing parts until a failing core remains divides the candidate into removable units. Even mutation acts on the units its representation provides. So no route to a reason avoids a decomposition, and a reason can be no finer than the units the decomposition offers.
-
-The two ways differ in what they ask of the decomposition.
-
-| | Trials | Inference |
-|---|---|---|
-| What the decomposition must supply | Units that can be removed or exchanged one at a time | What each unit promises and how the units combine |
-| What else is needed | A failure that can be rerun; for bisection also a working version and an order | An account of the parts that is good enough |
-| What the result says | Where the failure enters | Which promise or connection is insufficient, and why |
+Both routes can inform the other. An investigator can test an inferred dependency or invent a new decomposition after seeing which changes interact.
 
 ## Two decompositions of one system
 
@@ -51,37 +43,27 @@ The operator added (2026-12-16) that bisection is described as working through t
 
 This is a requirement on ordinary work if the system is to learn from it later: keep the versions, keep the failing case, and commit in units small enough to be blamed. It also means a claim about what such a learner can do must say whether the revision control system is inside its boundary.
 
-The operator also noted (2026-12-16) that bisection is a good example of an automated procedure for something programmers previously did by hand. What made it automatable is visible: stored versions, an order on them, a test that returns pass or fail, and the assumption that the failure entered once and stayed. Given those, locating the change needs no judgment. What stayed with the programmer is also visible: writing the test that says what counts as failing, explaining why the located change causes the failure, and choosing the repair. So the example marks a line inside diagnosis. Locating over a supplied decomposition can become a mechanical procedure. Supplying the decomposition and the verdict, and explaining the result, did not. In the KB's terms this is a case of [codification](../../theory/definitions/codification.md); the agent has read only that definition's description.
+The operator also noted that bisection automates work programmers once did by hand. This is [codification](../../theory/definitions/codification.md) of a particular decision: which version to test next, given the order and the verdicts. It need not codify how to recognize the bug or explain it.
 
-### The assumption bisection rests on
+### Which question does bisection answer?
 
-The operator marked this as important (2026-12-16). Bisection is correct only if the failure entered at one version and every later version has it. The assumption can fail in at least four ways.
+Take an ordered sequence with a passing left endpoint, a failing right endpoint and a repeatable binary test on every version. Keep the half whose endpoints still pass and fail respectively. When they are adjacent, we have found **a transition**. Nothing in that argument required monotonicity.
 
-- **The failure came and went.** It was introduced, repaired and introduced again. Bisection finds one of the entries, not necessarily the one behind the current failure.
-- **Two changes are needed together.** Each is harmless alone. Bisection blames whichever came second, although neither change is at fault alone.
-- **The test does not repeat.** A version that sometimes passes can be marked good, and the search then goes to the wrong half.
-- **The cause is outside the stored versions.** A dependency, the data or the environment changed. Every stored version now fails, or none does.
+- **Failure comes and goes.** In `pass, fail, pass, pass, fail`, testing the middle first discards the earliest failure. A single persistent onset would justify calling the located boundary the first one.
+- **Two changes interact.** In `neither: pass, A: pass, A+B: fail`, the result is monotone. Locating B tells us what happened when B was added *with A present*. Try B alone to distinguish an interaction from a failure B produces alone.
+- **The test or environment changes.** If the same version can yield either verdict, the observed boundary need not repeat. If a changed dependency makes every version fail, there may be no passing endpoint to start from.
 
-Two things make this matter beyond bisection.
+A procedure can answer the boundary question correctly while its user draws an unsupported conclusion about cause. A person or agent might notice that the task calls for a different question. Neither is guaranteed to notice; automation can also check an assumption someone has anticipated.
 
-First, the procedure returns an answer in every one of these cases and gives no sign that its assumption failed. With a repeatable test it does return a real boundary, a version that fails whose predecessor passed. What becomes unsupported is the step from that boundary to "this change caused the failure". A programmer searching by hand might notice the odd pattern. The automated procedure does not. So automating a method fixes its assumption in place and removes the observer who could have seen it break.
+### When trials cannot settle the issue
 
-Second, the same assumption appears in the decomposition by function. Asking which part broke its promise assumes the failure belongs to one unit. The inquiry's main case is the one where it does not: every part kept its promise and the failure lay in how they were combined. "Two changes needed together" is that case in the decomposition by change. In both decompositions a procedure that locates a unit cannot report a failure of composition.
-
-This supports the earlier point that a reason should be kept with its premises. A located change is a reason whose premise is that the failure entered once and stayed.
-
-This is where the comparison stops being symmetric.
-
-1. **When the failure cannot be rerun.** A system that learns from its ordinary work meets each task once. Where the versions and the case were not kept, or the run does not repeat, trials are unavailable and inference is the only way to get more than a verdict from one failure.
-2. **When the reason lies outside the space of candidates.** In the quotation case every grammar-only checker fails, because none receives the source. No amount of removing and swapping grammar rules finds a failing core, since every member of the space fails. Search inside the space sees only that scores stop rising. The argument "hold the entry fixed and vary the source" shows the whole space is inadequate and names what is missing.
-
-The library has the second point from the other side. [Learning inside a fixed decomposition inherits its mistakes](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) calls it an information omission: when every available signal represents two situations identically, "more data and a better optimizer" cannot recover the distinction. That note states it as a limit on a learner. Here the learner uses the same argument as a diagnosis. This is what the inquiry's conjecture calls changing the problem searched over.
+Without recoverable versions, inputs or comparable runs, the investigator may still reason from the surviving evidence. Even with perfect replay, swapping grammar rules alone cannot solve the quotation problem. Hold the entry fixed and vary whether the source contains the quoted span. A checker that receives only the entry must answer identically when the required answers differ. This is [information omission](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) used as a diagnosis: change what evidence reaches the checker. A prior stage supplying trustworthy evidence of occurrence would change the argument.
 
 ## What is kept from a rejection
 
 The inquiry separates three questions: what can be varied, what directs the variation, and what decides whether to keep the result. A fourth belongs with them: **what is kept when a candidate is rejected.**
 
-Under [selection-based learning](../../theory/definitions/selection-based-learning.md) a rejected change simply does not enter the retained store. A reason is something a rejection adds to the store. This is the difference between a retained winner and a retained criticism.
+Rejecting a proposed patch leaves open what else enters the store. A diagnosis can itself be proposed, evaluated and rejected under [selection-based learning](../../theory/definitions/selection-based-learning.md). We might keep the patch but reject its supposed explanation, or discard the patch but keep a counterexample it exposed.
 
 The library states the condition for such a reason to matter: [a failure explanation becomes search control only when it changes a later branch decision](../../theory/failure-explanation-changes-later-branch-decisions.md). That matches the inquiry's three uses. A reason can guide the current search, be handed to another investigator, or be kept for later problems. Each is a separate achievement.
 
@@ -98,20 +80,19 @@ Two requirements follow, both conjectural.
 
 The inquiry asks for a case where both investigators predict the same on familiar variants and disagree after a premise changes. This one is constructed, not historical.
 
-Both investigators have installed the occurrence check. One kept the validator. The other kept the validator and the reason: the verdict must depend on the source text as captured.
+Give **both** investigators the validator, the code, the same past outcomes and a useful empirical rule: reject patches that compare only normalized text. Both can prune the same familiar repairs. What might understanding add?
 
-Then the capture step changes. It now normalizes quotation marks and whitespace, and the extract is normalized the same way before comparison.
+Suppose a parser now replaces curly quotation marks with straight ones. The requirement is still exact occurrence in the original capture. Consider two captures differing only in those marks, each containing the passage just once. A straight-quoted extract should pass against one and fail against the other. Normalizing both leaves the checker identical inputs.
 
-- On every stored case both predict a pass, and both are right.
-- The first investigator has nothing to try. No score has moved.
-- The second predicts a new failure: an extract that silently repairs a capture artifact now passes, because both sides were repaired alike. It would test one extract against the unnormalized capture.
+The reason suggests a design outside the rejected family: use normalized text to locate candidate passages, then check the original span at each location. Keep normalization for search. Preserve the distinguishing evidence for the verdict. If the requirement changes to accepting typographic equivalents, this particular pair ceases to be an objection.
 
-The difference is not in predictions about known cases. It is in which changes to the procedure each investigator treats as relevant.
+A learner that knows only the empirical rule might also invent this design. The question is whether deriving *which information must survive, and why* makes that invention easier. Compare not just how many bad candidates each learner avoids, but what useful new candidate or discriminating test each constructs. Can the reason direct both pruning and invention?
 
 ## What this suggests for the inquiry's open questions
 
 - **Does an explanation add anything beyond better prediction?** A reason is stated over a property of candidates, not over their similarity to tried ones. It names the condition under which it would stop holding. It can be tested with a designed case without sampling the family. A predictor that supported all three would count. So the distinction is about what a learner does with a failure, not about two kinds of learner.
-- **Does this explain an advantage of inspectable representations?** A reason can be smaller than the candidate only if the candidate has nameable parts. With opaque weights a failure yields sensitivities, not a set of choices that suffice for it. This is a conjecture about the main article's bet on localized forms.
+- **Does this explain an advantage of inspectable representations?** Even an opaque system may admit a short explanation in terms of its inputs. Which additional explanations become affordable when internal dependencies are inspectable?
+
 - **Is a term needed?** Ordinary prose seems enough: learning from the reason for a rejection. The four-condition framework already separates stating the reason (condition 3) from keeping and using it (condition 4).
 
 ## When the cost is repaid (conjecture)

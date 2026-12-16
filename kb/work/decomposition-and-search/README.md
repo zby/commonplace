@@ -10,6 +10,12 @@ The operator singled out the contrast between trying variants and debugging from
 
 [Criticism and debugging](./criticism.md) reconstructs the actual validation failure behind that hypothetical comparison. It asks how to distinguish a broken component from an inference that would fail even if every component kept its promise. It also identifies existing notes that could absorb the supporting material.
 
+## What survives a rejection?
+
+[Fable's proposed answer](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md) compares learning a constraint from a conflict with rediscovering it in each branch. The operator's bisection example adds a second decomposition: ordinary work creates a history of changes as well as a system of interacting parts. Locating a transition in that history and explaining an interaction answer different questions.
+
+The next comparison gives **both** investigators a rule that prunes the same bad repairs. Does understanding why the rule works help one invent a better candidate? In the [changed parser case](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md#the-contrasting-case-the-inquiry-asks-for), normalization can aid search even when it destroys the evidence needed for a verdict. This is also a test of [what an explicit distinction lets an agent do](../../theory/llm-agents-may-put-a-definition-to-work-much-like-code.md): can it design a new division of work rather than just classify old designs?
+
 ## What the comparison must preserve
 
 - **Variation is not selection.** Mutation changes a candidate. Recombination draws parts from different candidates. Genetic programming can exploit both without diagnosing a failure. Either operation can also be directed by a diagnosis. [Selection-based learning](../../theory/definitions/selection-based-learning.md) requires that a proposed retained change can be rejected, not that only whole systems can be selected.
