@@ -174,12 +174,13 @@ revising the admission check itself when bad edits keep slipping past it.
 
 ## What closes the loop
 
-A [selection-based view](../theory/definitions/selection-based-learning.md)
-asks which alternatives are favored and what persists. The second repair
-in both cases implements a specific mechanism:
+Any learning system can be read through a
+[selection-based view](../theory/definitions/selection-based-learning.md) that
+asks which alternatives are favored and what persists. The second repair in
+both cases implements a specific mechanism—a proposal-selection loop—in which
 a change to what the system retains for its later work is proposed, evaluated
-on whether it makes that work better, and can be rejected. Unlike an unconditional gradient
-step that adjusts weights to reduce a training loss, the loop admits or
+on whether it makes that work better, and can be rejected. Unlike an unconditional
+gradient step that adjusts weights to reduce a training loss, this loop admits or
 rejects discrete updates to the system's retained store of instructions,
 policies, notes, or scripts.
 
@@ -248,7 +249,8 @@ three-arm diagnostic test—while
 sets out the comparisons for admission, targeted correction, criterion
 revision, and whole-loop net gain.
 
-A harness that can try every available patch within budget and recognize a
+Whether the loop clears those baselines depends on what the base model has to
+supply. A harness that can try every available patch within budget and recognize a
 repair can fix a failure without diagnosing it. If none of those patches
 can work, the model may need to diagnose the failure and propose a different
 repair. The same distinction applies to interpreting a new prose instruction
@@ -365,7 +367,7 @@ not the Bitter Lesson scaling argument. Systems with and without retained
 hypotheses could need the same number of new observations, leaving the base
 loop intact while counting against the sample-efficiency conjecture in that
 setting. Intervening on a retained hypothesis could fail to change behavior,
-making its explanations unfaithful even where learning occurred.
+making its explanations unfaithful even where improvement occurred.
 
 Commonplace, the agent-operated knowledge-base framework behind this article,
 is a live human-assisted setting for developing these ideas on knowledge work:
