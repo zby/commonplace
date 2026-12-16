@@ -1,16 +1,20 @@
 ---
-description: "Definition — component rules and coupling specify what follows about a system. A single level suffices; recursion opens a component to explain its rule."
+description: "System composition specifies component rules and coupling. System decomposition uses such an arrangement to describe a given whole; the fit needs evidence."
 type: types/definition.md
 tags: [learning-theory, artifact-analysis]
 ---
 
 # System decomposition
 
-A **system decomposition** describes a system in terms of its components. It gives a rule for how each component behaves under stated conditions and specifies their **coupling**: what each takes from the others and how that is determined. A machine receives inputs. A step in an argument takes premises from earlier steps or assumptions.
+A **system composition** is an arrangement of components specified by their rules of behavior under stated conditions and their **coupling**: what each takes from the others and how that is determined. A **system decomposition** describes a given whole in terms of such an arrangement. More than one composition may account for the same behavior.
 
-An **atom** is a component whose rule the account takes as given. The limiting case treats the whole system as one atom, with no internal coupling described. A decomposition is **recursive** when it applies the same analysis inside a component.
+To **compose** is to specify or build the arrangement. To **decompose** is to give such an account of a whole. A designer can supply both. Showing what follows from a design does not show that an implementation follows it.
 
-Suppose a pipeline passes each sorting stage’s output unchanged to the next stage. That is the coupling. If every stage returns a permutation of its input, no record can disappear. The same rules leave open whether records with equal keys keep their order. The account can be exact without settling both questions.
+An **atom** is a component whose rule the account takes as given. The whole can be one atom with no internal coupling described. One level of components suffices. The analysis is **recursive** when repeated inside a component.
+
+Suppose a pipeline passes each sorting stage’s output unchanged to the next stage. If every stage returns a permutation of its input, no record can disappear. The same rules leave open whether records with equal keys keep their order. The account can be exact without settling both questions.
+
+The converse fails. Even if the pipeline always returns a permutation of its input, one stage might set a record aside in a separate buffer and another restore it. To justify the proposed decomposition, check the data paths and establish each stage’s guarantee on the inputs it can receive.
 
 The inspector can use each stage’s guarantee without retracing its proof. Opening one sorter to establish its guarantee from the rules for splitting and merging records makes the analysis recursive. Using the guarantee in the pipeline does not.
 
@@ -24,7 +28,7 @@ Commonplace extends the idea to pipelines and arguments. Neither requires a shar
 
 ## Grade
 
-A decomposition earns one of two grades once evidence establishes how well its rules describe the parts and how they combine:
+Grade a decomposition against the whole it describes. The same account can be exact for a specified abstract machine but unverified for its implementation. Two grades are available once evidence establishes how well the component rules and coupling fit that target:
 
 - **Exact.** The rules hold throughout their stated domain under the stated semantics. They are the rules the mechanism executes, or rules proved to cover its behavior. Agreement on sampled inputs is not enough.
 - **Idealized.** The rules approximate the behavior. They admit exceptions whose effects are bounded.
