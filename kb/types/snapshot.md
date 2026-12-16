@@ -39,6 +39,15 @@ provenance, genre, checksum, and analysis belong in the tracked
     source, such as one chapter or section.
   Omit the field when the boundary cannot be determined. Never infer
   `full-source` merely because extraction succeeded.
+- When recognition errors in a scanned or OCR capture were corrected after
+  capture, set `transcription: corrected` and set `transcription_scope` to the
+  part corrected, such as one chapter. Corrections are limited to what the
+  recognition step got wrong: wrong or missing characters, words split across
+  line ends, running page heads and page numbers that interrupt the text, and
+  extra spaces. Do not modernize, rephrase or translate, and leave a place as
+  captured when the original reading cannot be told. Correct the snapshot body
+  in place; do not keep a second copy as a precursor. Omit both fields for an
+  uncorrected capture.
 - `genre` is optional capture-time metadata. The ingest report is the durable
   genre authority and may correct this surface classification after reading.
 - `tags` are optional topical tags. Do not put the content family in `tags` — genre carries it, and the platform or container is already visible from `capture` and the source URL.

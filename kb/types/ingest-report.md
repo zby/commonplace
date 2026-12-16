@@ -32,6 +32,10 @@ their differences in meaning made explicit.
   analysis, and `capture` to its capture mechanism.
 - Preserve `capture_scope` from the snapshot when present. Do not upgrade a
   partial, abstract-only, or excerpt capture to `full-source` during ingest.
+- Preserve `transcription` and `transcription_scope` from the snapshot when
+  present. They tell a reader that retained quotes match a transcription
+  corrected after capture, not the raw capture, and which part was corrected.
+  `snapshot_sha256` is the checksum of the corrected bytes.
 - Preserve the snapshot's bare `doi` when present. It identifies the work while
   `source` identifies the representation that was captured.
 - Set `genre` to the primary source's evidential genre.
@@ -177,6 +181,21 @@ Do not describe whether quotes are retained anywhere else in the ingest. That
 state changes when the append-only Quotes pool grows. Use `(snapshot required)`
 outside this section only for a specific claim that still needs broader context
 than the retained extracts provide.
+
+## Quotes From A Source Not In English
+
+Ingest the source in its own language. Do not translate the whole text first:
+a retained quote is checked against the source, and a translation of the full
+text would be checked only against itself.
+
+Retain each quote in the source language, exactly as the snapshot has it.
+Give our English rendering of every retained quote in a section titled
+`## Translations of retained quotes (ours)`, placed after
+`## Limitations (our opinion)`. The validator requires the Quotes block to sit
+immediately before `## Connections Found`, so the renderings cannot follow it
+directly. Each entry repeats the opening words of its quote and then gives the
+rendering. Say in the section that the renderings are ours and are not
+evidence. Write the rest of the report in English.
 
 ## Extraction Standards
 
