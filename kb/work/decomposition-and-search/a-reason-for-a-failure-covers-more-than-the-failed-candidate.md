@@ -24,6 +24,19 @@ The library already holds this. The [Chaff ingest](../../sources/chaff-engineeri
 
 The stronger claims about proof complexity below are research leads, not premises of this comparison.
 
+### What the source on clause learning proves
+
+Added 2026-12-16 after ingesting [Beame, Kautz and Sabharwal 2003](../../sources/beame-kautz-sabharwal-power-of-clause-learning.ingest.md). It turns the research leads above into statements with conditions.
+
+- **The gain is in reuse, and the paper says so.** "The weakness of the tree-resolution proofs that DPLL finds is that they do not reuse derived clauses." The ingest adds that the inference made at the moment of failure is weak: plain backtracking could derive the same clause at that point. What is proved to matter is keeping the clause and using it in later branches. This agrees with the paragraph above and with the question this file raises about what is kept from a rejection.
+- **Learning with restarts is as strong as general resolution, under conditions.** The ingest reports four: the scheme always learns a clause not already known, restarts are unlimited, the order of branching is read off a proof that is already known, and the size grows by at most a factor of the number of variables.
+- **The result is about proof size, not about finding the proof.** The paper says proof complexity "says nothing about how difficult it is to find shortest proofs". So "more powerful" means shorter refutations exist under an ideal order of decisions. A solver must still find them. In the paper's one experiment, learning alone failed on large instances that learning with a supplied order solved.
+- **Plain backtracking and tree-like proofs.** The paper cites, and does not prove, that plain backtracking yields tree-like proofs and that these "must sometimes be exponentially larger". It claims the first proof that clause learning is exponentially stronger than tree-like resolution.
+- **A correction to this file's wording.** "Which decisions sufficed" describes one learning scheme. Other schemes cut the record of the conflict nearer to the conflict and store implied assignments as well.
+- **Everything rests on soundness.** Each learned clause follows from clauses already known. That is why a learned clause can be kept with no record of where it came from, reused after a restart, and never withdrawn. The framework has no step for retracting a clause. A diagnosis is a conjecture, so this is the point where the formal case gives no guidance, as a later section says.
+
+The second and third points limit what this file may claim. Reusing reasons can make short solutions exist where none existed without reuse. It does not show that a learner will find them, and the favourable result assumes good choices about what to try next.
+
 ## What must a decomposition supply?
 
 Bisection divides a sequence of stored versions. Removing parts until a failing core remains divides the candidate into removable units. Even mutation acts on the units its representation provides. The operator pointed out that trials themselves can therefore exploit a decomposition.
@@ -54,6 +67,88 @@ Take an ordered sequence with a passing left endpoint, a failing right endpoint 
 - **The test or environment changes.** If the same version can yield either verdict, the observed boundary need not repeat. If a changed dependency makes every version fail, there may be no passing endpoint to start from.
 
 A procedure can answer the boundary question correctly while its user draws an unsupported conclusion about cause. A person or agent might notice that the task calls for a different question. Neither is guaranteed to notice; automation can also check an assumption someone has anticipated.
+
+### What the source on finding failure-inducing changes says
+
+Added 2026-12-16 after ingesting [Zeller 1999](../../sources/zeller-yesterday-my-program-worked-delta-debugging.ingest.md). The paper corrects part of this file's first account of bisection, which said that locating a change assumes the failure "entered once and stayed" and fails otherwise.
+
+- **Those conditions limit ordered search, not search over changes as such.** The paper does not assume the changes are ordered. Its algorithm tests subsets of changes. Search over an ordered history is the special case.
+- **"Stayed" and "once" are two named properties.** Monotony: a configuration that contains a failing set of changes also fails. Unambiguity: the failure is caused by one set of changes. With a third, consistency, they are required only for the guarantee that the result is minimal. Without them the algorithm "still returns a failure-inducing change set, although it may not be minimal".
+- **Changes that fail only together are handled, at a cost.** When both halves pass, the algorithm searches each half with the other applied. The ingest reports that the cost rises from logarithmic to linear in the number of changes.
+- **A test can have a third outcome.** A combination of changes may not build or run, so the outcome "cannot be determined". The paper calls this "the most important practical problem in delta debugging".
+- **Finer changes cut both ways.** They give a smaller result and more combinations that cannot be tested.
+- **Tests that do not repeat are outside the paper.** It treats the test as a function of the configuration. So this file's point about unrepeatable runs has no support from this source.
+- **The paper's own example shows a located change that is not the defect.** The change it isolates in one debugger is a corrected string. The failure arose because another program "could not" parse the new string. The algorithm returned a change; the paper's author supplied the diagnosis.
+
+The last point supports the section above: the procedure answers which change, and the reason lies elsewhere. The first three weaken an earlier claim here, since trials can find a small failing set under weaker assumptions than bisection needs.
+
+### What the formal theory of diagnosis says
+
+Added 2026-12-16 after ingesting [Reiter 1987](../../sources/reiter-theory-of-diagnosis-from-first-principles.ingest.md). The inquiry asks whether a failure could still occur if every part kept its promise. Reiter's theory is the formal version of the opposite question: which parts must have broken theirs.
+
+- **What it takes as given.** A description of how each component behaves when it is not abnormal and how the components connect, a fixed list of components, and an observation.
+- **What it returns.** A diagnosis is a smallest set of components such that assuming exactly those abnormal is consistent with the description and the observation. The ingest reports the paper's theorem that the diagnoses are the minimal sets that intersect every conflict set, where a conflict set is a set of components that cannot all be normal.
+- **The description is never a suspect.** Only assumptions that a component is normal are withdrawn. This confirms the claim this file made from memory. The paper states one such limit itself: bridge faults in circuits are "beyond the capabilities of our theory because our theory requires a fixed, a priori enumeration of the system components which might fail".
+
+The ingest adds three inferences from the definitions. The paper does not discuss a wrong description, so these are readings and not its stated position.
+
+- **A wrong description produces blame, not silence.** If the description is wrong but consistent with the observation, the theory returns ordinary diagnoses that name components. This is worse than this file's earlier wording, "cannot report".
+- **There is one signal that points away from the components.** A diagnosis exists exactly when the description and the observation are consistent. So "no diagnosis" says the description or the observation is wrong, without saying which sentence.
+- **The limit comes from how the system is modelled.** A connection can be listed as a component and given its own normality assumption. That works only for connections someone foresaw.
+
+Two further points bear on the inquiry. A diagnosis says which promises to drop, not what went wrong, unless the description also states how parts fail. And with several faults a new measurement can create new diagnoses, which the paper says "precludes a divide-and-conquer approach". That is the formal counterpart of the weaker guarantees Zeller gives when changes interact.
+
+The quotation case fits the second inference. Every component did what it promised, the observation was a bad extract that passed, and the fault was in the description: the inference from "passed validation" to "occurs in the source" was never supported.
+
+### What Lakatos says a counterexample does to an argument with parts
+
+Added 2026-12-16 after ingesting [Lakatos 1963, Part I](../../sources/lakatos-proofs-and-refutations-i.ingest.md). Only the first of four parts was captured, and it covers less than this file's author expected.
+
+- **A proof decomposes a conjecture, and that gives criticism more targets.** In the dialogue the proof is described as "a decomposition of the original conjecture into subconjectures or lemmas", and the Teacher says "this decomposition of the conjecture suggested by the proof opens new vistas for testing". This is the inquiry's point about decomposition, made for mathematical proof.
+- **Two kinds of counterexample.** A local counterexample refutes a lemma. A global one refutes the conjecture. A counterexample that is local but not global criticizes the proof and leaves the conjecture standing.
+- **One worked case supports this file's claim.** The ingest reports that a hollow cube is both global and local, and that a participant traces the failure of the conjecture for that solid to the first lemma.
+- **The inquiry's main case is not treated in this part.** The Teacher says that if the conjecture is false he expects "at least one of the subconjectures" to be false (the scan cuts the end of that line). The part ends before that expectation is tested. A counterexample that refutes the conclusion and none of the stated lemmas, and the method called lemma-incorporation, appear here only as headings in the table of contents.
+
+The ingest lists four limits on carrying this over. A repair can empty a part: one lemma is restated so that it asserts a result exists without constructing it. A counterexample locates a fault only after the participants agree what the terms mean. The parts available for diagnosis come from the chosen proof, not from the conjecture. And Lakatos's counterexamples are objects anyone can inspect, while showing that a part of a working procedure kept its promise is itself fallible.
+
+So Part I may be cited for decomposition giving criticism targets and for the local and global distinction. The case of a failure with no faulty part is in Part III.
+
+### What Lakatos says when no stated part is at fault
+
+Added 2026-12-16 after ingesting [Lakatos 1963, Part III](../../sources/lakatos-proofs-and-refutations-iii.ingest.md), which opens with the section on counterexamples that are global but not local.
+
+- **The case.** A participant reports that the cylinder refutes the theorem: "Although it satisfies both lemmas, it is not Eulerian." In the dialogue this shows that the list of lemmas is incomplete, not that a stated lemma is false.
+- **Where the missing assumption was.** The ingest reports two hidden lemmas. One sat in an inference between parts: the class had dropped a lemma because it seemed to follow from the other two, and that derivation assumed something unstated. One sat inside a stated part, which was satisfied in an empty way while the next step needed more. The first is the inquiry's main case, in a primary text.
+- **What is done with it.** The rule given is to "add to your proof-analysis a suitable lemma that will be refuted by" the counterexample, and to make that lemma a condition of the improved conjecture.
+- **The failure does not point at the assumption.** One participant says any lemma the counterexample refutes would do. Another objects that then "a lemma like 'All polyhedra have at least 17 edges' would take care of the cylinder". The lemma has to belong to the proof, and it is found by inspecting the proof again with the counterexample in hand.
+
+That last exchange corrects this file. A failure with no faulty part shows that the account of the parts is incomplete. It does not say what is missing. Locating the missing assumption takes a second inspection of the argument, and an arbitrary added condition would silence the failure equally well. So the claim has two steps: the failure shows incompleteness, and a further examination proposes which assumption was unstated.
+
+This matches what the other sources give from their own sides. Reiter's theory returns "no diagnosis" in this situation and cannot say which sentence is wrong. Duhem says the failure condemns a set and good sense must choose. Lakatos adds a criterion for the choice, that the lemma belong to the proof, without stating how to test it.
+
+Three further points from the ingest.
+
+- **A standard, not a check.** The dialogue arrives at the requirement that every counterexample to the conclusion should also refute some stated lemma. Whether a counterexample is global but not local depends on the current list of lemmas, and one participant says refutations may stop and "we shall not know when".
+- **Repair by adding a condition narrows the claim.** A later rule answers this by replacing the refuted lemma instead. For a working procedure the difference matters more: the procedure usually still has to handle the excluded case.
+- **"Every stated part held" was itself argued over.** It depended on how the wording of a lemma was read. So the line between a missing assumption and a stated one read too weakly is not sharp.
+
+Lemma-incorporation is used in Part III as an established term and is defined in Part II, which was not captured.
+
+
+### What Duhem says a failed prediction can establish
+
+Added 2026-12-16 after ingesting chapter VI of [Duhem 1906](../../sources/duhem-la-theorie-physique-1906.ingest.md), read in the French original. The translations here are this file's author's.
+
+- **A failure condemns a set, not a member.** A failed prediction shows that at least one proposition used to derive it or to observe it is wrong. It does not say which. This is the verdict on the whole that this file starts from.
+- **Blame is conditional.** Naming one proposition is justified exactly as far as the others are trusted. So a reason that names a part is a conjecture whose premise is trust in the unblamed parts.
+- **No rule decides.** Duhem says good sense does, and he gives no account of what makes it right. Two competent people may blame different parts without either being illogical.
+- **The watchmaker and the doctor.** Duhem writes that a watchmaker given a watch that does not run "en sépare tous les rouages et les examine un à un" (takes all the wheels apart and examines them one by one) until he finds the faulty one. A doctor cannot dissect the patient and must guess the seat of the illness from the disorders of the whole body. The physicist repairing a theory, he says, resembles the doctor.
+
+The last point states the inquiry's boundary more plainly than anything else read today. Whether a failure of the whole can be turned into a reason about a part depends on whether the parts can be exercised apart. Where they can, the investigator is the watchmaker, and both trials and inference work. Where they cannot, the investigator is the doctor, and a reason is a ranked suspicion that a later test must decide.
+
+The ingest notes two limits. Duhem does not say the faulty part can never be found; in one of his own cases he argues for a choice from properties of the parts. And he does not consider testing an auxiliary assumption independently across several experiments. So the chapter shows that one failure does not locate the fault, not that a series of tests cannot.
+
+Carrying this over to software and agent systems is an inference, not Duhem's claim. He extends the argument to chemists and physiologists who use physical instruments. The condition that matters is his: parts that cannot be made to work without the others coming into play.
 
 ### When trials cannot settle the issue
 
@@ -103,5 +198,10 @@ Deriving and keeping reasons should pay when reruns are costly or impossible, wh
 
 - Checked through secondary summaries on 2026-12-16: clause-learning solvers with restarts polynomially simulate general resolution (Pipatsrisawat and Darwiche; independently Atserias and co-authors). Whether this holds without restarts is reported as open. Sources: [Beame, Kautz and Sabharwal, "Understanding the Power of Clause Learning"](https://ijcai.org/proceedings/2003/170), [a later paper on clause learning with many restarts](https://arxiv.org/pdf/1401.3868).
 - Checked: dependency-directed backtracking was introduced by Stallman and Sussman for circuit analysis, [MIT AI Memo 380](https://dspace.mit.edu/handle/1721.1/6255).
-- From memory, not checked: that plain backtracking corresponds to tree-like resolution with exponential gaps; delta debugging as the trial-based way to minimize a failing input; Reiter's consistency-based diagnosis, which assumes the description of how parts connect is correct and so does not cover the case where no part broke its promise.
+- Ingested 2026-12-16: Beame, Kautz and Sabharwal 2003. Three passages were checked in the snapshot. The correspondence between plain backtracking and tree-like proofs is cited by that paper from other work, which is not ingested.
+- Ingested 2026-12-16: Zeller 1999 on finding failure-inducing changes. The section on that source reports the ingest and four passages checked in the snapshot; the rest of the paper was not read by this file's author.
+- Ingested 2026-12-16: Reiter 1987. Three passages were checked in the snapshot. The capture is a scan with damaged formulas, so the theorem statements come from the ingest.
+- Ingested 2026-12-16: Lakatos 1963, Part I of four. Three passages were checked in the snapshot. The capture is a scan with lines cut at the right edge.
+- Ingested 2026-12-16: Duhem 1906, chapter VI only, from uncorrected French OCR. The watchmaker passage was checked in the snapshot. The rest comes from the ingest.
+- Ingested 2026-12-16: Lakatos 1963, Part III. Four passages were checked in the snapshot. Many lines on about half the pages are cut at the right edge, including the statement of the standard of rigour, which the ingest reconstructs.
 - The library notes and ingests cited were read in part: their descriptions and the passages quoted.
