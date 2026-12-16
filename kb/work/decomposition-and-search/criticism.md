@@ -1,6 +1,6 @@
 # What does criticism contribute beyond selecting a better variant?
 
-**Parallel inquiry, requested by the operator on 2026-12-16.** Develop the relation to recursive decomposition and debugging before deciding what “content-directed criticism” should name outside the [analysis schema](../../agentic-system-analyses/instructions/agentic-analysis-records.md). This is a working argument, not a definition or a prerequisite for deregistering “theory builder”.
+**Parallel inquiry, requested by the operator on 2026-12-16.** Develop the relation to system decomposition and debugging before deciding what “content-directed criticism” should name outside the [analysis schema](../../agentic-system-analyses/instructions/agentic-analysis-records.md). This is a working argument, not a definition or a prerequisite for deregistering “theory builder”.
 
 ## Debugging as a goal, criticism as a method
 
@@ -20,7 +20,7 @@ This criticism suggests a different repair from correcting the five passages: co
 
 ## Where decomposition enters
 
-A [recursive decomposition](../../theory/definitions/system-decomposition.md) says what the parts do and how they combine. In forward reasoning, an established guarantee for a part can stand in for its internals. In debugging, ask the question in reverse: **if every part kept its stated promise, could this failure still occur?**
+A [system decomposition](../../theory/definitions/system-decomposition.md) says what the parts do and how they combine. In forward reasoning, an established guarantee for a part can stand in for its internals. In debugging, ask the question in reverse: **if every part kept its stated promise, could this failure still occur?**
 
 - If yes, a guarantee may be too weak, a condition may be missing between steps, or the conclusion may demand more than the procedure promises. In the example, even perfect enforcement of entry shape leaves verbatim occurrence unsettled. Inspecting the grammar checker in finer detail would not close that gap.
 - If no, the observation conflicts with at least one premise of the account. Look for evidence that distinguishes a violated guarantee from a mistaken account of how the parts were connected, or an error in the test. For instance, before blaming a new occurrence checker, establish that it actually ran on this extract against the same snapshot. If it did, open that part and repeat the inquiry inside it.
@@ -38,6 +38,6 @@ Before settling a term, ask whether the same account covers criticism of a whole
 ## Where the material could go after the inquiry
 
 - [Credit assignment as debugging](../../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md): the distinction between locating a change and explaining a defect, including the possibility that no component violated its own guarantee. Keep the worked quotation case here if it helps readers trace a real failure.
-- [Recursive decomposition](../../theory/definitions/system-decomposition.md): a short reverse use of the existing sorting example. If equal keys change order, a permutation guarantee for every stage can still hold. If a record disappears, those guarantees and the assumed pipeline cannot all describe what happened. Leave the definition itself intact.
+- [System decomposition](../../theory/definitions/system-decomposition.md): a short reverse use of the existing sorting example. If equal keys change order, a permutation guarantee for every stage can still hold. If a record disappears, those guarantees and the assumed pipeline cannot all describe what happened. Leave the definition itself intact.
 - [Diagnostic richness](../../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md): distinguish evidence available to the investigator from a diagnosis inferred and used. The four-condition framework can retain the separate requirement that criticism shape a later round.
 - [What does a diagnosis change about search?](../decomposition-and-search/what-does-a-diagnosis-change-about-search.md) owns the unresolved distinction between two ways to pursue improvements. Keep it independent of the fate of the terminology. These destinations are proposals, not edits to the library.

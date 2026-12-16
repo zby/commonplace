@@ -75,7 +75,7 @@ The theorem concerns finite endogenous variables with finite domains and recursi
 
 The constructed treatment examples are demonstrations of logical possibility. They are not clinical studies or comparisons of real AI and human physicians. The chapter neither measures the benefit of retaining rival theories nor supplies a procedure for ranking experiments by cost, precision, or expected information. A disagreement must concern distinguishable distributions under a feasible intervention before it can guide such an experiment. Finite-sample uncertainty and the credibility of the causal assumptions remain additional problems.
 
-Causal identification does not justify the supplied variables, graph, or intervention semantics. As the [formal-assessment note](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) emphasizes, an internally valid inference can still misrepresent the intended claim. Nor does a result for one specified mechanism replacement test alternative system decompositions.
+Causal identification does not justify the supplied variables, graph, or intervention semantics. As the [formal-assessment note](../theory/formal-systems-assess-explanatory-reach-through-causal-and-proof.md) emphasizes, an internally valid inference can still misrepresent the intended claim. Nor does a result for one specified mechanism replacement test other choices of variables and mechanisms.
 
 The complete captured chapter refers several proofs and constructions to appendices in a separately cited version. Those appendices are not present here. Text extraction also loses graphical structure and some mathematical typography, so exact diagram-dependent derivations require consulting the original PDF.
 

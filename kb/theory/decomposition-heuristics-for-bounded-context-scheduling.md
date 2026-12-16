@@ -75,7 +75,7 @@ The intelligent-delegation framework (Tomasev, Franklin, and Osindero, 2026) add
 ## Open Questions
 
 - Which classes of lossy derived items preserve enough structure for later synthesis?
-- How should a scheduler detect the stopping condition for recursive decomposition — when overhead exceeds compositional-complexity benefit?
+- How should a scheduler detect the stopping condition for recursive task splitting — when overhead exceeds compositional-complexity benefit?
 - Do the heuristics transfer to soft-oracle tasks where per-step correctness cannot be verified mechanically?
 
 ---

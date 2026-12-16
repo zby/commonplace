@@ -1,5 +1,5 @@
 ---
-description: Benchmark proving LLM compositional reasoning collapses with depth (not token count), recovered by recursive decomposition with focused context — quantitative evidence for scheduling model predictions
+description: Benchmark proving LLM compositional reasoning collapses with depth (not token count), recovered by recursive task splitting with focused context — quantitative evidence for scheduling model predictions
 source: https://arxiv.org/html/2602.01075v2
 captured: "2026-03-04"
 capture: web-fetch
@@ -61,7 +61,7 @@ The `/connect` discovery run (2026-03-09) found **10 genuine connections** to KB
 
 **New connections not yet linked from notes (8):**
 
-- [Bounded-context orchestration model](../theory/bounded-context-orchestration-model.md) — **exemplifies**: ConvexBench's agentic framework is a concrete instance of the conditional select/call normal form: a symbolic scheduler manages the recursion stack and sub-expression tracking, while bounded LLM calls handle the semantic judgment. Its full-performance recovery is evidence for focused recursive decomposition in this hard-oracle setting, not evidence that the normal form is generally superior.
+- [Bounded-context orchestration model](../theory/bounded-context-orchestration-model.md) — **exemplifies**: ConvexBench's agentic framework is a concrete instance of the conditional select/call normal form: a symbolic scheduler manages the recursion stack and sub-expression tracking, while bounded LLM calls handle the semantic judgment. Its full-performance recovery is evidence for focused recursive task splitting in this hard-oracle setting, not evidence that the normal form is generally superior.
 
 - [Decomposition rules for bounded-context scheduling](../theory/decomposition-heuristics-for-bounded-context-scheduling.md) — **exemplifies**: Demonstrates several rules empirically: "separate selection from joint reasoning" (parse deterministically, then ask LLM about convexity), "use symbolic operations wherever exactness is available" (deterministic AST parsing), "exploit clean frames recursively" (recursive verification with focused context outperforms flat). The ablation finding that finer decomposition (10-character sub-functions) consistently outperforms coarser provides quantitative evidence for aggressive decomposition.
 
@@ -83,7 +83,7 @@ The `/connect` discovery run (2026-03-09) found **10 genuine connections** to KB
 
 - [MAKER ingest](meyerson-maker-million-step-llm-zero-errors.ingest.md) — **complements**: Both demonstrate that decomposition + focused context solves problems one-shot cannot. Both operate in the hard-oracle regime. Key difference: MAKER uses redundancy (voting) to handle errors; ConvexBench uses focused context to prevent errors.
 
-- [Induction bias in sequence models ingest](induction-bias-sequence-models-ebrahimi-2026.ingest.md) — **complements**: Ebrahimi et al. explain WHY transformers fail at compositional reasoning (kappa near 1 means length-isolated learning). ConvexBench demonstrates WHAT that failure looks like (F1 collapse with depth) and HOW to work around it (recursive decomposition with clean frames). Mechanism vs manifestation+mitigation.
+- [Induction bias in sequence models ingest](induction-bias-sequence-models-ebrahimi-2026.ingest.md) — **complements**: Ebrahimi et al. explain WHY transformers fail at compositional reasoning (kappa near 1 means length-isolated learning). ConvexBench demonstrates WHAT that failure looks like (F1 collapse with depth) and HOW to work around it (recursive task splitting with clean frames). Mechanism vs manifestation+mitigation.
 
 **Synthesis opportunities:**
 
@@ -119,7 +119,7 @@ The `/connect` discovery run (2026-03-09) found **10 genuine connections** to KB
 
 - **Token usage as a proxy for reasoning effort.** The "lazy reasoning" diagnosis rests on observing token usage plateaus, but token count is a crude proxy. The paper does not analyse the actual reasoning traces to confirm whether models are genuinely reasoning less or simply repeating different patterns. Chain-of-thought inspection could have strengthened this claim.
 
-- **No comparison to non-recursive structured approaches.** The paper compares one-shot, decomposition, agentic recursive, and focused-context approaches, but does not test iterative (non-recursive) approaches — e.g., processing the expression left-to-right with a running summary, or using a different traversal order. The claim that "recursive decomposition" is necessary (vs. any structured decomposition) is not tested.
+- **No comparison to non-recursive structured approaches.** The paper compares one-shot, decomposition, agentic recursive, and focused-context approaches, but does not test iterative (non-recursive) approaches — e.g., processing the expression left-to-right with a running summary, or using a different traversal order. The claim that recursive task splitting is necessary (vs. any structured decomposition) is not tested.
 
 ## Recommended Next Action
 

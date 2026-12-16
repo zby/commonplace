@@ -28,7 +28,7 @@ The workshop began with a wider question: how to state the specialized system Co
 ## What would close it
 
 1. "Theory builder" is deregistered: the vocabulary row is removed, the four-condition framework and checks remain usable, and each dependent is treated or listed with an owner. See [the decisions and remaining choices](./deregistering-theory-builder.md#decisions-and-remaining-choices).
-2. Use prose or the existing schema label for criticism during cleanup. The [decomposition and search workshop](../decomposition-and-search/README.md) develops the idea through recursive decomposition and debugging. Neither deregistration nor the description waits on a decision about registering a term.
+2. Use prose or the existing schema label for criticism during cleanup. The [decomposition and search workshop](../decomposition-and-search/README.md) develops the idea through system decomposition and debugging. Neither deregistration nor the description waits on a decision about registering a term.
 3. A description of Commonplace built from registered terms is placed where the root README and the main article can use it. See [description.md](./description.md).
 4. The resulting library edits are made, or listed with an owner. Then this directory is deleted.
 

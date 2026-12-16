@@ -30,7 +30,7 @@ And once those decisions are the caller's, there is nothing left for a library t
 
 Every forcing case the tool-loop family enumerates is then recovered by ordinary host-language composition, with no scheduler abstraction:
 
-- **sub-agent / recursive decomposition** → call `agent()` recursively; "spawn another tool loop" is a function call, so [a child loop with its own surface](./agent-is-a-tool-loop.md) is just re-invocation
+- **sub-agent / recursive task splitting** → call `agent()` recursively; "spawn another tool loop" is a function call, so [a child loop with its own surface](./agent-is-a-tool-loop.md) is just re-invocation
 - **different capability surface** → pass a different `tools` argument (the central forcing case)
 - **selective state projection** → build the next prompt from your own variables; nothing is inherited unless you pass it, which is why [session history need not be the default next context](./session-history-should-not-be-the-default-next-context.md)
 - **branch and merge** → call `agent()` twice, reconcile in code
