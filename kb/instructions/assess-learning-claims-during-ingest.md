@@ -20,12 +20,12 @@ placed after `Connections Found` under the ingest-report type contract, with
 its paired `learning_claims: true` frontmatter field, and does not authorize
 further source collection.
 
-Read [Theory builder](../theory/definitions/theory-builder.md) as the
-current comparison basis for the source's system. When fine-grained
-localization or selective repair matters, also read
+Read [Four conditions for criticism of stated theories](../theory/definitions/theory-builder.md)
+as the current four-condition analytical framework for the source's system. When
+fine-grained localization or selective repair matters, also read
 [Addressable theory](../theory/definitions/addressable-theory.md). Load these
-definitions at execution rather than copying their content into this
-instruction. They govern our use of the terms but remain open to challenge
+notes at execution rather than copying their content into this
+instruction. They guide our assessment but remain open to challenge
 by the source.
 
 Read [Learning inside a fixed decomposition inherits its mistakes](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md)
@@ -45,7 +45,7 @@ Procedure:
    concept fits, explain the difference using the nearest relevant
    distinction without forcing equivalence. Distinguish our interpretation
    from the source's claims.
-3. Judge the source's system against the theory-builder definition
+3. Judge the source's system against the four-condition framework
    condition by condition: localized content, consumption, content-directed
    criticism, and iteration. Give each condition its own evidence strength
    and do not infer one from another. Iteration counts when the result of
@@ -80,5 +80,5 @@ Procedure:
 
 Relevant Notes:
 
-- [Theory builder](../theory/definitions/theory-builder.md) — rests-on: the four conditions judged one by one, without treating membership as evidence of improvement
+- [Four conditions for criticism of stated theories](../theory/definitions/theory-builder.md) — rests-on: the four conditions judged one by one, without treating them as evidence of improvement
 - [Learning inside a fixed decomposition inherits its mistakes](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — rests-on: learning assessments distinguish improvements within an effective update space from evidence for choices fixed outside it

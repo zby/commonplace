@@ -1,8 +1,9 @@
-# Checks for the theory-builder definition
+# Checks for the four-condition framework
 
-Maintenance material for [theory builder](./theory-builder.md). Apply the
-checks when changing that definition, including cross-references that change
-its meaning. Report affected cases before revising their expected
+Maintenance material for the [four-condition framework](./theory-builder.md)
+(formerly the registered "theory builder" definition, deregistered 2026-12-16).
+Apply the checks when changing that framework, including cross-references that
+change its meaning. Report affected cases before revising their expected
 classifications; keep case numbers stable and make changes to assumptions
 explicit.
 
@@ -16,12 +17,12 @@ reclassified under the new definition. Cases 17–35 are new.
 
 ## Purpose
 
-The definition names the arrangement Commonplace builds, so that the research
-program's conjectures can be stated about it and tested against named
-alternatives. The main conjecture is that such an arrangement learns, in
-Simon's sense of improving its capacity for future action. Classifying outside
-systems and staying close to Popper are constraints on how the definition is
-written. They do not decide its scope.
+The framework states four independent conditions for Popperian conjecture and
+refutation on stated theories, so that analyses and research conjectures can
+distinguish them from named alternatives. A separate empirical question is
+whether a system meeting these conditions improves its capacity for future
+action. Classifying outside systems and staying close to Popper are
+constraints on how the framework is written. They do not decide its scope.
 
 ## Tests for any change to the definition
 
@@ -84,7 +85,7 @@ system improves.
 | 14 | A formulated theory licenses revisions only by proof from premises closed to criticism | Outside | Condition 3, excluded by stipulation. Proof-governed switching alone does not establish this closure in a complete system |
 | 15 | A new theory is retained and consumed; the system has a working criticism process that has not yet been applied to it | Inside | Condition 3 requires the process, not that it has run on every theory |
 | 16 | A conjecture produces most of the improvement; criticism follows and changes only reliance on it | Inside | Membership does not depend on how improvement is attributed |
-| 17 | A system meets all four conditions, and its criticism and revisions never improve later work | Inside; learning is not established | Test 1: improvement is not a condition. This is the case the program's experiments must be able to find |
+| 17 | A system meets all four conditions, and its criticism and revisions never improve later work | Inside; improvement is not established | Test 1: improvement is not a condition. This is the case the program's experiments must be able to find |
 | 18 | Commonplace today: operators perform criticism and selection, and method texts guide the work and are revised in response to criticism | Inside; reflective; not autonomous | The boundary follows the operation, so operators performing internal operations are inside |
 | 19 | A builder's users only supply problems and judge products; all internal operations are computational | Inside; autonomous | Users stay outside the boundary; test 5 |
 | 20 | A builder's method texts are fixed and never criticized, while its theories about its subject are | Inside; not reflective | Test 5 |

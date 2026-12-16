@@ -5,11 +5,11 @@ type: types/tag-readme.md
 
 # Theory builder
 
-After a failure, did the agent reconsider an assumption or just try another option? A [theory builder](../theory/definitions/theory-builder.md) acts on theories it states in natural or formal language. It can locate those statements, criticize what they say and let the result shape the next round. Whether it learns is a separate question.
+After a failure, did the agent reconsider an assumption or just try another option? The [four-condition framework](../theory/definitions/theory-builder.md) tests whether a system acts on theories it states in natural or formal language, locates those statements, criticizes what they say and lets the result shape the next round. Whether it improves is a separate question.
 
 Use this tag for substantive work on these systems, their theories, how they criticize them and what it means to understand a program. This is a child of [self-improving systems](./self-improving-systems-README.md). Keep both tags.
 
-Whether every theory builder uses a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) remains open. For the research program on how systems search for proposals, evaluate them and retain changes, start with [improvement loop](./improvement-loop-README.md).
+Whether criticism of stated theories always operates through a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) remains open. For the research program on how systems search for proposals, evaluate them and retain changes, start with [improvement loop](./improvement-loop-README.md).
 
 ## What can a critic point to?
 
@@ -29,7 +29,7 @@ Whether every theory builder uses a [proposal-selection loop](../theory/a-propos
 - [A citation at the decision point](../theory/citing-retained-theory-at-the-decision-point-is-a-mediation-trace.md) is evidence the agent consulted the theory, not that it used it well. [Withhold or replace the text](../theory/retained-theory-intervention-isolates-one-explicit-surface.md) to test its contribution without assuming it was the only place the idea survived.
 - [Truth, test record and fit](../theory/a-claims-test-record-does-not-determine-its-fit-in-a-working-theory.md) — a claim can [help a system choose what to try](../theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) when no fixed check settles the issue. [Usefulness is not an independent test](../theory/system-use-provides-evidence-of-theory-fit-not-an-independent-test.md) of the claim.
 - [Disconnected evidence](../theory/disconnected-witnesses-do-not-establish-a-causal-path-through-theory.md) — do the examples of use, criticism and later revision belong to the same sequence of decisions? [Even a connected sequence](../theory/a-complete-theory-path-does-not-establish-improved-capacity.md) need not show improved capacity.
-- [Commonplace's research questions](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) separate building theories from learning. One proposed payoff: after conditions change, [revising a theory may take fewer observations than starting over](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md).
+- [Commonplace's research questions](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) separate building theories from improvement. One proposed payoff: after conditions change, [revising a theory may take fewer observations than starting over](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md).
 
 ## Does the coding agent understand the project?
 

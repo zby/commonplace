@@ -7,7 +7,7 @@ tags: [self-improving-systems, learning-theory, warranted-autonomy, evaluation]
 
 # A claim without external assessment carries three obligations
 
-A [theory builder](./definitions/theory-builder.md) can have some of its
+A system that states, criticizes, and revises theories ([four-condition framework](./definitions/theory-builder.md)) can have some of its
 claims assessed from outside its boundary. Full external assessment of a
 claim supplies three items:
 
@@ -195,7 +195,7 @@ the limit, not the usual condition.
 
 Relevant Notes:
 
-- [Theory builder](./definitions/theory-builder.md) — defined-in: the system whose claims these obligations bind, and the operation-based boundary that separates internal review from outside assessment
+- [Four conditions for criticism of stated theories](./definitions/theory-builder.md) — grounds: the system operations whose claims these obligations bind, and the operation-based boundary that separates internal review from outside assessment
 - [Software house](./definitions/software-house.md) — defined-in: one arrangement whose users supply all three items
 - [Theory warrant is tracked at the finest granularity evidence licenses](./theory-warrant-tracked-at-the-finest-granularity-evidence-licenses.md) — grounds: the supported unit may be a claim, conjunction, or model
 - [Derivation and inheritance give starting warrant; evidence earns scope](./derivation-and-inheritance-give-starting-warrant-earns-scope.md) — grounds: candidate retention below a use threshold

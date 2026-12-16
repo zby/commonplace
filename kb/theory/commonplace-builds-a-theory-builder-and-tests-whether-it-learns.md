@@ -7,7 +7,7 @@ tags: [learning-theory, self-improving-systems, theory-builder, reflection]
 
 # Commonplace builds a theory builder and tests whether it learns
 
-> **Due for rewriting.** This note was written before [selection-based learning](./definitions/selection-based-learning.md) was defined. The open question is [whether every theory builder uses a proposal-selection loop](../reference/vocabulary-unifications/selection-based-learning-and-theory-builder.md).
+> **Due for rewriting.** This note was written before [selection-based learning](./definitions/selection-based-learning.md) was defined as a view and before "theory builder" was deregistered (2026-12-16; see the [writing decision](../reference/vocabulary-collisions/theory-builder.md)). For the mechanism Commonplace builds, see the [proposal-selection loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md).
 
 Commonplace builds a [theory builder](./definitions/theory-builder.md): a
 continuing system whose theories are stated in localized units, guide what it

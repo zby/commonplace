@@ -28,8 +28,8 @@ the layer shows. The claim is universal over those conditions. A
 counterexample is a tool that lacks the layer and performs a role below
 without the failure that role names.
 
-[Theory building](./definitions/theory-builder.md) (propose, derive,
-criticize, blame, revise, select) remains the registered name for the
+The [four-condition framework](./definitions/theory-builder.md) (propose, derive,
+criticize, blame, revise, select) covers the
 operations of roles 1, 5 and 6. Roles 2, 3 and 4 consume a different part
 of the layer: which status a resolution has, and what a check can
 establish. They need status and warrant tracking, not conjecture and
@@ -122,10 +122,10 @@ fixed decomposition
 ([inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md)).
 
 **6. Application.** Theory building is itself a kind of knowledge work the
-layer supports. A theory builder states theories in localized units, acts
+layer supports. A system meeting the four conditions states theories in localized units, acts
 on them, criticizes what they say and lets the result shape the next round.
 Commonplace is the first worked case: it builds such a system and tests
-whether it learns
+whether it improves
 ([research companion](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)).
 Without the layer, a theory's status lives in the actor's context and ends
 with the episode.
@@ -190,7 +190,7 @@ partial: the layer improves allocation under a goal, not the goal.
 
 Relevant Notes:
 
-- [theory builder](./definitions/theory-builder.md) — defined-in: the registered term for the operations of roles 1, 5 and 6, narrower than the epistemic layer
+- [Four conditions for criticism of stated theories](./definitions/theory-builder.md) — grounds: the four-condition framework for the operations of roles 1, 5 and 6, narrower than the epistemic layer
 - [commitment, not derivation, creates new ground truth](./commitment-not-derivation-creates-new-ground-truth.md) — grounds: the derivable/decided split that roles 2 and 3 consume
 - [lightweight search control does not license adoption](./lightweight-search-control-does-not-license-adoption.md) — grounds: search judgment, the guessed status that role 1 consumes
 - [open-ended improvement allocates search before evaluation](./open-ended-improvement-allocates-search-before-evaluation.md) — grounds: premise 2, choosing before decisive evidence

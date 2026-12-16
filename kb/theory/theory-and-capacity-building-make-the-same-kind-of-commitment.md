@@ -33,7 +33,7 @@ Refactoring is the disciplined case on the constructive side: backtracking over 
 
 ## Theory building is one causal path between the two forms
 
-Capacity does not have to be built through theory: search, optimization, and trajectory reuse can turn experience into constructive commitments directly. A [theory builder](./definitions/theory-builder.md) works one path: it states theories, acts on them, criticizes what they say, and lets the result of criticism shape the next round. The builder learns along this path when that process, including the criticism that occurs, causes improved capacity:
+Capacity does not have to be built through theory: search, optimization, and trajectory reuse can turn experience into constructive commitments directly. Criticism of stated theories ([four-condition framework](./definitions/theory-builder.md)) works one path: the system states theories, acts on them, criticizes what they say, and lets the result of criticism shape the next round. It improves along this path when that process, including the criticism that occurs, causes improved capacity:
 
 ```text
 experience
@@ -44,7 +44,7 @@ experience
   -> theory revision
 ```
 
-Its value is empirical: if direct use of retained experience produces comparable capacity at comparable cost, the path loses support. [Commonplace builds a theory builder and tests whether it learns](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) along this path; being a theory builder does not settle that question. A theory that survives criticism stays on the path without a text revision, because the recorded result still shapes later reliance on it.
+Its value is empirical: if direct use of retained experience produces comparable capacity at comparable cost, the path loses support. [Commonplace's research program](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) tests whether this path improves capacity; meeting the four conditions does not settle that question. A theory that survives criticism stays on the path without a text revision, because the recorded result still shapes later reliance on it.
 
 The reverse path runs regardless. A constructive commitment creates machinery, the machinery produces new experience, and that experience can support, narrow, or defeat the theory that guided the construction. The two kinds of commitment can co-evolve without collapsing into one kind of retained state.
 

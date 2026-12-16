@@ -91,8 +91,8 @@ This general check does not require a learning-theory note.
 
 **Learning or adaptation source:** Fork 5 follows the conditional
 `assess-learning-claims-during-ingest.md` instruction, which requires the
-`kb/notes/definitions/theory-builder.md` definition and, when fine-grained
-localization or selective repair matters,
-`kb/notes/definitions/addressable-theory.md`. It additionally reads
-`kb/notes/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md` in
+`kb/theory/definitions/theory-builder.md` four-condition framework and, when
+fine-grained localization or selective repair matters,
+`kb/theory/definitions/addressable-theory.md`. It additionally reads
+`kb/theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md` in
 the source checkout or its installed `kb/commonplace/notes/` counterpart.

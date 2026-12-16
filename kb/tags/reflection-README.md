@@ -45,5 +45,5 @@ Notes on reflective systems: systems that read and change their own organization
 - [continual-learning](./continual-learning-README.md) — the retention mechanisms of a deployed learner; reflection asks whether what they change is represented and addressable
 - [warranted-autonomy](./warranted-autonomy-README.md) — which reflective revisions a computational actor may make without a human deciding
 - [improvement-loop](./improvement-loop-README.md) — the loop structure through which reflective revision is carried out
-- [theory-builder](./theory-builder-README.md) — a reflective theory builder applies criticism to its own method texts
+- [theory-builder](./theory-builder-README.md) — where criticism targets a system's own method texts
 - [software-factory](./software-factory-README.md) — where reflection targets reusable production machinery

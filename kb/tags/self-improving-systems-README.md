@@ -17,7 +17,7 @@ Work that meets any of these five child areas' inclusion rules also qualifies, i
 - [Reflection](./reflection-README.md) — how does the system inspect and revise itself through a representation of its own workings? [Locating a specific rule to challenge](../theory/reflection-buys-addressability.md) is different from adjusting behavior indirectly.
 - [Warranted autonomy](./warranted-autonomy-README.md) — which human decisions can we justify handing over to a program? [Removing an approval wait](../theory/removing-approval-waits-can-leave-required-human-evaluation-in-place.md) may leave the need for human judgment intact.
 - [Software factory](./software-factory-README.md) — what production machinery can a family of products share? [Building a factory](../theory/factory-construction-does-not-establish-knowledge-acquisition.md) doesn't show that the builder learned how to produce that family.
-- [Theory builder](./theory-builder-README.md) — how can a system state, criticize and revise the theories it uses? This earlier account is due for revision. For the current account of how changes are selected, start with the improvement loop.
+- [Theory builder](./theory-builder-README.md) — how can a system state, criticize and revise the theories it uses? For the current account of how changes are selected, start with the improvement loop.
 
 ## What changed besides the answer?
 

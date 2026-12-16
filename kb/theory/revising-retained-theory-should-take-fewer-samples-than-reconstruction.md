@@ -20,21 +20,21 @@ This note studies an arrangement that retains
 [addressable theories](./definitions/addressable-theory.md): formulated
 assumptions, scope conditions, and parts that can be inspected and revised
 individually. Theories may be expressed in natural language, causal models,
-or programs. The arrangement is a
-[theory builder](./definitions/theory-builder.md): it states its theories,
+or programs. The arrangement meets the
+[four-condition framework](./definitions/theory-builder.md): it states its theories,
 acts on them, criticizes what they say, and lets the result of criticism
-shape the next round. Two design choices above the definition's minimums characterize this
+shape the next round. Two design choices above the framework's minimums characterize this
 arrangement: fine-grained addressability, and the high grade of
 [persistence](./definitions/theory-builder.md#persistence), where the
 assembled theory and its testing record are kept for later problems. The
-definition also admits builders that replace a criticized theory whole, and
+framework also covers systems that replace a criticized theory whole, and
 builders whose results persist less: they rebuild the theory from retained
 criticism, or keep nothing beyond one run. This note tests the persistence
 and revision comparison against reconstruction from records of inputs and
 outcomes only, which carry nothing that criticism produced across runs
 (leaving the addressability-grain contrast against whole-replacement builders
 to the [companion note](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)).
-Operating a theory builder does not guarantee learning: whether it improves
+Meeting these conditions does not guarantee improvement: whether the arrangement improves
 capacity for future action is a separate empirical claim.
 
 The full pathway runs from observations through theory search and
@@ -127,7 +127,7 @@ scope condition. The extent and collateral effects of updates must be
 assessed behaviorally. This does not classify unknown model-internal
 processing: an opaque model may formulate and criticize theories privately.
 Evidence of weights or missing visible rationale does not by itself settle
-whether a system meets the theory-builder conditions.
+whether a system meets the four conditions.
 
 [Addressability](./definitions/addressable-theory.md) makes particular
 assumptions and scope conditions available for revision, and comes in degrees.
@@ -205,8 +205,8 @@ observations and operating cost must be tracked separately.
 and inference budget. Keep the initial source-derived theory fixed across
 arms that retain it unchanged, allow additions only, or permit revision.
 Compare persistence grades separately. Against reconstruction from retained
-formulated criticisms, another theory builder whose assembled theory does not
-persist, the contrast asks what keeping the assembled theory buys. Against
+formulated criticisms—another arrangement meeting all four conditions whose assembled theory does not
+persist—the contrast asks what keeping the assembled theory buys. Against
 reconstruction from records containing only inputs and outcomes, the
 persistence baseline, it asks what keeping the work of criticism buys. A
 reconstructor that states, criticizes, and revises within a run is still a
@@ -249,7 +249,7 @@ Before testing, specify the family weights, recovery criterion, target observati
 Relevant Notes:
 
 - [Selecting theories by explanatory-reach should beat source fit under structured shifts](./selecting-theories-by-explanatory-reach-should-beat-source-fit.md) — extends: the separate statistical conjecture testing whether explanatory-reach selection chooses better-transferring candidates before reuse
-- [Theory builder](./definitions/theory-builder.md) — defined-in: the arrangement studied; membership requires iteration, not high persistence or fine-grained addressability
+- [Four conditions for criticism of stated theories](./definitions/theory-builder.md) — grounds: the arrangement studied; the framework requires iteration, not high persistence or fine-grained addressability
 - [Addressable theory](./definitions/addressable-theory.md) — defined-in: the chosen structural property whose payoff is conjectured
 - [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: what evaluating claimed generality requires, and which retention alone does not supply
 - [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: the property that carries the conjectured gain, and the negative test that judges it

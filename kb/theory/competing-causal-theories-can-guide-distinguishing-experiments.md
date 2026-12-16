@@ -1,5 +1,5 @@
 ---
-description: "Why observationally equivalent mechanisms can tell a theory builder what to test next: a noisy binary example separates evidence acquisition from choosing or verifying an explanation."
+description: "Why observationally equivalent mechanisms can tell a system criticizing stated theories what to test next: a noisy binary example separates evidence acquisition from choosing or verifying an explanation."
 type: types/note.md
 traits: [title-as-claim, has-comparison, has-external-sources]
 tags: [learning-theory, self-improving-systems, theory-builder, evaluation]
@@ -50,7 +50,7 @@ The limitation concerns evidence and assumptions, not output format. A probabili
 
 ## Commonplace's design consequence
 
-For Commonplace's [theory builder](./definitions/theory-builder.md), which consumes and criticizes stated theories and uses the results in later work, our design consequence is that retained theories should help determine what evidence to seek next. When competing explanations matter to a decision, their disagreements should guide a feasible discriminating test. Retaining the predictions, intervention assumptions, testing rule, and results gives later criticism a basis for revising the explanations or the test. This applies established causal inference and critical testing to KB operation. Whether retention improves performance relative to reconstructing theories remains part of [Commonplace's research program](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md).
+For Commonplace, which consumes and criticizes stated theories and uses the results in later work ([four-condition framework](./definitions/theory-builder.md)), our design consequence is that retained theories should help determine what evidence to seek next. When competing explanations matter to a decision, their disagreements should guide a feasible discriminating test. Retaining the predictions, intervention assumptions, testing rule, and results gives later criticism a basis for revising the explanations or the test. This applies established causal inference and critical testing to KB operation. Whether retention improves performance relative to reconstructing theories remains part of [Commonplace's research program](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md).
 
 In Schmidhuber's [Driven by Compression Progress](../sources/driven-by-compression-progress.ingest.md), the controller actively seeks experiences expected to improve compression (§2.7), and progress compares old and new compressors on the same history (Appendix A.5). Our connection is that causal disagreement offers a concrete way to locate such opportunities. A tentative theory can guide productive experiments even when it offers no better compression of existing observations. Choosing a promising test, measuring the resulting learning progress, and judging what its results warrant remain separate tasks. A compression gain does not establish causal identification or replace criticism of the experiment's assumptions.
 

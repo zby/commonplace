@@ -41,6 +41,6 @@ Notes on handing decisions from humans to a computational actor: which decisions
 - [self-improving-systems](./self-improving-systems-README.md) — the parent; this tag holds its actor-allocation question
 - [reflection](./reflection-README.md) — the self-revision whose decisions this tag allocates between humans and computation
 - [improvement-loop](./improvement-loop-README.md) — the loop functions (search, evaluation, retention) that can be handed to a computational actor
-- [theory-builder](./theory-builder-README.md) — an autonomous theory builder is the case where computation performs every internal operation
+- [theory-builder](./theory-builder-README.md) — where computation performs every internal operation on stated theories
 - [software-factory](./software-factory-README.md) — where production decisions move from human developers to agents
 - [continual-learning](./continual-learning-README.md) — the deployed learning whose updates need an authorizing actor

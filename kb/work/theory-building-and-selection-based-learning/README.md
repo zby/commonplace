@@ -54,12 +54,12 @@ All files were revised on 2026-12-16 to the vocabulary of `5e32186b9`. Where a f
 - The note now titled [A proposal-selection loop requires possible rejection, not covariance or replication](../../theory/selection-based-learning-turns-on-rejection-not-covariance.md) was written, from two new ingests.
 - The vocabulary table and the collision ledger now separate "learning", the process, from "improvement", the outcome.
 - The definition type spec asks for a search of the words a definition fixes and for a stated relation to overlapping definitions.
-- The unification ledger holds an entry on whether every theory builder uses a proposal-selection loop. It was reworded with the definition. Deregistering makes it moot.
+- "Theory builder" was deregistered (2026-12-16): removed from `AGENTS.md` and the unification ledger, added to the [collision ledger](../../reference/vocabulary-collisions/theory-builder.md), reframed in place as the unregistered four-condition framework and checks, updated across the analysis schema, ingest instructions, tags, and theory notes. See [deregistration-change-packet.md](./deregistration-change-packet.md).
 
 ## Not done, and known limits
 
-- Nothing has been deregistered. The theory-builder definition, its checks and the vocabulary row are unchanged.
-- The eight articles that use the term were counted and not read.
+- The eight articles and `commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md` (full rewrite) remain to be updated or checked by their owners.
+- Placement of [description.md](./description.md) for the root README and main article is still open.
 - Campbell's "Evolutionary Epistemology" (1974) was identified as bearing on selection by criteria applied before use. It was not read, and nothing here may be attributed to it.
 
 ## Bookkeeping

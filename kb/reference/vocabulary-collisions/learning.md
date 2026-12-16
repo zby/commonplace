@@ -9,7 +9,7 @@ Write "learning" and "learns" for the process: a retained change that alters wha
 
 ## Senses
 
-Process: [selection-based learning](../../theory/definitions/selection-based-learning.md) takes learning as "changes that alter what a system can do on later occasions" and describes that process in terms of alternatives and retention. [Simon's definition](../../theory/learning-is-not-only-about-generality.md) reads the same way: a change in capacity, not an increase. Outcome: whether a [theory builder](../../theory/definitions/theory-builder.md) improves its capacity for future action. The analysis records use `learning` for this outcome. Ordinary: what a person or project found out.
+Process: [selection-based learning](../../theory/definitions/selection-based-learning.md) takes learning as "changes that alter what a system can do on later occasions" and describes that process in terms of alternatives and retention. [Simon's definition](../../theory/learning-is-not-only-about-generality.md) reads the same way: a change in capacity, not an increase. Outcome: whether a system meeting the [four-condition framework](../../theory/definitions/theory-builder.md) improves its capacity for future action. The analysis records use `learning` for this outcome. Ordinary: what a person or project found out.
 
 ## Why these uses are retained
 

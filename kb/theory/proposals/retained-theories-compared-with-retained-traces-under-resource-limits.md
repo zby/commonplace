@@ -109,7 +109,7 @@ untested behavior.
 
 The conjecture is that, for some demands, explanatory content preserves more
 of what later decisions need per unit of total cost than competing retained
-forms. The [theory-builder research
+forms. Commonplace's [research
 program](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)
 also treats the effect on sample efficiency as an empirical conjecture.
 [Structured shifts](../revising-retained-theory-should-take-fewer-samples-than-reconstruction.md)
@@ -126,8 +126,8 @@ retrieval, interpretation, maintenance, and consistency costs.
 
 ## Separate the two reconstruction comparisons
 
-The storage container does not decide whether a system is a
-[theory builder](../definitions/theory-builder.md).
+The storage container does not decide whether a system meets the
+[four-condition framework](../definitions/theory-builder.md).
 Indexed traces can expose theories and their criticisms as retained,
 addressable knowledge. A theory can also be reconstructed from retained
 criticism without retaining the assembled theory. Both arrangements meet the
@@ -142,7 +142,7 @@ different questions:
 
 - **Assembled theory and testing record versus retained criticisms.** This
   asks what keeping the assembled theory buys over reconstructing it from
-  criticism already done. Both arms are theory builders.
+  criticism already done. Both arms meet all four conditions (including content-directed criticism).
 - **Assembled theory and testing record versus inputs and outcomes only.**
   This asks what keeping the work of conjecture and criticism buys over
   doing that work again. What the second arm retains holds no stated theory
@@ -201,6 +201,6 @@ not a universal boundary between learning and nonlearning arrangements.
 
 Relevant Notes:
 
-- [Theory builder](../definitions/theory-builder.md) — defined-in: membership, including reconstruction from retained criticism, is distinct from whether an arrangement learns
+- [Four conditions for criticism of stated theories](../definitions/theory-builder.md) — grounds: meeting the conditions, including reconstruction from retained criticism, is distinct from whether an arrangement improves capacity
 - [Addressable theory](../definitions/addressable-theory.md) — defined-in: the graded structural property supporting targeted criticism
 - [Retaining episode evidence keeps a distilled rule open to re-examination](../retaining-episode-evidence-keeps-a-distilled-rule-open-to.md) — grounds: records remain evidence behind retained abstractions

@@ -15,9 +15,9 @@ place. A failure can guide a search over candidate parts.
 
 The KB needs the term to keep a structural property apart from an epistemic
 status. Every theory the KB retains is a [tentative theory](./tentative-theory.md);
-only some are addressable. A [theory builder](./theory-builder.md) requires
-only the minimum grade (its condition 1).
-Finer grades are Commonplace's design commitment, not a membership condition.
+only some are addressable. The [four-condition framework](./theory-builder.md) requires
+only the minimum grade (condition 1, localized content).
+Finer grades are Commonplace's design commitment, not a requirement of that framework.
 The expected benefit is that criticism can name a part, so a revision keeps what
 still works while changing what failed; whether that benefit arrives is an
 empirical question.
@@ -117,7 +117,7 @@ a preference for minimal revision from them.
 Relevant Notes:
 
 - [Tentative theory](./tentative-theory.md) — contrasts: the epistemic status, which requires no structure
-- [Theory builder](./theory-builder.md) — extends: the system whose condition 1 is addressability's minimum; Commonplace's design commits to finer grades
+- [Four conditions for criticism of stated theories](./theory-builder.md) — extends: the analytical framework whose condition 1 is addressability's minimum; Commonplace's design commits to finer grades
 - [System decomposition](./system-decomposition.md) — defined-in: the single-atom case and what an account of coupling adds to a list of parts
 - [Representational form](./representational-form.md) — contrasts: notation supplies an editable unit, not an identifiable commitment
 - [Decomposition-based answerability](./decomposition-based-answerability.md) — contrasts: whether an edit's consequences can be predicted from the parts

@@ -10,9 +10,9 @@ tags: [self-improving-systems, warranted-autonomy, theory-builder, learning-theo
 A theory can guide a useful change without the system learning from criticism
 of that theory. Evidence of theory use, a relevant outcome, a response to
 criticism, and later use support successively more complete accounts of the
-process. A [theory builder](./definitions/theory-builder.md) states its
+process. A system meeting the [four-condition framework](./definitions/theory-builder.md) states its
 theories, acts on them, criticizes what they say, and lets the result of
-criticism shape the next round. The definition does not require that
+criticism shape the next round. Those conditions do not require that
 this improves anything. Learning, in the sense of improved capacity for future action from the process
 of conjecture and criticism, is a further claim. A complete observed sequence
 can still fail to improve that capacity.
@@ -22,9 +22,9 @@ aspects of the system itself, and that self-representation has a two-way causal
 connection to those aspects inside the declared boundary. As the
 [reflective-system definition](./definitions/reflective-system.md)
 states, this is an architectural capacity; it need not already have been
-exercised. For a theory builder, the
+exercised. In the four-condition framework, the
 [reflective qualifier](./definitions/theory-builder.md#qualifiers) places this
-connection in consumption and criticism: the builder's operations consume its
+connection in consumption and criticism: the system's operations consume its
 method texts, and criticism tests those texts against records of its own
 operation. The connection is not kept up automatically, so text and operation
 can diverge until criticism finds the gap. Evidence for a particular reflective
@@ -167,10 +167,10 @@ The construction is not an observed recurrent learning result.
   about an external target need not be reflective unless that target helps
   determine the modifying system's own behavior; the two-way causal connection
   must still hold.
-- Iteration is a theory-builder condition, and reconstruction from retained
+- Iteration is condition 4 of the framework, and reconstruction from retained
   criticism meets it. Retaining the assembled theory across problems with
   fine-grained addressability is a design commitment of the chosen
-  arrangement, not a condition of being a theory builder.
+  arrangement, not a requirement of the four conditions.
 - Criticism can be delayed. A later demand or maintenance failure may provide
   the relevant challenge, and claims must stay within what it tested.
 - Identity across records helps establish a connected path; it does not
@@ -190,7 +190,7 @@ The construction is not an observed recurrent learning result.
 
 Relevant Notes:
 
-- [Theory builder](./definitions/theory-builder.md) — defined-in: the builder conditions and the reflective qualifier, kept distinct from process evidence and from the improvement claim
+- [Four conditions for criticism of stated theories](./definitions/theory-builder.md) — grounds: the four conditions and the reflective qualifier, kept distinct from process evidence and from the improvement claim
 - [Reflective system](./definitions/reflective-system.md) — defined-in: the architectural capacity that a reflective learning claim additionally requires
 - [Reflection buys addressability](./reflection-buys-addressability.md) — grounds: explicit retention makes particular claims available for criticism without supplying correctness
 - [Disconnected witnesses do not establish a full causal path through theory](./disconnected-witnesses-do-not-establish-a-causal-path-through-theory.md) — extends: what joins evidence of recurrent use must identify

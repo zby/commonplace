@@ -18,8 +18,7 @@ Follow the matching term for its writing decision.
 | [projection](./vocabulary-collisions/projection.md) | Executor choice, context view, LLM call, installed skill, and mathematical map |
 | [provisional](./vocabulary-collisions/provisional.md) | Revocable search judgment and ordinary uncertainty |
 | [refinement](./vocabulary-collisions/refinement.md) | Program refinement, iterative improvement, and theory repair |
+| [theory builder](./vocabulary-collisions/theory-builder.md) | Deregistered bundle, Naur's program theory, and ordinary use |
 | [worker](./vocabulary-collisions/worker.md) | Delegated agent and ordinary actor |
 
-Add a term when a workshop, review, or writing task identifies competing uses and decides to retain both. Remove the entry when a rename, definition, or retirement resolves the collision. Record the reason in the commit.
-
-The [vocabulary invariant](../theory/vocabulary-collisions-prevented-at-write-time-not-read-time.md) explains which collisions matter. The [write-time collision controls proposal](./proposals/write-time-vocabulary-collision-controls.md) considers graded reservation.
+Add a term when competing uses are retained; remove it when resolved and record the reason in the commit. See the [vocabulary invariant](../theory/vocabulary-collisions-prevented-at-write-time-not-read-time.md) and [write-time collision controls](./proposals/write-time-vocabulary-collision-controls.md).

@@ -1,0 +1,31 @@
+# Change packet: deregister "theory builder"
+
+Implementing the operator's decision (2026-12-16) to deregister `"theory builder"`, preserve the four-condition framework and 35 checks as an unregistered analytical framework, keep `"theory-builder conditions"` as the analysis schema's local label (Option A), and rewrite claim-bearing uses in theory notes.
+
+1. **Authoritative declaration.** Registered in `AGENTS.md` (Vocabulary table), defined in `kb/theory/definitions/theory-builder.md` (`type: types/definition.md`), checked by `kb/theory/definitions/theory-builder-checks.md`, and cross-referenced in `kb/reference/vocabulary-unification-ledger.md`.
+2. **Declared scope and its enforcement.** `AGENTS.md` requires every agent to use registered terms in their defined sense. No code validator enforces the term; enforcement is via `AGENTS.md`, `kb/reference/vocabulary-collision-ledger.md`, and consumer instructions (`assess-learning-claims-during-ingest.md`, `agentic-analysis-records.md`).
+3. **Consumer classes.**
+   - *Resolvers and validators*: `rg -il 'theory[- ]builder' src scripts` → 0 hits.
+   - *Schemas and derived copies*: `rg -il 'theory[- ]builder' kb/agentic-system-analyses/instructions kb/agentic-system-analyses/types kb/types` → 4 hits (`agentic-analysis-records.md`, `maintain-analysis-method.md`, `agentic-system-epistemic-report.md`, `agentic-system-synthesis.md`). Update `agentic-analysis-records.md` (Option A: keep `theory-builder conditions 1–4` as a local schema label without citing a registered definition; rename the two qualifier rows to `Method criticism (conditions 1–4)` and `Computational autonomy`), and update `maintain-analysis-method.md`.
+   - *Emitters*: 0 hits in `src/` and `scripts/`.
+   - *Explicit migration scripts*: Not needed; direct targeted edits.
+   - *Promoted skills and procedures*: `rg -il 'theory[- ]builder' kb/instructions` → 2 hits (`assess-learning-claims-during-ingest.md`, `draft-ingest-report.md`). Update both to refer to the four-condition framework rather than a registered definition.
+   - *Collection contracts and type specs*: 0 hits in `kb/types/` and collection `COLLECTION.md` files; 2 hits in `kb/agentic-system-analyses/types/` (keep local schema label).
+   - *Control-plane templates and root `AGENTS.md`*: 1 hit (`AGENTS.md`; 0 hits in `src/`). Remove the `Theory builder` row from `AGENTS.md`.
+   - *Reference pages and accepted ADRs*: `kb/reference/vocabulary-unification-ledger.md` (remove resolved row), `kb/reference/vocabulary-unifications/selection-based-learning-and-theory-builder.md` (delete), `kb/reference/vocabulary-collision-ledger.md` + new `kb/reference/vocabulary-collisions/theory-builder.md` (add writing decision), `kb/reference/vocabulary-collisions/learning.md` (update reference), `kb/reference/epistemic-stance.md` (update pointer), `kb/reference/proposals/reusable-commitment-support-across-kinds-of-knowledge-work.md` (historical/unadopted proposal, update link text or leave scoped).
+   - *Tests and fixtures*: `tests/scenarios/ingest-a-source.md` (1 hit, stale `kb/notes/definitions/theory-builder.md` path — fix path and wording).
+   - *Tags*: 8 hits in `kb/tags/` (`theory-builder-README.md` plus 7 other tag heads). Keep `theory-builder` tag name, inclusion condition, and membership; update prose in `theory-builder-README.md` (including the two delegated learning→improvement fixes) and `self-improving-systems-README.md` / `reflection-README.md` / `warranted-autonomy-README.md` where they cite the removed definition.
+   - *Theory notes*: 46 hits in `kb/theory/` (21 tag-only, 20 body hits with 26 claim-bearing sentences per `substitution-test.md`, plus 5 definition/checks/program/precedents files). Reframe `theory-builder.md` and `theory-builder-checks.md` in place; rewrite the 26 claim-bearing sentences.
+   - *Articles*: 8 hits in `kb/articles/`. Out of scope for this pass; tracked in `deregistering-theory-builder.md` Decision 4.
+4. **Byte-pinned consumers.** 281 files link to `definitions/theory-builder`, including historical retained analysis records. Keeping `kb/theory/definitions/theory-builder.md` and `kb/theory/definitions/theory-builder-checks.md` at their existing paths avoids breaking any link or byte pin on retained analyses.
+5. **Spellings of the old value.** Searched `theory[- ]builder` (case-insensitive) across `AGENTS.md`, `README.md`, `src`, `scripts`, `tests`, `kb`. Active hits: 79 files outside `sources/`, `reports/`, `work/`, `workflow-state/`, `agentic-systems/`, and retained `agentic-system-analyses/` records (plus 4 active analysis instruction/type files).
+6. **Generated and projected forms.** No generated index or scaffold template in `src/` contains `theory-builder`.
+7. **Fresh install.** Unaffected (`src/` has 0 hits; `commonplace-init` does not emit `theory-builder`).
+8. **Existing installs and clones.** Clones pull the updated `AGENTS.md`, collision record, and reframed framework note directly.
+9. **Diagnostic promises.** `commonplace-validate` validates all modified KB artifacts (frontmatter, links, types, source grounding).
+10. **Acceptance probe.** Not applicable for `commonplace-init` (no scaffold/template changes); validate all modified KB files with `commonplace-validate` and run a post-edit `rg` rescan.
+11. **Drift guard.** `kb/reference/vocabulary-collision-ledger.md` and `kb/reference/vocabulary-collisions/theory-builder.md` record the write-time rule for future authors and reviewers.
+12. **Historical witnesses.** Retained analysis records (803 files, 471 with `theory-builder conditions`), `kb/agentic-systems/` archive (58 files), `kb/sources/` ingests, `kb/reports/`, `kb/log.md`, `kb/messages/`, and `kb/work/` stay untouched as historical records.
+13. **Identity by convention.** Keeping `kb/theory/definitions/theory-builder.md` at its path with `type: types/note.md` preserves inbound links; nothing in `src/` treats directory `kb/theory/definitions/` as a `definition`-type constraint.
+14. **Shared exclusions of a derived predicate.** Not applicable (no new derived predicate introduced).
+15. **Side effects of relocation on gated or pinned artifacts.** Avoided by reframing `theory-builder.md` and `theory-builder-checks.md` in place without relocating them.
