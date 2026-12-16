@@ -5,7 +5,7 @@ type: types/note.md
 
 # Deliberative
 
-Do not use "deliberative" as a technical term. Write "learning through a proposal-selection loop", for what was named "deliberative learning" until 2026-11-22. Write "deliberative agent" or "deliberative democracy" in full when those senses are meant.
+Do not use "deliberative" as a technical term. Write "learning through a proposal-selection loop" for what was named "deliberative learning" until 2026-11-22. Write "deliberative agent" or "deliberative democracy" in full when those senses are meant.
 
 ## Senses
 
@@ -13,7 +13,7 @@ Retired technical sense: "deliberative learning" named learning through a [propo
 
 ## Why the technical sense was retired
 
-"Deliberative" was chosen for the shared image of weighing. The definition also covers a system with one fixed measure, which applies it and weighs nothing, so the name promised more than the definition required. "Selection-based" names the mechanism and does not tie the term to self-improvement.
+"Deliberative" was chosen for the shared image of weighing. The loop also covers a system with one fixed measure, which applies it and weighs nothing, so the name promised more than the mechanism requires. “Proposal-selection loop” names that mechanism without requiring self-improvement. “Selection-based learning” now names the view.
 
 ## When to reconsider
 

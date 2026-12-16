@@ -295,10 +295,9 @@ collapsed into one:
   — states the necessary preference working definition adopted here,
   with its four verdicts and the split between missing evidence and
   contested trade-offs.
-- [Selection-based learning needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md)
-  — explains why costly search means a selection step compares only the
-  alternatives reached rather than ranking every possible state, grounded
-  in [selection-based learning](../theory/definitions/selection-based-learning.md).
+- [A proposal-selection loop needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md)
+  — why the judge can compare the alternatives reached without ranking
+  every possible state.
 - [Testing Autonomous Selection-Based Learning](./testing-autonomous-selection-based-learning.md)
   — sets out the broader experimental program beyond admission and inquiry:
   targeted correction, criterion revision (including a proposed first

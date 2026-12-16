@@ -9,7 +9,7 @@ After a failure, did the agent reconsider an assumption or just try another opti
 
 Use this tag for substantive work on these systems, their theories, how they criticize them and what it means to understand a program. This is a child of [self-improving systems](./self-improving-systems-README.md). Keep both tags.
 
-The definition and its companions predate [selection-based learning](../theory/definitions/selection-based-learning.md) and are due for revision. For the current research program on how systems search for proposals, evaluate them and retain changes, start with [improvement loop](./improvement-loop-README.md).
+Whether every theory builder uses a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) remains open. For the research program on how systems search for proposals, evaluate them and retain changes, start with [improvement loop](./improvement-loop-README.md).
 
 ## What can a critic point to?
 

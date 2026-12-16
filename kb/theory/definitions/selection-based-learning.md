@@ -6,8 +6,8 @@ tags: [self-improving-systems, learning-theory, improvement-loop]
 
 # Selection-based learning
 
-<!-- Maintenance: when changing this definition, please apply the checks in
-[selection-based-learning-checks.md](./selection-based-learning-checks.md).
+<!-- Maintenance: [loop checks](./selection-based-learning-checks.md)
+test mechanism claims, not whether the view can be used.
 This term was named "deliberative learning" until 2026-11-22 and
 "judgment-governed self-improvement" on that day. -->
 
@@ -19,7 +19,7 @@ This term was named "deliberative learning" until 2026-11-22 and
 >
 > **Retention:** What persists, and how does it affect later work?
 
-The alternatives may be changes the learner actually tries or possibilities the analyst uses to describe an update. Say which. A description need not be unique, and the learner need not represent the alternatives itself. The view does not assume that every learner admits a useful description of this kind.
+The alternatives may be changes the learner actually tries or possibilities the analyst uses to describe an update. The learner need not represent the alternatives itself. Comparing accounts can reveal where their predictions differ, for example when an alternative becomes unavailable. The view does not assume that every learner admits a useful description of this kind.
 
 For example, consider an ordinary gradient step with a fixed positive step size. The alternatives in one account are all possible displacements of the weights. The account favors a predicted decrease in loss but penalizes large moves: the chosen displacement minimizes the linear estimate of loss plus the squared length of the displacement divided by twice the step size. The new weights govern later predictions. The optimizer can compute the step directly without testing or rejecting even one alternative.
 
@@ -64,7 +64,7 @@ Proposals may come from outside the boundary; selection is the step that must si
 Relevant Notes:
 
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: the anatomy of the loop and its boundary cases
-- [Selection-based learning needs only a local comparison](../selection-based-learning-needs-only-a-local-comparison.md) — extends: why evaluation needs only a local comparison among reached candidates, with or without a global value function
+- [A proposal-selection loop needs only a local comparison](../selection-based-learning-needs-only-a-local-comparison.md) — extends: why evaluation needs only a local comparison among reached candidates, with or without a global value function
 - [Defining improvement for open-ended work](../defining-improvement-for-open-ended-work.md) — grounds: what a claim of improvement requires when no single score settles the choice
 - [Necessary preference can guide improvement without a global measure](../necessary-preference-can-guide-improvement-without-a-global-measure.md) — mechanism: one formal comparison across compatible measures
 - [Learning is not only about generality](../learning-is-not-only-about-generality.md) — grounds: the sense of learning the term uses

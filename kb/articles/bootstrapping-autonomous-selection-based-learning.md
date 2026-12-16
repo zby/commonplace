@@ -6,6 +6,7 @@ byline: Zbigniew Lukasiak
 brief: bootstrapping-autonomous-selection-based-learning.brief.md
 source_notes:
   - kb/theory/definitions/selection-based-learning.md
+  - kb/theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md
   - kb/theory/definitions/self-improving-system.md
   - kb/theory/definitions/reflective-system.md
   - kb/theory/definitions/single-loop-and-double-loop-learning.md

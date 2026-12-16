@@ -7,6 +7,9 @@ tags: [self-improving-systems, improvement-loop, learning-theory]
 
 # A proposal-selection improvement loop requires search, evaluation, and operative retention
 
+<!-- Maintenance: apply the [loop checks](./definitions/selection-based-learning-checks.md)
+when revising the mechanism or its boundary. -->
+
 A **proposal-selection improvement loop** generates candidate changes, evaluates them with a possibility of rejection and makes accepted changes operative. A [selection-based view of learning](./definitions/selection-based-learning.md) can describe an update in terms of alternatives without establishing that this loop runs. In a **direct update**, evidence determines the change without a proposal facing rejection. A [self-improving system](./definitions/self-improving-system.md) needs changes responsive to evidence bearing on an improvement objective, not necessarily a proposal-selection loop.
 
 A proposal-selection loop requires three functions: **search** brings a candidate change into consideration, **evaluation** supplies grounds for accepting or rejecting it, and **operative retention** preserves an accepted change with behavioral authority. Remove any one and the loop does not close — a change nobody proposed, nobody could reject, or nobody will ever act on.
@@ -42,7 +45,7 @@ Evaluation judges whether a proposed or already applied change would improve lat
 
 Ask what the verdict controls. A validator can block a patch. A ranking can rule out one checkpoint even if a replacement must win. Neither multiple measures nor a separate actor or stage is required. A single judgment that an observation is worth recording can decide whether to record it. By contrast, five bug reports may trigger drafting a rule without evaluating the text that gets installed.
 
-Distinguish a checker's ability to reject proposals in its input domain from the possibility of receiving such a proposal. A compiler may block invalid programs even when the generator guarantees valid syntax. The approval rule remains, but that check cannot filter this generator's output. A history of successful compilations alone does not establish that guarantee.
+The rejection test concerns the proposals the decision is specified to handle. Suppose installation requires compiler approval and the compiler can reject source text with syntax errors. That satisfies the selection condition even if the current generator guarantees valid syntax. The check cannot filter this generator's output. A history of successful compilations alone does not establish that guarantee. If the interface itself admits only syntactically valid programs, a syntax check alone cannot reject anything in its domain and fails the test.
 
 **Oracle** is shorthand for the component or procedure that supplies the evidence or judgment. It may be a proof system, test, validator, empirical measurement, rubric, model evaluator, human review, or some combination. The [oracle-strength spectrum](./oracle-strength-spectrum.md) grades these mechanisms, while [the boundary of automation is the boundary of verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) explains why constructing an adequate oracle is often harder than generating candidates.
 
@@ -50,7 +53,7 @@ Any judgment remains scoped to what the check establishes. An oracle may accept 
 
 ## Operative retention makes the change consequential
 
-Acceptance alone does not make a change consequential. Operative retention combines persistence with an authority path through which the retained result can affect later behavior. In [behavioral authority](./definitions/behavioral-authority.md) terms, the change needs a **consumer**, a **channel**, and a **force**.
+Acceptance alone does not make a change consequential. Operative retention combines persistence with an authority path through which the retained result can affect later behavior. In [behavioral authority](./definitions/behavioral-authority.md) terms, the change needs a **consumer**, a **channel**, and a **force**. The store need not be readable: a checkpoint used for later predictions can carry a change just as a handbook used in later reviews can.
 
 - A reviewed note that no future reader or prompt-assembly step loads has no consumer.
 - An approved patch that is never merged has no channel.

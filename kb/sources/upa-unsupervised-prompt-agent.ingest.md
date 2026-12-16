@@ -34,7 +34,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-UPA is a concrete case for [selection-based learning needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md): parent–child judgments can guide exploration without assigning absolute rewards to prompts. UPA does estimate a scalar ranking at the end, but only for the shortlist. For [Can pairwise comparison harden soft oracles?](../theory/questions/can-pairwise-comparison-harden-soft-oracles.md), the paper supplies a working swapped-order protocol and a downstream accuracy ablation within its fixed prompt-search setup. It does not answer whether pairwise judgments outperform scalar ones at matched cost or agree better with humans.
+UPA is a concrete case for [a proposal-selection loop needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md): parent–child judgments can guide exploration without assigning absolute rewards to prompts. UPA does estimate a scalar ranking at the end, but only for the shortlist. For [Can pairwise comparison harden soft oracles?](../theory/questions/can-pairwise-comparison-harden-soft-oracles.md), the paper supplies a working swapped-order protocol and a downstream accuracy ablation within its fixed prompt-search setup. It does not answer whether pairwise judgments outperform scalar ones at matched cost or agree better with humans.
 
 ## Learning Claims (our opinion)
 

@@ -74,7 +74,7 @@ Such a criterion would be of the second kind. Both compressors are run on the st
 
 **Explanatory-reach.** Judging [explanatory-reach](./first-principles-reasoning-selects-for-explanatory-reach-over.md) is of the third kind. It examines what a theory says: one varies a premise and derives consequences beyond the original problem. The judgment is made before adoption and does not wait for the outcomes of using the theory. That selecting by explanatory-reach should beat selecting by source fit is a conjecture in this KB, not a result.
 
-Level two therefore distinguishes processes inside selection. A process that evaluates only by outcomes, or only by fit to stored cases, can retain what the reach note calls adaptive information, which is useful without explaining why it works. A process whose evaluation examines content can prefer a theory for its reach before the other kinds of evidence show a difference. All three are selection in the KB's sense. Whether the third kind retains better theories is the open conjecture just cited.
+Level two therefore distinguishes ways to evaluate a proposed change. A process that evaluates only by outcomes, or only by fit to stored cases, can retain what the reach note calls adaptive information, which is useful without explaining why it works. A process whose evaluation examines content can prefer a theory for its reach before the other kinds of evidence show a difference. All three can govern adoption in a proposal-selection loop. Whether the third kind retains better theories is the open conjecture just cited.
 
 ## Natural selection plausibly satisfies the definition for one class of changes
 
@@ -96,7 +96,7 @@ Four qualifications apply.
 
 - The map covers the senses in two sources and in this KB. It is not a survey. Works known to bear on it were not read: Campbell on blind variation and selective retention, Hull, Langman and Glenn (2001), Jerne (1967), Dennett, and Sutton and Barto on reinforcement learning. None of them supports any claim here.
 - Darden and Cain's Table I and Figure 1 were not read, so nothing here relies on them. The authors built the schema to apply to the clonal and neuronal cases, so its fit to those cases is not an independent test of it.
-- Both sources concern organisms, immune systems, brains and search algorithms. Every application to selection-based learning and to agent systems is ours.
+- Both sources concern organisms, immune systems, brains and search algorithms. Every application to proposal-selection loops and to agent systems is ours.
 - Placements under the KB's sense need a named system and class of changes. The table's two example columns name a class of changes and a kind of system; the hill-climber's placement also assumes that later work uses the controller it keeps, and it holds for the horizon over which that work runs: within one task if only that task uses the controller, across tasks if later tasks do. "Reinforcement learning" or "evolution" alone names neither.
 
 ## Open Questions
@@ -111,7 +111,7 @@ Relevant Notes:
 
 - [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: the analytical view, distinguished here from evidence for a loop
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: rejection as an operation distinct from producing the next candidate, and the Homeostat as the excluded case
-- [Selection-based learning needs only a local comparison](./selection-based-learning-needs-only-a-local-comparison.md) — extends: what the evaluation must compare, where this note says what it may examine
+- [A proposal-selection loop needs only a local comparison](./selection-based-learning-needs-only-a-local-comparison.md) — extends: what the evaluation must compare, where this note says what it may examine
 - [The self-improving-system definition classifies its boundary cases without ad hoc exceptions](./the-self-improving-system-definition-classifies-its-boundary-cases.md) — grounds: the existing placement of evolutionary adaptation as proposal-selection at lineage scope
 - [Gödel machines are a proof-governed case of reflective self-modification](./goedel-machines-are-a-proof-governed-case-of-self-modification.md) — exemplifies: evaluation that examines the candidate before any use
 - [Selecting theories by explanatory-reach should beat source fit under structured shifts](./selecting-theories-by-explanatory-reach-should-beat-source-fit.md) — extends: the conjecture that a criterion applied to a theory's content selects better theories

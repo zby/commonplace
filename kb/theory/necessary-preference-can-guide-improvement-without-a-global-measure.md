@@ -58,5 +58,5 @@ Relevant Notes:
 
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — exemplifies: agreement across compatible measures is one formal check inside an LLM's on-balance judgment when exact trade-offs are unknown
 - [Defining improvement for open-ended work](./defining-improvement-for-open-ended-work.md) — extends: this note proposes one working definition answering that note's question (indexing to the alternative, fixing the definition for a test, and clear wins without forced closure)
-- [Selection-based learning needs only a local comparison](./selection-based-learning-needs-only-a-local-comparison.md) — extends: why selection needs only a comparison among candidates at hand; this note supplies one such comparison
+- [A proposal-selection loop needs only a local comparison](./selection-based-learning-needs-only-a-local-comparison.md) — extends: why selection needs only a comparison among candidates at hand; this note supplies one such comparison
 - [Self-improvement is relative to a declared objective](./self-improvement-is-relative-to-a-declared-objective.md) — grounds: why the objective must be identifiable independently of the change it judges

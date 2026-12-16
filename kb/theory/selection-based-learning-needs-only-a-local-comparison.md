@@ -5,7 +5,7 @@ traits: [title-as-claim]
 tags: [self-improving-systems, learning-theory, improvement-loop, evaluation, robust-comparison]
 ---
 
-# Selection-based learning needs only a local comparison
+# A proposal-selection loop needs only a local comparison
 
 People often picture selection as choosing the best state from all possible states, guided by a global value function that assigns every state a number and orders every pair. A [selection-based account](./definitions/selection-based-learning.md) need not assume such a ranking. In a proposal-selection loop with costly search, only a few candidate changes may be reached at a time. Evaluation therefore never has to rank the whole space of possible systems; it needs only to compare the alternatives at hand—typically one proposed change against leaving the system as it is, or a small batch of candidates against each other and the current state.
 

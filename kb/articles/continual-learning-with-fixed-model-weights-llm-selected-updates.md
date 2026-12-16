@@ -7,6 +7,7 @@ source_notes:
   - kb/theory/definitions/self-improving-system.md
   - kb/theory/definitions/reflective-system.md
   - kb/theory/definitions/selection-based-learning.md
+  - kb/theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md
   - kb/theory/definitions/representational-form.md
   - kb/theory/selection-based-learning-needs-only-a-local-comparison.md
   - kb/theory/base-llm-competences-for-autonomous-selection-based-learning.md
@@ -383,10 +384,10 @@ these four bars yet. The bet and both conditional arguments remain untested.
   — explains how Commonplace moves update decisions from the human operator
   to computation one kind at a time, tested by withholding the operator.
 - [Selection-based learning](../theory/definitions/selection-based-learning.md)
-  and
-  [Selection-based learning needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md)
-  — the view of learning and why costly search means
-  evaluation compares only the candidates reached.
+  and the [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md)
+  — the view and the particular mechanism the experiment requires.
+- [A proposal-selection loop needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md)
+  — why the evaluator need not rank every possible change.
 - [What a fixed-weight selection loop still needs from its base model](../theory/base-llm-competences-for-autonomous-selection-based-learning.md)
   and
   [Credit assignment without a chain rule is a debugging problem over an interdependent store](../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md)

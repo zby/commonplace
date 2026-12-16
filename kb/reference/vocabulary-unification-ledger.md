@@ -10,7 +10,7 @@ Consult this table during vocabulary reviews and definition revisions. Pending c
 | Terms | Proposed common account or relation |
 |---|---|
 | <a id="addressability-and-block-and-interface-decomposition"></a><a id="addressability-and-near-decomposability"></a>[Addressability and block-and-interface decomposition](./vocabulary-unifications/addressability-and-block-and-interface-decomposition.md) | Organisation into meaningful parts with manageable interactions may support both targeted revision and local inspection. |
-| [Selection-based learning and theory builder](./vocabulary-unifications/selection-based-learning-and-theory-builder.md) | Undecided relation: at a matched horizon the theory builder may be a kind of selection-based learner; rejection is unchecked. |
+| [Proposal-selection loops and theory builders](./vocabulary-unifications/selection-based-learning-and-theory-builder.md) | Undecided: at a matched horizon, does every theory builder use criticism to accept or reject proposed changes? |
 
 ## Maintenance
 

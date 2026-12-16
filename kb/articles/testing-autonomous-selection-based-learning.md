@@ -1,10 +1,11 @@
 ---
-description: "Research program article: separates membership, edit outcomes, and autonomous LLM judgment in Commonplace; defines comparisons for admission, targeted correction, criterion revision, and net gain, plus a proposed first routing-check experiment"
+description: "How to test whether Commonplace runs a human-assisted proposal-selection loop, whether edits improve later work and whether an LLM can take over the operator's decisions"
 type: articles/types/article.md
 status: draft
 byline: Zbigniew Lukasiak
 source_notes:
   - kb/theory/definitions/selection-based-learning.md
+  - kb/theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md
   - kb/theory/definitions/single-loop-and-double-loop-learning.md
   - kb/theory/defining-improvement-for-open-ended-work.md
   - kb/theory/selection-based-learning-needs-only-a-local-comparison.md
@@ -42,7 +43,7 @@ one, and changing a procedure from changing how future repairs are judged.
 
 Three claims need different evidence.
 
-**Membership today.** Under
+**Does a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) operate today?** Under
 [Commonplace's declared frame](../reference/commonplace-declared-frame.md)—which
 specifies the people and programs counted as inside the system—Commonplace
 comprises its agents, command-line tools, and human operator, editing a
@@ -52,9 +53,9 @@ operator or an agent can reject proposals, later tasks consume what is
 kept, and a misleading check can be revised for future edits. The
 [2026-08-30 revision](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md)
 records one such episode, with the operator selecting among candidate
-revisions to Commonplace's own machinery. That establishes capacity for a
-human-assisted system—a modest claim that any engineering team maintaining
-a handbook also meets.
+revisions to Commonplace's own machinery. That shows a human-assisted
+loop in operation. It does not show that computation can replace the
+operator's judgment.
 
 **Whether a particular edit improved the system.** Admitting a reversible edit can
 be a sound decision while its payoff remains unknown
