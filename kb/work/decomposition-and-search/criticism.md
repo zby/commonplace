@@ -10,7 +10,7 @@ A debugger also has a conjecture about the defect. A failed repair can challenge
 
 ## A failure in a check that passed
 
-On 24 August a sweep found all 59 entries well formed, yet five of 183 purportedly verbatim extracts were absent from their pinned sources. Four silently cleaned up capture artifacts; one joined separated passages. The [historical reconstruction](../findings-and-theory/conversation-trial/solo/which-change-would-let-the-error-through-again.md) points to the repairs (`516699536`) and the later occurrence check (`8148829c3`).
+On 24 August a sweep found all 59 entries well formed, yet five of 183 purportedly verbatim extracts were absent from their pinned sources. Four silently cleaned up capture artifacts; one joined separated passages. The historical reconstruction in [findings-and-theory](../findings-and-theory/README.md) (local `conversation-trial/solo/which-change-would-let-the-error-through-again.md`) points to the repairs (`516699536`) and the later occurrence check (`8148829c3`).
 
 An editor can reject all five extracts and keep the replacements. What else can the system learn from this failure?
 

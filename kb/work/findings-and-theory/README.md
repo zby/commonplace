@@ -4,19 +4,32 @@
 
 Keep the [conversation findings](findings.md) available for later development. Use them to investigate how to retain a high volume of ideas cheaply, recover the right ones later and decide which deserve more work. The operator rejects treating findings and knowledge as separate substances. Do not assume that a new document type, an exhaustive classification or one note per finding is needed.
 
+Raw trial directories (`field-trial/`, `theory-trial/`, `direction-trial/`, `conversation-trial/`) and the absorbed guard draft (`when-can-we-learn-whether-a-guard-was-needed.md`) are gitignored as local-only data. Tracked files here keep the commissions, analyses and summaries.
+
+## Candidate dispositions (assessed 2026-12-13 to 2026-12-16)
+
+| Candidate / trial thread | Disposition | Result / reason |
+|---|---|---|
+| Guard evidence, replay distortion & rescue-on-demand (`direction-trial` 2 → guard draft) | **Landed** | Incorporated into [the revised guard note](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) |
+| Fixed per-item ranking for pairs (`theory-trial` C) | **Folded in** | Too narrow as a standalone note; exposed the single-note assumption in [how-do-we-value-notes.md](../../theory/questions/how-do-we-value-notes.md) (added set-level valuation under `## Unsettled`) |
+| Live withdrawal / audit disturbance (`direction-trial` 1 & 2, `theory-trial` D) | **Dropped** | Mostly avoidable bundling plus standard off-policy divergence; lesson recorded in [contrived-examples-and-avoidable-bundling.md](contrived-examples-and-avoidable-bundling.md) |
+| Blind second review cost (`theory-trial` A) | **Dropped** | Too specialized |
+| Decision-settling vs. verification facts (`theory-trial` B + F) | **Dropped** | Contrived queue puzzle around a familiar minimal-reproducer point |
+| Conversational inquiry on better divisions of work (`conversation-trial`) | **Dropped** | Guardrails stopped contrived puzzles and the premise-killing critic worked, but all threads stayed in hindsight commit archaeology and produced ordinary refactoring heuristics rather than transferable theory |
+
 ## Current development
 
-- [How do we discover a better division of work?](how-do-we-discover-a-better-division-of-work.md) — proposed Codex inquiry with a persistent conversation, a solo investigation and a fresh continuation of the same exchange.
-- [Clarifying co-evolution](clarifying-co-evolution.md) preserves six leads on how human-designed machinery could help invent its successors, including the first trial and pre-write orientation as cases of rethinking the division of work.
-- [The revised guard note](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) incorporated the main results from [When can we learn whether a guard was needed?](when-can-we-learn-whether-a-guard-was-needed.md) (precondition evidence, replay distortion and rescue-on-first-incompatibility).
 - [Contrived examples and avoidable bundling](contrived-examples-and-avoidable-bundling.md) diagnoses why most `theory-trial` and `direction-trial` drafts drifted into toy puzzles and records four guardrails for future trials.
+- [Clarifying co-evolution](clarifying-co-evolution.md) preserves six leads on how human-designed machinery could help invent its successors, including the first trial and pre-write orientation as cases of rethinking the division of work.
+- [How do we discover a better division of work?](how-do-we-discover-a-better-division-of-work.md) — Codex conversational inquiry commission (completed in local `conversation-trial/`; assessed above).
 
-## Trials
+## Trials (summaries tracked; raw trees gitignored)
 
-- **Completed:** [One hour to decide what to develop](one-hour-to-decide-what-to-develop.md) and [the two investigations](direction-trial/README.md). Both independently chose the audit example.
-- **Closed:** [Conclusions from the first two hours](two-hour-conclusions.md) and [full trial records](field-trial/README.md), preserved for comparison.
-- **Completed:** [One hour to develop an idea](one-hour-theory-trial.md) and [the four contributions](theory-trial/README.md), starting again from the original findings.
-- [What Git history suggests for the next trial](what-git-history-suggests-for-the-next-trial.md) compares the drafts with four weeks of revisions and recorded operator decisions. It proposes letting an investigator choose what to develop across contributions.
+- **Closed (first two hours):** [Conclusions from the first two hours](two-hour-conclusions.md) (raw records in local `field-trial/`).
+- **Completed (third trial):** [One hour to develop an idea](one-hour-theory-trial.md) (four contributions in local `theory-trial/`).
+- **Analysis:** [What Git history suggests for the next trial](what-git-history-suggests-for-the-next-trial.md) compares the drafts with four weeks of revisions and recorded operator decisions.
+- **Completed (fourth trial):** [One hour to decide what to develop](one-hour-to-decide-what-to-develop.md) (two independent investigations in local `direction-trial/`, both choosing the audit example).
+- **Completed (fifth trial):** [How do we discover a better division of work?](how-do-we-discover-a-better-division-of-work.md) (pair, solo and fresh-critic run in local `conversation-trial/`).
 
 ## Questions the case should settle
 
