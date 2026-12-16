@@ -3,6 +3,7 @@ description: "A definition that states what decides a case may let an agent audi
 type: types/note.md
 traits: [title-as-claim, has-comparison]
 tags: [learning-theory, constraining, method-guided-action, evaluation]
+connected: "2026-12-16"
 ---
 
 # LLM agents may put a definition to work much like code
@@ -42,6 +43,8 @@ In a two-model review, a reviewer found just such a conflict. A draft excluded c
 
 Ask fresh instances of the same agent to audit and improve unfamiliar systems. State the goal without using the term being tested. Give one group the definition, another familiar labeled examples alone and a third neither. Hold tools, evidence and budget fixed. Include systems that already meet the requirement through an automatic check, as well as failures and cases with missing evidence. Count needless repairs as errors alongside missed defects.
 
+If only one comparison can be run, compare the definition with labeled examples alone. An agent that does as well from examples shows that the criterion added nothing those cases did not already carry.
+
 Does the definition help the agent invent a discriminating case, identify missing evidence or repair a defect without further prompting? To distinguish the criterion from a hint about where to look, give another group the same topic cue without the criterion. Across tasks, compare the human work saved with the effort of developing and maintaining the definition.
 
 Where an implemented check exists, compare the two on their shared task, including cases where an assumption changes. Success on that comparison would not establish transfer to open-ended redesign. Conversely, success at redesign would not establish the reliability of a mechanical check.
@@ -50,7 +53,7 @@ Where an implemented check exists, compare the two on their shared task, includi
 
 Supplying a definition in a test bypasses the problem of finding it when needed. Even when every run receives it, interpretations can diverge. If a later step depends on a stable verdict, that is a reason to consider codifying the settled part.
 
-The agent must [already have the means to apply the definition](./a-fixed-model-house-must-retain-missing-procedures-for-theory-use.md). And the definition leaves some decisions open. An agent draft cited the selection criterion but assigned the model work a script could do. The definition allows automatic rejection; it does not allocate the work. [Replaying the drafting task](../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) tested the effect of supplying architecture notes, not the definition.
+The agent must [already have the means to apply the definition](./a-fixed-model-house-must-retain-missing-procedures-for-theory-use.md). And the definition leaves some decisions open. An agent draft linked the definition of selection-based learning but assigned the model work a script could do. The definition allows automatic rejection; it does not allocate the work. [Replaying the drafting task](../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) tested the effect of supplying architecture notes, not the definition.
 
 A program can enforce an agreed replay threshold on every run. If the bot starts reviewing a new language, the old examples may no longer represent the code it sees. An agent reconsidering the test can notice that change where a threshold check alone cannot. It can also miss it. Code can check language coverage too, once someone thinks to require it. The trade is which assumptions still get examined when the decision becomes routine.
 
@@ -59,3 +62,7 @@ A program can enforce an agreed replay threshold on every run. If the bot starts
 Relevant Notes:
 
 - [Rules can support questions we have not yet thought to ask](./rules-can-support-questions-we-have-not-yet-thought-to-ask.md) — extends: how to compare rules by the inferences they support before the particular questions are known.
+- [Codify-versus-LLM decision heuristics](./codify-versus-llm-decision-heuristics.md) — extends: supplies the considerations for deciding when the settled part of a definition should become code, which the Scope section leaves open.
+- [LLM-executed methodologies are metacircular interpreters, not compilers](./llm-executed-methodologies-are-metacircular-interpreters.md) — extends: the general account of agents re-interpreting natural-language rules at each use, of which applying a definition is one case.
+- [A compact cue can activate a methodology already in model weights](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — contrasts: explains why the group given only a topic cue may succeed without the criterion, which is the alternative the proposed test must separate.
+- [A check can pass without testing what the user needs](./exact-implementation-does-not-validate-a-requirement.md) — contrasts: separates a faulty check from a requirement that no longer tests what is needed, the case in the last Scope paragraph.
