@@ -31,6 +31,6 @@ In this example we do not need to restore the full formats to predict one crosso
 
 This is enough for the next offspring's label, not necessarily for the next mating. If we discard the offspring's bits, we may not know whether it is identical to a third parent. A learner reusing the calculation must maintain or reconstruct the relevant relation.
 
-The [common space](../system-space-decomposition-and-learning.md) lets us compare operations without changing the property being tracked. It does **not** license collapsing implementations into one point whenever current behaviors match. A useful description of a population may need facts about pairs that a useful description of a single candidate could discard.
+The [common space](./README.md#what-the-examples-share) lets us compare operations without changing the property being tracked. It does **not** license collapsing implementations into one point whenever current behaviors match. A useful description of a population may need facts about pairs that a useful description of a single candidate could discard.
 
 [Other comparisons](./README.md) · [When can parts move independently between parents?](./when-is-recombination-safe.md)

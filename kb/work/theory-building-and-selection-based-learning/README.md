@@ -43,6 +43,7 @@ All files were revised on 2026-12-16 to the vocabulary of `5e32186b9`. Where a f
 - [deregistering-theory-builder.md](./deregistering-theory-builder.md) — the dependents of the term, what each uses it for, the terms that could replace it, and the decisions needed.
 - [description.md](./description.md) — the framework, the research aim, the current bootstrap and what can change in a deployment.
 - [remove-the-withdrawn-phrase-from-the-main-article.md](./remove-the-withdrawn-phrase-from-the-main-article.md) — handoff for the two local edits the main article needs, and the files left outside it.
+- [residual-wording-fixes-from-the-selection-audit.md](./residual-wording-fixes-from-the-selection-audit.md) — seven local wording fixes proposed by the deleted audit of selection-based learning and not yet applied.
 - [naming-consultation.md](./naming-consultation.md) — what two other models proposed for the names, and the errors they found in the first draft.
 - [substitution-test.md](./substitution-test.md) — each use of "theory builder" in the theory notes read with only a proposal-selection loop asserted in its place.
 - [reading.md](./reading.md) — what the library says about theory builders and proposal-selection loops, reflection and the boundary, and the two senses of "learns".

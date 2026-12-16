@@ -6,7 +6,7 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
-- [Decomposition and search](./decomposition-and-search/README.md) — What does diagnosing a failure add when a learner can already mutate, recombine and select parts of a system?
+- [Decomposition and search](./decomposition-and-search/README.md) — Which techniques for finding a better system cost least, and when does reasoning from a decomposition pay?
 
 - [Targeted rollouts](./targeted-rollouts/README.md) — Can we learn which intellectual moves and evaluations help reach an operator’s research target by letting investigations develop before choosing among them?
 

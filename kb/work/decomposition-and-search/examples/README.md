@@ -1,6 +1,6 @@
 # Mathematical relationships between learning processes
 
-These are worked investigations for [System space, decomposition and learning](../system-space-decomposition-and-learning.md). Read them independently. They need not all use the same mathematics. A comparison can succeed by finding the precise point where an analogy fails.
+These are worked investigations of exact cases. Read them independently. They need not all use the same mathematics. A comparison can succeed by finding the precise point where an analogy fails.
 
 | Comparison | What carries across? | Where does it stop? |
 |---|---|---|
@@ -11,6 +11,24 @@ These are worked investigations for [System space, decomposition and learning](.
 | [Forgetting implementation details](./when-can-we-forget-the-implementation.md) | A substitution test tells us when we can predict the next recorded outcome from descriptions alone. | Descriptions sufficient for every single flip can fail for crossover. A relation between parents can supply the missing information. |
 | [Safe recombination](./when-is-recombination-safe.md) | For fixed positions and acceptable systems there is a unique finest partition into freely exchangeable blocks. | A different encoding changes what is exchanged. Pairwise compatibility can miss the whole constraint. |
 | [Repair on either side of an interface](./which-side-of-an-interface-can-repair-a-failure.md) | Working backward gives different tests for upstream, downstream and joint repair. Joint repair with binary verdicts becomes a Boolean constraint problem. | Two successful repairs can undo each other. |
+
+## What the examples share
+
+Every example assumes exact component rules and proves what exists, not what it costs. Much of the mathematics is classical. The [workshop](../README.md#next-measure-the-costs-for-a-store-of-prompts) treats the examples as a baseline for the case where rules hold only approximately.
+
+Two ideas recur. The framework draft that first stated them was deleted on 16 December 2026 because no example used its notation.
+
+**The same system admits several descriptions.** A handbook editor calls the same language model twice, first to propose a rule and then to judge it. A trainer can change the weights. A prompt author can edit the first instruction. A programmer can replace the second call with a test. They start with the same system. Which changes could improve proposals while preserving how a given proposal is judged?
+
+Let `X` be the implementations under comparison. Fix the system boundary, what counts as an identical implementation and the external conditions before comparing learners. Here the deployed artifacts, their arrangement and their retained state identify a point `x`. One shared model and two separately stored copies are different points even if they initially return identical answers. A history leading to `x` is not a component of `x` merely because it produced it.
+
+A common space lets us refer to the same candidate across comparisons. It supplies no preferred coordinates, distance or ranking. One space of systems does not require tasks, settings, populations and histories to be points of that space too.
+
+**Describing an LLM through its weights already presupposes a decomposition.** At the workflow level we can take the behavior of a model call as given. Opening it exposes operations, their parameters and how their results combine. Only with an architecture, layout and execution conventions does a tuple of weight values specify a model. Weight space is not the original space into which we must somehow fit prompts and programs.
+
+**One setting can supply several uses.** A setting can be a weight, a prompt, a program fragment or a choice of connections. In the handbook, one weight tuple supplies both calls. Duplicating the model need not change the path by which a proposal reaches review. It changes which values can be adjusted separately. Runtime coupling is a separate matter: it says what each component receives from the others as they execute.
+
+**What counts as progress.** Try to carry a result from one method to another. Specify which object corresponds to which, what the correspondence preserves and where it first breaks. If a redescription hides the work of finding a solution in the choice of coordinates or objective, identify that cost. An equivalent mathematical description is not evidence that the learner implements the corresponding algorithm.
 
 ## Follow the two questions further
 

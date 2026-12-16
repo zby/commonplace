@@ -58,4 +58,4 @@ The continuous extension matters. Adding `c pᵢ(1 − pᵢ)` leaves every verte
 
 Next question: which independently useful decompositions of a score supply such a computation, rather than merely relocating the cost of evaluating mutations?
 
-[Other comparisons](./README.md) · [Common framework](../system-space-decomposition-and-learning.md)
+[Other comparisons](./README.md) · [What the examples share](./README.md#what-the-examples-share)

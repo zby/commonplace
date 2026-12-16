@@ -39,4 +39,4 @@ Take a deliberately simple family whose two required outputs are the two scalar 
 
 It is the equality of the two outputs throughout this family, **not** the zero gradient, that proves impossibility. Real model calls with shared weights and different prompts need not return equal outputs. The example separates knowing a path exists, calculating a local direction and establishing that the requested repair is possible.
 
-[Other comparisons](./README.md) · [Common framework](../system-space-decomposition-and-learning.md)
+[Other comparisons](./README.md) · [What the examples share](./README.md#what-the-examples-share)

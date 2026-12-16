@@ -28,4 +28,4 @@ A retrospective score can summarize observed choices. A local judgment can direc
 
 This comparison does not decide how to classify learners or change the registered definition.
 
-[Other comparisons](./README.md) · [Common framework](../system-space-decomposition-and-learning.md)
+[Other comparisons](./README.md) · [What the examples share](./README.md#what-the-examples-share)
