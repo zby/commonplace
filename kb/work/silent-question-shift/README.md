@@ -7,6 +7,7 @@ A rehearsal studio is free at both requested times but has too few stools. Shoul
 | To explore | Start here |
 |---|---|
 | What changed across twelve tasks | [Study results and excerpts from the studio checklists](./study/README.md) |
+| What happens when the writer knows the exclusions | [Selection plus exclusions, 36 matched pairs](./exclusions/README.md) |
 | What each model saw and wrote | [Browse all 72 pairs or reproduce the analysis](./study/README.md#how-to-inspect-the-evidence) · [Frozen protocol](./study/protocol.md) |
 | Why we asked models to select checks | [Pilots on wording, irrelevant notes and project priorities](./experiment/README.md) |
 | How to spot a change of question in ordinary work | [Classification guide](#the-mistake) · [Ten worked examples](./examples/README.md) · [Watch checklist](./watch-checklist.md) |
