@@ -10,9 +10,25 @@ An installation can serve as a knowledge base without doing its own learning. In
 
 A reflective installation can apply that same process to its own methods. Today we use Commonplace to develop Commonplace, with the operator participating in proposing, criticizing and selecting changes. Whether an installation working on other problems can sustain improvement without an operator making those judgments is an open question.
 
+## The short phrase
+
+"Reflective selection-based learner" is withdrawn. [Selection-based learning](../../theory/definitions/selection-based-learning.md) now names a view of learning systems, so nothing can be a selection-based learner.
+
+The [main article](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md#what-closes-the-loop) already has a phrase built from current terms. It calls the process **reflective self-improvement by selection**, which makes the system "a [self-improving system](../../theory/definitions/self-improving-system.md) for this class of updates". Proposed, not adopted: use that phrase for the process, and say of the system that it is a reflective system that improves itself through a [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md).
+
+Each part of the phrase carries one claim.
+
+| Part | Claim | Term |
+|---|---|---|
+| self-improvement | The system changes its own instructions, notes and procedures in response to evidence, and later work uses the change. Success is not implied. | [Self-improving system](../../theory/definitions/self-improving-system.md) |
+| by selection | A proposed change is evaluated and can be rejected. This holds for named classes of changes, not for every change the system makes. | [Proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) |
+| reflective | The change passes through a representation of the system's own methods that governs its later work. | [Reflective system](../../theory/definitions/reflective-system.md) |
+
+Two limits. The phrase says nothing about criticism of what a claim says, which is the commitment the selection-based view leaves unnamed. And "self-improvement" reads as an outcome to an outside reader, although the definition excludes that reading.
+
 ## What the description commits us to
 
-**Name what changes.** Under [selection-based learning](../../theory/definitions/selection-based-learning.md), a proposal must be rejectable and an accepted change must affect later work. Fixed procedures do not rule out learning. Consider three questions about a deployed installation:
+**Name what changes.** In a [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), a proposed change can be rejected and an accepted change affects later work. [Selection-based learning](../../theory/definitions/selection-based-learning.md) is the view under which we describe such a loop, not a kind of system. Fixed procedures do not rule out learning. Consider three questions about a deployed installation:
 
 - **Subject:** Can it reject or revise an explanation of its subject and use the result in later answers, even if its research procedures never change?
 - **Method:** Can it change how it investigates such explanations? For example, can it replace a check after finding a class of errors that the check missed?
@@ -24,7 +40,7 @@ These are questions about particular changes, not deployment tiers. A system tha
 
 **Name the reflective path.** A [reflective system](../../theory/definitions/reflective-system.md) can use a representation of some aspect of itself that tracks and can affect its operation. For example, an installation might inspect the actual instructions that govern its reviews, criticize the stated reason for a check, and select revised instructions that later reviews load. A retrospective essay about the check, disconnected from review practice, would not establish this path. This illustrates the [proposed connection to theory building](./hypotheses.md#working-hypotheses-agent-proposals-not-adopted), not a finding about every installation.
 
-The [main article](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) makes the stronger empirical bet: sustained autonomous improvement with fixed model weights, without a single scalar score, eventually outgrowing the initial human-designed machinery. Calling the system a reflective selection-based learner does not establish that result.
+The [main article](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) makes the stronger empirical bet: sustained autonomous improvement with fixed model weights, without a single scalar score, eventually outgrowing the initial human-designed machinery. Describing the system as reflective and as running a proposal-selection loop does not establish that result.
 
 ## Learning by doing
 

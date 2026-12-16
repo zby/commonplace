@@ -2,10 +2,12 @@
 
 At the operator's request an agent (Claude Fable 5.2) sent one brief to two other models through `commonplace-sub-worker`: `gemini-4-neon-high` ("Neon") and `gpt-6.3-astra` ("Astra"). The brief asked for names for the whole system, names for two properties the first draft called unnamed, an account of how the parts work together, whether the system needs a registered term, and errors in the draft. This file summarizes the answers. The full answers are retained under `kb/workflow-state/data/current/sub-worker/`.
 
+**Status, 2026-12-16.** The phrase both models ranked highest is withdrawn: selection-based learning now names a view, so nothing is a "selection-based learner". One of Neon's other candidates, "reflective self-improvement by selection", is the phrase the main article uses, and [description.md](./description.md#the-short-phrase) now proposes it. The rest of the answers do not depend on the withdrawn phrase.
+
 ## Where both agree
 
 - The whole system needs no registered term. Describe it from its parts. Neon's reason: the properties vary independently across other systems, so a bundle must be unpacked again for every comparison.
-- For comparison, "reflective selection-based learner" is the best description. Both rank it first or second.
+- For comparison, "reflective selection-based learner" is the best description. Both rank it first or second. *Withdrawn; see the status note above.*
 - What is retained needs no new name. Astra: "theories and procedures with stated reasons". Neon: existing terms already cover it.
 - The kind of evaluation deserves a name.
 - A plain phrase for readers is a separate job from a registered term.

@@ -28,7 +28,7 @@ The dependents use the term for four different jobs.
 | Condition | Schema label | Relation to other terms |
 |---|---|---|
 | 1 | Localized content | Localized form, and the minimum grade of [addressable theory](../../theory/definitions/addressable-theory.md) |
-| 2 | Consumption | A decision depends on what the stated theory says. [Selection-based learning](../../theory/definitions/selection-based-learning.md) requires later use of a retained change, which need not be a stated theory. |
+| 2 | Consumption | A decision depends on what the stated theory says. A [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) requires that an accepted change is made operative, and the change need not be a stated theory. |
 | 3 | Content-directed criticism | An objection identifies what it challenges and why. A score can reject a variant without doing this. The [parallel inquiry](../decomposition-and-search/criticism.md) considers what deserves a separate definition. |
 | 4 | Iteration | The result of criticism shapes a subsequent round. The horizon tells us how long something persists, not whether the next round uses what the criticism established. |
 
@@ -51,7 +51,7 @@ Counts are files containing the term, taken 2026-12-16.
 | Articles | 8 | Three have the term in the title. Not read for this file. | Decision 4 below |
 | `kb/reference/`: epistemic stance and two proposals | 3 | Pointers to the definition or to an article | Reword after decision 1 |
 | `tests/scenarios/ingest-a-source.md` | 1 | Cites a stale path, `kb/notes/definitions/theory-builder.md` | Fix the path or the scenario |
-| Unification ledger row and record | 2 | The undecided relation to selection-based learning | Remove; the commit records the resolution |
+| Unification ledger row and record | 2 | The undecided question whether every theory builder uses a proposal-selection loop | Remove; the commit records the resolution |
 | Collision record for "learning" | 1 | Mentions the term in its account of senses | Check after decision 1 |
 | Retained analyses | 803 | Historical records. 471 contain the label "theory-builder conditions". | Leave unchanged |
 | `kb/agentic-systems/` | 58 | 199 uses, mostly in the retained report archive | Leave the archive unchanged; the authored reviews were not read |
@@ -69,7 +69,7 @@ No Python file under `src/`, `scripts/` or `tests/` contains the term.
 
 **3. The tag.** The earlier delegation says to preserve the tag's name, inclusion condition and membership. Deregistering the term does not require changing them, because the tag already marks a topic. If the tag head should stop citing the definition, that is a wording change.
 
-**4. Article titles.** Three articles use the term in their titles. Check whether each title still fits its argument in ordinary usage before deciding to keep it. `kb/articles/README.md` already says the testing and survey supplements are to be re-anchored on selection-based learning.
+**4. Article titles.** Three articles use the term in their titles. Check whether each title still fits its argument in ordinary usage before deciding to keep it. `kb/articles/README.md` already says the testing and survey supplements are to be re-anchored on selection-based learning. That plan predates the change of the term to a view; the anchor would now be the proposal-selection loop.
 
 **5. A collision ledger entry.** "Theory builder" and "theory building" have at least three outside senses; see [orientation.md](./orientation.md). An entry would record the writing decision: ordinary English, not a registered kind, and not used for Commonplace's own machinery.
 
@@ -88,4 +88,4 @@ Steps 2 and 3 are a contract change with several consumers. The KB's procedure f
 - The eight articles and the authored reviews under `kb/agentic-systems/` were counted, not read.
 - The theory-note figures come from the substitution test, which had one rater.
 - An earlier bookkeeping line in this workshop said vocabulary-table and schema changes were outside it. The operator's direction of 2026-12-16 brings the vocabulary row in. Schema changes still need decision 2.
-- A discarded draft that defined the theory builder as a kind of selection-based learner is kept only as a patch outside the repository.
+- A discarded draft that defined the theory builder as a kind of selection-based learner is kept only as a patch outside the repository. Its premise no longer holds, since the term names a view.

@@ -1,11 +1,11 @@
 # What the library already says: reading of 2026-12-15
 
-An agent (Claude Fable 5.2) read the files listed under "Read" below to check the workshop's hypotheses against the library. Statements marked *reading* are the agent's interpretation and have no ruling behind them.
+An agent (Claude Fable 5.2) read the files listed under "Read" below to check the workshop's hypotheses against the library. Revised 2026-12-16: [selection-based learning](../../theory/definitions/selection-based-learning.md) now names a view, and the mechanism is the [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md). Passages that compared two kinds of system are restated as a question about that mechanism. Quotations from the library are as read on 2026-12-15, and some of those passages have since been reworded. Statements marked *reading* are the agent's interpretation and have no ruling behind them.
 
 ## Summary
 
-1. The library already holds most of the answer to this workshop's question. The relation between the two definitions is the one piece it says is undecided.
-2. The two definitions overlap, and neither contains the other. The library records a selection-based learner that is not a theory builder. It records no theory builder that is not a selection-based learner, but the theory-builder checks contain candidates.
+1. The library already holds most of the answer to this workshop's question. Whether every theory builder uses a proposal-selection loop is the one piece it says is undecided.
+2. Neither property implies the other on the evidence read. The library records a proposal-selection loop with no theory building. It records no theory builder without such a loop, but the theory-builder checks contain candidates.
 3. The theory-builder definition was built so that removing any one condition gives a named baseline to run against. That is the work the term does, and no other term in the vocabulary does it.
 4. The library already treats reflection and theory building as independent questions that combine in a reflective theory builder. It already states the bootstrapping path with the operator inside the boundary.
 5. The library already has a plan for the term in the articles: keep the theory builder as "a narrower piece" and re-anchor two supplements on selection-based learning.
@@ -15,27 +15,29 @@ An agent (Claude Fable 5.2) read the files listed under "Read" below to check th
 | Theory-builder condition | Nearest existing term | What the condition adds |
 |---|---|---|
 | 1. Localized content: units "say something that can be pointed at" | [Addressable theory](../../theory/definitions/addressable-theory.md) at its minimum grade; localized [representational form](../../theory/definitions/representational-form.md) | Nothing beyond the minimum grade. The definition says so itself. |
-| 2. Consumption: theories guide action "through what they say" | Selection-based learning's retained change that later work draws on; [operative change](../../theory/definitions/operative-change.md) | The requirement that the *content* makes the difference, not merely that something retained is used. |
+| 2. Consumption: theories guide action "through what they say" | Operative retention in the proposal-selection loop; [operative change](../../theory/definitions/operative-change.md) | The requirement that the *content* makes the difference, not merely that something retained is used. |
 | 3. Criticism: attempted refutation "aimed at what identified units say"; a criticism "is itself stated, so it can be criticized in turn" | Reject-capable evaluation, restricted to the third kind of evidence in [the note on rejection](../../theory/selection-based-learning-turns-on-rejection-not-covariance.md) (examination of content) | Two things no other term carries: a stated reason bearing on what a unit says, and the ability to blame the test, the data or an auxiliary assumption instead of the theory. |
-| 4. Iteration: the result of criticism "is kept and shapes the next round" | Retention in the proposal-selection loop | A lower floor than selection-based learning: one run or one reasoning episode is enough. Also counts a changed testing record with unchanged text. |
+| 4. Iteration: the result of criticism "is kept and shapes the next round" | Retention in the proposal-selection loop | A horizon as short as one run or one reasoning episode. Also counts a changed testing record with unchanged text. |
 
 *Reading:* condition 3 is the differentia. Conditions 1 and 2 are covered by terms the main article already uses. Condition 4 sets a different floor, discussed next.
 
-## Where the two definitions diverge
+## Do theory builders use a proposal-selection loop?
 
-**Selection-based learner, not a theory builder.** Recorded in the library. Selection-based-learning check case 6: a team keeps an unexplained prompt variant and never formulates a claim about why it works. It is inside selection-based learning and "outside the theory builder definition, which requires criticism of what a stated theory says". Theory-builder check case 5 says the same from the other side: variants "selected by score, with no formulated reason" are "Outside: trial and error". A patch validator, checkpoint selection and black-box prompt optimization are all on this side.
+This section first compared two kinds of system, the selection-based learner and the theory builder. The first kind no longer exists in the vocabulary. The comparison that remains is between a mechanism and the four conditions: does a system that meets the conditions run a [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), in which a proposed change can be rejected and an accepted one is made operative? The [unification record](../../reference/vocabulary-unifications/selection-based-learning-and-theory-builder.md) holds the same question.
 
-**Theory builder, not a selection-based learner.** The selection-based-learning checks say: "No case here shows a theory builder that is not a selection-based learner. The cases do not decide how the two definitions relate." *Reading:* the theory-builder checks hold three candidates, because selection-based learning requires a change to what the system retains for later occasions and excludes in-task search, while theory-builder persistence is graded down to a single episode.
+**A loop without theory building.** Recorded in the library. Case 6 in the loop checks: a team keeps an unexplained prompt variant and never formulates a claim about why it works. The loop runs, and the case is outside the theory-builder definition, which requires criticism of what a stated theory says. Theory-builder check case 5 says the same from the other side: variants "selected by score, with no formulated reason" are "Outside: trial and error". A patch validator, checkpoint selection and black-box prompt optimization are all on this side.
+
+**Theory building, possibly without a loop.** The loop checks now say that their cases "do not decide whether every theory builder uses such a loop". *Reading:* the theory-builder checks hold three candidates.
 
 - Theory-builder case 6: a theory built while reasoning and then discarded is "inside at the lowest persistence grade".
 - Case 24: one invocation of a refinement procedure such as FORTE is "inside at a low persistence grade", and "nothing persists beyond the run".
 - Case 32: a bounded optimization run that revises one solution for one task is inside "if criticism aims at what the variants say".
 
-Whether these are outside selection-based learning depends on whether a later round inside one run counts as a later occasion. That is a scope question for the operator under the checks' own rule that a flipped case is a scope decision.
+The horizon no longer separates these cases. A builder that uses a revised theory in the next round retains it over that run. What stays open is rejection: whether criticism that shapes the next round can defeat a proposed revision, or only prompts another attempt. The operator's ruling on the horizon (2026-12-15) removed the first difficulty and left this one.
 
-**Proof-gated switching.** Selection-based-learning check case 15 places the classical Gödel machine inside. Theory-builder case 25 leaves it open, and case 14 puts a system whose proof premises are closed to criticism outside. *Reading:* a third point of divergence, already visible in the two check files.
+**Proof-gated switching.** The loop checks place the classical Gödel machine inside. Theory-builder case 25 leaves it open, and case 14 puts a system whose proof premises are closed to criticism outside. *Reading:* a loop whose evaluation is closed to criticism is a third case where the two come apart.
 
-**Consequence for this workshop.** The agent's earlier statement that a theory builder "looks like a selection-based learner whose evaluation is criticism of content" is wrong as a general claim. It holds for builders at high persistence. Commonplace sits in the overlap: a selection-based learner because its theories persist across occasions, and a theory builder because its evaluation is stated criticism of content.
+**Consequence for this workshop.** The agent's earlier statement that a theory builder "looks like a selection-based learner whose evaluation is criticism of content" cannot be kept in any form that names a kind of learner. What can be said: Commonplace runs a proposal-selection loop for its retained notes and instructions, and it meets the four conditions because the evaluation in that loop criticizes what those texts say.
 
 ## What the term is for
 
@@ -53,7 +55,7 @@ The baselines this produces:
 
 [Commonplace builds a theory builder and tests whether it learns](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) turns these into three conjectures: criticism of content against trial and error, addressability against whole-theory criticism, and persistence against reconstruction. The first is the same contrast as level two of the note on rejection, written before that note existed.
 
-*Reading:* this answers the operator's question whether the term illuminates anything. Selection-based learning says a change can be rejected. The theory builder says by what kind of evaluation, and supplies the comparison arrangements. The main article's four terms state the bet; they do not name what to run against it.
+*Reading:* this answers the operator's question whether the term illuminates anything. A proposal-selection loop says a change can be rejected. The theory builder says by what kind of evaluation, and supplies the comparison arrangements. The main article's four terms state the bet; they do not name what to run against it.
 
 ## Reflection and theory building
 
@@ -96,7 +98,7 @@ The survey article restates the four conditions and adds a distinction the hypot
 Found 2026-12-15 when the operator asked why a theory builder is said not to be a learner.
 
 - **Strong sense, in the theory-builder notes.** The definition leaves open "whether a theory builder learns, in the sense of improving its capacity for future action". The checks say "Improvement is never a condition: a definition that required it would settle the program's main question by stipulation", and case 17 keeps a builder whose revisions "never improve later work".
-- **Weak sense, in the definition of selection-based learning.** Learning is "changes that alter what a system can do on later occasions", and the term "names a process rather than a successful outcome".
+- **Weak sense, in the definition of selection-based learning, kept when it became a view.** Learning is "changes that alter what a system can do on later occasions", and the term "names a process rather than a successful outcome".
 - **Simon, as the library quotes him.** "Learning is any change in a system that produces a more or less permanent change in its capacity for adapting to its environment." That names a change in capacity, not an improvement. Both families cite him; the wording supports the weak sense.
 
 Consequences:
@@ -110,11 +112,11 @@ Consequences:
 
 ## What this changes in the workshop's hypotheses
 
-- **H1** should say that Commonplace sits in the overlap of the two definitions and name the graded commitments the library already names: high addressability, high persistence, reflective, fixed weights as a study condition, and autonomy as the target. "Addressable theories" in H1 stood in for condition 3, which it does not cover.
+- **H1** should say that Commonplace meets the four conditions and runs a proposal-selection loop, and name the graded commitments the library already names: high addressability, high persistence, reflective, fixed weights as a study condition, and autonomy as the target. "Addressable theories" in H1 stood in for condition 3, which it does not cover.
 - **H2** should be restated with rejection, rescoping and revision, and should say where introducing a concept falls.
 - **H3** is untouched by this reading.
 - **H4** should add selection of method variants on score as the third non-reflective case.
-- **H5** fails. The definition is not redundant: condition 3 and the baseline structure are carried by no other term. The smaller job is to replace the two "due for rewriting" banners with a stated relation between the definitions, which needs the operator's ruling on the candidate cases above.
+- **H5** fails. The definition is not redundant: condition 3 and the baseline structure are carried by no other term. The smaller job is to replace the two "due for rewriting" banners with a stated answer to the loop question above.
 
 ## Read
 

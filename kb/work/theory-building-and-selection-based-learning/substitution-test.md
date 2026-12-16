@@ -1,12 +1,12 @@
 # Substitution test of "theory builder" in the theory notes
 
-Run 2026-12-15 by an agent (Claude Fable 5.2) at the operator's request, as a first test of fruitfulness. One rater, no second check.
+Run 2026-12-15 by an agent (Claude Fable 5.2) at the operator's request, as a first test of fruitfulness. One rater, no second check. Revised 2026-12-16: the test substituted "selection-based learner", a term that no longer names anything, since [selection-based learning](../../theory/definitions/selection-based-learning.md) is now a view. What was substituted in effect was the property that term carried: a system whose proposed changes can be rejected and whose accepted changes later work uses, which is a [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md). The judgments were made on that property, so the counts stand. The sentences were not re-read against the notes as reworded in `5e32186b9`.
 
 ## The test
 
-A narrower term is fruitful when it lets the KB state claims that the broader term cannot. So take each use of "theory builder", read it with "selection-based learner" in its place, and sort it:
+A narrower term is fruitful when it lets the KB state claims that the broader term cannot. So take each use of "theory builder", read it as asserting only that the system runs a proposal-selection loop (in the test's original wording, "selection-based learner"), and sort it:
 
-- **Breaks.** The sentence becomes false, becomes undecided, or stops doing its job in the argument, for example because it refers to a condition selection-based learning does not have.
+- **Breaks.** The sentence becomes false, becomes undecided, or stops doing its job in the argument, for example because it refers to a condition a proposal-selection loop does not have.
 - **Survives.** The sentence stays true and does the same job.
 - **Mention.** The term appears in a footer link, a title of another note, or a link path, and no claim is made with it.
 
@@ -31,7 +31,7 @@ The test reads the term against the definitions as they stand. It was run before
 | Breaks | 20 |
 | Survives | 6 |
 
-**The six survivors say one thing.** Each states that being a theory builder does not establish learning. Selection-based learning says the same of itself: it "names a process rather than a successful outcome". The narrower term adds nothing to that claim.
+**The six survivors say one thing.** Each states that being a theory builder does not establish learning. The definition of learning says the same: it names a process, not a successful outcome. The narrower term adds nothing to that claim.
 
 **The twenty breaks rest on different conditions.**
 
@@ -39,7 +39,7 @@ The test reads the term against the definitions as they stand. It was run before
 |---|---|---|
 | Stated, localized content (condition 1) alone | 6 | Yes: localized content, the minimum grade of addressable theory |
 | Criticism of what a theory says (condition 3), alone or with others | 6 | No existing term names this alone |
-| Iteration and the persistence grades (condition 4) | 5 | No. These lean on builders at the grade of one run, which is where the two definitions diverge |
+| Iteration and the persistence grades (condition 4) | 5 | No. These lean on builders at the grade of one run, where it is open whether a proposal-selection loop runs |
 | The reflective qualifier | 1 | Partly: reflective system, without the placement in criticism |
 | The four conditions as a set | 1 | No |
 | The product: a system that builds theories for external users | 1 | No. This is a different sense from the definition's |
@@ -48,8 +48,8 @@ The test reads the term against the definitions as they stand. It was run before
 
 1. **The term carries claims.** Twenty of twenty-six claim-bearing sentences cannot be restated with the broader term. On this test the theory builder is fruitful in the library, not decorative.
 2. **It is used as a bundle.** Only six of the twenty breaks need criticism of content, the condition [reading.md](./reading.md) identified as the differentia. Six need only stated content, which another term already names. Five need the persistence grades.
-3. **Criticism of content is the unnamed commitment.** It is the one condition that carries claims and has no name except "theory-builder condition 3". This agrees with the operator's remark that selection-based learning leaves part of Commonplace's commitments unnamed.
-4. **The persistence uses are where the open ruling bites.** The five condition-4 sentences treat a reconstructor that works within one run as "still a builder at that run's grade". Whether such a builder is also a selection-based learner is the question the workshop has put to the operator.
+3. **Criticism of content is the unnamed commitment.** It is the one condition that carries claims and has no name except "theory-builder condition 3". This agrees with the operator's remark that selection-based learning leaves part of Commonplace's commitments unnamed, and the remark holds for the view and the loop as much as for the earlier definition.
+4. **The persistence uses are where the open question bites.** The five condition-4 sentences treat a reconstructor that works within one run as "still a builder at that run's grade". Whether such a builder runs a proposal-selection loop at that horizon is the question [reading.md](./reading.md#do-theory-builders-use-a-proposal-selection-loop) leaves open.
 5. **The tag is not a use of the definition.** Twenty-one notes carry the tag and never use the term. The tag marks a topic area.
 6. **One note uses a second sense.** [A theory builder becomes a software house](../../theory/new-domains-can-turn-theory-builders-into-software-houses.md) argues from a system that "builds, tests, and revises natural-language theories for external users". Its argument turns on the product and the user, not on the four conditions. That is closer to the ordinary and mathematical sense recorded in [orientation.md](./orientation.md).
 
