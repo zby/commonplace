@@ -17,7 +17,7 @@ Selected profile fields, not the whole profile: the governance dimension appears
 
 | System | Update architecture | Reflective | Cumulative | Allocation | Evidential limit |
 |---|---|---|---|---|---|
-| [Ashby's Homeostat](../../sources/ashby-design-for-a-brain-ultrastability.md) | direct, viability-driven | no | no | computational | nothing — retention is negative |
+| [Ashby's Homeostat](../../sources/ashby-design-for-a-brain-ultrastability.md) | viability-triggered replacement | no | no | computational | nothing — retention is negative |
 | Parametric self-improvers | direct, gradient | no | yes | computational | training-time evaluation |
 | [Self-Improving Algorithms](https://page.mi.fu-berlin.de/mulzer/pubs/selfimpSICOMP.pdf) | direct, staged | no | yes | computational | the declared input distribution |
 | [Continual Harness](../../sources/continual-harness-online-adaptation-foundation-agents.ingest.md) | direct, refiner-mediated | yes | yes | computational | the Refiner's own judgment — end metrics observed, never gating |

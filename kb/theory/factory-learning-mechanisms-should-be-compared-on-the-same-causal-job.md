@@ -23,7 +23,7 @@ production experience
 
 This is experience-responsive retention, the causal job every factory-learning mechanism must perform. It does not by itself establish the harder capacity to modify a long-lived program coherently when local acceptance criteria do not exhaust its purpose and organization. A mechanism can change later production and still fail that test.
 
-Not every mechanism exposes all of these steps as separate components. A direct optimizer may combine proposal and selection in one update. A trajectory-reuse system may retrieve an earlier procedure without constructing a new artifact. A theory-refining process may guide search before a candidate exists. The comparison should preserve these architectural differences while asking whether the same downstream transition was achieved.
+Not every mechanism exposes all of these steps as separate components. A direct optimizer may compute and install an update in one step without separate refusal. A trajectory-reuse system may retrieve an earlier procedure without constructing a new artifact. A theory-refining process may guide search before a candidate exists. The comparison should preserve these architectural differences while asking whether the same downstream transition was achieved.
 
 ## Live mechanism families
 

@@ -9,7 +9,7 @@ tags: [learning-theory, self-improving-systems, improvement-loop]
 
 A [selection-based view of learning](./definitions/selection-based-learning.md) asks what favors some alternatives over others. Neighbouring literatures use "selection" in at least four senses. Only one of the four requires that evaluation can reject a proposed change, the mechanism at issue in a [proposal-selection loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md). That sense is narrower than the statistical sense in which reinforcement learning counts as selection. It requires neither replication nor evaluation through consequences of use. Map the source's sense before citing it as evidence of a loop.
 
-The term is differentiated at two levels. Level one separates selection from direct update, and with it proposal-selection loops from unconditional gradient steps. Level two lies inside the reject-capable sense. It separates evaluations by the evidence they use: outcomes after a candidate is adopted, runs of the candidate on stored cases, or examination of the candidate's content.
+The term is differentiated at two levels. Level one separates reject-capable evaluation from direct updates and unconditional triggers, and with it proposal-selection loops from unconditional gradient steps. Level two lies inside the reject-capable sense. It separates evaluations by the evidence they use: outcomes after a candidate is adopted, runs of the candidate on stored cases, or examination of the candidate's content.
 
 ## Four senses
 
@@ -36,9 +36,9 @@ A second relative is a passage from Price that the same paper quotes. Price ther
 
 A fifth sense is wider than all four. [Ashby's selection is any reduction of possibilities](./real-improvement-systems-are-open-coupled-networks-not-one-loop.md), and that note already separates it from the loop's requirement.
 
-## Level one: rejection separates selection from direct update
+## Level one: rejection separates reject-capable evaluation from direct updates and triggers
 
-In a direct update, evidence determines the change, and nothing is proposed or rejected. In selection, the verdict of an evaluation controls an operation that is [distinct from producing the next candidate](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md). Rejection means refusing a proposed change: the change is not made, or is undone if already made. It does not mean destroying something that exists. The [loop checks](./definitions/selection-based-learning-checks.md) place the Darwin Gödel Machine inside for additions to its archive (case 13), although no archived agent is ever removed, because admission can refuse a candidate.
+In a direct update, evidence determines the change, and nothing is proposed or rejected; an unconditional trigger (such as a viability threshold advancing a random selector) likewise lacks a refusal step without evidence determining the successor. In reject-capable selection, the verdict of an evaluation controls an operation that is [distinct from producing the next candidate](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md). Rejection means refusing a proposed change: the change is not made, or is undone if already made. It does not mean destroying something that exists. The [loop checks](./definitions/selection-based-learning-checks.md) place the Darwin Gödel Machine inside for additions to its archive (case 13), although no archived agent is ever removed, because admission can refuse a candidate.
 
 The Price sense cannot register this difference, because both kinds of process make later amounts covary with a property.
 
