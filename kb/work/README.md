@@ -6,9 +6,9 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
-- [Targeted rollouts](./targeted-rollouts/README.md) — Can we learn which intellectual moves and evaluations help reach an operator’s research target by letting investigations develop before choosing among them?
-
 - [Decomposition and search](./decomposition-and-search/README.md) — What does diagnosing a failure add when a learner can already mutate, recombine and select parts of a system?
+
+- [Targeted rollouts](./targeted-rollouts/README.md) — Can we learn which intellectual moves and evaluations help reach an operator’s research target by letting investigations develop before choosing among them?
 
 - [Theory building and selection-based learning](./theory-building-and-selection-based-learning/README.md) — posed 2026-12-15, restated 2026-12-16: deregister "theory builder" and find what depends on it, then describe Commonplace from registered terms.
 
