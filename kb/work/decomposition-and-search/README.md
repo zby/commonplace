@@ -6,9 +6,31 @@ The operator singled out the contrast between trying variants and debugging from
 
 The [selection-based learning audit](./selection-based-learning-audit.md) recommends holding two choices apart in these comparisons: which candidate wins, and whether the incumbent can stay. Even a perfect ranking forces a bad change if every candidate is worse and replacement is compulsory. The proposed terminology is pending operator decision.
 
+## Paired definition handoff
+
+[Define system composition and system decomposition together](./defining-system-composition-and-decomposition-together.md) asks the next agent to draft the shared account and show how authors and readers can use either term separately. Check whether a single definition note serves both before proposing changes to Commonplace.
+
 ## Selection-based view of learning
 
 The [review](./selection-based-view-result.md) recommended one preparatory edit, applied in `5c23196c9`. The [revised handoff](./selection-based-learning-follow-up.md) superseded the [draft migration plan](./selection-based-view-plan.md). The [audit](./selection-based-learning-audit.md) and [follow-up on refusal](./selection-based-learning-follow-up-result.md) remain background. The workshop will investigate later whether every learner admits such a description, what makes one useful and how it relates to an implemented proposal-selection loop.
+
+### Original audit handoff
+
+[What depends on distinguishing selection-based learning from direct updates?](./what-depends-on-selection-based-learning.md) asks which claims need a two-way division and which need only an adoption decision. Use composition to build contrasting learners and decomposition to ask what their implementation warrants. This inquiry does not change the standing definitions or the separate vocabulary commissions.
+
+## A common framework and particular results
+
+[System space, decomposition and learning](./system-space-decomposition-and-learning.md) develops a common mathematical vocabulary, not a promised unified theory. The operator wants to pursue relationships between particular processes. [Worked examples](./examples/README.md) belong in their own directory so that each can stand or fail on its own assumptions. Start with the same polynomial giving both single-mutation gains and expected crossover scores. Hold the learner's capabilities fixed; leave reflection for another pass.
+
+This draft takes precedence over earlier exploratory language about a historical decomposition of the current program. A history describes a path. Stored versions can be components of a larger development system. The [side investigation](#what-decompositions-should-ordinary-work-leave-behind) concerns that larger system.
+
+## Which decomposition does a learner use?
+
+[System decomposition](../../theory/definitions/system-decomposition.md) is now the registered term. Reserve *recursive* for applying the same analysis inside a component. The [earlier proposal](./which-decomposition-does-a-learner-use.md#a-candidate-definition-and-two-different-uses) records how the reader–writer example led to this distinction.
+
+[Working definition and mathematical directions](./which-decomposition-does-a-learner-use.md) starts with the operator's question about parameter subsets. The reader–writer migration has no missing information. Which relationships between adjustable parts, computation and requirements make a previously coordinated change cheap? Distinguish discovering a description, acquiring a move and learning to carry out that move safely. The file also records cybernetic precedents and possible source searches.
+
+[One space of possible systems, many decompositions](./one-space-of-possible-systems.md) takes the operator's observation that describing an LLM by its weights is itself a decomposition. A shared model used twice shows why separate roles need not be separately adjustable. [Must the parts be smaller?](./one-space-of-possible-systems.md#must-the-parts-be-smaller) tests reversible computations and asks what enlarging a computation lets us establish.
 
 ## Start with two investigators who find the same repair
 
@@ -20,12 +42,16 @@ The [review](./selection-based-view-result.md) recommended one preparatory edit,
 
 [Fable's proposed answer](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md) compares learning a constraint from a conflict with rediscovering it in each branch. The operator's bisection example adds a second decomposition: ordinary work creates a history of changes as well as a system of interacting parts. Locating a transition in that history and explaining an interaction answer different questions.
 
-The next comparison gives **both** investigators a rule that prunes the same bad repairs. Does understanding why the rule works help one invent a better candidate? In the [changed parser case](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md#the-contrasting-case-the-inquiry-asks-for), normalization can aid search even when it destroys the evidence needed for a verdict. This is also a test of [what an explicit distinction lets an agent do](../../theory/llm-agents-may-put-a-definition-to-work-much-like-code.md): can it design a new division of work rather than just classify old designs?
+The comparison gives **both** investigators a rule that prunes the same bad repairs. Does understanding why the rule works help one invent a better candidate? In the [changed parser case](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md#the-contrasting-case-the-inquiry-asks-for), normalization can aid search even when it destroys the evidence needed for a verdict. This is also a test of [what an explicit distinction lets an agent do](../../theory/llm-agents-may-put-a-definition-to-work-much-like-code.md): can it design a new division of work rather than just classify old designs?
+
+The proposed answer now reports [what five sources say](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md#status-of-the-outside-claims): Zeller, Reiter, Beame and co-authors, Lakatos, and Duhem. Three of them reach the case this inquiry asks for, a failure in which no stated part is at fault. They agree that such a failure shows the account of the parts is incomplete and does not say what is missing. Working backward yields a set of suspects; choosing among them needs a further inspection.
+
+[Give both investigators the repair](./what-does-a-diagnosis-change-about-search.md#give-both-investigators-the-repair) goes one step further. Even checking an original span exactly can leave the wrong verdict intact. Work backward separately from *present*, *absent* and *correctly cited*. Which upstream guarantee would make each conclusion follow? The candidate advantage is being able to examine and replace one dependency without comparing whole systems again. Whether this saves work against a strong predictor remains open.
 
 ## What the comparison must preserve
 
 - **Variation is not selection.** Mutation changes a candidate. Recombination draws parts from different candidates. Genetic programming can exploit both without diagnosing a failure. Either operation can also be directed by a diagnosis. [Selection-based learning](../../theory/definitions/selection-based-learning.md) requires that a proposed retained change can be rejected, not that only whole systems can be selected.
-- **The chain rule supplies a comparison, not a claim of equivalence.** Backpropagation computes how a loss varies locally with internal parameters without trying a separate variant for each. A gradient does not identify a defective part. Can [recursive decomposition](../../theory/definitions/system-decomposition.md) make [credit assignment without a chain rule](../../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) tractable by letting a learner reason backward from a failed conclusion to the assumptions and interfaces on which it depends? When does the work of establishing and checking those dependencies cost more than the search it saves?
+- **The chain rule supplies a comparison, not a claim of equivalence.** Backpropagation computes how a loss varies locally with internal parameters without trying a separate variant for each. A gradient does not identify a defective part. Can [system decomposition](../../theory/definitions/system-decomposition.md) make [credit assignment without a chain rule](../../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) tractable by letting a learner reason backward from a failed conclusion to the assumptions and interfaces on which it depends? When does the work of establishing and checking those dependencies cost more than the search it saves?
 - **A diagnosis can itself be wrong.** Compare what changes when it guides a proposal, when another investigator receives it, and when it persists across problems. A good patch alone does not establish a good diagnosis. A rejected patch need not discredit the constraint on repairs that motivated it.
 
 ## What decompositions should ordinary work leave behind?
@@ -51,6 +77,12 @@ A lead for the main inquiry: look for an investigation that repeatedly has to re
 Operator direction, 16 December 2026. A deployed KB whose main product is subject knowledge could still investigate and revise the machinery that produces it. An ADR about a product helps its producers change the product. When the decision concerns the producer's own methods, its rationale can also inform changes to how later investigations are conducted. Trace that use rather than inferring [reflection](../../theory/definitions/reflective-system.md) from the existence of an ADR.
 
 “Autopoiesis” prompted the question. The [existing terminology boundary](../../theory/definitions/reflective-system.md#exclusions) distinguishes the term's biological sense from reflection. Leave the analogy open. Separately decide what to distribute: the ability to investigate and propose revisions, the design knowledge that supports it, and authority to adopt local changes need not travel together. Reopen when deciding how local changes should coexist with upstream maintenance. No distribution or terminology decision is required to pursue the search question.
+
+## Provisional destinations
+
+Keep ordinary language for now. Formulating a criticism, using it to direct a change and retaining it for another occasion remain distinct whether or not they acquire a name. The [proposed edits to existing notes](./criticism.md#where-the-material-could-go-after-the-inquiry) cover localization, reverse reasoning and the difference between evidence and its use. The [existing treatment of conflict-directed search](../../theory/cost-sensitive-formalisms-for-tentative-theory-search.md) already covers retaining constraints across branches.
+
+The candidate for separate treatment is **how to derive alternative repairs by working backward from what a particular conclusion requires**. Before deciding, try a case beyond information loss. Does this still help when all the information is available and the failure comes from how actions interact? The [practical comparison of Git, traces and ADRs](../../theory/git-history-agent-traces-and-adrs-divide-work-differently.md) stands separately; it does not settle this question.
 
 ## Scope and stopping point
 
