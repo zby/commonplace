@@ -5,7 +5,7 @@ type: types/tag-readme.md
 
 # improvement-loop
 
-How does a possible change become part of what a system does next time? In a [proposal-selection improvement loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), search produces candidates, evaluation can reject them and retention puts accepted changes to work. Learning this way is [selection-based learning](../theory/definitions/selection-based-learning.md).
+How does a possible change become part of what a system does next time? In a [proposal-selection improvement loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), search produces candidates, evaluation can reject them and retention puts accepted changes to work. A [selection-based description](../theory/definitions/selection-based-learning.md) alone does not establish that the loop operates.
 
 Use this tag for substantive work on any of these functions, how they work together or fail, or how they differ from direct updates with no separate acceptance decision. Work on finding candidate improvements qualifies even if the form of retention is unknown. Repeating a task or saving a record is not enough.
 

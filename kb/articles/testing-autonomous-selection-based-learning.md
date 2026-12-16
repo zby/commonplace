@@ -229,9 +229,8 @@ is separated from the evidence visible only to the scorer.
 - [Can an LLM Judge Which Changes Are Worth Making?](./can-an-llm-judge-which-changes-are-worth-making.md)
   — how to separate judging the available facts from finding them.
 - [Selection-based learning](../theory/definitions/selection-based-learning.md)
-  and its
-  [definition checks](../theory/definitions/selection-based-learning-checks.md)
-  — the full definition and the boundary cases it is tested against.
+  and the [loop checks](../theory/definitions/selection-based-learning-checks.md)
+  — the analytical view and tests of the particular mechanism studied here.
 - [Bootstrapping Autonomous Selection-Based Learning with Commonplace](./bootstrapping-autonomous-selection-based-learning.md)
   — how update decisions move from the operator to computation one kind at
   a time, and the removal test that shows a decision has moved.

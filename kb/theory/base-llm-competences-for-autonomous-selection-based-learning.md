@@ -6,7 +6,7 @@ tags: [self-improving-systems, improvement-loop, continual-learning, learning-th
 
 # What a fixed-weight selection loop still needs from its base model
 
-A fixed-weight LLM can change how it works by revising the procedures, hypotheses, and code it uses on later tasks. In [selection-based learning](./definitions/selection-based-learning.md), a proposed change takes effect only if an evaluation accepts it. Neither proposing nor selecting necessarily requires an LLM. Code can enumerate patches, run a decisive test, retain a passing patch, and roll it back if a regression appears.
+A fixed-weight LLM can change how it works by revising the procedures, hypotheses, and code it uses on later tasks. In [a proposal-selection loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md), a proposed change can be blocked or reversed by evaluation. Neither proposing nor selecting necessarily requires an LLM. Code can enumerate patches, run a decisive test, retain a passing patch, and roll it back if a regression appears.
 
 What, then, must the base model contribute? Consider a system that maintains its own procedures. Its harness can record which procedure ran, replay a failing case, and enforce a context budget. Assume the frozen LLM is the only component available to interpret new prose, and no person intervenes during a decision. Three kinds of work can then fall to the model.
 
@@ -28,7 +28,7 @@ These are distinctions among jobs, not evidence for three independent model facu
 
 Relevant Notes:
 
-- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: why a loop with an automatic test can still learn by selection
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: why a loop with an automatic test can still learn by selection
 - [Semantic work can be relocated, not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — grounds: why a demand on the loop need not be a demand on its base model
 - [Diagnostic richness constrains outer-loop learning quality](./diagnostic-richness-constrains-outer-loop-learning-quality.md) — grounds: which failure distinctions a proposer can recover from a trace
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — extends: how to compare candidates when no encoded rule settles their trade-off

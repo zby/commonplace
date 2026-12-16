@@ -22,8 +22,8 @@ tolerance:
 - **Stronger claim:** it should also, on average, outperform selecting the
   candidate with the shortest source prequential code length.
 
-This conjecture isolates the evaluation step of
-[selection-based learning](./definitions/selection-based-learning.md) (and of a
+This conjecture isolates the evaluation step of a
+proposal-selection loop (and of a
 [theory builder](./definitions/theory-builder.md)): holding the candidate pool,
 source evidence, selection budget, and downstream use fixed, does preferring
 explanatory-reach pick theories that generalize better after a shift? That

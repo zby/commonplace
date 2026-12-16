@@ -1,10 +1,16 @@
-# Checks for the selection-based-learning definition
+# Checks for learning through a proposal-selection loop
 
-Maintenance material for [selection-based learning](./selection-based-learning.md).
-Apply the checks when changing that definition, including cross-references
-that change its meaning. Report affected cases before revising their expected
+The [selection-based view](./selection-based-learning.md) asks what favors some alternatives over others. These checks test a stronger claim: a [proposal-selection loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) governs the specified changes. “Inside” and “outside” concern that mechanism, not the applicability of the view or membership in a class of learners.
+
+Apply the checks when revising the mechanism or its boundary. Report affected cases before revising their expected
 placements. Keep case numbers stable and make changes to assumptions
 explicit.
+
+Check the view separately. An analyst can compare possible weight changes
+in case 5 even when the trainer computes a step directly. The trainer need
+not represent those alternatives. Conversely, in case 25 the validation
+score actually governs checkpoint choice. An account that calls both
+comparisons implemented tests has lost the distinction.
 
 These cases check selected boundaries. Unchanged answers do not prove that
 the entire scope is unchanged. Report any additional scope difference the
@@ -31,6 +37,11 @@ That change flipped case 12 at the level of the current schedule. Cases that
 state no horizon are read at the default, as they were written, and none of
 them flips.
 
+The change from a learner classification to a view preserves the numbered
+verdicts as mechanism judgments on their stated readings. In particular,
+case 21 treats the count as a trigger. The count alone would not settle
+whether a different implementation evaluates a proposed block.
+
 ## Tests for any change to the definition
 
 1. **Process, not outcome.** No condition may require that a change improved
@@ -44,8 +55,8 @@ them flips.
 3. **Name the system and the level; state the horizon when it is not the
    default.** Run the checks on the named system and the named class of
    changes, at the default horizon unless the case states a shorter one. A placement
-   at a short horizon is not a placement across tasks. Selection done outside the named system still
-   makes its learning selection-based. It does not make the system
+   at a short horizon is not a placement across tasks. Selection outside
+   the named system can govern its changes. It does not make the system
    self-improving or double-loop. Do not credit an automated loop with
    selections or criterion revisions its designers make elsewhere.
 4. **A readable store is not a condition.** Where the change is held does
@@ -85,7 +96,7 @@ place the case on the ladder.
   A different verdict under the same criterion is not a different criterion.
   Where a case does not specify the capacity, the kind is undetermined.
 
-Membership requires R and S. No case assumes improved capacity unless it
+A finding that the loop operates requires R and S. No case assumes improved capacity unless it
 specifies the comparison.
 
 Some rows add a remark on **correction**. It is additional description, not
@@ -102,7 +113,7 @@ change is only ever displaced by a higher scorer.
 | 2 | A service appends every interaction to a searchable log. A later tool can edit the log, but nothing selects which entries to keep. | Outside: automatic storage evaluates no entry, so R alone does not give S. Keeping everything is not a fixed measure, because no result depends on the entry. Introducing the logging is a different class of change, which could be selected. |
 | 3 | The team in case 1 still weighs the reasons, but no later round can challenge its decision or act differently in response to an error. | Inside on R and S. "Can be rejected" applies when the change is proposed. No condition requires that a kept change can be revisited. |
 | 4 | A link repairer keeps a patch exactly when its fixed validator passes. Separately, the maintaining team reviews where that test suffices, changes the validator after bad repairs, and weighs ambiguous repairs itself. | Repairer alone: inside on R and S, since the validator is one fixed measure; single-loop. R holds only if later repair runs consume the repaired documents. If the documents are only its output, the repairer retains nothing of its own. Team plus repairer, for repairs: inside, double-loop, because the team changes the validator. |
-| 5 | A team judges whether to deploy a better model release, but the training run retains only numeric weight updates under a fixed loss. | Depends on the level. Weight updates: outside on S. Each gradient step is a direct update, so no update is proposed and none can be rejected. The deployment verdict does not control which weight updates are made. Release choices: inside on R and S, provided later work uses the deployed release. The model alone learns by a selection the team performs; the model with the team is self-improving for release choices. Kind undetermined. **Flipped 2026-11-21:** the earlier placement was outside, because the weights are not a readable store. |
+| 5 | A team judges whether to deploy a better model release, but the training run retains only numeric weight updates under a fixed loss. | Depends on the level. Weight updates: outside on S. The steps here are assumed unconditional; each is a direct update, so no update is proposed and none can be rejected. The deployment verdict does not control which weight updates are made. Release choices: inside on R and S, provided later work uses the deployed release. The model alone learns by a selection the team performs; the model with the team is self-improving for release choices. Kind undetermined. **Flipped 2026-11-21:** the earlier placement was outside, because the weights are not a readable store. |
 | 6 | A team keeps an unexplained prompt variant after weighing mixed outcomes and revisits the choice on new evidence. By stipulation it never formulates or criticizes a claim about why the prompt works. | Inside on R and S. Kind undetermined, because reconsidering a prompt need not revise how later prompts are judged. Neither an explanation of the prompt nor a measured downstream gain is required for membership. Outside the [theory builder](./theory-builder.md) definition, which requires criticism of what a stated theory says. |
 | 7 | An automated builder criticizes what a retained theory says but must select the highest-scoring revision. | Inside on R and S, single-loop. Correction (additional description) depends on what the score takes in. **7a:** the score is a fixed test that takes in nothing new, so yesterday's winner is displaced only when a candidate scores higher, as in case 9: none. **7b:** the failed prediction enters the score or removes the criticized theory from the candidates, as in case 10: targeted. |
 | 8 | As in case 7, but the same loop can reject the score winner for a stated reason about future work and can later correct that judgment. | Inside, with evaluation across several measures. A standing exception already allowed by the criterion can defeat this score winner without changing the criterion. Double-loop only if the system can revise what counts for later theory choices; the stipulation leaves that open. |
@@ -110,18 +121,17 @@ change is only ever displaced by a higher scorer.
 | 10 | As in case 9, but kept variants are scored again on tasks that arrive later, and a variant is dropped when its score on them falls below the threshold. | Inside, single-loop: the later score controls whether the variant is kept. Correction (additional description): targeted. Nothing in the loop can ask whether the score is the right one. |
 | 11 | A problem solver stores a new rule for every subgoal it solves and never removes one. | Outside: automatic storage. Nothing evaluates a rule and nothing can be rejected. |
 | 18 | A nightly job keeps a readable table that ranks help articles for a search box. It raises an article's rank when users click it and lowers it when clicks fall off. Nothing in the job can change the rule. | Outside. The rule updates the table directly from its input. Nothing is proposed and nothing can be rejected. This is a direct update. |
-| 19 | A code-review bot keeps a readable list of rules. It adds a rule when the same class of bug has been reported five times. It never changes a rule, and when two rules conflict the older one wins. | Outside as described: a count trigger. Five reports say when to write a rule. Nothing evaluates the rule that is written. Inside and single-loop only if a further step evaluates the drafted rule and can reject it. |
+| 19 | A code-review bot keeps a readable list of rules. It adds a rule when the same class of bug has been reported five times. It never changes a rule, and when two rules conflict the older one wins. | Outside as described: a count trigger. Five reports say when to write a rule. Nothing evaluates the rule that is written. Inside and single-loop only if a judgment evaluates the drafted rule and can reject it. |
 | 20 | A wiki receives every page from an external feed automatically. Editors read it while working and delete pages that prove wrong. | Depends on the level. The imports are automatic and outside. The deletions are selected and inside. |
-| 21 | A script adds a sender to a blocklist after ten reports about that sender. A moderator removes wrong entries. Compare PRODIGY, as described in [single-loop and double-loop](./single-loop-and-double-loop-learning.md), which admits a learned rule on a positive utility estimate and later drops it when the estimate from use turns negative. | Blocklist additions: outside. The reports both nominate the entry and decide it, so the evidence determines the change and nothing is proposed apart from it. The count is a trigger. Removals: inside. PRODIGY's rules: inside for admission and for dropping, single-loop. Explanation-based learning proposes a rule, and a separate utility measurement decides whether it enters or stays. Dropping it is a rejection distinct from producing the next rule. This matches case 10 and the PRODIGY entry in the single-loop and double-loop definition. **Settled 2026-11-22:** the case was open between the trigger entry and the fixed-measure entry. |
+| 21 | A script adds a sender to a blocklist after ten reports about that sender. A moderator removes wrong entries. Compare PRODIGY, as described in [single-loop and double-loop](./single-loop-and-double-loop-learning.md), which admits a learned rule on a positive utility estimate and later drops it when the estimate from use turns negative. | Blocklist additions: outside on the trigger reading. The reports both nominate the entry and decide it, so the evidence determines the change and nothing is proposed apart from it. The count is a trigger. Removals: inside. PRODIGY's rules: inside for admission and for dropping, single-loop. Explanation-based learning proposes a rule, and a separate utility measurement decides whether it enters or stays. Dropping it is a rejection distinct from producing the next rule. This matches case 10 and the PRODIGY entry in the single-loop and double-loop definition. **Settled 2026-11-22:** the case was open between the trigger entry and the fixed-measure entry. |
 | 22 | An agent decides, in one act, that an observation is worth recording and records it. | Inside, if the act could have ended in not recording. Evaluation need not be a separate stage. Whether this agent ever does decline is a question of evidence, as in case 23. **Settled 2026-11-22:** the definition replaced "a separate step" with the causal wording. |
-| 23 | A coding agent's checking prompt can reject a proposed lesson and has never done so. | Inside on S. The definition requires that a change can be rejected, not that one has been. Whether the prompt can in fact reject is a question of evidence about the system, not of the definition. **Settled 2026-11-22:** the case was open. |
+| 23 | A coding agent's checking prompt can reject a proposed lesson and has never done so. | Inside on S. The loop requires that a change can be rejected, not that one has been. Whether the prompt can in fact reject is a question of evidence about the system, not of the definition. **Settled 2026-11-22:** the case was open. |
 | 24 | A team discusses a proposal to change how it hands work over, agrees, and works that way from then on. Nothing is written down. | Inside on R and S. The agreed practice is retained in the members' habits and their later work follows it. Kind undetermined. Showing an episode is harder without a record, which is a matter of evidence, not membership. |
-| 25 | A search trains several candidate checkpoints and deploys the one with the highest score on a fixed validation set. The system's later work runs on the deployed checkpoint. | Inside on R and S for checkpoint choices, single-loop. The gradient steps inside each training run are outside. On the definition's ladder, the model alone learns by selection, the model with the selection script is self-improving, and adding engineers who can change the score makes it double-loop. |
+| 25 | A search trains several candidate checkpoints and deploys the one with the highest score on a fixed validation set. The system's later work runs on the deployed checkpoint. | Inside on R and S for checkpoint choices, single-loop. The unconditional gradient steps inside each training run are outside. On the definition's ladder, the model alone learns by selection, the model with the selection script is self-improving, and adding engineers who can change the score makes it double-loop. |
 | 26 | A system receives a proposed patch describing an edit to its instructions and saves the patch file in a queue before reviewing whether to apply it. | Depends on the level. Storing the patch file is a separate change to durable state from applying the edit it describes: saving every incoming patch automatically is outside on S, while saving only patches that pass an intake check is inside for queue storage. Applying the edit the patch describes is checked separately on R and S for the instruction store. **Added 2026-11-22:** moved from the definition body when trimming inline edge-case clauses. |
 
-Case 6 shows a selection-based learner that is not a theory builder. No case
-here shows a theory builder that is not a selection-based learner. The cases do
-not decide how the two definitions relate.
+Case 6 shows a proposal-selection loop without theory building. These cases
+do not decide whether every theory builder uses such a loop.
 
 ## Case 12: keeping a current decision
 
@@ -191,7 +201,7 @@ Each row is a hypothetical, not a reported run.
 
 ## Open cases
 
-No case is open now. A case the definition cannot place goes here, and a
+No case is open now. A case the mechanism test cannot place goes here, and a
 change that settles it moves it to the table above.
 
 One wording point is open:

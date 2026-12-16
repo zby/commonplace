@@ -13,7 +13,7 @@ Use this tag for substantive work on whether or how systems make such changes: d
 
 Work that meets any of these five child areas' inclusion rules also qualifies, including definitions, boundary cases and evaluation questions. No separate claim of self-improvement is needed.
 
-- [Improvement loop](./improvement-loop-README.md) — who proposes alternatives, who can say no and what makes an accepted change stick? Compare [selection-based learning](../theory/definitions/selection-based-learning.md) with direct updates that need no separate acceptance decision.
+- [Improvement loop](./improvement-loop-README.md) — who proposes alternatives, who can say no and what makes an accepted change stick? Compare [a proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) with direct updates that need no separate acceptance decision.
 - [Reflection](./reflection-README.md) — how does the system inspect and revise itself through a representation of its own workings? [Locating a specific rule to challenge](../theory/reflection-buys-addressability.md) is different from adjusting behavior indirectly.
 - [Warranted autonomy](./warranted-autonomy-README.md) — which human decisions can we justify handing over to a program? [Removing an approval wait](../theory/removing-approval-waits-can-leave-required-human-evaluation-in-place.md) may leave the need for human judgment intact.
 - [Software factory](./software-factory-README.md) — what production machinery can a family of products share? [Building a factory](../theory/factory-construction-does-not-establish-knowledge-acquisition.md) doesn't show that the builder learned how to produce that family.

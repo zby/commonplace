@@ -34,9 +34,10 @@ source_notes:
 
 [The lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
 bets that a deployed agent system can learn while its model weights stay
-fixed, with an LLM selecting which updates to keep. The learning it has in
-mind is
-[selection-based learning](../theory/definitions/selection-based-learning.md):
+fixed, with an LLM selecting which updates to keep. A
+[selection-based view](../theory/definitions/selection-based-learning.md)
+asks which alternatives are favored and what persists. The bet concerns a
+specific [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md):
 a change to what the system retains for its later work is proposed,
 evaluated on whether it makes that work better, and can be rejected. This
 article describes how Commonplace, the knowledge base behind these
@@ -52,7 +53,7 @@ because the selection sits inside its own boundary, and
 [reflective](../theory/definitions/reflective-system.md) because it changes
 itself through that self-representation. The lead article calls this
 process **reflective self-improvement by selection**. The two names relate
-as follows: selection-based learning names the process, and the reflective
+as follows: the proposal-selection loop is the process, and the reflective
 self-improver is the whole system that runs that process on its own
 method. The rest of this article calls the system the self-improver.
 
@@ -70,9 +71,9 @@ Designing such a self-improver whole would require knowing in advance how
 computation should make each of these decisions, and we do not know that.
 So Commonplace builds it by bootstrapping. It starts human-assisted: a
 human operator sits inside the system boundary and makes many of the update
-decisions, and computation makes the rest. This already counts as
-selection-based learning, because the definition does not depend on who
-selects. It is also reflective from the start: the instructions, criteria,
+decisions, and computation makes the rest. The loop already operates.
+What changes during the bootstrap is who decides. The system is reflective
+from the start: the instructions, criteria,
 and checks that govern its updates are stored in forms the system can
 inspect and change, so its own method is among the things it can learn.
 The bootstrap moves update decisions from the operator to computation one

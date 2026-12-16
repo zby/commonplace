@@ -13,10 +13,10 @@ check, a formula, or a comparison across several measures. For a named class of
 changes, the learner is **single-loop** when it decides those changes under
 a criterion it cannot revise, and **double-loop** when it can revise that
 criterion so that a different criterion governs later decisions of that
-class. Such a system is a
-[selection-based learner](./selection-based-learning.md) that does its own
-selecting, and the distinction applies whether its criterion is one measure
-or several.
+class. In both cases the system makes the selection itself. The distinction
+applies whether its criterion is one measure or several. A
+[selection-based description](./selection-based-learning.md) alone does not
+establish who decides.
 
 The distinction matters because a single-loop learner cannot recover from a
 misleading criterion. It keeps applying the criterion however often changes
@@ -88,5 +88,5 @@ question, what considers it, and what change to the criterion can follow.
 Relevant Notes:
 
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: the loops these two kinds divide
-- [Selection-based learning](./selection-based-learning.md) — defined-in: the learning these two kinds divide
+- [Selection-based learning](./selection-based-learning.md) — defined-in: the view, distinguished from the decision these two cases require
 - [Revising an improvement objective is licensed from outside it or is not improvement](../revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: why double-loop revision stops at the working criterion

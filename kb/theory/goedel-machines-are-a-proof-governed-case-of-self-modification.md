@@ -65,10 +65,10 @@ formalization and few under another. No general size estimate follows from
 proof-gated admission alone. Likewise, being allowed to emit arbitrary code
 does not make a useful empirical successor likely.
 
-## The machine as a selection-based learner
+## The machine’s proposal-selection loop
 
-The construction meets the definition of
-[selection-based learning](./definitions/selection-based-learning.md). Its later
+A [selection-based account](./definitions/selection-based-learning.md)
+can identify an actual proposal-selection loop here. Its later
 operation runs its own code, and that code can be read and pointed at. A
 rewrite is proposed by the proof searcher and judged by a separate
 check, which rejects every rewrite that lacks a proof of the target theorem.
@@ -157,7 +157,7 @@ objective. A strong answer on one dimension does not supply the other.
 
 ## Grounds for change: proof against on-balance judgment
 
-The Gödel machine is one selection-based learner. Commonplace aims at another:
+The Gödel machine uses proof to decide. Commonplace aims at a different design:
 a learner whose judgment is an
 [on-balance judgment](./on-balance-judgment-with-an-llm.md)
 made by a language model. The two share the readable store and the
@@ -207,7 +207,7 @@ Relevant Notes:
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: separates the functions instantiated by the proof route
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: keeps admission evidence relative to what its premises and checks cover
 - [Reflective system](./definitions/reflective-system.md) — contrasts: reflection does not require proof-gated admission
-- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: the definition the machine meets
+- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: the view used to examine the machine
 - [Single-loop and double-loop learning](./definitions/single-loop-and-double-loop-learning.md) — defined-in: the double-loop kind the machine is capable of
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — contrasts: the judgment Commonplace puts in the place of the proof
 - [Revising an improvement objective is licensed from outside it or is not improvement](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: why a proved change of utility function replaces a stand-in and leaves the objective fixed

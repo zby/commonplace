@@ -1,5 +1,5 @@
 ---
-description: "Can selection-based learning over text, hypotheses, and code clear four continual-learning bars with fixed weights and no single score? Covers base-model demands, Bitter Lesson scaling, and hypothesis payoffs."
+description: "Can a proposal-selection loop over text, hypotheses, and code clear four continual-learning bars with fixed weights and no single score? Covers base-model demands, Bitter Lesson scaling, and hypothesis payoffs."
 type: articles/types/article.md
 status: draft
 byline: Zbigniew Lukasiak
@@ -58,8 +58,8 @@ This article states a sharper empirical bet and two conditional arguments
 about [learning with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md).
 The bet is that this low ceiling reflects weak initial instructions, checks, and
 code for selection—not an inherent limit of fixed weights. On top of a capable
-fixed-weight large language model (LLM), autonomous
-[selection-based learning](../theory/definitions/selection-based-learning.md)
+fixed-weight large language model (LLM), an autonomous
+[proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md)
 over **localized forms** (natural-language procedures and hypotheses paired with
 symbolic checks and code) can be enough to close an internal improvement loop
 for open-ended knowledge and software work without per-update human judgment and
@@ -172,10 +172,11 @@ revising the admission check itself when bad edits keep slipping past it.
 
 ## What closes the loop
 
-The second repair in both cases has the structure of
-[selection-based learning](../theory/definitions/selection-based-learning.md):
+A [selection-based view](../theory/definitions/selection-based-learning.md)
+asks which alternatives are favored and what persists. The second repair
+in both cases implements a specific mechanism:
 a change to what the system retains for its later work is proposed, evaluated
-on whether it makes that work better, and can be rejected. Unlike a gradient
+on whether it makes that work better, and can be rejected. Unlike an unconditional gradient
 step that adjusts weights to reduce a training loss, the loop admits or
 rejects discrete updates to the system's retained store of instructions,
 policies, notes, or scripts. Because the deployed system does the selecting
@@ -355,7 +356,7 @@ beyond the hand-crafted bootstrap.
 
 The conditional claims can also come apart from the base bet. A loop could
 beat its static and append-only baselines on fresh work while gains stop
-growing with added compute; that supports bounded selection-based learning but
+growing with added compute; that supports a bounded proposal-selection loop but
 not the Bitter Lesson scaling argument. Systems with and without retained
 hypotheses could need the same number of new observations, leaving the base
 loop intact while counting against the sample-efficiency conjecture in that
@@ -384,7 +385,7 @@ these four bars yet. The bet and both conditional arguments remain untested.
 - [Selection-based learning](../theory/definitions/selection-based-learning.md)
   and
   [Selection-based learning needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md)
-  — the definition of the learning process and why costly search means
+  — the view of learning and why costly search means
   evaluation compares only the candidates reached.
 - [What a fixed-weight selection loop still needs from its base model](../theory/base-llm-competences-for-autonomous-selection-based-learning.md)
   and

@@ -7,7 +7,7 @@ tags: [learning-theory, self-improving-systems, continual-learning, improvement-
 
 # Deployed systems can learn from feedback with fixed model weights
 
-A deployed system can respond to a failure by revising a prompt, rule, or tool that later runs use, without changing the model’s weights. These are [system-definition artifacts](./definitions/system-definition-artifact.md): their role here is to govern what the system does. When deployment feedback prompts a candidate change, an evaluation can reject it, and an accepted change shapes later runs, the system is doing [selection-based learning](./definitions/selection-based-learning.md). Whether it improved is a separate question.
+A deployed system can respond to a failure by revising a prompt, rule, or tool that later runs use, without changing the model’s weights. These are [system-definition artifacts](./definitions/system-definition-artifact.md): their role here is to govern what the system does. When deployment feedback prompts a candidate change, an evaluation can reject it, and an accepted change shapes later runs, a [selection-based account](./definitions/selection-based-learning.md) identifies an actual proposal-selection loop. Whether it improved is a separate question.
 
 ## Lifecycle phase is not update speed
 
@@ -53,6 +53,6 @@ Relevant Notes:
 - [Learning is not only about generality](./learning-is-not-only-about-generality.md) — grounds: supplies Herbert Simon's capacity-change criterion
 - [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: identifies the behavior-producing system as the learning boundary
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — mechanism: distinguishes selected learning from arbitrary persistent maintenance
-- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: the name for learning by changes that are proposed, evaluated and can be rejected
+- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: the view used to distinguish possible changes from those that govern later work
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — extends: storing a rule explicitly lets a maintainer identify and revise that rule without implying that its effects are local
 - [OpenClaw-RL ingest](../sources/openclaw-rl-train-any-agent-simply-by-talking.ingest.md) — evidenced-by: reports live-interaction policy training through decoupled serving and training loops, but does not establish checkpoint installation, persistence, acceptance validation, or rollback

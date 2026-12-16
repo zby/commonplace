@@ -5,7 +5,7 @@ type: types/tag-readme.md
 
 # Learning theory
 
-Use this tag for substantive work on how systems learn, verify or improve. It covers accumulation and generalization, learning after deployment, memory, error correction and self-improvement. In [selection-based learning](../theory/definitions/selection-based-learning.md), each proposed change to what the system keeps for later work can be rejected. Acceptance alone doesn't show that later work improved. Learning can also happen through direct updates, and the learner need not revise its own organization.
+Use this tag for substantive work on how systems learn, verify or improve. It covers accumulation and generalization, learning after deployment, memory, error correction and self-improvement. A [selection-based view](../theory/definitions/selection-based-learning.md) asks what favors some alternatives over others. In a proposal-selection loop, evaluation can reject a proposed change. Acceptance alone doesn't show that later work improved. Learning can also happen through direct updates, and the learner need not revise its own organization.
 
 Work that meets any of the seven child areas' inclusion rules below also qualifies. That includes definitions, mechanisms and boundary cases, even when the system under study never learns. Mention alone doesn't qualify. For how to design a comparison, see [evaluation](./evaluation-README.md); for what to put in one model call, see [context engineering](./context-engineering-README.md). Neither question alone establishes a learning-theory topic.
 

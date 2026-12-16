@@ -73,7 +73,7 @@ First-mention glossing and linking in authored artifacts is governed by
 | Frontloading | [Frontloading](./kb/theory/frontloading-spares-execution-context.md) |
 | Program refinement | [Program refinement](./kb/theory/definitions/program-refinement.md); bare "refinement" is ordinary English for iterative improvement. |
 | Representational form | [Representational form](./kb/theory/definitions/representational-form.md); prompt is a consumption path, not a fourth form. |
-| Selection-based learning, selection-based learner | [Selection-based learning](./kb/theory/definitions/selection-based-learning.md). "Learning" names the process: a retained change that alters later behavior. Write "improvement" for the outcome, not "learns" ([record](./kb/reference/vocabulary-collisions/learning.md)). "Learned" is ordinary English. |
+| Selection-based learning | [Selection-based learning](./kb/theory/definitions/selection-based-learning.md) is a view, not a class of learners. Use [proposal-selection loop](./kb/theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) for the mechanism. "Learning" names the process: a retained change that alters later behavior. Write "improvement" for the outcome, not "learns" ([record](./kb/reference/vocabulary-collisions/learning.md)). "Learned" is ordinary English. |
 | Single-loop, double-loop | [Single-loop and double-loop learning](./kb/theory/definitions/single-loop-and-double-loop-learning.md) |
 | System composition, system decomposition, atom | [System decomposition](./kb/theory/definitions/system-decomposition.md) |
 | System-definition artifact | [System-definition artifact](./kb/theory/definitions/system-definition-artifact.md) |

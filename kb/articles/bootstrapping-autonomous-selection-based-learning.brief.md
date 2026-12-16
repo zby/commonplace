@@ -1,6 +1,6 @@
 ---
 type: types/write-brief.md
-description: "Commission for the bootstrap supplement: explain how Commonplace bootstraps autonomous selection-based learning in a reflective self-improver by moving update decisions from its operator to computation"
+description: "Commission for the bootstrap supplement: explain how Commonplace bootstraps an autonomous proposal-selection loop in a reflective self-improver by moving update decisions from its operator to computation"
 ---
 
 # Brief: Bootstrapping autonomous selection-based learning
@@ -8,22 +8,23 @@ description: "Commission for the bootstrap supplement: explain how Commonplace b
 ## Intent
 
 Explain to an external technical reader how Commonplace intends to reach the
-lead article's autonomous selection-based learning: start human-assisted and
+lead article's autonomous proposal-selection loop: start human-assisted and
 reflective, retain selected updates, let the system build its own software,
 transfer update decisions to computation one kind at a time, and judge
 progress by a removal test with stated failure conditions.
 
 ## Must keep
 
-- Anchor on selection-based learning as defined in
-  `kb/theory/definitions/selection-based-learning.md` and on the lead article
-  `continual-learning-with-fixed-model-weights-llm-selected-updates.md`.
+- Distinguish the view in `kb/theory/definitions/selection-based-learning.md`
+  from the proposal-selection loop the lead article
+  `continual-learning-with-fixed-model-weights-llm-selected-updates.md`
+  proposes to automate.
 - Early in the body, state plainly that the full machinery being built is a
   reflective self-improving system, using the lead article's phrase
   "reflective self-improvement by selection" and linking the reflective-system
-  and self-improving-system definitions. Relate the names once: selection-based
-  learning names the process; the reflective self-improver is the whole system
-  that runs it on its own method, with selection inside the boundary.
+  and self-improving-system definitions. Relate the names once: the
+  proposal-selection loop is the process; the reflective self-improver runs
+  it on its own method, with selection inside the boundary.
   "Autonomous" means computation, not the operator, supplies the search and
   selection decisions. Keep one term per concept afterwards.
 - The lead article's boundary: outside input (tasks, bug reports,

@@ -1,5 +1,5 @@
 ---
-description: "Definition — selection-based learning is learning in which each change to what a system retains is proposed, evaluated on whether it makes that work better, and can be rejected; it contrasts with direct updates"
+description: "Definition — selection-based learning is a view of learning systems in terms of variation, selection and retention. Describing alternatives does not establish that the learner evaluated them"
 type: types/definition.md
 tags: [self-improving-systems, learning-theory, improvement-loop]
 ---
@@ -11,36 +11,37 @@ tags: [self-improving-systems, learning-theory, improvement-loop]
 This term was named "deliberative learning" until 2026-11-22 and
 "judgment-governed self-improvement" on that day. -->
 
-**Selection-based learning** is learning in which each change is selected:
+**Selection-based learning** is a view of learning systems in terms of variation, selection and retention.
 
-> A change to what the system retains for its later work is proposed,
-> evaluated on whether it makes that work better, and can be rejected.
+> **Variation:** What alternatives are there, and how do they arise?
+>
+> **Selection:** What favors some alternatives over others?
+>
+> **Retention:** What persists, and how does it affect later work?
 
-[AlphaGo Zero](https://www.nature.com/articles/nature24270) illustrates the boundary. Each newly trained network played the current best one and replaced it only if it won by a margin of 55%. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent—moving from network-level selection to direct updates alone.
+The alternatives may be changes the learner actually tries or possibilities the analyst uses to describe an update. Say which. A description need not be unique, and the learner need not represent the alternatives itself. The view does not assume that every learner admits a useful description of this kind.
 
-Both examples concern [learning in Simon's sense](../learning-is-not-only-about-generality.md)—changes that alter what a system can do on later occasions, rather than output that is only delivered. The contrast is whether a match result governs replacement. A single system can use both direct updates and selection for different classes of changes. In a **direct update**, evidence determines the change directly and nothing is proposed or rejected. In **selection-based learning**, a **selection-based learner** changes through a [proposal-selection improvement loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) with two requirements:
-
-- **Retained change.** The change alters something the learner keeps and draws on in later work. Where that retained content lives does not matter: a handbook, code, a team's working habits, and a model checkpoint all qualify, so a readable store is not required.
-- **Reject-capable evaluation.** Evaluation is causally distinct from proposing, though it need not be a separate stage or actor and may be automatic. Its verdict decides whether the change is made—or undone if already made—and rejection is its own event rather than the arrival of the next candidate.
-
-Like reinforcement learning, the term names a process rather than a successful outcome. Whether a selected change actually improved the system is a separate question, answered by comparing the system with and without it.
+For example, consider an ordinary gradient step with a fixed positive step size. The alternatives in one account are all possible displacements of the weights. The account favors a predicted decrease in loss but penalizes large moves: the chosen displacement minimizes the linear estimate of loss plus the squared length of the displacement divided by twice the step size. The new weights govern later predictions. The optimizer can compute the step directly without testing or rejecting even one alternative.
 
 ## Scope
 
-- **Direct updates (outside).** Gradient steps under a fixed loss and rules that write directly from inputs (such as raising an article's rank on each click) try no candidate and reject nothing.
-- **Triggers and automatic storage (outside).** A rule written automatically on a count trigger and a logger that saves every trace evaluate nothing. Either enters scope only when an evaluation step checks the candidate and can reject it.
-- **One fixed measure (inside).** Keeping a patch that passes a validator, deploying the checkpoint with the best validation score, or keeping a mutation in evolutionary search all evaluate a candidate and can reject it. The gradient steps that produced each checkpoint stay outside.
-- **Several measures (inside).** A team or judge that weighs a score alongside other considerations and can reject a change even when the score rises.
+A [proposal-selection improvement loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) is a particular mechanism. Candidates come under consideration, evaluation can prevent or reverse adoption, and retained changes affect later work. Establishing that a loop operates requires evidence about how those functions connect.
+
+[AlphaGo Zero](https://www.nature.com/articles/nature24270) illustrates the stronger claim. Each newly trained network played the current best one and replaced it only if it won by a margin of 55%. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent without requiring a match to authorize the update.
+
+Both examples concern [learning in Simon's sense](../learning-is-not-only-about-generality.md)—changes that alter what a system can do on later occasions, rather than output that is only delivered. The contrast is whether a match result governs replacement. A single system can use both direct updates and a proposal-selection loop for different classes of changes.
+
+Learning names the process, not a successful outcome. Whether a change improved the system is a separate question, answered by comparing the system with and without it.
 
 ## System boundary, class of changes and horizon
 
-Every claim of selection-based learning names the **system** that changes and the **class of changes** it covers. It is read over a **horizon**, which is stated only when the default does not fit. A wiki that imports pages automatically and lets editors delete wrong ones is outside for imports and inside for deletions.
+Name the **system** that changes and the **class of changes** the account covers. State the **horizon** when the default does not fit. A wiki may import every page automatically but let editors judge which pages to delete. An account of how editors select deletions does not explain which pages enter the wiki.
 
 The default horizon is the system's whole future, or the time until the system removes the change on purpose, for example to save cost. Most claims need no more. State the horizon, as for an [operative change](./operative-change.md), when readings conflict: the change was lost without being rejected, or it is kept only for part of the system's work, such as the rest of one run. Someone who learned a procedure last year and has since forgotten it learned it over a month and did not over a year. The question whether they learned it has an answer only once the horizon is named.
 
 The boundary decides whether a product of the system's work can be a retained change. A product that is only delivered to a user is outside the system, and producing it changes nothing the system retains. A product that the system stores and its later work consumes is part of its [behavior-determining organization](./behavior-determining-organization.md) for the horizon over which it is consumed. A schedule handed to a customer is not learned. A schedule the scheduler keeps and builds on can be.
 
-Who performs the selection does not affect membership, but it separates three levels. Take a deployed model whose checkpoint is picked by a validation score:
+When a decision does govern retention, the boundary determines whose decision it is. Take a deployed model whose checkpoint is picked by a validation score:
 
 1. **Learning.** Only the deployed model sits inside the boundary; it changes which checkpoint it uses, learning by selection that others perform on it.
 2. **Self-improvement by selection.** The selection script sits inside the boundary too; the model and script together form a [self-improving system](./self-improving-system.md).
@@ -54,7 +55,8 @@ Proposals may come from outside the boundary; selection is the step that must si
 - Restricting the term to readable stores or to prose.
 - Applying the term to action selection or replanning whose result is only delivered, so that nothing the system retains changes.
 - Citing learning over a short horizon, such as within one task, as evidence of learning across tasks.
-- Assuming the learner must perform the selection itself; external selection still makes the learning selection-based, though not self-improvement.
+- Inferring a proposal-selection loop from a mathematical description of the result as a choice.
+- Crediting the learner with a decision made outside its boundary.
 - Omitting the system or the class of changes, or leaving the horizon unstated when it is shorter than the default.
 
 ---
