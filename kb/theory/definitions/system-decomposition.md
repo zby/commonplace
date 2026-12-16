@@ -6,15 +6,15 @@ tags: [learning-theory, artifact-analysis]
 
 # System decomposition
 
-A **system composition** is an arrangement of components specified by their rules of behavior under stated conditions and their **coupling**: what each takes from the others and how that is determined. A **system decomposition** describes a given whole in terms of such an arrangement. More than one composition may account for the same behavior.
+A **system composition** is an arrangement of components specified by their rules of behavior and their **coupling**: what each takes from the others and how that is determined. State the conditions under which the rules apply, including any external inputs. A **system decomposition** describes a given whole in terms of such an arrangement.
 
-To **compose** is to specify or build the arrangement. To **decompose** is to give such an account of a whole. A designer can supply both. Showing what follows from a design does not show that an implementation follows it.
+A designer can specify a system composition before building anything. Suppose a generator sends each proposed update to a checker and the installer writes only updates the checker approves. As a decomposition of the running system, this design remains unverified until we establish how proposals reach storage. A second write path could bypass the checker.
 
-An **atom** is a component whose rule the account takes as given. The whole can be one atom with no internal coupling described. One level of components suffices. The analysis is **recursive** when repeated inside a component.
+An **atom** is a component whose rule the account takes as given. The whole can be one atom with no internal coupling described. One level of components suffices. A decomposition is **recursive** when it describes a component in turn by its own parts, rules and coupling.
 
-Suppose a pipeline passes each sorting stage’s output unchanged to the next stage. If every stage returns a permutation of its input, no record can disappear. The same rules leave open whether records with equal keys keep their order. The account can be exact without settling both questions.
+Consider a pipeline of sorting stages. Each stage returns a permutation of its input. The pipeline passes each output unchanged to the next stage. No record can disappear. Even exact permutation guarantees leave open whether records with equal keys keep their order.
 
-The converse fails. Even if the pipeline always returns a permutation of its input, one stage might set a record aside in a separate buffer and another restore it. To justify the proposed decomposition, check the data paths and establish each stage’s guarantee on the inputs it can receive.
+Knowing that a given pipeline always preserves the records does not establish this decomposition. One stage might set a record aside in a separate buffer and another restore it. Or the pipeline might skip a stage entirely. Check both the data paths and each stage’s guarantee on the inputs it can receive.
 
 The inspector can use each stage’s guarantee without retracing its proof. Opening one sorter to establish its guarantee from the rules for splitting and merging records makes the analysis recursive. Using the guarantee in the pipeline does not.
 
@@ -24,14 +24,14 @@ The term *coupling* here comes from [Ashby’s account of machines (§§4/6–4/
 
 Coupling can run both ways. Suppose two registers each copy their input on every tick. Connect each register’s output to the other’s input. The registers now exchange values on each tick. This is feedback. Ashby calls a whole *reducible* when its parts are functionally independent. A system decomposition requires no such independence.
 
-Commonplace extends the idea to pipelines and arguments. Neither requires a shared clock. For a proof, the coupling says which conclusions supply which premises to later steps. Listing the lemmas alone leaves that question open.
+Commonplace extends the idea to pipelines and arguments. Neither requires a shared clock. In a proof, each step takes premises from assumptions or earlier conclusions. The coupling says which steps supply which premises to others. Listing the lemmas alone leaves that question open.
 
 ## Grade
 
 Grade a decomposition against the whole it describes. The same account can be exact for a specified abstract machine but unverified for its implementation. Two grades are available once evidence establishes how well the component rules and coupling fit that target:
 
-- **Exact.** The rules hold throughout their stated domain under the stated semantics. They are the rules the mechanism executes, or rules proved to cover its behavior. Agreement on sampled inputs is not enough.
-- **Idealized.** The rules approximate the behavior. They admit exceptions whose effects are bounded.
+- **Exact.** The component rules and coupling hold throughout the stated domain under the stated semantics. They describe what the mechanism executes or are proved to cover its behavior. Agreement on sampled inputs is not enough.
+- **Idealized.** The component rules or coupling approximate the target. The effects of exceptions are bounded.
 
 Until evidence establishes one of these grades, a proposed decomposition—such as routines recovered by a decompiler or features inferred from weights—is unverified.
 
