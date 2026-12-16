@@ -1,5 +1,5 @@
 ---
-description: "Definition — an addressable theory's own text supplies the parts of its recursive decomposition; each part states a commitment that can be criticized and revised separately. Graded by grain; separate from tentative status"
+description: "Definition — an addressable theory states commitments that can be criticized and revised separately. Their effects on one another may still be unknown."
 type: types/definition.md
 tags: [self-improving-systems, learning-theory, theory-builder]
 ---
@@ -7,10 +7,10 @@ tags: [self-improving-systems, learning-theory, theory-builder]
 # Addressable theory
 
 An **addressable theory** is a theory formulated in language whose text
-supplies the parts of a [recursive decomposition](./system-decomposition.md)
-of the theory. Each part states a commitment: an assumption, a scope
-condition, or a claim. A process working with the theory can then point at a
-part, say what it claims, criticize it, and revise it while the rest stays in
+identifies commitments that can serve as parts of a
+[system decomposition](./system-decomposition.md). Each commitment states
+an assumption, a scope condition, or a claim. A process working with the theory can then point at a
+commitment, say what it claims, criticize it, and revise it while the rest stays in
 place. A failure can guide a search over candidate parts.
 
 The KB needs the term to keep a structural property apart from an epistemic
@@ -31,10 +31,10 @@ empirical question.
   clause can state an assumption, while a tensor index is an edit location and
   states nothing. See
   [reflection buys addressability](../reflection-buys-addressability.md).
-- **The decomposition is read from the theory.** No outside analysis is needed
+- **The parts are read from the theory.** No outside analysis is needed
   to obtain the parts, so any process that can read the theory holds them,
   including the system that retains and revises it.
-- **The grade is the grain of the decomposition.** The minimum is the
+- **The grade depends on how finely the text distinguishes commitments.** The minimum is the
   single-atom case: the whole theory is one unit that says something. Content
   at or above this minimum is **localized**. A theory with separately stated
   assumptions and scope conditions is more addressable than an undivided
@@ -46,9 +46,10 @@ empirical question.
   only as far as
   [evidence establishes the decomposition](../probe-decodability-does-not-establish-a-causal-part-in-weights.md).
   Stated parts need no such step, because the text is the theory.
-- **Membership needs parts; the benefit needs composition rules.** A recursive
-  decomposition also has rules for how the parts combine. Addressability does
-  not require them. Its benefit does: naming a part helps a revision only as
+- **Membership needs parts; the benefit needs composition rules.** Two clauses can be
+  criticized separately even when their joint effect is unknown. A system
+  decomposition at that grain would also specify their coupling.
+  Naming a part helps a revision only as
   far as some rule connects that part to consequences and bounds what else an
   edit changes
   ([localized retention pays when sparse changes have bounded impact](../localized-retention-pays-where-change-is-sparse-in-a-matching.md)).
@@ -117,7 +118,7 @@ Relevant Notes:
 
 - [Tentative theory](./tentative-theory.md) — contrasts: the epistemic status, which requires no structure
 - [Theory builder](./theory-builder.md) — extends: the system whose condition 1 is addressability's minimum; Commonplace's design commits to finer grades
-- [Recursive decomposition](./system-decomposition.md) — defined-in: the parts, grain and single-atom case that addressability is stated in
+- [System decomposition](./system-decomposition.md) — defined-in: the single-atom case and what an account of coupling adds to a list of parts
 - [Representational form](./representational-form.md) — contrasts: notation supplies an editable unit, not an identifiable commitment
 - [Decomposition-based answerability](./decomposition-based-answerability.md) — contrasts: whether an edit's consequences can be predicted from the parts
 - [Codification](./codification.md) — grounds: the crossing that fixes a part's consequences against a reference, separately from whether those consequences are affordable to inspect

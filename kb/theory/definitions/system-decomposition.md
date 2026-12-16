@@ -1,16 +1,26 @@
 ---
-description: "Definition — a recursive decomposition can reduce what each inspection step demands: a rule established for a part can stand in for its internal details at the next level."
+description: "Definition — component rules and coupling specify what follows about a system. A single level suffices; recursion opens a component to explain its rule."
 type: types/definition.md
 tags: [learning-theory, artifact-analysis]
 ---
 
-# Recursive decomposition
+# System decomposition
 
-A **recursive decomposition** describes a system in terms of its parts, what each part does, and how the parts combine. Any part can in turn be described the same way. An **atom** is a part whose behavior the decomposition takes as given rather than breaking down further. Describing the whole system directly, without splitting it into parts, is the single-atom case.
+A **system decomposition** describes a system in terms of its components. It gives a rule for how each component behaves under stated conditions and specifies their **coupling**: what each takes from the others and how that is determined. A machine receives inputs. A step in an argument takes premises from earlier steps or assumptions.
 
-For inspection, the purpose of decomposing a system is to reduce what any one step demands. Once a rule is established for a part, the inspector can combine it with other parts’ rules without retracing how each rule was established. The same move can be repeated at the next level, provided the rules retain what matters to the question.
+An **atom** is a component whose rule the account takes as given. The limiting case treats the whole system as one atom, with no internal coupling described. A decomposition is **recursive** when it applies the same analysis inside a component.
 
-Suppose a pipeline passes records through several sorting stages in sequence. Can the pipeline drop a record? If each stage guarantees that its output is a permutation of its input, the inspector can check the stages one at a time: after each stage the records are still a permutation of the original input. No step requires inspecting two sorters’ internals together. Do records with equal keys keep their original order? The same guarantees do not say. That question needs a stronger rule or a closer look inside the stages.
+Suppose a pipeline passes each sorting stage’s output unchanged to the next stage. That is the coupling. If every stage returns a permutation of its input, no record can disappear. The same rules leave open whether records with equal keys keep their order. The account can be exact without settling both questions.
+
+The inspector can use each stage’s guarantee without retracing its proof. Opening one sorter to establish its guarantee from the rules for splitting and merging records makes the analysis recursive. Using the guarantee in the pipeline does not.
+
+## Coupling
+
+The term *coupling* here comes from [Ashby’s account of machines (§§4/6–4/10, 4/14)](../../sources/ashby-introduction-to-cybernetics-1956.ingest.md). Knowing each machine’s behavior does not determine the behavior of the whole. To preserve the machines’ own rules, Ashby connects them through their given inputs and outputs. In his example the machines change in step. The coupling sets an input parameter of one machine as a function of the other machine’s variables. Here *parameter* means an input, not a trainable weight.
+
+Coupling can run both ways. Suppose two registers each copy their input on every tick. Connect each register’s output to the other’s input. The registers now exchange values on each tick. This is feedback. Ashby calls a whole *reducible* when its parts are functionally independent. A system decomposition requires no such independence.
+
+Commonplace extends the idea to pipelines and arguments. Neither requires a shared clock. For a proof, the coupling says which conclusions supply which premises to later steps. Listing the lemmas alone leaves that question open.
 
 ## Grade
 
@@ -47,6 +57,7 @@ A [checked proof certificate](../an-inspector-reading-less-than-an-artifact-need
 
 ## Misuse Cases
 
+- Confusing recursive task splitting with system decomposition. Dividing work into subtasks, however deeply, need not explain how their results combine.
 - Calling a list of components a decomposition when it supplies no local rules or account of how the parts combine.
 - Assuming that having an exact decomposition means it answers a particular question, or answers it affordably.
 - Using this term for the verdict on what an inspector can establish within a budget; that belongs to [decomposition-based answerability](./decomposition-based-answerability.md).
