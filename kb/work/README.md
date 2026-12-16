@@ -6,6 +6,20 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [Targeted rollouts](./targeted-rollouts/README.md) — Can we learn which intellectual moves and evaluations help reach an operator’s research target by letting investigations develop before choosing among them?
+
+- [Decomposition and search](./decomposition-and-search/README.md) — What does diagnosing a failure add when a learner can already mutate, recombine and select parts of a system?
+
+- [Theory building and selection-based learning](./theory-building-and-selection-based-learning/README.md) — posed 2026-12-15, restated 2026-12-16: deregister "theory builder" and find what depends on it, then describe Commonplace from registered terms.
+
+- [Conversation as research](./conversation-as-research/README.md) — Can judgments of interestingness direct intellectual search, and what must survive a handoff for another agent to recognize a promising idea?
+
+- [Findings and theory](./findings-and-theory/README.md) — What turns a promising finding into a contribution worth keeping? Includes the completed conversational inquiry into discovering a better division of work.
+
+- [What can we learn from an experiment a second time?](./experiment-reuse/README.md) — Reanalysis of four trials and a proposed test of which requirements a write brief protects.
+
+- [goals-and-work-discovery](./goals-and-work-discovery/README.md) — How can goals guide discovery, and when does combining independent observations reveal work that neither suggested alone?
+
 - [silent-question-shift](./silent-question-shift/README.md) — When do background notes become unintended requirements? Includes a short paper proposal, a study of 144 decision rules and a checklist for spotting changes of question in ordinary work.
 - [agent-runtime-design](./agent-runtime-design/README.md) — deriving what an agent runtime must provide, starting with capability requests, scoped grants, and durable suspension for approval, while separating runtime guarantees from CLI, TUI, API, and host-application control surfaces
 - [unresolved-work-reconsideration](./unresolved-work-reconsideration/README.md) — posed 2026-11-08; reconciled 2026-11-09: single-task and batch selection trials retained; four batch recommendations led to retirement, rewrite, a separate experiment workshop and a declined naming-time check; next decide adoption, revision or another bounded pilot, with broader coverage and recurring-work selection untested
