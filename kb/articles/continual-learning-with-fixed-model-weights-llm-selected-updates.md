@@ -180,14 +180,16 @@ a change to what the system retains for its later work is proposed, evaluated
 on whether it makes that work better, and can be rejected. Unlike an unconditional gradient
 step that adjusts weights to reduce a training loss, the loop admits or
 rejects discrete updates to the system's retained store of instructions,
-policies, notes, or scripts. Because the deployed system does the selecting
-itself, routes each update through inspectable instructions or scripts that
-govern its later work
-([reflection](../theory/definitions/reflective-system.md)), and can reject
-weak proposals, the process is **reflective self-improvement by
-selection**—making the system a
+policies, notes, or scripts.
+
+In both examples the deployed system selects changes to its own methods
+in response to evidence from use. That makes it a
 [self-improving system](../theory/definitions/self-improving-system.md) for
-this class of updates.
+this class of updates. It is [reflective](../theory/definitions/reflective-system.md)
+because the instructions or scripts it inspects and changes govern its
+later work. We call this process **reflective self-improvement by selection**.
+The name describes how the system changes. Whether a change helped must
+be tested on later work.
 
 The boundary matters for what "closing the loop" means. Thought experiments
 about recursive self-improvement often picture a single isolated cycle—machines
@@ -241,7 +243,7 @@ against concrete baselines on fresh streams of work:
 [Can an LLM Judge Which Changes Are Worth Making?](./can-an-llm-judge-which-changes-are-worth-making.md)
 develops the judgment side—packet curation versus tool-using inquiry and a
 three-arm diagnostic test—while
-[Testing Autonomous Selection-Based Learning](./testing-autonomous-selection-based-learning.md)
+[Testing Whether an Agent Can Improve Its Own Methods](./testing-autonomous-selection-based-learning.md)
 sets out the comparisons for admission, targeted correction, criterion
 revision, and whole-loop net gain.
 
@@ -377,10 +379,10 @@ these four bars yet. The bet and both conditional arguments remain untested.
   — develops the judgment bet in detail: packet curation versus tool-using
   inquiry, a three-arm diagnostic test, and separating working definition,
   judge competence, and framework prompting.
-- [Testing Autonomous Selection-Based Learning](./testing-autonomous-selection-based-learning.md)
+- [Testing Whether an Agent Can Improve Its Own Methods](./testing-autonomous-selection-based-learning.md)
   — sets out the wider experimental program: admission, targeted correction,
   criterion revision, whole-loop net gain, and the current evidence record.
-- [Bootstrapping Autonomous Selection-Based Learning](./bootstrapping-autonomous-selection-based-learning.md)
+- [Bootstrapping an Autonomous Improvement Loop in Commonplace](./bootstrapping-autonomous-selection-based-learning.md)
   — explains how Commonplace moves update decisions from the human operator
   to computation one kind at a time, tested by withholding the operator.
 - [Selection-based learning](../theory/definitions/selection-based-learning.md)

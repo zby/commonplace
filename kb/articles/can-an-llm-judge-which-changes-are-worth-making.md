@@ -298,7 +298,7 @@ collapsed into one:
 - [A proposal-selection loop needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md)
   — why the judge can compare the alternatives reached without ranking
   every possible state.
-- [Testing Autonomous Selection-Based Learning](./testing-autonomous-selection-based-learning.md)
+- [Testing Whether an Agent Can Improve Its Own Methods](./testing-autonomous-selection-based-learning.md)
   — sets out the broader experimental program beyond admission and inquiry:
   targeted correction, criterion revision (including a proposed first
   routing-check experiment), whole-loop net gain, and the current state of

@@ -19,17 +19,20 @@ source_notes:
   - kb/reference/commonplace-declared-frame.md
 ---
 
-# Testing Autonomous Selection-Based Learning
+# Testing Whether an Agent Can Improve Its Own Methods
 
 > **Draft.** The claims and structure of this article may change. Comments
 > and counterexamples are welcome on
 > [the repository's GitHub Discussions page](https://github.com/zby/commonplace/discussions).
 
-An agent finds a draft filed as a finished proposal and moves it. That fixes
-one document. Suppose it also compares ways to prevent the mistake, changes
-its own routing instruction, and uses the new instruction on later drafts.
-Now there are two questions to test: did the system change how it does its
-next job, and did those jobs go better than they would have otherwise?
+An agent moves a draft that it filed as a finished proposal. That fixes
+one document. Now suppose its filing rule changes and the agent uses the
+new rule on later drafts. Who proposed and chose the rule? Did it prevent
+more mistakes than it caused?
+
+An operator could have supplied an excellent rule. The agent could have
+chosen a bad one on its own. Evidence of improvement and evidence of
+autonomy answer different questions.
 
 The [lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
 bets that a large language model (LLM) can help find candidate changes and
@@ -76,13 +79,16 @@ Changed behavior alone proves only that the edit mattered
 ([operative change](../theory/definitions/operative-change.md)), not that
 it helped.
 
-**Autonomous selection.** A retained procedure can change later work even
-when the criterion for adopting it stays fixed. If the system can also
-revise that criterion for future procedure changes, it has the further
-capacity for [double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
-For either claim, attribute each decision to whoever made it: if an
-operator chooses the repair, the episode tests the human–machine system,
-not autonomous selection.
+**Who made the decisions?** If the operator chose the repair, the
+episode tests the human–machine system. If the agent chose among repairs
+the operator supplied, it demonstrates a choice, not autonomous search.
+Record who found the problem, proposed alternatives, judged them and
+decided what to install.
+
+Also distinguish a change of method from a change of standard. Fixing a
+check so that it enforces the existing standard more reliably changes the
+method. The capacity to change the standard itself for future decisions
+of the same kind is [double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
 
 ## Three capabilities and one test of the whole loop
 
@@ -96,7 +102,7 @@ that configuration, not all fixed-weight models.
 |---|---|---|
 | **Admission** | The model and a fixed gate receive the same proposals and evidence: useful edits the gate rejects, harmful edits it admits, and edits it handles correctly (preventing a judge that merely inverts the gate from scoring well). | Compare kept edits and their fresh-work outcomes against both the fixed gate and admitting everything. Tying the gate shows no advantage for model judgment; a persuasive rationale alone proves nothing. |
 | **Targeted correction** | One harmful edit and one independently useful edit enter in the same batch; later use supplies failure evidence without naming the culprit. | Compare the learner's repair against keeping the batch and rolling the whole batch back. Without a useful edit to preserve, tying full rollback cannot separate diagnosis from indiscriminate removal. |
-| **Criterion revision** | Unseen proposals are judged under both the old criterion and a retained revision to it. | Different pass/fail decisions show the criterion changed in practice. Better decisions require a separate check, since rejecting every proposal prevents every bad admission. |
+| **Criterion revision** | Identify a change in what counts as acceptable, then judge unseen proposals under both standards. | Find proposals on which the new requirement changes the decision. A different verdict alone could reflect better enforcement of the old standard. Test outcomes separately: rejecting everything prevents every bad admission. |
 
 Giving both judges the same candidates isolates selection. It says nothing
 about whether either judge could have found the useful candidate in the
@@ -133,10 +139,12 @@ gain. That requires varying the compute budget. Nor does it establish that
 
 ## A first experiment: repairing a misleading routing check
 
-Rather than waiting for an end-to-end automated loop, the program starts
-with one focused test of criterion revision: repairing a check that lets
-overbroad routing instructions pass. This is a **proposed experiment**, not
-a run already commissioned or completed.
+The first proposed experiment asks whether a model can revise the standard
+for admitting routing instructions. Suppose the current standard requires
+only brevity. A short rule can still send unrelated drafts to the wrong
+place. Requiring each rule to state which drafts it excludes would change
+the standard. Fixing a word counter would not. This experiment has not
+been run.
 
 In the test, the model receives the current review check along with
 execution traces in which overbroad routing lines passed that check and
@@ -149,11 +157,12 @@ checks with at least one sound check whose accompanying failure traces stem
 from another cause, counting leaving the sound check unchanged as the
 correct result.
 
-Both the old and resulting checks are then run on the same unseen
-proposals, including sound routing rules that should still pass, and fresh
-downstream tasks measure both misroutes prevented and useful guidance lost.
-Three observations are reported separately rather than collapsed into one
-score:
+First compare the old and revised requirements. If the model only repairs
+how the old standard is enforced, report a method repair, not criterion
+revision. Then run both checks on the same unseen proposals, including
+sound routing rules that should still pass. Measure both misroutes
+prevented and useful guidance lost on fresh tasks. Report three results
+separately:
 
 1. **Operative revision:** did the revised misleading check change
    decisions on unseen proposals?
@@ -165,9 +174,10 @@ score:
 Reporting them separately exposes informative mixed results—for example, a
 model that fixes a faulty check well yet rewrites sound checks
 unnecessarily, showing it can repair a known flaw without reliably telling
-when repair is warranted. Even passing all three checks tests only
-criterion revision on one failure pattern, not sustained autonomous
-learning across a store. Other controlled designs appear in the
+when repair is warranted. Even if the model revises the standard and
+passes all three tests, that shows criterion revision on one failure
+pattern, not sustained autonomous learning across a store. Other controlled
+designs appear in the
 [testing supplement](./testing-whether-a-theory-builder-learns.md), which
 is being re-anchored from our earlier theory-builder framing.
 
@@ -178,10 +188,10 @@ model-drafted repairs *is* inside it, making the run human-assisted.
 
 ## Why the development path matters
 
-Commonplace moves decisions out of the operator's hands one kind at a time,
-reporting separately which operations still complete and which resulting
-edits improve later work
-([bootstrapping with Commonplace](./bootstrapping-autonomous-selection-based-learning.md)).
+The [bootstrap proposal](./bootstrapping-autonomous-selection-based-learning.md)
+tests one kind of decision at a time. Can the system still make that
+decision when the operator's contribution is withheld? Do the resulting
+edits improve later work?
 The practical payoff under test is whether a misleading check gets repaired
 without waiting for a person to notice the pattern and redesign it—and
 whether that saves human judgment overall once supervision and cleanup are
@@ -232,7 +242,7 @@ is separated from the evidence visible only to the scorer.
 - [Selection-based learning](../theory/definitions/selection-based-learning.md)
   and the [loop checks](../theory/definitions/selection-based-learning-checks.md)
   — the analytical view and tests of the particular mechanism studied here.
-- [Bootstrapping Autonomous Selection-Based Learning with Commonplace](./bootstrapping-autonomous-selection-based-learning.md)
+- [Bootstrapping an Autonomous Improvement Loop in Commonplace](./bootstrapping-autonomous-selection-based-learning.md)
   — how update decisions move from the operator to computation one kind at
   a time, and the removal test that shows a decision has moved.
 - [Testing Whether a Theory Builder Learns](./testing-whether-a-theory-builder-learns.md)

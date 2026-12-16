@@ -3,7 +3,7 @@ type: types/write-brief.md
 description: "Commission for the bootstrap supplement: explain how Commonplace bootstraps an autonomous proposal-selection loop in a reflective self-improver by moving update decisions from its operator to computation"
 ---
 
-# Brief: Bootstrapping autonomous selection-based learning
+# Brief: Bootstrapping an autonomous improvement loop in Commonplace
 
 ## Intent
 
@@ -35,8 +35,8 @@ progress by a removal test with stated failure conditions.
 
 ## Must exclude
 
-- "Reflective self-improver" in the title; the title stays "Bootstrapping
-  Autonomous Selection-Based Learning with Commonplace".
+- "Reflective self-improver" in the title. Name the improvement loop being
+  automated, not the analytical view.
 - The theory-builder framing (theory builder, stating and criticizing
   theories, Popper's cycle) as the thing being built. Sibling articles and
   source notes still use it; do not reintroduce it from them.

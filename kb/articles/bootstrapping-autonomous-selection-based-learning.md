@@ -1,5 +1,5 @@
 ---
-description: "Bootstrap supplement: Commonplace builds a reflective self-improver by selection, starting human-assisted and moving update decisions to computation one kind at a time; progress is tested by withholding the operator"
+description: "How Commonplace uses real work to revise its own methods, and how to test which decisions can move from the human operator to computation without losing the ability to reject bad changes"
 type: articles/types/article.md
 status: draft
 byline: Zbigniew Lukasiak
@@ -27,36 +27,37 @@ source_notes:
   - kb/theory/defining-improvement-for-open-ended-work.md
 ---
 
-# Bootstrapping Autonomous Selection-Based Learning with Commonplace
+# Bootstrapping an Autonomous Improvement Loop in Commonplace
 
 > **Draft.** The claims and structure of this article may change. Comments
 > and counterexamples are welcome on
 > [the repository's GitHub Discussions page](https://github.com/zby/commonplace/discussions).
 
-[The lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
-bets that a deployed agent system can learn while its model weights stay
-fixed, with an LLM selecting which updates to keep. A
-[selection-based view](../theory/definitions/selection-based-learning.md)
-asks which alternatives are favored and what persists. The bet concerns a
-specific [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md):
-a change to what the system retains for its later work is proposed,
-evaluated on whether it makes that work better, and can be rejected. This
-article describes how Commonplace, the knowledge base behind these
-articles, builds a system that learns this way autonomously.
+Commonplace is a framework for agent-operated knowledge bases. We use it
+to develop Commonplace itself. When a review misses a mistake, the operator
+and agents can inspect the instructions that governed the review, propose
+a repair and decide whether to keep it. The next review loads the result.
 
-What Commonplace is building is a reflective self-improving system. It
-selects updates to its own instructions, checks, and code, and it does so
-through an inspectable self-representation: the same instructions, checks,
-and code are what govern its later work, so changing them changes how it
-behaves. It is a
-[self-improving system](../theory/definitions/self-improving-system.md)
-because the selection sits inside its own boundary, and
-[reflective](../theory/definitions/reflective-system.md) because it changes
-itself through that self-representation. The lead article calls this
-process **reflective self-improvement by selection**. The two names relate
-as follows: the proposal-selection loop is the process, and the reflective
-self-improver is the whole system that runs that process on its own
-method. The rest of this article calls the system the self-improver.
+The operator still makes many of those decisions. Can we transfer them
+to computation, one kind at a time, until the system can revise its own
+methods while working on other problems? That is the bootstrap. An
+installation can serve as a knowledge base without doing any of this.
+
+[The lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
+asks whether a system can keep improving while the weights of its large
+language model (LLM) stay fixed. A [selection-based view](../theory/definitions/selection-based-learning.md)
+asks what favors some alternatives over others and what persists. The
+mechanism we aim to automate is a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md):
+evaluation can reject a proposed change, and what the system keeps
+affects later work.
+
+The lead article calls the process **reflective self-improvement by selection**.
+The whole system running the loop is a [self-improving system](../theory/definitions/self-improving-system.md)
+because it selects changes to its own methods in response to evidence from
+use. It is [reflective](../theory/definitions/reflective-system.md) because
+the instructions and checks it inspects and edits are the ones that govern
+its work. This article calls it the self-improver. Whether a change actually
+helps is a separate question.
 
 The self-improver is autonomous, for a declared class of updates, when
 computation rather than the operator supplies the search and selection
@@ -68,18 +69,10 @@ and objections, and they judge the results against what they asked for. As
 the lead article puts it, depending on such outside input does not make the
 loop human-assisted; a person deciding which update to install does.
 
-Designing such a self-improver whole would require knowing in advance how
-computation should make each of these decisions, and we do not know that.
-So Commonplace builds it by bootstrapping. It starts human-assisted: a
-human operator sits inside the system boundary and makes many of the update
-decisions, and computation makes the rest. The loop already operates.
-What changes during the bootstrap is who decides. The system is reflective
-from the start: the instructions, criteria,
-and checks that govern its updates are stored in forms the system can
-inspect and change, so its own method is among the things it can learn.
-The bootstrap moves update decisions from the operator to computation one
-kind at a time, each once evidence shows that computation makes it
-adequately.
+We do not know how to automate every decision at the outset. During the
+bootstrap we count the operator inside the system boundary for decisions
+the operator makes. For each kind of update, we ask what happens when we
+withhold that contribution.
 
 The bootstrap has advanced when a kind of update that needed the operator's
 decisions completes with those decisions withheld. It is working while the
@@ -87,7 +80,7 @@ kinds of update that pass this test keep growing.
 [The last section](#the-bootstrap) states the test and what would count as
 failure. Whether the updates it admits make later work better is a separate
 question, which
-[Testing Autonomous Selection-Based Learning](./testing-autonomous-selection-based-learning.md)
+[Testing Whether an Agent Can Improve Its Own Methods](./testing-autonomous-selection-based-learning.md)
 takes up.
 
 ## Retain what is selected
@@ -102,38 +95,44 @@ candidates, interpreting evidence, approving changes, or supplying missing
 capabilities. Which decisions to transfer first can be decided as the work
 proceeds.
 
-This works only while the operator keeps contributing, which requires a
-system people want to use. Then the judgments they supply are part of work
-they would do anyway. Commonplace is built to be such a system: its
-operator builds and uses the knowledge base for their own work. That use is
-also an evaluation. A retained claim or instruction that later work relies
-on, and that survives later demands, has passed a test, and
-[use performs that test](../theory/system-use-selects-theory-fit-without-a-fixed-oracle.md)
-before any fixed check of it exists.
+Ordinary work supplies evidence for later changes. A reviewer might
+notice a mistaken assumption and propose a correction on the spot.
+Alternatively, a later investigation might compare a hundred reviews to
+find out why the same mistake keeps recurring. For that investigation,
+keeping the final answers alone may lose the evidence that matters:
+which instructions ran, what the reviewer knew and why the claim passed.
+[Use can test a retained claim](../theory/system-use-selects-theory-fit-without-a-fixed-oracle.md)
+long before anyone designs a dedicated trial.
 
 ## Make the selection method selectable
 
-Some of what the system learns concerns its own updates. A recurring
-failure in review, diagnosis, or evaluation can become the problem for a
-further update, and the selected change then alters how future updates are
-proposed or judged. Because Commonplace keeps this method in inspectable
-instructions and checks, the same loop that edits a routing rule can edit
-the procedure that proposes routing rules, or the criterion that admits
-them. Changing an object-level rule under a fixed adoption criterion is
-single-loop learning. Changing the adoption criterion itself is
-[double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
+Suppose a knowledge base says a packaging tool ignores documentation.
+A failed build shows that the tool reads the README. Correcting the note
+changes what the system knows about the tool. Its review method can stay
+fixed.
 
-This opens a feedback loop:
+Now suppose the system changes its review procedure to inspect packaging
+inputs before recommending which tests to skip. That changes its method.
+It can still judge proposed procedures by the same standard: do they
+catch the observed failure at acceptable cost on replay?
+
+If fixes pass that test but prove costly elsewhere, the system might
+require evidence about costs across projects before accepting future
+procedures. That changes the standard. The capacity to revise the criterion
+for later decisions of the same kind is [double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
+Making replay more reliable under the old criterion would not establish it.
+
+The hope is that these changes compound:
 
 > update → better update method → more future updates succeed → further updates
 
-An improvement to the update method is reused by every later update, so
+An improvement to the update method can help many later updates, so
 over a long horizon its return can exceed that of any single update, and
 where it does,
 [an optimal long-run learning strategy invests in its own machinery](../theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md).
 
-Reflection makes the method open to change. To close the loop, method
-changes must also compound, making later updates cheaper, more reliable, or
+Reflection makes the method open to change. To outgrow the human-designed
+starting point, method changes must also compound, making later updates cheaper, more reliable, or
 newly possible. That takes two further things. The self-improver must be able to
 change its method beyond revising text, which the next section takes up.
 And the evidence that a method change helped must come from outside the
@@ -251,7 +250,7 @@ has advanced when the kinds of update that pass the test have grown.
 The removal test shows that a decision moved. It does not show that the
 updates computation now selects make later work better than the operator's
 did. That needs the comparisons on fresh work in
-[Testing Autonomous Selection-Based Learning](./testing-autonomous-selection-based-learning.md).
+[Testing Whether an Agent Can Improve Its Own Methods](./testing-autonomous-selection-based-learning.md).
 
 Seeing growth takes no overall score: a kind that failed now passes, and
 none that passed now fails. A transfer can also let one kind pass while
@@ -283,7 +282,7 @@ selected, and installed each update.
 
 ## Where to go next
 
-- [Testing Autonomous Selection-Based Learning](./testing-autonomous-selection-based-learning.md)
+- [Testing Whether an Agent Can Improve Its Own Methods](./testing-autonomous-selection-based-learning.md)
   — how Commonplace records who made each update decision, and the
   comparisons that test whether selected updates improve later work.
 - [Can an LLM Judge Which Changes Are Worth Making?](./can-an-llm-judge-which-changes-are-worth-making.md)
