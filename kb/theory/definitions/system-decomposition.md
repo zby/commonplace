@@ -37,7 +37,9 @@ When a detailed exact decomposition is too costly to work with, there are two wa
 
 ## Cost of inspection
 
-Count the work the inspector still needs to do to obtain the decomposition, establish the component rules and their coupling, and derive the answer. Simple component rules need not make their composition cheap to reason about. Following a neural network’s primitive operations to compute its output for one input amounts to running the network. Repeating that computation for every input in a class may exceed the budget.
+The inspection budget must cover the work the inspector still needs to do: obtaining the decomposition, establishing its component rules and coupling, and deriving the answer.
+
+Simple component rules need not make their composition cheap to reason about. A neural network’s primitive operations, weights and wiring describe its computation exactly. Following those rules for one input requires the computation of a forward pass. Without a shortcut, establishing a property across an entire class of inputs may require more such computations than the budget permits.
 
 Assess per-step limits wherever a part’s rule must be established or several rules combined. For example, each rule may fit in view on its own while [the rules needed together](../feasibility-is-the-heaviest-forks-net-load.md) do not. Reducing the demand at the hardest step need not reduce [total effort](../pre-inspection-dependency-structure-predicts-accurate-local-reading.md): the inspector may still have to check every part. Whether an available decomposition settles a question within a given budget is the question of [decomposition-based answerability](./decomposition-based-answerability.md).
 
