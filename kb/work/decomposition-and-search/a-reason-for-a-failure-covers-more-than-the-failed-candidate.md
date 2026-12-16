@@ -1,4 +1,4 @@
-# A reason for a failure covers more than the failed candidate
+# What a reason for failure tells us beyond the verdict
 
 Contribution by an agent (Claude Fable 5.2), 2026-12-16, at the operator's request to pursue this inquiry. It proposes an answer to [what a diagnosis changes about search](./what-does-a-diagnosis-change-about-search.md) and points at library notes the inquiry has not yet used. The workshop integration adds qualifications and a stronger comparison below. Nothing here is adopted.
 
@@ -10,6 +10,8 @@ The two investigators differ in what they turn a failure into.
 - **A sufficient reason.** Under stated premises, some combination of choices suffices for failure regardless of the remaining choices. That rules out every candidate sharing the combination. Not every diagnosis establishes such a reason.
 
 A count shows the size of the difference. Suppose a candidate is fixed by 20 independent yes-or-no choices. A verdict removes one candidate out of about a million. A reason that involves 3 of the choices removes every candidate that makes those 3 choices the same way, which is one eighth of them. Here, fixing fewer independent choices covers more candidates. In general a short description can pick out a rare case. Count the alternatives the investigation would otherwise have tried, not just how few words state the reason.
+
+Coverage is only one possible gain. A [minimal conflict excluding just one tuple](./examples/derive-exchangeable-blocks-from-conflicts.md#the-hard-part-has-moved) can still tell us that no two nonempty groups of settings are freely exchangeable across all acceptable parents. That inference needs evidence that every proper restriction admits a successful completion; the verdict on the tuple alone does not supply it.
 
 ## The same contrast exists in a formal setting
 
@@ -46,12 +48,12 @@ Bisection divides a sequence of stored versions. Removing parts until a failing 
 
 Both routes can inform the other. An investigator can test an inferred dependency or invent a new decomposition after seeing which changes interact.
 
-## Two decompositions of one system
+## What the development system adds to the program
 
 The operator added (2026-12-16) that bisection is described as working through time, but it works on copies of the code, and that the whole system here includes the revision control system. Three things follow.
 
-- **The system has two decompositions.** One is by function: the parts and what they promise. The other is by change: the sequence of stored versions and the edits between them. Inference uses the first. Bisection uses the second.
-- **The second decomposition is built by the system as it works.** Each commit adds a unit. The grain of the commits is the grain of any reason bisection can return, so a commit that mixes several changes limits what can later be learned from a failure. A commit message that states the intended result gives the located change a promise that can be criticized, which joins the two decompositions.
+- **Name the whole.** The current program has components whose rules and coupling can explain its behavior. A sequence of edits describes how it was made, not a second system decomposition of that program. In the larger development system a version store, checkout operation and test runner can supply earlier implementations for comparison.
+- **Ordinary work supplies the comparison points.** Each commit adds a recoverable state. Bisection over commits cannot separate edits bundled into one commit. A message stating an intended result gives the investigator a promise to test against the located change.
 - **Stored copies make past work rerunnable.** Bisection reruns old versions against a kept failing case. So the claim below, that work done once cannot be rerun, holds only when the versions, the case and a repeatable run are not all kept. Code usually allows it. Work done by a model following prose instructions often does not repeat, as [the note on credit assignment](../../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) says of weakened traces and reproduction.
 
 This is a requirement on ordinary work if the system is to learn from it later: keep the versions, keep the failing case, and commit in units small enough to be blamed. It also means a claim about what such a learner can do must say whether the revision control system is inside its boundary.
@@ -84,21 +86,21 @@ The last point supports the section above: the procedure answers which change, a
 
 ### What the formal theory of diagnosis says
 
-Added 2026-12-16 after ingesting [Reiter 1987](../../sources/reiter-theory-of-diagnosis-from-first-principles.ingest.md). The inquiry asks whether a failure could still occur if every part kept its promise. Reiter's theory is the formal version of the opposite question: which parts must have broken theirs.
+[Reiter 1987](../../sources/reiter-theory-of-diagnosis-from-first-principles.ingest.md#quotes) asks which assumptions of normal operation can be given up to restore consistency with an observation. A candidate diagnosis need not identify a part that actually failed.
 
 - **What it takes as given.** A description of how each component behaves when it is not abnormal and how the components connect, a fixed list of components, and an observation.
-- **What it returns.** A diagnosis is a smallest set of components such that assuming exactly those abnormal is consistent with the description and the observation. The ingest reports the paper's theorem that the diagnoses are the minimal sets that intersect every conflict set, where a conflict set is a set of components that cannot all be normal.
+- **What it returns.** A diagnosis is an inclusion-minimal set of components such that assuming exactly those abnormal is consistent with the description and the observation. No proper subset suffices; diagnoses can differ in size. The ingest reports the paper's theorem that the diagnoses are the minimal sets that intersect every conflict set, where a conflict set is a set of components that cannot all be normal.
 - **The description is never a suspect.** Only assumptions that a component is normal are withdrawn. This confirms the claim this file made from memory. The paper states one such limit itself: bridge faults in circuits are "beyond the capabilities of our theory because our theory requires a fixed, a priori enumeration of the system components which might fail".
 
-The ingest adds three inferences from the definitions. The paper does not discuss a wrong description, so these are readings and not its stated position.
+Distinguish three implications of Propositions 3.1 and 3.2 and the fixed component list:
 
-- **A wrong description produces blame, not silence.** If the description is wrong but consistent with the observation, the theory returns ordinary diagnoses that name components. This is worse than this file's earlier wording, "cannot report".
-- **There is one signal that points away from the components.** A diagnosis exists exactly when the description and the observation are consistent. So "no diagnosis" says the description or the observation is wrong, without saying which sentence.
+- **Empty diagnosis.** If the observation fits normal operation, the only diagnosis is the empty set. A mistaken description can also fit the observations. If it fits them only after relaxing some normality assumptions, it can misdirect suspicion toward components.
+- **No diagnosis.** If the description and observations are inconsistent even without assuming normal operation, no choice of abnormal components restores consistency. This does not tell us which premise to revise or whether the observation is reliable.
 - **The limit comes from how the system is modelled.** A connection can be listed as a component and given its own normality assumption. That works only for connections someone foresaw.
 
 Two further points bear on the inquiry. A diagnosis says which promises to drop, not what went wrong, unless the description also states how parts fail. And with several faults a new measurement can create new diagnoses, which the paper says "precludes a divide-and-conquer approach". That is the formal counterpart of the weaker guarantees Zeller gives when changes interact.
 
-The quotation case fits the second inference. Every component did what it promised, the observation was a bad extract that passed, and the fault was in the description: the inference from "passed validation" to "occurs in the source" was never supported.
+For the quotation case, suppose the description says exactly that the checker accepts well-formed entries. A well-formed fabricated quotation passing the check fits normal operation: **empty diagnosis**. Add the unconditional axiom that every accepted quotation occurs in the source, together with a reliable observation that this one did not: **no diagnosis**. Make occurrence a conditional promise of a normally functioning checker instead, and questioning its normality becomes possible. The bad extract alone does not choose between these accounts.
 
 ### What Lakatos says a counterexample does to an argument with parts
 
@@ -122,9 +124,9 @@ Added 2026-12-16 after ingesting [Lakatos 1963, Part III](../../sources/lakatos-
 - **What is done with it.** The rule given is to "add to your proof-analysis a suitable lemma that will be refuted by" the counterexample, and to make that lemma a condition of the improved conjecture.
 - **The failure does not point at the assumption.** One participant says any lemma the counterexample refutes would do. Another objects that then "a lemma like 'All polyhedra have at least 17 edges' would take care of the cylinder". The lemma has to belong to the proof, and it is found by inspecting the proof again with the counterexample in hand.
 
-That last exchange corrects this file. A failure with no faulty part shows that the account of the parts is incomplete. It does not say what is missing. Locating the missing assumption takes a second inspection of the argument, and an arbitrary added condition would silence the failure equally well. So the claim has two steps: the failure shows incompleteness, and a further examination proposes which assumption was unstated.
+In this argument, if both stated lemmas hold but the conclusion fails, the lemmas do not suffice. The counterexample does not identify a missing premise. A further inspection can propose one and ask where the proof needs it. An arbitrary restriction excluding the counterexample could silence the objection without explaining the inference.
 
-This matches what the other sources give from their own sides. Reiter's theory returns "no diagnosis" in this situation and cannot say which sentence is wrong. Duhem says the failure condemns a set and good sense must choose. Lakatos adds a criterion for the choice, that the lemma belong to the proof, without stating how to test it.
+Do not transfer that conclusion to every system that misses a goal. A correct account can predict the unwanted behavior. If two outputs must equal the same setting, requiring one to be zero and the other one is [infeasible in this family](./examples/shared-parameters-and-paths.md#a-conflict-that-no-step-size-repairs). Nothing is missing from the account. The intervention is to change the binding or reconsider the requirements, not to find a malfunction.
 
 Three further points from the ingest.
 

@@ -30,7 +30,11 @@ The problem is important: locating a fault from a design description, with no pr
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Proposition 3.1. A diagnosis exists for (SD, COMPONENTS, OBS) iff SD U OBS is consistent. Proposition 3.2. { } is a diagnosis (and the only diagnosis) for (so, COMPONENTS, OBS) iff SD U OBS U {--qAB(C) I C E COMPONENTS} is consistent, i.e. iff the observation does not conflict with what the system should do if all its components were behaving correctly.
+> --- `kb/sources/.snapshots/reiter-theory-of-diagnosis-from-first-principles.md:326-332` @ `sha256:bbbabb8621658eb21283a28bb4fa3cd9e37601f3968bd6fa17c16f38e8a069d3`
+
+> Theorem 4.4. A C_COMPONENTSis a diagnosis for (SD, COMPONENTS,OBS) iff A is a minimal hitting set for the collection of conflict sets for (SD, COMPONENTS,OBS).
+> --- `kb/sources/.snapshots/reiter-theory-of-diagnosis-from-first-principles.md:489-490` @ `sha256:bbbabb8621658eb21283a28bb4fa3cd9e37601f3968bd6fa17c16f38e8a069d3`
 
 ## Connections Found
 

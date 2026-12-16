@@ -32,7 +32,7 @@ Suppose the first parser silently normalizes punctuation. Its output may be fine
 
 In a differentiable computation, backpropagation uses the chain rule to obtain local sensitivities of the loss to internal parameters. It need not try a separate variant for every parameter. A sensitivity is not a verdict that a particular part is defective.
 
-For [credit assignment without a chain rule](../../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md), could [recursive decomposition](../../theory/definitions/system-decomposition.md) serve a related purpose? A failed prediction about the whole can be traced back through what the parts promise and how they combine. The result might be a constraint on an interface rather than blame assigned to a part. The open question is when that reasoning saves enough search to repay the cost of constructing and checking the decomposition.
+For [credit assignment without a chain rule](../../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md), could [system decomposition](../../theory/definitions/system-decomposition.md) serve a related purpose? A failed prediction about the whole can be traced back through what the parts promise and how they combine. The result might be a constraint on an interface rather than blame assigned to a part. The open question is when that reasoning saves enough search to repay the cost of constructing and checking the decomposition.
 
 Keep three questions separate: **what can be varied or recombined, what directs the choice of variation, and what decides whether to keep the result?** A debugger can direct recombination. A search can also discover useful combinations by testing them without ever diagnosing the original defect. The comparison of interest gives both learners the same opportunities to reuse parts.
 
@@ -50,3 +50,38 @@ A learner can use an account of how the parts produce the result to **change the
 The [existing research comparison](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) asks what happens when formulated criticism is supplied to later steps. That comparison matters, but it does not isolate this conjecture. A lone investigator could use the diagnosis immediately and never write it down. A later investigator could receive it and ignore it. Keep apart **using a diagnosis to guide search**, **communicating it** and **retaining it for reuse**.
 
 [What survives a rejection?](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md) adds a fourth question to the three above. A learner might retain a constraint that rules out whole families of candidates. Give its rival the same pruning ability through an empirical rule. Can the explanation additionally help construct a new repair? The [changed parser case](./a-reason-for-a-failure-covers-more-than-the-failed-candidate.md#the-contrasting-case-the-inquiry-asks-for) asks which uses of normalization to keep and which to reject.
+
+## Give both investigators the repair
+
+Neon suggested comparing three uses of a diagnosis: redesigning an interface, withdrawing a constraint when its premise changes, and constructing a discriminating test. Grant the rival all three successes in the original case. A strong predictor could suggest them from experience. Can we work out a further consequence of the explanation that neither the patch nor the rule against normalized-only comparison supplies?
+
+Suppose both investigators now use a fast search that treats curly and straight quotes alike, then check the original span. Both know the code, can inspect the same traces, and can replace or recombine either part. The question is whether the literal string `"yes"` occurs anywhere in a capture. Search returns the first candidate. The checker compares it exactly.
+
+| Capture | First candidate in the original | Exact occurrence anywhere? |
+|---|---|---|
+| `“yes” … “yes”` | `“yes”` | No |
+| `“yes” … "yes"` | `“yes”` | Yes |
+
+Both parts kept their promises. The checker now sees original punctuation. Yet if all it receives is the first span, **no improvement to its comparison of that span can give both right answers**. The first diagnosis identified a lost distinction between characters. After the repair the lost distinction is between collections of occurrences. Repeating “preserve the original text” at the first hit misses the change.
+
+For this small problem just search the original text directly. The split design earns consideration if we already have a useful index or need approximate search for other purposes. There is a real neighboring design in `src/commonplace/lib/quote_generation.py`: `quote_occurrences` locates whitespace-normalized matches, returns original spans, and raises an error above ten matches rather than reporting absence. It does not implement this hypothetical punctuation test. The distinction between an incomplete search and a negative result matters even when the comparison rule is settled.
+
+## Work backward from each possible answer
+
+One verified hit establishes **yes**. A failed comparison establishes only **not here**. To answer **no**, the caller needs grounds that no unexamined span could match. Returning every candidate is one way to get them, not a requirement. A first-hit interface would suffice if search itself guaranteed to return an exact match whenever one exists. If search stops early without that guarantee, the caller can continue, fall back to direct search or report the result unresolved where the task allows it.
+
+This changes where to look for an improvement. The same exact comparison can be adequate on the acceptance path and inadequate as the basis for rejection. Instead of asking which component is defective, ask **what would have to be true upstream for this particular downstream conclusion to follow?** That question generates several repairs and says which alternatives can substitute for each other. Stronger search guarantees can replace a richer return value. A continuation can replace an exhaustive first response.
+
+Now change only the requirement. If the task is to verify the *cited span*, a correct quotation elsewhere cannot rescue a bad citation. The second row must be rejected when it cites the first span. Continuing until some span passes, a repair for the previous task, would introduce a bug. By contrast, allowing typographic equivalents removes the punctuation objection but need not remove a coverage problem if the index also ignores other differences that still matter. Withdraw only the constraint whose premise changed.
+
+The same pair of captures therefore serves as a test of the implementation **and a question for the person specifying the task**. Should moving the citation change the answer while leaving the source and extract untouched? No history of verdicts on passages that occur only once and are always correctly located settles that choice. This is a place to use the [decision record or production trace](../../theory/git-history-agent-traces-and-adrs-divide-work-differently.md): look for why a location was required. A trace showing that the writer used the first hit does not establish that the first hit governs.
+
+## What the stronger comparison leaves open
+
+An experienced predictor can propose direct search, anticipate the second hit, ask the location question and choose the right repair. Give it credit for each. None of those successes identifies its internal method. If both investigators do equally well at the same cost, the example establishes no performance advantage. Nor does an explicit explanation help merely by being stored.
+
+What the derivation supplies is a claim another investigator can challenge independently of the winning patch: *to infer absence from a failed first comparison, search must not hide an exact match behind an inexact one*, assuming no other evidence of absence. Test the search guarantee separately. A counterexample defeats that inference even if a different check rescues the system on every recorded case. Conversely, proving the guarantee would justify retaining the cheaper interface. We can now investigate one dependency without rebuilding and comparing complete validators.
+
+This is the candidate connection to the chain rule. In both cases the forward composition supplies work that can be reused when reasoning backward. Here we pass a requirement on evidence back across a boundary, not a numerical sensitivity. The requirement depends on which conclusion we need and what other evidence is available. There need not be a unique allocation to components, a cheap derivation, or even a useful account of their behavior. The proposed saving is greatest when many candidate designs share a dependency we can settle once. Charge for finding, checking, consulting and revising it, including the cost of good designs lost to a false restriction.
+
+A harder comparison remains: give the next investigator the same code, examples and successful repair, with or without the reasoning about absence. Change the task or the upstream guarantee. Can the investigator tell which part of the old argument survives, and avoid rechecking unrelated parts? This tests the value of *passing on* a diagnosis. It does not test whether the original investigator benefited from constructing it.

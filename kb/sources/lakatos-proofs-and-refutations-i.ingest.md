@@ -32,7 +32,8 @@ The problem is important: how informal mathematical knowledge improves, and what
 
 ## Quotes
 
-No source quotes have been retained yet.
+> TEACHER: This decomposition of the conjecture suggested by the proof opens new vistas for testing. The decomposition deploys the conjecture on a wider front, so that our criticism has more targets. We now have at least three opportunities for counterexamples instead of one!
+> --- `kb/sources/.snapshots/lakatos-proofs-and-refutations-i.md:753-758` @ `sha256:1efabd579a2ab2555a72bead5272672aeb4c1987933ca98765a609470bba79b7`
 
 ## Connections Found
 

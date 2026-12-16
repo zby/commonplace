@@ -30,7 +30,8 @@ The problem is important: finding which difference between two versions causes a
 
 ## Quotes
 
-No source quotes have been retained yet.
+> When combining changes in an arbitrary way, such as done by dd, it is likely that several resulting configurations are inconsistent—the outcome of the test cannot be determined.
+> --- `kb/sources/.snapshots/zeller-yesterday-my-program-worked-delta-debugging.md:444-445` @ `sha256:fd38ed8b4917a926acf9e4990aeccd4548dee643d52ee98c88a625b4b100f2aa`
 
 ## Connections Found
 

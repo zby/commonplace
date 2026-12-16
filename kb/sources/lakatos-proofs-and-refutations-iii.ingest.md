@@ -32,7 +32,8 @@ The problem is what a proof establishes when the list of assumptions it was anal
 
 ## Quotes
 
-No source quotes have been retained yet.
+> GAMMA: I have just discovered that my Counterexample 5, the cylinder, refutes not only the naive conjecture but also the theorem. Although it satisfies both lemmas, it is not Eulerian.
+> --- `kb/sources/.snapshots/lakatos-proofs-and-refutations-iii.md:49-51` @ `sha256:5113613df6043506eececf2b1552a86c82c24887e0cc8f944cf53524f3355444`
 
 ## Connections Found
 

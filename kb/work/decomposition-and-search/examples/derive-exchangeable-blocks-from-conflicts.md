@@ -32,6 +32,24 @@ If the two partitions coincide, the finest safe partition is established without
 
 Even a collection of nonminimal conflicts suffices for the second argument if avoiding them is *equivalent* to acceptance. Using incomplete, nonminimal explanations for both arguments can err in either direction.
 
+## The same conflicts tell us which settings to reopen
+
+[Reiter's Theorem 4.4](../../../sources/reiter-theory-of-diagnosis-from-first-principles.ingest.md#quotes) characterizes diagnoses by minimal hitting sets of conflicts. A hitting set contains at least one member of each conflict. We can derive a related result here without identifying any setting as defective. The assumptions we might withdraw are **keep this setting at its current value**.
+
+Take a failed tuple `x`. Keep just the minimal conflicts that occur in `x`. Let `R` be a set of positions we permit the editor to change freely, holding all others fixed. Then **some acceptable repair exists within `R` exactly when `R` hits every one of those conflicts**.
+
+- Miss a conflict and all its assignments remain fixed. No completion works.
+- Suppose no repair exists. The assignments outside `R` must themselves be a conflict. Delete assignments to obtain a minimal conflict. It occurs in `x` and misses `R`.
+
+For three binary stages required to agree, start at `010`. The current minimal conflicts involve positions `{1,2}` and `{2,3}`. The inclusion-minimal permissions are `{2}` and `{1,3}`. One permits `000`, the other `111`. If the middle stage is expensive to change, the larger repair may be cheaper. Yet for **unrestricted exchange between acceptable parents** all three positions must travel together. The same requirements give one inseparable block for inheritance and two quite different minimal repairs for this failure.
+
+The jobs require different records. For exchange we joined positions and forgot the conflicting values. For repair we must know which conflicts occur **here**, and which positions belong to each. Even the full family of minimal permissions does not supply the replacement values in general. Nor does an acceptable endpoint imply a safe deployment order.
+
+Two cautions about acquiring these records:
+
+- [Beame, Kautz and Sabharwal](../../../sources/beame-kautz-sabharwal-power-of-clause-learning.ingest.md#quotes) describe conflict clauses obtained by cutting an implication graph. A clause useful for pruning need not be a minimal conflict on the editable positions. For example, forbidding `writer = old, reader = new, destination = local` is sound but reopening just the destination cannot fix the mismatch.
+- [Zeller](../../../sources/zeller-yesterday-my-program-worked-delta-debugging.ingest.md#quotes) notes that recombining changes can yield an indeterminate test. A build that did not run is not evidence that the behavioral failure persisted. If buildability is itself required, distinguish that failure from the symptom under investigation.
+
 ## The hard part has moved
 
 Deleting an assignment asks whether **any** acceptable completion exists. Reverting one edit while holding all other choices fixed asks a different question. An ordinary verdict on a complete system does not provide the former oracle.

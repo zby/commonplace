@@ -31,7 +31,8 @@ The problem is important: clause learning was the dominant practical SAT techniq
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Pick any cut in the conflict graph that has all decision variables on one side, called the reason side, and Λ as well as at least one conflict literal on the other side, called the conflict side. All nodes on the reason side that have at least one edge going to the conflict side form a cause of the conflict. The negations of the corresponding literals forms the conflict clause associated with this cut.
+> --- `kb/sources/.snapshots/beame-kautz-sabharwal-power-of-clause-learning.md:274-279` @ `sha256:314288b3092ee2c54847832276eefd8174d4bfbad8f83a14c70c19415cdf9bf9`
 
 ## Connections Found
 
