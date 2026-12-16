@@ -51,7 +51,6 @@ mechanism we aim to automate is a [proposal-selection loop](../theory/a-proposal
 evaluation can reject a proposed change, and what the system keeps
 affects later work.
 
-The lead article calls the process **reflective self-improvement by selection**.
 A [self-improving system](../theory/definitions/self-improving-system.md)
 can select changes to its own retained knowledge and methods in response
 to evidence from use. Here the system runs the loop on its own methods.

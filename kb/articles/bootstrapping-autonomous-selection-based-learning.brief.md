@@ -20,9 +20,9 @@ progress by a removal test with stated failure conditions.
   `continual-learning-with-fixed-model-weights-llm-selected-updates.md`
   proposes to automate.
 - Early in the body, state plainly that the full machinery being built is a
-  reflective self-improving system, using the lead article's phrase
-  "reflective self-improvement by selection" and linking the reflective-system
-  and self-improving-system definitions. Relate the names once: the
+  reflective self-improving system, linking the reflective-system
+  and self-improving-system definitions. Give the process no short name.
+  Relate the terms once: the
   proposal-selection loop is the process; the reflective self-improver runs
   it on its own method, with selection inside the boundary.
   "Autonomous" means computation, not the operator, supplies the search and
@@ -42,6 +42,9 @@ progress by a removal test with stated failure conditions.
 ## Must exclude
 
 - "Reflective self-improver" or the name of the analytical view in the title.
+- The phrase "reflective self-improvement by selection", withdrawn on
+  2026-12-16. Selection-based learning is a view, so "by selection"
+  distinguishes no process from any other.
 - The theory-builder framing (theory builder, stating and criticizing
   theories, Popper's cycle) as the thing being built. Sibling articles and
   source notes still use it; do not reintroduce it from them.
