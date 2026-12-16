@@ -6,6 +6,10 @@ The operator singled out the contrast between trying variants and debugging from
 
 The [selection-based learning audit](./selection-based-learning-audit.md) recommends holding two choices apart in these comparisons: which candidate wins, and whether the incumbent can stay. Even a perfect ranking forces a bad change if every candidate is worse and replacement is compulsory. The proposed terminology is pending operator decision.
 
+## Selection-based view of learning
+
+The [review](./selection-based-view-result.md) recommended one preparatory edit, applied in `5c23196c9`. The [revised handoff](./selection-based-learning-follow-up.md) superseded the [draft migration plan](./selection-based-view-plan.md). The [audit](./selection-based-learning-audit.md) and [follow-up on refusal](./selection-based-learning-follow-up-result.md) remain background. The workshop will investigate later whether every learner admits such a description, what makes one useful and how it relates to an implemented proposal-selection loop.
+
 ## Start with two investigators who find the same repair
 
 [What does a diagnosis change about search?](./what-does-a-diagnosis-change-about-search.md) gives both investigators the same parts. One can discover by recombination that joining a parser to a source checker works. The other can rule out a family of repairs without trying them: a validator that sees only the shape of an entry cannot distinguish two sources in which the same quotation does and does not occur. What would each investigator try if the parser silently changed the quotation?

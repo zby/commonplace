@@ -2,7 +2,7 @@
 
 **Superseded draft, not an implementation plan.** The [revised commission](./selection-based-learning-follow-up.md) narrowed the work to [one preparatory edit](./selection-based-view-result.md). The proposed definition and migration below remain unadopted.
 
-**Define a way to investigate learning systems, not a kind of learner.** This supersedes the adoption path in the [audit](./selection-based-learning-audit.md#decision-for-the-operator) and the membership recommendation in the [follow-up](./selection-based-learning-follow-up-result.md). Keep their examples and the [consumer map](./selection-based-learning-audit.md#which-arguments-need-the-distinction). No change to registered terms yet.
+**Define a way to investigate learning systems, not a kind of learner.** This draft proposed replacing the adoption path in the [audit](./selection-based-learning-audit.md#decision-for-the-operator) and the membership recommendation in the [follow-up](./selection-based-learning-follow-up-result.md). Keep their examples and the [consumer map](./selection-based-learning-audit.md#which-arguments-need-the-distinction). No change to registered terms yet.
 
 ## Proposed definition
 

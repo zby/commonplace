@@ -1,6 +1,6 @@
 # What needs to change before investigating a selection-based view?
 
-**Nothing blocks the investigation.** One sentence in the [definition](../../theory/definitions/selection-based-learning.md) makes a stronger claim than the examples need. I recommend qualifying it now and leaving the other passages alone.
+**Applied in `5c23196c9`.** The [definition](../../theory/definitions/selection-based-learning.md) now contrasts mechanisms without dividing all learning into two modes. Review refined the wording to focus on the match required for replacement. The original recommendation follows.
 
 ## One safe edit
 
