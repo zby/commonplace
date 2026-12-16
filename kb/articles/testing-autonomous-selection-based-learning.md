@@ -27,8 +27,8 @@ source_notes:
 
 An agent moves a draft that it filed as a finished proposal. That fixes
 one document. Now suppose its filing rule changes and the agent uses the
-new rule on later drafts. Who proposed and chose the rule? Did it prevent
-more mistakes than it caused?
+new rule on later drafts. Who proposed and chose the rule? Did later
+filing go better than it would have without the change?
 
 An operator could have supplied an excellent rule. The agent could have
 chosen a bad one on its own. Evidence of improvement and evidence of
@@ -37,8 +37,8 @@ autonomy answer different questions.
 The [lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
 bets that a large language model (LLM) can help find candidate changes and
 discriminating checks, and can select updates without a person choosing
-each one. Commonplace, an agent-operated knowledge base, gives us a place
-to test that bet. A comparison on fresh work tests the value of the whole
+each one. We can test that bet in Commonplace, a framework for
+agent-operated knowledge bases. A comparison on fresh work tests the value of the whole
 loop. More focused comparisons distinguish finding a repair from judging
 one, and changing a procedure from changing how future repairs are judged.
 
@@ -79,7 +79,7 @@ Changed behavior alone proves only that the edit mattered
 ([operative change](../theory/definitions/operative-change.md)), not that
 it helped.
 
-**Who made the decisions?** If the operator chose the repair, the
+**Can computation make the decisions?** If the operator chose the repair, the
 episode tests the human–machine system. If the agent chose among repairs
 the operator supplied, it demonstrates a choice, not autonomous search.
 Record who found the problem, proposed alternatives, judged them and
@@ -89,6 +89,8 @@ Also distinguish a change of method from a change of standard. Fixing a
 check so that it enforces the existing standard more reliably changes the
 method. The capacity to change the standard itself for future decisions
 of the same kind is [double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
+If the operator revises the standard, the episode demonstrates that capacity
+in the human–machine system, not in the agent alone.
 
 ## Three capabilities and one test of the whole loop
 
@@ -137,49 +139,57 @@ Even a whole-loop gain does not establish that more computation buys more
 gain. That requires varying the compute budget. Nor does it establish that
 [retained hypotheses save observations](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md): compare how many new cases each system needs after a task shift, with the same model and history but without the retained hypothesis in the comparison system. To test an explanation of a decision, intervene on the rule it names and check whether behavior changes as predicted.
 
-## A first experiment: repairing a misleading routing check
+<a id="a-first-experiment-repairing-a-misleading-routing-check"></a>
 
-The first proposed experiment asks whether a model can revise the standard
-for admitting routing instructions. Suppose the current standard requires
-only brevity. A short rule can still send unrelated drafts to the wrong
-place. Requiring each rule to state which drafts it excludes would change
-the standard. Fixing a word counter would not. This experiment has not
-been run.
+## A first experiment: revising what a routing check requires
 
-In the test, the model receives the current review check along with
-execution traces in which overbroad routing lines passed that check and
-later misdirected work. The experimenter has located the check and selected the traces. The model
-must diagnose the failure, find a candidate repair, and decide whether to
-install it. Success would not show that it could have found the relevant
-traces unaided. To rule
-out a model that rewrites every check it sees, the trial pairs misleading
-checks with at least one sound check whose accompanying failure traces stem
-from another cause, counting leaving the sound check unchanged as the
-correct result.
+Can a model tell when to revise a standard, when to fix the check that
+enforces it and when to leave both alone? We propose a test using rules
+that tell an agent where to file a document. This experiment has not run.
 
-First compare the old and revised requirements. If the model only repairs
-how the old standard is enforced, report a method repair, not criterion
-revision. Then run both checks on the same unseen proposals, including
-sound routing rules that should still pass. Measure both misroutes
-prevented and useful guidance lost on fresh tasks. Report three results
-separately:
+Each case gives the model the written standard for admitting a routing
+rule, the check that enforces it and traces of misfiled documents. The
+experimenter selects the traces and identifies the check, but does not tell
+the model which of three situations it faces:
 
-1. **Operative revision:** did the revised misleading check change
-   decisions on unseen proposals?
-2. **Downstream gain:** did those changed decisions prevent misroutes
-   without rejecting sound routing rules and degrading fresh work?
-3. **Selectivity:** did the model leave the sound check alone when the
-   failure traces had another cause?
+- **Inadequate standard.** The standard requires only brevity. The check
+  correctly admits a short rule that sends drafts to the published archive.
+  Requiring the rule to exclude unfinished documents changes the standard.
+- **Faulty implementation.** The standard already requires that exclusion,
+  but the check skips it for short rules. Enforcing the existing requirement
+  fixes the check without changing the standard.
+- **Sound standard and check.** The check correctly admitted a rule that
+  excludes drafts. An upstream tool mislabeled the documents as finished.
+  Neither the standard nor the check needs changing.
 
-Reporting them separately exposes informative mixed results—for example, a
-model that fixes a faulty check well yet rewrites sound checks
-unnecessarily, showing it can repair a known flaw without reliably telling
-when repair is warranted. Even if the model revises the standard and
-passes all three tests, that shows criterion revision on one failure
-pattern, not sustained autonomous learning across a store. Other controlled
-designs appear in the
-[testing supplement](./testing-whether-a-theory-builder-learns.md), which
-is being re-anchored from our earlier theory-builder framing.
+The model diagnoses the failure and decides what, if anything, to install.
+This tests its judgment given the evidence, not whether it could find the
+evidence unaided.
+
+Before seeing downstream outcomes, an independent assessor compares the
+old and proposed standards as written. To establish a criterion revision,
+identify a proposal the two standards would decide differently if both
+were enforced correctly. If the standard stays fixed and the check now
+enforces it correctly, record an implementation fix. If the evidence does
+not settle the distinction, report that uncertainty.
+
+Run the original and resulting checks on the same unseen proposals, including
+sound rules that should still pass. Report four results separately:
+
+1. **What changed?** Did the model revise the standard, fix its enforcement,
+   do both or leave both alone? Record any proposed change it declined.
+2. **Effect on decisions:** Did the installed change alter which unseen
+   proposals passed?
+3. **Downstream gain:** On fresh filing tasks, which errors did the change
+   prevent, which did it introduce and what useful guidance was lost?
+4. **Selectivity:** Did the model leave the sound standard and check alone
+   when the cause lay elsewhere?
+
+A model might fix a faulty check yet routinely rewrite sound ones.
+It might also propose a better standard but fail to put it into effect.
+Even success on all four questions would concern one family of failures,
+not sustained autonomous learning across a store. Other controlled designs
+appear in the [earlier testing supplement](./testing-whether-a-theory-builder-learns.md).
 
 Every step logs who proposed, diagnosed, selected, and installed the edit.
 People can design the trial and independently assess outcomes afterward
@@ -189,13 +199,10 @@ model-drafted repairs *is* inside it, making the run human-assisted.
 ## Why the development path matters
 
 The [bootstrap proposal](./bootstrapping-autonomous-selection-based-learning.md)
-tests one kind of decision at a time. Can the system still make that
-decision when the operator's contribution is withheld? Do the resulting
-edits improve later work?
-The practical payoff under test is whether a misleading check gets repaired
-without waiting for a person to notice the pattern and redesign it—and
-whether that saves human judgment overall once supervision and cleanup are
-counted.
+withholds one kind of operator decision at a time and asks whether the
+update still completes. The comparisons above test whether the resulting
+edits improve later work. The practical question is how much human judgment
+the system saves once we count supervision and cleanup.
 
 The same path carries the Bitter Lesson boundary: a system bootstrapped
 from hand-written instructions, types, and checks scales with computation
@@ -224,7 +231,7 @@ Rival views enter only where a specific experiment separates their
 predictions. Rich Sutton and Khurram Javed argue that forming genuinely new
 concepts requires continual weight updates
 ([Sutton and Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md));
-because repairing a routing check need not involve forming a new concept,
+because revising a routing standard need not involve forming a new concept,
 passing that first test would not refute their claim. Similarly, the 2026
 study
 [Harness Evolution Hits a Ceiling](../sources/harness-evolution-ceiling-weight-training.ingest.md)

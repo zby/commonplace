@@ -182,8 +182,9 @@ step that adjusts weights to reduce a training loss, the loop admits or
 rejects discrete updates to the system's retained store of instructions,
 policies, notes, or scripts.
 
-In both examples the deployed system selects changes to its own methods
-in response to evidence from use. That makes it a
+A deployed system can revise its retained knowledge, its methods or both.
+In these examples it selects changes to its methods in response to
+evidence from use. That makes it a
 [self-improving system](../theory/definitions/self-improving-system.md) for
 this class of updates. It is [reflective](../theory/definitions/reflective-system.md)
 because the instructions or scripts it inspects and changes govern its
@@ -211,18 +212,18 @@ on declared update pathways while the system stays open to the wider economy.
 Two criteria must be kept apart. An object-level rule governs the work
 itself—which tests an edit gets, or where a document is filed. An adoption
 criterion governs revisions to those rules, such as "adopt a workflow change
-if replay shows it catches the observed failure at acceptable added cost," or
+if replay shows it catches the observed failure," or
 "admit a new instruction line only if it stays brief." Editing a procedure under
 a fixed adoption criterion is a single-loop self-edit.
 
 Suppose instead that several revisions pass that adoption criterion and still
 degrade work: workflow edits that pass replay but prove too costly across
 projects, or brief routing lines that keep misdirecting adjacent document
-types. If the system changes the adoption criterion itself—requiring
-cross-project cost estimates, or requiring every new routing rule to state
-what it excludes—it has revised how it judges future updates. That is
-[double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md),
-the capability required whenever a fixed check starts misleading the loop.
+types. Now suppose the system rejects even effective fixes if they impose
+unacceptable costs on other projects, or requires every new routing rule
+to state what it excludes. These are new requirements, not better ways to
+enforce the old ones. The capacity to revise the standard for later decisions
+of the same kind is [double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
 
 ## Testing the bet and identifying what the base model must supply
 

@@ -27,6 +27,12 @@ progress by a removal test with stated failure conditions.
   it on its own method, with selection inside the boundary.
   "Autonomous" means computation, not the operator, supplies the search and
   selection decisions. Keep one term per concept afterwards.
+- Name the improvement loop being automated in the title.
+- Make clear that an installation can serve as a knowledge base without
+  revising itself. Ordinary work can supply evidence for a later inquiry.
+- Use one example to distinguish correcting a note, changing a method and
+  revising the standard for accepting method changes. Better enforcement
+  of the same standard does not establish criterion revision.
 - The lead article's boundary: outside input (tasks, bug reports,
   objections) does not make the loop human-assisted; a person making an
   internal update decision does.
@@ -35,8 +41,7 @@ progress by a removal test with stated failure conditions.
 
 ## Must exclude
 
-- "Reflective self-improver" in the title. Name the improvement loop being
-  automated, not the analytical view.
+- "Reflective self-improver" or the name of the analytical view in the title.
 - The theory-builder framing (theory builder, stating and criticizing
   theories, Popper's cycle) as the thing being built. Sibling articles and
   source notes still use it; do not reintroduce it from them.

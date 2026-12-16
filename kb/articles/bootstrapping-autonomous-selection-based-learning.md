@@ -1,5 +1,5 @@
 ---
-description: "How Commonplace uses real work to revise its own methods, and how to test which decisions can move from the human operator to computation without losing the ability to reject bad changes"
+description: "How Commonplace could use ordinary work to revise its methods, and how to test which decisions can move from the human operator to computation without losing the ability to reject bad changes"
 type: articles/types/article.md
 status: draft
 byline: Zbigniew Lukasiak
@@ -52,11 +52,13 @@ evaluation can reject a proposed change, and what the system keeps
 affects later work.
 
 The lead article calls the process **reflective self-improvement by selection**.
-The whole system running the loop is a [self-improving system](../theory/definitions/self-improving-system.md)
-because it selects changes to its own methods in response to evidence from
-use. It is [reflective](../theory/definitions/reflective-system.md) because
-the instructions and checks it inspects and edits are the ones that govern
-its work. This article calls it the self-improver. Whether a change actually
+A [self-improving system](../theory/definitions/self-improving-system.md)
+can select changes to its own retained knowledge and methods in response
+to evidence from use. Here the system runs the loop on its own methods.
+Selection takes place inside the system boundary, which currently includes
+the operator. The system is [reflective](../theory/definitions/reflective-system.md)
+because the instructions and checks it inspects and edits govern its later
+work. We call this system the self-improver. Whether a change actually
 helps is a separate question.
 
 The self-improver is autonomous, for a declared class of updates, when
@@ -111,16 +113,17 @@ A failed build shows that the tool reads the README. Correcting the note
 changes what the system knows about the tool. Its review method can stay
 fixed.
 
-Now suppose the system changes its review procedure to inspect packaging
-inputs before recommending which tests to skip. That changes its method.
-It can still judge proposed procedures by the same standard: do they
-catch the observed failure at acceptable cost on replay?
+Changing the review procedure to inspect packaging inputs before skipping
+tests changes the method. Suppose the system admits a new procedure if
+it catches the observed failure on replay. Improving the reliability of
+replay leaves that standard intact.
 
-If fixes pass that test but prove costly elsewhere, the system might
-require evidence about costs across projects before accepting future
-procedures. That changes the standard. The capacity to revise the criterion
-for later decisions of the same kind is [double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
-Making replay more reliable under the old criterion would not establish it.
+Now the new procedure slows builds in unrelated projects. In response,
+the system adds a requirement: reject procedures that impose unacceptable costs
+on other projects, even if they catch the original failure. A procedure
+that passed before can now fail on the same evidence. The capacity to
+revise the criterion for later decisions of the same kind is
+[double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md).
 
 The hope is that these changes compound:
 
@@ -142,9 +145,8 @@ two; the
 [compounding test](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md)
 states what counts.
 
-So far the record shows only the loop's starting point: retention and
-later use, with no change to the update method and no demonstrated
-improvement in later work.
+The episode documented below shows retention and later use. It does not
+show a change to the update method or an improvement in later work.
 [In a 2026-08-30 revision](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md),
 the model read retained project knowledge, searched over reformulations of
 the research program, and proposed the edits. The operator selected among
