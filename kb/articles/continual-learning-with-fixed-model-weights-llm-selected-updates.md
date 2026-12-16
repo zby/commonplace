@@ -81,8 +81,9 @@ misses:
    grow**—rather than remaining capped by the failure modes and rules a human
    initially wrote into the harness.
 
-This is not a claim that fixed-weight selection can learn anything; it depends
-on whether the frozen model can [make the decisions the rest of the loop leaves to it](../theory/base-llm-competences-for-autonomous-selection-based-learning.md).
+This is not a claim that a fixed-weight proposal-selection loop can learn
+anything; it depends on whether the frozen model can
+[make the decisions the rest of the loop leaves to it](../theory/base-llm-competences-for-autonomous-selection-based-learning.md).
 If the bet holds, a fully automated loop can
 sit on the compute side of the Bitter Lesson, and retaining testable
 hypotheses alongside winning updates may buy sample efficiency under
@@ -183,14 +184,13 @@ rejects discrete updates to the system's retained store of instructions,
 policies, notes, or scripts.
 
 A deployed system can revise its retained knowledge, its methods or both.
-In these examples it selects changes to its methods in response to
-evidence from use. That makes it a
+In these examples it admits or rejects proposed changes to its methods in
+response to evidence from use. That makes it a
 [self-improving system](../theory/definitions/self-improving-system.md) for
 this class of updates. It is [reflective](../theory/definitions/reflective-system.md)
 because the instructions or scripts it inspects and changes govern its
-later work. We call this process **reflective self-improvement by selection**.
-The name describes how the system changes. Whether a change helped must
-be tested on later work.
+later work. Both terms describe how the system changes; whether a change
+helped must be tested on later work.
 
 The boundary matters for what "closing the loop" means. Thought experiments
 about recursive self-improvement often picture a single isolated cycle—machines
