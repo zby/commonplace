@@ -1046,6 +1046,7 @@ plugins:
         'theory/definitions/judgment-governed-self-improvement-checks.md': 'theory/definitions/selection-based-learning-checks.md'
         'theory/definitions/judgment-governed-self-improvement.md': 'theory/definitions/selection-based-learning.md'
         'theory/definitions/reach-assessment.md': 'theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md'
+        'theory/definitions/recursive-decomposition.md': 'theory/definitions/system-decomposition.md'
         'theory/deterministic-validation-should-be-a-script.md': 'theory/oracle-strength-spectrum.md'
         'theory/dialogue-elicits-local-research-taste-more-readily-than-problem-taste.md': 'theory/unsteered-llm-peers-spot-discrepancies-more-than-promising-problems.md'
         'theory/document-types-should-be-verifiable.md': 'theory/document-types-state-value-invariants-for-procedure-parameters.md'

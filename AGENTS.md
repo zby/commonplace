@@ -72,7 +72,7 @@ First-mention glossing and linking in authored artifacts is governed by
 | Explanatory-reach | [Explanatory-reach](./kb/theory/first-principles-reasoning-selects-for-explanatory-reach-over.md) |
 | Frontloading | [Frontloading](./kb/theory/frontloading-spares-execution-context.md) |
 | Program refinement | [Program refinement](./kb/theory/definitions/program-refinement.md); bare "refinement" is ordinary English for iterative improvement. |
-| Recursive decomposition, atom | [Recursive decomposition](./kb/theory/definitions/recursive-decomposition.md) |
+| Recursive decomposition, atom | [Recursive decomposition](./kb/theory/definitions/system-decomposition.md) |
 | Representational form | [Representational form](./kb/theory/definitions/representational-form.md); prompt is a consumption path, not a fourth form. |
 | Selection-based learning, selection-based learner | [Selection-based learning](./kb/theory/definitions/selection-based-learning.md). "Learning" names the process: a retained change that alters later behavior. Write "improvement" for the outcome, not "learns" ([record](./kb/reference/vocabulary-collisions/learning.md)). "Learned" is ordinary English. |
 | Single-loop, double-loop | [Single-loop and double-loop learning](./kb/theory/definitions/single-loop-and-double-loop-learning.md) |

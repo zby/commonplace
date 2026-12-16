@@ -31,7 +31,7 @@ The design choice is which premises to make available for reuse. Three compariso
 2. **Which event does the rule govern?** If the concern is who makes material public, compare a check on writes with a check on every transition to public visibility. They can coincide today and diverge as soon as spaces can change visibility. If the concern is who wrote the material, the system may also need to preserve authorship.
 3. **What would force a maintainer to check the argument again?** A new route to storage calls path coverage into question. Caching roles raises a question about freshness. Replacing a model that can only submit requests changes neither premise.
 
-A [recursive decomposition](./definitions/recursive-decomposition.md) describes parts, their rules and how they combine. In the capacity calculation, the service rule stands in for the service's internals and combines with the quota rule. The agent's internals drop out for a different reason: the service rule holds for *every* request the agent could submit. A designer can arrange both kinds of savings without anticipating the audit log.
+A [recursive decomposition](./definitions/system-decomposition.md) describes parts, their rules and how they combine. In the capacity calculation, the service rule stands in for the service's internals and combines with the quota rule. The agent's internals drop out for a different reason: the service rule holds for *every* request the agent could submit. A designer can arrange both kinds of savings without anticipating the audit log.
 
 ## Scope
 

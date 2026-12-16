@@ -7,7 +7,7 @@ tags: [self-improving-systems, learning-theory, theory-builder]
 # Addressable theory
 
 An **addressable theory** is a theory formulated in language whose text
-supplies the parts of a [recursive decomposition](./recursive-decomposition.md)
+supplies the parts of a [recursive decomposition](./system-decomposition.md)
 of the theory. Each part states a commitment: an assumption, a scope
 condition, or a claim. A process working with the theory can then point at a
 part, say what it claims, criticize it, and revise it while the rest stays in
@@ -117,7 +117,7 @@ Relevant Notes:
 
 - [Tentative theory](./tentative-theory.md) — contrasts: the epistemic status, which requires no structure
 - [Theory builder](./theory-builder.md) — extends: the system whose condition 1 is addressability's minimum; Commonplace's design commits to finer grades
-- [Recursive decomposition](./recursive-decomposition.md) — defined-in: the parts, grain and single-atom case that addressability is stated in
+- [Recursive decomposition](./system-decomposition.md) — defined-in: the parts, grain and single-atom case that addressability is stated in
 - [Representational form](./representational-form.md) — contrasts: notation supplies an editable unit, not an identifiable commitment
 - [Decomposition-based answerability](./decomposition-based-answerability.md) — contrasts: whether an edit's consequences can be predicted from the parts
 - [Codification](./codification.md) — grounds: the crossing that fixes a part's consequences against a reference, separately from whether those consequences are affordable to inspect

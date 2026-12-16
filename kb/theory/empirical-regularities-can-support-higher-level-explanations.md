@@ -38,10 +38,10 @@ The two questions illustrate why [explanatory-reach](./first-principles-reasonin
 - **How far does the explanation reach?** Once we understand why B added so little coverage, we can also say what requiring agreement would do to the same reports.
 - **Which answers can we derive from the parts within budget?** For the completed batch, we can compare the pairs by counting the confirmed defects that each rule would forward. For tomorrow's batch, we need estimates of both the individual counts and the overlap precise enough to tell the pairs apart.
 
-Even with an LLM's weights and inference code, working out which defects it will miss may cost more than we can spend. We can treat each reviewer as an [atom](./definitions/recursive-decomposition.md), a part whose behavior we take as given. By testing reviewers on the same edits, we can measure their overlap without tracing how either model reached its judgments.
+Even with an LLM's weights and inference code, working out which defects it will miss may cost more than we can spend. We can treat each reviewer as an [atom](./definitions/system-decomposition.md), a part whose behavior we take as given. By testing reviewers on the same edits, we can measure their overlap without tracing how either model reached its judgments.
 
 ## Scope
 
 The table compares two ways of combining fixed reports. If reviewers see each other's findings before deciding, their judgments may change. The table counts real defects that reach the editor. To compare editor workload, we would also need to count false alarms and estimate their cost.
 
-For future edits, the question is how often a change in overlap could lead us to choose the wrong reviewer and how costly that would be. An [idealized decomposition](./definitions/recursive-decomposition.md#grade) can support that choice if it accounts for the variation it leaves out and bounds the resulting errors within the editor's tolerance. A single batch cannot establish that bound for a changing mix of edits.
+For future edits, the question is how often a change in overlap could lead us to choose the wrong reviewer and how costly that would be. An [idealized decomposition](./definitions/system-decomposition.md#grade) can support that choice if it accounts for the variation it leaves out and bounds the resulting errors within the editor's tolerance. A single batch cannot establish that bound for a changing mix of edits.

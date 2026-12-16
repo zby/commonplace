@@ -6,7 +6,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Decomposition-based answerability
 
-**Decomposition-based answerability** describes what an inspector can derive from a [recursive decomposition](./recursive-decomposition.md)—from the parts and how they combine—to answer a stated question about an artifact under a given consumer and budget. The verdict belongs to the inspection case, not to the artifact or decomposition alone.
+**Decomposition-based answerability** describes what an inspector can derive from a [recursive decomposition](./system-decomposition.md)—from the parts and how they combine—to answer a stated question about an artifact under a given consumer and budget. The verdict belongs to the inspection case, not to the artifact or decomposition alone.
 
 ## Reaching a verdict
 
@@ -38,7 +38,7 @@ The [governing reference](./governing-reference.md) determines what counts as co
 
 Relevant Notes:
 
-- [recursive decomposition](./recursive-decomposition.md) — defined-in: the structure and grades of the decompositions considered for a case
+- [recursive decomposition](./system-decomposition.md) — defined-in: the structure and grades of the decompositions considered for a case
 - [representational form](./representational-form.md) — contrasts: the consumer’s use of the part, which suggests what to check but does not settle the verdict
 - [governing reference](./governing-reference.md) — contrasts: what settles conformance and fault, separate from the verdict
 - [sound abstractions withhold answers while idealizations accept bounded errors](../sound-abstractions-withhold-answers-while-idealizations-accept-errors.md) — extends: why an inconclusive exact analysis does not count toward the verdict

@@ -19,7 +19,7 @@ Partial cases sit between the poles. A rule can transfer across a narrow family 
 
 ## Where an explanation can stop
 
-**A regularity that remains unexplained at one level can contribute to an explanation at another level.** In a [recursive decomposition](./definitions/recursive-decomposition.md), we can take a component’s behavior as given and explain how the arrangement of components produces a result. The argument needs a rule for how the parts combine and grounds for applying each premise in that arrangement.
+**A regularity that remains unexplained at one level can contribute to an explanation at another level.** In a [recursive decomposition](./definitions/system-decomposition.md), we can take a component’s behavior as given and explain how the arrangement of components produces a result. The argument needs a rule for how the parts combine and grounds for applying each premise in that arrangement.
 
 We can still ask what explains the component rule itself. [Popper asks in chapter 3](../sources/popper-conjectures-and-refutations.ingest.md) whether a more general, independently testable theory could yield Newton's theory of gravity or a good approximation to it. That is a question about explanatory depth. We can explore the consequences of a premise while its own explanation remains open.
 

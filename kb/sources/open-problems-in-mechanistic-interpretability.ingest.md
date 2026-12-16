@@ -100,7 +100,7 @@ problems, not as a settled account of what is impossible.
 ## Connections Found
 
 For the occasion, the source plays the role of a field-level anchor for
-[recursive decomposition](../theory/definitions/recursive-decomposition.md)
+[recursive decomposition](../theory/definitions/system-decomposition.md)
 and [decomposition-based answerability](../theory/definitions/decomposition-based-answerability.md). Its
 three-step cycle closely tracks the definitions' structure. Decomposition
 names the parts, description proposes each part's rule, and validation
@@ -173,7 +173,7 @@ about "neural networks" in general extend past the tested architectures.
 ## Recommended Next Action
 
 Update
-[recursive decomposition](../theory/definitions/recursive-decomposition.md)'s
+[recursive decomposition](../theory/definitions/system-decomposition.md)'s
 "Where a decomposition comes from" section with one or two sentences citing
 this ingest. The sentences should say that the interpretability field itself
 treats constructed units as hypotheses needing validation. Its leading

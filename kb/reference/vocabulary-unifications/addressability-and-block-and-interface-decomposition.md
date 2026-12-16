@@ -11,7 +11,7 @@ semantics following the opacity coherence audit.
 **Terms and homes.** [Addressable theory](../../theory/definitions/addressable-theory.md)
 exposes assumptions, scope conditions and parts for individual inspection and
 revision. Its definition states them as the parts of a
-[recursive decomposition](../../theory/definitions/recursive-decomposition.md)
+[recursive decomposition](../../theory/definitions/system-decomposition.md)
 and requires no composition rules or interfaces; whether that decomposition
 is a block-and-interface one is the open question here. The local-inspection conjecture ([Pre-inspection dependency structure is conjectured to predict where local reading is accurate](../../theory/pre-inspection-dependency-structure-predicts-accurate-local-reading.md))
 states its local structural condition as a **block-and-interface decomposition**
