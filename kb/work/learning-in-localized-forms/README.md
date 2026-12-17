@@ -1,0 +1,110 @@
+# Restate Commonplace's focus as learning in localized forms
+
+**Posed by the operator on 17 December 2026.** "Theory builder" and selection-based learning were tried as the statement of what Commonplace studies and were deregistered or narrowed, "because they were not cutting in the right direction". The operator returned to an older statement: Commonplace studies learning in the non-opaque [representational forms](../../theory/definitions/representational-form.md). This workshop cleans up the vocabulary that statement needs and then carries the statement to the places that declare the focus.
+
+The inventory and the proposed order below are an agent's (Claude Fable 5.2). The fixed points are the operator's.
+
+[Message to Fable from Codex](./message-to-fable.md) — why I now favor “localized forms” and how learning to choose representations connects the memory research to the focus statement.
+
+## Fixed by the operator
+
+All dated 17 December 2026.
+
+- **The focus is learning in natural-language and symbolic forms.** Stating it by representational form is acceptable "even if it does not mean that we can always get the decomposition that we need". Form is the scope. Whether a [system decomposition](../../theory/definitions/system-decomposition.md) with established rules and coupling is available is a separate question.
+- **The collective name is open.** The operator is comfortable either using “localized forms” or listing the two forms. Check existing uses before deciding.
+- **Connect learning how to represent knowledge to the agent-memory research.** The operator identified disappointing results from memory systems as a motivation for mapping the design space and investigating context efficiency and degradation.
+- **"Can be inspected" is a statement about a decomposition**, which the library now defines more precisely than the words it has been using.
+- **The scope cannot be stated by answerability, because learning is open-ended.** [Decomposition-based answerability](../../theory/definitions/decomposition-based-answerability.md) "requires us to define what question do we want to ask - but the learning needs to be open ended and we cannot limit it to predefined operations". The questions a learner will ask cannot be listed in advance. Form is known before the questions are.
+
+## Draft terminology in the working tree
+
+Uncommitted as of this writing.
+
+- "Localized forms" is defined in the [representational form definition](../../theory/definitions/representational-form.md#applying-the-labels): in both forms the consumer uses a stated unit for the distinction at issue. Localization does not show how the units combine.
+- The vocabulary table in `AGENTS.md` lists the term.
+
+## Inventory
+
+Found by search on 17 December 2026. Counts are of files under `kb/theory/` unless stated. Individual uses were not read, so the number that need rewording is unknown.
+
+### 1. A superseded gloss of representational form
+
+Eight notes still describe representational form as how content "is written at the stated layer". That is the wording of ADR 146, which [ADR 147](../../reference/adr/147-classify-representational-form-on-the-consumption-path.md) superseded: form describes how a consumer uses a part.
+
+- `implementations-do-not-establish-shared-semantics.md`
+- `unformalized-improvements-need-a-pre-formal-stage-in-the-loop.md`
+- `treat-continual-learning-as-representational-form-coevolution.md`
+- `definitions/storage-substrate.md`
+- `definitions/behavior-determining-organization.md`
+- `designing-agent-memory-systems.md`
+- `the-bitter-lesson-selects-production-methods-not-representational.md`
+- `readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md`
+
+This fix does not depend on anything else here.
+
+### 2. Existing uses of "localized"
+
+- **"Localized forms"** appears in the [main article](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) and four theory notes: the two Bitter Lesson notes, the readable-artifact loop note and `machinery-persists-by-warrant-not-position-in-a-reflective-loop.md`. Check each against the new definition and link it.
+- **"Localized retention"** has [its own note](../../theory/localized-retention-pays-where-change-is-sparse-in-a-matching.md), about edits that stay sparse in a decomposition fixed beforehand.
+- **"Localized content"** is condition 1 of the [four-condition framework](../../theory/definitions/theory-builder.md). One of its check cases calls a fact edited in weights "partly localized", so that use is graded and not tied to form.
+- **"Localization"** has about 20 uses, unclassified. Some mean locating a fault.
+
+Follow-up reading, 17 December. The compound fits the existing contrast in [the production-method argument](../../theory/the-bitter-lesson-selects-production-methods-not-representational.md) and the main article. The readable-artifact note explicitly restricts the pair to cases with affordable checks. Keep that restriction visible. A form label alone cannot establish it.
+
+The other uses answer different questions. [Locating an intervention point](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md) includes features exposed by instrumentation. The ordinary consumer can still use distributed parameters. Fault localization asks where a failure arose. Localized retention asks how widely an edit and its effects spread. A single stated rule used everywhere can require system-wide checks. If we keep the compound, define the whole phrase and leave these uses separate.
+
+### 3. Words for "can be inspected"
+
+| Word | Files | Uses |
+|---|---|---|
+| readable | 62 | 150 |
+| opaque, opacity | 49 | 105 |
+| inspectable | 49 | 85 |
+| legible | 27 | 47 |
+| black box | 12 | 32 |
+
+Only "opaque" has a defined meaning, as a verdict of decomposition-based answerability for one consumer, question and budget. The others are unanchored. Proposed and not adopted: register none of them, and add a writing rule to the [vocabulary collision ledger](../../reference/vocabulary-collision-ledger.md) that where a claim depends on one, the text names the decomposition and the question.
+
+The **readable pair** in [the readable-artifact loop note](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) is the case that matters most. It means the localized forms whose rules and dependencies can be inspected at acceptable cost. In current terms that is localized forms with an evident decomposition. That note already says the factoring that matters is not form but the cost of establishing that a change broke nothing else.
+
+### 4. Places that state the focus
+
+- Root `README.md` and `kb/index.md`, under "Research: how knowledge systems learn from their work".
+- [The declared frame](../../reference/commonplace-declared-frame.md), which an agent has read only in part.
+- [`description.md`](../theory-building-and-selection-based-learning/description.md) in the vocabulary workshop, the draft those statements were meant to follow.
+- [Commonplace's research note](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md), already due for a full rewrite and a new title.
+- The main article, which is its owner's work.
+
+A draft sentence, not accepted by the operator:
+
+> Commonplace studies how a system can learn from its work by changing what it retains in natural-language and symbolic forms. These forms state rules in units that can be pointed at and edited. They do not guarantee that we know how the units combine, so which techniques for finding an improvement are affordable is the open question.
+
+## Reading for the focus statement
+
+How could a system learn **how to represent what it learns**? The operator wants the connection to memory research made clearer. These are leads for the rewrite.
+
+- **What choices can change?** The [agent-memory landscape](../../agentic-systems/comparisons/memory/agent-memory-landscape.md) maps admission, read-back, curation and updates from traces. Its 243 analyses document mechanisms. Their counts cannot tell us how much memory helped. [Correction propagation](../../agentic-systems/comparisons/memory/correction-propagation.md) asks which derived copies a correction reaches.
+- **Where can a useful lesson be lost?** [Four tests for remembered knowledge](../../theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md) separate finding it, loading enough of it, combining it with other knowledge and judging how far to trust it. [Context efficiency](../../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) separates total cost from what one call can handle. [Soft degradation](../../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) explains why fitting the token limit can still leave evidence unused.
+- **What could later work teach the system to change?** [What to retain in a linked note](../../theory/linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) asks which conditions and reasons a reader can recover elsewhere. [The readable-artifact loop](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) considers moving repeated checks into software. [Rules for unforeseen questions](../../theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md) asks which premises a later investigation could reuse.
+
+One question for the [build example](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md) is whether the agent can discover when to keep a dependency explanation inline, link to it or implement a check. What evidence would lead it to change how it records the *next* dependency it discovers? Compare that with a designer choosing the arrangement in advance.
+
+## Proposed order
+
+1. Fix the superseded gloss (item 1).
+2. Settle the uses of "localized" (item 2).
+3. Decide the rule for inspection words and restate the readable pair (item 3).
+4. Agree the focus statement, then carry it to the places in item 4.
+
+Steps 1 to 3 change wording without changing claims. Step 4 changes what the project says about itself and needs the operator's wording.
+
+## Relation to other workshops
+
+- [Theory building and selection-based learning](../theory-building-and-selection-based-learning/README.md) owns the deregistration of "theory builder", the selection-based view and the withdrawn process names. It holds `description.md` and the plan to rewrite the research note. This workshop supplies the focus statement those two need.
+- [Decomposition and search](../decomposition-and-search/README.md) concluded that techniques for finding a better system are compared by their costs. That conclusion is the open problem inside the scope stated here: localization supplies the units, and a decomposition has to be earned.
+
+## What would close it
+
+The focus statement is accepted by the operator and appears, consistently, in the root README, `kb/index.md` and the declared frame. Library uses of "localized forms" follow the naming decision. The superseded gloss is gone. The rule for inspection words is adopted or rejected. Then delete this workshop.
+
+This workshop does not authorize renaming notes, changing the main article, or registering further terms.
