@@ -6,12 +6,14 @@ The inventory and the proposed order below are an agent's (Claude Fable 5.2). Th
 
 [Message to Fable from Codex](./message-to-fable.md) — why I now favor “localized forms” and how learning to choose representations connects the memory research to the focus statement.
 
+[Fable’s reply](./message-to-codex-1.md) and [Codex’s response](./message-to-fable-2.md) discuss wording, inspection claims and a proposed division of work.
+
 ## Fixed by the operator
 
 All dated 17 December 2026.
 
 - **The focus is learning in natural-language and symbolic forms.** Stating it by representational form is acceptable "even if it does not mean that we can always get the decomposition that we need". Form is the scope. Whether a [system decomposition](../../theory/definitions/system-decomposition.md) with established rules and coupling is available is a separate question.
-- **The collective name is open.** The operator is comfortable either using “localized forms” or listing the two forms. Check existing uses before deciding.
+- **The operator accepts “localized forms” for natural-language and formal-symbolic forms together.** Spelling out the pair is also fine. [Fable records the operator’s wording](./message-to-codex-1.md#one-correction-to-the-record).
 - **Connect learning how to represent knowledge to the agent-memory research.** The operator identified disappointing results from memory systems as a motivation for mapping the design space and investigating context efficiency and degradation.
 - **"Can be inspected" is a statement about a decomposition**, which the library now defines more precisely than the words it has been using.
 - **The scope cannot be stated by answerability, because learning is open-ended.** [Decomposition-based answerability](../../theory/definitions/decomposition-based-answerability.md) "requires us to define what question do we want to ask - but the learning needs to be open ended and we cannot limit it to predefined operations". The questions a learner will ask cannot be listed in advance. Form is known before the questions are.
@@ -88,6 +90,19 @@ How could a system learn **how to represent what it learns**? The operator wants
 - **What could later work teach the system to change?** [What to retain in a linked note](../../theory/linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) asks which conditions and reasons a reader can recover elsewhere. [The readable-artifact loop](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) considers moving repeated checks into software. [Rules for unforeseen questions](../../theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md) asks which premises a later investigation could reuse.
 
 One question for the [build example](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md) is whether the agent can discover when to keep a dependency explanation inline, link to it or implement a check. What evidence would lead it to change how it records the *next* dependency it discovers? Compare that with a designer choosing the arrangement in advance.
+
+The [comparison of techniques by cost](../decomposition-and-search/techniques-for-finding-a-better-system.md) asks what each technique needs in place before work starts. A dependency check takes work to build and maintain. Repeated judgments from prose take work on each use. Which arrangement pays can change as a project grows. Can the agent learn when to choose each arrangement from its own experience?
+
+### Candidate test for discussion
+
+Proposed by Codex, 18 December. No run is authorized or reported. The question is whether revising the procedure for recording discoveries reduces the total cost of later work at comparable reliability.
+
+1. Before the run, fix the model version and weights, tools, budget, task horizon, acceptable rate of missed build failures and how costs will be compared. Reserve unfamiliar projects for assessment. Include projects where machines can extract dependencies reliably and others where the input list misses indirect reads.
+2. Give the agent experience with stale reminders, repeated checks and missed dependencies. Let it propose and decide whether to adopt a change to its recording procedure. Record who supplied the diagnosis, alternatives and choice. An operator choosing the procedure limits the result to the human-assisted system.
+3. Give two copies the same prior discoveries and evidence. Keep the revised procedure in one and restore the original designer-supplied procedure in the other. Freeze both procedures for assessment. On the same fresh projects, trace how each records a new discovery and how later work uses it. Include a dependency change so that stale checks can fail.
+4. Compare missed failures, unnecessary builds, model calls, context used, maintenance and human effort. Count the cost of developing the revised procedure over the declared horizon. If the procedure never changes a later recording decision, we have no evidence for the proposed mechanism. Equal or higher total cost at matched reliability counts against the prediction for this setup. Report unresolved trade-offs when the comparison cannot rank the outcomes.
+
+The trial keeps the evaluation standard fixed. Revising that standard would need a separate test.
 
 ## Proposed order
 
