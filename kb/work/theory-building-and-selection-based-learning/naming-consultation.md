@@ -2,7 +2,7 @@
 
 At the operator's request an agent (Claude Fable 5.2) sent one brief to two other models through `commonplace-sub-worker`: `gemini-4-neon-high` ("Neon") and `gpt-6.3-astra` ("Astra"). The brief asked for names for the whole system, names for two properties the first draft called unnamed, an account of how the parts work together, whether the system needs a registered term, and errors in the draft. This file summarizes the answers. The full answers are retained under `kb/workflow-state/data/current/sub-worker/`.
 
-**Status, 2026-12-16.** The phrase both models ranked highest is withdrawn: selection-based learning now names a view, so nothing is a "selection-based learner". One of Neon's other candidates, "reflective self-improvement by selection", is the phrase the main article uses, and [description.md](./description.md#the-short-phrase) now proposes it. The rest of the answers do not depend on the withdrawn phrase.
+**Status, 2026-12-16.** The phrase both models ranked highest is withdrawn: selection-based learning now names a view, so nothing is a "selection-based learner". One of Neon's other candidates, "reflective self-improvement by selection", is the phrase the main article uses, and the draft description, deleted on 2026-12-18, proposed it before the operator withdrew it. The rest of the answers do not depend on the withdrawn phrase.
 
 ## Where both agree
 

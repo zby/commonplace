@@ -8,8 +8,8 @@ The wording decision took one workshop. Applying it affects theory notes, articl
 
 | Related workshop | What the rewrite needs from it |
 |---|---|
-| [Learning in localized forms](../learning-in-localized-forms/README.md) | The agreed scope is already in the declared frame. Use that lasting reference when rewriting. The operator declined the proposed experiment. |
-| [Theory building and selection-based learning](../theory-building-and-selection-based-learning/README.md) | Reconcile the draft description and the outstanding work on the old research note with step 1. Keep one rewrite of that note. |
+| Learning in localized forms, closed 18 December 2026 | The agreed scope is in the [declared frame](../../reference/commonplace-declared-frame.md#research-focus). Use that lasting reference when rewriting. [Decisions carried from it](./decisions-carried-from-the-focus-workshop.md) keeps what the library does not hold, including the operator's decision to decline the proposed experiment. |
+| [Theory building and selection-based learning](../theory-building-and-selection-based-learning/README.md) | Its draft description was deleted on 18 December 2026; [the sections still needed](./material-from-the-draft-description.md) are here. This workshop owns the one rewrite of the research note. |
 | [Decomposition and search](../decomposition-and-search/README.md) | Draw on the comparison of costs when explaining how a learner might choose representations. The wider inquiry can continue independently. |
 
 ## When workshops can close

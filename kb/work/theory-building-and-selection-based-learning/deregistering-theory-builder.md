@@ -18,7 +18,7 @@ The dependents use the term for four different jobs.
 
 | Job | Where | Could another term carry it? |
 |---|---|---|
-| Naming what Commonplace is | Program note, articles, root README history | Yes: [description.md](./description.md) |
+| Naming what Commonplace is | Program note, articles, root README history | Yes: the [research focus](../../reference/commonplace-declared-frame.md#research-focus) in the declared frame |
 | A four-condition evidence schema for other people's systems | Analysis record schema, analysis types, two ingest instructions | Yes, by naming the conditions; see below |
 | Claims in theory notes that rest on one condition | 26 sentences in 20 theory notes | Mostly; see [substitution-test.md](./substitution-test.md) |
 | A topic | The `theory-builder` tag | It already works as a topic label |
