@@ -9,7 +9,7 @@ Produce one read-only maintenance triage report for a KB collection under `kb/wo
 
 ## Scope and authority
 
-- **Consumer:** Executed unattended by a lightweight worker (such as `hydrogen`) as the read-only discovery step of a collection-maintenance workflow. Downstream procedures own execution: `commonplace-relocate-note` for moves (note: moves orphan review results, so `kb/instructions/retire-artifact.md` step 9 applies afterwards), `kb/instructions/retire-artifact.md` for retirements, and `cp-skill-edit` / `cp-skill-revise` for rewrites.
+- **Consumer:** Executed unattended by a lightweight worker (such as `hydrogen`) as the read-only discovery step of a collection-maintenance workflow. Downstream procedures own execution: `commonplace-relocate-note` for moves (note: moves orphan review results, so `kb/instructions/retire-artifact.md` step 9 applies afterwards), `kb/instructions/retire-artifact.md` for retirements, and `cp-skill-edit` / `cp-skill-automated-revision` for rewrites.
 - **Inputs:**
   - `collection` (default: `theory`)
   - `subset` (optional path relative to `kb/<collection>/`, e.g., `questions` or `evidence`)

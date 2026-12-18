@@ -16,7 +16,7 @@ captured evidence and replaceable current results per (note, criterion)
 pair.
 
 For operation, see [the review-system overview](./README-REVIEW-SYSTEM.md) and the
-`cp-skill-review` / `cp-skill-revise` skills.
+`cp-skill-review` / `cp-skill-automated-revision` skills.
 [ADR 127](./adr/127-review-runs-as-workflows-over-result-files.md) records
 the workflow decision (command names amended by ADR 139, stops/publication by
 ADRs 132–138); [ADR 132](./adr/132-review-atoms-retain-observations-behind-current-results.md)

@@ -1,17 +1,17 @@
 ---
-name: cp-skill-revise
-description: "Run an automated improvement pass on, triage findings on, or rewrite a KB note with commonplace-revise: focused fixes, triage, quick or full passes, rewrites, stops, and publication. May write the note. Use cp-skill-review for read-only review."
+name: cp-skill-automated-revision
+description: "Run Workjig only on explicit request for automated revision, commonplace-revise, or a workflow operation such as --quick, --full, finding triage, or held-candidate publication. May write the note. For ordinary revision use cp-skill-edit."
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 argument-hint: "[<note> [--full|--quick|--pass NAME|--finding RESULT|--plan FILE]] | [triage|rewrite|try|apply|publish|answers|decisions ...]"
 ---
 
-# cp-skill-revise
+# cp-skill-automated-revision
 
 Goal: improve, triage, or rewrite a note through `commonplace-revise` while keeping operator decisions, publication boundaries, and continuation stops explicit.
 
-For a direct interactive edit, connect-report application, or an edit to a non-reviewable artifact, use `cp-skill-edit` instead.
+For “revise this note” or another direct edit, use `cp-skill-edit` instead. A request for one pass does not by itself authorize a Workjig run.
 
 ## What it can and cannot do
 

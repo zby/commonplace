@@ -95,7 +95,7 @@ MANIFEST = ScaffoldManifest(
         "cp-skill-ingest",
         "cp-skill-snapshot-web",
         "cp-skill-review",
-        "cp-skill-revise",
+        "cp-skill-automated-revision",
         "cp-skill-ground",
         "cp-skill-add-collection",
     ),

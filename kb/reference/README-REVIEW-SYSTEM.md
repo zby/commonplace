@@ -6,7 +6,7 @@ tags: []
 
 # Review and editing system
 
-An overview for human operators deciding when to review or edit notes. You do not need to memorize commands, flags, or current gate lists: ask your agent in ordinary language, and it retrieves live details through `cp-skill-review`, `cp-skill-revise`, and `--help`.
+“Revise this note” asks the current agent to edit it in one pass with `cp-skill-edit`. Ask for “automated revision” to run the Workjig workflow through `cp-skill-automated-revision`.
 
 ## Two halves, split by authority over the note
 
@@ -65,6 +65,6 @@ Each criterion or edit-operation file declares its own `depth:` value and govern
 
 ## Where current details live
 
-- **Running reviews or revisions:** ask your agent — it uses `cp-skill-review`, `cp-skill-revise`, and `--help` (see [commands](./commands.md)).
+- **Running reviews or revisions:** ask your agent — it uses `cp-skill-review`, `cp-skill-automated-revision`, and `--help` (see [commands](./commands.md)).
 - **Pi reviewer setup:** [run a review from Pi](../instructions/run-review-from-pi.md).
 - **Implementation and state boundaries:** [review architecture](./review-architecture.md) and [ADR 127](./adr/127-review-runs-as-workflows-over-result-files.md) through [ADR 139](./adr/139-only-commonplace-revise-writes-a-note.md).

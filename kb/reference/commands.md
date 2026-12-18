@@ -80,7 +80,7 @@ Run read-only semantic reviews with headless workers (`status`, gate sweeps, com
 
 ### commonplace-revise
 
-Run note-editing and revision workflows (`--full`, `--quick`, `--pass`, `--finding`, `--plan`, `triage`, `apply`, `publish`, `answers`, `decisions`, `rewrite`, `try`). The only review/editing command that writes a note. Operated via `cp-skill-revise`.
+Run note-editing and revision workflows (`--full`, `--quick`, `--pass`, `--finding`, `--plan`, `triage`, `apply`, `publish`, `answers`, `decisions`, `rewrite`, `try`). The only review/editing command that writes a note. Operated via `cp-skill-automated-revision`.
 
 ## Tasks and analyses
 

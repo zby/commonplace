@@ -1,6 +1,6 @@
 ---
 name: cp-skill-edit
-description: Directly edit an existing KB artifact in-session, amend its paired brief on operator direction, or apply a connect report to its named target. Use cp-skill-revise for automated passes on reviewable notes.
+description: "Edit or revise an existing KB artifact in-session. Use for ordinary requests such as ‘revise this note’, with or without a specific focus. Also amend a paired brief on request or apply a connect report to its named target."
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash, Skill, Task
@@ -11,7 +11,7 @@ argument-hint: "[existing document path] [requested change or report to apply]"
 
 **Target and requested change:** $ARGUMENTS
 
-Make the requested change without silently changing the commission, losing evidence, or invalidating a dependent document. For a new document use `cp-skill-write`. Route automated passes, triage and source rewrites on reviewable notes to `cp-skill-revise`.
+Make the requested change without silently changing the commission, losing evidence, or invalidating a dependent document. For a new document use `cp-skill-write`. Treat “revise this note” as a request for one in-session pass. Use `cp-skill-automated-revision` only when the operator explicitly requests automation, names `commonplace-revise`, or asks for a specific workflow operation.
 
 1. Read the incumbent. Retain its exact bytes for report application. Read its collection's `COLLECTION.md` and its declared type spec (global `types/...` under the library root; collection-local paths under the project's KB root). Stop for a missing contract or typed frontmatter without a type. Frontmatter-free text stays untyped. Follow the collection's permitted link destinations and labels. Do not edit immutable snapshots, generated artifacts, or workflow-owned records in place; follow the owning procedure.
 2. Read the sibling named by `brief:`, if any. A write brief has no brief of its own. Run one backlinks lookup on the incumbent path. Settle the intended change from the request, incumbent and brief; ask if they leave the contribution unclear. Treat a declared brief as authoritative for intent until the operator amends it. Current operator direction prevails; clarify any unresolved conflict before writing. On operator direction, amend or create a paired sibling `<stem>.brief.md` and its target pointer together under the [write-brief contract](../../types/write-brief.md). Keep lasting intent there, never raw search results. Report which brief item changed.

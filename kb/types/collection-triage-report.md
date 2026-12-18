@@ -37,7 +37,7 @@ Lead with the next decision or action and its reason (or say no action is suppor
   - **`## Relocate or rename`** — source path -> exact destination path including filename, failing/matching placement rule, live-dependent summary, and post-move follow-up for a separate commit.
   - **`## Consolidate clusters`** — cluster directory or member paths, existing verified target or proposed new target, shared overlap, standalone exceptions to relocate out first, and distinct passages or anchors to preserve.
   - **`## Split`** — path and word count, bundled claims or roles, proposed pieces, and live dependents (noting any section anchor links).
-  - **`## Substantial rewrite or refresh`** — path, defect kind (`stale-framing`, `missing-mechanism`, `claim-body-mismatch`, or `unlabeled-footer-set`), exact evidence, claims/terms imported by live dependents to preserve, and suggested downstream route (`cp-skill-edit`, `cp-skill-revise`, or `cp-skill-write-multistage`).
+  - **`## Substantial rewrite or refresh`** — path, defect kind (`stale-framing`, `missing-mechanism`, `claim-body-mismatch`, or `unlabeled-footer-set`), exact evidence, claims/terms imported by live dependents to preserve, and suggested downstream route (`cp-skill-edit`, `cp-skill-automated-revision`, or `cp-skill-write-multistage`).
   - **`## Collection-level or contract issues`** — systemic issues across multiple files only when evidence shows a shared contract or collection-rule cause, with affected count, sample paths, and suggested action (for example logging in `kb/log.md`).
   - **`## Needs operator judgment`** — ambiguous cases listing two concrete options, evidence, and one deciding question.
   - **`## Checked and cleared`** — brief-protected notes or recurring false positives worth suppressing in later runs (not every cleared hint).
@@ -106,7 +106,7 @@ files-scanned: <integer>
   - Defect kind: <stale-framing | missing-mechanism | claim-body-mismatch | unlabeled-footer-set>
   - Evidence: <exact stale references or quoted passages>
   - Preserve: <claims/terms imported by live dependents>
-  - Suggested route: `cp-skill-edit` (bounded refresh) | `cp-skill-revise` | `cp-skill-write-multistage`
+  - Suggested route: `cp-skill-edit` (bounded refresh) | `cp-skill-automated-revision` | `cp-skill-write-multistage`
 
 ## Collection-level or contract issues
 

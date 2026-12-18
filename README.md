@@ -115,14 +115,15 @@ Skills (`cp-skill-*`) are agent procedures auto-loaded by compatible harnesses w
 
 | Skill | Purpose |
 |---|---|
-| `cp-skill-write` | Write or edit an artifact under its collection and type contracts |
+| `cp-skill-write` | Create an artifact under its collection and type contracts |
+| `cp-skill-edit` | Edit or revise an existing artifact in-session |
 | `cp-skill-connect` | Discover connections and write a connect report without mutating notes |
 | `cp-skill-convert` | Convert a plain text file into a structured note |
 | `cp-skill-ingest` | Turn one URL or local snapshot into a tracked source analysis |
 | `cp-skill-snapshot-web` | Capture a URL into ignored local snapshots |
 | `cp-skill-ground` | Retain the minimum verbatim quotations needed to ground a source claim |
 | `cp-skill-review` | Review KB notes against criteria without editing them |
-| `cp-skill-revise` | Edit, improve, triage findings on, or rewrite a KB note |
+| `cp-skill-automated-revision` | Run automated revision, finding triage, or a source-grounded rewrite with Workjig |
 | `cp-skill-add-collection` | Add a new collection with its contract, landing, tag assignment policy, and routing |
 | `cp-skill-health-check` | Diagnose a broken Commonplace installation |
 | `cp-skill-library` | Find and follow a Commonplace library procedure, instruction, or type by name |

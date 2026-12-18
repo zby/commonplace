@@ -1,6 +1,6 @@
 ---
 name: cp-skill-review
-description: "Review KB notes without editing: check status and warnings, run gate sweeps, compression checks or report criteria, and retry or resume reviews. Use cp-skill-revise for automated edits or cp-skill-edit for direct edits."
+description: "Review KB notes without editing: check status and warnings, run gate sweeps, compression checks or report criteria, and retry or resume reviews. Use cp-skill-automated-revision for automated edits or cp-skill-edit for direct edits."
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Grep, Glob, Bash
@@ -19,7 +19,7 @@ Goal: inspect review status or produce fresh review results for selected notes w
 - Exact flags live in `commonplace-review --help` and `commonplace-review ACTION --help`.
 
 **Cannot do (limitations):**
-- **Never writes, fixes, commits, or reverts notes.** For direct edits use `cp-skill-edit`; for automated passes use `cp-skill-revise`. Do not launch reviewer sub-agents yourself or review pairs in your own context.
+- **Never writes, fixes, commits, or reverts notes.** For direct edits use `cp-skill-edit`; for automated passes use `cp-skill-automated-revision`. Do not launch reviewer sub-agents yourself or review pairs in your own context.
 - **No recursive directory sweeps or automatic ignored-tree pickup.** Passing a directory covers only its direct frontmatter-bearing notes (skipping indexes, `COLLECTION.md`, type specs, and subdirectories); notes in validation-ignored directories must be named explicitly.
 - **No freshness or catalog results for `role`, `compression-synthesis`, `--criterion-file`, `--input`, or `--fixture` runs.** They never skip as fresh, never replace stored results, and `status` refuses `role` and `compression-synthesis` (inspect output with `commonplace-review show RUN`).
 - **Reviewers cannot search the corpus.** A worker sees only the note, its criterion, files the note directly links to, and at most one criterion-derived local path (such as a snapshot for `(snapshot required)`). Corpus-wide discovery belongs to `cp-skill-connect` or `role`'s pre-collected inbound links.

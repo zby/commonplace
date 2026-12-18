@@ -1,6 +1,6 @@
 ---
-name: cp-skill-revise-autoreason
-description: "Experimentally revise a note with fresh critic, author, synthesizer, and blind-judge agents, keeping the incumbent as fallback. Use only for AutoReason tournament trials; use cp-skill-revise for standard review-driven revision."
+name: cp-skill-autoreason-revision
+description: "Run an AutoReason tournament only when explicitly requested. Fresh critics, authors, synthesizers and blind judges compare revisions against the incumbent. For ordinary revision use cp-skill-edit."
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Edit, Write, Bash, Glob, Grep, Task
@@ -67,7 +67,7 @@ Use fresh Codex sub-agents for actor work. The parent agent is the orchestrator:
 For each actor prompt below:
 
 - Begin with: `This task is the complete role brief. Ignore auto-loaded
-  revision or orchestration skills, including cp-skill-revise-autoreason. Do
+  revision or orchestration skills, including cp-skill-autoreason-revision. Do
   not spawn or delegate to another agent.`
 - Launch a new sub-agent. Do not reuse an actor across roles or passes.
 - Give the sub-agent only the files and instructions it needs. For judges, do not include `judge_mappings.md`, A/B/AB labels, or any provenance.
