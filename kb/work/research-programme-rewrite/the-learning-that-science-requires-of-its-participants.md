@@ -2,6 +2,8 @@
 
 18 December 2026. Written by an agent (Claude Fable 5.2) from a discussion with the operator. The direction in the first two sections is the operator's. The division into six kinds of learning, the comparison of two clocks and the candidate conjectures are the agent's proposals. Nothing here is adopted. It is a proposed framing for step 1 of [the plan](./plan.md), written down so that other agents can criticize it.
 
+**Status after consultation, 18 December 2026.** Two other models read this file critically; see the [consultation](./consultation-on-the-framing.md). Both keep science as a source of cases and reject the framing as written. The section "Two clocks", the use of the study of fields after a researcher's death as support, the claim about what survives turnover and the six kinds as a division do not survive. The text below is left as it was sent, so the criticism can be read against it. The last section was added after the consultation.
+
 ## The main question cannot be stated precisely
 
 The [research focus](../../reference/commonplace-declared-frame.md#research-focus) ends on an open question: can agents with fixed model weights take over the update decisions and sustain improvement on other work?
@@ -104,3 +106,23 @@ Conjectures 4 to 10 are observational. They come from one system with the operat
 - It would present the question about participants as the place where the direction can be argued for and against.
 - The old note's three conjectures, on criticism, addressability and persistence, would be restated where they overlap with the list above: criticism with 8, addressability with 4, persistence with 6 and 10.
 - The literature on how science works would become a source of evidence, alongside the map of memory systems.
+
+## How this fits the bootstrap through an LLM wiki
+
+Added after the consultation, at the operator's request. Read from the [bootstrapping article](../../articles/bootstrapping-autonomous-selection-based-learning.md) and the descriptions of the wiki in the root README and the KB index.
+
+**The wiki is a small instance of the process.** It has a localized record of notes, instructions and checks. Its participants are agents, whose weights are fixed, and the operator, who keeps learning.
+
+**The bootstrap is how the question gets answered.** The article moves update decisions from the operator to computation one kind at a time and tests each move by withholding the operator's decision. A decision moves by being [codified](../../theory/definitions/codification.md) into a check or by being delegated to a model under a written procedure. Both put into text something the operator supplied. So each transfer is a case of a participant's contribution becoming localized, and each failure to transfer marks something that did not.
+
+**It supplies a failure condition.** The article says the conjecture fails if the kinds of update that pass the removal test stop growing, or stay confined to decisions that had already stabilized.
+
+**It is not one decomposition tried once.** It is a running record across every kind of decision that real use raises.
+
+Four things do not line up.
+
+- **Decisions are not learning.** The removal test withholds the operator's decisions. A person can decide from competence they already had. Each transfer should record what replaced the operator: a check, a written procedure, or nothing because the model could already do it. Only the first two show a contribution being put into text.
+- **Two ways of dividing.** The article divides by stage of the loop: notice, diagnose, propose, choose, install, revise the criterion. This file divided by kind of learning. They are different axes.
+- **Science has institutions.** Peer review, replication and competing groups do much of its criticism. The wiki has one operator, a review system and occasional consultation between models.
+- **A wiki is not always research.** Commonplace's own wiki builds theory. A wiki kept for someone's own work may not, and the bootstrap claims improvement on other work.
+

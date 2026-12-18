@@ -14,7 +14,7 @@ The wording decision took one workshop. Applying it affects theory notes, articl
 
 ## Proposed framing for the research note
 
-[What learning does the scientific process require of its participants?](./the-learning-that-science-requires-of-its-participants.md) is a proposed framing for step 1, written on 18 December 2026 from a discussion with the operator. It is not adopted. The [consultation brief](./consultation-brief.md) asks other models to criticize it.
+[What learning does the scientific process require of its participants?](./the-learning-that-science-requires-of-its-participants.md) is a proposed framing for step 1, written on 18 December 2026 from a discussion with the operator. It is not adopted. The [consultation brief](./consultation-brief.md) asked other models to criticize it. [Both rejected it as written](./consultation-on-the-framing.md) and both keep science as a source of cases. Read the consultation before using the framing.
 
 ## When workshops can close
 
