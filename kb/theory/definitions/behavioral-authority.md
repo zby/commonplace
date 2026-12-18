@@ -16,9 +16,9 @@ The **channel** may be retrieval, prompt assembly, execution, configuration, val
 
 The **force** may be advice, instruction, enforcement, selection or ranking influence, audit trigger, or learning input. Audit records do not have force by themselves; they matter when a consumer acts on them.
 
-Authority paths compose. One consumer's act is often the next path's channel — a retriever is a consumer whose output enters another consumer's channel — so a full path is a chain, and a record names one link of it.
+Use **consumption path** for the route by which an operative part reaches and acts on a consumer, whether in one step or several. A behavioral authority record describes one step. Its **channel** names how that consumer receives or applies the part. For example, a retriever selects a note and a prompt assembler includes it in a model’s input. The model still receives the note through prompt assembly if the assembler always includes it and skips retrieval.
 
-Use the term behavioral authority to make the older knowledge/system-definition distinction precise. A [knowledge artifact](./knowledge-artifact.md) is consumed as evidence, reference, context, explanation, or advice. A [system-definition artifact](./system-definition-artifact.md) is consumed with instruction, enforcement, routing, validation, configuration, evaluation, or learning force. These are authority-path families, not intrinsic artifact classes; the field is more precise because it names the actual consumer, channel, and force.
+Use the term behavioral authority to make the older knowledge/system-definition distinction precise. A [knowledge artifact](./knowledge-artifact.md) is consumed as evidence, reference, context, explanation, or advice. A [system-definition artifact](./system-definition-artifact.md) is consumed with instruction, enforcement, routing, validation, configuration, evaluation, or learning force. These categories group uses of an artifact. A record gives the specific consumer, channel and force.
 
 Changes to the source of a derived artifact can leave stale guidance in use. Its [lineage](./lineage.md) records what to invalidate or regenerate, and its authority determines how consequential a stale result may be.
 
@@ -27,6 +27,8 @@ Changes to the source of a derived artifact can leave stale guidance in use. Its
 Declared intent is not enough. An advisory note may acquire high effective authority if it is always included in a late prompt position; a formal policy may have no effective authority if no component loads it. Placement within a channel is part of effective authority — the late-prompt example turns on position, not on the channel's kind.
 
 ## Misuse Cases
+
+- Calling the whole consumption path a “delivery channel” or “delivery path”. Naming only the model’s channel can hide the earlier step that selects what the model sees.
 
 - Saying a memory "is active" without naming whether it advises a model, enters an instruction channel, enforces validation, influences ranking, or feeds training.
 - Treating a Markdown file as low-authority because it is natural-language, even when the harness loads it as standing instruction.

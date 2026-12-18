@@ -8,7 +8,7 @@ tags: [continual-learning, learning-theory, context-engineering, artifact-analys
 
 # One case for continued weight updates rests on the recurring cost of using retained experience
 
-One case for continued weight updates rests on the recurring per-decision cost of making retained experience influence later actions. This note derives that case conditionally from existing claims on semantic-work placement, delivery channels, bounded context, and codified checks; it reports no measurement and leaves two questions open.
+Weight updates may reduce the recurring cost of using retained experience. This conditional argument draws on existing claims about semantic work, [consumption paths](./definitions/behavioral-authority.md#scope), bounded context and codified checks. It reports no new measurement.
 
 A learner faces three problems with any new concept:
 
@@ -18,13 +18,15 @@ A learner faces three problems with any new concept:
 
 Learning names a retained change that alters later behavior; improvement is judged separately. Arguing for continuing weight learning after initial training, Sutton and Javed aim one central claim at **formation**: "Well, so think of all the structuring and generation of new concepts that went into creating the large language models. All that is the weight learning. And you want to be able to continue doing that." ([Sutton and Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim)
 
-Separating the three isolates a cost case once a concept exists across [localized forms](./definitions/representational-form.md#applying-the-labels) (`natural-language` and `formal-symbolic` artifacts) and `distributed-parametric` weights. It governs recognition and application and leaves open [whether fixed-weight systems can originate new concepts](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md), though internalizing a concept into weights still requires forming generalizing features.
+Once a concept exists, compare recognition and application across [localized forms](./definitions/representational-form.md#applying-the-labels) and distributed-parametric weights. Internalizing a concept still requires forming features that generalize.
 
-## Form, delivery, and use-time costs
+## Form, path and cost per use
 
-[Representational form](./definitions/representational-form.md) classifies how a consumer uses a part on its consumption path, independently of delivery channel (one component of [behavioral authority](./definitions/behavioral-authority.md)). Because [semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md), recognizing and applying prior experience is paid at use-time, amortized upstream, or offloaded from the actor's context.
+Moving an instruction from discretionary lookup to every prompt changes its consumption path. Its [representational form](./definitions/representational-form.md) stays natural-language while the model interprets it.
 
-| Arrangement (form and delivery) | Needs discretionary lookup? | Consumes actor model context? |
+Because [semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md), recognizing and applying prior experience is paid at use-time, amortized upstream, or offloaded from the actor's context.
+
+| Arrangement (form and consumption path) | Needs discretionary lookup? | Consumes actor model context? |
 |---|---|---|
 | Updated model weights, unprompted (`distributed-parametric` forward pass) | No | No added input |
 | Always-loaded instructions (`natural-language` mandatory prompt) | No | Yes (full loaded set) |
@@ -34,9 +36,7 @@ Separating the three isolates a cost case once a concept exists across [localize
 
 Being active on every call is not unique to weights: always-loaded instructions, mandatory push, and always-run checks share it. Discretionary retrieved notes incur both frictions — lookup where [an unsurfaced lesson stays inert](./a-retrieval-miss-is-a-local-reflective-path-failure.md), plus prompt tokens — without necessarily costing more overall than always-loaded instructions taxing every call.
 
-Other localized paths trade one friction for another:
-
-- **Recognition.** Mandatory push ([promotion selects for unreliable activation](./promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md)) avoids discretionary lookup: with a pre-existing signal it pays rule upkeep and pushed-item tokens; without one it loads broadly or pays off-context selector compute, recall error, and pushed-item tokens ([rule-based push needs a pre-existing signal](./rule-based-context-selection-needs-a-pre-existing-signal.md)). Weights do not guarantee recognition, since [weight-resident knowledge can fail to activate unprompted](./knowledge-storage-does-not-imply-contextual-activation.md), and skills needing a [compact cue](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) still require cue delivery. Unprompted weight activation removes the lookup or router step and its tokens; relative miss rates stay empirical.
+- **Recognition.** Mandatory push ([promotion selects for unreliable activation](./promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md)) avoids discretionary lookup: with a pre-existing signal it pays rule upkeep and pushed-item tokens; without one it loads broadly or pays off-context selector compute, recall error, and pushed-item tokens ([rule-based push needs a pre-existing signal](./rule-based-context-selection-needs-a-pre-existing-signal.md)). Weights do not guarantee recognition, since [weight-resident knowledge can fail to activate unprompted](./knowledge-storage-does-not-imply-contextual-activation.md), and skills needing a [compact cue](./a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) still need a consumption path for it, such as a standing prompt instruction. Unprompted weight activation removes the lookup or router step and its tokens; relative miss rates stay empirical.
 - **Application and depth.** Under [context engineering](./definitions/context-engineering.md), when active guidance presses against the effective window, [per-window feasibility binds](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) and [soft degradation can precede the token cap](./soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md). When a post-training concept rests on earlier post-training rules, avoiding single-call reloading under fixed weights must pay elsewhere: splitting across calls (extra latency and handoff compute), authoring a self-standing abstraction, [frontloading](./frontloading-spares-execution-context.md) known inputs upstream, or moving lower layers into code. Updated weights avoid single-call reloading and multi-call splitting taxes — trading upstream authoring, frontloading, or codification for weight updates — when updates internalize prerequisites cleanly (`## Scope`).
 - **Checks.** [Codification](./definitions/codification.md) into always-run `formal-symbolic` checks removes lookup and check-time prompt tokens where failures are partially formalizable, at authoring, execution, and maintenance cost ([oracle accumulation](./oracle-accumulation-improves-the-selection-environment.md); repair diagnostics re-enter context, per [the readable-artifact loop](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md)). Mandatory off-context LLM-judge gates cover softer judgments at recurring inference and judge-error cost.
 
@@ -61,5 +61,5 @@ Relevant Notes:
 
 - [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) — contrasts: examines the separate concept-origination question that remains open even when delivery and context costs vanish
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — contrasts: sets explicit artifacts' selective editability against the recurring delivery and context costs of bringing them to bear
-- [Representational form](./definitions/representational-form.md) — defined-in: defines distributed-parametric and localized forms on the consumption path, distinct from delivery channel
+- [Representational form](./definitions/representational-form.md) — defined-in: explains why a change of consumer can change the form of the same stored rule
 - [Codification](./definitions/codification.md) — defined-in: defines rewriting an interpreted decision as formal-symbolic rules for mechanical execution
