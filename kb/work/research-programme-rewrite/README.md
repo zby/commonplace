@@ -1,0 +1,19 @@
+# Research programme rewrite
+
+On 18 December 2026 the operator asked for a workshop to coordinate the rewrites that follow from Commonplace’s [research focus](../../reference/commonplace-declared-frame.md#research-focus). Work through the [plan](./plan.md) one step at a time. Start with the [research programme note](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md).
+
+## What this workshop coordinates
+
+The wording decision took one workshop. Applying it affects theory notes, articles, navigation and work already underway elsewhere. This workshop tracks which documents depend on each decision and what remains to be rewritten. Keep the checklist in the plan. Add drafts or comparisons here as individual rewrites need them.
+
+| Related workshop | What the rewrite needs from it |
+|---|---|
+| [Learning in localized forms](../learning-in-localized-forms/README.md) | The agreed scope is already in the declared frame. Use that lasting reference when rewriting. The operator declined the proposed experiment. |
+| [Theory building and selection-based learning](../theory-building-and-selection-based-learning/README.md) | Reconcile the draft description and the outstanding work on the old research note with step 1. Keep one rewrite of that note. |
+| [Decomposition and search](../decomposition-and-search/README.md) | Draw on the comparison of costs when explaining how a learner might choose representations. The wider inquiry can continue independently. |
+
+## When workshops can close
+
+A related workshop can finish before the rewrites that use its results. Before it closes, replace links here and in the plan with lasting references where available. Carry forward any unresolved decision that still affects a rewrite, including who made the proposal and what would settle it.
+
+Close this workshop when the research note, articles and navigation agree on the scope, distinguish the proposed mechanisms from demonstrated results, and give readers a route to the memory research. Record any deferred work where it will be taken up. Then remove this directory and its active-list entry.

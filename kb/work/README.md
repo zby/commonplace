@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [Research programme rewrite](./research-programme-rewrite/README.md) — coordinate the theory, memory research, articles and navigation around the agreed research focus.
+
 - [Learning in localized forms](./learning-in-localized-forms/README.md) — posed 2026-12-17: restate Commonplace's focus as learning in natural-language and symbolic forms, and clean up the vocabulary that statement needs.
 
 - [Decomposition and search](./decomposition-and-search/README.md) — Which techniques for finding a better system cost least, and when does reasoning from a decomposition pay?
