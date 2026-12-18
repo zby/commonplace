@@ -1,38 +1,36 @@
 ---
 type: types/write-brief.md
-description: "Commission for the weight-update cost-case note: derive the recognition and application cost argument while leaving concept formation and localized-form sufficiency open."
+description: "Commission for the compact weight-update cost-case note: derive the recognition and application cost argument within 900 body words while linking concept formation as an open standing question."
 ---
 
 # Brief: cost case for continued weight updates
 
 ## Intent
 
-State one transferable case for continued weight updates as a conditional derivation about the recurring per-decision cost of making retained experience influence later actions, and mark what that case leaves open. After reading, an agent or researcher should be able to ask whether an argument for weight updates targets concept formation, recognition, or application; evaluate recognition and application by comparing delivery and context costs across arrangements; and see that the cost derivation does not settle concept formation.
+State one transferable case for continued weight updates as a compact conditional derivation (at most 900 words in the body, excluding frontmatter and `Relevant Notes`) about the recurring per-decision cost of making retained experience influence later actions, and mark what that case leaves open. After reading, an agent or researcher should be able to ask whether an argument for weight updates targets concept formation, recognition, or application; compare delivery and context costs across parametric and localized arrangements; and see that the cost derivation neither settles concept formation nor favors deployment-time weight updates outside a middle reuse window.
 
 ## Must keep
 
-- State that the note is a conditional derivation from existing KB claims about semantic-work placement, retrieval delivery, context bounds, and codified checks, reporting no new measurement.
-- Keep [representational form](./definitions/representational-form.md) separate from delivery channel (one component of [behavioral authority](./definitions/behavioral-authority.md)) across two independent use-time properties — whether influence requires discretionary retrieval and whether use consumes model context — comparing updated model weights, always-loaded instructions, retrieved notes, and always-run automated checks, and showing why retrieved notes incur both costs.
-- State that updated model weights do not guarantee recognition; their use-time cost advantage is influencing recognition without a separate retrieval step, while relative miss rates remain empirical.
-- Carry both boundaries from [oracle accumulation](./oracle-accumulation-improves-the-selection-environment.md): always-run automated checks exist only where failures can be partially formalized, and check accumulation is not free retention.
-- Keep both forms of recurring use-time cost distinct: recognition (missing relevant experience when no route triggers lookup) and compositional depth in application (single-call input growing with depth when the same call must interpret a chain of post-training prerequisites simultaneously and those lower layers are not internalized in weights, compressed into a self-standing abstraction, applied upstream via [frontloading](./frontloading-spares-execution-context.md), split across calls, or codified).
-- Keep the analytical cost division separate from the refutable empirical conjectures it generates, make conjectural force visible in the description or opening, and give each stated empirical conjecture its own failing observation.
-- State what observation would count against the cost reading itself (an unchanged task-quality advantage for updated model weights when relevant concepts are directly supplied in context, verified to sit below load-dependent degradation, with no binding token-cost or latency budget).
-- Preserve the two open questions separately: whether arrangements in localized forms can keep recognition and application costs bounded at acceptable upkeep cost, and whether fixed-weight systems can keep forming needed new concepts even under costless, infallible delivery and unlimited usable context.
+- **Length bound:** Keep the body at or under 900 words. Prefer linking existing mechanism notes and placing scope conditions in `## Scope` over repeating linked arguments or stacking inline caveats.
+- State that the note is a conditional derivation from existing KB claims about semantic-work placement, delivery channels, context bounds, and codified checks, reporting no new measurement.
+- Separate [representational form](./definitions/representational-form.md) from delivery channel (one component of [behavioral authority](./definitions/behavioral-authority.md)) across discretionary lookup and model-context consumption in a five-row table: unprompted updated model weights (`No` / `No added input`), always-loaded instructions, mandatory out-of-band push retrieval, discretionary retrieved notes (showing they incur both kinds of use-time friction without claiming their total cost always exceeds unconditional full-set loading), and always-run automated checks. Note in prose that cue-triggered weight competence still needs a cue-delivery channel.
+- State that updated model weights do not guarantee recognition; unprompted activation removes a separate lookup or router step and its tokens, while relative miss rates remain empirical.
+- Keep recognition cost distinct from application and compositional-depth cost: under fixed weights, avoiding single-call reloading of stacked post-training prerequisites must pay in another localized currency (multi-call latency and handoff compute, abstraction authoring, upstream [frontloading](./frontloading-spares-execution-context.md) on known inputs, or [codification](./definitions/codification.md)), whereas updated weights avoid those per-task taxes only when updates internalize prerequisites without forward-pass interference on unrelated tasks.
+- Carry both boundaries from [oracle accumulation](./oracle-accumulation-improves-the-selection-environment.md) (formal-symbolic checks apply only where failures can be partially formalized, and check accumulation is not free retention) while noting that mandatory off-context model-judge gates trade mechanical execution for recurring off-context inference and repair-context cost.
+- State in one concise passage what observation counts against the cost reading itself (an unchanged task-quality advantage for updated weights when needed concepts are directly supplied without single-call or compositional context-load degradation and under no cost or latency cap), mark localized cost-bounding as an open empirical question without embedding a multi-mechanism protocol, and link [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) for the open formation question.
+- Bound `## Scope` on three axes: (1) the middle reuse window where *continued* deployment-time weight updates beat both periodic offline batch retraining (for stable, shared competence) and active-context swapping (for short-lived task state), net of update and whole-surface validation cost; (2) the empirical condition that weight updates avoid forgetting, failed generalization, forward-pass misfiring, and adapter-routing overhead; and (3) exclusions where reproduction does not transfer institutional authority, checks require independence from the model, or state is single-episode.
 
 ## Must exclude
 
-- Any claim that localized forms suffice for continual learning, or that the dispute over weight updates reduces to cost — because the cost derivation does not reach concept formation.
-- Treating high codification or index-upkeep cost as counterevidence against the cost case for weight updates — because excess upkeep counts against one localized workaround strategy, not against the recurring use-time cost pressure.
-- Treating "active on every call" as unique to updated model weights — because always-loaded instructions and always-run automated checks share that property.
-- Any claim about what model weights cannot hold or become — because the derivation prices delivery and context costs rather than proving impossibility for numerical state.
-- The "two clocks" comparison equating fixed weights with weights fixed between provider releases — because three prior readings rejected it, provider releases sit outside a deployed system's boundary, and private stores never enter provider pretraining.
-- Commonplace's own research program, conjectures, or wiki choices — so the note passes the `kb/theory/` design-space placement test on its own.
-- Un-ingested external sources, or dismissing the [Sutton and Javed interview](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md) as promotional — so the note answers the opposing position at full strength from tracked sources.
+- Any claim that localized forms suffice for continual learning, or that the dispute over weight updates reduces to cost — because the cost derivation does not settle concept formation.
+- Verbose experimental protocols or the research article's multi-mechanism localized-workaround conjecture — to keep this note compact and composable.
+- Treating "active on every call" as unique to updated model weights, or claiming two binary `Yes` flags prove discretionary retrieved notes always cost more in total than always-loaded instructions.
+- Any claim about what model weights can never hold or become — because the derivation prices delivery, context, and governance requirements rather than proving parametric impossibility.
+- The "two clocks" comparison equating fixed weights with weights fixed between provider releases — rejected across prior reviews because provider releases sit outside a deployed system's boundary and private stores never enter provider pretraining.
+- Commonplace's own research program, conjectures, or wiki choices — so the note passes the `kb/theory/` design-space placement test independently.
+- Un-ingested external sources, or dismissing the [Sutton and Javed interview](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md) as promotional.
 
 ## Reserved decisions
 
 - The title is the commission's working title and has not been ruled on by the operator; retitling requires the operator.
-- Creating a separate theory note or standing question on concept formation requires the operator.
 - Changing the note's status from a conditional derivation with stated scope to a primary conjecture requires the operator.
-- Changing the four-tag scope (`continual-learning`, `learning-theory`, `context-engineering`, `artifact-analysis`) requires checking the tag heads and operator approval if narrowing the note's role.
