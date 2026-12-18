@@ -7,7 +7,7 @@ tags: [learning-theory, artifact-analysis]
 
 # Implementations do not establish shared semantics
 
-An implementation together with a sufficiently specified machine model supplies a formal account of its execution. It does not establish that another implementation has the same semantics, or that either conforms to an independently intended language. Formalizability therefore cannot by itself distinguish symbolic from natural-language [representational form](./definitions/representational-form.md), the classification of how content is written at the stated layer.
+An implementation together with a sufficiently specified machine model supplies a formal account of its execution. It does not establish that another implementation has the same semantics, or that either conforms to an independently intended language. Formalizability therefore cannot by itself distinguish symbolic from natural-language [representational form](./definitions/representational-form.md), which depends on whether the consumer mechanically applies a stated rule or interprets it as guidance.
 
 The constructions below are arguments and illustrative cases, not reported experiments or claims about universal agreement among programming-language practitioners.
 

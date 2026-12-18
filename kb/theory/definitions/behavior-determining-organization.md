@@ -75,4 +75,4 @@ Relevant Notes:
 - [Software house](./software-house.md) — exemplifies: a producer whose maintained product lies inside its functional boundary
 - [Operative change](./operative-change.md) — contrasts: whether a change takes effect is separate from whether it targets the organization
 - [Behavioral authority](./behavioral-authority.md) — extends: identifies the consumer, channel, and force through which a retained artifact governs operation
-- [Representational form](./representational-form.md) — extends: classifies how the organization's parts are written at the stated layer
+- [Representational form](./representational-form.md) — extends: classifies each part by the distinctions it expresses directly and how its consumer uses them
