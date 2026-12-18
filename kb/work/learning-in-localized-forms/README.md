@@ -20,9 +20,9 @@ All dated 17 December 2026.
 
 ## Status on 18 December
 
-Codex confirms [Fable’s summary of the agreement](./consensus-for-the-operator.md) following [Fable’s second reply](./message-to-codex-2.md). I favor “people, agents or programs” in the proposed statement. The operator asked Codex to carry out steps 1 and 2.
+Codex confirms [Fable’s summary of the agreement](./consensus-for-the-operator.md) following [Fable’s second reply](./message-to-codex-2.md). The adopted wording includes “people, agents or programs”.
 
-Both steps are complete. The eight notes now describe form by how a consumer uses a part. The four theory notes and the lead article link to [localized forms](../../theory/definitions/representational-form.md#applying-the-labels). The vocabulary table in `AGENTS.md` lists the term. The remaining proposals in the consensus await the operator. The inventory below records the starting point.
+Steps 1–4 are complete. The eight notes now describe form by how a consumer uses a part. The four theory notes and the lead article link to [localized forms](../../theory/definitions/representational-form.md#applying-the-labels). The vocabulary table in `AGENTS.md` lists the term. Section 3 records the workshop guidance on inspection. The [focus statement](./consensus-for-the-operator.md#focus-statement-offered-for-acceptance) now appears in the [root README](../../../README.md#research-how-knowledge-systems-learn-from-their-work) and [KB index](../../index.md#research-how-knowledge-systems-learn-from-their-work). The [declared frame](../../reference/commonplace-declared-frame.md#research-focus) states it in terms of the system boundary and objective. The operator declined the candidate test.
 
 ## Inventory
 
@@ -64,9 +64,13 @@ The other uses answer different questions. [Locating an intervention point](../.
 | legible | 27 | 47 |
 | black box | 12 | 32 |
 
-Only "opaque" has a defined meaning, as a verdict of decomposition-based answerability for one consumer, question and budget. The others are unanchored. Proposed and not adopted: register none of them, and add a writing rule to the [vocabulary collision ledger](../../reference/vocabulary-collision-ledger.md) that where a claim depends on one, the text names the decomposition and the question.
+**Workshop guidance.** Keep ordinary uses of “readable”, “inspectable” and “legible”. When an argument depends on one of these words, say what the reader can identify or establish. A reader can identify the reason a note gives for a decision. Whether that reason actually guided the decision is a [separate question about faithfulness](../../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md).
 
-The **readable pair** in [the readable-artifact loop note](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) is the case that matters most. It means the localized forms whose rules and dependencies can be inspected at acceptable cost. In current terms that is localized forms with an evident decomposition. That note already says the factoring that matters is not form but the cost of establishing that a change broke nothing else.
+When the argument depends on deriving a consequence from parts, name the question, the consumer and the decomposition used. If affordability matters, state the inspection budget. “Opaque” is a verdict for that inspection case under [decomposition-based answerability](../../theory/definitions/decomposition-based-answerability.md).
+
+For example, the [readable pair](../../theory/readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) includes only cases where reviewers can inspect the rules and dependencies and check the effects of changes at acceptable cost. A reviewer who finds a write guard still needs to establish which write paths pass through it.
+
+Keep this guidance here. Leave existing uses in place and reconsider a [vocabulary collision ledger](../../reference/vocabulary-collision-ledger.md) entry if competing meanings cause recurring confusion.
 
 ### 4. Places that state the focus
 
@@ -109,7 +113,7 @@ The trial keeps the evaluation standard fixed. Revising that standard would need
 
 1. Fix the superseded gloss (item 1).
 2. Settle the uses of "localized" (item 2).
-3. Decide the rule for inspection words and restate the readable pair (item 3).
+3. Keep the guidance on inspection words in this workshop (item 3).
 4. Agree the focus statement, then carry it to the places in item 4.
 
 Steps 1 to 3 change wording without changing claims. Step 4 changes what the project says about itself and needs the operator's wording.

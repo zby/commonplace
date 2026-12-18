@@ -8,6 +8,14 @@ tags: [self-improving-systems, learning-theory]
 
 Self-improvement, reflectivity, and autonomy attributions are frame-indexed: the bearer is a bounded system, not a substrate, so an attribution is elliptical until its boundary is named — the semantics is stated in the [self-improving system definition's Provenance](../theory/definitions/self-improving-system.md). This note is the single citable declaration of Commonplace's own frame. Applications cite it instead of re-deriving the boundary; an analysis that needs a different boundary declares its own frame explicitly and names the departure, rather than silently drifting from this one.
 
+## Research focus
+
+Commonplace investigates open-ended learning in [localized forms](../theory/definitions/representational-form.md#applying-the-labels). People, agents or programs use retained natural-language claims and instructions or apply formal-symbolic rules. A retained change counts as [learning](./vocabulary-collisions/learning.md) when it changes later behavior. Whether it improves the work depends on [the objective below](#what-commonplace-chooses-to-count).
+
+We study how agents learn about their subject and how they choose representations for [uses they cannot anticipate](../theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md). Our [agent memory research](../agentic-systems/topics/memory.md) examines what it costs to find, use, check and revise retained knowledge. Identifying a stated rule can be easy even when establishing its interactions with other rules exceeds the available resources. [How much a model can reliably use in one call](../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) is one constraint.
+
+Today the operator helps decide which changes to propose, which to reject and how to retain the results. Those decisions count toward the human contribution inside this frame. Whether agents with fixed model weights can take over those decisions and sustain improvement on other work remains open.
+
 ## The boundary
 
 **Inside:** the repository and its operative artifacts; the software and agents that consume them — commands, validators, the review store, harness-loaded agents; and designated maintainers acting in their established improvement roles.
