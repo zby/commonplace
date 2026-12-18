@@ -65,6 +65,15 @@ Misra argues that an LLM produces a next-token distribution and that training co
 > But essentially if LLMs really created this new manifold, then I would be convinced. But so far they have just gotten better at navigating the existing manifold, the existing training set, which is hugely powerful.
 > --- `kb/sources/.snapshots/misra-why-llms-cant-discover-new-science.md:258-258` @ `sha256:cac0b80dccbd08cd4ace11066bfe66399b82def74b1a74ff960477363b74ccb3` — Speaker A turn at 00:47:07; attribution by context, unchecked against audio
 
+> Well, actually, you know what's kind of interesting is like often most people agree that if you have one LLM and you just feed the output and the input like it's not going to do anything. But then often people will say, well, what if you have two LLM, you have no external information, but you have two LLMs talking to each other, maybe they can improve each other and then you can have like, you know, a takeoff scenario. But again, you even address this even in the case of like n number of LLMs using kind of the matrix model to show that like you just aren't getting any information. Entropy.
+> --- `kb/sources/.snapshots/misra-why-llms-cant-discover-new-science.md:170-170` @ `sha256:cac0b80dccbd08cd4ace11066bfe66399b82def74b1a74ff960477363b74ccb3` — Speaker D turn at 00:28:47; speaker attribution by context, unchecked against audio
+
+> Yeah. So you can represent the sort of information contained in these models. And let's go back to that matrix analogy that I have, the matrix abstraction.
+> --- `kb/sources/.snapshots/misra-why-llms-cant-discover-new-science.md:172-172` @ `sha256:cac0b80dccbd08cd4ace11066bfe66399b82def74b1a74ff960477363b74ccb3` — Speaker A turn at 00:29:19, answering Speaker D at 00:28:47; speaker attribution by context, unchecked against audio
+
+> So it can sort of self improve up to a point. But beyond a point, these models can only sort of generate what they have been trained on.
+> --- `kb/sources/.snapshots/misra-why-llms-cant-discover-new-science.md:176-176` @ `sha256:cac0b80dccbd08cd4ace11066bfe66399b82def74b1a74ff960477363b74ccb3` — Speaker A turn at 00:30:10, concluding the answer to Speaker D at 00:28:47; speaker attribution by context, unchecked against audio
+
 ## Connections Found
 
 For the occasion, the source's role is the stated position that [Arguments that LLMs cannot form new concepts are about the model alone](../theory/arguments-that-llms-cannot-form-new-concepts-are-about-the-model-alone.md) examines. That note quotes it as the clearest statement of the manifold argument and applies to it the possibility argument in [Search with a good oracle reaches any concept without gradient descent](../theory/search-with-a-good-oracle-reaches-any-concept-without-gradient-descent.md). The source states the picture and does not establish it; it addresses compositions in which the model remains the generator and is silent on one where something else generates and the model only judges. Misra never says that concept formation needs gradient descent or continued weight updates; his remedy is a different architecture, so he is not a source for that exact claim.

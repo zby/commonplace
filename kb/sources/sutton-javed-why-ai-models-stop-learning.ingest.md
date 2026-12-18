@@ -46,6 +46,15 @@ The interview distinguishes context-state adaptation from weight change and argu
 > So the way they do it, as far as I understand, is a lot of people are using Tab, they collect all this data, so coming from millions of users or thousands of users, and then they do one update of the policy from this batch data. So this could work, but imagine I want to teach this model something specific. I don’t want to fight with 100,000 other people about what they want to create and teach their models. I want to teach my model something very specific, and I want to do it to my version of the model. I don’t care about the shared knowledge that the model has coming from other people. And so it’s a very inefficient way of doing it.
 > --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Transcript, Khurram Javed on Cursor Tab batch updates from many users
 
+> So when these paradigm shifts happen, I would say it’s a human who has accumulated all this knowledge, and then from their experience, they’re building new abstractions, they’re planning with them, and then they’re discovering new knowledge. And that skill of coming up with new abstractions and then learning world models and planning with them, that skill is totally missing in our current systems.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:287-287` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Transcript, Khurram Javed on paradigm shifts, abstractions, world models and planning
+
+> There’s a very important early step, step two, which is continual deep learning. And we think that one is almost the most important because it unlocks everything else. If you could do continual deep learning, you could then continually update your model of the world. And then if you knew how to do the abstraction right—and the second half of the steps are all about how to get the abstractions right.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:301-301` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Transcript, Rich Sutton on the Alberta Plan connecting continual deep learning to world-model updates and abstractions
+
+> Well, first you need to do what we call step-size optimization. And it means every weight in your network has to have a separate step size.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:319-319` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Transcript, Rich Sutton explaining continual deep learning as per-weight step-size adaptation
+
 ## Connections Found
 
 For the premise behind Sutton’s argument for continual learning, see [Javed and Sutton’s Big World paper](./big-world-hypothesis.ingest.md). It explains why tracking can help when successive decisions call for similar knowledge. That is a reason to keep adapting, not a reason that the updates must be made in the weights.
