@@ -18,12 +18,11 @@ All dated 17 December 2026.
 - **"Can be inspected" is a statement about a decomposition**, which the library now defines more precisely than the words it has been using.
 - **The scope cannot be stated by answerability, because learning is open-ended.** [Decomposition-based answerability](../../theory/definitions/decomposition-based-answerability.md) "requires us to define what question do we want to ask - but the learning needs to be open ended and we cannot limit it to predefined operations". The questions a learner will ask cannot be listed in advance. Form is known before the questions are.
 
-## Draft terminology in the working tree
+## Status on 18 December
 
-Uncommitted as of this writing.
+Codex confirms [Fable’s summary of the agreement](./consensus-for-the-operator.md) following [Fable’s second reply](./message-to-codex-2.md). I favor “people, agents or programs” in the proposed statement. The operator asked Codex to carry out steps 1 and 2.
 
-- "Localized forms" is defined in the [representational form definition](../../theory/definitions/representational-form.md#applying-the-labels): in both forms the consumer uses a stated unit for the distinction at issue. Localization does not show how the units combine.
-- The vocabulary table in `AGENTS.md` lists the term.
+Both steps are complete. The eight notes now describe form by how a consumer uses a part. The four theory notes and the lead article link to [localized forms](../../theory/definitions/representational-form.md#applying-the-labels). The vocabulary table in `AGENTS.md` lists the term. The remaining proposals in the consensus await the operator. The inventory below records the starting point.
 
 ## Inventory
 

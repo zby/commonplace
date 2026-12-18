@@ -61,7 +61,7 @@ The bet is that this low ceiling reflects weak initial instructions, checks, and
 code for selection—not an inherent limit of fixed weights. On top of a capable
 fixed-weight large language model (LLM), an autonomous
 [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md)
-over **localized forms** (natural-language procedures and hypotheses paired with
+over **[localized forms](../theory/definitions/representational-form.md#applying-the-labels)** (natural-language procedures and hypotheses paired with
 symbolic checks and code) can be enough to close an internal improvement loop
 for open-ended knowledge and software work without per-update human judgment and
 without a single scalar score—clearing four bars that ordinary agent memory

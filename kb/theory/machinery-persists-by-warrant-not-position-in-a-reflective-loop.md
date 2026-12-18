@@ -7,7 +7,7 @@ tags: [learning-theory, self-improving-systems, reflection]
 
 # Machinery persists by warrant, not position, in a reflective loop
 
-[Sutton's Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) has two modes, and its folk application remembers only one. The apply-mode is a selection rule over existing methods: prefer the techniques "that have been shown to scale." The build-mode is in Sutton's own conclusion — "time is better invested in finding simple scalable solutions" — and it is what compatibility means where no scaled method exists yet: building one. [The two-axis reading](./the-bitter-lesson-selects-production-methods-not-representational.md) locates the localized forms in exactly that situation.
+[Sutton's Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) has two modes, and its folk application remembers only one. The apply-mode is a selection rule over existing methods: prefer the techniques "that have been shown to scale." The build-mode is in Sutton's own conclusion — "time is better invested in finding simple scalable solutions" — and it is what compatibility means where no scaled method exists yet: building one. [The two-axis reading](./the-bitter-lesson-selects-production-methods-not-representational.md) locates the [localized forms](./definitions/representational-form.md#applying-the-labels) in exactly that situation.
 
 The build-mode's own history shows that fixed human design and computationally
 produced competence can coexist. Every victory in Sutton's list uses
