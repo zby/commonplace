@@ -202,6 +202,8 @@ plugins:
         'instructions/analyse-agentic-system/jobs/worker-rules.md': 'agentic-system-analyses/instructions/analyse-agentic-system/jobs/follow-worker-rules.md'
         'instructions/analyse-agentic-system/SKILL.md': 'agentic-system-analyses/instructions/analyse-agentic-system/SKILL.md'
         'instructions/analyse-external-system-epistemic-architecture.md': 'agentic-system-analyses/instructions/analyse-agentic-system/jobs/trace-epistemic.md'
+        'instructions/cp-skill-revise-autoreason/SKILL.md': 'instructions/cp-skill-autoreason-revision/SKILL.md'
+        'instructions/cp-skill-revise/SKILL.md': 'instructions/cp-skill-automated-revision/SKILL.md'
         'instructions/FIX-SYSTEM.md': 'reference/README-REVIEW-SYSTEM.md'
         'instructions/fix-warnings/fix-review-warnings-sweep.md': 'reference/README-REVIEW-SYSTEM.md'
         'instructions/fix-warnings/fix-review-warnings.md': 'reference/README-REVIEW-SYSTEM.md'
