@@ -120,6 +120,7 @@ These examples illustrate the model; they are not an exhaustive catalogue.
 | [`structured-claim`](../theory/types/structured-claim.md) | `kb/theory/` | Developed arguments whose shape fits its Evidence and Reasoning contract. |
 | [`snapshot`](../types/snapshot.md) | global | Local faithful captures of external source material, kept under `kb/sources/.snapshots/`. |
 | [`connect-report`](../types/connect-report.md) | global | Discovery-only connection output, written under the reports collection's retention policy. |
+| [`coordination`](../types/coordination.md) | global | The `COORDINATION.md` file through which agent sessions on one task take turns; written only by `scripts/coordinate.py`. |
 
 Each linked type spec, not this table, defines the type.
 

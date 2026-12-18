@@ -10,6 +10,30 @@ If a script's docstring says "one-off" or "temporary," whoever finishes using it
 
 A script graduates to a `commonplace-*` command when it has been invoked, unmodified in its core logic, across multiple unrelated sessions or triage passes — repetition with a stable interface. A script whose interface is still changing hasn't stabilized enough to promote yet, no matter how many times it's been touched. This is a judgment call exercised periodically (e.g., at monthly triage), not a mechanical trigger.
 
+## Coordinating running sessions
+
+`coordinate.py` lets agent sessions that run at the same time, on one task,
+take turns without polling and without the operator relaying each turn. Each
+task directory may hold one coordination file, always named `COORDINATION.md`.
+It says whose move it is and keeps a short sequence of entries; the
+conversation and the work happen outside it. The file is strict: only the
+script writes it, under the system's exclusive file lock, and only a session
+that holds the turn may write. Its type is
+[coordination](../kb/types/coordination.md).
+
+Every command takes the task directory:
+
+- `coordinate.py init DIR --as NAME --title TITLE` creates the file.
+- `coordinate.py wait DIR --as NAME` blocks until the caller is named in
+  `turn`, the status is `closed`, or a timeout passes (two hours by default).
+- `coordinate.py say DIR --as NAME [--to A,B] [--then C] [--close]` appends a
+  stamped entry from standard input and passes the turn in one step.
+
+`--help` states the whole protocol. Waking on the file grants no authority
+beyond the task the operator gave.
+
+First written on 18 December 2026 and not yet used in a real exchange.
+
 ## Isolated installation rehearsal
 
 Start with [the orchestrator instruction](../kb/instructions/test-installed-commonplace.md)

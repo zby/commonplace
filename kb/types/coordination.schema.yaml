@@ -1,0 +1,39 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+allOf:
+  - $ref: "./note-base.schema.yaml"
+  - type: object
+    properties:
+      frontmatter:
+        type: object
+        required:
+          - description
+          - type
+          - status
+        properties:
+          type:
+            const: types/coordination.md
+          status:
+            enum:
+              - open
+              - closed
+          turn:
+            type: string
+            pattern: '^[\w.-]+(, [\w.-]+)*$'
+            description: one or more session names separated by a comma and a space
+          then:
+            type: string
+            pattern: '^[\w.-]+(, [\w.-]+)*$'
+          tags:
+            not: {}
+            description: a coordination file is operational state and carries no tags
+          connected: false
+          brief:
+            not: {}
+        if:
+          properties:
+            status:
+              const: open
+        then:
+          required:
+            - turn
+        additionalProperties: true
