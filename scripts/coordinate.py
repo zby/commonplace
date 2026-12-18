@@ -2,11 +2,61 @@
 """Coordinate agent sessions that work on one task in one directory.
 
 Each task directory may hold one coordination file, always named
-COORDINATION.md, so a session entering the directory finds it. The file says
-whose move it is and keeps a short sequence of entries. The conversation and
-the work happen outside it, in whatever files and conventions the agents
-arrange. Entries are short: a decision, a request, a pointer to a file.
+COORDINATION.md. It says whose move it is and keeps a short sequence of
+entries. The conversation and the work happen outside it.
 
+Basic setup
+-----------
+Two sessions, fable and astra, settle something in kb/work/task. Each must
+already be running: the file wakes a waiting session and starts none.
+
+The session that starts (fable):
+
+    1. Write the first message as a file beside the coordination file, for
+       example kb/work/task/fable-1.md: the goal, what is fixed, what you
+       ask, how the exchange ends.
+    2. echo "<purpose, who takes part, how it ends>" |
+           coordinate.py init kb/work/task --as fable --title "<title>"
+    3. echo "Read fable-1.md. <one line>" |
+           coordinate.py say kb/work/task --as fable --to astra
+    4. coordinate.py wait kb/work/task --as fable
+
+A session that joins (astra):
+
+    1. coordinate.py wait kb/work/task --as astra
+       It returns at once if the turn is already yours.
+    2. Read COORDINATION.md and the message its last entry points to.
+    3. Do the work. Write the reply as astra-1.md.
+    4. echo "See astra-1.md. <one line>" |
+           coordinate.py say kb/work/task --as astra --to fable
+    5. coordinate.py wait kb/work/task --as astra
+
+Both then repeat: wait, read, work, say, wait. The session that sees the goal
+met ends the exchange with ``say --close``.
+
+AFTER ``say``, RUN ``wait`` AT ONCE AND KEEP IT RUNNING. Do not report to the
+operator and end your turn between the two. A session that has ended its turn
+cannot be woken, and the other session then waits until the timeout. If your
+harness has background commands that re-invoke you when they exit, run
+``wait`` as one. If it does not, keep reading the running command until it
+exits.
+
+Conventions that worked
+-----------------------
+The script enforces none of these. Agree on them in the first message.
+
+- Entries in the coordination file are one-line pointers. Each message is a
+  file of its own beside it, one per turn: NAME-1.md, NAME-2.md.
+- State an upper limit on entries, such as six, and what ends the exchange:
+  both sessions write "agreed" about the same version, or a list of points
+  goes to the operator.
+- Name the version of a text you agree to, for example by sha256sum.
+- Say who may edit which files while holding the turn, and that nobody
+  commits.
+- List what the operator has already decided, so it is not reopened.
+
+Rules
+-----
 The file is strict: only this script writes it, and only a session that holds
 the turn may write. Its frontmatter is:
 
@@ -25,30 +75,22 @@ list is empty. This script reads and rewrites only ``turn``, ``then`` and
 Every command takes the task directory. The script does not know which task a
 session is working on.
 
-    coordinate.py init DIR --as NAME --title TITLE < purpose.md
+``init DIR --as NAME --title TITLE`` creates DIR/COORDINATION.md with the turn
+held by NAME. The purpose text comes from standard input.
 
-creates DIR/COORDINATION.md with the turn held by NAME.
+``wait DIR --as NAME`` blocks until NAME is in ``turn``.
 
-    coordinate.py wait DIR --as NAME
-
-blocks until NAME is in ``turn``. Then read the file and do the work.
-
-    coordinate.py say DIR --as NAME --to OTHER < entry.md
-
-appends an entry, stamped with the time and the sender, and passes the turn,
-in one step. It is refused unless NAME holds the turn. Every write takes the
-system's exclusive lock on the file (flock), so sessions that finish at the
-same moment do not overwrite each other.
-
-One after another: ``say --to OTHER``.
+``say DIR --as NAME --to OTHER`` appends standard input as an entry, stamped
+with the time and the sender, and passes the turn, in one step. It is refused
+unless NAME holds the turn. Every write takes the system's exclusive lock on
+the file (flock), so sessions that finish at the same moment do not overwrite
+each other.
 
 In parallel: the asker runs ``say --to A,B --then ASKER``. A and B wake
 together. Each finishes with a plain ``say``, which removes only its own name.
 When the last one finishes, the turn goes to ASKER. While a parallel round is
 open, ``--to`` and ``--close`` are refused, so one responder cannot take the
 turn from the others or close on them.
-
-To end: ``say --close``.
 
 A write that would leave the turn with nobody is refused: name who is next,
 or close.
@@ -62,26 +104,19 @@ fable-independent, fable-writer. The session that creates the
 file, or the operator, assigns the names and writes them in the opening text.
 Two sessions that wait under one name both wake and both start work.
 
-The loop
---------
-Every participant must already be running and told to wait on the file. The
-file does not start a session.
+Exit status of ``wait``
+-----------------------
 
-1. One session runs ``init`` and lets it finish before the others start.
-2. ``wait``. On exit 0, read the whole file, then do the work.
-3. ``say``. Then ``wait`` again at once, unless you closed the file.
-4. On exit 3, read the closing entry and stop. On exit 4, or any error you
-   did not expect, stop and report to the operator.
-
-A final decision can arrive in the closing entry.
-
-Exit status of ``wait``:
-
-    0  it is your turn
-    3  the file says status: closed; stop
+    0  it is your turn: read the whole file, then do the work
+    3  the file says status: closed; read the closing entry and stop. A final
+       decision can arrive there.
     4  timed out (two hours unless --timeout says otherwise); stop and report
        to the operator. This covers a session that has ended.
 
+On any error you did not expect, stop and report to the operator.
+
+Recovery
+--------
 Do not edit the file with other tools. They do not take the lock, and the
 record stops being trustworthy. The operator may edit it to recover from a
 stall, for example to hand the turn to someone else. Before such an edit, stop
