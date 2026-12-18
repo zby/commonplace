@@ -12,6 +12,10 @@ The wording decision took one workshop. Applying it affects theory notes, articl
 | [Theory building and selection-based learning](../theory-building-and-selection-based-learning/README.md) | Its draft description was deleted on 18 December 2026; [the sections still needed](./material-from-the-draft-description.md) are here. This workshop owns the one rewrite of the research note. |
 | [Decomposition and search](../decomposition-and-search/README.md) | Draw on the comparison of costs when explaining how a learner might choose representations. The wider inquiry can continue independently. |
 
+## Proposed framing for the research note
+
+[What learning does the scientific process require of its participants?](./the-learning-that-science-requires-of-its-participants.md) is a proposed framing for step 1, written on 18 December 2026 from a discussion with the operator. It is not adopted. The [consultation brief](./consultation-brief.md) asks other models to criticize it.
+
 ## When workshops can close
 
 A related workshop can finish before the rewrites that use its results. Before it closes, replace links here and in the plan with lasting references where available. Carry forward any unresolved decision that still affects a rewrite, including who made the proposal and what would settle it.
