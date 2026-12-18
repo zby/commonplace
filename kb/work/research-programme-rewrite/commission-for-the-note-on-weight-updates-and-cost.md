@@ -2,19 +2,29 @@
 
 18 December 2026. Written by an agent (Claude Fable 5.2) at the operator's request, for the agent who will write the note. The operator chose this as the one new note worth writing for the research article. This file says what the note must do, keep and exclude, and where its parts already are. Its sections follow the library's [write brief](../../types/write-brief.md).
 
+Revised the same day after a reading by Astra (gpt-6.3-astra), passed on by the operator. The reading accepted the commission and made three corrections, all adopted: the first version conflated representational form with how retained content is delivered, it claimed the dispute reduces to cost when the cost argument does not reach the formation of new concepts, and its example of counterevidence would have counted against a strategy and not against the claim.
+
 ## Intent
 
-**Write one note in `kb/theory/` that restates the case for continued weight updates as a claim about the cost of using retained experience.**
+**Write one note in `kb/theory/` that states one case for continued weight updates as a claim about cost, and marks what that case leaves open.**
 
-The claim, in the agent's words, for the writer to sharpen:
+The claim, in Astra's wording, for the writer to sharpen:
 
-> Experience learned into weights is active on every call. Experience retained as text helps only when something retrieves it, and each use is paid for in context. A retained check recovers the always-active property, but only for what can be formalized. So whether weights must keep changing depends on how much of what a learner needs can be compressed into better abstractions or codified into checks, and at what cost.
+> One case for continued weight updates rests on the recurring cost of making retained experience influence later decisions.
 
-**What the reader should be able to do afterwards.** Take a statement such as "continual learning needs weight updates" and ask a question that evidence can bear on: for this kind of experience, what does each use cost in each form, and can the use be made independent of retrieval? The dispute stops being about what weights can do in principle.
+The note separates three problems a learner has with any new concept:
+
+1. **Formation.** Discovering a useful new representation.
+2. **Recognition.** Identifying when it applies.
+3. **Application.** Using it within the available computation.
+
+The cost case concerns recognition and application. The library's existing notes support a derivation for those two. Formation is outside it, and the note must say so.
+
+**What the reader should be able to do afterwards.** Take a statement such as "continual learning needs weight updates" and ask which of the three problems it is about. For recognition and application, ask a question that evidence can bear on: for this kind of experience, what does it cost to make it influence a later decision in each arrangement? For formation, know that the cost argument does not answer.
 
 **Why it is wanted.** The research article needs the opposing position at full strength in two sentences and a link. The note is also needed by the articles revised later in [the plan](./plan.md), by [the note on forms evolving together](../../theory/treat-continual-learning-as-representational-form-coevolution.md), and by the objection listed as open in the notes on the Bitter Lesson. [Keeping the article short](./keeping-the-article-short.md#3-the-case-for-weight-change-is-strongest-as-a-claim-about-cost) gives the search that led here.
 
-**Done means:** one validated note that states the claim, shows how it follows from notes already in the library, says what would count against it, and marks what it does not establish.
+**Done means:** one validated note that states the claim, shows how it follows from notes already in the library, names the two questions it leaves open, and separates the analysis from the conjectures it generates.
 
 **The route is yours.** The title, the structure and the examples are for the writer. The sections "Must keep", "Must exclude" and "Reserved decisions" are not.
 
@@ -25,18 +35,34 @@ The claim, in the agent's words, for the writer to sharpen:
 ## Must keep
 
 - **It is a derivation, not a new observation.** The note connects claims the library already holds. Say so. It reports no measurement.
-- **Both halves of localized forms.** Natural-language retention is paid for at each use. Formal-symbolic retention can run without spending context. A note that describes the alternative to weight change as "reading text" has dropped half of [localized forms](../../theory/definitions/representational-form.md#applying-the-labels).
-- **The limit on the always-active property of checks.** It exists only where a failure can be formalized. [The oracle accumulation note](../../theory/oracle-accumulation-improves-the-selection-environment.md) states this boundary and says accumulation is not free retention. Carry both.
+- **Form and delivery are separate.** [Representational form](../../theory/definitions/representational-form.md) does not decide how retained content reaches a decision. Two properties vary independently: whether use depends on a discretionary retrieval, and whether use consumes the model's context. Astra's table, for the writer to check against the definition:
+
+  | How it is retained | Needs discretionary retrieval? | Consumes model context? |
+  |---|---|---|
+  | Updated model weights | No | No added input |
+  | Instructions that are always loaded | No | Yes |
+  | Retrieved notes | Usually | Yes |
+  | Automated checks that always run | No | No, for the check itself |
+
+  The cost case is strongest against retrieved notes. Two arrangements in localized forms each remove one of the two costs, and checks remove both where a failure can be formalized.
+- **Weights do not guarantee recognition.** Having learned something into weights does not ensure the model sees that it applies. The advantage is that it can influence recognition without a separate retrieval step.
+- **The limit on checks.** They exist only where a failure can be formalized. [The oracle accumulation note](../../theory/oracle-accumulation-improves-the-selection-environment.md) states this boundary and says accumulation is not free retention. Carry both.
 - **The two forms of the cost,** as two consulted models independently stated them:
   - *Recognition.* A frozen agent can miss that past experience matters even with an excellent archive, because nothing triggers the lookup.
-  - *Depth.* When a concept rests on earlier ones, a learner that changes absorbs the lower layers and keeps its working memory free. An agent with fixed weights reloads their definitions each time.
-- **The limit on the objection itself,** from one of the models: weight change is necessary only given limits that also prevent learning an adequate external detector, index or procedure.
+  - *Depth.* When a concept rests on earlier ones, a learner that changes absorbs the lower layers and keeps its working memory free. An agent with fixed weights reloads their definitions each time. This is the application problem as it grows.
+- **Two open questions, both preserved and kept apart.**
+  - Can arrangements in localized forms overcome the costs of recognition and application? This is empirical.
+  - Can a system with fixed weights keep forming the new concepts it needs? Suppose retrieval were perfect and context unlimited. The cost argument would then have nothing left to say, and this question would remain. Sutton and Javed's claim is mainly about this one.
+- **The analysis and its conjectures are stated separately.** The analysis says where the costs fall. It is a way of dividing the question and should not be presented as something an experiment refutes. The conjectures it generates are refutable, and each needs its own failing observation. Without this separation the note makes a claim that accommodates every finding.
+- **What would count against the cost reading itself.** An advantage of weight updates that persists when retrieval is reliable and context is ample. That would show the case is not a cost case there, and would point to formation.
 - **Conjectural force, visible.** The theory collection requires that a hypothesis be recognizable as one in the title, description or opening.
-- **What would count against it.** For example: experience whose use cannot be triggered by any learned index or check and cannot be stated; or a case where the cost of compressing and codifying exceeds the cost it saves across uses.
 
 ## Must exclude
 
-- **Any claim that localized forms suffice.** The note reframes the question. It does not answer it.
+- **Any claim that localized forms suffice.** The note divides the question. It does not answer it.
+- **Any claim that the dispute reduces to cost.** The first version of this commission said so. The cost case is one case, and it does not reach formation.
+- **Counterevidence aimed at the wrong target.** A case where codification costs more than it saves is consistent with the cost case. It counts against one strategy for overcoming the cost.
+- **"Active on every call" as a property of weights alone.** Always-loaded instructions and always-run checks share it.
 - **Any claim about what weights cannot do.**
 - **The comparison of "two clocks",** in which fixed weights means fixed between a provider's releases. Three readings rejected it.
 - **Commonplace's own program, conjectures or wiki.** Those are statements about what Commonplace chose and belong in the article. The collection's placement test asks whether a claim about the design space remains after the system's choices are scoped away. This note should pass with Commonplace not mentioned, or mentioned once as an example.
@@ -45,8 +71,9 @@ The claim, in the agent's words, for the writer to sharpen:
 
 ## Reserved decisions
 
-- **The title.** A working title, as a claim: *The case for weight updates is a claim about the cost of using retained experience.* The operator has not seen it.
-- **Whether the note is a conjecture or a derivation with a stated scope.** The agent thinks the derivation is sound and the conclusion that the dispute "reduces to" a cost comparison is the conjectural step. The writer should decide after reading the source notes and say which.
+- **The title.** A working title, from Astra's wording: *One case for continued weight updates rests on the recurring cost of using retained experience.* The operator has not ruled on it.
+- **Whether formation gets its own note.** It bears most directly on the research program, which concerns learning how to represent. This note only marks it as open. A separate note or a standing question may be warranted. That is the operator's decision.
+- **Whether the note is a derivation with a stated scope or a conjecture.** With the claim narrowed to "one case", the agent now thinks it is a derivation and the conjectures are the questions it generates. The writer should decide after reading the source notes and say which.
 - **Tags.** Likely `continual-learning` and `learning-theory`. Read each tag's README before assigning.
 
 ## Where the parts are
@@ -78,4 +105,4 @@ These are standing rules of the repository, restated because a worker may not re
 
 ## Checking and return
 
-Run `commonplace-validate` on the new note and fix what it reports. Then report to the operator: the title chosen, whether the note is stated as a conjecture, what orientation found, where the derivation needed a premise the source notes do not supply, and any item under "Must keep" that the source notes contradict.
+Run `commonplace-validate` on the new note and fix what it reports. Then report to the operator: the title chosen, whether the note is stated as a conjecture, what orientation found, where the derivation needed a premise the source notes do not supply, whether the table of form and delivery agrees with the definition of representational form, and any item under "Must keep" that the source notes contradict.
