@@ -9,7 +9,7 @@ tags: [learning-theory, continual-learning, discovery]
 
 ## Stakes
 
-Even if retrieving retained knowledge were infallible and usable context unlimited — removing [the recurring use-time cost case for continued weight updates](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) — an open-ended learner with fixed model weights would still stall if new concepts and abstractions could only be formed by updating `distributed-parametric` weights.
+Even if delivering retained knowledge were costless and infallible and usable context unlimited — removing [the recurring use-time cost case for continued weight updates](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) — an open-ended learner with fixed model weights would still stall if new concepts and abstractions could only be formed by updating `distributed-parametric` weights.
 
 Richard Sutton and Khurram Javed frame concept and abstraction formation as a central reason to keep updating weights after deployment: "Well, so think of all the structuring and generation of new concepts that went into creating the large language models. All that is the weight learning. And you want to be able to continue doing that." ([Sutton and Javed](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim) They connect that capability directly to world modeling and planning: "there’s no instances of learning the model and then planning with the model in our field." ([Sutton and Javed](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim) — "At least not with self-discovered abstractions." ([Sutton and Javed](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim)
 
