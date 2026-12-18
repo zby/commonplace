@@ -8,7 +8,7 @@ tags: [continual-learning, learning-theory, context-engineering, artifact-analys
 
 # One case for continued weight updates rests on the recurring cost of using retained experience
 
-Weight updates may reduce the recurring cost of using retained experience. This conditional argument draws on existing claims about semantic work, [consumption paths](./definitions/behavioral-authority.md#scope), bounded context and codified checks. It reports no new measurement.
+This note derives one case for continued weight updates conditionally from existing claims about semantic work, [consumption paths](./definitions/behavioral-authority.md#scope), bounded context and codified checks, reporting no new measurement.
 
 A learner faces three problems with any new concept:
 
@@ -18,7 +18,7 @@ A learner faces three problems with any new concept:
 
 Learning names a retained change that alters later behavior; improvement is judged separately. Arguing for continuing weight learning after initial training, Sutton and Javed aim one central claim at **formation**: "Well, so think of all the structuring and generation of new concepts that went into creating the large language models. All that is the weight learning. And you want to be able to continue doing that." ([Sutton and Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim)
 
-Once a concept exists, compare recognition and application across [localized forms](./definitions/representational-form.md#applying-the-labels) and distributed-parametric weights. Internalizing a concept still requires forming features that generalize.
+Whether fixed-weight loops [can form new concepts in localized forms](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) stays open. Once a concept exists, this derivation compares recognition and application across [localized forms](./definitions/representational-form.md#applying-the-labels) (`natural-language` and `formal-symbolic` artifacts) and `distributed-parametric` weights. Internalizing a concept in weights still requires forming features that generalize.
 
 ## Form, path and cost per use
 
@@ -59,6 +59,7 @@ Being active on every call is not unique to weights: always-loaded instructions,
 
 Relevant Notes:
 
+- [Search with a good oracle reaches any concept without gradient descent](./search-with-a-good-oracle-reaches-any-concept-without-gradient-descent.md) — contrasts: argues that formation, which this note sets aside, is possible in principle without gradient descent, conditional on the oracle
 - [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) — contrasts: examines the separate concept-origination question that remains open even when delivery and context costs vanish
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — contrasts: sets explicit artifacts' selective editability against the recurring delivery and context costs of bringing them to bear
 - [Representational form](./definitions/representational-form.md) — defined-in: explains why a change of consumer can change the form of the same stored rule

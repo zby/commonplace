@@ -14,7 +14,7 @@ The wording decision took one workshop. Applying it affects theory notes, articl
 
 ## State on 18 December 2026
 
-Steps 0 of [the plan](./plan.md) is done. Step 1 is ready for a first draft.
+Step 0 of [the plan](./plan.md) is done. In step 1 the first draft exists, the cost note is written, and the argument that concept formation is possible without gradient descent is written as two theory notes and reviewed. The draft article has not yet taken that argument in.
 
 **To write the draft, read [the commission for the draft article](./commission-for-the-draft-article.md), then the material.** It holds the intent, the operator's fixed points, the exclusions and the decisions reserved for the operator. [The material](./material-for-the-draft-article.md) holds the proposals, the opposing position, the evidence and a reading list. The draft goes in `draft-research-article.md` in this directory.
 
@@ -26,11 +26,12 @@ Steps 0 of [the plan](./plan.md) is done. Step 1 is ready for a first draft.
 | [Commission for the note on weight updates and cost](./commission-for-the-note-on-weight-updates-and-cost.md) | The handoff for the one new theory note the article needs |
 | [Consumption paths and channels](./consumption-path-sweep.md) | Wording used in the cost note, the wider sweep and the remaining governance uses |
 | [Keeping the article short](./keeping-the-article-short.md) | The operator's rule on length, how the lead article's sections map onto the new one, and which claims could become theory notes. For the revision. |
+| [Consensus on the formation note](./consensus-on-the-formation-note/) and [on the three notes](./consensus-on-the-three-notes/) | Records of three review rounds with an Astra session, run through `scripts/coordinate.py`. The operator's rulings on the argument are quoted in the `fable-*.md` messages. |
 | [Consultation on the framing](./consultation-on-the-framing.md) | What two other models and a further comment said about an earlier framing |
 | [Material from the draft description](./material-from-the-draft-description.md) | Two sections of a deleted draft that nothing else covers |
 | [Decisions carried from the focus workshop](./decisions-carried-from-the-focus-workshop.md) | Operator's fixed points on form and inspection, and guidance on inspection words |
 
-Waiting for the operator: whether to accept the three proposed conjectures and the wiki as the vehicle, and whether "research article" means an article for outside readers or the research note in `kb/theory/`.
+Waiting for the operator: two consequences of the reachability argument listed in the plan; whether to accept the three proposed conjectures and the wiki as the vehicle, and whether "research article" means an article for outside readers or the research note in `kb/theory/`.
 
 ## When workshops can close
 
