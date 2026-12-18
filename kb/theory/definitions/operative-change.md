@@ -1,19 +1,19 @@
 ---
-description: "Definition — a change is operative when it affects the system's subsequent operation over the relevant, declared horizon through a behavioral-authority path; operativity does not require permanence"
+description: "Definition — a change is operative when it affects the system's subsequent operation over the relevant, declared horizon through a consumption path. Permanence is optional."
 type: types/definition.md
 tags: [self-improving-systems, learning-theory]
 ---
 
 # Operative change
 
-A change is **operative** when it affects the system's subsequent operation over the relevant horizon: it persists long enough to matter there, and it has a path — a consumer, a channel, and a force, in [behavioral authority](./behavioral-authority.md) terms — through which it actually reaches later behavior. It is the [self-improving system](./self-improving-system.md) definition's guard against changes that exist without consequence.
+A change is **operative** when it persists over the declared horizon and affects later behavior through a [consumption path](./behavioral-authority.md#scope). To show that a [self-improving system](./self-improving-system.md) made such a change, identify a later operation that depended on it.
 
 ## Scope
 
 Two conditions, both needed:
 
 - **Persistence over the relevant horizon.** The horizon is declared, not fixed by the definition. Cross-episode persistence is the usual reading for learning systems, but a shorter horizon can be the relevant one: a plan revised mid-deployment that governs the rest of the deployment window is operative for that window. Operativity does **not** require permanence — many useful adaptations are temporary and still operative, and a change later rolled back was operative while it held.
-- **A behavioral-authority path.** Something must consume the change, through some channel, with some force. A reviewed note nothing loads, an approved patch never merged, a generated validator nothing invokes — each persists and affects nothing.
+- **A consumption path.** Something must consume the change, through some channel, with some force. A reviewed note nothing loads, an approved patch never merged, a generated validator nothing invokes — each persists and affects nothing.
 
 ## Exclusions
 
@@ -32,5 +32,5 @@ Two conditions, both needed:
 Relevant Notes:
 
 - [Self-improving system](./self-improving-system.md) — defined-in: the definition whose "operative changes" clause this term sharpens
-- [Behavioral authority](./behavioral-authority.md) — grounds: the consumer, channel, and force that constitute the path to later behavior
+- [Behavioral authority](./behavioral-authority.md) — grounds: the consumer, channel and force at each step on the consumption path
 - [Behavior-determining organization](./behavior-determining-organization.md) — contrasts: what the change must land in; operativity asks whether it then takes effect

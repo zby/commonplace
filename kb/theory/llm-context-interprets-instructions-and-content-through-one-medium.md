@@ -7,7 +7,7 @@ tags: [computational-model, context-engineering]
 
 # LLM contexts interpret instructions and content through the same token medium
 
-Chat protocols distinguish system, user, assistant, and tool roles, and delimiters can label quoted material. Those markers affect how the model interprets text, but they do not create an interpreter-enforced program/data boundary. Once instructions and content enter the context, both are token sequences processed by the same learned interpreter. The same Markdown file can be evidence to analyze in one authority path and an instruction to follow in another.
+Chat protocols distinguish system, user, assistant, and tool roles, and delimiters can label quoted material. Those markers affect how the model interprets text, but they do not create an interpreter-enforced program/data boundary. Once instructions and content enter the context, both are token sequences processed by the same learned interpreter. The same Markdown file can be evidence to analyze on one consumption path and an instruction to follow on another.
 
 This shared medium cuts both ways. It lets natural-language artifacts change behavior without translation into a separate extension language. It also lets content imitate instructions, so the surrounding architecture must reimpose the role, scope, and authority boundaries that the medium itself does not enforce.
 
@@ -29,7 +29,7 @@ Role markers remain evidence the model interprets unless architecture makes thei
 
 **Scope contamination.** [LLM context is composed without scoping](./llm-context-is-composed-without-scoping.md): text retained from an earlier computation can influence a later task because both remain available to the same attention process. Role tags and delimiters can reduce confusion, but they do not remove the text or make its scope binding.
 
-**Authority confusion and prompt injection.** Content can contain instruction-like text. If the consumption path gives that text behavioral force, data has crossed into instruction without changing representation. The vulnerability therefore depends on both the shared medium and an authority path that fails to preserve the intended role.
+**Authority confusion and prompt injection.** Content can contain instruction-like text. If the consumption path gives that text behavioral force, data has crossed into instruction without changing representation. The vulnerability therefore depends on both the shared medium and a consumption path that fails to preserve the intended role.
 
 **Discoverability.** When behavioral specifications live in ordinary prose files, the operative system is distributed across artifacts that also look like documentation. Without routing, indexing, or registration, it becomes hard to tell which text actually changes behavior.
 

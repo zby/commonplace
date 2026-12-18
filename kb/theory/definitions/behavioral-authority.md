@@ -37,5 +37,5 @@ Declared intent is not enough. An advisory note may acquire high effective autho
 
 Relevant Notes:
 
-- [a consumption channel delivers force without the history that earned it](../a-consumption-channel-delivers-force-without-the-history-that.md) — extends: explains why a consumption path confers force without checking how its current occupant earned admission
+- [a consumption channel delivers force without the history that earned it](../a-consumption-channel-delivers-force-without-the-history-that.md) — extends: explains how a channel can confer force without checking authorization for that use
 - [consumer, channel and force can stay fixed while the governed use changes](../evidence/consumer-channel-and-force-can-stay-fixed-while-the-governed-use.md) — evidenced-by: examines scoped gates and validators whose governed use varies while consumer, channel, and force stay fixed

@@ -12,10 +12,10 @@ This tag gathers recurring failure modes of an agent-operated KB: ways knowledge
 - [Memory must be usable under bounded context](../theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md) — discovery, loading, composition, trust, and activation can fail separately
 - [False completeness suppresses retrieval](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — an apparently exhaustive index can end discovery before a better route
 - [Trace memory must earn authority](../theory/trace-extracted-memory-earns-authority-per-operation-not-at-capture.md) — unverified diagnoses can masquerade as knowledge and rules can remain inert
-- [A retrieval miss is a local reflective-path failure](../theory/a-retrieval-miss-is-a-local-reflective-path-failure.md) — a retrieval miss leaves one represented constraint inert for the affected task and route, while other delivery paths may still work
+- [A retrieval miss is a local reflective-path failure](../theory/a-retrieval-miss-is-a-local-reflective-path-failure.md) — a retrieval miss leaves one represented constraint inert for the affected task and route, while other consumption paths may still work
 - [Knowledge storage does not imply contextual activation](../theory/knowledge-storage-does-not-imply-contextual-activation.md) — core distinction between knowledge existing, being loaded, and actually affecting behavior
 - [Promotion selects for unreliable activation, and the regress ends only at an external trigger](../theory/promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md) — content is promoted because the consumer will not apply it unprompted, so delivery needs a firing event that does not depend on that activation
-- [A consumption channel delivers force without the history that earned it](../theory/a-consumption-channel-delivers-force-without-the-history-that.md) — a consumption path can raise content into a higher-force role without checking that an authorization covers that content, version, and use
+- [A consumption channel delivers force without the history that earned it](../theory/a-consumption-channel-delivers-force-without-the-history-that.md) — a channel can give content greater force without checking authorization for that content, version, role and use
 - [Elicitation requires maintained question-generation systems](../theory/elicitation-requires-maintained-question-generation-systems.md) — inquiry processes decay when prompts stop generating discriminating questions
 
 ## Claim-repair escapes

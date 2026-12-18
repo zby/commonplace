@@ -24,6 +24,7 @@ Steps 0 of [the plan](./plan.md) is done. Step 1 is ready for a first draft.
 | [Material for the draft article](./material-for-the-draft-article.md) | The proposals, a suggested outline, the opposing position, the evidence and a reading list |
 | [Plan](./plan.md) | The five steps and their checklists |
 | [Commission for the note on weight updates and cost](./commission-for-the-note-on-weight-updates-and-cost.md) | The handoff for the one new theory note the article needs |
+| [Consumption paths and channels](./consumption-path-sweep.md) | Wording used in the cost note, the wider sweep and the remaining governance uses |
 | [Keeping the article short](./keeping-the-article-short.md) | The operator's rule on length, how the lead article's sections map onto the new one, and which claims could become theory notes. For the revision. |
 | [Consultation on the framing](./consultation-on-the-framing.md) | What two other models and a further comment said about an earlier framing |
 | [Material from the draft description](./material-from-the-draft-description.md) | Two sections of a deleted draft that nothing else covers |

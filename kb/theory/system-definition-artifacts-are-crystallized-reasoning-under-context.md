@@ -19,7 +19,7 @@ The "heuristic" qualifier matters because not every policy-like artifact exists 
 
 ## What this reframes about behavioral authority
 
-[Axes of artifact analysis](./axes-of-artifact-analysis.md) treats [knowledge artifacts](./definitions/knowledge-artifact.md) and system-definition artifacts as shorthand for different [behavioral authority](./definitions/behavioral-authority.md) paths (who consumes a [retained artifact](./definitions/retained-artifact.md), through which channel, with what force). The crystallization view sharpens what that distinction is about:
+[Axes of artifact analysis](./axes-of-artifact-analysis.md) treats [knowledge artifacts](./definitions/knowledge-artifact.md) and system-definition artifacts as shorthand for how a [retained artifact](./definitions/retained-artifact.md) is used. At each step on its consumption path, [behavioral authority](./definitions/behavioral-authority.md#scope) records who consumes it, through which channel and with what force. The crystallization view sharpens what that distinction is about:
 
 - **Knowledge-artifact reads** defer reasoning to a single read-time pass. Adding facts grows reach additively — no ahead-of-time conflicts to resolve.
 - **System-definition-artifact reads** *are* pre-committed: the operative guidance is fixed at write-time, whether as crystallized reasoning or as explicit commitment. Two commitments made under different assumptions or by different authorities can collide. Writes are mutative.

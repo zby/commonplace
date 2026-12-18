@@ -34,8 +34,9 @@ contains the whole contract.
 - A result file can name any criterion identity, but criterion selection
   admits only catalog gates, the `type` and `collection` lenses and the
   critique, so these reference documents cannot be requested as generic
-  conformance criteria. Result storage alone does not provide the missing
-  delivery and selection path.
+  conformance criteria. Storing a result leaves a gap in the consumption
+  path. The workflow still needs to select the criterion and supply it to
+  the reviewer.
 - This boundary affects generic type-conformance assays. The analysis
   workflow's own verification receives the shared contracts already.
 
@@ -87,7 +88,7 @@ additional view generation; it needs no wider review input model.
   are another consumer and need their own mapping.
 - Factored pairs add review calls. Materialized criteria add generation and
   derived-copy maintenance. Repeated member contracts add reading and drift.
-- Select the conformance scope, the criterion delivery path and the result
+- Select the conformance scope, the consumption path for each criterion and the result
   policy together. Do not silently count a member-only result as complete
   conformance, or introduce a general multi-input target without a judgment
   that requires it.

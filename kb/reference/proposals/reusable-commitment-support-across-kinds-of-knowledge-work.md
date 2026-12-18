@@ -197,7 +197,7 @@ reason to expect it to be chosen, not a decision.
 
 No consumer yet. What would consume **G** is a second kind of knowledge
 work run on Commonplace by an operator who is not its author, through the
-installed package and skills (ADR 086's delivery path), with **K_P** as
+installed package and skills described in ADR 086, with **K_P** as
 that project's collections, types and routines. The first-downstream-run
 template is the nearest prepared instance, though its task is still KB
 building. No oracle is added by this proposal; the ablation proposal's

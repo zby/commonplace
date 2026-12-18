@@ -20,7 +20,7 @@ For an occurrent attribution, four causal obligations must close within the decl
 
 1. Evidence bearing on the objective causally shapes the determination of an update.
 2. The result becomes a change to the bounded system's own behavior-determining organization, rather than remaining evidence, a proposal, or an external work product.
-3. The changed organization enters a live behavioral-authority path with a consumer, channel, and force capable of reaching later behavior.
+3. The changed organization enters a live consumption path capable of affecting later behavior. Each step has a consumer, a channel and a force.
 4. A subsequent operation exercises that path and causally depends on the change.
 
 These are logical roles, not required components or stages. A direct update can determine and install its successor in one transition; another architecture can separate proposal, acceptance, and installation. The membership test asks whether the causal dependencies close, not how many components realize them.
@@ -83,7 +83,7 @@ Relevant Notes:
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — extends: owns governance and actor-allocation readings outside membership
 - [Warranted autonomy is bounded by oracle domain](../warranted-autonomy-is-bounded-by-oracle-domain.md) — extends: owns the trustworthiness of unattended evaluation
 - [Behavior-determining organization](./behavior-determining-organization.md) — defined-in: what "its own organization" covers, and why work products are excluded
-- [Operative change](./operative-change.md) — defined-in: persistence over a declared horizon plus a behavioral-authority path, without requiring permanence
+- [Operative change](./operative-change.md) — defined-in: persistence over a declared horizon plus a consumption path, without requiring permanence
 - [Evidence bearing on an improvement objective](./evidence-bearing-on-an-improvement-objective.md) — defined-in: what counts as the evidence, and why no evaluator component is required
 - [Behavioral authority](./behavioral-authority.md) — defined-in: the consumer, channel, and force that operative change requires
 - [The definition classifies its boundary cases without ad hoc exceptions](../the-self-improving-system-definition-classifies-its-boundary-cases.md) — extends: applies the membership clauses to ten cases

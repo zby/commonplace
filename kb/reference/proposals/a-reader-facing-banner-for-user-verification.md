@@ -24,7 +24,7 @@ The old warning design is foreclosed. “Unreviewed” is not derivable from `us
 
 ## Design space
 
-1. **Keep generated presentation only.** ProperDocs continues to show the positive label; raw-file readers use frontmatter. No duplicate can drift, but the signal is not reinforced in every consumption channel.
+1. **Keep generated presentation only.** ProperDocs continues to show the positive label; raw-file readers use frontmatter. No duplicate can drift, but readers who skip the frontmatter can miss the signal.
 2. **Commit a positive-only banner.** When `user-verified: true` is present, place a standardized line immediately below the H1: `> **User verified.** A human has verified the current substantive contents of this artifact.` Absence produces no banner. This is low-noise and cannot turn missing attestation into a warning, but readers cannot distinguish “not verified” from “banner mechanism not used.”
 3. **Commit a binary banner.** Verified artifacts carry the positive line; all others carry `> **No current user verification.** No human attestation is committed for the current contents.` This makes absence explicit and universally visible, but puts a warning-shaped line on most artifacts and risks readers inferring more than the sentence says.
 4. **Generate a banner at render time.** ProperDocs promotes its existing metadata label into a banner, positive-only or binary. This avoids a committed derived copy but reaches only the site; agents, GitHub readers, and other Markdown renderers still see no body signal.

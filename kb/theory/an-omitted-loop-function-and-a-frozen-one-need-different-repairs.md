@@ -25,7 +25,7 @@ current cut set only when an in-scope transition requires that person.
 
 The two diagnoses are worth separating because their repairs are not the same
 kind of work. Adding an omitted required function is bounded engineering:
-connect an accepted proposal to a live authority path, for example, and the
+connect an accepted proposal to a live consumption path, for example, and the
 loop gains the operative retention it lacked. Unfreezing a function changes the
 update architecture, because whatever criterion governs the lift is itself
 fixed one level up — the open question left standing at the end of [learning

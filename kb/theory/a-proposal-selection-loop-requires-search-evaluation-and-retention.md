@@ -53,7 +53,7 @@ Any judgment remains scoped to what the check establishes. An oracle may accept 
 
 ## Operative retention makes the change consequential
 
-Acceptance alone does not make a change consequential. Operative retention combines persistence with an authority path through which the retained result can affect later behavior. In [behavioral authority](./definitions/behavioral-authority.md) terms, the change needs a **consumer**, a **channel**, and a **force**. The store need not be readable: a checkpoint used for later predictions can carry a change just as a handbook used in later reviews can.
+Acceptance alone does not make a change consequential. Operative retention combines persistence with a consumption path through which the retained result can affect later behavior. In [behavioral authority](./definitions/behavioral-authority.md) terms, the change needs a **consumer**, a **channel**, and a **force**. The store need not be readable: a checkpoint used for later predictions can carry a change just as a handbook used in later reviews can.
 
 - A reviewed note that no future reader or prompt-assembly step loads has no consumer.
 - An approved patch that is never merged has no channel.
@@ -61,7 +61,7 @@ Acceptance alone does not make a change consequential. Operative retention combi
 
 In each case, search ran and evaluation passed, but the proposal-selection loop remained open: the artifact exists without becoming behaviorally consequential.
 
-Artifact labels do not decide whether retention is operative. A knowledge artifact consumed as evidence or advice can affect later behavior, while a nominal system-definition artifact with no consumer cannot. The test is the [behavioral-authority](./definitions/behavioral-authority.md) path: consumer, channel, and force relative to the objective and declared horizon.
+Artifact labels do not decide whether retention is operative. A knowledge artifact consumed as evidence or advice can affect later behavior, while a nominal system-definition artifact with no consumer cannot. Trace the [consumption path](./definitions/behavioral-authority.md#scope) that can affect the objective within the declared horizon. Identify the consumer, channel and force at each step.
 
 For self-improvement, the accepted change must reach the system's own [behavior-determining organization](./definitions/behavior-determining-organization.md). Promotion into instruction, enforcement, or configuration is one way to strengthen that path, and may itself run as another proposal-selection instance — [the two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) develops that promotion architecture, with recurrence as the trigger, pre-promotion verification as the gate, and methodology growth plus a coverage-test update as retention — but it is not universally required for reflective or operative change.
 

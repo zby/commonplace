@@ -23,7 +23,7 @@ Placement matters as much as content. [Production history is convertible to chec
 
 ## What the trace shows and what it does not
 
-A citation establishes one link in a [behavioral-authority](./definitions/behavioral-authority.md) path: it identifies which retained artifact a named consumer took up. That is narrower than it looks, and three gaps stay open.
+A citation documents one step on a [consumption path](./definitions/behavioral-authority.md#scope). It identifies which retained artifact a named consumer took up. That is narrower than it looks, and three gaps stay open.
 
 - **Correct application.** The trace shows the theory was read; it does not show it was read correctly. A decision can cite an argument and then draw a conclusion the argument does not license.
 - **Load-bearing versus decorative use.** A citation can name the theory the decider endorses rather than the one that actually moved the decision. This is the espoused-theory gap under a different name, and a decorative citation looks the same on the page as a governing one.
@@ -67,5 +67,5 @@ Relevant Notes:
 - [An action model matters only through its consumption path](./an-action-model-matters-only-through-its-consumption-path.md) — grounds: the inertness of stored-but-unconsulted representation that makes co-occurrence the default expectation
 - [Reflective system](./definitions/reflective-system.md) — defined-in: the two-way causal connection a mediation trace supplies observed evidence for in one direction
 - [The tag-readme change as an observed causal-connection trace](./evidence/tag-readme-trace-observed-causal-connection.md) — evidenced-by: one worked instance where the decision records name the retained claim they were read through
-- [A consumption channel delivers force without the history that earned it](./a-consumption-channel-delivers-force-without-the-history-that.md) — contrasts: the converse gap — the path confers force without reading the record, where a trace records the read without conferring correctness
+- [A consumption channel delivers force without the history that earned it](./a-consumption-channel-delivers-force-without-the-history-that.md) — contrasts: the converse gap — a channel can confer force without checking the record, where a trace records the read without conferring correctness
 - [A complete theory path does not establish improved capacity](./a-complete-theory-path-does-not-establish-improved-capacity.md#the-functions-share-one-path-not-one-substrate) — extends: the co-indexed path a citation plus read-back serves; a citation alone is a pointer

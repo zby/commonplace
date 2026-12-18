@@ -12,14 +12,14 @@ The compound is the technical term. Bare *doctrine* is ordinary English — a st
 
 ## What it includes
 
-- **Adopted, not merely available.** A methodology is available for selection and binds nothing by itself; the doctrine is the selection. The same material changes role when a binding path adopts it.
+- **Adopted, not merely available.** A worker may consult several methods without being bound by any of them. Commonplace doctrine consists of the standing instructions selected for that worker. The runtime gives them binding force through the consumption path that supplies them.
 - **Interpretive as well as prescriptive.** It supplies a shared way to read a task and derive means, not only a list of rules. This is what lets a compact handoff stay intelligible.
 - **The retained delta over the model's repertoire.** Departures from broad professional defaults, selections among equally conventional alternatives, and binding restatements of practices the model already endorses.
 
 ## What it excludes
 
 - **Text no worker runtime loads.** Force comes from the consumption path, not from content or declared intent; a rule in a file nobody loads is not doctrine for anyone.
-- **Institutional memory.** Observations, evaluation results, and accepted decisions are evidence or commitments until adopted into a binding path.
+- **Institutional memory.** Observations, evaluation results, and accepted decisions are evidence or commitments until the worker inherits them as binding instructions.
 - **Exact protocols and codified enforcement.** Grammars, digests, validators, and schemas share the control plane but carry their own verification regime; calling them doctrine hides it.
 - **Task authority.** The doctrine supplies interpretation and defaults. Authority, owned mutations, task-specific constraints, and acceptance stay explicit in the handoff.
 
@@ -33,7 +33,7 @@ The compound is the technical term. Bare *doctrine* is ordinary English — a st
 
 Relevant Notes:
 
-- [System-definition artifact](../../theory/definitions/system-definition-artifact.md) — defined-in: the authority-path family Commonplace doctrine belongs to, as its natural-language standing member
+- [System-definition artifact](../../theory/definitions/system-definition-artifact.md) — defined-in: why standing natural-language instructions count as system-definition artifacts when they govern later behavior
 - [Intent-framed delegation is a control regime, not a short prompt](../../theory/intent-framed-delegation-is-a-control-regime-not-a-short-prompt.md) — rests-on: why shared meaning lets a handoff be short without supplying the regime's authority
 - [A capable agent needs methodology selection, not just relevant knowledge](../../theory/capable-agents-need-methodology-selection.md) — rests-on: knowing several methods selects none; the doctrine is the selection
 - [Borrowing can operate through retained artifacts or weight activation](../../theory/borrowing-can-operate-through-retained-artifacts-or-weight-activation.md) — rests-on: the retained delta over the weight-resident repertoire

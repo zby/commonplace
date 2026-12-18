@@ -67,7 +67,7 @@ Recoverability is also separate from correctness. A unique historical rationale 
 
 - What general rule identifies the smallest decision-relevant closure when a result depends on distributed clauses, definitions, and defaults?
 - What is the cheapest provenance signal that distinguishes faithful recovery from a plausible post-hoc reconstruction before a mismatch?
-- Which authority paths can be checked mechanically, and which require observing whether a human or agent actually consults and follows the content?
+- Which consumption paths can be checked mechanically, and which require observing whether a human or agent actually consults and follows the content?
 
 ---
 
