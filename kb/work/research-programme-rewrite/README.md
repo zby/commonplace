@@ -1,6 +1,6 @@
 # Research programme rewrite
 
-On 18 December 2026 the operator asked for a workshop to coordinate the rewrites that follow from Commonplace’s [research focus](../../reference/commonplace-declared-frame.md#research-focus). Work through the [plan](./plan.md) one step at a time. Start with the [research programme note](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md).
+On 18 December 2026 the operator asked for a workshop to coordinate the rewrites that follow from Commonplace’s [research focus](../../reference/commonplace-declared-frame.md#research-focus). Work through the [plan](./plan.md) one step at a time. Start with the statement of the research program, which replaces the [earlier programme note](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md).
 
 ## What this workshop coordinates
 
@@ -12,9 +12,24 @@ The wording decision took one workshop. Applying it affects theory notes, articl
 | [Theory building and selection-based learning](../theory-building-and-selection-based-learning/README.md) | Its draft description was deleted on 18 December 2026; [the sections still needed](./material-from-the-draft-description.md) are here. This workshop owns the one rewrite of the research note. |
 | [Decomposition and search](../decomposition-and-search/README.md) | Draw on the comparison of costs when explaining how a learner might choose representations. The wider inquiry can continue independently. |
 
-## Proposed framing for the research note
+## State on 18 December 2026
 
-[What learning does the scientific process require of its participants?](./the-learning-that-science-requires-of-its-participants.md) is a proposed framing for step 1, written on 18 December 2026 from a discussion with the operator. It is not adopted. The [consultation brief](./consultation-brief.md) asked other models to criticize it. [Both rejected it as written](./consultation-on-the-framing.md) and both keep science as a source of cases. Read the consultation before using the framing.
+Steps 0 of [the plan](./plan.md) is done. Step 1 is ready for a first draft.
+
+**To write the draft, read [the commission for the draft article](./commission-for-the-draft-article.md), then the material.** It holds the intent, the operator's fixed points, the exclusions and the decisions reserved for the operator. [The material](./material-for-the-draft-article.md) holds the proposals, the opposing position, the evidence and a reading list. The draft goes in `draft-research-article.md` in this directory.
+
+| File | Role |
+|---|---|
+| [Commission for the draft article](./commission-for-the-draft-article.md) | The handoff: what the draft must do, keep and exclude. Start here. |
+| [Material for the draft article](./material-for-the-draft-article.md) | The proposals, a suggested outline, the opposing position, the evidence and a reading list |
+| [Plan](./plan.md) | The five steps and their checklists |
+| [Commission for the note on weight updates and cost](./commission-for-the-note-on-weight-updates-and-cost.md) | The handoff for the one new theory note the article needs |
+| [Keeping the article short](./keeping-the-article-short.md) | The operator's rule on length, how the lead article's sections map onto the new one, and which claims could become theory notes. For the revision. |
+| [Consultation on the framing](./consultation-on-the-framing.md) | What two other models and a further comment said about an earlier framing |
+| [Material from the draft description](./material-from-the-draft-description.md) | Two sections of a deleted draft that nothing else covers |
+| [Decisions carried from the focus workshop](./decisions-carried-from-the-focus-workshop.md) | Operator's fixed points on form and inspection, and guidance on inspection words |
+
+Waiting for the operator: whether to accept the three proposed conjectures and the wiki as the vehicle, and whether "research article" means an article for outside readers or the research note in `kb/theory/`.
 
 ## When workshops can close
 
