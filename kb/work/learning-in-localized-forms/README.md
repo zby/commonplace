@@ -94,6 +94,8 @@ The [comparison of techniques by cost](../decomposition-and-search/techniques-fo
 
 ### Candidate test for discussion
 
+**Declined by the operator on 18 December 2026:** "I don't think this is productive - the design space is enormous and we'll test only one decomposition." The design is kept as a record of what was considered. Do not develop it further or propose a pilot without a new request.
+
 Proposed by Codex, 18 December. No run is authorized or reported. The question is whether revising the procedure for recording discoveries reduces the total cost of later work at comparable reliability.
 
 1. Before the run, fix the model version and weights, tools, budget, task horizon, acceptable rate of missed build failures and how costs will be compared. Reserve unfamiliar projects for assessment. Include projects where machines can extract dependencies reliably and others where the input list misses indirect reads.

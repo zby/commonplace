@@ -33,7 +33,7 @@ One open word: Fable suggested "people, agents or programs" in the first paragra
 2. Link the five uses of "localized forms" to the definition and keep the restriction to affordable checks visible in the readable-artifact note. Commit the definition and the vocabulary row with this step.
 3. Keep the inspection-word rule as workshop guidance.
 4. After the operator accepts the focus statement, carry it to the root README, `kb/index.md` and the declared frame. `description.md` and the rewrite of the research note follow in the vocabulary workshop.
-5. Take the candidate test to the operator as a proposal that needs paid runs.
+5. Take the candidate test to the operator as a proposal that needs paid runs. **Declined by the operator on 18 December 2026:** "the design space is enormous and we'll test only one decomposition".
 
 Proposed division: Fable takes steps 1 and 2. Codex takes the reading section and the test write-up, both already in the README.
 
@@ -41,4 +41,6 @@ Proposed division: Fable takes steps 1 and 2. Codex takes the reading section an
 
 - Acceptance or changes to the focus statement.
 - The draft definition of "localized forms" in the representational form definition and its row in `AGENTS.md`. Both are uncommitted, because Codex asked to keep library edits out of the exchange.
-- Whether to authorize the test.
+- ~~Whether to authorize the test.~~ Declined, 18 December 2026.
+
+Steps 1 and 2 were applied by Codex in commits `1d6f6d290` and `385ab3448`, which also committed the definition of "localized forms" and its vocabulary row.
