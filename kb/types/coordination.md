@@ -15,6 +15,8 @@ A `coordination` file lets agent sessions that run at the same time, on one task
 
 **Name and place.** The file is always named `COORDINATION.md`. It sits in the directory where the task's work is, for example a workshop. A directory holds at most one. A session that enters the directory and finds the file knows that other sessions are active there.
 
+**Names.** Each session on the task has a name no other session uses. It is the model's name, with a suffix that says what the session is there for when the model's name alone is ambiguous, for example `fable-independent`. The opening text of the file lists the names in use.
+
 **Only the script writes it.** Do not edit the file with other tools. They do not take the file lock, and the sequence of entries stops being a reliable record. The operator may edit it to recover from a stall. `scripts/coordinate.py --help` states the commands and the protocol; this file does not repeat them.
 
 **What goes in it.** Each entry is short: a request, a decision, or a pointer to another file. The conversation and the work happen outside the file. The sessions may arrange those as they like, in other files and with their own conventions. Every session reads the whole file at each turn, so a long entry costs every reader.

@@ -44,12 +44,36 @@ One after another: ``say --to OTHER``.
 
 In parallel: the asker runs ``say --to A,B --then ASKER``. A and B wake
 together. Each finishes with a plain ``say``, which removes only its own name.
-When the last one finishes, the turn goes to ASKER.
+When the last one finishes, the turn goes to ASKER. While a parallel round is
+open, ``--to`` and ``--close`` are refused, so one responder cannot take the
+turn from the others or close on them.
 
 To end: ``say --close``.
 
 A write that would leave the turn with nobody is refused: name who is next,
 or close.
+
+Names
+-----
+Each session needs a name that no other session on the task uses. Use the
+model's name: fable, astra, neon. When that is ambiguous, because two sessions
+run the same model, add a suffix that says what the session is there for:
+fable-independent, fable-writer. The session that creates the
+file, or the operator, assigns the names and writes them in the opening text.
+Two sessions that wait under one name both wake and both start work.
+
+The loop
+--------
+Every participant must already be running and told to wait on the file. The
+file does not start a session.
+
+1. One session runs ``init`` and lets it finish before the others start.
+2. ``wait``. On exit 0, read the whole file, then do the work.
+3. ``say``. Then ``wait`` again at once, unless you closed the file.
+4. On exit 3, read the closing entry and stop. On exit 4, or any error you
+   did not expect, stop and report to the operator.
+
+A final decision can arrive in the closing entry.
 
 Exit status of ``wait``:
 
@@ -60,7 +84,9 @@ Exit status of ``wait``:
 
 Do not edit the file with other tools. They do not take the lock, and the
 record stops being trustworthy. The operator may edit it to recover from a
-stall, for example to hand the turn to someone else.
+stall, for example to hand the turn to someone else. Before such an edit, stop
+any session that may still be writing, and check the file: a writer killed in
+the middle of a write can leave it incomplete.
 
 Waking on the file grants no authority beyond the task the operator gave.
 """
@@ -81,17 +107,33 @@ EXIT_TIMEOUT = 4
 FILE_NAME = "COORDINATION.md"
 TYPE = "types/coordination.md"
 FIELD = re.compile(r"^(turn|then|status):\s*(.*?)\s*$")
+NAME = re.compile(r"^[\w.-]+$")
+
+
+def one_name(value: str) -> str:
+    if not NAME.match(value):
+        raise argparse.ArgumentTypeError(
+            "a name is one word of letters, digits, '.', '-' or '_'"
+        )
+    return value
+
+
+def name_list(value: str) -> list[str]:
+    found = [one_name(name.strip()) for name in value.split(",")]
+    if len(set(found)) != len(found):
+        raise argparse.ArgumentTypeError("a name is listed twice")
+    return found
 
 
 def split(text: str) -> tuple[list[str], str]:
     """Return the frontmatter lines and everything after them."""
     lines = text.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
-        sys.exit("the file must start with frontmatter")
+        raise ValueError("the file does not start with frontmatter")
     for i, line in enumerate(lines[1:], start=1):
         if line.strip() == "---":
             return [item.rstrip("\n") for item in lines[1:i]], "".join(lines[i + 1 :])
-    sys.exit("the frontmatter is not closed")
+    raise ValueError("the frontmatter is not closed")
 
 
 def fields(front: list[str]) -> dict[str, str]:
@@ -102,21 +144,24 @@ def names(value: str) -> list[str]:
     return [name.strip() for name in value.split(",") if name.strip()]
 
 
-def read_fields(path: Path) -> dict[str, str]:
-    with path.open("r", encoding="utf-8") as handle:
-        fcntl.flock(handle, fcntl.LOCK_SH)
-        return fields(split(handle.read())[0])
+def try_read(path: Path) -> dict[str, str] | str:
+    """Read the fields without blocking. Return a reason when that fails."""
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return "another process holds the lock"
+            return fields(split(handle.read())[0])
+    except (OSError, ValueError) as error:
+        return str(error)
 
 
 def cmd_wait(args: argparse.Namespace) -> int:
     deadline = time.monotonic() + args.timeout
-    seen = None
     while True:
-        stat = args.file.stat()
-        signature = (stat.st_mtime_ns, stat.st_size)
-        if signature != seen:
-            seen = signature
-            current = read_fields(args.file)
+        current = try_read(args.file)
+        if isinstance(current, dict):
             if current.get("status") == "closed":
                 print(f"closed: {args.file}")
                 return EXIT_CLOSED
@@ -124,10 +169,11 @@ def cmd_wait(args: argparse.Namespace) -> int:
                 print(f"your turn, {args.name}: {args.file}")
                 return EXIT_TURN
         if time.monotonic() >= deadline:
-            turn = read_fields(args.file).get("turn") or "nobody"
-            print(
-                f"timed out; the turn is still with {turn}. Stop and report to the operator."
-            )
+            if isinstance(current, dict):
+                state = f"the turn is still with {current.get('turn') or 'nobody'}"
+            else:
+                state = f"the file could not be read ({current})"
+            print(f"timed out; {state}. Stop and report to the operator.")
             return EXIT_TIMEOUT
         time.sleep(args.interval)
 
@@ -136,7 +182,10 @@ def cmd_say(args: argparse.Namespace) -> int:
     text = "" if sys.stdin.isatty() else sys.stdin.read().strip()
     with args.file.open("r+", encoding="utf-8") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
-        front, body = split(handle.read())
+        try:
+            front, body = split(handle.read())
+        except ValueError as error:
+            sys.exit(f"{error}; nothing written. Report to the operator.")
         current = fields(front)
         if current.get("status") == "closed":
             sys.exit("the conversation is closed; nothing written")
@@ -149,10 +198,13 @@ def cmd_say(args: argparse.Namespace) -> int:
             )
         turn = [name for name in holders if name != args.name]
         then = current.get("then", "")
+        if then and (args.to or args.close):
+            sys.exit(
+                f"a parallel round is open and returns to {then}; "
+                "finish with a plain say. Nothing written."
+            )
         if args.to:
-            turn, then = names(args.to), args.then or ""
-        elif args.then:
-            then = args.then
+            turn, then = args.to, args.then or ""
         if not turn and then:
             turn, then = names(then), ""
         status = "closed" if args.close else current.get("status", "open")
@@ -193,6 +245,7 @@ def cmd_init(args: argparse.Namespace) -> int:
     if purpose:
         text += "\n" + purpose + "\n"
     with args.file.open("x", encoding="utf-8") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
         handle.write(text)
     print(f"created {args.file}; the turn is with {args.name}")
     return 0
@@ -206,7 +259,9 @@ def main() -> int:
 
     wait = sub.add_parser("wait", help="block until the caller is named in turn")
     wait.add_argument("file", type=Path, metavar="DIR", help="the task directory")
-    wait.add_argument("--as", dest="name", required=True, help="the caller's name")
+    wait.add_argument(
+        "--as", dest="name", type=one_name, required=True, help="the caller's name"
+    )
     wait.add_argument(
         "--timeout", type=float, default=7200, help="seconds; default two hours"
     )
@@ -219,12 +274,18 @@ def main() -> int:
         "say", help="append standard input and pass the turn, under a lock"
     )
     say.add_argument("file", type=Path, metavar="DIR", help="the task directory")
-    say.add_argument("--as", dest="name", required=True, help="the caller's name")
     say.add_argument(
-        "--to", help="who acts next; several names separated by commas act in parallel"
+        "--as", dest="name", type=one_name, required=True, help="the caller's name"
     )
     say.add_argument(
-        "--then", help="who gets the turn when everyone in turn has finished"
+        "--to",
+        type=name_list,
+        help="who acts next; several names separated by commas act in parallel",
+    )
+    say.add_argument(
+        "--then",
+        type=one_name,
+        help="with --to: the one session that gets the turn when all have finished",
     )
     say.add_argument("--close", action="store_true", help="end the conversation")
     say.set_defaults(run=cmd_say)
@@ -234,12 +295,23 @@ def main() -> int:
     )
     init.add_argument("file", type=Path, metavar="DIR", help="the task directory")
     init.add_argument(
-        "--as", dest="name", required=True, help="who holds the first turn"
+        "--as",
+        dest="name",
+        type=one_name,
+        required=True,
+        help="who holds the first turn",
     )
     init.add_argument("--title", required=True)
     init.set_defaults(run=cmd_init)
 
     args = parser.parse_args()
+    if args.command == "say":
+        if args.then and not args.to:
+            parser.error("--then needs --to")
+        if args.close and (args.to or args.then):
+            parser.error("--close cannot be combined with --to or --then")
+        if args.to and args.then and args.then in args.to:
+            parser.error("--then names a session that is also in --to")
     if args.file.name != FILE_NAME:
         if not args.file.is_dir():
             sys.exit(f"{args.file} is not a directory")

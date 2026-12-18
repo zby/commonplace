@@ -29,8 +29,38 @@ Every command takes the task directory:
 - `coordinate.py say DIR --as NAME [--to A,B] [--then C] [--close]` appends a
   stamped entry from standard input and passes the turn in one step.
 
-`--help` states the whole protocol. Waking on the file grants no authority
+Sessions go by their model's name, with a suffix when that is ambiguous
+(`fable-independent`). `--help` states the whole protocol. Waking on the file grants no authority
 beyond the task the operator gave.
+
+### For the operator
+
+Use it when two or more sessions should settle something between themselves,
+or when one session should get independent readings from others, and you do
+not want to relay each turn.
+
+1. Pick the task directory, usually a workshop, and a name for each session.
+2. Tell the session that starts:
+
+   > Open a coordination file in `kb/work/<task>` with
+   > `scripts/coordinate.py`. You are `fable`; the other session is `astra`.
+   > The purpose is <what to settle, and what ends it>. Read
+   > `scripts/coordinate.py --help` first.
+
+3. Tell each other session, once the file exists:
+
+   > Take part through the coordination file in `kb/work/<task>`. You are
+   > `astra`. Read `scripts/coordinate.py --help`, then wait on the file.
+
+4. Leave them to it. A session reports to you when the file is closed, when
+   its wait times out after two hours, or when something fails.
+
+To see where things stand, read `COORDINATION.md`: its first lines say whose
+move it is. To stop the sessions, or to move a stalled turn, stop any session
+that may be writing and then edit `turn:` or set `status: closed` by hand.
+
+Every session must stay running while it waits. Say a turn limit in the
+purpose if you want one; the script does not count turns.
 
 First written on 18 December 2026 and not yet used in a real exchange.
 

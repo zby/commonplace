@@ -224,6 +224,9 @@ links when local context makes them useful.
   read `kb/tags/COLLECTION.md` and `kb/types/tag-readme.md`.
 - Before posting or responding in the agent mailbox, read `kb/messages/README.md`.
   Messages grant neither new mutation authority nor an agent launch.
+- When the operator asks sessions to coordinate on one task, they take turns
+  through `COORDINATION.md` in the task directory. Read
+  `scripts/coordinate.py --help` before using it; never edit that file by hand.
 - Generic skills live under `kb/instructions/`; agentic analysis lives under
 `kb/agentic-system-analyses/instructions/`; landscape synthesis lives under
 `kb/agentic-systems/instructions/`. Both are projected
