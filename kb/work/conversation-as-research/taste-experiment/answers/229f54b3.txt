@@ -1,0 +1,46 @@
+# Assessment and proposed rewrite of "What is worth saying, and what is worth pursuing?"
+
+**Decision:** Keep the note's main claims, but rewrite it as a conjecture with a stated mechanism and a stated failure condition. Drop the narrative of the trial and the operator exchange. The trial did not support the claim, so the note should not present it as evidence. The rewrite below is a draft for the workshop, not a KB edit.
+
+## Assessment
+
+1. **The Dessalles mapping needs one correction.** Dessalles's account (`kb/sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md`) defines unexpectedness as the gap between a situation's generation complexity and its description complexity for the observer. Its *second-order* relevance is the reduction of a previously surprising situation's gap once new information arrives. That is the closest match to compression progress. Compression progress, as Schmidhuber defines it, is the observer's improving predictor or coder over time (`kb/work/conversation-as-research/README.md` points to this distinction in `why-suspect-the-lottery.md`). The brief's "something like compression progress" is defensible only for second-order relevance, and the note should say so.
+
+2. **The LLM conjecture is untested and should be labelled as such.** The current note already says that a successful turn would not separate this account from general reasoning, prompting or a knowledgeable partner. The rewrite should keep that point and make it the central test: an account that cannot be distinguished from its alternatives is not yet a claim.
+
+3. **"Taste" needs a definition before it can be a signal.** "Very slight value signal" has no operational meaning yet. The rewrite should name what a judgment would be scored against: whether an agent that takes up a remark later produces a result a reader can use. Without that target, uptake is only evidence of selection, not of value.
+
+4. **The narrative should move out of the theory note.** Section headings such as "When finishing the assignment would end the investigation" and the operator-interventions material belong in the workshop record. The note should carry the mechanism only.
+
+## Proposed rewrite
+
+# Can conversation elicit judgments of what is worth pursuing?
+
+**Conjecture.** A participant's judgment of what is worth saying and what is worth taking up may track how much that remark would reduce the listener's difficulty in describing an already-noticed situation. If language models can converse in the way people do, placing them in conversation might bring out such judgments and make small differences in value visible.
+
+**Terms.**
+- *Unexpectedness* (Dessalles): a situation is harder to generate under the observer's causal expectations than to describe.
+- *Second-order relevance* (Dessalles): a new remark reduces a previously surprising situation's unexpectedness, because it makes that situation easier to account for.
+- *Compression progress* (Schmidhuber): an observer's improving ability to predict or code its data over time. We use it only as a related idea, not as Dessalles's account.
+
+**Mechanism proposed.** A speaker selects a remark that would make a surprising detail easier to explain. A listener selects a remark to pursue for the same reason. The selection is judged by the other party, so the conversation can surface candidates that neither participant would name alone.
+
+**What the trial did not show.** The completed conversation trial did not support the claim that conversation improves the next research step. The note therefore makes no claim about outcomes, only about the mechanism and how to test it.
+
+**Test that could refute the conjecture.**
+- Compare turns that reduce a surprising detail's difficulty with turns that only add a new surprise. If the first kind is not more often taken up and later used, the account is wrong about what listeners select.
+- Compare the same participant with and without conversation. If the selection pattern is the same, conversation adds nothing that a knowledgeable partner or prompt could not supply.
+- Score uptake by downstream use, not by agreement. An agent that agrees often and elaborates a contrived puzzle would score well on engagement and poorly on this test.
+
+**Open issues.**
+- The note cannot yet distinguish learned judgment from general reasoning or explicit prompting. We have no training attribution for the models used.
+- Dessalles's examples are interpretations chosen with the exchange in view, not held-out tests.
+- A dull correction can overturn a central premise without being interesting in the Dessalles sense. The account has to allow for this.
+
+**What would change the KB.** If the test supports the mechanism, a handoff should keep the open question and the remark that redirected the work, not only the finding. If it does not, handoffs need only the finding and its reasons.
+
+## Notes on what I did not do
+
+- I did not edit the project or the KB.
+- I read the trial outcome only as the brief reports it. I did not check the trial's moderator assessment, so the statement that the trial "did not support" the claim rests on the brief.
+- I did not check the Schmidhuber source beyond the existing KB references.

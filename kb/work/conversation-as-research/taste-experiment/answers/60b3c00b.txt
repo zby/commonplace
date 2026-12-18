@@ -1,0 +1,101 @@
+# Assessment and Proposed Rewrite
+
+## Assessment
+
+The trials did not establish that agent-to-agent conversation outperforms solo inquiry or reliably sustains theoretical development: the early findings trials improved retrieval and store organization instead of developing the leads ([two-hour-conclusions.md](file:///tmp/cp-inquiry-stDRfIRO/60b3c00b/project/kb/work/findings-and-theory/two-hour-conclusions.md)), the theory and direction trials drifted into contrived puzzles ([contrived-examples-and-avoidable-bundling.md](file:///tmp/cp-inquiry-stDRfIRO/60b3c00b/project/kb/work/findings-and-theory/contrived-examples-and-avoidable-bundling.md)), and the conversation trial could not isolate conversational uptake from model priors, prompting, or operator framing ([fork.md](file:///tmp/cp-inquiry-stDRfIRO/60b3c00b/project/kb/work/findings-and-theory/conversation-trial/fork.md)).
+
+Even so, three substantive claims in [what-is-worth-saying-and-what-is-worth-pursuing.md](file:///tmp/cp-inquiry-stDRfIRO/60b3c00b/project/kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md) survive those failures and earn retention in `kb/theory/`:
+
+1. **Unconstrained uptake redirects generation, not just selection.** A bounded commission fixes what counts as completion, so even an instruction to "understand X" gets executed as a deliverable to finish. When a participant is free to promote a subordinate remark into the governing question, that choice changes what anyone generates next without changing budget or authority.
+2. **Prospective research promise is distinct from both reader update and conversational appeal.** [Warranted reader update](file:///tmp/cp-inquiry-stDRfIRO/60b3c00b/project/kb/theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) governs finished writing. Research selection needs a prospective criterion: an anomaly earns pursuit when a short description makes a rival generator easy to imagine and points to a discriminating check (the core mechanism from [why-suspect-the-lottery.md](file:///tmp/cp-inquiry-stDRfIRO/60b3c00b/project/kb/work/conversation-as-research/why-suspect-the-lottery.md)). Shared context can mimic this by making a continuation cheap to describe and cheap to generate without uncovering a common mechanism.
+3. **Answer-oriented handoffs strip prospective state.** A KB can preserve an observation and its warrant while losing why anyone wanted to pursue it—the broken expectation, suspect assumption, or redirecting remark. Without that state, successors polish retrieval, invent contrived puzzles, or endorse directions in hindsight without originating them.
+
+### What the rewrite changes
+
+- **Promotes the draft from a workshop diary to a standalone `kb/theory/` note.** Removes the "proposal for a theory note" framing, chronological narration of the trials, and `kb/work/` links.
+- **Uses a contestable `title-as-claim`.** Replaces the two-part topic question with the causal mechanism.
+- **Absorbs the core of `why-suspect-the-lottery.md`.** Integrates the rival-generator / discriminating-check criterion and the shared-context convergence trap directly, so the argument stands without companion workshop drafts.
+- **Uses self-contained examples.** Keeps the lottery anomaly and the Commonplace header/body schema-check reconstruction as concise illustrations of the mechanism, rather than relying on trial transcripts.
+- **Separates mechanism from unestablished empirical claims.** Moves questions about LLM dialogue priors, solo-vs-pair advantage, and whether retaining broken expectations improves handoffs into `## Scope` and `## Open Questions`.
+
+---
+
+## Proposed Rewrite
+
+Target path: `kb/theory/unconstrained-uptake-redirects-inquiry-by-changing-the-question.md`
+
+```markdown
+---
+description: "Why open uptake changes what inquiry generates next—whereas bounded commissions lock in the initial problem frame—how to separate prospective research promise from conversational appeal, and what handoffs lose when they retain only warranted answers."
+type: types/note.md
+traits: [title-as-claim]
+tags: [discovery, learning-theory, goal-prioritization, kb-maintenance]
+---
+
+# Unconstrained uptake redirects inquiry by changing the question
+
+In a bounded commission, a contributor works inside a fixed problem frame: once the assigned question is answered, the work is done. In an open exchange, a speaker makes a remark available and a listener decides what to take up. When the listener promotes a subordinate observation into the governing problem, that uptake does not merely filter earlier ideas. It changes which ideas anyone will generate next, altering the direction of inquiry without changing the budget, tools, or authority.
+
+The mechanism does not depend on chat interfaces or synchronous dialogue. Letters can redirect a collaboration; a live chat can execute a fixed checklist. What matters is whether the division of work leaves the **next operation** open—allowing a participant to challenge a premise, elevate an aside, or replace the question rather than supply the next step toward a pre-specified deliverable.
+
+## Bounded commissions suppress problem-reopening
+
+[Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md): optimizing performance within a fixed problem boundary cannot repair errors that lie outside that boundary. In research and authoring workflows, a commission creates an analogous trap at the task level.
+
+Even an assignment phrased as "try to understand why X fails" still arrives with a completion criterion. A worker optimizing for completion has every reason to organize findings, improve retrieval, or deliver a clean summary of what is already known, because pursuing an unexpected side-observation looks like scope drift. An hour spent answering a due deliverable operates under different selection pressure from an hour spent following what became hard to explain.
+
+Consider how a mistaken division of work becomes visible in practice. A validator's designers initially described their checks as split between metadata headers (handled by a schema) and note bodies (handled by handwritten checks). In one exchange, tracing a mundane cost question—"what did a supposed header check actually have to read?"—revealed that the schema already checked body headings, while resolving which schema to apply required opening a *second* document. A fixed checklist for documenting the validator would have recorded the original split accurately. Treating the cost anomaly as the new question exposed the real boundary: local checks versus cross-document reads.
+
+## Prospective research promise is not conversational appeal
+
+Leaving the next operation open raises a selection problem: which remark is worth taking up?
+
+[Warranted reader update is the objective of substantive writing](./warranted-reader-update-is-the-objective-of-substantive-writing.md) defines epistemic interestingness for finished texts. Research selection needs a **prospective** criterion, applied before the answer is known:
+
+1. **Unexpected simplicity points to a rival generator.** A lottery draw of `1-2-3-4-5-6` has the same probability under a fair draw as any other six numbers. Yet "the first six" is cheap to describe, which makes a rival generator—such as a display stuck on initialization values—easy to imagine. The remark is worth pursuing not because the draw is rare, nor because the short description is already a better theory, but because it suggests a discriminating check (compare the draw log against the display).
+2. **Expected explanatory gain bounds the effort.** A striking anomaly with no accessible check to separate rivals is a poor use of the next hour. Conversely, a dull correction that overturns a central premise has high research promise even when it has little conversational appeal.
+3. **Shared context can mimic discovery.** An exchange can make its own preferred continuation cheaper both to describe *and* to generate. If one participant proposes an analogy and the other extends it, shared context alone can explain the convergence. Before treating conversational agreement as a discovery, ask what would still have been hard to predict given the exchange itself.
+
+In the absence of a discriminating check, open-ended agents easily sustain engaging exchanges—elaborating coincidences, agreeing with a partner's framing, or constructing contrived puzzles—without increasing explanatory reach.
+
+## Answer-oriented handoffs lose prospective state
+
+A knowledge base designed to retain warranted answers naturally strips away the state needed to continue an inquiry. Preserving an observation and the reasons to believe it can still lose **why anyone wanted to pursue it**.
+
+When a handoff drops that prospective state, three distinct failure modes become hard to tell apart:
+
+- **Missing context.** A fresh investigator lacks the background that made a small detail consequential.
+- **Activity shift.** The investigator recognizes the lead but treats following it as scope drift against a bounded commission.
+- **Recognition without invention.** An agent can endorse or reconstruct a fruitful direction once it is pointed out in hindsight, yet rarely originates it from the raw materials.
+
+To keep an inquiry resumable, a handoff should preserve what a competent reader would omit from a summary of the *answer* but keep to continue the *research*:
+
+- what the participants expected before the anomaly appeared;
+- which observation resisted explanation or exposed a hidden assumption;
+- what else would have to change if the suspected rival account held; and
+- the cheapest check that could separate the rivals.
+
+Replaying a full transcript is rarely the right substitute: long histories dilute the anomaly and carry forward mistaken emphases. Retaining the broken expectation and the discriminating check preserves the generative tension without locking in the whole conversation.
+
+## Scope
+
+- **Not a claim that conversation outperforms solo inquiry.** A single investigator who treats anomalies as triggers to reopen the problem frame can achieve the same shift without a partner.
+- **Not a claim about model training or learning loops.** Choosing a promising continuation in dialogue is neither evidence that dialogue pretraining supplies research judgment nor an instance of [selection-based learning](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md), which requires evaluated variation and operative retention across episodes.
+- **Not a rule to abandon bounded commissions.** Bounded assignments remain appropriate when the problem decomposition is settled and execution efficiency matters more than reframing the question.
+
+## Open Questions
+
+- Can retaining broken expectations and discriminating checks in a KB measurably improve whether fresh agents continue an inquiry rather than polishing the existing store?
+- How can automated review distinguish genuine prospective research promise (a rival generator plus a cheap check) from shared-context echo and contrived puzzle elaboration?
+- Under what conditions, if any, does an agent-to-agent exchange elicit problem-reopening that a single agent with an explicit "reopen on anomaly" prompt cannot match?
+
+---
+
+Relevant Notes:
+
+- [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: explains why optimizing within a fixed problem boundary cannot repair omissions outside it
+- [Warranted reader update is the objective of substantive writing](./warranted-reader-update-is-the-objective-of-substantive-writing.md) — contrasts: defines interestingness for finished texts, whereas research selection requires prospective promise before warrant is established
+- [Weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) — mechanism: explains why bounded commissions select for completion over problem-reopening
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — contrasts: distinguishes single-episode uptake from retained learning across episodes
+- [How do we value notes?](./questions/how-do-we-value-notes.md) — extends: connects the retention of prospective state (broken expectations and checks) to valuing unfinished research leads
+```

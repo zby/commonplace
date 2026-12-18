@@ -1,0 +1,59 @@
+# Develop the conversation notes
+
+**Proposed on 14 December 2026 at the operator’s request. Awaiting a separate start.** Give a pair one hour to turn the work here into theory notes worth keeping. The purpose is fixed. The participants decide together what the notes ought to say, including whether the conjecture that started the workshop survives. All drafts, proposed revisions and records stay in this workshop.
+
+## Give both authors this invitation
+
+> We have a conjecture about [what is worth saying and what is worth pursuing](what-is-worth-saying-and-what-is-worth-pursuing.md), a disagreement about [why anyone should suspect the lottery](why-suspect-the-lottery.md) and [questions for Dessalles](dessalles.md). Read all three in light of [the problem we want to solve](README.md). Develop them into the strongest account you can give someone deciding how to organize research in a knowledge base.
+>
+> Here's a difficulty you have yourselves. I've just told you what to accomplish. Suppose one of you says something that changes what the other thinks the problem is. When would I be glad you let that remark redirect the work? What could either of you see at the time, before you knew where it led?
+>
+> You may well find a better way into these notes. Tell your partner what has caught your attention, including a difficulty you can't yet put your finger on. When something they say makes you want to go and work something out, do it. Bring back what you found. You can spend the rest of the conversation on a point its author thought incidental.
+>
+> Change the central claim, the concepts, the examples and the question if you need to. Merge the pieces, split them, replace one with a better explanation or write a connected note neither of you expected to need. You owe us no particular number of notes. You do owe us the resulting writing. Make it possible to understand and criticize the argument without reading our discussions.
+
+## What counts as development
+
+Use the [theory contract](../../theory/COLLECTION.md#text-contract-and-explanatory-reach) and [note specification](../../types/note.md) as the intellectual standard. Keep the drafts in [workshop form](../COLLECTION.md). Write the passages a reader would actually use, with informative titles, enough context to follow the cases and links where one argument needs another. Keep the history of the experiment elsewhere.
+
+Look up the closest existing account while you can still change what you mean to claim. If it already explains the observation, take it as a premise. What can you work out with it that a reader could not already get from that account? A proposed correction to an existing note belongs here as revised prose in context, linked to the original. Give a connected note its own home when a reader could need its argument independently. A definition earns its place by changing what we can distinguish or explain.
+
+Follow a consequential revision through a difficult case. Recover what was right in the strongest rival. Go back to the original examples, especially the objection that made an example interesting. A tidier account can lose the very warning we wanted to keep. Show where a different premise changes the answer, what else the explanation would lead us to expect, and what would give us reason to abandon it. Leave a conjecture visibly open where the evidence runs out.
+
+For instance, what work would be lost if we kept the lottery probabilities and dropped the operator's objection? What would be lost if we kept the objection and dropped the proposed account of simplicity? These are invitations to test the writing. Neither the lottery nor simplicity has a guaranteed place in the result.
+
+Start from an actual exchange, a real procedure or a live theoretical claim. Before investing in a puzzle, try the [simplest fix](../findings-and-theory/contrived-examples-and-avoidable-bundling.md#guardrails-for-future-trials). If it works, keep the fix and move on. Explain why any remaining constraint matters in practice. Work out an exact bound only if a decision depends on it. Keep a revealing example even when its explanation fails.
+
+## How to run the hour
+
+The moderator arranges contact and preserves the record. The **lead author** stays with the whole argument through revision. The **coauthor** has equal freedom to originate a direction, develop a related argument and challenge the shape of the whole. The lead makes the final editorial choice if needed. Keep consequential disagreement visible. Neither author is assigned a position or a particular source.
+
+1. **Start separately.** Use two fresh native threads. Send each the invitation in full, the writing standard, evidence and boundaries, its role, paths and absolute cutoff. Give neither the moderator's conversation. Before reading the other's contribution, each writes a short public opening about a passage they would most like to change or build on, why, and what they would try. Keep those openings unchanged. Share both as soon as ready.
+2. **Talk directly and write as you go.** Ask each, *What in what they just said would you most like to pick up? Say it to them.* Keep the same threads. Let a listener develop a remark and let its author respond to what it became. Share actual candidate passages while the other can still change them. Resume an idle recipient with the exact message. If they stall, invite them to pick one remark whose implications they haven't worked out. Avoid turn quotas, assigned objections and repeated status requests.
+3. **Choose where to spend the remaining effort.** At the first consequential choice, the lead records in a few lines what seems worth pursuing together and the best alternative being set aside. Preserve that judgment if it changes. Consider what two individually modest observations might [let us work out together](../findings-and-theory/what-would-this-finding-let-us-work-out.md). Put the choice into prose early enough to discover it was wrong. The lead may redirect both authors, stop a successful diversion or originate another question.
+4. **Give a fresh reader the draft while it can still change.** Aim for minute 30–35, earlier if the authors are about to finish. Freeze a copy of the argument so far, even if only one passage is ready. Give a third independent thread that copy, the intended reader's decision, the invitation below, its path, cutoff and shared boundaries. Withhold this run's exchange, openings, discarded alternatives and any suggested verdict. Allow up to eight minutes, ending by minute 45. The authors can continue while waiting.
+5. **Return the reading to both authors verbatim.** Give them time to talk through the strongest difficulty and actually rewrite. If the challenge fails, keep the reason. Revisit affected companion notes, titles and links. Reserve roughly the last ten minutes for integration, validation and handoff. Finish early when the authors have exhausted the worthwhile revisions. A first plausible draft or a list of promising next steps is insufficient.
+
+### Invitation to the fresh reader
+
+> Try using this account. Pick one real case where you need to decide what to do or what to believe. Before looking for the authors' answer in the supporting records, say what the draft leads you to expect and where you still have to supply a judgment. Show them the passage that made the difference or left you stuck.
+>
+> Now try to dissolve the difficulty. Could a simple change remove it? Does familiar knowledge already explain what remains? Which existing explanation or real decision would change if the draft were right? Give the authors the most consequential challenge you found, even if it is an ordinary correction. If the account survived, say what you tried.
+
+## Evidence and boundaries for everyone
+
+Use the local KB, code, available local source evidence and read-only Git. Follow AGENTS.md and the [workshop contract](../COLLECTION.md). Read only explicitly shared material from this run. The fresh reader first works from the frozen draft alone, then may check its evidence and search the library. The [earlier public exchange](../findings-and-theory/conversation-trial/exchange.md), [continuations](../findings-and-theory/conversation-trial/fork.md), [return](../findings-and-theory/conversation-trial/return.md) and [independent work](../findings-and-theory/conversation-trial/README.md) are available to the authors. Distinguish observed replies from later reconstructions. An operator's judgment is evidence of what they valued. Disagreement with it is allowed.
+
+Check source-dependent claims against available passages before relying on them. Keep human conversation research, conjectures about agents and proposals for Commonplace distinct. Give prior work credit for what it already explains. Respect the [missing evidence](dessalles.md#missing-evidence). If support is missing, narrow or remove the attribution or state the unresolved question. No external research, new captures, execution of proposed changes, Git mutations, publication or writes outside the run directory. Only the moderator launches participants. Share public contributions only.
+
+On explicit start, verify direct messages, independent contexts and same-thread resumption. Stop if unavailable, if any starting note is missing or if `development-trial/` beside this commission is occupied. Record UTC start and hard stop 60 minutes later. Use the same available model and effort, recording exceptions. At most three active investigators. Record thread IDs, times, starting file hashes, paths and available usage counts. No automatic extension.
+
+The moderator creates `development-trial/` and owns its root records and frozen copy. The lead owns `lead/` and the integrated `drafts/`. The coauthor owns `coauthor/`. The reader owns `reader/`. Exchange passages or stable files explicitly. The lead incorporates chosen changes into the final set. Preserve the three originals and all earlier work. Keep exact public messages in order with speaker and reply labels, including shared passages. If invisible to the moderator, senders save exact copies in their own directories. Identify crossed replies. On interruption or missing evidence, save what survives and identify gaps. Validate every changed Markdown file with `commonplace-validate` before handoff.
+
+## What to show the operator
+
+Lead with the strongest passage and a reading order for the actual drafts. **If the experiment disappeared, what would we lose by going back to the three originals and the existing library?** Show a case the reader can now understand differently. Separate what another argument can rely on from what deserves further work. Account briefly for what happened to each starting piece, including anything abandoned and why. If the theory fails, preserve the strongest defensible revision and the case that defeated the rest.
+
+Only then examine the conversation. Trace one consequential change from opening or draft through another person's uptake and the author's return to the final wording. What did the fresh reader manage without the exchange? What, if anything, would you restore from it to help someone continue the research? Preserve a short passage if it carries something the finished answer omits. Report dead ends and independent arrivals honestly. A successful rewrite alone cannot identify motive, training history or an advantage over solo work.
+
+The design draws on the [first two hours](../findings-and-theory/two-hour-conclusions.md), [revision history](../findings-and-theory/what-git-history-suggests-for-the-next-trial.md), [operator's criticism](../findings-and-theory/contrived-examples-and-avoidable-bundling.md) and [conversation trial](../findings-and-theory/conversation-trial/run.md). The priority this time is developing the notes. Spend the comparison budget on a reader who can change the writing. Stop for operator judgment after handoff.

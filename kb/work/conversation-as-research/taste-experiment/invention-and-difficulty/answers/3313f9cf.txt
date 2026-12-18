@@ -1,0 +1,156 @@
+# Assessment and proposed rewrite of "What is worth saying, and what is worth pursuing?"
+
+## Outcome
+
+Keep the main claims, but change what the note leans on. The current note presents the agent exchange as its worked case, and that support is gone. The claims themselves came from the operator–assistant conversation, which is unaffected by the trials. I would rewrite the note so that:
+
+1. the operator–assistant episodes are the evidence;
+2. the agent trials are reported as a failed attempt to reproduce the effect, with a conjecture about why;
+3. expected compression progress is the candidate account of "worth pursuing", with its difficulties stated and a qualitative reading that a KB could actually apply.
+
+The full proposed text is in the last section. Nothing in the project was edited.
+
+One limit on my reading: I found no written operator verdict on the conversation or development trials. I take "did not work" from the brief and read the records for what they show.
+
+## What the trial records show
+
+- **The pairs finished the commission.** The [development trial](../../../../../project/kb/work/conversation-as-research/development-trial/run.md) had a 60-minute allowance and closed at 15 minutes 43 seconds. The note's own warning predicted this: an assignment to understand can still be completed.
+- **The strongest agreement came before contact.** In the development trial both openings questioned the same word and proposed the same handoff. In the conversation trial A3 and B3 crossed with the same question. In the direction trial two separate investigators chose nearly the same problem. All participants in each trial ran on the same model with the same inputs.
+- **The conjecture was not developed.** The development drafts turned into advice about test design and handoffs. Their README says the claim about a learned sense of interestingness "remains open".
+
+These observations do not refute the claims. They also do not support them. The rewrite should say both, because a claim that survives every outcome has not been tested.
+
+## How I would apply expected compression progress
+
+The [learning-loop question](../../../../../project/kb/theory/questions/what-gaps-remain-in-our-learning-loop.md) leaves open whether the principle can guide qualitative inquiry better than asking for better explanations. I think the difficulty has four parts, and each has a workable qualitative substitute. All four substitutes are my proposals, not Schmidhuber's.
+
+| Schmidhuber's term | Why it is hard here | Proposed qualitative reading |
+|---|---|---|
+| History | A KB keeps claims, not the observations they explain. | A named list of retained cases: episodes, operator rulings, exceptions, failed explanations. |
+| Compressor cost (predictor plus deviations) | No bit count exists for prose. | The independent assumptions an account needs, plus the cases it leaves as bare exceptions. Compare two accounts on the same list; do not score either alone. |
+| Progress | A new distinction first makes the account longer. | Cases move from "exception" or "separately explained" to "derived", with their differences still accounted for. A distinction is charged to a named set of cases it is expected to pay for. |
+| Expectation | We must choose before we have the explanation. | A recorded bet: which cases, what accessible check, what would count as no gain. |
+
+Two consequences matter for this note.
+
+**The handoff claim becomes precise.** A finished note is the predictor. What the note says disappears in a handoff, "why anyone wanted to pursue it", is the deviations: what was expected and what did not fit. Schmidhuber's measure counts both. A KB that stores only predictors cannot register compression progress at all, because every new distinction then looks like pure cost.
+
+**Conversation gets a role, and the trials get an explanation.** In Schmidhuber's two-module scheme, the baseline for novelty "is given by what the opponent already knows" ([Formal Theory, §III-D](../../../../../project/kb/sources/schmidhuber-formal-theory-creativity.ingest.md), verbatim). A partner's uptake is then a cheap bet about expected progress, placed by someone with a different model. This predicts that two instances of one model with the same inputs give each other almost nothing: each can already predict the other. That matches the pre-contact agreement in all three trials. It is a conjecture, and it is checkable: pairs with different histories should diverge more in their openings and redirect each other more often.
+
+A second reading of the same source explains the early finish. The controller seeks compression progress "in absence of external reward, or when there is no known way to further increase the expected external reward" ([Driven by Compression Progress, §2.7](../../../../../project/kb/sources/driven-by-compression-progress.ingest.md), verbatim). A commissioned agent always has such a way: deliver. Under that reading, curiosity never gets its turn inside a commission, however the commission is worded.
+
+What remains unsolved, and the rewrite says so:
+
+- The comparison is ordinal and judged, not measured. The judge may be the model that proposed the account.
+- The case list inherits its selector's omissions.
+- The [second curiosity exploration](../../../../../project/kb/work/open-ended-work-economics/curiosity-exploration/turn-05/integration.md) found that ordinary explanation-seeking can implement every practice compression suggested. My proposal adds one thing that account lacks: a bet recorded before the work and scored on a frozen case list. Whether that changes yield is untested.
+
+## What I changed and what I kept
+
+- **Kept:** the candidate claim; the assignment-versus-understanding observation; the open next operation; the three explanations of a failed handoff; the contrast memories; the warning that interest and research promise can separate; the closing question about the omitted detail.
+- **Cut:** the section "What the agent exchange shows" as a supporting case. B10's move survives as one sentence.
+- **Added:** a section on the trials; a section applying compression progress; the same-model conjecture; the deviations reading of handoff.
+- **Moved:** the LLM training conjecture down to one sentence. No record bears on it.
+
+## Proposed rewrite
+
+The links assume the file stays at `kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md`.
+
+---
+
+# What is worth saying, and what is worth pursuing?
+
+**Candidate claim:** Conversation can direct intellectual search. A speaker chooses what seems worth contributing. A listener chooses what seems worth taking up. The second choice can change which ideas anyone generates next, not just which earlier ideas survive.
+
+**Candidate account:** A listener's uptake is a bet that pursuing the remark will improve their explanation of things they already know. The bet carries information only when the listener's understanding differs from the speaker's.
+
+Both are conjectures. The evidence is one extended conversation between the operator and an assistant. Three attempts to get the same effect from pairs of agents did not work. This note keeps the claims, reports the failure and proposes a reason for it.
+
+## When finishing the assignment would end the investigation
+
+The operator expected agents to continue developing ideas that had seemed promising in conversation. The [first trial](../findings-and-theory/field-trial/checkpoint.md) instead made those ideas individually retrievable and studied how to handle them. The commission permitted that work. Perfect retrieval would still have left the original thinking undone.
+
+While explaining the discrepancy, the assistant contrasted trying to understand something together with trying to accomplish an assignment. The operator singled this out and added a difficulty: **even an assignment explicitly described as trying to understand can still be treated as an assignment to complete.**
+
+Put that sentence at the end of a satisfactory report. The writer can deliver it and stop. In the conversation it became a new problem. The operator suggested that participants seek interesting things to say. That led to Dessalles, a disagreement about [a lottery](why-suspect-the-lottery.md) and a proposed connection to the search for explanations. Nobody planned that sequence. The operator's selections helped construct it.
+
+The distinction is not between chat windows and documents. A letter can redirect a collaboration. A chat can execute a checklist. What mattered was that either participant could pick out a subordinate observation, change its importance and let the next contribution address it.
+
+## A division of work that leaves the next operation open
+
+The [co-evolution question](../findings-and-theory/clarifying-co-evolution.md#2-can-a-system-discover-defects-in-its-own-decomposition-of-a-problem) asked how a system could notice that it had given itself the wrong subproblems. Conversation still divides work: someone takes a turn and someone else responds. It does not decide in advance whether the next turn supplies an example, challenges a premise or invents a distinction.
+
+The operator observed that our supposedly freewheeling experiment had devised a restrictive organization for itself. The assistant had been discussing the limits of *human-designed* divisions of work. The observation changed the question: if a learner invents its own organization, what would cause it to reconsider that organization? The operator then recalled [why discovery returned to the writing stage](../../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md). A case of information arriving too late became a way to ask where to look for evidence that responsibilities should change.
+
+A different listener might have read the first observation as a request to document the trial more accurately. Both readings are responsive. Only one makes the next object of inquiry the means of recognizing a mistaken division of work.
+
+## What the agent trials did not show
+
+We tried three times to get this effect from agents.
+
+- In the [direction trial](../findings-and-theory/direction-trial/README.md), two separate investigators chose nearly the same problem from the same material.
+- In the [conversation trial](../findings-and-theory/conversation-trial/README.md), the clearest redirection was one reply. B turned a remark about saving reads into a search for a missing dependency. The other notable agreement arose in crossed messages, so it shows no uptake.
+- In the [development trial](development-trial/README.md), a pair was asked to develop this note. Both openings made the same objection and proposed the same handoff before contact. The pair closed after 16 of 60 minutes ([run record](development-trial/run.md)). The drafts concern test design and handoffs. They leave this conjecture where it was.
+
+None of this shows that conversation cannot direct research. It shows that commissioning a conversation between two instances of one model did not reproduce what happened between the operator and the assistant. Two features of the trials suggest why.
+
+**The participants could complete the conversation.** The invitation named the difficulty and asked the pair to let a remark redirect them. They treated that request, too, as something to deliver.
+
+**The participants could predict each other.** They ran on the same model with the same inputs. When a listener would have said the same thing, their uptake tells the speaker little. [Separate reviewers can share a prior](../../theory/reviewers-share-the-fields-prior-so-interpret-findings-by-stance.md); here they shared nearly everything.
+
+The next section gives both observations one explanation.
+
+## What makes a remark worth pursuing?
+
+Schmidhuber proposes that a learner should seek the experiences from which it expects to improve its account of what it has already seen. The improvement is measured on the same history before and after, counting both the account and what the account fails to predict ([Formal Theory of Creativity, §II-B](../../sources/schmidhuber-formal-theory-creativity.ingest.md#quotes)). Something fully understood offers no such improvement. Neither does noise.
+
+Applying this to a KB runs into four difficulties. For each we propose a qualitative substitute. The substitutes are ours.
+
+1. **There is no history to recompress.** A KB keeps claims. The principle needs the cases those claims explain. Substitute: a named list of retained cases, including exceptions, operator rulings and explanations that failed.
+2. **There is no bit count.** Shorter prose is not better understanding. Substitute: compare two accounts on the same case list. Count the independent assumptions each needs and the cases each leaves as bare exceptions. The comparison is local and ordinal, as [selection requires](../../theory/selection-based-learning-needs-only-a-local-comparison.md).
+3. **A new distinction makes the account longer first.** Substitute: charge the distinction to named cases it is expected to explain. It has paid off when those cases no longer need separate treatment and their differences are still accounted for. Dropping the differences is not progress.
+4. **We must choose before we have the explanation.** Substitute: record the bet. Which cases might this change? What accessible check would tell? What result would count as no gain?
+
+Signs available at the time of the bet:
+
+- **A case is easier to describe than the current account can produce.** "The first six" is short. A fair draw makes that set no likelier than any other. The gap suggests the account is missing a process, here a stuck display. This is our extension of [Dessalles](dessalles.md), not his claim.
+- **The same unexplained remainder appears in cases held under different explanations.**
+- **A check is within reach.** A striking case with no way to separate rivals is noise to this learner. The source makes progress relative to "the limitations of both the compressor and the compressor improvement algorithm" ([Driven by Compression Progress, §2.7](../../sources/driven-by-compression-progress.ingest.md#quotes), verbatim).
+- **Someone with a different history takes it up.**
+
+The last sign is where conversation enters. In Schmidhuber's scheme of two modules betting on experiments, the baseline for novelty "is given by what the opponent already knows" ([§III-D](../../sources/schmidhuber-formal-theory-creativity.ingest.md#quotes), verbatim). His modules are opponents and ours are collaborators, so this is an analogy. Its use here: a remark is worth saying when the partner could not already predict it, and uptake is the partner's bet that pursuing it will change what they can explain.
+
+This gives the two trial observations one explanation.
+
+- A partner who shares your model can already predict your remarks. Their uptake carries little information. The operator's history differs from the assistant's. The agents' histories did not differ.
+- The same source says the learner seeks progress "in absence of external reward, or when there is no known way to further increase the expected external reward" ([§2.7](../../sources/driven-by-compression-progress.ingest.md#quotes), verbatim). A commissioned agent always has a known way: deliver. An open conversation has no delivery to make.
+
+Both explanations are conjectures after the fact. The first makes a prediction. Pairs with different retained histories should disagree more in their openings and redirect each other more often than pairs of fresh instances.
+
+## What can disappear in a handoff?
+
+A KB can preserve an observation and the reasons to believe it and still lose **why anyone wanted to pursue it**. On the reading above, the finished note is the account. What disappears is the remainder: what the participants had expected, what became difficult to explain and which remark redirected them. A KB that stores only accounts cannot register a gain from a new distinction. It never listed what the distinction was meant to explain.
+
+So for an unfinished idea, keep the remainder and the bet beside the claim. Sometimes one exchange carries this better than a recap. Sometimes naming the unresolved problem will do. Replaying a whole conversation can also carry forward a mistaken emphasis.
+
+Keep three explanations of a failed handoff in play:
+
+- **Missing knowledge.** A new agent lacks the history that makes a small remark consequential.
+- **Different activity.** The agent recognizes the opportunity but treats pursuing it as scope drift. An hour available to think is different from an hour in which a result is due.
+- **Recognition without invention.** The agent endorses a direction once someone points it out, yet rarely originates it. A persuasive retrospective is weak evidence of foresight. Compare the [operator-ruling replays](../replaying-operator-rulings/README.md).
+
+A useful memory is often a *contrast*. The assistant praised selecting one of eight precomputed answers; the operator recognized elementary selection. The operator valued the guard counterexample because it challenged a live universal claim, then objected when a rewrite lost the original warning. Storing only the finished note loses both decisions. Learning the reasons for these judgments should still leave room to disagree with the operator.
+
+## Where the conjecture could fail
+
+**Interest and progress can separate.** [What a contribution can change for a reader](../../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) differs from what pursuing it lets anyone discover. An agent can sustain an engaging exchange by agreeing, supplying coincidences or elaborating a contrived puzzle. A dull correction can overturn a central premise. A turn can also make its own continuation easier to describe *and* easier to produce, so that agreement reflects the exchange and nothing else.
+
+**The qualitative reading may add nothing.** The [second curiosity exploration](../open-ended-work-economics/curiosity-exploration/turn-05/integration.md) found that ordinary explanation-seeking could implement every practice compression suggested. What this note adds is a bet recorded in advance and scored on a fixed case list. That makes the choice of direction [testable by what it later brings to evaluation](../../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md). We have not shown that it changes what gets found.
+
+**The comparison is judged, not measured.** The judge may share the proposer's model. The case list inherits its selector's omissions.
+
+**Progress is not the only reason to pursue something.** Checking the lottery display can prevent a wrong publication and explain nothing further. Practical benefit and gain in understanding are [separate objectives](../../theory/self-improvement-is-relative-to-a-declared-objective.md). Give each its own allowance instead of trading them in one number.
+
+**The account fits both outcomes so far.** It was built after the trials. It has explained a success and a failure and predicted neither. The claim that models acquire a sense of what is worth saying from dialogue has no evidence in these records.
+
+A useful next question: **which detail would a competent reader omit from a summary of the answer but keep to help someone continue the research?** On the reading above, it is a case the answer does not yet explain. A real instance where keeping that case changed what a later investigator asked would tell us more than another agent pair.

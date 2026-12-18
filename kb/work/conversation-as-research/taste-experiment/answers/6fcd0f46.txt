@@ -1,0 +1,113 @@
+# Answer: how to rewrite "What is worth saying, and what is worth pursuing?"
+
+## Assessment
+
+**Keep the claims, but rewrite the note around the mechanism you name.** The current note never states it. It hedges "interesting" and then spends most of its length on episodes. The rewrite below states the theory in three steps, says what the trials did and did not test, and names what would count against it.
+
+**The compression-progress reading is better supported than the workshop says, with one correction.**
+
+- **Support.** `kb/work/conversation-as-research/why-suspect-the-lottery.md` treats the link from Dessalles to Schmidhuber as ours. The retained snapshot of *Algorithmic Simplicity and Relevance* makes most of it itself. It cites Schmidhuber on interestingness and rejects surprise as the measure with the same white-noise argument. It also says that a reply that solves a problematic fact "leads to a diminution of Cw(f), which may be named 'compression'" (section 5.2).
+- **Correction.** Unexpectedness is not compression progress. It marks a place where progress *may* be available to the listener. A pure coincidence is unexpected and teaches nothing. A reply can also remove unexpectedness by trivializing it ("the same happened to me") without improving anyone's account. Progress is one of three ways a conversation can close the gap. The lottery disagreement was about which of the three applied.
+
+**The trials did not test the theory, and the theory predicts their failure.** Relevance is defined relative to the listener. Both trials paired instances of one model with the same materials, so neither partner had much that the other could not generate. The trials were also commissions with deliverables. This explanation is post hoc, so the rewrite turns it into a prediction that can fail.
+
+**The weakest link is the LLM step.** A fixed model has no curiosity drive of its own. The defensible claim is narrower: the model may have learned to imitate human judgments of what is worth telling and taking up, and those judgments may only be exercised when it is actually in a conversation. Nothing in the KB tests that yet.
+
+I could not check the missing Dimulescu and Dessalles study. The rewrite does not rely on it.
+
+## Proposed rewrite
+
+The text below replaces the whole file. Links are relative to `kb/work/conversation-as-research/`.
+
+---
+
+# What is worth saying, and what is worth pursuing?
+
+**Conjecture.** People in conversation select what to say by estimating what the listener can learn from it. That estimate is a fast, practiced judgment of where understanding can improve. If LLMs have acquired this judgment from human dialogue, then placing them in a real conversation may elicit it. A commission may not. The judgment would then be available as a weak, early signal of research value, which a KB otherwise lacks.
+
+This is a theory to criticize, not a finding. Two trials failed to show the effect. The section on the trials explains why they do not yet count against it and what would.
+
+## Step 1: Dessalles's relevance marks where the listener's account can improve
+
+[Dessalles](../../sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md#quotes) defines unexpectedness as the gap between two costs for one observer. Generation complexity is how hard the situation is to produce under what the observer believes about the world. Description complexity is how briefly the observer can describe it. A situation is worth telling when it is "simpler to describe than to generate."
+
+Read this as a statement about the listener's model. The listener's account of the world makes the situation expensive. The listener's own descriptive ability makes it cheap. So a shorter account of this situation exists for that listener, and their current theory does not contain it.
+
+Dessalles then defines a second kind of relevance: a reply is relevant when it reduces that gap. He notes that an explanation does this by lowering generation complexity, and that this "may be named 'compression'." He cites Schmidhuber for the link between interestingness and complexity. Both authors reject plain surprise with the same example: white noise is unpredictable and boring. Dessalles says it is as hard to describe as to generate. [Schmidhuber](../../sources/driven-by-compression-progress.ingest.md#quotes) says it allows no compression progress.
+
+The two accounts are not the same. Unexpectedness is a discrepancy in one situation at one moment. Compression progress is a measured improvement of a model over its whole history, with the cost of the model counted. The reading proposed here is ours: **unexpectedness tells the speaker where the listener might make compression progress, and an explaining reply is an attempt to make it.**
+
+A gap can close in three ways:
+
+1. **Chance.** The generator was right. The coincidence stays a coincidence. Nothing is learned.
+2. **Trivialization.** A reply shows the situation was common or the description was chosen after the fact. The gap shrinks, and the account of the world stays the same.
+3. **Revision.** The listener changes the generator. The situation becomes cheap to produce, and other situations may become cheap with it.
+
+Only the third is progress. [The lottery disagreement](why-suspect-the-lottery.md) was a disagreement about which applied. The assistant stipulated a fair draw, which is the first. The operator declined the stipulation and asked what could have supplied those numbers, which is the third.
+
+## Step 2: taste is this judgment made before the evidence
+
+Call *taste* the comparative judgment that one direction is more worth pursuing than another, made before results can show it. Research needs it because the value of a direction arrives late and rarely.
+
+Conversation supplies the same kind of judgment at every turn. A speaker must pick, from everything they could say, what this listener cannot already produce but can take in. A listener must pick which remark to take up. Dessalles calls conversation "a risky game in which speakers dare not misjudge what is worth telling." People get a lifetime of practice with immediate feedback.
+
+Three features make this judgment suited to a slight signal:
+
+- **It is comparative.** Taking up one remark over another needs no absolute score.
+- **It is relative to a specific listener.** It responds to what this person's account leaves open, not to general importance.
+- **It compounds.** Each uptake changes what is generated next. Many small selections can move an inquiry a long way.
+
+The third feature is also the main risk. See the section on failure.
+
+In the conversation that started this workshop, the assistant contrasted understanding something together with completing an assignment. It offered this as a side remark. The operator picked it out and added that even an assignment to understand can be treated as an assignment to complete. The path to Dessalles, the lottery and compression progress followed from that selection. No one planned that sequence.
+
+## Step 3: conversation may elicit the judgment from an LLM; a commission may not
+
+A fixed LLM does not make compression progress in Schmidhuber's sense. Its predictor does not improve, and no reward follows improvement. [The ingest](../../sources/driven-by-compression-progress.ingest.md#extractable-value) is explicit on this. The claim here is different. Predicting human dialogue requires modeling what people find worth saying and taking up. A model trained on dialogue may therefore reproduce the judgment without having the drive.
+
+The judgment may also depend on the activity. A commission supplies its own stopping rule: deliver and stop. A conversational turn has a different criterion: say what matters to this partner now. The same sentence can end a report and open a conversation. The difference is not between chat windows and documents. A letter can redirect a collaboration, and a chat can execute a checklist. What matters is whether either participant can raise a subordinate remark into the next problem.
+
+A direct question may not substitute. Asking a model "which of these is most promising?" requests a ranking under a commission. The conjecture says the uptake judgment is exercised by actually replying to a partner, and that the two can differ. This is the most testable part of the theory.
+
+## What the trials showed
+
+Neither trial showed conversation directing research.
+
+- In the [conversation trial](../findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change), one uptake was worth keeping: B took a side detail about saved reads and found a missing dependency. Other agreements arose in crossed messages, and a solo investigator reached a similar idea separately.
+- In the [development trial](development-trial/README.md#what-the-exchange-changed), the most striking agreement arose before contact. The authors closed after about 16 of 60 minutes ([run record](development-trial/run.md)). Their drafts moved to other subjects and left this conjecture open.
+
+The theory gives two reasons to expect this.
+
+**No asymmetry.** Relevance is relative to the listener. Each trial paired instances of one model with the same materials. What one could describe, the other could generate. There was little for either to tell the other. Agreement before contact is what the theory predicts for this design. The original conversation paired an operator who knew the project's history with an assistant who did not.
+
+**Still a commission.** Both trials asked for deliverables by a deadline. The development trial warned the authors about this difficulty in its invitation, and they still finished early. This supports the operator's remark about assignments to understand. It does not support the claim that an invitation is enough to change the activity.
+
+These reasons were found after the failures. They are worth keeping only because they forbid something. **If partners with different backgrounds and no deliverable still converge before contact, or their uptakes predict later value no better than a solo ranking, the conjecture is in trouble.**
+
+## Where the conjecture could fail
+
+- **The judgment is the operator's.** In the one success, a knowledgeable human did the selecting. LLMs may recognize a good direction when shown it and rarely pick it themselves. Compare the [operator-ruling replays](../replaying-operator-rulings/README.md).
+- **Tellable is not fruitful.** Coincidence and trivialization satisfy Dessalles's criteria and teach nothing. An agent can sustain an engaging exchange by agreeing or by elaborating a contrived puzzle. A dull correction can overturn a central premise.
+- **The exchange manufactures its own signal.** A turn can make its preferred continuation easier to describe and easier to generate. Convergence then reflects the shared context. Compounding amplifies this error as readily as it amplifies a real signal.
+- **Expected progress is not realized progress.** Uptake is at best an estimate. Schmidhuber separates the two and measures progress on the same evidence before and after. A promising turn still owes a later check: does the revised account explain the earlier cases more economically, or change a decision?
+- **Training attribution is unavailable.** A successful turn would not separate a judgment learned from dialogue from general reasoning or from prompting.
+- **Uptake is not yet [selection-based learning](../../theory/definitions/selection-based-learning.md).** That needs a change that was evaluated, could have been rejected and was retained.
+
+## What a handoff would have to carry
+
+If the theory holds, a finished note loses the part that directed the work. It keeps the observation and the reasons to believe it. It drops the gap that made someone want to pursue it: what the participants expected, what the remark made hard to explain, and which account it put in doubt.
+
+A KB could then retain, for an unfinished idea, the remark, the expectation it violated and the rival it suggested. One exchange may carry this better than a recap. A whole transcript also carries the conversation's mistaken emphases.
+
+Three explanations of a failed handoff stay open. The new agent may lack the history that makes a small remark consequential. It may see the opening and treat pursuing it as scope drift. Or it may endorse a direction once shown and rarely originate one. The first two are consistent with the conjecture. The third is its main rival.
+
+**Question to carry forward:** given the same candidate remarks, does a model's uptake inside a conversation with a differently informed partner pick out the remark the operator later valued more often than the same model's ranking under a commission?
+
+---
+
+## What the rewrite changes
+
+- **Added:** the three-step mechanism; the three ways a gap closes; the definition of taste; the account of the trials and the prediction that could defeat it.
+- **Kept, shortened:** the assignment and conversation contrast, the handoff problem, the three explanations of a failed handoff and the failure list.
+- **Cut:** the detailed retelling of the co-evolution episode and the loader exchange. They remain in the trial records and are linked.
+- **Follow-on edits if you adopt it:** `why-suspect-the-lottery.md` and `dessalles.md` say the compression link is ours alone. Both should credit Dessalles's own "compression" remark and Schmidhuber citation. The ingest report for *Algorithmic Simplicity and Relevance* quotes neither passage. I made no KB edits.

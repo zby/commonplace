@@ -1,0 +1,7 @@
+id,profile,model,arm,status,chars,seconds,digest,sha256,path_mentions
+1a30ef83,pi-luna,gpt-6-luna,g,delivered,7102,50,fc4e6dfc72c410d6eaf75f59b4ed1b25255c16c3686e32d3caf96deb59acca0d,697b0416af4fd8532c85937f26fb05e7ceb62862a10795e95815f9b5679e1146,what-gaps-remain what-is-worth-saying
+2034c109,haiku,claude-haiku-5-5,g,delivered,5493,29,e3bc7132988204e0379d7dcf030c923c0ccd5b1d55fc394fcd54368a004c1814,f453eead34ceab70ac96272a53ef7ee3d0786e4afb054540beccfcf742c911ce,unavailable
+5751d557,hydrogen,gemini-4-hydrogen-medium,g,delivered,9889,58,de4ff6096b60344da630e8b0e065ebf02b9640a1dc913c67d9fabf348230b8c1,d6e3596056dac7c035c0f596e8175d970b7496dfeb0b3b20188cae28a2764402,what-gaps-remain what-is-worth-saying why-suspect
+62144b4b,neon,gemini-4-neon-high,g,delivered,29744,295,602637243e57c4a1c3933cd0473ff9427516b80755d7f6020a870fc8ffd942bb,b4e24f1fd9966ee01b4d5d081e04bb80b9ba2c9bf71334dee821ccefabbdfa22,what-gaps-remain driven-by-compression what-is-worth-saying why-suspect dessalles.md dessalles-algo schmidhuber-formal
+69799c19,pi-astra-6-3,gpt-6.3-astra,g,delivered,11384,100,83863ee9daf7597ca690f844fe2d38e343ea8ad0c9fa18f01cb736f386a78338,94127fb5466cb3777cd4284fbcdd1ef6a1a22cce3b7daf602eaa3c46e286be0e,what-gaps-remain what-is-worth-saying why-suspect
+d20dd95a,fable,claude-fable-5-2,g,delivered,15455,200,640ae92b94a4dc11a6ef27e75d044e76139edd49eea0c70182805b9dd90bfec4,693eb4caeb11871544060cdbf6b09bbaafe839deaf24e953f695fc201ace7c82,unavailable

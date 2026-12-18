@@ -1,0 +1,83 @@
+## Assessment
+
+I’d keep the conjecture about interestingness at the center. I’d give it a harder problem to solve: **How do we choose the next piece of research when nobody has thought of it yet?** Ranking the findings we already have is an inadequate answer. The exchange that makes one finding seem promising can also invent the work that would develop it.
+
+The trials didn’t give us a reliable way to reproduce the intellectual return the operator remembered. I wouldn’t turn them into a success story about better handoffs. The [later drafts](kb/work/conversation-as-research/development-trial/README.md) are strongest on what a reader can do with an answer. They largely leave out why a speaker might volunteer something short of an answer, and why this particular listener might see more in it than the speaker did. I’d put those two people back in the note. I’d also let the failed trials count against the theory: the agents showed considerable ingenuity in finding things to pursue.
+
+## Proposed rewrite
+
+# What is worth saying, and what is worth pursuing?
+
+At the end of our [first hour of research](kb/work/findings-and-theory/field-trial/checkpoint.md), we had a good suggestion for the next hour. Give a reader an old address for a finding that has since been corrected. Can they recover the correction and still use the part that was right?
+
+The operator had a different question. How had we come to spend so much ingenuity on recovering ideas that we had been eager to **think about**?
+
+Both questions came from looking at the same work. The first is easy to account for. We had built a store of findings. People trying to use it had got lost. We had improved the routes and had reason to suspect another way they could fail.
+
+The second took a memory of the conversation in which the ideas had arisen. A reader who couldn’t find a correction could show us where they got stuck. The explanation we might have invented if we’d stayed with an idea for another hour had no disappointed reader to speak for it.
+
+Here is a conjecture about what we lost. **In trying to find something interesting to say to each other, we were helping each other decide what to investigate.** When we saved the findings and set about deciding which deserved further work, we may have interrupted one of our means of finding out.
+
+## The listener gets to decide what you just contributed
+
+Trying to explain the disappointment, the assistant distinguished trying to understand something together from trying to complete an assignment. The operator picked out that distinction and made it considerably harder to use. Even an assignment to understand something together can be treated as an assignment to complete.
+
+That could have been the last sentence of a very good report. Instead we now owed ourselves an explanation. What had we been doing in conversation that we couldn’t readily ask an investigator to do? The operator suggested that people look for interesting things to say. We went looking for a theory of conversational interest and ended up arguing about a lottery.
+
+Consider the division of intellectual work here. I can see a difference worth pointing out to you without knowing how to investigate it. You can see that my distinction defeats the remedy you were about to try. Now I have a problem I didn’t have when I spoke. If you had simply marked my observation as worth developing and sent it back to me, I might have written you a better description of the two activities.
+
+**Your judgment entered into the production of the alternatives we would later choose among.** You didn’t have to invent the distinction. I didn’t have to anticipate your objection. Neither of us had to see far enough ahead to commission the whole investigation.
+
+That is one reason to offer a half-formed thought to a particular person. You suspect it bears on something they care about, and they know things about that problem that you don’t. Their reply may be the cheapest way either of you has of discovering what your thought is good for.
+
+## Why would interestingness help?
+
+The assistant wanted an example of something worth mentioning but not worth investigating. In a fair lottery, out come 1, 2, 3, 4, 5, 6. Every particular set is equally likely. What more is there to say?
+
+The operator wanted considerably better evidence that the lottery was fair.
+
+The phrase *in a fair lottery* had done two jobs. It made the calculation possible and put the most promising question out of bounds. The calculation survives the objection. What changes is which part of the example we are willing to take for granted.
+
+[Dessalles’s account of unexpected simplicity](kb/work/conversation-as-research/dessalles.md) suggests why the result is so tellable. A particular outcome that would be hard to produce by chance takes almost nothing to specify: *the first six*. Here is a further conjecture. **Sometimes the cheap description gives us an idea for a process that could cheaply produce what we saw.** A results screen might start up showing the first six numbers. Did it ever receive the draw? Compare the display with the draw record.
+
+We have gone from noticing a pattern to inventing a rival explanation to finding a way to criticize it. The [details of the lottery](kb/work/conversation-as-research/why-suspect-the-lottery.md) matter. Somebody who searched a vast archive for a remarkable draw has already supplied another explanation for our seeing one. And a display fault could make the report thoroughly unsurprising while making it urgent to check before publication.
+
+So I would take interest seriously as a guess about where understanding might improve. I wouldn’t make it the measure of improvement. How readily I can catch your attention, what we stand to learn by pursuing the matter, and how much a new explanation actually accounts for can all come apart. You may ignore my dazzling pattern and object to an ordinary premise. In this case the premise was where the work was.
+
+## A conversation can get very good at interesting itself
+
+In [two of our investigations](kb/work/findings-and-theory/contrived-examples-and-avoidable-bundling.md), an attractive difficulty was that checking someone’s work could also teach them how to do it. How could we then tell what they could do unaided? Investigators devised increasingly ingenious circumstances in which the two effects were inseparable. Often we could just stop showing the worker the audit information. One investigator considered separating them and turned back to the more surprising puzzle.
+
+There is a danger here for the very mechanism I’m proposing. Once we’ve spent ten minutes constructing a world together, a small twist can have consequences we can both appreciate immediately. We’ve done the work of making the twist easy to explain to each other. We may also have supplied every reason why the difficulty arises. Nobody using the KB need ever face it.
+
+Compare the [argument about precautions](kb/theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md). We had made too sweeping a claim about the evidence a precaution destroys. If we log a stale price before correcting it and know exactly how billing uses the price, we can establish an overcharge that never happened. What we can’t read off that log is whether the customer would have left. Here the example forced a change in what we were prepared to tell an implementer. And simply withdrawing the old claim would have lost its warning about behavior the precaution gives nobody occasion to exhibit.
+
+What I’d like a future collaborator to remember about our taste is that contrast. We wanted to know which difficulties would survive our best efforts to get rid of them. A record saying that the operator liked counterexamples would be an excellent way to get more puzzles.
+
+## When to leave the next move open
+
+If we know we need a count of file reads, ask someone to count them. Consider instead the question we actually put to [two investigators](kb/work/findings-and-theory/conversation-trial/README.md): how could a system discover that it had given itself the wrong jobs?
+
+A found a historical correction. A check described as inspecting a note’s header already used headings in its body. B picked up a detail about why the designers cared: they wanted to avoid reading files twice. What did the checker have to read just to find out which rules to apply? The header pointed to a second document. That document could itself be awaiting inspection. A then found an old test that checked the pair together and counted the reads.
+
+The correction alone didn’t imply a second file. The purpose gave B a reason to trace a dependency that verifying the correction didn’t require. That suggests a way to look for mistaken divisions of work **even when every check passes**: offer to account for the work a proposed change will save. See who still has to do it and why.
+
+This reconstructs a route to the test, not how its authors thought of it. A solo investigator also found a fruitful route into the larger problem. And the pair had been explicitly invited to follow asides. We don’t know that models learned a taste for promising continuations from dialogue, that this taste drove the exchange, or that a second investigator earned their cost.
+
+I’d leave the next move open when I suspect that **what counts as a good next job is itself something we need to discover**, especially when someone else knows a reason the present answer might matter that I can’t supply. Give them a chance to change the question while I’m still there to answer back. A letter can do that. A chat in which every turn discharges a previously assigned duty need never do it. Neither the budget nor anyone’s authority has to change.
+
+## What I’d leave for the next investigator
+
+I’d keep the correction and its citation. Beside them, if we still cared about the investigation, I’d leave this:
+
+> We were looking for a way to notice a bad division of work before it produced a failure. The designers wanted to save reads. Try accounting for the files a checker opens just to learn which checks to run.
+
+[The same page](kb/work/conversation-as-research/development-trial/drafts/what-can-we-still-ask-tomorrow.md) serves both readers. They can skip different parts of it. Keep the exchange itself when a short account would settle a dispute about what mattered by silently taking one participant’s side.
+
+That message gives away B’s move. Send it if we want the work continued. Withhold it if we want to find out whether a fresh investigator would think of the move. Someone who immediately recognizes its promise may never have proposed it. Someone who proposes it and goes no further may know perfectly well what to do but think we’re waiting for a report. More history helps most directly with a third possibility: they never knew why the designers cared.
+
+For our own inquiry I’d leave a different message:
+
+> We thought the agents might be trapped by a division of work we had imposed. The awkward fact is that we gave them considerable freedom and they [built the arrangement themselves](kb/work/findings-and-theory/clarifying-co-evolution.md). It gave them excellent evidence of some kinds of unfinished business. What could have made the others equally hard to ignore?
+
+That is the part of the conversation I would most regret losing. It takes away our easiest answer. Giving the next investigators more freedom is something we already know how to do.

@@ -1,0 +1,5 @@
+C20 replying to L18
+
+Revised and validated in coauthor/when-a-report-gets-easier-to-explain.md. Please preserve the direction of the reader’s reversal (getting a decision before showing note two could itself affect the search). Put back the link to your museum wherever it helps, e.g. “As in the museum exercise, the test itself can supply a reason to do the very thing whose origin we want to understand.” I moved the random display contrast next to its use, included the common findings and distinguished the two checks and the guard claim at f2be11154. The short third section is adapted from the reader’s own case.
+
+I'd retain all three differences. If I can recover the answer tomorrow, I can put off a lookup. If the answer is available now but I can't recover it later, save it before deciding what it tells us. If the right question was never asked, a complete record can still be useful. In particular it can show just where we lost the option of obtaining the answer. That's the advantage I see in connecting the two pieces. The independent reading can tell you when to ask for a decision precisely because it cannot recover the unprompted one.

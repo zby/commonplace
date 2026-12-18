@@ -1,0 +1,81 @@
+## Assessment
+
+I’d keep the title and the two judgments. I’d change which one carries the argument. **A listener can turn a remark into a problem neither participant had proposed.** That gives us a reason to study conversation even if we never recommend organizing research as a conversation. I’d keep the idea that a learned sense of interestingness guides those choices as a conjecture, not as the explanation of the trials.
+
+The trials disappointed in a revealing way. The agents had considerable freedom. They could improve the handling of findings, choose their own direction and sustain an exchange. None of that reliably reproduced what the operator valued in the original discussion. In particular, [both independent investigators](kb/work/findings-and-theory/direction-trial/README.md) chose to extend the audit puzzle. Agreement gave us no reason to prefer it to the questions they passed over. I wouldn’t turn that disappointment into a recommendation to give agents still more freedom or a better conversation prompt.
+
+[What gaps remain in our learning loop?](kb/theory/questions/what-gaps-remain-in-our-learning-loop.md) gives the draft its larger question: **Who notices what would be worth understanding next, before there’s an answer to evaluate?** The operator’s interventions are the best material here precisely because they show work we still depend on a person to do. I’d lead with one of them, use the agent exchange to make the mechanism inspectable, and end with the difference between passing on an inquiry and passing on the ability to originate one.
+
+## Proposed rewrite
+
+# What is worth saying, and what is worth pursuing?
+
+We were discussing how a human designer might give a learning system the wrong problems to solve. The operator pointed out that in our supposedly freewheeling experiment **the agents had devised their own restrictions**.
+
+We could have corrected our account of who designed the experiment and gone on. Instead we had a new problem. If the learner itself invents a division of work, what would ever lead it to reconsider that division? It might get better at every job it had given itself and find less and less reason to change any of them.
+
+The operator then remembered a decision about writing in Commonplace. We had moved much of the search for related notes until after drafting. That made sense for finding links. But some of those notes mattered to deciding [what to claim in the first place](kb/reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md). Now we had somewhere to look for evidence of a bad division of work: **what does one participant find out just too late to change another’s decision?**
+
+That question was neither the original assignment nor a proposed answer waiting for someone to endorse it. How did we come to ask it?
+
+## Two judgments in a conversation
+
+A speaker decides what seems worth saying to this listener. A listener decides what, if anything, seems worth pursuing. The listener can pick out a detail the speaker treated as incidental and bring a different problem to bear on it. When the speaker replies to *that* problem, both participants may start inventing explanations and tests they had no occasion to think of a moment earlier.
+
+Conversation divides the work without having to specify the next intellectual operation in advance. We can agree whose turn it is without deciding whether we need an objection, a remembered case or a new distinction. A letter can do this. A chat conducted from a checklist need never do it. And one investigator can reconsider an answer in light of another problem without waiting for a partner.
+
+What conversation offers is a chance for **someone else to decide which part of your answer becomes the next question**. They may know why a detail matters when you don’t. They may also find an entertaining digression irresistible.
+
+## Why asking for understanding may not be enough
+
+The operator remembered how promising the original ideas had seemed in discussion and expected the agents to go on developing them. In the [first trial](kb/work/findings-and-theory/field-trial/checkpoint.md) the agents did develop some of them. They also spent considerable effort making findings individually retrievable and learning how to handle them. The commission allowed that work. Even perfect retrieval would have left us wondering what to think about next.
+
+In trying to explain the disappointment, the assistant contrasted trying to understand something together with trying to complete an assignment. The operator picked out that distinction and made it harder: **even “try to understand this” can be treated as an assignment to complete.**
+
+Imagine that sentence at the end of a satisfactory report. The author has explained why changing the wording of the assignment might not help. The report can end there. In our discussion the sentence gave us a reason to ask what a conversation might elicit that the same words in a commission would not. The operator suggested that people look for something interesting to say.
+
+Notice who did the work in this example. The assistant offered a distinction. The operator recognized a difficulty in it and judged the difficulty worth staying with. Giving another agent the resulting question would let it work on the problem. It would also do part of the work we wanted to know whether it could do for itself.
+
+## What makes a remark worth following?
+
+I can have a good reason to tell you something without either of us having a good reason to spend tomorrow investigating it. Conversely, a dull correction may put an explanation we’ve relied on for years in doubt. The word *interesting* obscures the difference.
+
+Consider the assistant’s attempt to illustrate it. Surely 1–2–3–4–5–6 in a fair lottery would be worth mentioning but not worth researching? The operator objected that on seeing those numbers they would want much better evidence that the lottery was fair. The example had assumed away the question it provoked.
+
+“The first six” suggests a possibility: perhaps the display showed its initial values. We could compare it with the underlying draw record. We needn’t believe the display failed to think the comparison worth making. And if the records agree, looking may still have been a good decision.
+
+[The lottery objection](kb/work/conversation-as-research/why-suspect-the-lottery.md) separates three things: what catches our attention, what we expect to learn by looking further, and what we actually learn. A pattern easy to describe might suggest a simpler explanation. It might equally be the most striking result someone picked from a vast archive. The short description alone can’t tell us which inquiry deserves the next hour.
+
+One reason to pursue a remark is that it makes a previously difficult question look answerable. Another is that it gives us a question we hadn’t thought to ask. Nothing need have gone wrong. Three procedures may work perfectly well. A detail in the third may suggest that one mechanism explains all three, and give us a way to predict what a fourth will do. We can see the prospect of a gain in understanding before we can supply the explanation.
+
+## What we could see in an agent exchange
+
+A found a correction in an old design discussion. A check described as inspecting a note’s header already used headings from the body. That settled what was wrong with the description.
+
+[B went back to the designers’ purpose](kb/work/findings-and-theory/conversation-trial/return.md#last-direct-reply): they wanted to avoid reading the same file twice. What did the check have to read just to get started? The header named a second document that supplied the rules for checking the first. That second document might itself be awaiting inspection. Would the system open it once as a rulebook and again as a document to check?
+
+[A then found a historical test](kb/work/findings-and-theory/conversation-trial/a/tomorrow.txt) that checks the two together and counts the reads. We don’t know what led the original designers to write it. We do know why the later investigators went looking for it. Knowing that the check uses body headings would hardly have suggested that pair of files. Remembering what the designers wanted to save gave B a reason to trace a dependency the correction didn’t need to mention.
+
+That’s an instance of taking up a remark. It doesn’t tell us whether B was curious, following the invitation to pursue an aside or simply good at debugging. Elsewhere [messages crossed and a solo investigator found another way in](kb/work/findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change). Even striking agreement can arise before either investigator hears from the other.
+
+Perhaps language models have learned from dialogue something about what a listener will find interesting and what to take up in reply. We don’t know how these models acquired those judgments, or whether eliciting them by conversation directs research any better than independent inquiry. A conversation can make an idea easy to continue simply by making it familiar.
+
+## What would we want someone to remember?
+
+Try handing on the correction alone:
+
+> A check described as inspecting the header also uses headings in the body. Here’s the specification.
+
+Now add one sentence:
+
+> The designers were trying to avoid opening the same file twice.
+
+The second version gives the reader no more evidence for the correction. It restores a reason to read a different part of the same specification. I’d try keeping that sentence before keeping the whole exchange. If the aim is to get the reads counted, I’d go further and ask for the count.
+
+But suppose we want to know whether remembering an earlier problem helps an investigator originate a new question. **Asking for the count would give away the very move we want to observe.** Compare what fresh investigators choose to check with and without the designers’ purpose, given the same records and room to choose. Look for what they set out to learn and why, before showing them the historical test. A different revealing question could be as valuable as ours. Recovering the old test on request would answer a different question again.
+
+If the handoff fails, we still have to ask what was missing. Did the investigator lack the history that made the detail consequential? Did they see the opportunity but reasonably treat it as outside the assignment? Could they recognize its promise when someone pointed it out, yet seldom think of it unaided? More context might help with the first difficulty and leave the other two untouched.
+
+Choosing a continuation directs the present inquiry. It doesn’t by itself show [selection-based learning](kb/theory/definitions/selection-based-learning.md). For that, we’d have to identify a change to what Commonplace keeps for later work, how it was judged and how it could have been rejected. Whether keeping it helped would be a further question about fresh work.
+
+That leaves us with two different ambitions for a research KB. One is to let tomorrow’s investigator continue a promising inquiry we noticed today. The other is to let a problem we couldn’t solve today come to mind when, much later, a seemingly incidental remark makes it worth trying again. **What would a competent reader leave out of a summary of the answer but keep for that second occasion?**

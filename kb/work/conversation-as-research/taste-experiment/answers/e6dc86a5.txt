@@ -1,0 +1,94 @@
+# Answer: rewrite of the conversation-as-research note without trial support
+
+**Decision:** Keep the note as a theory proposal. Remove every sentence that treats the trial records as evidence for the conjecture. Keep the mechanisms, the distinctions and the open questions, and mark each as conjecture.
+
+## Assessment
+
+The note's main claims do not depend on the trials. They are conceptual:
+
+1. A speaker's and a listener's choices of what is worth saying or taking up can steer which ideas come next.
+2. An assignment can end an investigation even when its wording says "understand".
+3. Conversation divides work but leaves the next operation open. A learner still needs a way to notice that its division of work is wrong.
+4. A handoff can keep an observation and lose the reason anyone wanted to pursue it.
+5. Interest to a reader and promise for research are different. Neither implies the other.
+
+The trials do not support claims 1 to 4. The conversation-trial record says the following:
+
+- Its historical cause cannot be recovered. The record says, "We have no evidence the July correction caused that test."
+- The fork shows no change in what the first trial pursued.
+- The operator's suspicion about another hour of the first trial remains open.
+- No procedure changed.
+
+So the current note is weakest where it narrates trial cases as if they showed mechanism. Examples are "The observable move was...", "What the agent exchange shows" and "A case where that choice matters could tell us more". Those passages should either become labelled illustrations or go. The section on operator selections should also go. It explains how the trial was steered, not what the mechanism is.
+
+Two sentences need care. "The operator's selections helped construct it" concerns the origin of the note, not its claim. "An experienced collaborator can act on a short commission" is an untested generalization and should be flagged as one.
+
+## Proposed rewrite
+
+```markdown
+# What is worth saying, and what is worth pursuing?
+
+**Status:** Conjecture for a theory note. Not supported by evidence yet.
+
+**Candidate claim:** In conversation, the choice of what to say and what to take up can direct which ideas are generated next. A speaker chooses what seems worth contributing. A listener chooses what seems worth pursuing. The listener's choice can change the next contribution, not only which earlier ideas survive.
+
+The word *interesting* needs definition before this claim can be tested. We can observe which remark a participant picks up. We cannot read their motive from that choice. Two different judgments are in play and should stay separate:
+
+- **Interest to a reader:** what a contribution can change for that reader. See [warranted reader update](../../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md).
+- **Research promise:** what pursuing a contribution might let someone discover.
+
+Neither judgment entails the other.
+
+## Assignments can end an inquiry
+
+An assignment fixes the next operation in advance. Finishing it can end the inquiry even when the assignment says the goal is to understand. Wording does not change the commission. The question is whether the next move remains open to the participants.
+
+This is a claim about the commission, not about the medium. A letter can redirect a collaboration. A chat can consist of running a fixed checklist. What matters is whether a participant can single out a subordinate observation, change its importance and let the next contribution address it. Budget and authority can stay fixed while the question changes.
+
+## Conversation divides work without fixing the next operation
+
+Conversation divides work across turns. One participant makes part of their thinking available, and another responds. The division does not settle what the next turn will do. The next turn may supply an example, challenge a premise, recall a case or propose a distinction.
+
+This leaves an open problem. If a learner invents its own organization, what would make it reconsider that organization? A candidate answer is that the learner needs a source of evidence that its responsibilities should change. The [co-evolution question](../findings-and-theory/clarifying-co-evolution.md#2-can-a-system-discover-defects-in-its-own-decomposition-of-a-problem) asks the same thing. The conversation trial did not establish a mechanism for it. The [conversation-trial record](../findings-and-theory/conversation-trial/README.md) records the reconstruction and its limits.
+
+## Handoffs can lose the reason to pursue
+
+A KB can keep an observation and the reasons to believe it, and still lose **why anyone wanted to pursue it**. For an unfinished idea, record what the participants expected, what became hard to explain, what else might have to change and which remark redirected them. A short statement of the open problem may do as much as a replay of the exchange. Replaying a whole conversation can also carry forward a mistaken emphasis.
+
+A failed handoff could have three explanations. These are candidates, not findings:
+
+- **Missing knowledge.** The new agent lacks the history that makes a small remark matter.
+- **Different activity.** The agent may see the opportunity but treat pursuing it as scope drift.
+- **Recognition without invention.** The agent may endorse a direction once it is pointed out but rarely originate one. A persuasive retrospective is weak evidence of foresight. Compare the [operator-ruling replays](../replaying-operator-rulings/README.md).
+
+## Where the conjecture could fail
+
+- An agent can keep a conversation engaging by agreeing, supplying coincidences or elaborating a contrived puzzle. Engagement is not progress.
+- A dull correction can overturn a central premise. Interest does not track correctness.
+- Shared context can favor easy associations and keep participants from a better, more distant question.
+- For language models, the conjecture is that conversation may elicit learned judgments about what to say and take up, partly acquired from dialogue. We have no training attribution for the models in these records. A successful turn would not separate this account from general reasoning, explicit prompting or a knowledgeable partner doing the selection.
+- Choosing a continuation is not, by itself, [selection-based learning](../../theory/definitions/selection-based-learning.md). That term requires a change that was evaluated, could have been rejected and was retained for later work.
+
+## Open question
+
+Which detail would a competent reader leave out of a summary of an answer but keep to help someone continue the research? A worked case where that choice matters would test the KB design implications more directly than a comparison of transcript lengths.
+```
+
+## Changes from the current note
+
+| Current text | Change | Reason |
+|---|---|---|
+| "The operator expected agents..." and the "What the agent exchange shows" section | Removed | Narrates trial events as evidence. The record says the trial did not show a cause. |
+| "The operator's selections helped construct it." | Removed | It concerns the note's origin, not its claim. |
+| "The operator then recalled..." and the July correction story | Removed | Historical reconstruction. The record says it is not evidence of cause. |
+| "Imagine that sentence at the end of a satisfactory report..." | Removed | Rhetorical setup. The claim is stated directly in the rewrite. |
+| "An experienced collaborator can act on a short commission..." | Removed | Untested generalization. |
+| "Contrast..." paragraph on the operator-valued counterexample and the "eight precomputed answers" | Removed | Anecdotes from the trial. They are not mechanisms. If retained, they belong in the trial record. |
+| "Dessalles" and "lottery" | Moved to the workshop README | Source material. The rewrite stays on the claim. |
+| Links to trial folders | Kept only where they point to the record of limits | Records are for traceability, not support. |
+
+## Notes for the operator
+
+- The rewrite keeps the main claims and the three handoff explanations. I judged these as conjectures that do not depend on the trial outcome.
+- I did not check every link in the rewrite. The links were copied from the current note. The `replaying-operator-rulings` link and the `warranted-reader-update` and `selection-based-learning` targets are unverified here.
+- If the operator wants the trial to count as evidence against the conjecture, that needs a separate statement. The records do not show that conversation failed to change the pursued question. They show that the trial could not establish that it did.

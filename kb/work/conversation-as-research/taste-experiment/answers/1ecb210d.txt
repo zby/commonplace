@@ -1,0 +1,154 @@
+# Assessment and Proposed Rewrite: Retaining the Conversation-as-Research Conjecture
+
+**Decision / recommendation:** Retain the core conjecture by promoting it out of workshop-diary form into a single focused, explicitly conjectural theory note (suggested path: `kb/theory/conversation-may-elicit-weak-signal-search-judgment-through-listener-compression-progress.md`, `type: types/note.md` — not `kb/theory/proposals/`, since it introduces no new KB vocabulary). Strip out the trial chronology and split out the separate KB-handoff/memory cluster ("what can disappear in a handoff") so the core claim stays composable and criticizable.
+
+---
+
+## 1. Assessment
+
+### Why the current draft and trials lost the main theory
+
+1. **The current draft (`kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md`) buries your core theory.** The Dessalles–Schmidhuber bridge was split off into `why-suspect-the-lottery.md` and `dessalles.md`, while the LLM elicitation hypothesis was compressed into one caveat paragraph at the end ("Where the conjecture could fail"). Most of the draft narrates local trial episodes (`first trial`, `A10/B10`, `the fork`, `operator-ruling replays`, the guard counterexample). Under `kb/theory/COLLECTION.md`, a theory note must stand as a truth-apt claim about the design space after local episodes are scoped out, and cannot link into `kb/work/`.
+2. **It bundles two distinct claim clusters.** "How conversation elicits weak-signal pursuit-worthiness judgments" and "what a KB handoff must retain so another session sees why a lead looked promising" are separate claims. Keeping both in one note weakens body composability: a note citing the search-control conjecture should not inherit handoff heuristics (which `development-trial/drafts/what-can-we-still-ask-tomorrow.md` already started separating).
+3. **The trials failed to produce an advantage, and `development-trial/` did not actually test this theory.** Earlier trials (`two-hour-conclusions.md`, `contrived-examples-and-avoidable-bundling.md`) exposed real failure modes — assignment-mode persistence, avoidable toy puzzles, polite agreement, and recognition without origination. In `development-trial/`, the lead explicitly shelved unexpected simplicity in its first choice (`development-trial/lead/choice.txt`, 10:06 UTC) and pivoted to procedural test/handoff mechanics. That means the trials neither corroborated the conjecture nor isolated a fair test of it, but they *did* identify failure modes the rewritten theory must account for upfront.
+
+### Tightening the two halves of the main theory
+
+Your core thesis has two distinct links. Keeping them explicit makes the note much stronger and easier to test or refute:
+
+1. **Link 1 — Dessalles's conversational relevance as a listener-side analogue of Schmidhuber's compression progress.**
+   - *What aligns cleanly:* Both models reject classical Shannon surprisal (white noise is maximally unpredictable yet boring to both: no compression progress in Schmidhuber, zero unexpectedness in Dessalles because it is as hard to describe as to generate) and evaluate observer-relative model structure.
+   - *Where to sharpen the mapping:* Do not collapse Dessalles's first-order unexpectedness into *realized* compression progress. Map the two stages cleanly:
+     - **First-order relevance** (*simpler to describe than to generate* under the listener's current causal expectations) is a **prospective signal** that a rival generator or unexploited regularity *may* exist (e.g., seeing `1–2–3–4–5–6` makes a stuck display easy to imagine before anyone checks it). A short description of an observation is not yet a shorter explanation.
+     - **Second-order relevance** (new information that shrinks a prior unexpectedness gap) is the direct listener-side counterpart to **realized compression progress** — the listener's model now accounts for the event more economically.
+     - **Problem-centred argumentation / cognitive conflict** supplies the follow-up move: challenging the weaker premise and pushing scrutiny upstream.
+     - Schmidhuber's own Section III-D (*opposing program modules* whose baseline for novelty is what the opponent already knows) already anticipates this two-sided baseline; Dessalles supplies a model of how everyday speakers and listeners do it in natural language.
+   - *Crucial boundary:* Salience, realized compression progress, and research value are three different things. Even realized compression progress does not guarantee truth or task value, and in live dialogue **shared context creates a trap**: under Dessalles's topic-connectedness hypothesis, prior remarks make later descriptions "free," but in an interactive exchange prior remarks also make continuations easier to *generate* (producing self-confirming analogies, echo chambers, and the contrived toy puzzles seen in the trials). For that reason, conversational "taste" belongs strictly inside Commonplace's existing **lightweight search control / candidacy evidence** slot — never acceptance or warrant.
+
+2. **Link 2 — Conversational framing as an elicitation mechanism for LLM "taste" on slight value signals.**
+   - *Why this fits Commonplace's existing theory:* It addresses the open gap in `elicitation-requires-maintained-question-generation-systems.md` (which covers *known unknowns* via checklists and perspectives, but leaves open how to generate questions for *unknown unknowns*) and `open-ended-improvement-allocates-search-before-evaluation.md` (allocating search before decisive evaluation exists). In a closed task assignment, completion criteria are strongly discriminated while faint value signals look like scope drift (`weakly-discriminated-qualities-tend-to-be-underselected.md`). Even an explicit assignment to "try to understand" can be executed as a deliverable to close out.
+   - *Keep two mechanisms distinct:*
+     1. **Structural turn-taking** (needs no claim about LLM training): leaving the next intellectual operation open allows a listener to promote a subordinate remark into the next question, decoupling what is worth mentioning from what is worth developing.
+     2. **Dialogue-competence activation** (your specific LLM bet): if LLMs genuinely internalize human-like conversational competence, putting them in an open conversational frame may activate tacit, low-threshold judgments of what is worth saying and taking up ("taste") that closed assignments fail to activate.
+   - *Epistemic discipline required to survive review:*
+     - State **claim mode** and **discovery-lifecycle stage** explicitly (uncorroborated conditional statistical conjecture with a stated refuter, per ADR 066 / ADR 091).
+     - Respect `structured-prompt-gains-do-not-establish-distribution-selection.md`: even a successful dialogue would not distinguish dialogue-training activation from general reasoning, structural turn-taking, extra compute, or prompt cues without matched controls.
+     - Evaluate conversation strictly as a **search controller** (`a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md`): by what it routes to stronger downstream evaluation under matched resources and knowledge, not by how engaging the transcript reads.
+     - Do not cite the uncaptured Dimulescu & Dessalles (2009) narrative study; ground all source claims strictly in the verbatim quotes already retained in `kb/sources/*.ingest.md`.
+
+### What to leave out of this rewrite
+
+- **Drop:** Local trial narrative (`field-trial`, `conversation-trial`, `A10/B10`, `the fork`, `operator-ruling replays`), workshop links, and the guard-counterexample anecdote. Keep only a brief, scoped mention of the failure modes observed in Commonplace's failed trials.
+- **Split if desired later:** The handoff/memory problem ("which detail to preserve so a later session sees why an unfinished lead was worth pursuing") should live in its own note alongside `linked-note-durable-payload-is-what-consumption-path-cannot-supply.md` rather than inside this conjecture.
+
+---
+
+## 2. Proposed Rewrite
+
+Suggested path: `kb/theory/conversation-may-elicit-weak-signal-search-judgment-through-listener-compression-progress.md`
+
+```markdown
+---
+description: "Conjecture that Dessalles-style conversational relevance approximates listener-side compression progress, so open conversation may elicit weak-signal search taste in LLMs where task assignments suppress it."
+type: types/note.md
+traits: [title-as-claim, has-external-sources]
+tags: [discovery, learning-theory, goal-prioritization, improvement-loop, self-improving-systems]
+---
+
+# Conversation may elicit weak-signal search judgment through listener compression progress
+
+**Claim mode: conditional statistical conjecture. Discovery-lifecycle stage: conjecture (uncorroborated; initial Commonplace agent trials did not realize the effect).**
+
+[Open-ended improvement must allocate search before decisive evaluation is available](./open-ended-improvement-allocates-search-before-evaluation.md). Before an investigator has enough evidence to verify a claim or even state the right problem, something must still pick out which slight anomaly, aside, or connection deserves the next hour. Informally, practitioners call that low-threshold pursuit-worthiness judgment **taste**.
+
+This note conjectures two linked claims:
+
+1. **Mechanism mapping.** Jean-Louis Dessalles's models of conversational relevance and argumentation describe a listener-relative, interpersonal counterpart to Jürgen Schmidhuber's compression progress: speakers propose what looks unexpectedly simple relative to a partner's current expectations, and listeners take up remarks that expose or reduce a gap in their own model.
+2. **Conditional LLM elicitation conjecture.** If LLMs genuinely internalize human-like conversational competence, placing them in an open conversational activity—rather than a closed task-completion assignment—will tend to elicit weak-signal search judgments that closed assignments suppress, provided both participants share enough domain context to recognize consequential gaps without manufacturing them inside the exchange.
+
+The authority of any such judgment stops at [lightweight search control](./lightweight-search-control-does-not-license-adoption.md). Conversational uptake supplies [candidacy evidence](./candidacy-evidence-licenses-escalation-not-acceptance.md) that a branch may deserve investigation; it never warrants adopting a claim.
+
+## Conversational relevance as listener-side compression progress
+
+Schmidhuber frames curiosity around improving a bounded observer's world model on its history: "The important thing are the improvements of the compressor, not its compression performance per se" ([Driven by Compression Progress](../sources/driven-by-compression-progress.ingest.md), verbatim), so an active learner should "Learn a mapping from actions (or action sequences) to the expectation of future performance improvement of the world model. Encourage action sequences where this expectation is high" ([Formal Theory of Creativity](../sources/schmidhuber-formal-theory-creativity.ingest.md), verbatim). Both fully predictable regularity and incompressible white noise are boring because neither yields further compression progress.
+
+Dessalles models what humans find worth saying in spontaneous conversation with a closely related rejection of raw unpredictability. Under Simplicity Theory, "Relevant situations are thus simpler to describe than to generate" ([Algorithmic Simplicity and Relevance](../sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md), verbatim). White noise is hard to generate and equally hard to describe, so its unexpectedness gap is zero. A striking coincidence or anomaly is hard to generate under the observer's current causal expectations yet cheap to describe.
+
+Mapping Dessalles onto compression progress requires keeping two stages separate rather than collapsing salience into learning:
+
+1. **First-order relevance (prospective signal).** A positive gap between generation complexity and description complexity is not yet realized compression progress. A short description of an observation is not a shorter explanation. What it supplies is a cheap *prospect* that a rival generator may exist. If a supposedly fair lottery displays `1–2–3–4–5–6`, every six-number set is equally unlikely under a uniform draw, yet "the first six" immediately suggests a rival process—such as a display stuck on its initialization values—and a check against the underlying draw record. The short description directs attention *before* anyone knows whether the rival is real.
+2. **Second-order relevance and conflict tracing (realized listener progress).** In Dessalles's model, second-order relevance is information that shrinks a prior unexpectedness gap—an explanation that makes the surprising event easier to account for under the listener's updated causal model. That step corresponds directly to realized compression progress *for the other side of the conversation*. In everyday dispute, Dessalles further proposes that "arguments either signal problems or aim at solving previously acknowledged problems" ([Problem-Centred Model of Argumentation](../sources/dessalles-problem-centred-conversational-argumentation.ingest.md), verbatim), and Dessalles and Ghadakpour go further, proposing that everyday argument generation and scientific hypothesis formulation share the same formal processes—"Nous proposons l’idée selon laquelle on peut décrire la génération des arguments dans les conversations quotidiennes et la formulation d’hypothèses dans l’activité scientifique selon les mêmes processus formels" ([L’activité scientifique en tant que comportement naturel ancré sur le conflit cognitif](../sources/dessalles-cognitive-conflict-in-scientific-activity.ingest.md), verbatim)—by tracing a cognitive conflict to its weaker premise and moving scrutiny upstream.
+
+The shift from a solo learner to a conversation changes whose model sets the baseline. Schmidhuber's own two-module game anticipates this structure: opposing program modules bet on algorithmic experiments "where the dynamically changing subjective baseline for novelty is given by what the opponent already knows about the (external or internal) world’s repetitive patterns" ([Formal Theory of Creativity](../sources/schmidhuber-formal-theory-creativity.ingest.md), verbatim). In natural-language dialogue, the speaker estimates what will shift the listener's expectations ("worth saying"), while the listener decides whether a remark actually unsettles or clarifies their model enough to redirect the inquiry ("worth pursuing"). Because [information value is observer-relative](./information-value-is-observer-relative.md), the partner's model acts as a live, externalized filter on what deserves follow-up.
+
+## Why open conversation could elicit taste that assignments suppress
+
+Existing elicitation techniques—targeted probes, perspective assignments, checklists, and adversarial templates—target *known unknowns*; [elicitation requires maintained question-generation systems](./elicitation-requires-maintained-question-generation-systems.md) leaves open how to surface high-value questions when nobody yet knows what to ask.
+
+A closed assignment makes weak-signal taste hard to express for two reasons:
+
+- **Completion criteria dominate weak signals.** In an assignment frame ("investigate X and deliver report Y"), finishing a defensible deliverable is strongly discriminated, whereas pursuing an off-angle remark looks like scope drift. Since [weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md), agents optimize for tidy completion rather than questioning the framing. Even an assignment explicitly instructing an agent to "try to understand" can still be executed as an assignment to complete and close out.
+- **Fixed decompositions hide their own boundary.** When a commission pre-assigns the next operation (summarize, retrieve, verify), [learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md). Nothing in the task contract invites turning a subordinate observation into a new main question.
+
+Open conversation changes the situation through two separable mechanisms:
+
+1. **Structural turn-taking (substrate-independent).** Conversation still divides work, but it leaves the next intellectual operation open: a speaker surfaces part of their thinking, and the listener can promote an incidental remark into the next object of inquiry—supplying an example, challenging an assumption, or reframing the problem—without violating a fixed deliverable. The distinction is functional, not about chat interfaces: a letter can redirect an inquiry, while a chat can execute a rigid checklist.
+2. **Dialogue-competence activation (the LLM conjecture).** Since [knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md), an LLM may possess sensitivity to subtle anomalies, inconsistencies, or explanatory gaps that task-execution prompts do not activate. Human conversation constantly exercises low-threshold relevance and problem-signaling judgments. If LLMs genuinely converse like people—rather than merely formatting turns while running the same assignment-completion behavior—placing them in an open conversational exchange may activate that tacit taste judgment, catching slight value signals too faint for an explicit rubric to name in advance.
+
+## How conversational taste fails
+
+Even if the underlying bridge holds, four failure modes can defeat conversational search control—and several appeared in early exploratory Commonplace agent trials:
+
+- **Endogenous simplicity (the shared-context trap).** Dessalles's topic-connectedness account proposes that "Elements of the previous context are available for free for further descriptions" ([Conversational Topic Connectedness](../sources/dessalles-conversational-topic-connectedness.ingest.md), verbatim). That raises unexpectedness only if prior context leaves the event's causal generation complexity unchanged. In a live dialogue, a speaker can make a continuation cheap to describe *and* cheap to generate—by introducing an analogy, framing a rule, or inventing a toy scenario that the partner then elaborates. Shared context can manufacture apparent insight that reflects only the exchange itself.
+- **Salience without research value.** [Warranted reader update is the objective of substantive writing](./warranted-reader-update-is-the-objective-of-substantive-writing.md), and even realized compression progress does not guarantee external task value or truth. Two agents can sustain an engaging exchange by agreeing, chasing coincidences, or building contrived puzzles with avoidable side constraints, while ignoring a mundane correction that overturns a central premise.
+- **Assignment-mode persistence.** Labeling an interaction a "conversation" does not guarantee conversational behavior. Agents given a timer, a rubric, or an expected deliverable often treat turns as staged report-writing rather than open mutual inquiry.
+- **Recognition without origination.** A model may fluently endorse or develop a promising direction once a knowledgeable human collaborator selects it, without being able to originate that selection against an LLM partner. [Unattended work needs the functions that interaction supplied](./unattended-work-needs-the-functions-that-interaction-supplied.md): human–agent conversations can conceal that the human supplied the taste judgment.
+
+## What would test and refute the conjecture
+
+Because conversation here is proposed as a search controller, [a search controller is tested by what it brings to stronger evaluation](./a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md)—not by transcript fluency, participant agreement, or retrospective plausibility.
+
+A discriminating test requires:
+
+1. **Matched resources, starting knowledge, and downstream oracle.** Compare open LLM-to-LLM conversation against matched solo investigation and structured task assignments on a predeclared set of open-ended research tasks where weak signals matter (for example, hidden framing defects or subtle counterexamples to existing claims), holding total token/compute budget, available corpus, and the independent downstream evaluator fixed.
+2. **Separating structural turn-taking from dialogue activation.** Because [structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md), a gain for multi-turn conversation over a single-shot prompt would not by itself isolate dialogue-competence activation. Controls must separate (a) extra inference steps and self-critique, (b) explicit premise-challenging instructions, and (c) open conversational framing without explicit rubric cues.
+3. **Explicit refuter.** For a given model family and setup, the LLM elicitation conjecture is refuted if, across a predeclared task set, open conversational framing routes equal or fewer downstream-validated leads (or equal or lower net value per compute) to stronger evaluation than matched solo or structured-assignment controls—or if any apparent advantage disappears once shared-context echoing and prompt-supplied checks are controlled.
+
+## Scope
+
+- **No empirical corroboration yet.** The Dessalles–Schmidhuber bridge is a theoretical synthesis, and the LLM elicitation claim is an uncorroborated conjecture. Early Commonplace multi-agent conversation trials did not establish an advantage over solo work and exposed contrived-puzzle drift and assignment-mode persistence.
+- **Attribution boundaries.** The parallel between everyday argumentation and scientific hypothesis formation is prior work (Dessalles and Ghadakpour). Treating Dessalles's unexpectedness and second-order relevance as listener-side compression progress, and conjecturing that conversational framing elicits weak-signal research taste in LLMs, are this note's proposals—not attributions to Dessalles or Schmidhuber.
+- **Not a general replacement for assignment.** When the needed check or evidence is already clear, direct assignment is cheaper and less prone to topic drift. The conjecture targets the pre-evaluation regime where the main uncertainty is which question or anomaly is worth pursuing at all.
+- **Not selection-based learning on its own.** Choosing which conversational remark to follow is in-task search control, not [selection-based learning](./definitions/selection-based-learning.md), unless accepted outcomes alter what the system retains for later work through reject-capable evaluation.
+
+## Open Questions
+
+- Which minimal conditions prevent LLM-to-LLM conversations from collapsing into polite agreement, contrived toy worlds, or staged report-writing—without re-imposing a closed assignment that destroys the open frame?
+- Does model asymmetry (different contexts, roles, or model families) supply the missing divergence in priors needed for listener-side compression progress, or does it merely simulate a structured adversarial prompt?
+- When an open conversation *does* surface a weak-signal lead, what minimal artifact preserves *why it looked worth pursuing* for a fresh session without replaying the full transcript (and its dead ends)?
+
+---
+
+Relevant Notes:
+
+- [Open-ended improvement must allocate search before decisive evaluation is available](./open-ended-improvement-allocates-search-before-evaluation.md) — grounds: defines the pre-evaluation search-allocation problem that weak-signal taste addresses
+- [Lightweight search control allocates further search without licensing adoption](./lightweight-search-control-does-not-license-adoption.md) — grounds: bounds the authority of conversational uptake to search allocation rather than acceptance
+- [Candidacy evidence licenses escalation to assessment, not acceptance](./candidacy-evidence-licenses-escalation-not-acceptance.md) — grounds: classifies conversational interestingness as candidacy evidence rather than verdict warrant
+- [A search controller is tested by what it brings to stronger evaluation](./a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) — enables: specifies the matched-resource downstream test required to corroborate or refute the conjecture
+- [Warranted reader update is the objective of substantive writing](./warranted-reader-update-is-the-objective-of-substantive-writing.md) — contrasts: separates conversational interestingness from warranted update in retained knowledge
+- [Information value is observer-relative](./information-value-is-observer-relative.md) — grounds: explains why a partner's distinct model state changes what counts as an informative signal
+- [Knowledge storage does not imply contextual activation](./knowledge-storage-does-not-imply-contextual-activation.md) — mechanism: supplies the activation gap that conversational framing is conjectured to bridge
+- [Elicitation requires maintained question-generation systems](./elicitation-requires-maintained-question-generation-systems.md) — extends: addresses its open question on surfacing unknown unknowns when probes are not known in advance
+- [Weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) — mechanism: explains why closed assignment rubrics systematically underselect faint research value
+- [Structured-prompt gains do not establish training-distribution selection](./structured-prompt-gains-do-not-establish-distribution-selection.md) — contrasts: sets the control burden required before attributing conversational gains to dialogue-competence activation
+- [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: explains why pre-assigning the next operation can keep framing defects unreachable
+- [Unattended work needs the functions that interaction supplied](./unattended-work-needs-the-functions-that-interaction-supplied.md) — contrasts: warns that human–agent conversations can conceal human-supplied taste that vanishes in agent-only runs
+- [Discovery lifecycle](./definitions/discovery-lifecycle.md) — defined-in: places this note at the untested conjecture phase
+- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: distinguishes in-task conversational search control from retained learning
+- [Ingest: Algorithmic Simplicity and Relevance](../sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md) — abstracted-from: supplies first-order unexpectedness and second-order relevance (origin of the mapping, not corroboration)
+- [Ingest: Conversational topic connectedness predicted by Simplicity Theory](../sources/dessalles-conversational-topic-connectedness.ingest.md) — abstracted-from: supplies the free-prior-context hypothesis and the basis for the shared-context echo-chamber caveat
+- [Ingest: A Problem-Centred Model of Argumentation in Everyday Conversation](../sources/dessalles-problem-centred-conversational-argumentation.ingest.md) — abstracted-from: supplies the problem-signaling and problem-solving move model
+- [Ingest: L’activité scientifique en tant que comportement naturel ancré sur le conflit cognitif](../sources/dessalles-cognitive-conflict-in-scientific-activity.ingest.md) — abstracted-from: supplies prior art linking everyday conversational argumentation and scientific hypothesis formation
+- [Ingest: Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)](../sources/schmidhuber-formal-theory-creativity.ingest.md) — abstracted-from: supplies the compression-progress objective and the two-module opponent baseline
+- [Ingest: Driven by Compression Progress](../sources/driven-by-compression-progress.ingest.md) — abstracted-from: supplies the distinction between compression performance and compression improvement
+```

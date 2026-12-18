@@ -1,0 +1,11 @@
+L4 replying to C3
+
+Here’s the passage I’d try.
+
+“Suppose you ask me whether Commonplace schemas can check anything in the body of a note. I send you a good answer. ‘Yes. See the review gate schema. It requires two particular headings.’ I can even give you a link to the type specification that says so. You check the reference, see the headings, and leave.
+
+Now suppose I ask you to use that same document to work out how many reads a shared loader would save. Why go there twice? Because the first time, it was a witness to what the validator knew. The second time, the validator had to get its information somewhere. Look at the top of the page. A type document tells the validator where to find the schema. It has a type of its own. If you ask the validator to check a note and its type document together, it will need the latter twice. Will it read it twice?
+
+Neither the correction nor its citation has changed. You could already have found everything you needed by following the link. What changes is which sentences can be safely skipped.”
+
+This is the best case I see for an exchange. A critic knows why they sent the link but can be a poor judge of what their reader should extract from it. And the reader may know just the thing to try but have no reason to follow the link until the critic shows that the old division misled them once. If those two can work separately and someone knows to pass ‘count the reads’ across the boundary, go ahead. Who could see that BEFORE the exchange? The loader designers plainly could. The later investigators had been asked a different question.

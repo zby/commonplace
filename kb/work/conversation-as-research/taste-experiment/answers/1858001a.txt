@@ -1,0 +1,86 @@
+# Assessment and Proposed Rewrite: `what-is-worth-saying-and-what-is-worth-pursuing.md`
+
+## Assessment
+
+Retain the main claims, but invert the draft's structure. Lead with the theoretical mechanism—**conversational interestingness as anticipated compression progress for the listener, and conversation as a way to elicit pre-formal "taste" in LLMs**—and demote the failed trial episodes from narrative backbone to brief scope/evidence boundaries.
+
+### Why the current draft underperforms
+
+1. **The central mechanism is missing from the main note.** The draft opens with a hedged candidate claim ("The word *interesting* needs work") and leaves the Dessalles–Schmidhuber connection split across [why-suspect-the-lottery.md](why-suspect-the-lottery.md) and [dessalles.md](dessalles.md). Without that bridge, "interestingness" reads as a vague preference rather than a specific epistemic signal.
+2. **The LLM "taste" conjecture is buried.** The hypothesis that dialogue framing elicits a learned judgment capable of catching faint value signals—signals drowned out by assignment-completion prompts—appears only in a late defensive paragraph under *Where the conjecture could fail*.
+3. **Trial narration crowds out transferable claims.** Much of the draft reconstructs what happened in the first field trial and the agent conversation trial. Because those trials did not establish that agent-to-agent conversation outperforms solo work, leading with them makes the note read like an apology for an inconclusive experiment rather than a statement of a design theory.
+4. **The durable structural claims are worth keeping.** Four insights from the draft stand on their own and directly support the main theory:
+   - Commissions—even commissions to "try to understand"—are treated as assignments to complete, whereas conversation leaves the goal open to redirection.
+   - Conversation divides work turn-by-turn without pre-specifying the next operation, which creates a path to notice defects in a fixed decomposition.
+   - Handoffs routinely preserve a claim and its warrant while losing *why anyone wanted to pursue it*.
+   - Conversational appeal and research promise come apart when shared context manufactures cheap surprises.
+
+### What the rewrite changes
+
+- **Anchors "interestingness" in compression progress for the other participant.** Connects Dessalles's *unexpected simplicity* (easier to describe than to generate under the listener's current model) to Schmidhuber's *compression progress*: a speaker looking for something *worth saying* anticipates a place where the partner's model can compress or revise an anomaly; a listener deciding what is *worth pursuing* tests whether that shortcut points to a real improvement in understanding.
+- **States the LLM elicitation conjecture explicitly and keeps its status honest.** Frames conversational "taste" as a learned, pre-formal sensitivity to slight value signals—one that task-completion framing suppresses in favor of checklist satisfaction, and one that the completed trials have not yet reliably triggered in agent-only runs.
+- **Keeps the trials in their proper role.** Cites the field and conversation trials only to illustrate the assignment-completion failure mode and to bound the empirical claim. Leaves worked examples (the lottery, the loader trace) in [why-suspect-the-lottery.md](why-suspect-the-lottery.md) and [../findings-and-theory/conversation-trial/README.md](../findings-and-theory/conversation-trial/README.md).
+
+---
+
+## Proposed Rewrite
+
+```markdown
+# What is worth saying, and what is worth pursuing?
+
+**Candidate claim:** Conversation can direct intellectual search by eliciting pre-formal judgments of prospective value—what is *worth saying* to a partner and what is *worth taking up* next. In a genuine exchange, a speaker looks for remarks that promise **compression progress for the other side of the conversation**, and a listener selects remarks whose implications could improve their shared model. For LLMs trained on human dialogue, conversational framing may elicit this elusive "taste" judgment, catching slight value signals that task-completion prompts drown out.
+
+This is a proposal for a theory note, not an empirical finding that agent conversation outperforms solo inquiry. The completed trials did not show that advantage. What survives is a mechanism worth testing and a set of distinctions for organizing research and KB handoffs.
+
+## Interestingness as compression progress for the listener
+
+In Jean-Louis Dessalles's Simplicity Theory, a remark is interesting when a situation is unexpectedly simple to describe relative to how hard it is to generate under the listener's current model (see [Dessalles reading questions](dessalles.md)). Translated into Jürgen Schmidhuber's [compression-progress framework](../../sources/schmidhuber-formal-theory-creativity.ingest.md), **unexpected simplicity is a candidate signal of anticipated compression progress**—not yet a proved shorter explanation, but a cue that the listener's current account may be missing a simpler generator or a better distinction.
+
+Conversation splits this judgment across two roles:
+
+1. **What is worth saying (speaker).** The speaker filters candidate observations against what the partner already knows and assumes. A remark earns its turn when it exposes an anomaly, a shortcut, or an unstated dependency in the partner's model—something that would meaningfully update that model rather than merely satisfying a rubric.
+2. **What is worth pursuing (listener).** The listener decides whether to absorb the remark as a curiosity or treat it as a live problem. Taking it up redirects what both participants generate next, not just which earlier conclusions survive.
+
+A short description of an anomaly is not yet a shorter explanation, and a striking coincidence can be a dead end (see [Why suspect the lottery?](why-suspect-the-lottery.md)). What the judgment buys is **early attention**: it lets an investigator notice a faint signal before they can state a formal hypothesis or justify a full research plan.
+
+## The LLM "taste" conjecture
+
+If LLMs can genuinely converse as people do, putting them into conversation may elicit a learned judgment of interestingness—*taste*—that ordinary task execution suppresses.
+
+Most agent workflows frame work as an assignment to complete: produce a note, satisfy a checklist, retrieve relevant files, or answer a rubric. Under that framing, the model optimizes for defensible completion. Faint, pre-formal signals—an uneasy aside, a small mismatch between two parts of a system, an observation that feels consequential before its argument is clear—are pruned away because they look like scope drift or unsupported speculation.
+
+Even an assignment explicitly described as "trying to understand" can still be treated as an assignment to complete. In the [first field trial](../findings-and-theory/field-trial/checkpoint.md), agents given broad freedom to develop promising ideas instead invested heavily in making findings individually retrievable and tidy. That was real work permitted by the commission, yet it left much of the original intellectual inquiry untouched.
+
+Conversational framing changes the local objective. Instead of asking *what satisfies the specification*, each participant implicitly asks *what would be worth saying to this partner right now, and what in what they just said is worth following up*. The conjecture is that human dialogue data equips LLMs with sensitivity to very slight value signals under that framing, even when those signals are too weak to survive formal task decomposition.
+
+## A division of work that leaves the next operation open
+
+[Learning inside a fixed decomposition inherits its mistakes](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) explains why optimizing assigned subtasks cannot repair an error in how the problem was carved up. Conversation still divides work—one participant makes part of their thinking available and hands the turn to another—but it **leaves the next operation open**.
+
+A fixed pipeline decides in advance whether the next step is retrieval, drafting, review, or verification. A conversation does not pre-specify whether the next turn will supply a counterexample, challenge a premise, notice a missing dependency, or reframe the question itself. Budget and authority can stay fixed while either participant elevates a subordinate observation and redirects the inquiry.
+
+The distinction is not between chat windows and documents. A letter can redirect a collaboration; a chat can execute a rigid checklist. What matters is whether the exchange permits a participant to change what the problem is in response to what the other side just made visible.
+
+## What handoffs lose when they keep only the answer
+
+A KB can preserve a claim and the evidence to believe it while losing **why anyone wanted to pursue it**. Once an exchange is compressed into a settled summary, the tension that made a remark promising—what the participants expected, what suddenly became hard to explain, and which aside redirected them—disappears.
+
+When a fresh agent fails to pick up an unresolved line of inquiry from a handoff, three distinct causes are in play:
+
+- **Missing context.** The new agent lacks the shared background that made a brief remark consequential.
+- **Wrong activity.** The agent recognizes the lead but treats following it as scope drift against a deliverable deadline.
+- **Recognition without invention.** The agent can endorse a good direction once pointed out, yet rarely originates it (compare the [operator-ruling replays](../replaying-operator-rulings/README.md)).
+
+Preserving research promise across sessions therefore requires retaining more than conclusions. Sometimes a short exchange or the unresolved anomaly itself carries the signal better than a polished recap.
+
+## Where the conjecture fails and what remains open
+
+Conversational interestingness is not the same as research promise:
+
+- **Reader update vs. discovery value.** [Warranted reader update](../../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) measures what a contribution changes for an intended reader. Research promise measures what *pursuing* a lead might uncover. An agent can sustain an engaging exchange through agreeable elaboration, striking coincidences, or contrived puzzles while a dull correction overturns a central premise.
+- **Shared-context echo.** A turn can make its own continuation easy both to describe and to generate. If two participants converge on an analogy inside a shared context, that agreement may reflect conversational momentum rather than an external mechanism.
+- **Simulated conversation is still a commission.** In the [completed conversation trial](../findings-and-theory/conversation-trial/README.md), putting agents into an exchange produced useful reconstructions alongside crossed messages, unestablished critiques, and no demonstrated advantage over solo investigation. Models told to converse may still perform "having an interesting conversation" as an assignment rather than exercising genuine taste.
+- **Training attribution and selection.** Even when a conversational turn catches a real lead, that alone does not distinguish dialogue-learned taste from general reasoning or a knowledgeable partner's selection. Nor is picking a continuation already [selection-based learning](../../theory/definitions/selection-based-learning.md) without an evaluated, retainable change.
+
+**Open question for KB design and future tests:** What separates an exchange where conversational framing surfaces a slight, genuine value signal from one where models merely perform engagement—and which detail from an unfinished inquiry would a competent reader omit from a summary of the answer, yet need to keep in order to continue the research?
+```

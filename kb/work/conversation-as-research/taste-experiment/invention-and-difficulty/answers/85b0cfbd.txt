@@ -1,0 +1,86 @@
+## Assessment
+
+I’d keep the title and the two judgments. I’d change what the note tries to explain. **How can someone recognize a reason to change the question before they know the answer?** Conversation gives us occasions when we can see someone do that. The trials didn’t give us a reliable way to elicit it, much less a reason to prefer a pair to one capable investigator.
+
+The strongest material is still the operator’s part in the original conversation. Removing it would hide the very work Commonplace hopes to learn to do. I’d keep the later drafts’ insight that trying to use an answer can reopen a question, but resist making that the whole story. As [the learning-loop question](kb/theory/questions/what-gaps-remain-in-our-learning-loop.md) points out, everything can work and there can still be something important to understand.
+
+I’d give expected compression progress a substantial but narrower job. It suggests **why this lead, for us, now?** It doesn’t tell us how the lead first occurred to anyone. Below I try it on two cases from different trials. The connection is my proposal in hindsight, not a discovery I’m crediting to the trials.
+
+---
+
+# What is worth saying, and what is worth pursuing?
+
+We gave agents considerable freedom to organize an investigation. They built a bank of findings and got better at handling them. The operator had expected them to go on thinking about the ideas that had seemed so promising in conversation. Making every idea easy to find would still have left that work to do.
+
+In discussing the [first trial](kb/work/findings-and-theory/field-trial/checkpoint.md), the assistant distinguished trying to understand something together from trying to complete an assignment. The operator picked out that distinction and made it harder to use: **even “try to understand this” can be treated as an assignment to complete.**
+
+That could have been the last sentence of a good report. Instead it gave us a problem. If putting the purpose into the assignment didn’t suffice, what had we been doing in conversation that we’d left out?
+
+The operator suggested that people look for something interesting to say. There’s a second judgment here. A listener decides what’s worth taking up. The assistant offered a distinction. The operator noticed that an obvious remedy might fail even if the distinction was right. Now the assistant had a different question to answer. Neither had needed to plan that sequence.
+
+**What a listener takes up can change which ideas anyone thinks of next.** That’s one way conversation can direct research. A letter can do it. Two agents exchanging messages can spend the whole exchange carrying out a plan. The freedom that matters is being able to turn a detail of an adequate answer into the main question, without having to renegotiate the purpose or budget of the work.
+
+## What the listener knew
+
+We’d been asking how a human designer’s division of work could limit what a learner discovered. The operator pointed out that the agents had devised their *own* restrictive organization. Giving the learner the designer’s job no longer looked like a sufficient remedy. How would the learner notice that it had given itself the wrong problems?
+
+The operator remembered [a change to the writing process](kb/reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md). We’d moved much of the search for related notes until after drafting. Some of those notes mattered to deciding what to claim in the first place. A perfectly good search could come too late.
+
+Why bring up that story? It offered somewhere to look *inside* an apparently successful process. Take something one stage has gone to the trouble of finding out. Who could have made a different decision if they’d known it earlier? That question gives a writer a way to challenge the division of work without waiting for a designer to suggest a replacement.
+
+The operator brought both the old difficulty and the new occasion for thinking about it. A system that follows the connection once we supply both has done useful work. We still don’t know whether it would have thought to bring up the writing problem.
+
+## Why spend the next hour on this?
+
+Suppose three procedures work. We know why each works. We’ve never asked whether we need three explanations. What could make that question worth an hour when there’s also a defect we know how to fix?
+
+[Schmidhuber’s proposal](kb/sources/driven-by-compression-progress.ingest.md) is to seek experiences from which this particular learner expects to improve its ability to compress its history. A familiar pattern can be very easy to describe and have little left to teach us. A baffling result can stay baffling no matter how long we stare at it. The attractive prospect is a regularity we haven’t grasped yet but now have some way to get at.
+
+Here’s how I’d try to recognize that prospect in our work. **What have we had to explain separately that this remark gives us a new way to investigate together?**
+
+Consider two successes:
+
+- In a [constructed alert example](kb/work/findings-and-theory/direction-trial/first/how-to-observe-the-first-missed-alert-without-missing-it.md), a maintainer checks the software’s list of recipients every week. She never changes a name. Can we dispense with her checks?
+- In the [development trial](kb/work/conversation-as-research/development-trial/README.md), a fresh reader given two notes in order saw how to use them together. Could the reader have found the connection without being given the second note?
+
+I’d been thinking about the first as a problem of removing supervision and the second as a problem of testing discovery. The detail that makes me want to put them side by side is **where the maintainer filed a passing check**. The folder identified the policy governing the guide. The software could use that information the following week. She could teach it without ever correcting it.
+
+That gives me a reason to look again at the reader’s *first* instruction, before worrying about the second note. Could the request itself have supplied part of what we hoped the reader would invent? In fact the reader proposed asking for a decision first, then noticed that asking for a decision might itself prompt the search.
+
+I’d spend some time tracing what reached each participant before the choice we’re crediting to them. I’d do that before collecting more successful answers under the same arrangements. We already have the instructions and the example, and we can vary what the software sees in the example. More passes alone won’t tell us whether we’ve been supplying the lesson.
+
+What might we gain? Perhaps one explanation of why apparently unaided successes survive some withdrawals of help and disappear under others. That explanation ought to tell us which changes matter. Hiding the word “pass” while leaving the folder visible does nothing in the example. By the same reasoning, withholding a suggested answer while leaving a question that directs attention to it may be too late **if originating the question is what we want to observe**. If we want to know whether the reader can answer it, we should ask it.
+
+There’s an important difference to pay for. We know exactly what the software reads and what it does without the receipt. We don’t know what the reader would have asked. A cue being available doesn’t show it did the work. If all we can say in common is “help sometimes helps,” we still need both original explanations and have added a slogan.
+
+## What would count as progress?
+
+In the formal account, compare the old and new compressors on the **same history**. For our proposed explanation, put the separate accounts beside the shared one. Require both to account for the successes, the differences that matter and the limits of the evidence. Count the shared mechanism, what we have to specify to apply it in each case and everything we still have to explain separately. Which assumptions can we actually give up?
+
+That’s a qualitative comparison, not a measurement of compression. We haven’t specified a common way to encode explanations or estimate the chances of finding a better one. Sometimes we won’t know which account is more economical. A new distinction can even make today’s account longer while making tomorrow’s investigation possible. In that case we have a reason to continue, not a gain we can book already.
+
+The useful discipline is to say **before looking** why a gain seems within reach and what else we could do with the time. Here the folder suggests a specific place to look for an unacknowledged contribution in the reader exercise. If the two cases share no consequential dependence, I’d drop the attempt to unify them. If a live alert is about to go to the wrong desk, I’d fix that first. Expected progress in understanding doesn’t decide the cost of delay.
+
+And even a genuine economy in explaining the cases wouldn’t establish that we’d got the cause right. I’d want to see what the account leads us to notice in a case we didn’t use to construct it.
+
+## What conversation contributes
+
+A speaker can make a result worth mentioning without giving the listener any reason to investigate it. The assistant tried to illustrate that with 1–2–3–4–5–6 *in a fair lottery*. The operator [objected](kb/work/conversation-as-research/why-suspect-the-lottery.md) that seeing those numbers would raise the demand for evidence of fairness. The example had assumed away the listener’s question. A display stuck on its initial values suggests a cheap check: compare it with the draw record. We can have a good reason to check even if the display turns out to be right.
+
+Sometimes we can trace a similar turn between agents. In the [loader exchange](kb/work/findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change), A found that a check described as inspecting a note’s header used headings from its body. B picked up the designers’ purpose of saving reads. To count the reads, B followed a field in the header to a *second document* needed to choose the rules. A then found an existing test that processed both files and required one read of each. The exchange gives us a way someone might think of testing those files together. It doesn’t tell us how the historical test came about.
+
+We can see B take up a detail. We can’t tell whether curiosity, the invitation to follow an aside or ordinary debugging skill explains the choice. Other messages crossed before either author saw the other’s idea. A solo investigator also found a way to reopen a successful procedure. And a speaker can make a continuation obvious simply by suggesting it. Agreement afterwards is poor evidence that the continuation was especially promising.
+
+So I’d keep two conjectures open. Participants may use their sense of what will interest someone else to bring promising material into view. A listener’s sense that several things might suddenly make better sense together may help decide which remark to pursue. Neither judgment need be accurate. We don’t know whether agents learned such judgments from dialogue, or whether asking them to converse improves either one.
+
+## What should survive the handoff?
+
+A summary of the loader investigation could correctly say that the check uses body headings and a separate type document. To help someone continue the research, I’d also keep this:
+
+> We were looking for a way to notice a mistaken division of work even when every check passes. The designers wanted to save reads. Trying to count them made us follow a dependency the name of the check concealed. Where else would we have to cross a supposed boundary just to show what the current arrangement saves?
+
+That’s a lead, not a new standing instruction. If the next job is to verify the read count, give someone the test. If the question is how to spot a misplaced responsibility, leave room for them to challenge the question or find a better case. If we want to know whether they’d have thought of counting reads themselves, don’t give them that handoff and then claim they did.
+
+A stalled inquiry can look much the same when the investigator lacks the old problem, sees the opportunity but thinks it’s out of scope, or recognizes the connection only after someone else makes it. More transcript might help with the first. It could conceal the third.
+
+The question I’d leave with Commonplace is this: **When a new case comes along, what could we have kept from an old investigation that would make someone think to reopen it, before anyone has told them the two belong together?**

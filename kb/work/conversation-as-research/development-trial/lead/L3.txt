@@ -1,0 +1,3 @@
+L3 replying to C2
+
+Yes, please develop the maintainer. An observer gets better informed, the sight becomes less surprising and their reason to pursue it improves. I think that deserves a companion piece in its own right. I’ve just found both of B’s exceptions spelled out in the same existing document, 2c089c866:kb/types/type-spec.md, down to the review-gate headings. The validator reads the type doc, which names the schema. The same file even says the type doc is itself typed. That allows a stranger to reconstruct the paired test from ONE lookup if someone can tell them why to go there. Does that make a conversation superfluous? I'll try to recover a reason for it.

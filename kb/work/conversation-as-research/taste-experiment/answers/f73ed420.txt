@@ -1,0 +1,192 @@
+# Assessment and proposed rewrite of `what-is-worth-saying-and-what-is-worth-pursuing.md`
+
+## Recommendation
+
+Retain the main claims from [what-is-worth-saying-and-what-is-worth-pursuing.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md) by rewriting them as **two composable `kb/theory/` notes** rather than promoting the drafts in [development-trial/drafts/](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/work/conversation-as-research/development-trial/README.md) or keeping the workshop draft as a single mixed file:
+
+1. **Primary note (`kb/theory/open-ended-exchange-can-redirect-problem-generation-by-leaving-the-next-operation-unfixed.md`):** retains the research-organization and search-control claims — assignment completion vs. open investigation, leaving the next intellectual operation unfixed so listener uptake redirects *what problem gets generated next*, the split between reader-update interestingness and prospective research promise, the failure modes of conversational appeal (including shared-context echo), and the boundary with [selection-based learning](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/definitions/selection-based-learning.md).
+2. **Companion note (`kb/theory/preserving-a-justified-claim-can-still-lose-why-the-inquiry-was-worth-pursuing.md`):** extracts Section 4's KB-memory claims so downstream notes on handoffs and retention can cite them without importing the conversation-as-search-control conjecture — separating answer-verification payload from inquiry-continuation payload, keeping the three rival explanations of a stalled inquiry handoff, and contrasting targeted continuation cues with both bare summaries and raw transcripts.
+
+Splitting follows [kb/theory/COLLECTION.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/COLLECTION.md#L134-L136) body composability: the first cluster belongs to search control and decomposition revision (`improvement-loop`, `goal-prioritization`, `discovery`), while the second belongs to cross-session retention and handoff diagnosis (`agent-memory`, `context-engineering`, `discovery`). If you want only one note initially, promote Note 1 alone and hold Note 2 until an active memory or handoff design needs it.
+
+---
+
+## Assessment
+
+### Why the trials do not supply the rewrite
+
+- **The earlier trials did not isolate the mechanism.** In [conversation-trial/README.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/work/findings-and-theory/conversation-trial/README.md), the solo investigator (`S`) and the fresh continuation (`F`) reached comparable distinctions independently, and crossed replies (`A3`/`B3`) show no partner effect. The loader trace (`A10`/`B10`) is a retrospective reconstruction, not evidence that dialogue outperforms solo inquiry or that interestingness motivated the turns.
+- **The development trial lost the main claims.** In [development-trial/drafts/](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/work/conversation-as-research/development-trial/README.md), trying to stay grounded in the prior trial records narrowed all three drafts into micro-tactics wrapped in museum-charter (`E3`), loader-cache, and audit-table forensics. In the process, the drafts dropped the starting note's central points: why an assignment worded as "try to understand" can still be executed as an assignment to complete, how an unfixed next operation redirects candidate generation, why reader-update interestingness diverges from research promise, and the three rival explanations of a stalled handoff. Ironically, the trial illustrates the very phenomenon the starting note identified.
+
+### Disposition of claims from the starting draft and companions
+
+| Source material | Disposition | Rationale |
+|---|---|---|
+| Finishing an assignment vs. investigating together ("even an assignment explicitly described as trying to understand can still be treated as an assignment to complete") | **Retain (Note 1)** | Core transferable insight; not already stated in `kb/theory/`. |
+| Leaving the next intellectual operation open lets listener uptake redirect *problem generation*, not just filter earlier ideas; medium-independent (not chat vs. documents) | **Retain & sharpen (Note 1)** | Core structural mechanism; directly addresses the open question in [learning-inside-a-fixed-decomposition-inherits-its-mistakes.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md#L49-L51). |
+| Interestingness as the driver of uptake; lottery / Dessalles / Schmidhuber thread ([why-suspect-the-lottery.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/work/conversation-as-research/why-suspect-the-lottery.md), [dessalles.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/work/conversation-as-research/dessalles.md)) | **Reframe as candidate cue + failure modes (Note 1)** | Separate the structural mechanism (open next operation) from the unverified psychological/LLM conjecture. Retain three sharp distinctions grounded in local ingests: (1) reader update vs. research promise, (2) unexpected simplicity vs. problem-signaling argumentation vs. expected compression progress, and (3) shared-context echo making continuations cheap both to describe and to generate. Drop the lottery narrative and the unverified Dimulescu & Dessalles (2009) reference whose PDF capture failed. |
+| Boundary with [selection-based learning](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/definitions/selection-based-learning.md) and explicit non-claims (no superiority over solo work; no motive attribution; no LLM training attribution) | **Retain as Scope & modality (Note 1)** | Required now that the trials are dropped as support. |
+| ADR 143 case (moving discovery back before writing when information arrived too late) | **Retain as scoped illustration (Note 1)** | Durable `kb/reference/adr/` artifact ([ADR 143](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md)); cite as an illustration of reopening a division of work, not as corroboration of conversational search. |
+| Section 3 (`conversation-trial` A10/B10 loader exchange, fork, solo) and all `kb/work/` links (`field-trial`, `direction-trial`, `replaying-operator-rulings`) | **Cut from theory notes** | [kb/theory/COLLECTION.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/COLLECTION.md#L144) forbids library links into `kb/work/`, and failed trial reconstructions are not corroboration. |
+| Section 4: preserving an answer and its warrant can lose why anyone wanted to pursue it; three rival explanations of a stalled handoff; keeping contrasts/broken expectations vs. full transcripts; closing retention question | **Retain in Companion Note 2** | Cleanly extends `kb/theory/` retention notes without overloading Note 1. Note: do **not** cite [definition-rulings-replay-index-2026-11-21.md](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/reports/retained/definition-rulings-replay-index-2026-11-21.md#L11) for recognition-vs.-invention replay counts — that retained index explicitly states "Nothing here has been replayed"; the counts live only in `kb/work/replaying-operator-rulings/`. State recognition-without-invention as a structural rival hypothesis until replay results are promoted to `kb/reports/retained/`. |
+
+### Fit with existing `kb/theory/` (no duplication)
+
+- [Open-ended improvement allocates search before evaluation](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/open-ended-improvement-allocates-search-before-evaluation.md) and [Lightweight search control does not license adoption](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/lightweight-search-control-does-not-license-adoption.md) establish the search-allocation slot and its authority limit. **Note 1 adds** open-ended exchange as a candidate search-control arrangement that changes *problem formulation* rather than filtering pre-generated branches, and names its failure modes.
+- [Unattended work needs the functions that interaction supplied](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/unattended-work-needs-the-functions-that-interaction-supplied.md) inventories five operator functions (purpose, context, correction, evaluation, stopping). **Note 1 adds** the structural difference between executing a fixed commission (even an exploratory-sounding one) and leaving the next operation open to redirection.
+- [Warranted reader update is the objective of substantive writing](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) defines interestingness relative to a reader's current update. **Note 1 adds** the separation from *research promise* (what pursuing a remark might uncover next).
+- [Design rationale must preserve decision premises its interpreter cannot regenerate](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/design-rationale-must-preserve-unregenerable-decision-premises.md), [A linked note's durable payload is what its consumption path cannot reliably supply](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/linked-note-durable-payload-is-what-consumption-path-cannot-supply.md), [Session history should not be the default next context](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/session-history-should-not-be-the-default-next-context.md), and [Active work state is not retrospective memory or chat history](file:///tmp/cp-inquiry-stDRfIRO/f73ed420/project/kb/theory/active-work-state-is-not-retrospective-memory-or-chat-history.md) cover design modification, recognition cues, trace loading, and task-resume state. **Note 2 adds** the specific distinction between *answer verification* and *inquiry continuation* and the three rival diagnoses of why an inquiry handoff stalls.
+
+---
+
+## Proposed Rewrite 1 (Primary note)
+
+**Suggested path:** `kb/theory/open-ended-exchange-can-redirect-problem-generation-by-leaving-the-next-operation-unfixed.md`
+
+```markdown
+---
+description: "Structural mechanism and open conjecture: leaving the next intellectual operation unfixed lets listener uptake redirect what problem gets generated next, separating open investigation from assignment completion without claiming dialogue beats solo inquiry"
+type: types/note.md
+traits: [title-as-claim, has-external-sources]
+tags: [discovery, learning-theory, improvement-loop, self-improving-systems, goal-prioritization]
+---
+
+# Open-ended exchange can redirect problem generation by leaving the next operation unfixed
+
+This note states a **universal structural claim** about how open-ended exchange differs from assignment completion, paired with **open conjectures** about what cues guide productive redirection and how LLMs behave in dialogue.
+
+In a fixed assignment, the commission determines what counts as finishing. Even an assignment explicitly described as trying to understand a problem can still be executed as an assignment to complete: an investigator delivers a warranted observation, answers the posed question, and stops. In an open-ended exchange, a speaker makes partial thinking available and a listener decides what to take up. Because the next intellectual operation is not fixed in advance, the listener can elevate a subordinate remark into the governing question. That selection changes **which problems and candidates anyone will generate next**, not just which already-generated ideas survive evaluation.
+
+The distinction does not track medium. A letter or asynchronous comment can redirect an investigation; a live chat can execute a fixed checklist. What matters is whether the division of work lets a participant change a remark's importance and redirect the next turn while budget and authority remain fixed.
+
+## Leaving the next operation unfixed exposes a decomposition to revision
+
+[Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) because optimization cannot repair omissions outside its effective update space. That limitation persists even when an agent designs its own initial organization: once subproblems and deliverables are set, improving execution inside them need not surface evidence that the subproblem boundary itself is wrong.
+
+An open-ended exchange still divides work — one participant takes a turn and exposes a claim, observation, or puzzle for another to respond to — without specifying in advance whether the next turn must supply an example, challenge a premise, recall a countercase, invent a distinction, or reopen the division of responsibilities. [ADR 143](../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) illustrates the kind of boundary revision at stake: moving discovery after drafting lowered write-time context cost, until a case where existing architecture notes changed what should be claimed in the first place prompted bringing orientation back before writing. An exchange cannot guarantee noticing such a boundary defect, but leaving the next operation unfixed allows a secondary detail — such as information arriving too late — to become the next object of inquiry rather than a footnote in a finished report.
+
+Within an improvement loop, this places conversational uptake inside [lightweight search control](./lightweight-search-control-does-not-license-adoption.md). Because [open-ended improvement must allocate search before decisive evaluation is available](./open-ended-improvement-allocates-search-before-evaluation.md), an exchange can redirect search allocation toward a newly framed question without licensing adoption of any claim or change.
+
+## Reader-update interestingness and research promise diverge
+
+One conjecture for how participants select what to contribute and what to take up is a judgment of **interestingness**. That word bundles distinct criteria that pull apart in research:
+
+- **Warranted reader update** ([Warranted reader update is the objective of substantive writing](./warranted-reader-update-is-the-objective-of-substantive-writing.md)) concerns what a contribution can reasonably change for an intended reader right now.
+- **Unexpected simplicity** — in Jean-Louis Dessalles's Simplicity Theory, "Relevant situations are thus simpler to describe than to generate." ([Dessalles, Algorithmic Simplicity and Relevance](../sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md), verbatim) — offers a candidate attention cue: a pattern that is cheap to describe under an observer's vocabulary can call the assumed generating process into question before any formal rival explanation exists.
+- **Problem-signaling argumentation** — in Dessalles's argumentation model, "arguments either signal problems or aim at solving previously acknowledged problems" ([Dessalles, A Problem-Centred Model of Argumentation in Everyday Conversation](../sources/dessalles-problem-centred-conversational-argumentation.ingest.md), verbatim) — offers a rival account of redirecting turns that invokes detected incompatibility rather than descriptive simplicity.
+- **Prospective research promise** concerns what *pursuing* a remark might let an investigator discover or test for the effort spent — closer to Jürgen Schmidhuber's distinction between anticipated learning progress ("Learn a mapping from actions (or action sequences) to the expectation of future performance improvement of the world model. Encourage action sequences where this expectation is high." ([Schmidhuber, Formal Theory of Creativity, Fun, and Intrinsic Motivation](../sources/schmidhuber-formal-theory-creativity.ingest.md), verbatim)) and realized compression improvement afterward.
+
+Neither reader-update interestingness nor descriptive unexpectedness entails research promise. A striking observation with no accessible check or rival mechanism can be a poor use of the next hour. Conversely, a dull, unremarkable correction can overturn a central premise.
+
+## Where conversational redirection fails
+
+Leaving the next operation unfixed introduces its own failure modes, which prevent conversational appeal from serving as a proxy for research progress:
+
+- **Entertaining dead ends.** Participants can sustain an engaging exchange by agreeing, elaborating contrived puzzles, or chasing striking coincidences that change no real decision or explanation.
+- **Shared-context echo.** Dessalles models narrative topic connectedness with the hypothesis that "Elements of the previous context are available for free for further descriptions." ([Dessalles, Conversational topic connectedness predicted by Simplicity Theory](../sources/dessalles-conversational-topic-connectedness.ingest.md), verbatim) In dialogue, however, shared context can lower the cost of *generating* a continuation as well as describing it: a striking analogy proposed in one turn makes echoing or extending it cheap in the next. Convergence that is easily explained by the preceding exchange is weak evidence of an independent discovery.
+- **Premature closure on familiar associations.** Shared context can anchor both participants on nearby variations of the current framing and keep them away from a more distant, better question.
+- **Mistaking continuation choice for learning.** Choosing which remark to pursue next is not [selection-based learning](./definitions/selection-based-learning.md) for the participating agent or KB over its retained knowledge unless a candidate change to what the system retains for later work is evaluated, could be rejected, and is retained.
+
+## Scope
+
+- **No superiority claim over independent inquiry.** The structural claim identifies a mechanism by which open-ended exchange can redirect problem generation. It does not claim that conversation outperforms a capable solo investigator, structured review, or explicit task assignment; a solo investigator can also reopen a premise, and conversation adds coordination and context costs.
+- **Uptake is observable; motive is not.** Observing which remark a participant takes up does not establish whether the turn was driven by curiosity, unexpectedness, problem-signaling, compliance with an open-ended prompt, or ordinary debugging skill.
+- **No LLM training attribution.** Whether conversational framing elicits distinct, transferable uptake judgments in language models — beyond general reasoning, explicit prompting, or a knowledgeable partner supplying the selection — is an untested conjecture, not an established property of current models.
+- **Authority remains bounded.** Redirecting a problem in exchange carries only lightweight search-control authority; adopting a resulting claim, procedure, or design still requires independent evaluation and the appropriate decision authority (see [An author should fix what the executor can't determine, not what it will](./fix-what-the-executor-cant-determine-not-what-it-will.md)).
+
+## Open Questions
+
+- Under what conditions does leaving the next intellectual operation open to a two-party exchange surface a consequential decomposition revision that an equal-budget solo investigator or structured review misses?
+- Which observables distinguish a redirecting turn that uncovers a pre-existing structural defect from shared-context echo produced by the exchange itself?
+- Can an agent distinguish a remark that warrants a reader update from one with high prospective research promise before a rival explanation has been formulated?
+
+---
+
+Relevant Notes:
+
+- [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — extends: identifies leaving the next intellectual operation unfixed as one structural route to reopening a subproblem boundary rather than only optimizing inside it
+- [Open-ended improvement must allocate search before decisive evaluation is available](./open-ended-improvement-allocates-search-before-evaluation.md) — grounds: explains why search allocation over problems and branches precedes decisive evaluation
+- [Lightweight search control allocates further search without licensing adoption](./lightweight-search-control-does-not-license-adoption.md) — grounds: bounds conversational redirection to search-allocation authority rather than acceptance
+- [Warranted reader update is the objective of substantive writing](./warranted-reader-update-is-the-objective-of-substantive-writing.md) — contrasts: separates updating a reader now from prospective research promise in choosing what to investigate next
+- [Unattended work needs the functions that interaction supplied](./unattended-work-needs-the-functions-that-interaction-supplied.md) — extends: adds the structural shift from assignment completion to open problem redirection alongside the five interactive operator functions
+- [Natural-language project state may specialize weight-resident search heuristics](./natural-language-project-state-specializes-search-heuristics.md) — contrasts: examines how retained project state specializes search heuristics, whereas this note examines turn-by-turn uptake when the next operation is left unfixed
+- [Conversation vs prompt refinement in agent-to-agent coordination](./conversation-vs-prompt-refinement-in-agent-to-agent-coordination.md) — contrasts: compares conversation and prompt refinement as context-passing choices for a fixed sub-task, whereas this note examines conversation as problem redirection
+- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: supplies the retention and reject-capable evaluation boundary that choosing a conversational continuation does not by itself cross
+- [Preserving a justified claim can still lose why the inquiry was worth pursuing](./preserving-a-justified-claim-can-still-lose-why-the-inquiry-was-worth-pursuing.md) — extends: examines what a KB handoff must retain when an open-ended inquiry moves from live exchange into artifacts
+- [ADR 143: Split authoring into write, edit, and revise with connect marks](../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) — see-also: illustrates reopening a division of work when a later stage repeatedly encountered information needed to frame an earlier claim
+- [Ingest: Algorithmic Simplicity and Relevance](../sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md) — see-also: source for unexpectedness as the gap between generation and description complexity
+- [Ingest: Conversational topic connectedness predicted by Simplicity Theory](../sources/dessalles-conversational-topic-connectedness.ingest.md) — see-also: source for shared-context descriptive savings, used here to identify shared-context echo
+- [Ingest: A Problem-Centred Model of Argumentation in Everyday Conversation](../sources/dessalles-problem-centred-conversational-argumentation.ingest.md) — see-also: rival account of redirecting conversational turns as problem-signaling and problem-solving
+- [Ingest: Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)](../sources/schmidhuber-formal-theory-creativity.ingest.md) — see-also: source separating anticipated world-model improvement from realized compression progress
+```
+
+---
+
+## Proposed Rewrite 2 (Companion handoff note)
+
+**Suggested path:** `kb/theory/preserving-a-justified-claim-can-still-lose-why-the-inquiry-was-worth-pursuing.md`
+
+```markdown
+---
+description: "Distinguishes answer-verification payload from inquiry-continuation payload in KB handoffs, and keeps three rival explanations of a stalled handoff separate before changing what is stored"
+type: types/note.md
+traits: [title-as-claim]
+tags: [agent-memory, context-engineering, discovery, learning-theory]
+---
+
+# Preserving a justified claim can still lose why the inquiry was worth pursuing
+
+This note states a **universal structural distinction** about retained knowledge artifacts, paired with **three rival causal hypotheses** for why a handoff fails to continue an inquiry.
+
+A knowledge base can faithfully preserve an observation, the claim it supports, and the evidence that warrants believing it, while losing **why anyone wanted to pursue it further**. Verifying or applying a settled answer and continuing an unfinished inquiry consume different parts of the same history. A summary written for the first consumer can omit the exact detail the second consumer needs — such as what the participants had expected, what became hard to explain, which contrast separated a trivial case from a live challenge, or which remark redirected the investigation.
+
+This extends the recovery test in [Design rationale must preserve decision premises its interpreter cannot regenerate](./design-rationale-must-preserve-unregenerable-decision-premises.md) from modifying a finished design to continuing an open investigation. The governing question is consumer-specific: **which detail would a competent reader omit from a summary of the answer, yet keep to help someone continue the research?**
+
+## Neither bare conclusions nor raw transcripts solve the handoff cleanly
+
+Storing only the finished conclusion drops the contrasts and rejected moves that gave an idea its direction — for instance, why a counterexample mattered because it challenged a live universal claim, or why an apparently appealing shortcut was rejected as elementary selection rather than a new mechanism. Once only the resulting wording survives, a later reader can verify the wording without seeing what broader commitment is now under pressure.
+
+Replaying the entire preceding conversation is not a free fix either. As [Session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) establishes, keeping a trace for inspection differs from loading it into the next call. Beyond context cost, replaying a full transcript risks locking a fresh investigator into the original exchange's mistaken emphasis or dead-end framing.
+
+For an unfinished line of inquiry, a compact continuation record sits between the two: state the broken expectation, the unresolved tension or live contrast, what else in the KB would have to change if the lead holds, and — when a brief exchange carries a turn that a summary flattens — a short verbatim excerpt rather than the whole transcript. Preserving the reasoning behind past judgments should still leave a later investigator free to disagree with them.
+
+## Keep three rival explanations of a stalled inquiry handoff in play
+
+When a fresh agent reads a retained artifact and fails to carry the inquiry forward, do not attribute the failure to missing memory without separating three distinct explanations:
+
+1. **Missing knowledge or history.** The new investigator lacks the background, prior contrasts, or surrounding project commitments that made a small remark consequential. Adding targeted context or an activation cue (see [A linked note's durable payload is what its consumption path cannot reliably supply](./linked-note-durable-payload-is-what-consumption-path-cannot-supply.md)) addresses this cause.
+2. **Different activity.** The investigator recognizes the opening but treats pursuing it as scope drift because the handoff frames a deliverable to finish rather than an investigation with an unfixed next operation (see [Open-ended exchange can redirect problem generation by leaving the next operation unfixed](./open-ended-exchange-can-redirect-problem-generation-by-leaving-the-next-operation-unfixed.md)). Better summaries do not fix an assignment-completion frame.
+3. **Recognition without invention.** The investigator can endorse and elaborate a promising direction once someone names it, yet rarely originates that redirection unaided. A persuasive retrospective explanation after being shown a target direction is weak evidence of foresight.
+
+Conflating these three causes misdirects KB design: adding more trace context cannot cure an activity mismatch or an invention gap, and tightening a task prompt cannot supply missing project history.
+
+## Scope
+
+- **Consumer-relative omission.** When the next consumer only needs to verify or apply a settled claim, omitting inquiry-continuation material is appropriate compression, not a defect.
+- **No fixed capture template.** Sometimes naming the unresolved problem suffices; sometimes a short contrast or exchange excerpt is needed. This note identifies the distinction and diagnostic test, not a mandatory schema for all notes.
+- **Unmeasured relative prevalence.** The three handoff-failure explanations are structural rivals, not an empirical ranking of which cause dominates in current LLM workflows. Testing them requires holding the retained artifact fixed while varying commission framing, supplied history, and whether the target direction is named or left to originate.
+
+## Open Questions
+
+- Which concrete cases show a detail that a competent summary of the answer omits, yet a fresh investigator uses to take a measurably better next research step?
+- How often do stalled agent handoffs reflect missing history versus an assignment-completion frame versus a recognition-without-invention gap?
+
+---
+
+Relevant Notes:
+
+- [Open-ended exchange can redirect problem generation by leaving the next operation unfixed](./open-ended-exchange-can-redirect-problem-generation-by-leaving-the-next-operation-unfixed.md) — grounds: supplies the activity contrast between open investigation and assignment completion that explains one class of stalled handoffs
+- [Design rationale must preserve decision premises its interpreter cannot regenerate](./design-rationale-must-preserve-unregenerable-decision-premises.md) — extends: applies the consumer-relative recovery test from modifying a finished design to continuing an open inquiry
+- [A linked note's durable payload is what its consumption path cannot reliably supply](./linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) — mechanism: explains how a compact recognition cue or contrast can carry what a bare conclusion omits
+- [Session history should not be the default next context](./session-history-should-not-be-the-default-next-context.md) — grounds: explains why retaining a trace for audit differs from loading full transcripts into the next call
+- [Active work state is not retrospective memory or chat history](./active-work-state-is-not-retrospective-memory-or-chat-history.md) — contrasts: separates task-resume control fields (goal, blockers, closure gates) from the epistemic contrasts and broken expectations that motivate continuing an inquiry
+- [Bottom-up structure inference needs capture at the decision surface, not the state](./structure-inference-needs-capture-at-the-decision-surface.md) — extends: identifies why contrasts and rejected alternatives are cheap to capture during inquiry and hard to reconstruct from finished notes alone
+```
+
+---
+
+## Suggested next steps if you adopt this rewrite
+
+1. Create the two notes under `kb/theory/` (via `cp-skill-write`, or Note 1 alone if you prefer to defer Note 2) and run `commonplace-validate` on each.
+2. Run `cp-skill-connect` after creation to check whether additional `kb/theory/` notes (for example under `goal-prioritization` or `discovery`) should link to either note.
+3. Close `kb/work/conversation-as-research/` once you decide whether any single worked observation from `development-trial/` (such as keeping a borderline scoring answer verbatim when a verdict claims absence of a qualifier) merits a separate narrow note or can retire with the workshop.

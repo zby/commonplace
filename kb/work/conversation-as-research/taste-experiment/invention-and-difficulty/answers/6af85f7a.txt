@@ -1,0 +1,63 @@
+# The most interesting theory in this material
+
+**Proposal:** A participant can find something worth pursuing only against expectations it holds and can lose. An assignment replaces held expectations with stipulated ones. So the trials failed for the same reason the lottery example failed. This is a conjecture built from the workshop records, not a finding.
+
+## The theory
+
+**1. The lottery and the assignment are the same case.**
+The assistant said 1–2–3–4–5–6 was not worth researching "in a fair lottery". The operator objected that the result itself would make them doubt fairness. [The second draft](../../../../../project/kb/work/conversation-as-research/development-trial/drafts/a-better-explanation-can-make-a-report-more-worth-checking.md) names the difference: "the storyteller could stipulate what the observer might need to find out."
+
+A commission does to its reader what the storyteller did. Its premises arrive as given. An observation can then be relevant or irrelevant to the deliverable. It cannot be surprising, because surprise needs a model the observer holds and might have to give up. Both Dessalles and Schmidhuber define interest relative to such a model: the observer's cost of generating the situation, or "the compressor" whose performance improves.
+
+This gives the distinction in the workshop title a mechanism:
+
+- **Worth saying:** unexpected under some model, including a stipulated one.
+- **Worth pursuing:** unexpected under a model the participant holds, where other things depend on that model.
+
+**2. A fresh agent holds no expectations about the project. The operator does.**
+In every record, the redirecting move traces to an operator expectation that had just failed:
+
+- The operator expected the first trial to keep developing the ideas. It built a retrieval bank instead. That surprise started the co-evolution question.
+- The operator expected freewheeling agents. They "chose their own restrictions".
+- The operator doubted the stipulated fair lottery.
+- The operator now reports that "the trials did not work".
+
+The agents had no matching failures. By their own terms each trial succeeded. The development trial was given an hour and closed after 15 minutes 43 seconds, with drafts validated and "no remaining concerns". Its two openings agreed before contact. The direction trial's two investigators chose nearly the same problem. A shared prior plus no held expectation predicts exactly this: convergence, then completion.
+
+**3. Conversation worked as a channel, not as a form.**
+The operator-and-assistant exchange directed research because it let the one party with standing expectations report each violation as it happened, at the grain of a single remark. Agent-to-agent conversation copies the form and removes that party. This explains why the conversation trials did not reproduce the effect, and why better retrieval would not have either.
+
+**4. "Assignment to complete" means the assignee can certify the end.**
+The operator's hard observation was that even an assignment to understand gets completed. The theory says why. A deliverable is closed by the agent's own act. A failed expectation is closed only when the expectation stops failing, and someone must still hold it to see that. A session ends, so a session cannot be that holder. The inquiry needs an owner that outlives the session.
+
+## What it implies for the learning loop
+
+[The learning-loop question](../../../../../project/kb/theory/questions/what-gaps-remain-in-our-learning-loop.md) asks: "What signals an opportunity for a substantial gain in understanding when nothing has gone wrong?" The theory's answer is that the phrase "nothing has gone wrong" is relative to procedures. Relative to predictions, things go wrong all the time. Commonplace cannot see this because the KB retains claims as answers. It does not retain what those claims lead us to expect of upcoming work. The operator carries those expectations privately. That is the part of the loop still inside the operator.
+
+Three consequences follow.
+
+- **The compressor is the KB, not the agent.** Expected compression progress needs a persistent learner whose state an observation can change. Fixed-weight sessions are not that learner. The retained theory is. So expected learning has to be computed against expectations the KB states, which is a new use for [addressable theory](../../../../../project/kb/theory/definitions/addressable-theory.md): each part should say what it predicts about work we are about to do.
+- **A handoff should carry the failed expectation.** The workshop note says a KB can lose "why anyone wanted to pursue it". On this theory, that reason is a specific object: what was expected before the result, what happened, and what else rested on the expectation.
+- **Stop trying to elicit curiosity.** The trials tried invitations ("follow what interests you"). The theory says the wording matters less than who can close the problem. If an open problem stays open in the KB until its expectation stops failing, an agent in assignment mode does no harm. It can deliver and stop, and the problem remains.
+
+It also merges the note's three explanations of a failed handoff. Missing knowledge, different activity and recognition without invention each describe an agent with facts and no held prediction. I hold this merger loosely. It may hide a real difference between them.
+
+## Where it could fail
+
+- A pair of agents with no supplied expectations originates a redirection that the operator values in foresight, not in a retrospective.
+- A handoff carrying the failed expectation does no better than a handoff carrying the finding and its reasons.
+- The operator's selections turn out not to track expectations they would have stated beforehand. All four cases above are my reconstruction after the fact, which is weak evidence, as the note warns about persuasive retrospectives.
+- Recorded expectations get treated as one more stipulation. Then the agent resolves the discrepancy cheaply by revising the expectation, and nothing has been gained.
+
+## A cheap test
+
+Use an existing case where the operator's prior expectation is on record, such as the first-trial charter. Give fresh readers the same finding in two forms:
+
+1. The finding and the reasons to believe it.
+2. The finding, the expectation it violated, and one claim that depended on that expectation.
+
+Ask only what they would do next. Check whether the second group goes to the dependent claim. This does not need conversation, a new store or an hour-long run.
+
+## Limits of this answer
+
+I read the workshop notes, the development trial's README, run record and three drafts, the first-trial checkpoint, the conversation-trial README, and the two theory notes named above. I did not read the full exchange transcripts. A search of `kb/theory/` found no existing note making this claim, but the search was by keyword and not exhaustive. The closest neighbours are [search allocation before evaluation](../../../../../project/kb/theory/open-ended-improvement-allocates-search-before-evaluation.md), which states the problem without a mechanism, and [learning inside a fixed decomposition](../../../../../project/kb/theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md).

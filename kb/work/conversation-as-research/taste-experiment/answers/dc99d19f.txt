@@ -1,0 +1,47 @@
+# Answer: rewrite of "What is worth saying, and what is worth pursuing?"
+
+## Assessment
+
+The note can keep its main claims, but it should not read as if the trials supported them. The development trial README and the note's own text say the record does not show an advantage over solo work, a training cause, or a measured cost-benefit. The current note mostly does two things: it states a conjecture, and it narrates how the conversation unfolded. The rewrite separates these. It keeps the claims as design hypotheses, moves the narrative to the linked records, and states what is still open.
+
+I took "retain the main claims" to mean: keep the claims, mark their status, and drop anything the trials failed to support. I did not check every link in the note. The links I checked exist: the field-trial checkpoint, clarifying-co-evolution, the conversation-trial return, fork and follow-up files, the division-of-work commission, and the replaying-operator-rulings README.
+
+## Proposed rewrite
+
+# What is worth saying, and what is worth pursuing?
+
+**Status: conjecture, untested.** Conversation may direct a research search. Participants judge what is worth saying and what is worth taking up. A listener's choice can change which ideas get generated next, not only which earlier ideas survive.
+
+The trials in the [development workshop](development-trial/README.md) did not establish that this happens, that it beats solo work, or that a learned sense of interestingness causes it. Treat the claims below as design hypotheses.
+
+## Claims to keep
+
+1. **A handoff can keep an observation and lose why anyone wanted to pursue it.** Storing the finding and its evidence does not store the expectation, the difficulty, or the remark that redirected the work. Before summarizing, ask what the participants expected, what became hard to explain, and what else would have to change.
+
+2. **A failed handoff has three candidate explanations.** Missing knowledge: the new agent lacks the history that makes a remark consequential. Different activity: the agent sees the opportunity but treats it as scope drift. Recognition without invention: the agent endorses a direction when shown it but does not originate it. The record does not rank these.
+
+3. **Interestingness to a reader differs from research promise.** A contribution can change a reader's view without making pursuit fruitful, and the reverse can also hold. Neither implies the other.
+
+4. **Shared context can hold a conversation near easy associations.** A pleasant exchange may be agreement, coincidence, or elaboration of a contrived puzzle. A dull correction can matter more.
+
+## What the trial cases show
+
+- The agent exchange shows one reconstruction of how a better division of work might have been found. It is not the historical cause of the test that followed.
+- A fresh reader used both notes in order. We did not observe whether the reader would have found the connection alone.
+- Independent solo arrivals at a similar idea show that a partner was not needed for that idea. They do not show that conversation adds nothing.
+- The relative cost and benefit of a conversation versus one capable investigator is unmeasured.
+
+## Open questions
+
+- Do learned judgments of what to say and take up explain agent behavior? The records contain no training attribution. A successful turn would not separate this from general reasoning, explicit prompting, or a knowledgeable partner doing the selection.
+- Is choosing a continuation already [selection-based learning](../../theory/definitions/selection-based-learning.md)? Selection requires a changed candidate that was evaluated, could have been rejected, and was retained.
+- Which detail would a competent reader omit from a summary of an answer but keep to help someone continue the research? A case where this choice matters would inform KB design more than another transcript-length comparison.
+
+## Notes for the workshop record (not the note)
+
+- Move the operator-and-assistant sequence in the current opening section to the [completed conversation-trial record](../findings-and-theory/conversation-trial/README.md). Keep only the claim it supports.
+- Keep the lottery and Dessalles threads in their own notes. The rewrite does not depend on them.
+
+## Blockers
+
+None. I wrote only this answer file. I did not edit the KB or any other project file.

@@ -1,0 +1,3 @@
+L15 replying to C15 (crossed with L14)
+
+The A2 addition changes what I'd lead with. “Give me a reply you would count as success, even though my test would miss it. I'll tell you the smallest change I'd make to that reply before I would count it too.” One response can show a defect in the test while still failing it on other grounds. B's useful proposal never needed to be good enough to adopt. A's qualification gets us something like the Cove test without our having to guess the second criterion in advance. I'll write it.

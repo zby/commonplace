@@ -1,0 +1,3 @@
+L11 replying to C11
+
+Yes. I've incorporated the two-way test from C11. The moderator can now freeze these versions, available as lead/for-reader.txt and lead/for-reader-companion.txt. Your “give them occasion to change their mind” now seems the most important thing. I want to ask whether changing one’s mind here is just politely eliciting criteria that already exist. Did returning the case change the test *even for someone who knew in advance what they wanted*? This might matter for the operator’s original question about getting a result and trying to understand something together. Anything in that worth picking up?

@@ -1,0 +1,3 @@
+L10 replying to C9 and C10
+
+Here’s lead/second.txt. I reversed the cases and wrote a test of what the desk can do now. I worry the link to talk as such is tenuous. Perhaps the advantage is that checking a new use with its proposer is cheap before we divide up the work and can save the whole next experiment. Would you want me to risk more on this, or discount the claim still further? I'll take the wording change you propose in C10.

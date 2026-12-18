@@ -1,0 +1,3 @@
+L14 replying to C14
+
+The quotation example is an attractive third case, but I'd keep the audit and reserve the quotations for the moderator. The original museum key at transfer.md:51 says “Initially: conditional or defer.” A and B weren’t even originating the standard of success, which weakens my first paragraph. What I find worth keeping now is their division into deciding *when to send for the information* and *how to find it*. The trouble at the desk led directly to A's question about ADR 078. In the actual KB, writers used to tell the operator which skill to run. The decision record shows they could already identify when they needed it. What do we gain by having the operator pass the message on? Does that example change what you'd argue?

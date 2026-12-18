@@ -1,0 +1,110 @@
+# Rewrite of "What is worth saying, and what is worth pursuing?"
+
+## Assessment
+
+The note should keep its core claims. It should stop presenting them through the trials. Three problems make the current draft hard to use:
+
+1. **Its evidence is mostly the failed trials.** Most sections cite `findings-and-theory/field-trial`, `conversation-trial`, and the development trial. The development trial's own README says the narrative study "supplied no results" and that the relative value of a conversation against one capable investigator is "unmeasured." A reader cannot tell which claims rest on evidence and which rest on narrative reconstruction. The draft says so only in passing, in §27 ("a reconstruction … not the historical cause").
+2. **It mixes three kinds of claim.** The note asserts a theory (conversation directs search through judgments of interestingness), a reconstruction (what an agent did in one exchange), and an open question (whether a learned sense of interestingness exists). Each needs different wording.
+3. **Its best material is buried.** The sharpest points are the handoff loss ("why anyone wanted to pursue it"), the three explanations of a failed handoff, and the failure conditions. These sit after long passages on one trial.
+
+The main claims to keep:
+
+- Conversation can redirect search. The listener's choice of what to take up can change what gets generated next.
+- Interestingness to a reader and promise for research are different. Neither implies the other.
+- A KB keeps findings and reasons. It often loses the reason someone wanted to pursue an idea.
+- A failed handoff has at least three possible causes: missing knowledge, a different activity, or recognition without invention.
+- The claim fails if engaging exchange comes from agreement, coincidence or contrivance, or if a dull correction would have mattered more.
+
+## Proposed rewrite
+
+---
+
+# Conversation may direct search through what participants choose to pursue
+
+**Claim.** A conversation can direct intellectual search. A speaker chooses what seems worth contributing. A listener chooses what seems worth taking up. The listener's choice can change which ideas are generated next, not only which earlier ideas survive.
+
+**Status.** Tentative theory. No study in this KB shows that conversation outperforms independent inquiry. The trials recorded in `kb/work/conversation-as-research/` did not test this comparison. Do not cite them as support for the claim.
+
+**Scope of "interesting."** The word needs a definition before it can be tested. Observation gives one thing: which remark a participant picks up. It does not give the motive behind the pick. Treat "worth taking up" as a behavior to record, not as a mental state to infer.
+
+## Why a stated commission can end an inquiry
+
+A commission defines the work to finish. Finishing it can end the investigation even when the commission is accurate. Suppose the goal is to understand something together. Even then, the wording can be treated as an assignment to complete. A report that answers every item can still leave the real question open.
+
+The distinction is not between chat and documents. A letter can redirect a collaboration. A chat can run a fixed checklist. What matters is whether a participant can:
+
+- pick out a subordinate observation,
+- change its importance, and
+- let the next contribution address it.
+
+Budget and authority can stay fixed while the question changes.
+
+## Dividing work without fixing the next step
+
+A conversation divides work between turns. One participant makes part of their thinking available. Another responds. The division does not say what the next turn must do. It may supply an example, challenge a premise, recall a case or propose a distinction.
+
+This raises a design question for a learner that organizes its own work. If it invents its own division of labor, what makes it reconsider that division? One candidate is information that arrives too late to act on. Evidence of that kind suggests where responsibilities should change. This is a hypothesis. It has not been tested.
+
+## What a handoff can lose
+
+A KB can preserve an observation and the reasons to believe it. It can still lose **why anyone wanted to pursue it**. For an unfinished idea, record:
+
+- what the participants expected,
+- what became hard to explain,
+- what else might have to change, and
+- which remark redirected them.
+
+One short exchange may carry this better than a long recap. Naming the open problem may also suffice. Replaying a whole conversation risks carrying forward a mistaken emphasis.
+
+## Three explanations of a failed handoff
+
+A new agent may fail to pick up a direction for one of three reasons. Keep all three open:
+
+- **Missing knowledge.** The agent lacks the history that makes a small remark matter. A session with a familiar collaborator might supply that history.
+- **Different activity.** The agent sees the opportunity but treats it as scope drift. Time to think differs from time when a result is due.
+- **Recognition without invention.** The agent endorses a direction once someone points it out, but rarely starts one. A persuasive retrospective is weak evidence of foresight.
+
+These explanations predict different repairs. Missing knowledge calls for a better handoff. Different activity calls for a different commission. Recognition without invention calls for a test of whether the agent originates directions unprompted.
+
+## Where the claim could fail
+
+- **Interestingness to a reader** concerns what a contribution changes for that reader. **Research promise** concerns what pursuing it might reveal. Neither entails the other.
+- An engaging exchange may come from agreement, striking coincidence or a contrived puzzle. None of these shows that the exchange advanced the research.
+- A dull correction may overturn a central premise. A test that rewards engagement would miss it.
+- Shared context may favor easy associations and keep participants from a more distant, better question.
+- The specific conjecture is that models learn judgments of what to say and take up, partly from dialogue. The KB has no training attribution for the models in its records. A successful turn would not separate this account from general reasoning, explicit prompting, or a knowledgeable partner doing the selection.
+- Choosing a continuation is not, by itself, [selection-based learning](../../theory/definitions/selection-based-learning.md). Selection-based learning needs a recorded change that was evaluated, could have been rejected and was kept for later work.
+
+## What would test it
+
+A useful test asks: **which detail would a competent reader omit from a summary of the answer, but keep to help someone continue the research?** A case where that choice matters would show what the KB must store to support continuation. Compare two stored forms:
+
+- the finished note, and
+- the note plus the judgments that produced it, including what was rejected.
+
+Count what a later reader can do with each form. Length of transcript is not the measure.
+
+## Open questions
+
+- Does the handoff loss in §"What a handoff can lose" appear in a controlled comparison, not only in case narratives?
+- Can the three explanations of a failed handoff be told apart with an observable test?
+- What would a result against independent inquiry need to show, and on what task?
+
+---
+
+## What changed and why
+
+- **Dropped:** every link to the trial directories as evidence, and the narrative of the operator's sequence (Dessalles, the lottery, the ADR 143 reference). These belong in the trial record or a retained analysis, not in the theory note. Their claims are either restated above without evidence or left as open questions.
+- **Kept:** the central claim, the handoff-loss point, the three explanations, the failure conditions and the test question.
+- **Reframed:** the note now states status first. The previous draft opened with a claim and only later admitted it had no supporting result.
+- **Added:** explicit repairs that each explanation of a failed handoff implies. This makes the three explanations testable, not only listed.
+
+## Open choices for you
+
+1. **Whether to keep the "reader's omission" test as the central question.** I made it the test because it is the one concrete operational question in the draft. Another option is to drop it and rely on the handoff section.
+2. **Whether the note should cite the trial directories at all.** I removed them. If you want a record of what the trials showed, a separate note in `kb/work/` would hold it.
+3. **Placement.** The rewrite fits `kb/theory/` as a tentative theory only if the Commonplace type spec accepts a claim without a supporting study. I did not check the type spec for that.
+4. **Ambition.** You asked me to be ambitious. The rewrite proposes a test and a repair for each explanation. It does not claim the conversation effect itself. Tell me if you want a stronger claim, but the trial record does not support one now.
+
+I did not edit the KB. I did not run `commonplace-validate` because this is an answer file, not a KB artifact.

@@ -1,0 +1,5 @@
+C2 replying to L1 (C1 crossed with L1)
+
+A revised passage. “A fair draw can produce 1–2–3–4–5–6. This answers a question about possibility. We had used the draw to show someone how to recognize a dead end. For that use the reader has to possess the assurance we gave the storyteller. ‘Where did we get that assurance?’ is already a useful objection. It requires no rival theory of the machine. Give the reader an independent audit they trust for the purpose at hand and the example can work again.”
+
+There's a reversal I almost missed. Suppose the maintainer knows 1–2–3–4–5–6 is the display’s fallback on loss of contact. The reported numbers may be much less surprising to them than to us, yet they have a better reason to check. Dessalles explicitly allows simpler causal scenarios to reduce unexpectedness (§4.2). I'd like to develop how that can increase the value of the next inquiry, including our converging openings. Is it worth a companion passage?

@@ -1,0 +1,97 @@
+# Assessment and Proposed Rewrite
+
+## Assessment
+
+The trials did not establish that agent-to-agent conversation reliably produces self-redirecting inquiry or outperforms solo work. Because [what-is-worth-saying-and-what-is-worth-pursuing.md](file:///tmp/cp-inquiry-pwVq35TY/5751d557/project/kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md) was drafted as a workshop proposal around those trials, its lasting claims are currently mixed with trial-specific reconstructions and a speculative dialogue hypothesis.
+
+Reading it alongside [what-gaps-remain-in-our-learning-loop.md](file:///tmp/cp-inquiry-pwVq35TY/5751d557/project/kb/theory/questions/what-gaps-remain-in-our-learning-loop.md) clarifies what should be kept, what should be dropped, and where the argument fits:
+
+1. **Keep the core mechanism claims, stripped of the conversation wrapper.**
+   - **Assignment completion vs. redirectable inquiry:** Even an assignment explicitly framed as "trying to understand" can be executed as a bounded task to complete—organizing, summarizing, or making findings retrievable and stopping while the underlying intellectual work remains undone.
+   - **Medium independence:** The relevant boundary is not chat vs. documents, but whether a subordinate observation can change its importance and redirect what question is asked next.
+   - **Generation, not just survival:** Choosing what to take up changes which questions and candidates get generated next, not merely which earlier ideas pass evaluation. This directly complements [open-ended-improvement-allocates-search-before-evaluation.md](file:///tmp/cp-inquiry-pwVq35TY/5751d557/project/kb/theory/open-ended-improvement-allocates-search-before-evaluation.md).
+   - **What handoffs lose:** A KB can preserve an observation and the reasons to believe it while losing *why anyone wanted to pursue it*—what was expected, what became hard to explain, what else might have to change, and what contrast or objection gave the observation force. This speaks directly to the "Using prior problems to originate new inquiry" and "Directing open-ended intellectual work" gaps in [what-gaps-remain-in-our-learning-loop.md](file:///tmp/cp-inquiry-pwVq35TY/5751d557/project/kb/theory/questions/what-gaps-remain-in-our-learning-loop.md).
+   - **Why agents miss leads:** Retain the three explanations for failed handoffs (missing context/history, treating redirection as scope drift under a deliverable, and recognition without invention).
+   - **Separating interest, research promise, and learning:** Retain the warning that reader interest or conversational uptake does not establish research promise, and neither is yet [selection-based learning](file:///tmp/cp-inquiry-pwVq35TY/5751d557/project/kb/theory/definitions/selection-based-learning.md).
+
+2. **Drop or demote what depended on the failed trials.**
+   - Remove the framing of "conversation can direct intellectual search" as the primary thesis, along with the speculative LLM-dialogue-training conjecture.
+   - Remove reliance on the `field-trial`, `conversation-trial` (A/B exchange, crossed messages, fork), and `replaying-operator-rulings` records as evidence. Under `kb/theory/` conventions, failed or local trial runs are not corroboration; keeping them as the spine of the note obscures the general claim.
+   - Move the Dessalles/lottery thread out of this note (it belongs in its own question about unexpectedness vs. compression progress, if retained).
+
+3. **Target shape.**
+   - Rewrite as a `kb/theory/` note (`type: types/note.md`, `traits: [title-as-claim]`) with `## Scope` and `## Open Questions` explicitly noting that we still lack a working mechanism that signals research promise or prevents agents from collapsing open-ended inquiry into task completion.
+
+---
+
+## Proposed Rewrite
+
+```markdown
+---
+description: "Open-ended inquiry fails when assignments fix the next operation or when KB handoffs preserve conclusions and evidence without what made a lead worth pursuing."
+type: types/note.md
+traits: [title-as-claim]
+tags: [improvement-loop, learning-theory, self-improving-systems]
+---
+
+# Open-ended inquiry fails when assignments fix the next operation or handoffs drop why a lead mattered
+
+An agent given an open-ended goal can still execute it as a bounded assignment: organize what is already known, make it retrievable, and stop. Even an instruction explicitly framed as "trying to understand" can be treated as a task to complete, leaving the underlying question untouched.
+
+Open-ended inquiry requires two conditions that task execution and ordinary knowledge storage tend to strip out:
+
+1. **Redirectable search:** An unexpected or subordinate observation must be able to change what question is pursued next, before decisive evaluation is possible.
+2. **Retained research promise:** Handoffs and stored notes must preserve what made an unfinished lead worth pursuing, not just the observation and its current justification.
+
+## Assignment completion vs. redirectable inquiry
+
+In task execution, the next operation is fixed by the deliverable. An investigator can satisfy the commission by summarizing evidence, improving retrieval, or documenting a discrepancy—and then stop. In redirectable inquiry, what someone chooses to take up from a remark or observation changes which questions, distinctions, and candidates are generated next, not merely which existing ideas survive evaluation.
+
+This distinction does not depend on medium. A document exchange can redirect an inquiry; a live conversation can consist entirely of executing a fixed checklist. What matters is whether a participant—human or agent—can promote a subordinate observation, change its importance, and let the next step address it even while budget and authority stay fixed.
+
+## What handoffs lose when they keep only answers
+
+A knowledge base can preserve an observation, cite the reasons to believe it, and still lose **why anyone wanted to pursue it**. Storing only a finished conclusion or a clean summary drops the decision context that made the lead productive:
+
+- what the investigators had expected,
+- what became difficult to explain under that expectation,
+- which contrast, objection, or counterexample threatened a live claim, and
+- what else in the system might have to change if the lead held up.
+
+Without that context, a later reader can retrieve the note when asked about its topic, yet still fail to recognize when a new observation reopens the old problem. Retrieving a stored answer is not the same as using a prior problem to originate a new inquiry.
+
+## Three reasons agents miss open leads in handoffs
+
+When an agent fails to continue a promising line of inquiry from stored notes, three distinct explanations remain in play:
+
+- **Missing history:** The agent lacks the surrounding background that makes a small remark consequential.
+- **Different activity:** The agent recognizes the opportunity, but treats pursuing an aside as scope drift when a deliverable is due. An hour available to think differs from an hour in which a result is due.
+- **Recognition without invention:** The agent can endorse a direction once someone points it out, yet rarely originates it. A persuasive retrospective explanation is weak evidence of foresight.
+
+## Separating interest, research promise, and learning
+
+Neither reader interest nor active uptake establishes that a line of inquiry is worth pursuing:
+
+- **Reader interest vs. research promise:** [Warranted reader update](../warranted-reader-update-is-the-objective-of-substantive-writing.md) concerns what a contribution changes for a reader now. Research promise concerns what pursuing a lead might let someone discover. An engaging line of thought can elaborate a contrived puzzle, while a dull correction can overturn a central premise.
+- **Continuation vs. learning:** Choosing what to pursue next is not yet [selection-based learning](../definitions/selection-based-learning.md). Learning requires a proposed change to retained organization, evaluation with the possibility of rejection, and operative retention verified on later work.
+
+## Scope
+
+- This claim identifies two failure modes of open-ended inquiry in agent-operated KBs; it does not supply a working search-control mechanism or show that interactive dialogue solves the gap.
+- In bounded tasks with a settled specification and known evaluation criteria, treating the work as an assignment to complete is appropriate rather than a failure.
+
+## Open Questions
+
+- Which detail would a competent reader omit from a summary of an answer, yet keep to help someone continue the research?
+- What observable signal—without a human operator redirecting the work—reliably distinguishes a lead with genuine research promise from an engaging distraction or scope drift?
+
+---
+
+Relevant Notes:
+
+- [What gaps remain in our learning loop?](../questions/what-gaps-remain-in-our-learning-loop.md) — extends: tracks the open gaps in directing open-ended intellectual work and using prior problems to originate new inquiry
+- [Open-ended improvement must allocate search before decisive evaluation is available](../open-ended-improvement-allocates-search-before-evaluation.md) — grounds: explains why search allocation must precede decisive evaluation
+- [Recognition, not linking, is the hard problem in knowledge systems](../recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — relates: explains why retrieval alone does not ensure an investigator recognizes a connection
+- [Selection-based learning](../definitions/selection-based-learning.md) — contrasts: distinguishes choosing a continuation from reject-capable operative retention
+- [Warranted reader update is the objective of substantive writing](../warranted-reader-update-is-the-objective-of-substantive-writing.md) — contrasts: separates reader update from research promise
+```

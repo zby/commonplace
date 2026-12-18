@@ -1,0 +1,5 @@
+12f5ca07c41964a404422b0333d673b86735491b98b3cbcca4c45962d0a90eb0  kb/sources/.snapshots/dessalles-algorithmic-simplicity-and-relevance.md
+693028baca5f787161b7015b71473c32610d5db23062a644eb8a531bbf7fe3f9  kb/sources/.snapshots/dessalles-cognitive-conflict-in-scientific-activity.md
+d50215ea768d31dbd5889f3b37a6cafff4ef9735edbdba2c7602cc448a93a47d  kb/sources/.snapshots/dessalles-conversational-topic-connectedness.md
+2519403ed61e799cc3ee4aa3275f28c003eda1cf94f61790ee70e71cddc787b6  kb/sources/.snapshots/dessalles-problem-centred-conversational-argumentation.md
+260f63e52578ab7c128cdd2fd7ab5b4d450d5e9aa6830a3e5173efdbdf4f73a6  kb/sources/.snapshots/schmidhuber-formal-theory-creativity.md

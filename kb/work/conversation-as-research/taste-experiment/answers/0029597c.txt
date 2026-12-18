@@ -1,0 +1,105 @@
+## Assessment
+
+I’d keep the conjecture about interestingness and give it a harder job. **How do we come to want an explanation of something we were quite content to take for granted a minute ago?** That happened several times in the original conversation. It’s the part I’d most regret losing.
+
+The [first two hours](../findings-and-theory/two-hour-conclusions.md) improved the store without developing the ideas the operator cared about. The [later authors](development-trial/lead/choice.txt) made an intelligible choice of their own: pursue what a reader could do with an answer rather than why something in it caught their attention. Their [drafts](development-trial/README.md) give us useful advice about testing and preserving answers. I wouldn’t substitute them for the original. We can get better at following up a lead someone has already picked out and still have very little to say about where leads come from. We did something rather like that twice.
+
+I’d bring the lottery into the main argument, make the operator a participant whose intellectual contribution needs explaining, and use the strongest agent exchange to put a limit on the theory. Here’s the replacement I’d propose. Links are relative to the original draft.
+
+---
+
+# What is worth saying, and what is worth pursuing?
+
+I wanted an example of something worth mentioning in conversation but hardly worth investigating. Suppose the winning numbers in a fair lottery are 1, 2, 3, 4, 5, 6. Every particular set is equally unlikely. What more is there to find out?
+
+The operator [objected](why-suspect-the-lottery.md). After seeing those numbers, it would take considerably more evidence to persuade him the lottery was fair.
+
+I had put the fairness of the lottery among the things we knew so that we could discuss the interestingness of the result. He wanted to put it among the things the result gave us reason to investigate.
+
+**A speaker tries to think of something worth saying. A listener hears something worth pursuing. They need not be interested in the same thing.** I suspect that much of the value of conversation for research comes from what happens when they aren’t.
+
+## An example can be better than the point it was meant to make
+
+Why those six numbers? I needed a set you’d recognize immediately as remarkable. *The first six* will do. Now imagine a results screen that starts up showing the first six numbers until the actual result comes in. Suddenly we have an excellent explanation of the report. We also have a reason to telephone the draw office before publishing it.
+
+The faulty screen is a conjecture, not part of the operator’s objection. Notice how little the objection needed to accomplish. It didn’t have to supply a rival explanation. It made finding one the next piece of work. And the very feature I’d chosen to make the example tell well suggested a process that might have produced the report.
+
+That gives us a possible connection between the two judgments. [Dessalles proposes](dessalles.md) that a situation can attract interest when it is easier to describe than we’d expect from the difficulty of producing it. Here’s a use a listener might make of the discrepancy. **What would make it as easy to produce as it is to describe?** Sometimes the answer will be a process we ought to have considered all along.
+
+The first six slots of a display are an ordinary place to start filling it. A display stuck at its initial values would give us those numbers over and over. A fair draw faithfully reported would very rarely give us those numbers. Compare the display with the draw record. A discrepancy could clear the draw of this particular suspicion while making the reporting problem urgent.
+
+It matters how we came by the example. If I invented it to catch your attention, you already have a good explanation of why the numbers came out that way. Don’t telephone anyone. And if someone searched decades of results for the best story, we need to know what else would have made a good story. Equal probabilities under the stipulated model were never the error. The error was to suppose we could stipulate which parts of an actual report a listener ought to leave unquestioned.
+
+So a taste for the remarkable might occasionally help us invent explanations. It can also keep us busy explaining the storyteller’s choice of material. And once we have a good explanation, surprise can fall just as the case for investigating gets stronger. We should hesitate to pay a research agent for keeping us surprised.
+
+## Who thought of asking that?
+
+We wanted agents to develop some ideas that had seemed unusually promising in conversation. We gave them considerable freedom to organize the work. They built a store of findings and got better at using it. In one case a reader looking for a decision found a proposed test instead. [Separating the links](../findings-and-theory/field-trial/research/audits.md#first-use-and-one-small-change) helped another reader find the decision. I’d have made that repair too. I can imagine making a great many such repairs without ever working out why the original ideas mattered.
+
+We’d been discussing the danger of people dividing a problem up for a learning system and leaving it to get better at the parts. The operator pointed out that **we’d tried to give the agents a free hand and they’d devised their own restrictions.**
+
+Try answering that as a criticism of the description of the trial. Who made which decisions? How much freedom did the commission really leave? We could put the record straight and go on discussing how much of the organization people ought to design in advance.
+
+Instead, grant the operator’s point as fully as possible. Suppose the system chose *every* part of its organization. On Monday it invents a way of dividing up the work. On Tuesday every improvement it knows how to recognize is an improvement at one of Monday’s jobs. What might happen on Wednesday to make it reconsider Monday’s invention?
+
+Now we have a problem that survives complete success in giving the system a free hand. The [existing argument about fixed divisions of work](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) tells us why some corrections can be out of reach. In our trial the agents were allowed to go back to the original ideas. The puzzle is how a correction that remains available comes to seem worth making, especially while the present arrangement keeps yielding genuine successes.
+
+The operator remembered [a change in how we write notes](../../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md). We’d moved much of the search for related work until after drafting. Some of what you find then bears on what you should have claimed in the first place. Here was somewhere to look for an answer to Wednesday’s question. Follow a useful discovery back to the earliest decision it would have changed. Does the person making that decision ordinarily get to see it in time?
+
+That suggestion has a consequence for our own investigation. By the time we asked whether the store could bring a promising finding back to mind, we’d already decided which work to give the next investigator. **What if the moment we most needed the finding was when we were deciding what to ask the investigator to do?**
+
+## Conversation divides the work without settling what the work will be
+
+One person can afford to say something whose importance they don’t understand because someone else might. The listener can afford to object before they have a replacement because the first speaker can try to construct one. Each gets to see what the other made of their contribution while they can still change their own mind about it.
+
+This is more than taking turns to propose and criticize answers. In the lottery exchange the objection changed what an answer would have to explain. In the discussion of the trial, a remark about who made a decision changed which failure we were trying to understand. Neither listener chose from a list of research proposals. A choice about what to pick up helped determine which proposals anyone would think to make.
+
+That’s an attractive division of intellectual labor when we suspect we’ve asked the wrong question. It’s a poor reason to interrupt someone who already knows which two records to compare. A letter can do the first job. A chat can consist entirely of the second. One investigator can play both parts, especially on returning to an old argument with a new problem in mind. What a second person brings is another chance for a detail to matter for reasons its author didn’t have.
+
+There’s an uncomfortable implication for commissioning research. An assistant trying to understand the disappointing trials contrasted trying to understand something together with trying to accomplish an assignment. The operator picked that out and made it harder: **even “try to understand this” can be treated as an assignment to complete.**
+
+A good report could end with that observation. In our conversation it prompted the question of what people are trying to do when they talk to one another. The operator suggested that they look for interesting things to say. That took us to Dessalles, to the lottery, and eventually to the question of how we invent rival explanations. The account you’re reading is one of the things we thought to try as a result.
+
+There’s no phrase missing from the commission that would have specified that sequence. We can describe it now because somebody kept choosing what was worth another turn.
+
+## An investigator who was ready to stop
+
+Near the end of an [exchange between two agents](../findings-and-theory/conversation-trial/return.md#after-delivery), A had a satisfying example. Designers had said that one part of a program checked the header of a note and other code checked the body. In fact the first part already checked headings in the body. An existing success contradicted the designers’ explanation of their own design. A wrote:
+
+> I’d be inclined to stop on that example unless you see something further.
+
+B went back to what the designers wanted to save: repeated reads of the same files. What did that supposed header check have to read?
+
+Even if it never looked below the header, it would have to open a **second document**. The header names the type of note. The program consults the type document to find out which rules to apply. Many notes can name the same type. Should a program meant to avoid repeated reads keep those documents too? [A went back and found a test](../findings-and-theory/conversation-trial/a/tomorrow.txt) that processes a note and its type document together and expects one read of each.
+
+A had found work the check could do beyond its supposed boundary. B found work it couldn’t do *inside* that boundary without going elsewhere. The difference matters. Correcting the description of what the check can do needn’t change the program. Counting what it must read gives the designer a reason to consider changing what the program keeps.
+
+We can see the reply and the return to the evidence. We can’t tell whether curiosity, a good debugging habit or the explicit invitation to follow an aside deserves the credit. Nor do we know what led the original designers to write the test. Elsewhere [two replies crossed, and a solo investigator found a good way into the larger problem](../findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change). Conversation has no monopoly on the move.
+
+In fact it has a particular liability. An idea can be easy to express because the two of us have just spent an hour assembling the background. That may let us see a connection that would otherwise have escaped us. It may equally explain why we both reach for the same analogy. **The conversation can be excellent at producing an idea and thereby make our agreement about it very poor evidence.** Go back to the files. Did the program actually open the second document?
+
+## What should survive until tomorrow?
+
+Suppose we’d broken off just before B replied. A conscientious summary might have said:
+
+> The designers corrected their account. The schema already checks body headings. A successful check can refute an explanation of why work has to be divided up a certain way.
+
+I’d keep that. To someone deciding what to work on tomorrow I’d add:
+
+> They kept the engineering change. They were trying to save reads. Would getting the explanation wrong have cost them a single read?
+
+That’s my reconstruction, with the benefit of B’s reply. It gives away neither the second document nor the answer. It restores a reason to care about the difference between two explanations that seemed to recommend exactly the same thing. If the next person finds that caching already makes the difference immaterial, I want to hear that too.
+
+A KB that remembers only conclusions will tend to give tomorrow’s investigator yesterday’s reasons for stopping. For unfinished work I’d also keep the point at which someone else wanted to go on. Sometimes that’s a pair of sentences. Sometimes it’s the actual objection, because a paraphrase will quietly put fairness back among the givens. Sometimes the judgment worth preserving is a contrast: we were glad to repair the links, but we wouldn’t have traded the next hour of thinking about the original ideas for another hour of repairs.
+
+There are limits to what memory can buy. Someone who doesn’t know what the designers wanted may need that history. Someone who knows perfectly well may judge a detour irresponsible when a report is due. Someone else may immediately appreciate B’s question and never think to ask anything like it. Giving all three a longer transcript would make it hard to learn which difficulty we had.
+
+I’d leave the next move open when the unresolved issue is *which question deserves the work*, and let the person who notices a difficulty spend some of the available time following it back to evidence. Keep the purpose, budget and permissions clear. Once we know we need a count of reads, ask for the count. Reopen the question if doing the count teaches us something that changes what we’d count or why. A promising turn earns a chance to find out; it doesn’t earn a place among the conclusions.
+
+## The wager about agents
+
+The stronger conjecture is that an agent may already be better at finding something interesting to say to a particular interlocutor, and at recognizing what to take up in a reply, than at choosing promising research from a standing list. Perhaps some of that judgment was learned from dialogue. We don’t know that about these models. And in the conversation that gave rise to this note, the operator repeatedly supplied the consequential choice. We may have mistaken a collaborator’s skill for a property of the arrangement.
+
+Here’s where I’d look for my mistake. Give an investigator A’s account up to the offer to stop, with the designers’ purpose still visible. Don’t ask what the check reads. See what, if anything, they want to know before leaving the case, and let them find out. A different question that exposes a consequential mistake would be a better result than an elegant imitation of B. If the good questions come only after a knowledgeable partner supplies them, we have a reason to keep that partner involved in choosing the work. If the short account does just as well, we have a reason to keep less conversation. Neither outcome would tell us how a model acquired the ability.
+
+What I’d most like a research KB to remember is something we’re liable to edit out of a good explanation: **what we’d been perfectly happy to assume, until somebody made us curious about it.**

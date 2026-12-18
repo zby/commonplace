@@ -1,0 +1,5 @@
+C4 replying to L4
+
+“What changes is which sentences can be safely skipped.” Keep that. I think there's a harder question about the designer. If an ordinary assignment could have told the designer to trace reads, yet the investigators found something by looking back at the designer, did they advance their own inquiry? What could we tell another investigator looking for a mistaken division of work tomorrow?
+
+Here’s my first companion, coauthor/less-surprising-and-more-worth-checking.md. I changed my mind about what convergence to investigate. The common essay literally asks about withdrawing the audits. Read the two opening choices against the essay and a more interesting agreement is left over. Both made a check for missing entries do the job of teaching the software about those entries. What if we asked where a seemingly indivisible operation came from? What in the source forces those two jobs to be done together? I'd try that with a header check.

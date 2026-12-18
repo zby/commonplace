@@ -1,0 +1,74 @@
+# Assessment and Proposed Rewrite: `what-is-worth-saying-and-what-is-worth-pursuing.md`
+
+## Assessment
+
+The trials did not establish that conversation outperforms solo work, that LLM dialogue habits select good research problems, or that open-ended agent exchanges reliably avoid contrived puzzles (`conversation-trial/README.md`, `conversation-trial/fork.md`, `contrived-examples-and-avoidable-bundling.md`, `two-hour-conclusions.md`). Tying the note's main claims to "conversation directs intellectual search through judgments of interestingness" makes the whole piece vulnerable to a trial failure that does not actually touch its core insights.
+
+What survives from [what-is-worth-saying-and-what-is-worth-pursuing.md](kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md) is a set of **medium-independent claims about problem selection and research continuation**:
+
+1. **Uptake changes what gets generated next, not just what survives.** Elevating a subordinate observation or anomaly redirects the investigation itself; filtering finished answers only prunes within the current question.
+2. **Assignment completion suppresses redirection.** Even an inquiry explicitly commissioned as "trying to understand" can be executed as an assignment to complete—delivering a defensible report and stopping rather than letting an anomaly change the question.
+3. **Leaving the next operation open can expose a mistaken decomposition.** A division of work that does not pre-specify the next intellectual move (example, premise challenge, dependency trace) lets a mundane question—such as what a check actually has to read—reveal that the current split of responsibilities is wrong.
+4. **Handoffs can keep justification and still lose research promise.** A KB can preserve an observation and the reasons to believe it while losing *why anyone wanted to pursue it* (the violated expectation, the contrast with a rejected alternative, and what else might have to change).
+5. **Interestingness does not entail research promise.** What makes a remark striking or easy to continue in context (including shared-context shortcuts and contrived puzzles) is distinct from what will yield a better explanation; a dull correction can matter more than an engaging lead.
+
+### What to change in the rewrite
+
+- **Decouple the thesis from conversation and "interestingness."** Lead with problem selection and continuation across steps/handoffs. Treat dialogue as one setting where uptake is visible, not as a proven mechanism or a privileged medium (the current draft already notes in line 15 that a letter can redirect and a chat can execute a checklist).
+- **Drop the trial blow-by-blow and unattributed LLM speculation.** Replace "the operator expected... the assistant contrasted... the operator suggested..." with direct claims and concrete cases. Drop the ungrounded speculation about LLM dialogue-training attribution, or reduce it to a brief scope boundary.
+- **Keep the `kb-graph-loader` / `resolve_type` case as a structural example, not a causal claim.** Present it as an illustration of how tracing a mundane dependency ("what did this header check actually have to read?") reopens a division of work, while keeping the explicit caveat that this is a retrospective reconstruction of the code, not the historical cause of the commit.
+- **Retain the handoff diagnosis and the closing KB question.** The three explanations of a failed handoff (missing knowledge, different activity, recognition without invention) and the closing question (*which detail would a competent reader omit from a summary of the answer but keep to help someone continue the research?*) are directly actionable for KB design regardless of how the conversational trials turned out.
+
+---
+
+## Proposed Rewrite
+
+```markdown
+# Selecting what to pursue next, and keeping that reason alive
+
+**Candidate claim:** Intellectual search depends on choosing which observation or anomaly to elevate into the next question, not only on evaluating finished answers. Selecting a subordinate detail for follow-up changes which ideas get generated next. A knowledge base that records only settled conclusions and their justification can lose the tension that made a line of inquiry worth pursuing.
+
+This is a proposal for a theory note about problem selection and research continuation in a KB. It does not claim that multi-agent conversation outperforms solo investigation, or that conversational appeal predicts research value.
+
+## Trying to understand vs. completing an assignment
+
+An investigator trying to accomplish an assignment can stop as soon as a defensible answer is ready. An investigator trying to understand a phenomenon lets an unexpected detail redirect the question.
+
+The difference is not the medium—a letter can redirect a collaboration, and a chat can execute a fixed checklist—and it is not settled by wording alone. **Even an assignment explicitly described as trying to understand can still be treated as an assignment to complete.** When a task is framed around producing a deliverable, an observation that challenges the framing looks like scope drift rather than a new lead. Budget and authority can stay fixed while the intellectual question changes, provided the activity allows a participant to promote a subordinate observation and let the next step address it.
+
+## Leaving the next operation open to catch a wrong decomposition
+
+[Learning inside a fixed decomposition inherits its mistakes](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) explains why improving performance on assigned subproblems can leave a flawed split of responsibilities intact. Reopening that split requires a division of work that makes part of an investigator's thinking available without pre-specifying whether the next step will supply an example, challenge a premise, recall a case, or trace a dependency.
+
+Consider a concrete case from Commonplace's own history:
+
+- In [the graph-loader documentation](../findings-and-theory/conversation-trial/return.md#a-after-fs-challenge), an early account divided validation into schema checks on the header and handwritten checks on the body. Later inspection of the code showed both halves of that boundary were wrong: the schema already checked body headings, and resolving which schema to apply required opening a *second document* (the type specification) to read its metadata. Asking a mundane implementation question—"what did one supposed header check actually have to read?"—exposes the missing dependency and gives designers a reason to reconsider what the loader should cache or include. (This is a retrospective reconstruction from the code and commits, not a record of what prompted the historical change.)
+- Similarly, [bringing discovery back before writing](../../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md) arose when information needed to decide *what to claim* was only being sought after drafting had already fixed the claim.
+
+In both cases, the move that reopens the decomposition is turning a local detail—an extra read, a late arrival of evidence—into a question about where the boundary between jobs was drawn.
+
+## What can disappear in a handoff
+
+A KB can preserve an observation and the reasons to believe it while still losing **why anyone wanted to pursue it**. For an unfinished line of inquiry, storing only the current claim omits what made the next step urgent: what was expected, what became difficult to explain, what else might have to change, and which anomaly redirected attention.
+
+Three distinct failures can break a handoff even when the written record is accurate:
+
+- **Missing knowledge.** A new session lacks the background or contrasts that make a small remark consequential.
+- **Different activity.** A fresh agent recognizes the anomaly but treats pursuing it as scope drift under a completion-oriented commission.
+- **Recognition without invention.** An agent can endorse a direction once pointed out—or construct a persuasive retrospective—without originating it when faced with an open bank of material. Compare the [operator-ruling replays](../replaying-operator-rulings/README.md), where workers more often chose a revised definition when shown both options than they proposed it unaided.
+
+Retaining *contrasts*—why one candidate was rejected, why a counterexample mattered against a live universal claim, or what a rewrite lost—preserves decision-making context that a finished summary strips away. Replaying an entire transcript is not a reliable substitute: it can carry forward a mistaken emphasis or make a local association look more compelling than it is.
+
+## Where judgments of interest fail
+
+[Warranted reader update](../../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) concerns what a contribution changes for a reader. Research promise concerns what *pursuing* a lead might let an investigator discover. Neither entails the other.
+
+- **Engaging ≠ fruitful.** An exchange can sustain momentum by elaborating striking coincidences or constructing contrived puzzles whose difficulty depends on avoidable rules, while a dull correction overturns a central premise.
+- **Shared context lowers the apparent cost of a continuation.** Once two ideas are active in the same context, connecting them can be cheap to express and easy to generate even when the connection reflects the shared framing rather than a common mechanism. Before treating convergence as a discovery, ask what would still have been hard to predict without that shared context (compare [the lottery discussion](why-suspect-the-lottery.md)).
+
+## Scope and open question
+
+These claims are abstracted from Commonplace's workshop trials and retrospective code readings; they do not isolate conversational turn-taking from solo inquiry or measure how often uptake-driven redirection succeeds. Nor is choosing a continuation by itself [selection-based learning](../../theory/definitions/selection-based-learning.md), which requires an evaluated, rejectable change retained for later work.
+
+The practical KB design question that remains open is: **which detail would a competent reader omit from a summary of the answer, yet keep to help someone continue the research?** Identifying cases where preserving that detail changes what a later session investigates will tell us more about KB memory than comparing transcript lengths or conversation formats.
+```

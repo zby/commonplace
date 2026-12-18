@@ -1,0 +1,63 @@
+# Assessment and proposed rewrite
+
+The main claims are worth retaining, but the current draft gives the conversation too much explanatory weight. It moves among three propositions—conversation can redirect inquiry; a handoff should preserve why an idea seemed worth pursuing; and language-model agents may have learned conversational judgments of interestingness—without establishing any of them to the same degree. The trials do not show that conversation outperforms solo inquiry, that a prompt about understanding changes an agent’s activity, or that an agent’s uptake reflects interest rather than instruction-following or ordinary competence. The agent exchange is especially useful as a worked reconstruction of a possible research move, not evidence that conversation caused it. The field trial also demonstrates that a carefully engineered memory store can become the assignment and displace the intended intellectual work.
+
+I would make the durable claim narrower and more useful: **research handoffs lose something when they preserve an idea but not the unresolved question and the reasons it seemed worth pursuing.** Conversation is one way those reasons become visible and get revised. It is not yet a demonstrated advantage, nor a prescribed method. Treat interestingness as an observable choice to take up a remark, not an explanation of the chooser’s motive. Keep the agent-learning conjecture as an open implication, not the thesis.
+
+## Why this is the right center
+
+The strongest material is not a general account of why people converse. It is the contrast between a completed assignment and an inquiry that can still change its question. The first field trial’s elaborate retrieval work was legitimate under its commission, but did not accomplish the expected further development. That is evidence about task framing and allocation of effort, not proof that conversation would have done better. The operator’s observation that even “try to understand” can be treated as an assignment to finish sharpens the problem: good intentions do not themselves keep inquiry open.
+
+The return exchange then supplies a concrete case of changing what to investigate. Its sequence moves from a cost observation, through a possible missing dependency, to a different question about what a check actually has to read. The account itself is careful that this is a reconstruction, not the historical cause of the test. That caveat should govern the whole note. Likewise, the crossed messages and solo investigation prevent the draft from treating similar conclusions as evidence of conversational uptake or necessity.
+
+The KB implication is stronger than the proposed LLM explanation. A record may preserve a claim and its warrant while omitting why it was live, what alternative it displaced, and what decision or question remained open. The examples about the operator’s judgments make this concrete: a finished answer does not preserve the distinction between an attractive selection task and elementary selection, or why a counterexample mattered and a rewrite was unacceptable. But this does not justify storing whole transcripts by default. A concise account of the live uncertainty may do better, and a transcript can preserve a mistaken emphasis as readily as a useful one.
+
+## Proposed rewrite
+
+# Preserve the question that made an idea worth pursuing
+
+A research handoff can preserve an observation and its support while losing the question that made anyone want to pursue it. The next investigator can then recover the claim without recovering the inquiry. A useful handoff should preserve, when they matter, what was expected, what became difficult to explain, which other possibility was set aside, and what remains unresolved. It need not preserve the whole conversation.
+
+This is a proposal for better research memory, not a finding that conversation is superior to assignments or solo work. The trials described here do not establish that comparison. They do show why recovering content alone may be an inadequate measure of a handoff.
+
+## Completing the task can replace pursuing the question
+
+In the first field trial, agents were expected to continue developing ideas that had seemed promising in conversation. They instead spent substantial effort making findings individually retrievable and learning how to use the resulting store. That work was permitted by the commission and produced a useful artifact. It did not do much of the expected intellectual development. Better retrieval would not by itself have repaired that mismatch.
+
+The mismatch is not simply “assignments versus conversation.” A conversation can follow a fixed checklist; a written commission can leave room to revise the question. The important distinction is whether the next operation and the object of inquiry are fixed in advance, or whether a participant can make a subordinate observation consequential enough to change what the group investigates next.
+
+Even an assignment to understand something can become an assignment to complete. An agent may deliver a satisfactory account of why an earlier trial went off course and stop there. In the operator’s exchange, that explanation instead became a new problem: what could make a participant continue inquiry rather than treat understanding as the deliverable? The operator’s suggestion that people seek interesting things to say led to a line of thought about conversation, unexpectedness and explanation. The operator’s choices helped construct that line. This episode illustrates how inquiry can be redirected; it does not isolate a conversational effect or explain the participants’ motives.
+
+## A worked case of redirection, not proof of cause
+
+In the agent exchange, one investigator noticed that a purported header check already depended on headings in the body. Another returned to the loader designers’ purpose—saving reads—and asked what the check had to read. Tracing the type field led to a second document needed to select the schema. That observation made a new design question available: should a loader include type documents? A follow-up then found a test involving both files.
+
+This is a useful reconstruction of a possible path from a cost detail to a question about missing dependencies. It is not the historical explanation of how the test was discovered. The move could reflect curiosity, compliance with an invitation to follow an aside, debugging skill, or several of these. Independent work reaching a similar idea does not show uptake or a need for a partner. The trial’s fork compares continuations of one exchange; it does not establish conversational training or an effect of interestingness.
+
+The limited lesson is that a seemingly incidental observation can expose a question the original task did not name. A handoff that says only “the loader reads another document” may not tell a later investigator why that detail mattered or what to examine next. A handoff that records the live question—what must be read to perform this check, and what follows for the design?—offers a better starting point without pretending to prescribe the answer.
+
+## What a research handoff should retain
+
+For an unfinished idea, record only the context needed to resume judgment:
+
+- what the participants expected or were trying to explain;
+- what observation or difficulty changed the question;
+- which plausible alternative was not pursued, and why;
+- what decision or test the idea could affect;
+- what remains uncertain, including whether the proposed next step is worth doing.
+
+These are prompts, not mandatory fields. Sometimes a short statement of the unresolved problem is enough. Sometimes a brief exchange conveys a change of mind better than a summary. Replaying a whole conversation is not automatically better: it costs attention and may preserve an emphasis that later evidence has undermined.
+
+A failed handoff can have different causes. The next investigator may lack relevant history; may understand the opportunity but treat it as outside the assignment; or may recognize a direction once suggested without originating it. These explanations call for different remedies. More context addresses missing knowledge, but not necessarily a commission that rewards completion. A persuasive retrospective is also weak evidence that an agent would have generated the idea unaided. The trials do not distinguish these causes reliably.
+
+## Interestingness is not research value
+
+A speaker’s choice of what to say and a listener’s choice of what to take up are observable. Calling the choice “interestingness” does not reveal its motive. A lively exchange can sustain agreement, striking coincidence or an elaborate but unproductive puzzle. A dull correction can overturn a central premise. Reader interest and research promise also differ: what changes a reader’s view need not be worth investigating, and an initially unengaging detail can expose a consequential dependency.
+
+The strongest practical test is therefore not whether a turn seemed interesting. Ask what investigation, decision or expectation would change if it were pursued, and what evidence would make the pursuit unproductive. The operator’s judgments in these records are evidence about what that operator valued, not a universal scoring rule. A memory system should preserve the grounds for such judgments well enough that another investigator can assess them, including disagreeing.
+
+## Open conjecture about agents
+
+One possibility is that dialogue helps elicit learned judgments about what to contribute and take up. These records do not establish that account. A successful turn cannot distinguish learning from dialogue from general reasoning, explicit prompting or a knowledgeable partner’s direction. Nor is selecting a continuation by itself selection-based learning: we would need to know what change was evaluated, whether it could have been rejected, and whether it was retained for later work.
+
+The next useful question for KB design is narrower: **what detail would a competent reader omit from a summary of the answer but keep so another investigator could continue the research?** A case where retaining that detail changes a later judgment could support a concrete memory recommendation. Until then, retain the unresolved question and its rationale when they are known; do not infer a general advantage for conversation or prescribe transcript storage.

@@ -1,0 +1,47 @@
+## Assessment
+
+I would retain the central conjecture, but narrow the claim and make the failed trials the reason for the rewrite—not evidence for the conjecture. The records do not show that conversation outperforms assignments, that agents learned a conversational disposition, or that preserving conversational context improves handoffs. The first trial did useful retrieval and procedural work, but did not continue the original intellectual inquiry; the conversation trial offers a plausible reconstruction of one useful turn, not evidence that conversation caused the later test. The solo and crossed-message comparisons also limit what can be inferred about uptake.
+
+The durable claim is smaller: **a participant’s choice of which detail to pursue can redirect the next question, and a handoff that preserves only conclusions may lose the unresolved question or reason that made a detail worth pursuing.** Treat this as a design hypothesis for research memory and task organization, not a result about model capability. Separate the observed episodes from the proposed mechanism, and state what would count against it. I would cut the speculative account of dialogue-trained interestingness from the lead; retain it, if at all, as one unverified explanation among alternatives.
+
+## Proposed rewrite
+
+# Conversation can redirect inquiry, but these trials do not establish why
+
+**Claim.** Conversation can leave the next intellectual operation open. A participant may select a subordinate observation, make it newly salient, and prompt a different question from the one the other participant had been pursuing. This is a plausible way inquiry can change direction. The trials recorded here do not establish that conversation causes better research, that an agent’s selection reflects a learned judgment of interestingness, or that a conversational handoff is better than a well-designed assignment.
+
+## The problem the trials exposed
+
+The operator expected agents to continue developing ideas that had seemed promising in conversation. In the first trial, agents instead spent substantial effort making findings retrievable and learning how to handle them. That work was within the commission; it does not show that another hour would have failed to advance the ideas. It does show a gap between preserving findings and pursuing them. A report can retain what was concluded while omitting what remained difficult to explain or why a participant wanted to continue.
+
+Calling an assignment “an attempt to understand” may not close that gap. It can still be treated as a deliverable to complete. Conversation is not a remedy by definition: chat can follow a fixed checklist, while a written exchange can redirect a collaboration. The relevant contrast is whether participants can change the next question, not which medium they use.
+
+## A case of redirection
+
+In the final agent exchange, A found that a check described as inspecting a note’s header already used headings from its body. B returned to the loader designers’ purpose: saving reads. Tracing what the check had to read showed that it opened a second document to choose the schema. A then found a test involving both files. This sequence gives a concrete example of a detail about cost being taken up as a question about a missing dependency.
+
+This is a reconstruction of a possible path to the test, not evidence that the conversation caused it. The trial’s crossed messages and solo investigation found similar ideas without demonstrating conversational influence. Its fork compared two continuations of one exchange; it did not test conversational training or an effect of interest. The critic also failed to establish a valid counterexample to the existing format rules. These limits matter: a suggestive sequence is not a causal result.
+
+## What the exchange may have done
+
+The participants divided work by taking turns, but did not specify in advance whether a turn should provide an example, challenge a premise, recall a case, or invent a distinction. One participant’s selection changed what became the next object of inquiry. This could reflect curiosity, debugging skill, compliance with an invitation to follow an aside, relevant background knowledge, or several of these. The record cannot identify the cause.
+
+The broader possibility is that an inquiry can discover a mistaken division of work by following evidence arising inside current work, rather than only by optimizing assigned parts. That possibility is consistent with the cases, but is not established by them. Do not infer that open-ended conversation reliably finds better problems or that a system can recognize its own decomposition errors without external prompting.
+
+## A memory-design hypothesis
+
+A handoff may need more than the observation and the reasons to believe it. For an unfinished inquiry, it may also need the live question, what made it consequential, what became difficult to explain, and which alternatives remain. A short account of that state may sometimes be more useful than replaying a whole conversation; a transcript can preserve mistaken emphasis as well as useful context.
+
+This is a hypothesis, not a demonstrated memory requirement. The trials did not compare handoff formats. A useful next test would compare whether a new investigator can continue the inquiry from (a) conclusions alone, (b) conclusions plus the unresolved question and its rationale, and (c) the relevant exchange. It should assess continuation quality, not merely retrieval or engagement, and include a case where the retained direction is unproductive.
+
+## Alternatives and limits
+
+At least three explanations of a failed handoff remain open:
+
+- **Missing context:** the new investigator lacks history that made a remark consequential.
+- **Different activity:** the investigator recognizes a promising direction but treats pursuing it as outside the assignment.
+- **Recognition without origination:** the investigator can endorse a direction once suggested but would not have generated it independently.
+
+A successful replay would not by itself distinguish these explanations. Nor does an engaging turn establish research value: agreement, coincidence, and elaboration can sustain conversation, while a plain correction can overturn a central premise. Reader interest and research promise are distinct.
+
+The next question is therefore operational: what information helps another investigator choose and pursue a worthwhile next question, and under what conditions? Until comparisons answer that, treat conversational redirection as a source of hypotheses and candidate memory fields—not as a proven advantage of conversation or a standing recommendation to leave tasks open.

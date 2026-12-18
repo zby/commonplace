@@ -1,0 +1,62 @@
+# Answer: rewrite of the conversation-as-research starting note
+
+**Recommendation:** Keep the note as a conjecture in `kb/work/conversation-as-research/`. Rewrite it so each claim carries its evidential status. Drop the learned-judgment conjecture from the main claims. The trials did not test the note's central claim, so the rewrite should say so plainly.
+
+**Reading taken:** "The trials did not work" means the trials produced reconstructions and no measured effect. They did not show that conversation changes which research gets pursued. I read "retain the main claims" as keeping the note's theory content and changing its status, not as keeping its evidence.
+
+## Assessment of the current note
+
+- **Stated as fact.** Line 3 says "Conversation can direct intellectual search." The evidence supports only "may."
+- **Unsupported comparison.** Lines 21–23 say one reading of the observation "makes the means of recognizing a mistaken division of work the next object of inquiry." Nothing measures that. Keep it as the author's judgment or cut it.
+- **Trial evidence overstated by position.** Lines 27 and 29 are careful, but the note never says the trials found no effect. A reader could take the agent-exchange case as support.
+- **Open conjecture placed among the claims.** Line 47 concedes there is no training attribution. That concession should sit in the claims list, not at the end.
+- **Good material to keep.** The distinction between interest to a reader and promise for research (line 45), the three explanations of a failed handoff (lines 35–39), and the closing question (line 49).
+
+## Evidence the trials actually produced
+
+- **One reconstructed case.** In the agent exchange, a detail about read cost led to a missing test over two files. The record supports a reconstruction of the search, not its cause ([conversation-trial README](../findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change)).
+- **No comparison.** Nothing compares conversation with solo inquiry on the same commission. The reader did not observe whether a fresh investigator would have found the connection alone ([development-trial reader notes](development-trial/README.md)).
+- **No procedure changed and no valid failing report.** The record does not show a finding that a procedure should change.
+
+## Proposed rewrite
+
+# Conversation may direct research through what participants take up
+
+**Status: conjecture.** The trials recorded in this workshop did not test it. They produced one reconstructed case and no comparison.
+
+Participants in a conversation choose what to say and what to take up. A speaker chooses a contribution. A listener chooses which remark to pursue. The listener's choice may change which ideas anyone generates next, not only which earlier ideas survive. We can observe which remark someone takes up. We cannot read their motive from that choice.
+
+"Interesting" is used loosely here. It names the choice to take something up, not a verified property of the idea.
+
+## Claims
+
+1. **Uptake may be a point of influence.** A listener's choice of remark may change what is generated next. *Status:* observed once and reconstructed. Not compared with a solo run.
+2. **Finishing an assignment can end an investigation.** A commission described as "trying to understand" can still be carried out as a set of tasks to complete. *Status:* one case. The commission's own wording is the evidence.
+3. **Interest to a reader is not promise for research.** A contribution can change a reader's view without making pursuing it worthwhile, and the reverse can hold. *Status:* argued from the distinction. No trial is needed to hold it.
+4. **A handoff can lose why pursuit mattered.** A record can keep an observation and its support and still lose the reason to pursue it. *Status:* argued. Whether a contrast, a named open problem, or one exchange restores that reason is untested.
+5. **A failed handoff has three candidate causes:** missing knowledge, a different activity, or recognition without invention. *Status:* distinguishable in principle. No trial separates them.
+
+## Open question, not a claim
+
+Judgments of what is worth saying may be learned, partly from dialogue. No training attribution exists for the models in these records. A successful turn would not separate this account from general reasoning, explicit prompting, or a knowledgeable partner selecting the continuation. Choosing a continuation is not, by itself, [selection-based learning](../../theory/definitions/selection-based-learning.md). That requires a change that was evaluated, could have been rejected, and was retained.
+
+## What would test claim 1
+
+Run the same commission under two conditions with the same model: solo, and paired with a partner. Record every option each participant takes up. Score pursuit by whether later work uses the option. Blind readers who must use the output rate the use.
+
+The conjecture predicts that the paired runs differ in which options are taken up, not only in how many. It fails if the choices match once prompts and budgets are controlled. The current trials lack the recorded choices needed to run this comparison.
+
+## Closing question
+
+Which detail would a competent reader omit from a summary of the answer but keep to help someone continue the research? A case where that choice matters could tell us more about KB design than another comparison of transcript lengths.
+
+---
+
+**Choices made in this rewrite:**
+- Kept five claims and demoted the learned-judgment claim to an open question.
+- Replaced "can" with "may" throughout the central claim.
+- Added a status line to each claim.
+- Proposed one concrete comparison (solo vs paired) as the test. This is a design, not a commitment to run it.
+- Left the workshop in `kb/work/` rather than moving it to `kb/theory/`. The README's close condition is not yet met.
+
+**Not done:** I did not edit the note or any project file, and I did not run `commonplace-validate`, since this output is not a KB artifact.

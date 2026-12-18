@@ -1,0 +1,55 @@
+## Assessment
+
+The draft has a worthwhile, ambitious thesis, but its evidence does not establish that conversation improves research or that agents have a distinctive learned “interestingness” faculty. The trials failed at the intended task: they did not show that an agent could carry forward the promise of a conversational finding. They did expose a useful distinction: retrieving and organizing an idea is not the same as continuing the inquiry it opens. The draft’s strongest defensible claim is therefore about a possible *function* of conversation and a memory-design problem, not a demonstrated advantage or mechanism.
+
+I would make the central proposal explicit, demote “interestingness” from explanation to a label for observable choices, and separate three questions: what gets said, what gets taken up, and what can be carried across a handoff. Preserve the cases as illustrations, not proof. State what the failed trials leave unresolved and specify what evidence would discriminate among explanations.
+
+## Proposed rewrite
+
+# Conversation can leave the next research move open
+
+Conversation may help direct inquiry because participants can choose not only what to contribute, but which contribution to make consequential next. That possibility is worth testing. The trials reported here do not show that conversation improves research, that agents reliably pursue promising ideas, or that conversational judgment is better than a fixed assignment.
+
+The practical question is narrower: when should we leave the next intellectual move open, and what must a handoff preserve so another investigator can continue an inquiry rather than merely retrieve its result?
+
+## A possible function of conversation
+
+A fixed assignment specifies an operation or deliverable. Conversation can instead allow a participant to select a subordinate observation, change its importance, and invite the next contribution to address it. This does not depend on the medium: a document can redirect a collaboration, while a chat can execute a fixed checklist. The relevant difference is whether participants can alter what question comes next while continuing to work toward a larger purpose.
+
+This openness can matter even when the assignment says “understand.” A participant can treat understanding as a deliverable to complete, report, and stop. In the first trial, agents spent effort making ideas individually retrievable and learning how to handle them. That work fit the commission, but did not accomplish the hoped-for continuation of the original intellectual inquiry. The episode suggests that naming an activity does not ensure that participants will enact it. It does not show that conversation would have solved the problem.
+
+The workshop’s conjecture is that participants sometimes contribute or take up an idea because it seems worth developing. Call these observable choices judgments of *promise* rather than assuming that we know their motive. A choice can redirect the next turn and thereby change which ideas are generated, not merely which existing ideas are retained. Whether that produces better inquiry remains open.
+
+## What the cases show—and do not show
+
+In one exchange, an observation about a supposedly freewheeling experiment’s restrictive organization redirected discussion from human-designed divisions of work to the question of how a learner might recognize defects in its own organization. The operator’s follow-up connected that question to an earlier case where information arrived too late. This illustrates how a contribution can change the next object of inquiry. It does not establish that the exchange caused a discovery or that another continuation would have been worse.
+
+In another exchange, an agent examining the cost of a header check traced a type field to a second document needed to select the schema. That dependency suggested a test involving both documents. This is a plausible reconstruction of a route to a better division of work, not evidence that conversation caused the test. The crossed messages and solo investigation reached similar territory without demonstrating conversational uptake. A fork compared possible continuations of one exchange; it did not test conversational training or the effect of interest.
+
+These cases are useful for identifying candidate moves: noticing a consequential detail, connecting it to a larger problem, and changing what evidence to seek. They do not tell us why a participant selected a move. Curiosity, instruction-following, debugging skill, explicit prompts, or a knowledgeable partner could each contribute.
+
+## What a handoff must preserve
+
+A record can preserve an observation and its support while losing why anyone wanted to pursue it. A useful handoff for unfinished work should make the live problem recoverable: what expectation was challenged, what remains difficult to explain, what might have to change, and which observation redirected attention. Sometimes a short account of that unresolved problem will be better than replaying the exchange; sometimes the exchange itself will carry the relevant relation. More context is not automatically better, since a transcript can preserve a mistaken emphasis as readily as a productive one.
+
+When a handoff fails, distinguish at least three possibilities:
+
+- **Missing context:** the new investigator lacks history that made a remark consequential.
+- **Different activity:** the investigator recognizes a possible direction but treats pursuing it as outside the assignment.
+- **Recognition without origination:** the investigator can endorse a direction once it is suggested but does not generate it independently.
+
+These explanations call for different remedies. Supplying history cannot by itself change incentives. Rewording an assignment cannot establish that an agent can originate a promising direction. Retrospective agreement is weak evidence of foresight.
+
+A useful memory may therefore preserve not only conclusions, but contrasts that expose a judgment: which proposed continuation was dismissed as elementary, which counterexample challenged a live claim, or which rewrite lost a warning the operator considered essential. Such records could help another investigator understand the standards applied. They should not turn an operator’s judgments into unquestionable rules; a later investigator must be able to disagree.
+
+## Promise is not progress
+
+A contribution can be engaging without being fruitful. Agreement, striking associations, and elaborate puzzles can sustain an exchange while leaving its account of the world unchanged. A dull correction can overturn a central premise. Reader interest and research promise are distinct: the former concerns what a contribution can change for a reader; the latter concerns what pursuing it might help discover.
+
+Nor does selecting a continuation, by itself, amount to learning. To claim learning, we would need to identify what changed, what alternatives could have been rejected, and what was retained for later work. The records provide no basis for attributing these choices to model training, or for separating a model’s judgment from its general reasoning, instructions, or partner’s expertise.
+
+## What to test next
+
+Do not infer that open-ended conversation is preferable to assignment. Compare it with specified assignments on a task where the next useful operation is genuinely uncertain. Assess whether participants identify a consequential unresolved problem, produce or select a useful next test, and carry the rationale across a handoff—not merely whether they produce an engaging exchange or recover the same conclusion. Include continuations with and without the relevant conversational history, and distinguish proposing a direction from recognizing one after another participant supplies it.
+
+Until such evidence exists, the defensible recommendation is conditional: leave the next intellectual move open when the purpose is clear but the useful operation is not, and make the unresolved problem and its rationale available at handoff. Prefer a specific assignment when the next operation is already known. The trials motivate this distinction; they do not yet validate the recommendation.

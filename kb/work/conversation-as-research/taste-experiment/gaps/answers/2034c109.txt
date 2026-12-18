@@ -1,0 +1,58 @@
+# Answer: rewrite of the conversation-as-research note
+
+## Assessment
+
+The trials did not confirm the note's central claim. Keep the claims as conjectures and questions, not as findings. The note already says this in its first paragraph, but its later sections read as more settled than the evidence allows.
+
+What the trial records show:
+
+- **No procedure changed.** The conversation-trial README records that the exchange "closes with these records. No procedure was changed." Its own summary says uptake and influence are different: crossed messages and independent arrivals "show neither uptake nor a need for a partner."
+- **The key reconstruction is hindsight.** The division-of-work and "a detail became a way to look for a missing dependency" accounts are labeled by the trial itself as reconstructions. "The commits cannot tell us what caused anyone to reconsider." The note should keep that label in the main text, not only in a footnote.
+- **The uncontrolled lift is untested.** The development-trial README says "We did not observe whether they would have found the connection alone," and that the "missing narrative study supplied no results." The claim that a learned sense of interestingness explains agent behavior "remains open."
+- **The operator's suspicion is not a finding.** The first trial's "another hour would bring more of the same" is a suspicion the trial did not test.
+
+So the note should state a hypothesis, the discriminating question it raises, and the evidence that would count against it. It should not present the trial as supporting it.
+
+## Relation to the learning-loop question
+
+[What gaps remain in our learning loop?](../../kb/theory/questions/what-gaps-remain-in-our-learning-loop.md) lists "Directing open-ended intellectual work" as unsettled. Its question is what signals a gain in understanding when nothing has gone wrong, and how a system could anticipate that gain. The conversation note offers one candidate mechanism for that question. The rewrite should link to that unsettled item and say it is a candidate, not a closure. It should not restate the learning-loop gap.
+
+## Proposed rewrite
+
+> # Can conversation direct search through judgments of interestingness?
+>
+> **Status: conjecture.** Not supported by the trials. Retained as a question for later tests. Related open gap: [Directing open-ended intellectual work](../../kb/theory/questions/what-gaps-remain-in-our-learning-loop.md#unsettled).
+>
+> **Conjecture.** In conversation, a speaker chooses what to contribute and a listener chooses what to take up. The listener's choice may change which ideas are generated next, not only which earlier ideas survive.
+>
+> "Interesting" is not yet defined. We can observe which remark someone takes up. We cannot read their motive from that choice. Any test must therefore record the uptake and what happened next, and not infer motive from uptake.
+>
+> ## What the trials showed
+>
+> - The first trial's agents did not treat the conversation's ideas as the task. They built a findings bank and improved parts of it. Whether conversation would have redirected them is untested.
+> - The conversation trial produced a reconstruction, not a causal result: a detail about cost led one agent to look for a missing dependency. The record cannot show what caused the change. Independent arrivals at similar ideas showed neither uptake nor a need for a partner.
+> - The narrative study produced no results.
+>
+> ## Three explanations for a failed handoff
+>
+> When a new agent does not pursue an idea a previous exchange valued, keep three explanations open:
+>
+> - **Missing knowledge.** The agent lacks the history that makes a small remark consequential.
+> - **Different activity.** The agent sees the opportunity but treats pursuing it as scope drift, because the task is framed as a deliverable.
+> - **Recognition without invention.** The agent endorses a direction when pointed to it but does not originate it. A persuasive retrospective is weak evidence that it could have originated it.
+>
+> No test yet separates these. A handoff that carries the reasons for pursuing an idea, not only the idea and its evidence, is one candidate remedy. Its effect is untested.
+>
+> ## What would count against the conjecture
+>
+> - Agents that agree, supply coincidences or elaborate contrived puzzles would produce engaging exchanges without better search. That would count against the conjecture.
+> - A dull correction that overturns a central premise is evidence of a better question, not a failure, and should be weighted accordingly.
+> - Shared context may favor easy associations. If the same questions appear with or without conversation, the conversation contributed nothing.
+>
+> ## The LLM-specific version
+>
+> The stronger claim is that conversation may elicit learned judgments of what to say and take up, partly acquired from dialogue. We have no training attribution for the models in these records. A successful turn would not distinguish this from general reasoning, explicit prompting or a knowledgeable partner doing the selection. Choosing a continuation is not yet [selection-based learning](../../kb/theory/definitions/selection-based-learning.md), which requires an evaluated change that could have been rejected and was retained.
+>
+> ## Next question
+>
+> Which detail would a competent reader omit from a summary of the answer but keep to help someone continue the research? A case where that choice matters would test the handoff claim directly.

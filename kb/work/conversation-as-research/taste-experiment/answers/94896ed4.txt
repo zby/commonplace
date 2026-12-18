@@ -1,0 +1,55 @@
+# Assessment
+
+I would retain the central conjecture, but narrow the claim and make the failed trials do more work. The evidence supports a description of a few exchanges and a question about what they enabled; it does not show that conversation outperforms assigned work, that agents possess a distinct conversational capacity, or that preserving conversational context improves later research. The trials did not establish the proposed effect. In particular, similar independent discoveries are not evidence of conversational uptake, and a plausible retrospective reconstruction is not evidence of what caused an action.
+
+The strongest durable point is about **what an account of unfinished research must preserve**: not only a finding and its support, but sometimes the live problem, the reason a detail seemed consequential, and the alternative next moves. That is a design hypothesis, not a demonstrated handoff method. Keep the examples as illustrations, clearly label reconstruction and uncertainty, and end with the smallest discriminating question. I would remove claims that the conversation itself directed or improved the research unless they are explicitly framed as interpretations of the record.
+
+# Proposed rewrite
+
+## What is worth saying, and what is worth pursuing?
+
+**Conjecture:** In conversation, a participant can make a detail consequential by choosing it for a response. That choice may change what the other participant investigates next. A written commission can also redirect work, and a conversation can execute a fixed plan. The distinction is not the medium; it is whether the next intellectual move remains open to participants’ judgments.
+
+This is a conjecture about a possible research mechanism, not a finding that conversation improves inquiry. We can observe which remark someone takes up. We cannot infer from uptake alone why they chose it, whether the choice was better than alternatives, or what caused later work.
+
+## A concern about finishing the assignment
+
+In the first trial, agents spent substantial effort making findings individually retrievable and learning how to handle them. That work was permitted by the commission, but it did not establish that the original ideas had been developed. The operator suspected that another hour might have continued the same pattern; the record does not show whether more time would have helped.
+
+When discussing this gap, the assistant contrasted trying to understand something together with completing an assignment. The operator added an important complication: even an assignment explicitly framed as understanding can be treated as something to finish. This leaves an open question. What, if anything, makes participants continue an inquiry rather than satisfy its stated deliverable?
+
+In a later exchange, the operator picked up that question and suggested that people seek interesting things to say. The discussion then turned to Dessalles, a disagreement about [a lottery](why-suspect-the-lottery.md), and a possible connection between surprising observations and the search for explanations. This sequence illustrates how a participant’s choice can redirect a discussion. It does not show that the same ideas would not have arisen under another arrangement, or that the resulting direction was more productive.
+
+## A division of work can be reconsidered
+
+The [co-evolution question](../findings-and-theory/clarifying-co-evolution.md#2-can-a-system-discover-defects-in-its-own-decomposition-of-a-problem) asks how a system could notice that it had assigned itself the wrong subproblems. Conversation still divides work: one participant contributes and another responds. But it need not prescribe whether the next move supplies an example, challenges a premise, recalls a case or proposes a distinction.
+
+One exchange began with the concern that a supposedly open experiment had devised a restrictive organization for itself. The assistant had been discussing human-designed divisions of work. The operator’s observation shifted attention to a different question: what would lead a learner to reconsider even an organization it had devised itself? The operator recalled [why discovery returned to the writing stage](../../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md), and the discussion used that case to ask where evidence for changing responsibilities might be found.
+
+This is a reconstruction of the exchange, not evidence that conversation is necessary for recognizing a mistaken division. A different response might have documented the experiment more accurately. The record does not establish which response would have advanced the inquiry more.
+
+## A case from an agent exchange
+
+In the [last exchange](../findings-and-theory/conversation-trial/return.md#last-direct-reply), A noticed that a check described as inspecting a note’s header already used headings from its body. B returned to the loader designers’ aim of saving reads and traced the header’s type field to a second document needed to choose the schema. A’s [follow-up](../findings-and-theory/conversation-trial/a/tomorrow.txt) found a test involving both files.
+
+One interpretation is that attention to the cost of the check suggested a missing dependency. But the record does not establish that B’s conversational contribution caused A’s test, or that interest rather than debugging skill, instruction-following or other factors explains the exchange. Independent arrival at a similar idea does not demonstrate uptake. The [fork](../findings-and-theory/conversation-trial/fork.md) compares two continuations of one exchange; it is not a test of conversational training or an effect of interest.
+
+## What a handoff might lose
+
+A knowledge base can preserve an observation and its support while losing why someone wanted to pursue it. For an unfinished idea, a useful account might retain the live question, what became difficult to explain, what alternatives were available and which remark changed the direction. A concise account of that structure may be more useful than replaying an entire conversation; replay can also preserve mistaken emphasis. We have not tested which account enables a later investigator to continue better.
+
+At least three explanations remain possible when a handoff fails:
+
+- **Missing knowledge:** the next investigator lacks history that made a detail consequential.
+- **Different activity:** the investigator recognizes a possible direction but treats pursuing it as outside the assignment.
+- **Recognition without invention:** the investigator accepts a direction when prompted but would not have originated it. Agreement in retrospect is weak evidence of foresight.
+
+A familiar collaborator may act on a short commission because past cooperation has already established context and expectations. A KB cannot assume that a new investigator shares this history. A potentially valuable memory may therefore include contrasts in prior judgments: what was selected, what was rejected, and why. Such memory should inform later judgment, not require agreement with the earlier participant.
+
+## Limits and next question
+
+Interestingness to a reader and promise for further research are different. An engaging exchange can proceed through agreement or striking but unproductive associations. A dull correction can overturn a central premise. Shared context may help participants connect details, but it may also keep them within familiar associations.
+
+The specific conjecture that language models have learned conversational judgments from dialogue is not established by these records. A successful turn would not distinguish that explanation from general reasoning, explicit prompting or a knowledgeable partner’s influence. Nor does selecting a continuation by itself establish learning: we would need to know what changed, whether the change could have been rejected, and whether it was retained for later work.
+
+The next useful question is narrow: **In a case where an investigator must continue unfinished research, does an account of the live problem and why a detail mattered help them choose a better next step than the finding and its evidence alone?** Until that comparison is made, preserve the account as a conjecture and the exchanges as bounded examples, not as evidence that conversation is a superior research method.

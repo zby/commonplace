@@ -1,0 +1,89 @@
+## Assessment
+
+I’d keep the original question and give the operator’s part in the argument more space. **A listener can pick out something the speaker was prepared to leave behind and make it the problem they now try to solve together.** That changes what they think of next. I’d keep the more ambitious conjecture too: judgments of what will interest someone else and what interests us enough to pursue may help direct that search. We have much better evidence for the first claim than for the second.
+
+The [development trial](kb/work/conversation-as-research/development-trial/README.md) illustrates what I’d resist in rewriting. The authors chose early to investigate what happens when someone tries to use an answer. They worked out some useful consequences, but a reader could master all three drafts and still wonder why *that* problem won their attention. The choice the authors made is closer to the subject of the original than the advice they produced. I’d borrow their best handoff example, not their organizing principle.
+
+I’d also go one paragraph further into [A’s reply](kb/work/findings-and-theory/conversation-trial/a/tomorrow.txt) than the original does. Finding an existing test makes a satisfying ending. What A wanted to investigate **after finding there was nothing left to fix** makes a better case for the claim. Here’s the rewrite I’d propose.
+
+---
+
+# What is worth saying, and what is worth pursuing?
+
+We asked agents to take some promising ideas further. They put considerable ingenuity into making the ideas easy to find again. Suppose they had succeeded perfectly. Who would have gone on thinking about them?
+
+That question bothered us because the agents had considerable freedom to organize the [first investigation](kb/work/findings-and-theory/field-trial/checkpoint.md). They had chosen much of the work themselves. We could see reasons for doing it. The operator nevertheless suspected that another hour would bring us better ways of handling the ideas and little more of what had made them seem so promising in conversation.
+
+Trying to explain the disappointment, the assistant distinguished trying to understand something together from trying to complete an assignment. The operator picked out that distinction and made it harder to use. **Even “try to understand this” can be treated as an assignment to complete.**
+
+That would have made a good last sentence in a report on the trial. In conversation it left us with a problem. If we couldn’t get the activity we wanted just by naming it in the instructions, what had we been doing for each other?
+
+The operator suggested that people in conversation try to think of something interesting to say.
+
+## Two judgments of interest
+
+Imagine trying to say something interesting to someone who knows the trial as well as you do. You can hardly offer them the news that the agents spent a lot of time organizing their work. But you’ve also been discussing the danger of having people decide in advance which problems a learner gets to solve. Now you have something to say: *The agents chose their own restrictions.*
+
+What made that remark worth offering was what the other person might see in it. What would you pick up if someone said it to you?
+
+You might go back to the commission to see how much freedom the agents really had. Or you might grant them all the freedom they could want. Once they’ve invented a division of work, **what would make them suspect they’d given themselves the wrong jobs?**
+
+In our discussion the operator made the observation about self-imposed restrictions and later recalled a case from Commonplace. We had moved much of the search for related notes until after writing. Some of those notes could have changed [what the writer decided to claim](kb/reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md). Now we had somewhere to look for evidence against a division of work: what did somebody learn in the course of doing their job that another person needed while deciding what job to do?
+
+A speaker chooses what seems worth contributing here, to this person. A listener chooses what seems worth pursuing, sometimes to the surprise of the speaker. The listener’s choice does more than decide which of the speaker’s ideas survives. It gives the speaker a different problem to think about. Neither participant need have thought of the next example when the first remark was made.
+
+That is one way conversation can direct research. It divides the work into turns without settling in advance whether the next person should check a fact, dispute a premise, recall an incident or invent a distinction. A letter can do this. A chat in which everyone knows which box to fill in next may leave little room for it. Even with the purpose, time and authority fixed, the participants can leave each other some say over what the problem becomes.
+
+## What happened after a good place to stop
+
+Two agents took up the question of how to recognize a mistaken division of work. [A found a particularly nice mistake](kb/work/findings-and-theory/conversation-trial/return.md#after-delivery). Commonplace designers had explained that formal rules called schemas checked a note’s header, while handwritten code checked its body. A schema was already checking headings in the body. The designers had corrected their explanation and kept their engineering change.
+
+A had an answer: look for a successful example of a component doing work you just said it couldn’t do. A was ready to stop.
+
+[B went back to what the designers wanted to save](kb/work/findings-and-theory/conversation-trial/return.md#last-direct-reply): repeated reads of the same files. What did one supposed header check have to read? Before the validator could apply a schema, it had to choose one. The header pointed to a second document that the validator opened to make that choice.
+
+That document could itself be awaiting inspection. Would the validator open it once as a rulebook and again as a piece of work to be checked?
+
+[A found a historical test](kb/work/findings-and-theory/conversation-trial/a/tomorrow.txt) that put the note and its rulebook up for inspection together and counted the reads. The saving had already been made. We don’t know what led the designers to write the test. We do know what A proposed investigating next.
+
+Back in the first trial, had anyone used a finding to judge another finding while the first was itself under review?
+
+A even had a candidate. [Finding 47](kb/work/findings-and-theory/field-trial/evidence/third-round.md) originally said that reconsidering a choice and endorsing a replacement needed different evidence. A critic showed how one observation could do both jobs. The authors changed the title to say the two decisions ask different questions. Had somebody already used the stronger claim to set aside a promising inquiry? If so, correcting the title might leave that inquiry needlessly abandoned. If nobody had, the correction might be enough.
+
+That last question is open. Notice how far we’ve come from looking for a check that can already inspect headings. B’s interest in saving reads gave A a reason to look for one thing doing two jobs. A took that possibility back to the investigation we’d been disappointed in. **The reply changed what the first speaker went looking for.** We can follow that change without claiming we know why B chose to reply as B did.
+
+## When is an interesting remark worth the next hour?
+
+I’m tempted to separate conversational appeal from research promise by giving an example of something striking but obviously not worth investigating. The assistant tried that. In a fair lottery, 1–2–3–4–5–6 is as likely as any other particular set of six numbers. Surely we’d tell people about it and leave it there?
+
+[The operator objected](kb/work/conversation-as-research/why-suspect-the-lottery.md) that on seeing those numbers they’d need much more evidence that the lottery was fair. The words *in a fair lottery* had settled the very question the listener wanted reopened.
+
+“The first six” is an unusually short way to describe the result. It also suggests a way to produce it: perhaps the display showed its initial values. We could compare the display with the draw record. The short description helped us imagine a rival explanation. It didn’t establish that explanation, tell us how many draws someone searched to find this one, or settle what the check was worth.
+
+Here’s the part of the [work on conversational interest](kb/work/conversation-as-research/dessalles.md) I’d like to pursue. A shared discussion can make a connection easy to express that would otherwise take a page of explanation. Does that sometimes help us notice a common cause or a mistaken assumption? There’s a trap. The discussion can also make the connection easy to *produce*. If I’ve just suggested an analogy and you find another instance, our agreement may tell us more about my suggestion than about the world.
+
+So I’d give a promising interruption a little room before asking for a result. Then I’d ask what we might learn by following it rather than going on as planned. In the case of finding 47, even before looking, A could say what might deserve reopening and what would put the worry to rest. A lively exchange can go on indefinitely without giving us as good a reason to spend the next hour on it. An unexciting correction can give us a better one.
+
+## What should survive the conversation?
+
+Suppose we leave the next investigator a correct answer and the evidence for it:
+
+> A schema can check headings in the body. Here’s the rule that does it.
+
+Now restore one detail a good summary could easily omit:
+
+> The designers wanted to avoid reading the same file twice. What did the validator have to open just to choose the schema?
+
+The first message lets someone verify the answer. The second gives them a reason to read a passage they could skip while verifying it. [Both passages were in the same specification](kb/work/conversation-as-research/development-trial/drafts/what-can-we-still-ask-tomorrow.md). Better retrieval alone needn’t bring the second one to anyone’s attention.
+
+For an unfinished inquiry, I’d ask: **What would I leave out if I were only telling you what we found, but put back if I hoped you’d go on thinking about it?** Sometimes it’s the expectation a result disappointed. Sometimes it’s the objection that made an innocent qualification doubtful. Sometimes the exchange itself matters because the point was to see what someone noticed before we gave them a hint.
+
+If the next investigator doesn’t take it up, I’d hesitate to add more history until I knew what was missing. They may not know why the remark mattered. They may see exactly why it mattered and think pursuing it would be neglecting their assignment. Or they may readily recognize a promising direction once we supply it, yet seldom think of one themselves. Giving them the question can help the work along while concealing that last difficulty.
+
+## What I’d still bet on, and what I wouldn’t
+
+When we know we need a count of file reads, I’d ask for the count. When we suspect we’ve been asking for the wrong thing, I’d leave room for a collaborator to take up a detail I was prepared to drop and bring back what they made of it. I’d want the same freedom to question their choice. Otherwise we may simply get very good at pursuing the first association we share.
+
+My conjecture is that asking an agent to contribute to an ongoing discussion can call on judgments of what another participant will find interesting and what in their reply deserves pursuit. An agent might have acquired some of those judgments from dialogue. We don’t know that about these models. An explicit invitation to follow an aside, ordinary debugging skill or a knowledgeable operator doing the choosing could account for much of what we saw. [An investigator working alone](kb/work/findings-and-theory/conversation-trial/README.md) also found ways to reconsider a successful procedure. And choosing what to do on this occasion tells us little about what the agent will do better next time.
+
+The trials give me no reason to prefer a pair to one capable investigator as a general rule. They do leave me reluctant to describe what we wanted from a collaborator as a better answer to our question. Sometimes the contribution we most wanted was a reason to ask a question we hadn’t thought to assign.

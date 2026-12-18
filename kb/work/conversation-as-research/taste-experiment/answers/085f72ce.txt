@@ -1,0 +1,77 @@
+# Assessment and proposed rewrite: `what-is-worth-saying-and-what-is-worth-pursuing.md`
+
+## Assessment
+
+The main claims in [what-is-worth-saying-and-what-is-worth-pursuing.md](file:///tmp/cp-inquiry-stDRfIRO/085f72ce/project/kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md) do not depend on the trials succeeding. They are structural claims about how research questions change, why assignments suppress reframing, and what a knowledge base loses when it retains settled answers without retaining research promise.
+
+What fails under the trial outcomes is the **narrative framing** of the current draft:
+
+1. **Trial-as-evidence framing.** The draft leans on reconstructions of operator–assistant chats and the [conversation trial](file:///tmp/cp-inquiry-stDRfIRO/085f72ce/project/kb/work/findings-and-theory/conversation-trial/README.md) as if they demonstrate the mechanism in action, while immediately adding disclaimers that they are reconstructions or cannot isolate effects. With the trials unsuccessful, those episodes should be treated as **illustrative cases and boundary evidence** (showing what failed or stayed entangled), not as support for conversational advantage.
+2. **Session play-by-play.** Large parts of the draft narrate who said what in past sessions ("the operator singled this out", "the assistant had been discussing"). A reader who was not in those sessions has to reconstruct the point from workshop history. State the claims directly first, and keep only the minimal case detail needed to make each distinction concrete.
+3. **Delayed distinction between interestingness and research promise.** The opening flags that *interesting* needs work, but waits until the final section to separate [warranted reader update](file:///tmp/cp-inquiry-stDRfIRO/085f72ce/project/kb/theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) from **research promise** (what pursuing a lead might let someone discover). Putting that distinction up front prevents the draft from reading as a claim that "making conversation engaging improves research."
+4. **Speculative LLM-training conjecture.** The conjecture that dialogue elicits training-acquired judgments of interestingness is untestable from these records and unnecessary for the core claims. Demote it to a brief scope boundary / open question.
+
+### What the rewrite retains
+
+- **Two-sided selection:** A contributor selects what seems worth saying; a recipient selects what seems worth taking up. Uptake can change the governing question, not just filter answers to a fixed one.
+- **Activity vs. medium:** The operative contrast is *trying to understand* vs. *completing an assignment* (not chat vs. documents). Even an assignment framed as "try to understand" can be executed as a bounded task to finish.
+- **Open-ended division of work:** Turn-taking divides work while leaving the next intellectual move (challenge, example, reframing) unspecified.
+- **Handoff loss and its three rivals:** A KB can preserve an observation and its warrant while losing why anyone wanted to pursue it. Non-pursuit in a handoff can come from missing context, treating pursuit as scope drift, or recognition without invention.
+- **Failure modes of interest-driven search:** Interestingness to a reader does not entail research promise; shared context can reward easy associations and contrived puzzles over dull, decisive corrections.
+
+---
+
+## Proposed rewrite
+
+```markdown
+# What is worth saying, and what is worth pursuing?
+
+**Core claim:** Open-ended exchange can redirect intellectual search through two-sided selection: a contributor chooses what seems worth offering, and a recipient chooses what seems worth taking up. When uptake elevates a subordinate observation into the next object of inquiry, it changes which problems anyone tries to solve next—not just which earlier answers survive.
+
+This is a structural claim about research organization and knowledge-base handoffs, not a finding that conversation outperforms independent inquiry. Earlier trials did not establish a reliable conversational advantage in agent runs. What survives from those attempts is a clearer distinction between **completing an assignment**, **producing an interesting update**, and **preserving a promising line of inquiry**.
+
+## Two notions of worth: reader update vs. research promise
+
+Two judgments get conflated under the word *interesting*:
+
+- **Interestingness to a reader** concerns what a contribution can warrantably change for that reader now (see [warranted reader update](../../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md)).
+- **Research promise** concerns what *pursuing* an observation might let someone discover or revise next.
+
+Neither entails the other. A striking coincidence, an agreeable elaboration, or a contrived puzzle can sustain an engaging exchange without advancing understanding. Conversely, a dull correction can overturn a central premise. Shared context can even make a bad direction look promising by making analogies cheap to express and repeat (compare [the lottery example](why-suspect-the-lottery.md)).
+
+## Completing an assignment vs. trying to understand
+
+The operative distinction is not between chat windows and documents. A letter can redirect a collaboration; a chat can execute a fixed checklist. What matters is whether the governing activity permits a subordinate observation to change the question.
+
+In an assignment-driven activity, success means delivering a satisfactory result within a fixed problem framing. **Even an assignment explicitly described as "trying to understand" can still be treated as an assignment to complete.** When completion governs, participants make findings retrievable, refine assigned subtasks, or summarize what is already known—all real work permitted by the commission—while leaving the underlying question untouched. In the [first trial](../findings-and-theory/field-trial/checkpoint.md), considerable effort went into indexing and handling earlier ideas rather than developing them; even perfect retrieval would have left much of the original intellectual work undone.
+
+In an understanding-driven activity, budget and authority can stay fixed while either participant picks out a side remark, changes its importance, and lets the next step address it.
+
+## A division of work that leaves the next operation open
+
+A pre-committed decomposition fixes which operation comes next, which is why [learning inside a fixed decomposition can inherit its mistakes](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md). Turn-taking in an open exchange still divides work—someone makes part of their thinking available and gives someone else a chance to respond—without deciding in advance whether the next move will supply an example, challenge a premise, recall a counterexample, or reframe the decomposition itself.
+
+For example, in [the conversation trial](../findings-and-theory/conversation-trial/return.md#last-direct-reply), one participant noted that a check described as inspecting a note's header already used headings from the body. Instead of treating that as a documentation error, the partner turned back to the loader designers' stated goal (saving reads) and traced the header's type field to a *second document* needed to choose the schema. That reframed the boundary from "header vs. body" to "local read vs. cross-document read." As the [trial comparison](../findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change) notes, this is a reconstruction of how a detail about cost can expose a better division of work, not proof that conversation was required to find it; independent sessions can also converge on similar leads without uptake.
+
+## What disappears in a KB handoff
+
+A knowledge base can preserve an observation, its supporting evidence, and its address while still losing **why anyone wanted to pursue it**. Storing only the settled conclusion drops the live tension that made the lead worth an hour:
+
+- what participants had expected,
+- what became difficult to explain,
+- what else might have to change if the lead held, and
+- which remark or objection redirected the work.
+
+Replaying a full transcript is rarely the right fix, because it risks carrying forward a mistaken emphasis along with the lead. Yet stripping an idea down to a bare claim or task prompt often leaves a fresh investigator unable to see why it mattered.
+
+When a later session fails to pick up a promising direction from a KB handoff, keep three distinct explanations in play:
+
+1. **Missing context.** The new investigator lacks the surrounding history that made a small remark consequential.
+2. **Different activity.** The investigator recognizes the opportunity but treats pursuing it as scope drift under a delivery deadline.
+3. **Recognition without invention.** The investigator can endorse a direction once someone points it out (or prefer a revised version in hindsight), yet rarely originates that move on its own. Compare the [operator-ruling replays](../replaying-operator-rulings/README.md), where workers more often chose a revised definition when shown both options than they proposed the revision unprompted.
+
+## Open boundaries
+
+- **No mechanism attribution for LLMs.** Whether dialogue prompts a model to use distinct conversational priors, or simply reflects ordinary reasoning and partner selection, is unresolved. The available records do not separate model priors, prompting, and partner intervention; nor is picking a good continuation by itself [selection-based learning](../../theory/definitions/selection-based-learning.md).
+- **Practical KB design question.** Which detail would a competent reader omit from a summary of a *settled answer* yet keep to help another investigator *continue the research*? Identifying cases where that retention choice changes what a fresh reader pursues is more informative than comparing transcript lengths or debating chat versus documents.
+```

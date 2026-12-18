@@ -1,0 +1,63 @@
+## Assessment
+
+I’d keep the conjecture and put it first. The current note opens with what a turn can do to the direction of research. It saves the more interesting bet for the end: **a model may be able to tell what would help this particular person see something before it can tell us why the idea deserves a research project.** Conversation could let that small preference influence what gets thought of next.
+
+The strongest link to compression progress is in the *reply*. Dessalles describes both the surprise worth reporting and the explanation that makes it less surprising. The second comes closer to progress for the listener. The first can give the listener a chance to make progress, sometimes by showing them that they understand less than they thought. I’d make predicting that chance our conjecture, not attribute it to Dessalles.
+
+The trials give us a reason to keep the distinction sharp. The [development pair](kb/work/conversation-as-research/development-trial/README.md#what-the-exchange-changed) chose to work out how a reader could use an answer rather than why it caught anyone’s attention. They produced useful distinctions while leaving the central question behind. I’d keep the trial histories in their own records and use just enough here to show what success would have to look like.
+
+## Proposed rewrite
+
+# What is worth saying, and what is worth pursuing?
+
+*The agents chose their own restrictions.*
+
+Why say that to someone who has just read the [trial report](../findings-and-theory/field-trial/checkpoint.md)? They already know who organized the work.
+
+Suppose they’ve been explaining how people limit what an agent can discover by deciding in advance which problems it will solve. They hoped that letting the agents organize their own investigation would help. The agents used that freedom to build a bank of findings and improve how they handled it. The operator had hoped they would keep developing the ideas in it.
+
+Now the remark has a point. Whoever chose the division of work, getting better at each job could leave the original ideas untouched. **What would make the agents reconsider the jobs they’d given themselves?**
+
+The operator’s observation changed the question we were asking. It took very little to say because the other participant already knew nearly everything needed to see the problem. That’s just the sort of contribution a summary could omit as redundant.
+
+## A guess about the other person
+
+When I have several things I could say, one consideration is what you might be able to see if I said each of them. I may have just understood something that I think will help you make sense of several things you already know. Or I may have noticed a difficulty that I suspect *you* could explain. In the second case I can have a good reason to tell you before either of us has a solution.
+
+[Jean-Louis Dessalles](../../sources/dessalles-algorithmic-simplicity-and-relevance.ingest.md) proposes two ways a contribution can be relevant. A situation can be easier for someone to describe than to account for under their assumptions about how it came about. It can also be worth telling them something that narrows that gap. One person points out a surprising pattern. The other offers an explanation that makes it unsurprising.
+
+Consider [the lottery result 1–2–3–4–5–6](why-suspect-the-lottery.md). Under a fair draw, that exact set is as unlikely as any other. Few sets are as easy to describe as *the first six*. Now imagine a maintainer says, “That’s what the display shows when it loses contact.” Suddenly we have an easy way to account for the report. And a reason to compare it with the draw record before publishing it. The maintainer might find the pattern quite ordinary and still know exactly why it’s worth mentioning the fallback to us.
+
+The analogy is to [Jürgen Schmidhuber’s compression progress](../../sources/schmidhuber-formal-theory-creativity.ingest.md), **for the person hearing the remark**. Can they now account for the same observations more economically than before, counting the cost of the new explanation and whatever it still leaves unexplained? A shorter message isn’t the gain. The gain would be in what the recipient can do with what they already know.
+
+The comparisons differ. Dessalles compares the difficulty of generating a situation with the difficulty of describing it. Compression progress compares two accounts of the same material, before and after learning. A convenient story can dispel surprise without earning its keep as an explanation. And the operator’s first response to the lottery was to demand *more* evidence of fairness. The exchange had exposed a problem with our starting assumption before it gave us anything better to put in its place.
+
+Our conjecture is that in choosing what to say we sometimes anticipate where another person could make that gain. In choosing what to take up, they get to correct our guess.
+
+## How little taste would have to do
+
+By *taste* I mean the ability to prefer one lead to another while the reasons for expecting more from it are still hard to state. The preference might be too slight to justify an afternoon’s work. It need only be enough to decide which sentence to ask about.
+
+The assistant offered the lottery as an example of something worth mentioning but not worth investigating *in a fair lottery*. The operator could have accepted the example and asked for another. Instead the operator picked on the qualification. The assistant now had a different problem to solve: what about those numbers could suggest an alternative to the process we had assumed? Once we had a possible reporting fault, we could ask what evidence would distinguish it from a fault in the draw.
+
+No one had to rank a display investigation against other research projects. It wasn’t an option yet. A small preference about what to question helped create it. This is how conversation could direct search even when neither participant can specify a good next assignment. One turn can be cheap enough to risk on a hunch. What comes back can give both parties much better grounds for deciding whether to spend another.
+
+## Could a language model do this?
+
+If language models have learned enough of how people converse to judge what a particular partner would find illuminating, we may be able to elicit research taste by giving them someone to talk to. A model that struggles to assess the promise of an unfinished idea in isolation might still make a telling objection to someone trying to use it. And the reply tells the model which part of its contribution mattered to that person. On the next turn it can try again with a better idea of what they understand.
+
+That’s a stronger requirement than producing plausible dialogue. A fluent partner can keep an attractive analogy going indefinitely. A more useful partner might let it drop and question an unremarkable qualification. And if the human keeps picking out the consequential details, we may have found a way to use the human’s taste without eliciting much of the model’s.
+
+In the [agent exchange](../findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change), A found that a supposed header check already used headings from the body. B picked up a secondary detail: the designers wanted to save reads. What did the check actually have to read? A field in the header sent it to a *second document* to find the rules. A then found a test that required only one read of each document. Following the aside gave the pair a reason to consider those two documents together.
+
+We can trace that turn. We can’t tell whether it took conversational taste, ordinary debugging skill or the explicit invitation to follow an aside. A solo investigator also found a promising way into the larger problem. The trials didn’t establish that conversation reliably brings out this judgment or that it buys better research for the effort.
+
+One way the conjecture could be wrong is that the model notices whatever is conspicuous in the exchange and supplies the case for its importance afterwards. I’d want to see what it volunteers *before* anyone points out the promising detail. Give it the same trial facts with two different partners. One is trying to reconstruct who made the decisions. The other thinks giving agents those decisions solves the problem. Does it use the fact of self-organization differently? And when someone follows the lead, does it expose a difficulty in the proposed solution that the partner had missed? Adapting the wording alone would be a poor result.
+
+## What would we want to remember?
+
+If we want someone to continue this inquiry, “the agents chose their own restrictions” is a poor handoff. So is “investigate how agents can revise their division of work” if we’ve lost why that seemed hard. I’d try leaving this instead:
+
+> We hoped that letting the agents choose their own jobs would free them to develop the ideas. They chose jobs they could get better at while leaving the ideas largely alone. Suppose every one of those jobs was going well. What could someone doing one of them notice that would give them a reason to change the jobs?
+
+That preserves the expectation, the small observation that disturbed it and the difficulty that made us want another turn. It leaves the next investigator free to question our reading of the trial. Perhaps the investment in handling findings was about to pay off. What would we have seen if it was?

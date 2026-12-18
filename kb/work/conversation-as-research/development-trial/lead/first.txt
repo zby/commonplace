@@ -1,0 +1,49 @@
+# A reader can reopen a question by trying to use the answer
+
+Imagine an investigator sends you a good answer and offers to stop. One reason to take another turn is that **you can accept the answer in full and still have to make a distinction its author could safely ignore**. Try putting the answer to work. Sometimes the same evidence that settled the author's question tells you where to look for the missing distinction.
+
+This gives a knowledge base designer a reason to invite an exchange before deciding the next research assignment. The author can judge which details bear on the answer. Someone trying to use it can discover which of the discarded details now matter. If they can question one another while the evidence is still at hand, they can change what they investigate. We can specify this opportunity quite closely. How often it pays for a second investigator remains open.
+
+## Why read the same page twice?
+
+In July 2026 Commonplace designers were deciding what to load once and share across checks of a knowledge base. They had caught two checks disagreeing over which text counted as an example. They made both use the same code to recognize examples. Their explanation put schema rules on one side, checking the header of a document, and handwritten checks on the other, inspecting the body. They later corrected the explanation and kept the repair. The schema could already check headings in the body. Checking a quotation against the source it cites required something else. Somebody had to go and look in a second document.
+
+Here is a way to reconstruct a further design problem from what they had on hand. Suppose I ask you whether the first explanation was wrong. You point me to the July specification for writing type documents. It says explicitly that a schema checks for the headings *Failure mode* and *Test* in a review criterion. I verify the rule in the schema. We can stop.
+
+Now I offer to estimate the reads the designers could save. **How did the validator know which schema to use?** Read the opening of the same specification. A note names its type document. The validator consults that document to find the schema. And a type document has a type of its own.
+
+Suppose we ask the validator to check a note and its type document in one run. It needs the type document in two capacities, as a rulebook and as a piece of work under inspection. Will it read the file twice? For the first question we could skip the lines that suggest this test. For the second we can skip the names of the headings.
+
+The [investigators who returned to this case](../../../findings-and-theory/conversation-trial/return.md#last-direct-reply) took a different route. A had found the historical correction and was ready to stop. B traced a supposed header check through the code and found the second document. A then [found a historical test](../../../findings-and-theory/conversation-trial/a/tomorrow.txt) checking exactly that pair together. It counts one read of each, plus one of the document that defines type documents. The old code cached the schema but read the type document afresh. A later change shared those reads.
+
+B said the new explanation “predicts one from the other.” The heading rule alone cannot do that. Every note could use one built-in schema. Even the distinction between local checks and checks that follow references needs an additional premise. The choice of schema depends on what the reference in the header points to. Once you know this, the corrected explanation tells you to look outside the note *even to get a local check started*. It still takes a look at the cache to establish the cost.
+
+The [earlier account](../../../findings-and-theory/conversation-trial/README.md) already suggests counting reads. For the designers, that ordinary assignment would do nicely. The investigators revisiting the design had been asked how to discover mistakes in a division of work. A had a good answer in the old counterexample. B recovered a question the designers had reason to ask *before* they knew about the mistake. That changes what another investigator can try on a system where nobody has spotted one yet.
+
+The history is checkable in Git. At `2c089c866`, see `kb/work/kb-graph-loader/README.md`, `kb/types/type-spec.md`, `kb/types/review-gate.schema.yaml` and `src/commonplace/lib/type_resolver.py`. The correction is in `583bf33ba`. The paired test is `test_validation_run_reuses_target_type_document_for_resolution` in `9ccb4bef0`. These records leave open what led the designers to write the test.
+
+## Who should decide the next assignment?
+
+Consider an earlier [exchange between the same investigators](../../../findings-and-theory/conversation-trial/exchange.md). A [fictional exercise](../../../findings-and-theory/field-trial/evidence/transfer.md) asked whether a museum curator could enter a selected quotation directly or had to pass it to somebody else. A reader recommended direct entry and named a reason to reconsider. The charter might require two people. The experimenter supplied the charter on schedule. [The reader had never had to find it](../../../findings-and-theory/field-trial/evidence/round-two.md).
+
+A proposed giving the reader a chance to request a document. B noticed the exercise had explicitly asked for a reason to reconsider. Mentioning the charter satisfied that request. Would the desk know to wait? B offered a possible answer. Keep the queue until someone establishes that the charter permits direct entry. Would A count that as success even if somebody else fetched the document? A would. A dropped the proposed limit of one document and left locating it to the desk.
+
+Suppose we had immediately assigned somebody to design the document request. An excellent test of what the reader would fetch could penalize the very advice both investigators wanted. Asking B to check that A had reported the exercise accurately would also miss the point. B could agree with every word of the report. The useful freedom was to suggest a response that separated two possible successes and ask A to choose between them, *before* treating either as the measure of progress.
+
+This suggests a practical choice. When two plausible uses of a result would put different people to work or count different answers as successes, let the intended users try it and return the awkward case to its author. A single investigator can do this if they understand both uses. A conversation is particularly worth trying when each party knows something the other would have to reconstruct, such as what the desk needs to decide and what the exercise allowed the reader to do. Once the distinction is settled, assign the check directly. If the assignment really is to measure independent document retrieval, the advice to wait leaves that assignment unfinished.
+
+## What to keep while the question is open
+
+The usual reason to [choose what to carry forward](../../../../theory/session-history-should-not-be-the-default-next-context.md) is that the next investigator has a particular job. Here we may still be choosing the job. A good summary for one of the candidates can omit exactly the detail that would make us prefer another.
+
+Try passing this on just before the charter question is resolved.
+
+> We want to know whether a reader who spots a possible charter duty would act on it. We were going to let the reader request a document. Would we count “keep the queue until the desk checks the charter” as success? The original exercise asked for reasons to reconsider and supplied the charter whatever the reader said.
+
+This leaves room to decide against the proposed experiment. Once the two investigators agree on what success means, the exchange can give way to that decision and its reason. Earlier still, if nobody has articulated the second use, keep access to the actual question and answer. A summary saying “reader recognized the risk” may lose the request that elicited the recognition. A transcript can also bury that request. In this case the exercise itself is a shorter route back.
+
+## Scope
+
+The [existing account of disputable assumptions](../../../../theory/an-assumption-worth-disputing-is-worth-stating.md) helps when a reader could accept the evidence and reject the conclusion. Here the reader can accept both. The disputed inference appears when someone puts the conclusion to work. Spotting that gap can [justify looking](../../../../theory/candidacy-evidence-licenses-escalation-not-acceptance.md) before anyone has invented a better explanation. The next step is worth the diversion when there is a live use to reconsider and an affordable way to find out what it requires. A newly imagined use can wait if it would [displace the requested answer](../../../silent-question-shift/README.md) or cost more than the question warrants.
+
+A conversation earns no special credit for a good idea that ordinary work would supply anyway. Compare it with giving one capable investigator the purpose, the evidence and the same freedom to change course. If they recover the consequential distinctions just as well for less work, prefer that arrangement. The examples here show changes in what people proposed during an exchange. They cannot establish an advantage over working alone or explain why an agent chose to reply.

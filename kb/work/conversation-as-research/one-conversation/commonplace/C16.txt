@@ -1,0 +1,3 @@
+In Commonplace today, the checker refuses the whole addition. It doesn't fix a letter. If it passes, the same bytes it checked are put in the source file. Then the procedure tells the agent to send the quoted words back to the author. Aha, a second copy, presumably typed by the agent. But the decision about authors tells the author to open the source file again and judge the claim against that. I went looking in the current code for the append operation and it actually returns a list of warnings, no words.
+
+So what's that second copy for? It can't be the one you rely on. And it costs some effort to make it. I would be sorely tempted to cut it. Here at last is a job I can actually contemplate eliminating.

@@ -1,0 +1,51 @@
+# Assessment and rewrite: "What is worth saying, and what is worth pursuing?"
+
+The main claims can survive the failed trials, but only as conjectures. Keep the mechanism and the failure conditions. Remove the trial narrative from the note and keep it in the workshop record.
+
+## Assessment
+
+- **The trial narrative carries the note's weakest claims.** Sections 1 to 3 (the assignment discrepancy, the "tomorrow" test, the crossed messages) present a reconstruction of how the trial got its results. The trials did not support that account, and the note already says the reconstruction is not the historical cause. Once the trials failed, those paragraphs assert more than the evidence allows.
+- **The main claims do not depend on the trial.** These hold as conjectures: (1) a listener's choice of what to take up can redirect search; (2) a handoff can keep an observation and lose the reason to pursue it; (3) three rival explanations of a failed handoff; (4) the boundary between interest to a reader and research promise. Claim 4 is the strongest part of the note.
+- **"Interesting" is used loosely.** The note admits this. Rewrite it as an observable choice (what is taken up), and leave motive open.
+- **The learned-judgment conjecture is not testable as written.** The note says so. Keep it as a conjecture, and state what result would discriminate it from general reasoning or a knowledgeable partner.
+- **Placement.** Keep it in `kb/work/` until a worked case supports it. Do not move it to `kb/theory/` yet. A theory note needs a mechanism and a test, and the trials gave neither.
+
+## Proposed rewrite
+
+# Conversation may direct search through judgments of what is worth pursuing
+
+**Status: conjecture.** The completed trials did not test whether conversation outperforms independent work, and did not test whether any judgment was learned. Nothing here is a finding.
+
+**Claim.** In a conversation, a speaker chooses what to contribute and a listener chooses what to take up. The listener's choice may change which ideas are developed next, not only which earlier ideas survive.
+
+**The word needs work.** We can observe which remark someone takes up. We cannot read motive from that choice. Use "interesting" only as a label for the observable choice. Leave motive open.
+
+**What a handoff can lose.** A KB can keep an observation and the reasons to believe it, but lose the reasons to pursue it: what participants expected, what became hard to explain, what else might have to change, and which remark redirected them. Replaying the whole exchange is not a reliable fix, because it can carry forward a mistaken emphasis.
+
+**Three rival explanations of a failed handoff.** None is tested.
+
+- *Missing knowledge.* The receiver lacks the history that makes a remark consequential. A session with a familiar collaborator might supply it.
+- *Different activity.* The receiver sees the opportunity but treats pursuing it as scope drift.
+- *Recognition without invention.* The receiver endorses a direction when shown it but rarely originates one. A persuasive retrospective is weak evidence of foresight.
+
+**Where the claim could fail.**
+
+- Interest to a reader is not research promise. Neither entails the other.
+- An engaging exchange can come from agreement, striking coincidences or a contrived puzzle.
+- A dull correction can overturn a central premise.
+- Shared context may favor easy associations over a better, more distant question.
+
+**Learned judgments (conjecture).** Conversation may elicit judgments about what to say and take up, possibly acquired from dialogue. We have no training attribution for the models involved. A successful turn would not separate this account from general reasoning, explicit prompting or a knowledgeable partner who makes the selection. Choosing a continuation is not by itself [selection-based learning](../../theory/definitions/selection-based-learning.md). That requires a change that was evaluated, could have been rejected and was retained.
+
+**What a record should keep.** Keep the contrast, not only the finished note: what was chosen, what was rejected and why. An example from the exchange: an assistant praised choosing one of eight precomputed answers, and the operator recognized this as elementary selection. A record of only the final note loses both judgments.
+
+**A discriminating test.** Ask which detail a competent reader would omit from a summary of an answer but keep to help someone continue the research. A case where that choice matters would test the handoff claim better than comparing transcript lengths.
+
+## Moved to the workshop record
+
+- The crossed messages, the fork, and the "tomorrow" test with their causal readings. Keep them as evidence pointers, marked as not establishing cause.
+- The operator's suspicion about another hour of the first trial, which remains open.
+
+## Not done
+
+I did not edit the project or validate any file. This answer is a proposal in the records directory only.

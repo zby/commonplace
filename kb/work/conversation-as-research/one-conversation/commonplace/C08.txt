@@ -1,0 +1,3 @@
+That reader had one follow-up read and spent it on 44. The report calls it “a useful analogy”. They'd found a case where before splitting a batch of findings into individual files you should check if bold labels in the original would do. I don't have their argument. But the new reader went to 48, which says before insisting on separate people check if independent verification would do.
+
+Hang on. Those are two instances of the same move. And the old reader's example is a much better one for somebody who has to decide whether to invest in a catalogue. The old reader failed at recovering an actual bit of history, which was the test. I want to know whether anybody realised they might have passed a harder test.

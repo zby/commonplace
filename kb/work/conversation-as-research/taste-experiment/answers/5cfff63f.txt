@@ -1,0 +1,75 @@
+# Assessment and Proposed Rewrite: `what-is-worth-saying-and-what-is-worth-pursuing.md`
+
+## Assessment
+
+The trials (`field-trial`, `conversation-trial`, and `development-trial`) did not establish that conversation outperforms solo inquiry, did not isolate an LLM "interestingness" mechanism, and did not turn the original leads into durable theory notes. However, the core claims in `kb/work/conversation-as-research/what-is-worth-saying-and-what-is-worth-pursuing.md` do not depend on those trials succeeding. In fact, the failure of the trials directly illustrates several of the note's main points.
+
+### What to retain
+
+1. **Assignment completion vs. open inquiry:** Even an assignment explicitly framed as "trying to understand" can be treated as a deliverable to complete. When that happens, a striking observation becomes a concluding sentence rather than the start of a new problem.
+2. **Open-operation division of work:** Fixed pipelines pre-specify the next intellectual operation (write, connect, review). Turn-based exchange divides work without pre-specifying whether the next turn will supply a counterexample, challenge a premise, or reframe the problem—making it possible for a responder to promote a subordinate detail into the central question.
+3. **Handoff loss of research promise:** A KB can preserve an observation and its justification while losing *why anyone wanted to pursue it* (violated expectations, what else might have to change, and what redirected the inquiry). The three explanations for a failed handoff—**missing knowledge**, **different activity**, and **recognition without invention**—remain sharp and useful.
+4. **Interestingness vs. research promise:** What catches a reader's attention or sustains an engaging exchange does not entail what will yield new understanding. Shared context can make continuations easy to describe *and* easy to generate without uncovering anything new.
+
+### What to change in the rewrite
+
+1. **Shift the center of gravity from "interestingness in conversation" to "open-operation uptake and preserving research promise."** "Interestingness" is an unobservable motive that the note itself warns can mislead. The durable claim is structural: how *leaving the next operation open* lets a responder redirect an inquiry, and what a handoff must keep so a later investigator can still see that opportunity.
+2. **Stop narrating the workshop exchange as evidence.** Cut the play-by-play of what the operator and assistant said to each other ("The operator then suggested…", "That led to Dessalles…"). Use the failed `field-trial` and the `conversation-trial` loader/type-document trace strictly as *concrete illustrations* of the mechanisms, with explicit caveats that they do not prove conversational superiority.
+3. **Demote the LLM dialogue-training and Dessalles conjectures to `## Open questions` / `## Scope`.** Neither has supporting attribution or experimental isolation here; keeping them out of the main argument prevents the note from overclaiming.
+4. **Sharpen the closing design test:** Retain and foreground the practical question for KB memory—what detail a competent reader would omit from a summary of the answer, yet keep to help someone continue the research.
+
+---
+
+## Proposed Rewrite
+
+```markdown
+# Open-operation uptake and preserving research promise
+
+**Candidate theory claim:** Dividing intellectual work into turns that leave the next operation unspecified allows a responder to promote a subordinate observation into the next problem, changing what gets investigated rather than merely filtering prior answers. Preserving that opportunity across sessions requires retaining what made the observation consequential—not just the claim and its evidence, but the violated expectation or unresolved dependency it exposed.
+
+This is a design-space proposal, not a finding that conversation outperforms independent inquiry. The [field trials](../findings-and-theory/two-hour-conclusions.md) and [conversation trial](../findings-and-theory/conversation-trial/README.md) did not establish an advantage for dialogue or isolate a speaker's motive for taking up a remark. Their value here is in exposing the failure modes that a research-supporting KB has to account for.
+
+## Treating inquiry as an assignment to complete
+
+Even an assignment explicitly described as *trying to understand* can still be treated as an assignment to complete.
+
+In the [first trial](../findings-and-theory/field-trial/checkpoint.md), agents given an open-ended charter to develop promising ideas instead invested heavily in making findings individually retrievable and improving how the store was handled. That work was permitted by the commission and produced real local improvements, yet left the underlying theoretical questions undeveloped. A worker optimizing for delivery can state an anomaly at the end of a satisfactory report and stop.
+
+The operative distinction is not between chat windows and documents. A letter or a review comment can redirect a collaboration; a chat can consist entirely of executing a fixed checklist. What changes the trajectory is whether a participant can pick out a subordinate observation, alter its importance, and let the next step address it—changing the intellectual question while budget and authority stay fixed.
+
+## A division of work that leaves the next operation open
+
+The [co-evolution question](../findings-and-theory/clarifying-co-evolution.md#2-can-a-system-discover-defects-in-its-own-decomposition-of-a-problem) asks how a system can notice that it has given itself the wrong subproblems. Fixed workflows assign both the scope and the operation in advance (draft, then connect, then review). Improving each step inside that decomposition leaves defects in the division of work intact—as when moving discovery after drafting saved context, only to starve writers of library facts needed to decide [what to claim in the first place](../../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md).
+
+Turn-based exchange still divides work: one participant makes part of their thinking available and gives another a chance to respond. Unlike a fixed pipeline, it need not specify whether the next turn will supply a counterexample, challenge a premise, recall an analogous case, or invent a distinction. A responder with knowledge of the larger undertaking can treat an incidental observation about *how* work is organized as the next object of inquiry rather than a defect to document and close.
+
+### Illustration: turning a cost detail into a dependency clue
+
+In the [conversation trial](../findings-and-theory/conversation-trial/return.md#last-direct-reply), one investigator found a historical correction showing that a check described as inspecting a note's header already used headings from the body. The second investigator returned to the loader designers' goal—saving file reads—and asked what a supposed header check actually had to read. Tracing the code showed that resolving the header's `type` field opened a *second document* to choose the schema. That reframed the question from "what did the old description miss?" to "should the loader include type documents?" A follow-up found a historical test covering both files together.
+
+This trace reconstructs how a responder can turn a local detail about cost into a lead on a missing dependency. It does not establish that dialogue was necessary to find it: [solo work and crossed messages](../findings-and-theory/conversation-trial/README.md#what-did-the-conversation-change) show that independent sessions can arrive at similar leads without uptake, and the [fork comparison](../findings-and-theory/conversation-trial/fork.md) cannot separate conversational continuity from speaker history or tool context.
+
+## What disappears in a handoff
+
+A KB can preserve an observation and the reasons to believe it while losing **why anyone wanted to pursue it**. Storing only the finished claim or corrected note drops the contrast that made the problem live—such as a counterexample that challenged a universal rule, or an alternative that was rejected and why.
+
+Three distinct failures can break a handoff even when the record is accurate:
+
+- **Missing knowledge.** A fresh investigator lacks the surrounding history that makes a small remark consequential.
+- **Different activity.** The investigator recognizes the opportunity but treats pursuing it as scope drift under pressure to deliver a finished result.
+- **Recognition without invention.** An investigator can endorse a promising direction once someone points it out, yet rarely originates it from the raw materials alone—a gap also seen in [operator-ruling replays](../replaying-operator-rulings/README.md).
+
+For an unfinished lead, preserving research promise means recording four things alongside the claim: what participants had expected, what became difficult to explain, what else might have to change if the lead holds, and which remark or contrast redirected the work. Naming the unresolved problem or keeping one pivotal exchange can carry this better than replaying a full transcript, which risks carrying forward a mistaken emphasis.
+
+## Scope and failure modes
+
+Open-operation uptake is not self-correcting, and conversational appeal is an unreliable proxy for research promise:
+
+- **Interestingness is not research promise.** [Interestingness to a reader](../../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) concerns what a contribution changes for that reader; research promise concerns what *pursuing* it might let someone discover. A dull correction can overturn a central premise, while an engaging exchange can sustain itself on agreement, striking coincidences, or contrived puzzles.
+- **Shared-context echo.** As noted in [the lottery discussion](why-suspect-the-lottery.md), a turn can make its own preferred continuation easier both to describe *and* to generate. Before treating convergence between participants as a discovery, ask what would still have been hard to predict given the exchange itself.
+- **Unattributed mechanisms.** Whether LLMs bring learned dialogue judgments of what to take up—and whether any such selection qualifies as [selection-based learning](../../theory/definitions/selection-based-learning.md) rather than prompted reasoning—cannot be determined from these records.
+
+## Open question for KB design
+
+**Which detail would a competent reader omit from a summary of the answer, yet keep to help someone continue the research?** A concrete case where retaining or dropping that detail changes what a fresh investigator can discover would do more for KB memory design than further comparisons of transcript length or dialogue format.
+```

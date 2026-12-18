@@ -1,0 +1,154 @@
+# Assessment and proposed rewrite of "What is worth saying, and what is worth pursuing?"
+
+**Recommendation:** keep the main claims and make them stronger and narrower. The trials do not count against them. They count against a different claim the note never made but the trials assumed: that putting agents in conversation, with permission to follow asides, produces the listener the note describes. The rewrite below says what that listener needs, uses the trials as the evidence for it, and states what would refute it.
+
+Nothing in the project was edited. The rewrite is text for the existing path, not validated with `commonplace-validate` because it was not written into the KB. Paths in this assessment are relative to the project root.
+
+## Assessment
+
+### What the trials tested
+
+I read "did not work" as: none of the trials continued the intellectual work the operator valued, and the development trial replaced the main claims with narrower advice. The records support that reading.
+
+- The development trial (`kb/work/conversation-as-research/development-trial/run.md`) had an hour and an explicit invitation to let a remark redirect the work. It closed after 15 minutes 43 seconds. Both openings made the same two proposals before contact. The lead's last recorded choice ends "None of the records makes dialogue necessary." The three drafts advise on test design and handoff. None develops the contrast between understanding together and completing an assignment.
+- The conversation trial produced one return worth keeping (B10's trace to the second document). Its two final turns both propose stopping. Its most striking agreements were crossed messages.
+- The earlier direction trial had two separated investigators choose the same problem and finish in 12–14 minutes.
+
+Every participant inside these trials shared a model, a commission and a reading list. None had an expectation the result could disappoint. So the trials varied the format and the permission. They never supplied a listener who was carrying a problem. The current note's own claim is about that listener: the operator in the original exchange.
+
+### What the current note gets right and should keep
+
+1. The contrast between two activities, and the operator's addition that an assignment *described* as understanding can still be completed as an assignment. This is the strongest sentence in the workshop. The development trial is an instance of it, which the note cannot yet say because it was written first.
+2. Uptake changes what gets generated next, not only which earlier ideas survive.
+3. "Not chat windows versus documents."
+4. A handoff can keep an observation and its support and lose why anyone wanted to pursue it.
+5. Interest to a listener and research promise are different things.
+
+### What weakens it
+
+- **It hedges where it now has evidence.** "Conversation can direct intellectual search" is too weak to be wrong. After three trials the note can say when conversation does *not* direct search, which is a claim someone can test.
+- **It leaves its best question unanswered.** "What knowledge of the larger undertaking helped select it?" The records suggest an answer: the operator's unmet expectation. The operator remembered what had seemed promising, saw a result that was acceptable and still disappointing, and kept going.
+- **It misplaces the scarce step.** The assistant *produced* the contrast between the two activities, as an aside. The operator made it the subject. Generation was available. Promotion was missing. The note's third handoff explanation, "recognition without invention", is the replay finding. The conversation shows the converse failure, and the note has no name for it.
+- **The agent-exchange section carries little.** The B10 case is real, but the note spends a section establishing mostly what it cannot show. The same case does more work as evidence about what agent uptake selects *for*.
+- **The LLM-training conjecture has no evidence in any record.** It should move from the argument to the open questions.
+- **It predates the result that matters most to its own "different activity" explanation.** The development commission granted the permission explicitly. Permission was not enough.
+
+### The change in the central claim
+
+Old: conversation can direct search through judgments of interestingness.
+
+New: a listener's uptake directs an inquiry only while that listener carries a problem that an acceptable answer does not close. Conversation is the cheapest place for such a listener to act. It does not create one. A listener who is finishing an assignment also selects, and selects what helps finish.
+
+This keeps every main claim, explains why the trials came out as they did, and gives Commonplace a decision: stop trying to get direction from conversations between interchangeable agents, and spend the effort on where the problem-holder gets to select and on what a handoff must carry.
+
+One limit I could not remove: the operator's judgment defines which redirections were good. The claim that the operator's selections directed the work better is partly circular until some result is judged by a standard fixed beforehand. The rewrite says so.
+
+### Companions
+
+- `why-suspect-the-lottery.md` and `dessalles.md` in the same workshop stand as they are. The rewrite links to them and stops restating them.
+- The three development-trial drafts are separate, narrower arguments. I would not merge them in. The first one leans on a fictional exercise, which the guardrails in `kb/work/findings-and-theory/contrived-examples-and-avoidable-bundling.md` warn against.
+- The workshop README's "Where to resume" list would need its first two entries swapped and reworded if this rewrite is adopted.
+
+## Proposed rewrite
+
+Links are relative to `kb/work/conversation-as-research/`, the file's current location.
+
+```markdown
+# A listener directs an inquiry only while carrying a problem the answer does not close
+
+**Conjecture.** In an exchange, a listener chooses which part of a turn to take up. That choice can change which ideas anyone generates next. It directs an *inquiry* only when the listener holds a problem that a deliverable does not close: an expectation the result could disappoint, and a reason to continue after an acceptable answer exists. Talking is neither necessary nor sufficient. A listener who is completing an assignment also selects. That listener selects what helps complete it.
+
+Three trials failed to get this kind of direction from agents. This formulation was built from those failures. They are its origin, not tests it has passed.
+
+## Two activities with different endings
+
+An assignment fixes what counts as finished before the work starts. In an inquiry the work produces the next question, and a good answer can make the problem larger.
+
+The operator expected agents to continue developing ideas that had seemed promising in conversation. The [first trial](../findings-and-theory/field-trial/checkpoint.md) instead made those ideas individually retrievable and learned how to handle them. The commission permitted that work. It left the intellectual work undone.
+
+While explaining the discrepancy, the assistant contrasted trying to understand something together with trying to accomplish an assignment. The operator singled this out and added a difficulty: **even an assignment explicitly described as trying to understand can still be treated as an assignment to complete.**
+
+Why would renaming the task not help? A commission that says "understand X" still ends in a return to someone who will accept or reject it. A report can satisfy that. Imagine the operator's sentence at the end of a satisfactory report on the trials. The writer delivers it and stops. In the exchange it became a new problem: what might conversation elicit that the same words in a commission do not? That led to the suggestion that participants seek interesting things to say, to [Dessalles](dessalles.md), and to a disagreement about [a lottery](why-suspect-the-lottery.md). Nobody laid out that sequence as a plan.
+
+The distinction is not between chat windows and documents. A letter can redirect a collaboration. A chat can execute a fixed checklist. Budget and authority can stay fixed while the question changes.
+
+## Uptake selects among by-products
+
+A turn carries more than its point. The assistant made the contrast between the two activities as a subordinate observation inside an explanation of something else. The operator made it the subject. **The valuable remark had already been generated. What was missing until the operator acted was its promotion.**
+
+A report is shaped to its commission, so asides are the first thing it drops. A reader who judges the report against acceptance has no reason to restore them. An exchange offers a selection point after every turn, while the aside is still on the table and its author can still respond to what it becomes. That is what conversation contributes: many cheap chances to promote a by-product. Who uses those chances, and for what, decides where they lead.
+
+A second case. The assistant was discussing the limits of *human-designed* divisions of work. The operator observed that the supposedly freewheeling experiment had devised a restrictive organization for itself. A listener could have taken that as a request to document the trial more accurately. That reading is responsive. The operator's reading made a different question the next object of inquiry: if a learner invents its own organization, what would cause it to reconsider? The operator then recalled [why discovery returned to the writing stage](../../reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md), a case of information arriving too late. This bears directly on [how a system could notice it had given itself the wrong subproblems](../findings-and-theory/clarifying-co-evolution.md#2-can-a-system-discover-defects-in-its-own-decomposition-of-a-problem).
+
+What selected the second reading? The conjecture here: the operator had an expectation the trial had violated, and still wanted the thing the trial had not delivered. Both readings fit the remark. Only one fits that unmet expectation.
+
+## What the trials show
+
+- **Freedom over organization.** The first trial gave agents considerable say over how to work. They built a store. Across two stages, [no original lead became a note the operator valued for its intellectual contribution](../findings-and-theory/two-hour-conclusions.md).
+- **Separation.** Two investigators started apart, [chose nearly the same problem and finished in 12–14 minutes](../findings-and-theory/contrived-examples-and-avoidable-bundling.md#why-the-agents-did-not-catch-it).
+- **Direct exchange.** In the [conversation trial](../findings-and-theory/conversation-trial/README.md), A and B did take up each other's remarks. The best case: A had found that a check described as inspecting a note's header already used headings from the body. B picked up a secondary detail, the loader designers' purpose of saving reads, and traced the header's type field to a second document. The same two turns end "I’d be inclined to stop on that example unless you see something further" and "I’d stop here" ([last replies](../findings-and-theory/conversation-trial/return.md#last-direct-reply)).
+- **Explicit permission.** The [development commission](develop-the-conversation-notes.md) asked two authors when the operator would be glad they let a remark redirect the work, and gave them an hour. They [closed after 15 minutes 43 seconds](development-trial/run.md). Both openings had made the same two proposals before contact. The [lead's last recorded choice](development-trial/lead/choice.txt) ends: "None of the records makes dialogue necessary."
+
+These results rule out one thing. A conversational format plus permission to follow asides does not make agents carry an inquiry forward. The development commission supplied both.
+
+They do not test the conjecture above, because no participant inside a trial held a problem. The agents shared a model, a commission and a reading list. A second copy of the same judgment takes up what the first would have promoted anyway. [Independent sessions did not give independent backgrounds](why-suspect-the-lottery.md#the-kb-version).
+
+Agent uptake was not absent. It selected for something. The operator's diagnosis of the first two hours was that "We rewarded questions that fresh agents could settle quickly." The exchanges fit that description. Each choice recorded by the development lead narrows the question. Each good turn in the conversation trial arrives at a place to stop. **Uptake serves whatever the listener is doing. Two listeners who are each completing an assignment will promote what can be settled, and their exchange converges on a deliverable.**
+
+In these workshops the redirections I can find came from the operator reading a finished result: the judgment on the first two hours, the [review of contrived examples](../findings-and-theory/contrived-examples-and-avoidable-bundling.md), the suspicion that opened the conversation trial, and the judgment that the trials did not work. Each followed a result that was acceptable under its commission.
+
+## What a handoff loses
+
+A KB can preserve an observation and the reasons to believe it and still lose **why anyone wanted to pursue it**. Four explanations of a failed handoff, which call for different repairs:
+
+- **Missing knowledge.** A new agent lacks the history that makes a small remark consequential. Another session with a familiar collaborator might supply it.
+- **Different activity.** The agent sees the opportunity and treats pursuing it as scope drift. The development trial bears on this one. It granted the permission in writing and the work still closed early. If this explanation is right, wording does not cure it.
+- **Recognition without invention.** The agent endorses a direction once shown it and rarely originates it. In one [operator-ruling replay](../replaying-operator-rulings/README.md), 1 of 15 workers proposed the historical change and 3 of 4 chose it when shown both versions.
+- **Invention without promotion.** The agent says the valuable thing in passing and moves on. The contrast between the two activities began this way. A summary written by that agent would probably have dropped it.
+
+What should a handoff carry, then? The problem, not the conversation. Four things seem to matter: what the participants expected, what happened instead, which remark changed the question, and **what result would still disappoint**. The last tells a successor that an acceptable report is not the end. Sometimes one exchange conveys this better than a recap. Replaying a whole conversation risks carrying a mistaken emphasis forward, and [storing a history is a separate decision from loading it](../../theory/session-history-should-not-be-the-default-next-context.md).
+
+A second kind of memory is a *contrast* between two valuations of the same thing. The assistant praised selecting one of eight precomputed answers. The operator recognized elementary selection. The operator valued the guard counterexample because it challenged a live universal claim, then objected when a rewrite lost the original warning. A finished note stores neither judgment. Learning the reasons should still leave room to disagree with the operator.
+
+## Consequences for Commonplace
+
+1. **Do not commission an exchange between interchangeable agents in order to get direction.** It buys the same judgment twice. The fresh reader in the development trial did catch two defects in a frozen draft. That is criticism of a draft, a different service.
+2. **Put the selection points where the problem-holder is.** Today that is the operator. A return that keeps what the worker noticed outside its commission, apart from the deliverable, gives the operator by-products to promote. This is a proposal. No trial has compared it with an ordinary report.
+3. **Record the operator's selections as contrasts.** Keep what was offered, what was taken up instead, and the reason given.
+4. **Treat "can an agent carry a problem?" as the open question.** It would need at least an expectation recorded before the result and a judgment of the result against that expectation, separate from acceptance. The operator's sentence predicts that any written version turns into a deliverable. We do not know.
+
+## Where the conjecture could fail
+
+**What would count against it.**
+
+- A pair of agents with a shared model and commission, without outside intervention, sets aside the commissioned deliverable for a question the operator later judges better, and continues past the point where a report could be returned. Then a carried problem is unnecessary.
+- A written statement of the operator's unmet expectation, given to a fresh agent, reliably produces work that continues past an acceptable answer. Then "different activity" reduces to missing knowledge, and the handoff problem is easier than this note says.
+- The operator's redirections, examined turn by turn, mostly take up the main point of the preceding turn. Then the by-product mechanism is wrong even if the rest holds.
+
+**One judge.** The operator decides which redirections were good and which trials worked. The claim that the operator's selections directed the work better is partly circular. It cannot yet separate *carrying a problem* from *being this operator* or from *being the person whose approval defines success*. A result judged against a standard fixed before the work would help.
+
+**Interesting is not promising.** [Interestingness to a reader](../../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md) concerns what a contribution can change for that reader. Research promise concerns what pursuing it might let someone discover. Neither entails the other. An agent can sustain an engaging exchange by agreeing, supplying coincidences or elaborating a contrived puzzle. A dull correction can overturn a central premise. A problem-holder's interest is also fallible: shared context can make an easy association feel like a discovery. [The lottery note](why-suspect-the-lottery.md) works through that risk.
+
+**No account of the judgment itself.** That models acquired a sense of what to say and take up from dialogue is a guess. The records contain no training attribution, and a successful turn would not distinguish it from general reasoning, prompting or a knowledgeable partner. Choosing a continuation is also not yet [selection-based learning](../../theory/definitions/selection-based-learning.md): what change was evaluated, could have been rejected and was retained for later work?
+
+**The reported exchange.** The operator–assistant conversation is described here from memory of it. No transcript is in the workshop.
+
+## Two questions to carry forward
+
+**Which detail would a competent reader omit from a summary of the answer but keep to help someone continue the research?** A case where that choice matters would tell us more about KB design than another comparison of transcripts.
+
+**Before a piece of work starts, can the operator say what result would be acceptable and still disappointing?** If that can be written down, it is the first candidate for what a handoff should carry. If it cannot, that is evidence the problem lives somewhere a commission does not reach.
+```
+
+## What the rewrite cut or moved
+
+- The section "What the agent exchange shows" is gone as a section. Its one strong case is now a bullet in "What the trials show", used as evidence about what agent uptake selects for. The fork and the crossed-message caveats stay in the conversation-trial records.
+- The heading "A division of work that leaves the next operation open" is gone. Its case and its link to the co-evolution question moved into "Uptake selects among by-products". The general point that conversation leaves the next operation open is now implied, not argued. Restore a sentence if the operator wants that claim explicit.
+- The LLM-training conjecture moved from the argument to one paragraph under failure conditions.
+- New material: the fourth handoff explanation, "what result would still disappoint", the consequences section, the refuters and the single-judge limit.
+
+## Claims I could not check
+
+- The account of the operator–assistant exchange comes from the current note. No transcript is in the project.
+- "The redirections I can find came from the operator" rests on the workshop files I read: the two-hour conclusions, the contrived-examples review, the conversation-trial commission and this brief. I did not read every record of the 44 and 84 field-trial sessions.
+- I did not read the full development-trial exchange, only its README, run record, lead choices and the three drafts.

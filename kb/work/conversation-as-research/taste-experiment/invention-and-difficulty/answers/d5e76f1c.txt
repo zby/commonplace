@@ -1,0 +1,45 @@
+# Look for discoveries disguised as omissions
+
+I’d develop a theory of **how a system can do original intellectual work and then mistake it for evidence that somebody else did a poor job.** I think that happened, at least in miniature, in the trials. It suggests where an agent might look for a promising problem without waiting for a failure or for you to point one out.
+
+Two readers were asked where to spend a small debugging budget. A sorter was turning suggestions into orders. Both readers found the relevant material. Both proposed checking what happened when the sorter got the surrounding text back. Both missed something the answer key wanted: try genuine orders too.
+
+Where did that idea come from? As the [two continuations of the exchange](kb/work/findings-and-theory/conversation-trial/fork.md) point out, neither target passage said it. The investigator writing the key had supplied it. There was a precedent elsewhere for protecting earlier successes, but we don’t know how the investigator arrived at this application. One continuation puts the puzzle beautifully:
+
+> What puzzles me is how easily we could have counted K1’s extra idea twice against the readers and never once in favor of its author.
+
+I’d go further. **The better the investigator is at inventing a decisive test, the worse the same unchanged memory system can appear at transmitting what was known.** That happens if we use the investigator’s answer as the measure of what was there to recover. We could spend the next month improving retrieval on the strength of evidence that we should be studying invention.
+
+## Why this should happen systematically
+
+Give someone a conclusion and ask them to take responsibility for it. To sign off on the repair, the investigator has to rule out a sorter that now treats *everything* as optional. To choose the first place to look, the readers needn’t rule that out yet. The change in responsibility gives the investigator a reason to imagine a possibility nobody had to imagine to do the earlier job.
+
+Now write the test into an answer key. From then on it looks like something a competent reader ought to have thought of. A piece of reasoning has crossed from **what we are trying to discover** to **what we take for granted in judging discovery**. Nothing in that transition requires anyone to notice that the state of knowledge changed. And sometimes it didn’t: the grader may simply have demanded too much. Here the question about the debugging budget gives us good reason to suspect exactly that. A bad grading requirement can be a good research contribution.
+
+This gives me a more specific conjecture than “people pick up interesting remarks.” A listener often has a use for an answer that the speaker has not had to satisfy. In making the answer work, the listener silently supplies something. The speaker is unusually well placed to notice the addition: *I agreed with what you just said, but I couldn’t have told you that when I spoke.* The listener may think it was implicit all along. Each alone has a reason to miss what the comparison reveals.
+
+That is why I’d pay particular attention to **agreements**. In [one exchange](kb/work/conversation-as-research/development-trial/README.md), B offered to let someone else fetch the museum charter. A said yes and added that independent checks must keep running. The charter can establish what’s required; it can’t establish that a service will be running. A summary saying the participants agreed to defer action pending verification could be entirely accurate and destroy the evidence of where a second investigation entered the answer.
+
+## A way to anticipate a gain in understanding
+
+The [learning-loop question](kb/theory/questions/what-gaps-remain-in-our-learning-loop.md) asks why, when three procedures work, anyone would go looking for one explanation of all three. I’d start by looking for **the same piece of reasoning being supplied independently to make several apparently adequate answers usable**. That gives us some evidence of what a common explanation would save before we have it. We’re already paying for it repeatedly.
+
+Take the sorter. The key writer imagined a repair that would eliminate false orders by losing real ones. One continuation found a historical counterpart: borrowing either of two quotation checkers’ rules could fix one error while sacrificing a case the other checker handled correctly. So far, “protect old successes” seems to cover both. Why develop another theory?
+
+Because the other continuation found something that rule, applied as the key proposed, would miss. A recommendation can be optional to **implement** and compulsory to **report**. A sorter could classify every suggestion and every genuine order correctly and still cause a missed duty by dropping suggestions. No better balance of the two kinds of examples will expose that fault if we score only the labels.
+
+Now we have a different question to take to a fourth procedure: **Where have we made one judgment do duty for two decisions because, in all the cases we looked at, the decisions happened to agree?**
+
+Consider [pre-write orientation in ADR 143](kb/reference/adr/143-split-authoring-into-write-edit-and-revise-with-connect-marks.md). Commonplace asks whether an existing note already covers a proposed claim. If it does, creation stops and the work goes back for editing. Imagine applying that judgment to the sorter finding. “Protect old successes” already exists. We may quite rightly decline a new note. Would we also conclude that the old note gives a reader what they need to *invent the missing check*? Try giving someone the principle and the sorter’s perfect classification results. Do they ask what the assessor never received?
+
+That’s the inquiry I’d pursue. The ADR already distinguishes creation from editing; I’m not alleging a routing bug. I’m asking whether we can recognize when an example adds **a way of finding counterexamples** to a principle we already endorse. If it does, the right edit might be to teach readers to follow one item through every decision its label controls, rather than add another example of a regression. If readers already do that from the old principle, the case for the edit largely disappears.
+
+## What the failed trials might have hidden
+
+You supplied a particularly consequential instance of this move. The assistant contrasted understanding with completing an assignment. You pointed out that *trying to understand can itself be made an assignment to complete*. That rules out an attractive repair: change the wording of the commission. Likewise, “the agents chose their own restrictions” takes away another easy repair: let them design the organization. What survives both objections is a harder problem: **once a way of working is producing satisfactory results by its own lights, where would a reason to reconsider it come from?**
+
+My proposed answer is to look at what people have to add **after** it succeeds. The bank delivered the passages. The grader still had to invent a test. The sorter could deliver perfect labels. The assessor would still need a rule about what must reach them. A research commission can deliver its drafts. If you then have to supply the objection that makes the next question visible, the system is still borrowing that capacity from you. Recording the resulting question makes the next run easier while making that dependence harder to see.
+
+That last possibility is why I wouldn’t start another conversation trial. I’d take one consequential addition whose value we can defend and work backward. Keep the answer **as it stood before the addition**, what someone was about to rely on it for, and the case that made the addition necessary. Give a fresh investigator a different piece of successful work, without naming the missing distinction. Does the earlier episode change which question they originate and what they go on to check, compared with giving them just the finished principle? If it merely improves their explanation once we point out the gap, we’ve taught recognition, not how to direct inquiry. If the finished principle works just as well, keep the cheaper memory.
+
+The records don’t establish a conversational advantage. Both continuations spotted the grader’s contribution, and the public exchange had already pointed toward the comparison. What I find promising is that **the ordinary work of applying and judging answers may already be generating leads for research, precisely where our records make them look like settled knowledge**. We may be looking for an autonomous inventor while throwing away some of our best opportunities to see one at work.

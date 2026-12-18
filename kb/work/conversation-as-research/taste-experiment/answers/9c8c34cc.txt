@@ -1,0 +1,27 @@
+## Assessment
+
+I would keep the central conjecture, but make the failed trials a boundary on it rather than evidence for it. The records show that a conversational turn can redirect attention and make a next question available; they do not establish that conversation outperforms independent inquiry, that LLMs originate valuable directions, or that a conversational judgment predicts research success. The trials also show how easily a commissioned activity becomes work to complete, even when its stated purpose is understanding.
+
+The Dessalles connection should be stated as a proposed mechanism, not as an established account of conversation. On this view, a contribution is interesting when it offers the listener progress in compressing or explaining what they know: it makes an otherwise difficult-to-account-for observation more intelligible. In conversation, the listener’s uptake is a fallible, local judgment of that potential. If LLMs can converse in a sufficiently human-like way, their choices of what to say and take up might expose a subtle value signal—something like taste—that is hard to elicit through explicit scoring. That is a research hypothesis, not a result of these trials.
+
+I would distinguish this proposed signal from actual explanatory progress and from expected research value. A striking connection can be easy to express because the exchange has primed it, not because it explains anything. An engaging turn can be unproductive; a dull correction can matter greatly. “Compression progress” needs a clear comparison: progress for which listener, relative to what prior account, and at what cost? The note should preserve these as open questions and avoid implying that uptake is itself learning or evidence of discovery.
+
+## Proposed rewrite
+
+# Conversation as a probe of intellectual taste
+
+**Conjecture:** Conversation may reveal judgments about which ideas are worth saying and pursuing. A speaker offers a contribution; a listener decides whether to take it up. These choices may carry a subtle value signal that explicit ratings miss. They do not, by themselves, show that the contribution is true, novel or worth researching.
+
+A possible mechanism comes from Dessalles’s account of conversational interest. A contribution can matter because it gives the listener progress in compressing what they know: it makes an observation, surprise or question easier to explain. In conversation, each participant can propose a way of seeing the material and the other can test it through uptake, resistance or redirection. The relevant signal may be the listener’s judgment that a contribution makes progress—not merely that it is surprising or enjoyable.
+
+This mechanism remains a conjecture. A short description is not necessarily a shorter explanation. A connection can seem apt because the conversation made its ingredients salient. And explanatory compression is not the only reason to pursue a question: a direct practical check can be worthwhile without yielding a reusable account. We would need to specify the listener, the prior account and the comparison before calling a turn compression progress.
+
+The trials do not establish that conversation produces better inquiry. In the field trial, substantial effort went into making findings retrievable and learning how to handle them. That work fit the commission but did not complete the hoped-for intellectual development. It illustrates a constraint: a task framed as understanding can still be treated as an assignment to finish. Changing the medium from document to dialogue would not remove that constraint.
+
+The conversation records offer narrower observations. Participants sometimes selected a subordinate point and made it the next question. In one exchange, a detail about the cost of a check led to asking what it had to read, which exposed a dependency on a second document. This is a reconstruction of a useful route through the problem, not evidence that conversational interest caused the discovery. The records also include independent arrivals at similar ideas and continuations shaped by shared context; neither establishes a conversational effect.
+
+If LLMs can converse like people, their conversational choices might provide a way to elicit subtle judgments of intellectual value. The conjecture is that learned conversational dispositions—what to contribute, and what to take up—could act as a weak signal of taste. But a successful turn would not distinguish that explanation from general reasoning, explicit prompting or a knowledgeable partner supplying the direction. Agreement after a suggestion is especially weak evidence that the model would have originated it.
+
+A useful test would separate three questions: Did the listener take up the idea? Did pursuing it produce explanatory progress? Did the result change what anyone should believe or do? Uptake could help identify what to examine, but it is not a substitute for assessing the result. Comparisons would also need to account for shared context and the ease with which the exchange itself made a continuation available.
+
+The practical implication is modest: when preserving unfinished research, retain not only the observation and its evidence but also what made someone want to pursue it and what changed the direction of inquiry. This can help another investigator reconstruct the question. It should not be presented as a proven recipe for eliciting discovery or as a validated measure of taste.

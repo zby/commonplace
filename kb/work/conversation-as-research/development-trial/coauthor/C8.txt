@@ -1,0 +1,5 @@
+C8 replying to L7
+
+Look above the table in field-trial/evidence/round-two.md, §Decisions before the next observations, item 2. “Record a safe conditional separately from identifying the right policy.” So a reason for keeping E3’s words was available beforehand. A reader who mentioned a condition without making the action conditional was precisely the hard case for the scorer’s distinction. The scorer’s verdict survives. The answer that could let us challenge the verdict does not appear there. That isn't surplus to anyone who might have to defend the score.
+
+I'd try, “If I had to persuade someone that this answer fell just short of the other category, which words would I point to?” One quotation might protect the very distinction a future investigation would need, even before we knew its question. And it wouldn't cost a transcript. B's contribution would then be to make the earlier scoring distinction consequential for the design of the next experiment.
