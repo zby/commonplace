@@ -9,7 +9,7 @@ tags: [learning-theory, continual-learning, discovery]
 
 Generate and verify — pairing a candidate generator with a verifier — is a well-known, long-established technique across computer science, used throughout [enumerative program synthesis](../sources/program-synthesis-gulwani-polozov-singh-2017.ingest.md), automated theorem proving, and [interleaved universal search](../sources/goedel-machines-schmidhuber.ingest.md). Given a good oracle for a class of problems, generate and verify reaches any concept or configuration with a finite digital encoding — a rule, a program, or a network architecture with finite-precision parameters — with neither generator nor verifier running gradient-based updates during the search.
 
-Because this standard technique already covers every finite configuration, demands for a new learning technique, a new architecture, or continued gradient-based training to originate new concepts cannot rest on reachability. Reaching a rule or program changes no weights; reaching a parameter array arrives at new weights without gradient-based training. [Manifold arguments bound LLMs as generators, not generate and verify](./manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md) applies this role split to inductive-closure and interpolation arguments. The substantive dispute is never whether a candidate configuration can be generated in principle; it is whether a good oracle exists and what the search costs.
+Because this standard technique already covers every finite configuration, demands for a new learning technique, a new architecture, or continued gradient-based training to originate new concepts cannot rest on reachability. Reaching a rule or program changes no weights; reaching a parameter array arrives at new weights without gradient-based training. [Manifold arguments bound LLMs as generators, not generate and verify](./manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md) applies this role split to inductive-closure and interpolation arguments. For many mathematical problems we already know how to check a solution without knowing how to find one. There the practical question is how much search it takes to bring a solution to the checker.
 
 ## The reachability lemma
 
@@ -19,21 +19,29 @@ Because this standard technique already covers every finite configuration, deman
 
 ## What a good oracle requires
 
-Enumeration makes candidate coverage trivial, so the verifier carries the entire epistemic load — and the lemma assumes a good oracle rather than proving one exists.
-
-In plain terms, a **good oracle** for a problem class is a verifier that checks candidates without holding an answer key: for each problem in the class, it accepts at least one valid configuration in finite time and never accepts an invalid one. Integer factoring is the textbook example: multiplication checks a proposed factor without knowing the factors in advance.
+A **good oracle** for a problem class is a verifier that checks candidates without holding an answer key: for each problem in the class, it accepts at least one valid configuration in finite time and never accepts an invalid one. Integer factoring is the textbook example: multiplication checks a proposed factor without knowing the factors in advance.
 
 Two points matter when applying this beyond textbook puzzles:
 
 - **Average accuracy is not enough.** In this KB's terms, the target must fall inside the oracle's [domain](./warranted-autonomy-is-bounded-by-oracle-domain.md). Ordinary [above-chance discrimination](./error-correction-works-above-chance-oracles-with-decorrelated-checks.md) across candidates overall still fails if the judge has a blind spot that rejects every formulation of one unfamiliar target.
 - **How a candidate is checked depends on the problem.** An [oracle](./oracle-strength-spectrum.md) can verify a formal target (such as a proof or a factor) by static inspection alone, check an opaque configuration (such as network weights) by running it, or test an empirical claim against observations, experiments, and [extended use](./system-use-selects-theory-fit-without-a-fixed-oracle.md).
 
+## Mathematical discovery with a known checker
+
+**We can know how to verify a new mathematical result before anyone knows the result.** A proof checker can check a proposed proof against a [formal statement and its axioms](./formal-systems-assess-explanatory-reach-through-causal-and-proof.md#the-proof-route). For a construction that improves a record, the check can be simpler still.
+
+Consider the cap set problem: how many points can we choose in a given finite space without putting three on a line? To beat a known record, we need only check that the points belong to the space, count the distinct points and verify that no three lie on a line. **We do not need to know the maximum.**
+
+[FunSearch](../sources/mathematical-discoveries-program-search-large-language-models.ingest.md) used a frozen language model to propose programs that prioritize which point to try next. A fixed algorithm added points in priority order, skipping any that would violate the constraint. The size of the resulting set gave the search a score even before it broke the record. In eight dimensions the researchers found a construction with 512 points, more than previously known. That established a new lower bound. It did not establish that 512 was optimal.
+
+**A checker for correctness does not, by itself, judge usefulness.** A proof checker can confirm that a theorem follows from the axioms. It cannot tell us whether the theorem was worth proving. In the cap set example, the researchers had already decided what would count as progress: a larger set. The evaluator could measure progress toward that goal without [judging the goal itself](./exact-implementation-does-not-validate-a-requirement.md). Whether the construction suggests a method worth pursuing on other problems is a different question.
+
 ## Where LLMs enter
 
-The lemma itself needs no LLM. Pairing LLMs with classical generate and verify requires no new paradigm either, only two empirical bets that can fail while the lemma stands:
+The lemma needs no LLM. In practice the model can take either of two roles, and success in one need not imply success in the other.
 
-- **[Oracle quality](./questions/can-an-llm-recognize-a-useful-new-concept.md):** an LLM, combined with mechanical checks and world feedback, judges the target problem class reliably enough.
-- **[Search speed](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md):** an LLM guides generation toward promising candidates fast enough to fit a practical budget without dropping coverage (for example, by interleaving guided proposals with exhaustive enumeration).
+- **[Guiding search](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md).** When a checker already exists, can the model bring it a valid solution sooner than alternative search methods? FunSearch illustrates the division of labor: the model could suggest a fruitful construction without being trusted to certify it. Whether guidance speeds up search is separate from whether it preserves eventual coverage.
+- **[Judging proposals](./questions/can-an-llm-recognize-a-useful-new-concept.md).** When no decisive check is available, can a model use observations and experiments to judge whether a proposal is correct? Even when correctness is settled, can it recognize which results are worth building on?
 
 ## Scope
 

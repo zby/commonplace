@@ -1,46 +1,45 @@
 ---
 type: types/note.md
-description: "Would a fixed search budget buy more independently verified discoveries with a language model guiding the search? Which promising lines might its guidance miss?"
-traits: [has-external-sources]
+description: "With the same judge and budget, does a language model bring useful ideas to trial sooner? Which lines of inquiry does it leave unexplored?"
 tags: [learning-theory, discovery, evaluation, goal-prioritization]
 ---
 
 # Does LLM guidance speed up the search for new concepts?
 
-Suppose we have a way to test a proposed explanation of recurring software failures. We can check whether it predicts which failures will recur after a repair. We can afford to investigate only a few explanations before the next release. **Would asking a language model where to look get us a useful explanation in time?**
+Suppose engineers can test whether a proposed way of grouping software failures predicts which ones will recur after a patch. What they lack is a useful grouping. They have time to try only a few before the next release. **Would asking a language model where to look help them find one in time?**
 
-This is a different question from [whether a model can recognize a useful proposal](./can-an-llm-recognize-a-useful-new-concept.md). Even a perfect judge cannot choose an explanation it never sees.
+Keep the test the same. The question here is what reaches it, and when. [Can an LLM recognize a useful new concept?](./can-an-llm-recognize-a-useful-new-concept.md) asks what happens when we give the model the proposals instead.
 
-## Where might the time saving come from?
+## Where could guidance save time?
 
-[Exhaustive search](../generate-and-verify-reaches-any-finite-configuration.md) eventually reaches every finite candidate in the chosen representation if trials keep getting their turn. It says nothing about which ones we will see before the release.
+The team might start by grouping failures by the component that reported the error. A model might suggest looking across components at what happened just before each failure. Did the failures that survived the patch all follow an interrupted update?
 
-A model could suggest a promising distinction early. It could also notice two failures that look unrelated and propose investigating what they have in common. Which helps more: proposing better answers, or [choosing better questions to pursue](../open-ended-improvement-allocates-search-before-evaluation.md)?
+There are two possible contributions here. The model might propose the useful distinction directly. Or it might [direct attention to a comparison](../open-ended-improvement-allocates-search-before-evaluation.md) that helps someone else discover it. Which, if either, gets a useful proposal to the test sooner?
 
-Familiarity could help or hurt. A familiar explanation might lead to a revealing exception, or keep us trying variations of the wrong idea. [Limits on what a model tends to generate](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md) leave open how often a series of familiar steps leads to an unfamiliar result.
+[Exhaustive search](../generate-and-verify-reaches-any-finite-configuration.md) eventually tries every finite candidate in the chosen representation if each gets its turn. The practical bet is about the order. Does starting with familiar ideas help the system find a stepping stone to an unfamiliar one, or [keep it close to what the model already favors](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md)?
 
-## Faster than what, and fast enough for whom?
+## Faster than what?
 
-For the same problems, with the same judge and total budget, how often does guided search find an independently verified solution by the deadline? How often does a simple search that tries candidates in order of length succeed? If model guidance beats that baseline, does it also beat the best available non-LLM guide?
+On the same problems, with the same judge, how long does it take to find the first solution that passes an independent check? By a fixed deadline, **what fraction of problems remain unsolved** with and without guidance? Looking only at completed searches would leave out the cases where the guide never found a way forward.
 
-The comparison includes time spent on guidance, investigation, retries and verification. [What eventually passes a stronger check](../a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) matters more than how many proposals the guide makes or its own judge accepts. Even a large speedup may leave too few problems solved in time.
+What happens when the budget includes the cost of consulting the model, gathering evidence, retrying and checking proposals? Does the model beat a simple ordering of the same candidates? Does it beat the best available alternative without an LLM? Even then, is the gain enough to change what the team can do before release?
 
-For example, [one Commonplace revision](../evidence/commonplace-revision-used-theory-guided-computational-search.md) shows a model using retained theory to guide proposals while a person made decisive judgments. How much work would the same result have taken without that guidance? The episode gives us no comparison.
+[One Commonplace revision](../evidence/commonplace-revision-used-theory-guided-computational-search.md) illustrates the missing comparison. A model drew on retained theory to propose changes; a person judged how they fit the larger project. We can see how the search was guided. We cannot tell how long an equally useful result would have taken without that help.
 
-## What does the guide miss?
+## What did the search pass over?
 
-Reserving some trials for exhaustive search can preserve eventual coverage. How much should we reserve when time is short? Would pursuing an initially unpromising idea uncover a prerequisite for a better one?
+A promising line might never reach the judge. Another might reach it too early, before a prerequisite idea makes its value apparent. Can we tell these losses apart?
 
-One way to look for missed opportunities is to give comparable follow-up effort to three samples: ideas the guide favored, ideas another search found but the guide never proposed, and proposals the judge rejected. Which lead to useful results under an independent check? A valuable idea in the second group points to a gap in search; one in the third calls the earlier judgment into question. This comparison alone does not measure speed.
+How often does [further investigation](../a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) pay off for ideas another search found but the model never suggested? For ideas the judge rejected? How do both compare with ideas the system pursued, given similar follow-up effort and an independent check? These comparisons look for missed opportunities. They do not measure speed.
+
+Reserving trials for exhaustive search can preserve eventual coverage. How much time would that leave for promising leads today?
 
 ## Who supplied the distinction?
 
-A person might give the system a new definition and ask it to apply it. Or a person might supply a list of possible distinctions and let the system choose. Neither tells us how quickly the system would **originate** the distinction from experience.
+Giving a system a new definition and timing how quickly it applies it measures use. Giving it a list of possible definitions and timing its choice measures selection. **When does the clock start if the system has to invent the distinction?**
 
-What if a system can adjust thresholds for known failure categories but needs a new category? Could a model [state it in words before anyone writes a formal rule](../unformalized-improvements-need-a-pre-formal-stage-in-the-loop.md)? Can it do so without being told which anomaly matters or which two cases to compare? [How much of the method did people supply](../evidence/six-reported-self-improvement-paths-expose-bounded-redesign-surfaces.md)?
+In the software example, did someone tell the model to compare interrupted updates, or did it pick that comparison from the incident histories? Could it [propose a category in words](../unformalized-improvements-need-a-pre-formal-stage-in-the-loop.md) that the current reporting tool cannot express? [Which parts of the search did people design in advance](../evidence/six-reported-self-improvement-paths-expose-bounded-redesign-surfaces.md)?
 
-In the debate over continued weight updates, Richard Sutton and Khurram Javed ask how to sustain concept formation after training: "Well, so think of all the structuring and generation of new concepts that went into creating the large language models. All that is the weight learning. And you want to be able to continue doing that." ([Sutton and Javed](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim)
+This matters for the debate over continued weight updates. With weights fixed, do earlier incidents help the system propose a useful distinction sooner than it would on the same task without that history? Does supplying its earlier rule directly restore performance on later cases? That would point us toward [the separate problem of using retained knowledge](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md).
 
-With the model weights fixed, do earlier incidents help the system propose a useful distinction more often than it does on the same task without that history? On new cases, do fresh copies given the resulting rule make better decisions than otherwise identical copies without it? The first question concerns how the proposal arose; the second concerns its use. If supplying the rule directly restores performance, [retrieval or application](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) deserves attention before we blame formation.
-
-Even a successful search could have elicited an idea already familiar to the model. A failed one leaves open whether a useful formulation in [words or code](../definitions/representational-form.md#applying-the-labels) was missing or merely hard to find. What difference would updating weights make on the same problems with comparable evidence and resources?
+A quick result might draw on an idea already familiar to the model. A timeout cannot tell us whether the system lacked a usable formulation in [words or code](../definitions/representational-form.md#applying-the-labels) or simply needed longer to find one. On which problems would updating weights change the outcome under comparable conditions?

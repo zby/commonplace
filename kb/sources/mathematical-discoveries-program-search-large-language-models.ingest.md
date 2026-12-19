@@ -25,7 +25,20 @@ FunSearch couples a frozen code-generating LLM with executable correctness and p
 
 ## Quotes
 
-No source quotes have been retained yet.
+> FunSearch (short for searching in the function space) combines a pretrained (frozen) LLM, whose goal is to provide creative solutions, with an evaluator, which guards against confabulations and incorrect ideas.
+> --- `kb/sources/.snapshots/mathematical-discoveries-program-search-large-language-models.md:38-38` @ `sha256:16b40b478dfac05357d083e8720ed8af912277307678915a4e545ae2f360fa85` — FunSearch, method overview
+
+> Geometrically, no three points of a cap set are in a line
+> --- `kb/sources/.snapshots/mathematical-discoveries-program-search-large-language-models.md:124-124` @ `sha256:16b40b478dfac05357d083e8720ed8af912277307678915a4e545ae2f360fa85` — FunSearch, Cap sets
+
+> Our algorithm starts with an empty set and iteratively adds the vector _x_ ∈ Z _n_ 3 with the highest priority that does not violate the cap set constraint; Fig. 2a. Starting from a trivial constant function, we evolve the crucial ‘priority’ component of our approach to result in large cap sets.
+> --- `kb/sources/.snapshots/mathematical-discoveries-program-search-large-language-models.md:130-130` @ `sha256:16b40b478dfac05357d083e8720ed8af912277307678915a4e545ae2f360fa85` — FunSearch, Cap sets
+
+> Notably, in dimension _n_ = 8, FunSearch found a larger cap set than what was previously known,
+> --- `kb/sources/.snapshots/mathematical-discoveries-program-search-large-language-models.md:132-132` @ `sha256:16b40b478dfac05357d083e8720ed8af912277307678915a4e545ae2f360fa85` — FunSearch, Cap sets
+
+> Moreover, we do not just discover the set of 512 eight-dimensional vectors in itself, but a program that generates it:
+> --- `kb/sources/.snapshots/mathematical-discoveries-program-search-large-language-models.md:132-132` @ `sha256:16b40b478dfac05357d083e8720ed8af912277307678915a4e545ae2f360fa85` — FunSearch, Cap sets
 
 ## Connections Found
 

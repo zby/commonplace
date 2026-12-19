@@ -1,34 +1,39 @@
 ---
 type: types/note.md
-description: "Given rival ideas and no answer key, when can a model tell which distinction will matter in new cases? What changes if it can seek evidence before deciding?"
+description: "Can a language model judge which new concepts are worth testing and which are reliable enough to use? How much depends on who finds the evidence?"
 tags: [learning-theory, discovery, evaluation, llm-reliability]
 ---
 
 # Can an LLM recognize a useful new concept?
 
-Suppose someone proposes a new way to classify failures in a software system. Several classifications fit the incidents on record. One of them would help engineers predict which failures will recur after a repair. **Could a language model pick it out before seeing what happens after the repair?**
+A new concept might suggest a quantity to measure, a relationship to investigate or a distinction to make. Can a language model recognize what the concept makes possible before anyone has demonstrated its value?
 
-Here the proposals are already on the table. [Finding them in time](./does-llm-guidance-speed-up-the-search-for-new-concepts.md) is a separate problem. The model need not have invented any of them. Even if [another process can generate what the model would never propose](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md), that helps little if the model rejects every useful formulation of an unfamiliar idea.
+Here the model is given the proposals to judge. [How quickly it could find them itself](./does-llm-guidance-speed-up-the-search-for-new-concepts.md) is a separate question.
 
-## How good would the judge have to be?
+## What would the model have to recognize?
 
-[Generate and verify](../generate-and-verify-reaches-any-finite-configuration.md) assumes a verifier, or *oracle*, that needs no answer key. For each problem in its domain it accepts at least one valid solution in finite time and never accepts an invalid one. The argument leaves open whether we have such a verifier for any particular class of new concepts.
+Suppose a team proposes several ways to classify software failures. Each classification explains the incidents on record, but they disagree about which failures will recur after a patch. **Can a language model tell which distinction is worth keeping before the next incident settles the disagreement?**
 
-A fallible judge might still be useful. Is it choosing which idea deserves an experiment, or deciding which distinction engineers should rely on? How many wasted experiments can we afford? How often would the judge discard the only promising idea? As the number of proposals grows, how many bad ones survive even a low false acceptance rate?
+A new concept can be worth **testing** before it is worth **relying on**. One classification might suggest a cheap way to reproduce the failure. That could make it the best lead to pursue even if the test ultimately rules it out. Would we trust the same model to decide which failures the patch has eliminated?
 
-The [limits of the judge's discrimination](../warranted-autonomy-is-bounded-by-oracle-domain.md) may be hard to see in an average score. Does it do well on familiar variations while consistently rejecting proposals that overturn a familiar assumption?
+The [generate-and-verify argument](../generate-and-verify-reaches-any-finite-configuration.md) assumes an ideal judge, or *oracle*. Without an answer key, it accepts at least one valid solution to each problem in its domain in finite time and never accepts an invalid one. How far could a fallible judge take us instead?
 
-## What evidence could change the verdict?
+When choosing experiments, how often does the judge spend the budget on tests that cannot tell the rivals apart, or pass up the one test that could? When choosing what to rely on, how many bad predictions does it endorse? Are there useful concepts for which it rejects **every formulation it sees**?
 
-If two classifications predict the same outcome for every repair tried so far, the incident records alone cannot settle the choice between them. Training on those same records would not supply the missing observation either.
+A high average score could hide a [systematic blind spot](../warranted-autonomy-is-bounded-by-oracle-domain.md). When [another process proposes an idea the model would never generate](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md), does the model reject it because it conflicts with what the model expects? Would another model expose it, or would [repeated judgments share the same bias](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md)?
 
-- Given the same rival proposals, can the model recognize when the evidence is insufficient? Can it suggest a repair for which the predictions differ?
-- If an experiment, a mechanical check or a fresh observation contradicts the model's first choice, does it switch? How much of the result depends on a person choosing the decisive evidence for it?
-- When the same model proposes and judges, do [repeated judgments share the same errors](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md)? Which independent checks reveal them?
-- Would a proposal rejected today make sense once a prerequisite concept is available? When is another hearing worth its cost?
+## Who finds the decisive evidence?
 
-## How unfamiliar was the idea?
+If two classifications make identical predictions for every case on record, those outcomes alone cannot distinguish them. Training on the same outcomes would not supply the missing observation either. With the rival proposals held fixed, what can the model do at each point?
 
-One place to start is a distinction published after the model was trained. Can it select that distinction among plausible rivals before an independent evaluator reveals the later evidence? A publication date cannot rule out an equivalent idea in training. And [matching a hidden historical answer](../known-target-discovery-benchmarks-show-reachability-not-discovery.md) may reward resemblance to that answer rather than better predictions.
+- **Before a test:** Can it spot the disagreement and propose a case in which the classifications predict different outcomes?
+- **Given the result:** Can it use the observation to overturn its initial preference, even when the less familiar proposal wins?
+- **Without a person choosing the test:** Can it obtain the evidence itself, or recognize when the available checks leave the choice open?
 
-The harder case is one where nobody yet knows which proposal will work. Where can we record the judge's choice in advance and later check its consequences independently? In domains where such checks are scarce, what would justify trusting the choice?
+The difference matters when attributing success. A person who selects the one revealing incident may have done much of the judging. Conversely, an idea rejected at first may become intelligible once another concept is available. When would revisiting it change the verdict?
+
+## How unfamiliar was the winning idea?
+
+Could a model trained before a discovery pick the later insight from plausible rivals, with the answer withheld? A publication date cannot rule out an equivalent idea in training. And [matching a hidden historical answer](../known-target-discovery-benchmarks-show-reachability-not-discovery.md) might reward resemblance to the answer rather than better predictions.
+
+Where can we instead record the model's choice while the outcome is still unknown, then check the predictions against independent observations? How often would the model favor an unfamiliar concept **when it works**, without also favoring an equally surprising one when it fails?
