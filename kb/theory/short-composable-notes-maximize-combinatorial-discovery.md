@@ -1,56 +1,46 @@
 ---
-description: "Short notes let readers combine claims for new questions. A longer synthesis earns its place when readers need the reasoning as a whole."
+description: "Why independently usable notes allow more combinations even when the same number of observations fit in context, and when to keep an argument together."
 type: types/note.md
+traits: [title-as-claim]
 tags: [learning-theory, discovery, context-engineering, document-system]
 ---
 
-# Short composable notes maximize combinatorial discovery
+# Short, self-contained notes let readers choose what to compare
 
-The library layer (`kb/theory/`) exists for co-loading. [Recognizing shared structure across particulars](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) requires co-presence: you can't find that three notes share unnamed structure if only one fits in context. Under [bounded context](./context-efficiency-is-the-central-design-concern-in-agent-systems.md), the number of notes that fit determines the surface area for cross-cutting connections. Short, atomic notes maximize that surface area.
+Suppose you find two entries in your gardening notebook:
 
-The gain is probabilistic, not mechanical — not every pair yields a discovery. What matters is breadth of *independent* perspectives. Notes from distant domains are more likely to reveal shared structure than additional notes within the same topic. The library should be optimized for this: many small, independently authored claims that can be loaded together in varied combinations.
+- *In July, the patch of ground behind the shed gets morning sun and shade from noon onwards.*
+- *Last summer the lettuce did best where it got morning sun and afternoon shade.*
 
-[Resolution-switching](./a-knowledge-base-should-support-fluid-resolution-switching.md) complements this. Claim titles and descriptions give broad surface-level pairing without loading full bodies; full notes are loaded selectively where depth is needed. Short notes make both modes cheaper.
+Where would you try planting lettuce this July?
 
-## Prior work
+You might have recorded the shed’s shadow while looking for a sunny spot for tomatoes. If you’d filed it under *Why my tomatoes did poorly*, would you have thought to look there when planting lettuce?
 
-Atomic, composable units are a recurring design principle:
+## Which combinations fit?
 
-- **Zettelkasten** (Luhmann) — one idea per note, connections between notes. "One claim, one note" is Luhmann's atomicity principle. The most direct ancestor.
-- **Modular design** (Parnas, 1972) — modules hide design decisions and expose interfaces. The Unix philosophy ("do one thing well, compose through pipes") is the same principle applied to programs.
-- **Faceted classification** (Ranganathan, 1933) — describe items along independent combinable facets rather than a single hierarchy. Composable notes are facets.
+Suppose an agent is helping you plan the garden. The layout, planting calendar and list of crops already take up most of [the context it can use at once](./context-efficiency-is-the-central-design-concern-in-agent-systems.md). There’s room left for last year’s tomato diary or the lettuce diary, but not both.
 
-What's specific to our context is the bounded-context motivation: atomicity here is driven by a hard token limit that makes co-loading capacity the scarce resource, not by filing convenience or code maintainability.
+If the agent can only load whole diaries, it can see how the tomatoes fared in the shed’s shadow. But it can’t keep the plan, the shade observation and the lettuce results in view together.
 
-**TODO:** This survey is from the agent's training data, not systematic. Zettelkasten methodology in particular has extensive practitioner literature on atomicity trade-offs worth ingesting.
+Now let the agent [scan the entries and load them separately](./a-knowledge-base-should-support-fluid-resolution-switching.md). It can put the shade observation beside the lettuce results without bringing along a season’s worth of pruning and pest control.
 
-## The design rule
+That’s the **combinatorial advantage**. Even if the same number of observations fit at once, the reader can try more combinations. Each observation from the tomato diary can now be paired with any observation from the lettuce diary that fits beside it. The reader still has to [recognize which pairing matters](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md).
 
-**One claim, one note.** The title states the claim, the body supports it, the footer connects it. If a note has multiple `##` sections making independent claims, that's a signal to decompose.
+If the whole notebook fits alongside the plan, splitting it adds no possible pairs. You might still want just those two entries in front of you to focus on where to plant the lettuce.
 
-**A temporary synthesis can serve one task.** A campaign summary can bring several notes together for a decision. Once the decision is made, the summary can expire without taking its sources with it.
+## Where to split
 
-## Evidence
+Start with **one claim, one note**. The test is whether a reader can take the claim elsewhere and still use it correctly. “It’s shady behind the shed” is shorter, but a gardener planning for spring needs to know that you checked in July.
 
-The improvement log provides examples. Entries tagged ABSTRACTION and SYNTHESIS are discoveries made by co-loading notes and recognizing shared structure:
+You could leave the diaries intact and pull out the two entries as needed. A section of a longer document already functions as a note if readers can find it, load it separately and understand it on its own. Separate files won’t help much if the entry about shade is still indexed only under tomatoes.
 
-- "shared unnamed structure: execution-boundary compression" — found across five notes from different theoretical angles
-- "two independent decompositions of agent memory from different traditions that together predict a two-axis taxonomy" — found by co-loading notes grounded in cognitive science alongside notes grounded in computer architecture
+Keeping ideas together has a benefit too. It shows readers a connection you’ve already made. If splitting an argument would leave readers unable to reconstruct it, keep [the reasoning together](./evolving-understanding-needs-holistic-rewrite-not-composition.md).
 
-The structure emerged from the *juxtaposition* of independent perspectives. A single long note synthesizing all of memory theory would have contained the same information but wouldn't have surfaced the cross-cutting structure — it would have pre-committed to one narrative instead of leaving the connections available for discovery.
-
-## Tension with argument coherence
-
-Some arguments genuinely need space: the reasoning from premises to conclusion loses force when split apart. When readers cannot reconcile the pieces within their available context, a [compact account kept current](./evolving-understanding-needs-holistic-rewrite-not-composition.md) lets them use the argument as a whole.
-
-Length does not decide where a synthesis belongs. A briefing assembled for one decision is [temporary work](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md). An explanation worth maintaining for future readers can be a lasting reference, even when its argument takes several pages.
+This year’s planting plan can show why you chose the spot behind the shed. The two observations can outlast [the plan they helped you make](./a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md). Next year you might want to know where to put a garden bench.
 
 ---
 
 Relevant Notes:
 
-- [context efficiency is the central design concern](./context-efficiency-is-the-central-design-concern-in-agent-systems.md) — grounds: bounded context makes co-loading capacity the scarce resource
-- [recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — grounds: recognition is the expensive step, and it requires co-presence of multiple particulars
-- [agent memory needs discoverable, composable, trusted knowledge under bounded context](./agent-memory-needs-discoverable-composable-trusted-knowledge-under.md) — extends: composability as one of three memory properties; short notes compose better
-- [a knowledge base should support fluid resolution-switching](./a-knowledge-base-should-support-fluid-resolution-switching.md) — extends: title-level scanning for breadth, full loading for depth
-- [A note is an atomic step relative to the check that reads it](./a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md) — contrasts: a second, independent size bound — one checkable inference sized to the checker's pass — that a single-claim note over many sources can fail
+- [Agent memory needs discoverable, loadable, composable, trusted knowledge under bounded context](./agent-memory-needs-discoverable-composable-trusted-knowledge-under.md) — extends: distinguishes combining claims from finding them, fitting them into context and judging whether to trust them.
+- [A note is an atomic step relative to the check that reads it](./a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md) — contrasts: a claim short enough to read alongside others may still require more evidence than a reviewer can check in one pass.
