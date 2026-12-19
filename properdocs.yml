@@ -1028,6 +1028,7 @@ plugins:
         'theory/an-enforced-tag-readme-is-a-moc-with-a-machine-checked-contract.md': 'notes/how-tag-heads-compare-to-maps-of-content.md'
         'theory/an-inspector-with-a-budget-smaller-than-the-artifact-answers.md': 'theory/an-inspector-reading-less-than-an-artifact-needs-non-reading-warrant.md'
         'theory/an-objection-can-show-where-to-split-an-on-balance-judgment.md': 'theory/an-objection-can-show-where-to-split-a-comparison.md'
+        'theory/arguments-that-llms-cannot-form-new-concepts-are-about-the-model-alone.md': 'theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md'
         'theory/automating-kb-learning-is-an-open-problem.md': 'theory/questions/what-gaps-remain-in-our-learning-loop.md'
         'theory/brainstorming-how-explanatory-reach-informs-kb-design.md': 'theory/explanatory-reach-signals-maintenance-risk-not-retrieval-value.md'
         'theory/brainstorming-how-to-enrich-web-search.md': 'work/brainstorming-how-to-enrich-web-search.md'
