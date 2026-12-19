@@ -1,39 +1,42 @@
 ---
 type: types/note.md
-description: "Can a language model judge which new concepts are worth testing and which are reliable enough to use? How much depends on who finds the evidence?"
+description: "When several ideas have already worked, can a language model foresee which will change later decisions, rather than invent a plausible application for each?"
 tags: [learning-theory, discovery, evaluation, llm-reliability]
 ---
 
 # Can an LLM recognize a useful new concept?
 
-A new concept might suggest a quantity to measure, a relationship to investigate or a distinction to make. Can a language model recognize what the concept makes possible before anyone has demonstrated its value?
+Give a language model a new concept and ask what it might be good for. A convincing answer leaves a question open: **would the model make an equally good case for an idea that leads nowhere?**
 
-Here the model is given the proposals to judge. [How quickly it could find them itself](./does-llm-guidance-speed-up-the-search-for-new-concepts.md) is a separate question.
+Suppose several concepts have already helped solve the problems that prompted them. Which will suggest a measurement nobody thought to take, reveal a mechanism behind another problem or make a new kind of intervention possible? Can the model recognize that potential before the further use is known?
 
-## What would the model have to recognize?
+## Two ideas with the same score
 
-Suppose a team proposes several ways to classify software failures. Each classification explains the incidents on record, but they disagree about which failures will recur after a patch. **Can a language model tell which distinction is worth keeping before the next incident settles the disagreement?**
+Suppose a team finds two ways to identify duplicate payments in its records:
 
-A new concept can be worth **testing** before it is worth **relying on**. One classification might suggest a cheap way to reproduce the failure. That could make it the best lead to pursue even if the test ultimately rules it out. Would we trust the same model to decide which failures the patch has eliminated?
+- Look for a second charge after the checkout page reports a timeout.
+- Look for a second payment attempt after the first charge went through but before the buyer received confirmation.
 
-The [generate-and-verify argument](../generate-and-verify-reaches-any-finite-configuration.md) assumes an ideal judge, or *oracle*. Without an answer key, it accepts at least one valid solution to each problem in its domain in finite time and never accepts an invalid one. How far could a fallible judge take us instead?
+In these records both rules identify exactly the same duplicate payments. A [checker for the stated objective](../generate-and-verify-reaches-any-finite-configuration.md#mathematical-discovery-with-a-known-checker) gives them the same score.
 
-When choosing experiments, how often does the judge spend the budget on tests that cannot tell the rivals apart, or pass up the one test that could? When choosing what to rely on, how many bad predictions does it endorse? Are there useful concepts for which it rejects **every formulation it sees**?
+The second rule draws attention to an interval: **an action has taken effect, but the person who requested it doesn't know that yet**. What else can go wrong during that interval?
 
-A high average score could hide a [systematic blind spot](../warranted-autonomy-is-bounded-by-oracle-domain.md). When [another process proposes an idea the model would never generate](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md), does the model reject it because it conflicts with what the model expects? Would another model expose it, or would [repeated judgments share the same bias](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md)?
+A ticket buyer might reserve a second seat because confirmation of the first reservation never arrived. Instead of asking only how to deliver confirmations faster, the team might ask how a buyer can retrieve an existing reservation before making another.
 
-## Who finds the decisive evidence?
+If we tell the model about the ticket service, we can ask it to apply the idea there. But could it [anticipate which of two equally successful ideas will transfer](../selecting-theories-by-explanatory-reach-should-beat-source-fit.md) before seeing the next case? Could it go further and identify a class of services at risk without being told where to look?
 
-If two classifications make identical predictions for every case on record, those outcomes alone cannot distinguish them. Training on the same outcomes would not supply the missing observation either. With the rival proposals held fixed, what can the model do at each point?
+## Useful to whom?
 
-- **Before a test:** Can it spot the disagreement and propose a case in which the classifications predict different outcomes?
-- **Given the result:** Can it use the observation to overturn its initial preference, even when the less familiar proposal wins?
-- **Without a person choosing the test:** Can it obtain the evidence itself, or recognize when the available checks leave the choice open?
+The first rule might be more valuable to a team that already handles lost confirmations across its services but needs a way to locate one faulty checkout page. [What an idea adds to existing knowledge](../choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md) is not the same as how widely it applies.
 
-The difference matters when attributing success. A person who selects the one revealing incident may have done much of the judging. Conversely, an idea rejected at first may become intelligible once another concept is available. When would revisiting it change the verdict?
+A suggested application may be [worth investigating](../candidacy-evidence-licenses-escalation-not-acceptance.md) long before there is reason to rely on it. But suppose the team has time to investigate only one of several promising ideas. Can the model identify which would change the team's next decision most, given what it already knows?
 
-## How unfamiliar was the winning idea?
+## What would distinguish foresight from a good story?
 
-Could a model trained before a discovery pick the later insight from plausible rivals, with the answer withheld? A publication date cannot rule out an equivalent idea in training. And [matching a hidden historical answer](../known-target-discovery-benchmarks-show-reachability-not-discovery.md) might reward resemblance to the answer rather than better predictions.
+The payment example illustrates the question. It would make a poor demonstration of foresight: the model might already know both uses. Even a concept published after training might have an earlier equivalent.
 
-Where can we instead record the model's choice while the outcome is still unknown, then check the predictions against independent observations? How often would the model favor an unfamiliar concept **when it works**, without also favoring an equally surprising one when it fails?
+There is a separate difficulty with hindsight. A [benchmark built around a known discovery](../known-target-discovery-benchmarks-show-reachability-not-discovery.md) can show that the system could reconstruct it. That leaves open whether the model would have picked it out as worth pursuing before its value was known.
+
+The revealing cases are those where the model favors one idea over another **before** anyone knows how either will work out. Do the differences it anticipates actually matter in later work? If only its favorites get tried, how would we discover the valuable ideas it passed over?
+
+This question starts with the ideas in hand and grants their original success. [How to find them](./does-llm-guidance-speed-up-the-search-for-new-concepts.md) and [how to judge the evidence for the original claims](./can-an-llm-judge-an-unfamiliar-claim-without-a-decisive-check.md) are separate problems.

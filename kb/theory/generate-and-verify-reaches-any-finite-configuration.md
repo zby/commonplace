@@ -41,7 +41,7 @@ Consider the cap set problem: how many points can we choose in a given finite sp
 The lemma needs no LLM. In practice the model can take either of two roles, and success in one need not imply success in the other.
 
 - **[Guiding search](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md).** When a checker already exists, can the model bring it a valid solution sooner than alternative search methods? FunSearch illustrates the division of labor: the model could suggest a fruitful construction without being trusted to certify it. Whether guidance speeds up search is separate from whether it preserves eventual coverage.
-- **[Judging proposals](./questions/can-an-llm-recognize-a-useful-new-concept.md).** When no decisive check is available, can a model use observations and experiments to judge whether a proposal is correct? Even when correctness is settled, can it recognize which results are worth building on?
+- **Judging proposals.** When no decisive check is available, can a model [judge how well the evidence supports an unfamiliar claim](./questions/can-an-llm-judge-an-unfamiliar-claim-without-a-decisive-check.md)? Even when correctness is settled, can it [recognize which results are worth building on](./questions/can-an-llm-recognize-a-useful-new-concept.md)?
 
 ## Scope
 
@@ -53,7 +53,9 @@ The lemma needs no LLM. In practice the model can take either of two roles, and 
 
 Relevant Notes:
 
-- [Can an LLM recognize a useful new concept?](./questions/can-an-llm-recognize-a-useful-new-concept.md) — extends: asks how a fallible judge could distinguish valuable proposals without an answer key
+- [Does LLM guidance speed up the search for new concepts?](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md) — extends: asks whether guidance finds solutions in time when the check is already available
+- [Can an LLM judge an unfamiliar claim without a decisive check?](./questions/can-an-llm-judge-an-unfamiliar-claim-without-a-decisive-check.md) — extends: asks how far a fallible judge can assess a proposal without an answer key
+- [Can an LLM recognize a useful new concept?](./questions/can-an-llm-recognize-a-useful-new-concept.md) — extends: asks what a model can foresee beyond success on a specified objective
 - [Manifold arguments bound LLMs as generators, not generate and verify](./manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md) — extends: applies generate-and-verify reachability to manifold and interpolation arguments
 - [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: makes the composed generator-and-verifier system the unit whose reach is evaluated
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: separates search coverage from reject-capable evaluation

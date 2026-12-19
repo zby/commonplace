@@ -12,7 +12,8 @@ Placement rules live in [`kb/theory/COLLECTION.md`](../COLLECTION.md#question-pl
 
 ## Current questions
 
-- [Can an LLM recognize a useful new concept?](./can-an-llm-recognize-a-useful-new-concept.md) — when a model can distinguish promising proposals without an answer key and which evidence could change its verdict
+- [Can an LLM judge an unfamiliar claim without a decisive check?](./can-an-llm-judge-an-unfamiliar-claim-without-a-decisive-check.md) — when evidence should overturn a familiar explanation and when the choice remains open
+- [Can an LLM recognize a useful new concept?](./can-an-llm-recognize-a-useful-new-concept.md) — whether a model can foresee uses beyond the problem a concept already helped solve
 - [Does LLM guidance speed up the search for new concepts?](./does-llm-guidance-speed-up-the-search-for-new-concepts.md) — whether guidance finds more independently verified solutions by a deadline and which lines of inquiry it misses
 - [How should we design experiments to accumulate explanatory knowledge?](./how-can-we-design-experiments-to-accumulate-explanatory-knowledge.md) — when to retain more detail from the same runs, when to vary a different factor, and what to remeasure after a model change
 - [Which distinctions can a learner drop?](./which-distinctions-can-a-learner-drop.md) — when two cases can share an estimate, how explicit rule omission outside weights competes with dependency-dropping inside LLM weights, and whether weights need more internal structure
