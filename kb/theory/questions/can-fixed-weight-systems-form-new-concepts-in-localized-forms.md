@@ -17,7 +17,7 @@ This query asks how far search, criticism, and retention in [localized forms](..
 
 ## Current answer
 
-[Generate and verify with a good oracle reaches any finite configuration](../generate-and-verify-reaches-any-finite-configuration.md) points out that classical generate and verify reaches every finitely encoded concept or configuration given a good oracle. Exhaustive enumeration produces the encoding, and a good oracle selects it without holding an answer key; the base lemma needs no LLM and no new technique. LLMs enter as a candidate for the oracle and as a guide for the search. That note defines a good oracle, maps the scope boundaries, and gives no estimate of search or run-time use cost.
+[Generate and verify with a good oracle reaches any finite configuration](../generate-and-verify-reaches-any-finite-configuration.md) points out that classical generate and verify reaches every finitely encoded concept or configuration given a good oracle. Exhaustive enumeration produces the encoding, and a good oracle selects it without holding an answer key; the base lemma needs no LLM and no new technique. LLMs enter as a candidate for the oracle and as a guide for the search. That note defines a good oracle, maps the scope boundaries, and gives no estimate of search cost.
 
 The argument is wider than this question. It covers concepts held as parameters as well as those in localized forms. For localized forms alone, it covers only concepts that have a localized statement. It does not show that every needed concept has one. For large networks, exhaustive search over parameter settings is impractical. This question is about the localized kind, where a candidate can be read and criticized and an LLM's guidance has something to work on.
 
