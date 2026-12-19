@@ -40,9 +40,12 @@ remains uncertain or deferred. If evidence defeats the idea or the KB already
 covers it, recommend no new note and retain the reasons. Keep alternatives
 available for inspection, not required for approval.
 
-Distinguish choosing the best result from permission to publish it. The
-design must address approval of the set, the fate of the original draft and
-links from existing notes without assuming authority to edit those notes.
+**Operator decision after the first pilot, 2026-12-19:** invoking
+[development](../../instructions/cp-skill-develop/SKILL.md) authorizes
+publication to the working tree after independent review. The operator
+wants to read the best version at its ordinary path, not approve a staged
+candidate. Keep the change report optional. Test the set as a unit without
+assuming authority to change citing notes.
 
 ## Open design questions and closure
 
@@ -60,5 +63,4 @@ These walkthroughs evaluate the design, not implementation reliability.
 Record decisions and unresolved cases here. Close when the operator accepts
 a routing and review design that addresses those cases or decides against
 the separate skill. Extract durable decisions into the appropriate library
-documents, then remove this directory and its index entry. Opening this
-workshop does not authorize implementation or changes to live notes.
+documents, then remove this directory and its index entry. Workshop discussion alone does not authorize developing a live note.

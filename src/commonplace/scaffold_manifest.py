@@ -88,6 +88,7 @@ MANIFEST = ScaffoldManifest(
     ),
     promoted_skills=(
         "cp-skill-write",
+        "cp-skill-develop",
         "cp-skill-edit",
         "cp-skill-connect",
         "cp-skill-convert",

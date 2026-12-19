@@ -137,7 +137,7 @@ def test_init_project_writes_stubs_that_point_into_the_library(tmp_path: Path) -
     init_project(tmp_path)
     root = library.library_root()
 
-    assert "cp-skill-edit" in MANIFEST.promoted_skills
+    assert {"cp-skill-edit", "cp-skill-develop"} <= set(MANIFEST.promoted_skills)
     names = (*MANIFEST.promoted_skills, MANIFEST.router_skill)
     for skills_dir in MANIFEST.skills_dirs:
         for name in names:

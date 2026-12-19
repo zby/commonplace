@@ -152,7 +152,7 @@ The `cp-skill-*` family (`cp-skill-write`, `cp-skill-connect`, etc.) is availabl
 
 ### Commands and implementation source
 
-Use `cp-skill-write` to create a document, `cp-skill-edit` for direct edits and authorized connect-report application, and `cp-skill-automated-revision` for automated passes and rewrites on reviewable notes.
+Use `cp-skill-write` to create a document, `cp-skill-edit` for direct edits and authorized connect-report application, and `cp-skill-automated-revision` for automated passes and rewrites on reviewable notes. When the operator asks to develop a draft and delegates the editorial choices, use `cp-skill-develop` to publish the independently reviewed result (up to three notes) directly to the working tree, without a separate approval step.
 
 After writing or editing a KB artifact, run `commonplace-validate <file-path>` unless the workflow already validated the final version.
 

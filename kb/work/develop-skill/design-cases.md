@@ -47,14 +47,13 @@ Keep a short account of where material commitments are satisfied, which
 conflict with the evidence and which incoming references would need attention.
 Show consequential exceptions up front; keep the detailed comparison optional.
 
-Hold the exact recommendation separately from any plan to publish it. Walk
-through partial approval, a change to one note after review, and a failure
+The operator chose direct publication after independent review. Walk
+through a destination collision, a change to one note after review, and a failure
 while publishing the second note. Which claims, links and approvals need
 rechecking? How would the operator know what changed and how to recover?
 
 Compare leaving a workshop draft untouched with replacing, relocating or
 [retiring a live note](../../instructions/retire-artifact.md). Account for
 separate relocation and extraction commits, authority over citing notes and
-briefs, and whether verification and connection metadata still apply. One
-approval need not mean one Git commit. Can existing operations safely publish
+briefs, and whether verification and connection metadata still apply. Development does not commit. Can existing operations safely publish
 the set without a new multi-file command?

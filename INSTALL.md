@@ -315,7 +315,7 @@ An agent whose runtime reads neither of those two skill directories, or has no s
 
 ### pi: add a sub-agent for the delegating skills
 
-`cp-skill-ingest` and the multistage procedure reached from `cp-skill-write`
+`cp-skill-ingest`, `cp-skill-develop` and the multistage procedure reached from `cp-skill-write`
 hand work to a fresh sub-agent that the harness provides. Claude Code and Codex
 have one built in; stock pi does not, so in pi those procedures stop and report
 that no sub-agent is available. Everything else works without this step.

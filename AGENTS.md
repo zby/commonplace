@@ -176,7 +176,7 @@ Read the target `COLLECTION.md` before writing or connecting, and its type
 spec before writing.
 For ambiguous content placement, read [content routing](./kb/reference/content-routing.md).
 
-Route new claim-bearing KB notes through `cp-skill-write`, optionally running [Orient before writing](./kb/instructions/orient-before-writing.md) first and passing the report to the forked writer. Use `cp-skill-edit` for direct edits to existing artifacts and authorized connect-report application. Use `cp-skill-revise` for automated passes and rewrites on reviewable notes.
+Route new claim-bearing KB notes through `cp-skill-write`, optionally running [Orient before writing](./kb/instructions/orient-before-writing.md) first and passing the report to the forked writer. Use `cp-skill-edit` for direct edits to existing artifacts and authorized connect-report application. Use `cp-skill-automated-revision` for automated passes and rewrites on reviewable notes. When the operator asks to develop a draft and delegates the editorial choices, use `cp-skill-develop` to publish the independently reviewed result (up to three notes) directly to the working tree, without a separate approval step.
 
 | Path | Contribution |
 |---|---|
