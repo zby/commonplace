@@ -32,10 +32,10 @@ Two points matter when applying this beyond textbook puzzles:
 
 The lemma itself needs no LLM. Pairing LLMs with classical generate and verify requires no new paradigm either, only two empirical bets that can fail while the lemma stands:
 
-- **Oracle quality:** an LLM, combined with mechanical checks and world feedback, judges the target problem class reliably enough.
+- **[Oracle quality](./questions/can-an-llm-recognize-a-useful-new-concept.md):** an LLM, combined with mechanical checks and world feedback, judges the target problem class reliably enough.
 - **Search speed:** an LLM guides generation toward promising candidates fast enough to fit a practical budget without dropping coverage (for example, by interleaving guided proposals with exhaustive enumeration).
 
-[Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) holds both empirical questions and the objections against LLM judges.
+[Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) takes up the search-speed question.
 
 ## Scope
 
@@ -47,7 +47,7 @@ The lemma itself needs no LLM. Pairing LLMs with classical generate and verify r
 
 Relevant Notes:
 
-- [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) — extends: holds the two empirical bets on LLM judgment and guided search speed that this lemma leaves open
+- [Can an LLM recognize a useful new concept?](./questions/can-an-llm-recognize-a-useful-new-concept.md) — extends: asks how a fallible judge could distinguish valuable proposals without an answer key
 - [Manifold arguments bound LLMs as generators, not generate and verify](./manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md) — extends: applies generate-and-verify reachability to manifold and interpolation arguments
 - [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: makes the composed generator-and-verifier system the unit whose reach is evaluated
 - [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: separates search coverage from reject-capable evaluation

@@ -12,6 +12,7 @@ Placement rules live in [`kb/theory/COLLECTION.md`](../COLLECTION.md#question-pl
 
 ## Current questions
 
+- [Can an LLM recognize a useful new concept?](./can-an-llm-recognize-a-useful-new-concept.md) — when a model can distinguish promising proposals without an answer key and which evidence could change its verdict
 - [Can fixed-weight systems form new concepts in localized forms?](./can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) — whether search, criticism, and codification over natural-language and symbolic artifacts around frozen weights can originate needed new abstractions, or hit a ceiling requiring weight updates
 - [How should we design experiments to accumulate explanatory knowledge?](./how-can-we-design-experiments-to-accumulate-explanatory-knowledge.md) — when to retain more detail from the same runs, when to vary a different factor, and what to remeasure after a model change
 - [Which distinctions can a learner drop?](./which-distinctions-can-a-learner-drop.md) — when two cases can share an estimate, how explicit rule omission outside weights competes with dependency-dropping inside LLM weights, and whether weights need more internal structure
