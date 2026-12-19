@@ -17,7 +17,7 @@ This query asks how far search, criticism, and retention in [localized forms](..
 
 ## Current answer
 
-[Search with a good oracle reaches any concept without gradient descent](../generate-and-verify-reaches-any-finite-configuration.md) argues that every concept with a finite encoding is reachable given a good oracle. The system is composed: a search process and an oracle that judges candidate concepts, with nothing trained by gradient descent during the search. The base argument needs no LLM. LLMs enter as a candidate for the oracle and as a guide for the search. Fair enumeration produces the encoding, and a good oracle selects it. That note says what a good oracle is, answers the objections raised so far and gives no estimate of cost. It claims that the concept is reached, not that the system then uses it.
+[Generate and verify with a good oracle reaches any finite configuration](../generate-and-verify-reaches-any-finite-configuration.md) points out that classical generate and verify reaches every finitely encoded concept or configuration given a good oracle. Exhaustive enumeration produces the encoding, and a good oracle selects it without holding an answer key; the base lemma needs no LLM and no new technique. LLMs enter as a candidate for the oracle and as a guide for the search. That note defines a good oracle, maps the scope boundaries, and gives no estimate of search or run-time use cost.
 
 The argument is wider than this question. It covers concepts held as parameters as well as those in localized forms. For localized forms alone, it covers only concepts that have a localized statement. It does not show that every needed concept has one. For large networks, exhaustive search over parameter settings is impractical. This question is about the localized kind, where a candidate can be read and criticized and an LLM's guidance has something to work on.
 
@@ -63,7 +63,7 @@ Occasional success says little about reliability. Tests should report both how o
 
 ### Does an LLM make the search fast enough?
 
-Can an LLM's judgment of where new concepts are likely make the search fast enough to matter, without closing off the lines it disfavors? Guidance keeps reachability as long as at least one acceptable statement of each concept still gets a trial after finitely many steps. If a model proposes only what lies near its training data, its guidance may give no help with distant concepts. That is a risk, not a deduction: nearby proposals do not guarantee a useful ordering, and distant concepts may be reached through intermediate steps. One way to preserve coverage is to reserve trials for fair enumeration. How many to reserve is part of the question.
+Can an LLM's judgment of where new concepts are likely make the search fast enough to matter, without closing off the lines it disfavors? Guidance keeps reachability as long as at least one acceptable statement of each concept still gets a trial after finitely many steps. If a model proposes only what lies near its training data, its guidance may give no help with distant concepts. That is a risk, not a deduction: nearby proposals do not guarantee a useful ordering, and distant concepts may be reached through intermediate steps. One way to preserve coverage is to reserve trials for exhaustive enumeration. How many to reserve is part of the question.
 
 Two tests, for two different things:
 
@@ -80,7 +80,7 @@ Two tests, for two different things:
 
 Relevant Notes:
 
-- [Search with a good oracle reaches any concept without gradient descent](../generate-and-verify-reaches-any-finite-configuration.md) — grounds: argues the in-principle answer and replies to the common objections, leaving the two research questions held here
+- [Generate and verify with a good oracle reaches any finite configuration](../generate-and-verify-reaches-any-finite-configuration.md) — grounds: establishes the classical generate-and-verify reachability lemma and leaves the two LLM questions held here
 - [One case for continued weight updates rests on the recurring cost of using retained experience](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) — contrasts: isolates the recurring per-decision cost of recognizing and applying existing concepts from this open question of originating new ones
 - [The Bitter Lesson selects production methods, not representational forms](../the-bitter-lesson-selects-production-methods-not-representational.md) — grounds: separates compute-driven search and selection from whether the retained product is weights, prose, or code
 - [Improvements outside the admitted formal language need a pre-formal stage somewhere](../unformalized-improvements-need-a-pre-formal-stage-in-the-loop.md) — grounds: explains how natural-language prototyping states and criticizes candidate distinctions outside a loop's current formal vocabulary

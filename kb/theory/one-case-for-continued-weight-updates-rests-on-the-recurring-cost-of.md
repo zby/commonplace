@@ -59,7 +59,7 @@ Being active on every call is not unique to weights: always-loaded instructions,
 
 Relevant Notes:
 
-- [Search with a good oracle reaches any concept without gradient descent](./generate-and-verify-reaches-any-finite-configuration.md) — contrasts: argues that formation, which this note sets aside, is possible in principle without gradient descent, conditional on the oracle
+- [Generate and verify with a good oracle reaches any finite configuration](./generate-and-verify-reaches-any-finite-configuration.md) — contrasts: shows that reaching a valid configuration, which this note sets aside, needs only classical generate and verify given a good oracle
 - [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) — contrasts: examines the separate concept-origination question that remains open even when delivery and context costs vanish
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — contrasts: sets explicit artifacts' selective editability against the recurring delivery and context costs of bringing them to bear
 - [Representational form](./definitions/representational-form.md) — defined-in: explains why a change of consumer can change the form of the same stored rule
