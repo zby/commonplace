@@ -23,6 +23,7 @@ Dismantle one recurring public-discourse argument concisely (keep the body at or
 - **Technical test designs, worked LLM-judge objection catalogues, or prompt-interpolation sub-arguments** — owned by [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md).
 - **Fighting the motte** (such as arguing that bare LLMs occasionally sample valid off-manifold theories on their own, or dissecting Misra's multiplication/table-row boundary) — because granting the bare-generator bound makes the public-discourse critique cleaner and harder to evade.
 - **Ungrounded claims about outside audience reception** — anchor the motte-and-bailey directly in the source's own headline-versus-argument structure rather than unmeasured claims about third-party readers.
+- **A separate `## Scope` section** — the title and body already carry the exact bounds of the reply; do not append a defensive `## Scope` checklist repeating them.
 
 ## Reserved decisions
 
