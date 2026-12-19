@@ -15,19 +15,6 @@ When you link to a claim-titled note, the link becomes part of your argument:
 
 The title IS the reasoning. Traversal IS thinking. The title functions as a typed signature — you know what you're getting before you load the full note. A topic label like "memory notes" is an undocumented function; a claim like "structure enables navigation" tells you the return value. This connects to how [types applied to documents mark affordances](./instructions-are-typed-callables.md) — a claim title is an affordance declaration.
 
-## Prior work
-
-Propositional titles are established practice in several fields:
-
-- **Academic writing** — thesis statements and paper titles that state the conclusion. The abstract leads with the claim.
-- **Journalism** — headlines state the finding ("Scientists discover X"), not the topic ("Research about Y").
-- **Evergreen notes** (Matuschak) — explicitly advocates for note titles as complete propositions rather than topic labels.
-- **Zettelkasten practice** — Luhmann used precise descriptive titles; the community has extensive discussion of atomicity and title quality.
-
-The *traversal-as-reasoning* consequence — when titles are claims, link-following reads as argument — came to us via [arscontexta](../agent-memory-systems/reviews/arscontexta.md), which likely drew on these same traditions. The [Toulmin argumentation model](https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html) provides the formal structure behind the "since/because" link semantics this enables.
-
-**TODO:** This survey is from the agent's training data, not systematic. Matuschak's writing on evergreen notes and Zettelkasten community resources on title conventions are worth ingesting.
-
 ## Why it works
 
 Inline links carry richer relationship data than metadata fields. The prose surrounding a link encodes WHY the linked note matters here — "because [X]" is a causal claim, "since [Y]" is a foundation claim, "but [Z]" is a tension. Claim-as-title makes these constructions possible, because topic labels don't compose grammatically. You can write "since [claims must be specific enough to be wrong]" but not "since [specificity notes]." In a [first-person account of traversing a curated graph](../sources/agentic-note-taking-23-notes-without-reasons-202689418851669643.ingest.md), an agent describes how an explicit reason for following a link helps it decide what to read next. Our [link relationship semantics](../reference/adr/009-link-relationship-semantics.md) formalize this — argumentative links ("since", "because") and referential links ("see", "as defined in") are different intents that require different anchor context.
@@ -73,9 +60,8 @@ Relevant Notes:
 - [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — enables: claim titles are what make the first layer of progressive disclosure work in the loading hierarchy
 - [009-link-relationship-semantics](../reference/adr/009-link-relationship-semantics.md) — see-also: the decision records the typed relationship vocabulary that makes a footer link’s role explicit
 - [linking-theory](./linking-theory.md) — extends: open questions about when and why typed links work
-- [Toulmin argument](https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html) — evidenced-by: Toulmin's formal argumentation model (claim/grounds/warrant/qualifier/rebuttal/backing) is the theory behind what this note describes — claim titles are Toulmin claims, and "since"/"because" link semantics encode warrants
 - [Title as claim exposes commitments, enabling Popperian maintenance](./title-as-claim-exposes-commitments-enabling-popperian-maintenance.md) — extends: the maintenance/falsification benefit is a separate argument from the traversal benefit made here
 - [Title as claim makes overlap between notes visible](./title-as-claim-makes-overlap-between-notes-visible.md) — extends: overlap detection at the index level is a separate maintenance benefit from falsifiability
 
 Source:
-- Adapted from [arscontexta methodology note](https://github.com/agenticnotetaking/arscontexta) on the same topic, with the multi-claim boundary analysis added
+- Adapted from the [arscontexta methodology note](https://github.com/agenticnotetaking/arscontexta) on how claim titles let readers follow an argument across links. This note adds the boundary for multi-claim documents. See the [arscontexta review](../agent-memory-systems/reviews/arscontexta.md) for context.
