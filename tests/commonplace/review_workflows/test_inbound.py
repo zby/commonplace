@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from commonplace.lib.review_workflows import inbound
+from commonplace.lib.review_workflows import criteria, edits, inbound
 
 NOTE = "kb/theory/alpha.md"
 
@@ -20,6 +20,42 @@ def write(root: Path, rel: str, body: str, description: str = "A linking note") 
 def root(tmp_path):
     write(tmp_path, NOTE, "# Alpha\n\nSee [itself](./alpha.md).\n")
     return tmp_path
+
+
+def test_brief_and_body_share_one_slot_and_keep_separate_evidence(root, monkeypatch):
+    monkeypatch.setattr(inbound, "MAX_LINKING_DOCUMENTS", 2)
+    for name in ("alpha", "beta", "gamma"):
+        write(root, f"kb/theory/{name}.md", f"# {name}\n\n" + (
+            "Uses [alpha](alpha.md)." if name == "beta" else "No body link."),
+            f"Owner\nbrief: {name}.brief.md")
+        write(root, f"kb/theory/{name}.brief.md", f"# Brief\n\nLeave [alpha](alpha.md) to {name}.",
+              "Intent\ntype: types/write-brief.md")
+    beta, gamma = inbound.linking(root, NOTE)
+    assert beta.path == "kb/theory/beta.md" and beta.passages == ("Uses [alpha](alpha.md).",)
+    assert beta.brief_passages == ("Leave [alpha](alpha.md) to beta.",)
+    assert gamma.path == "kb/theory/gamma.md" and gamma.title == "gamma" and not gamma.passages
+    text = inbound.collect(root, NOTE)
+    assert "alpha.brief.md" not in text and "more were cut" not in text
+    assert "beta.brief.md" in text and "gamma.brief.md" in text
+    assert "Leave [alpha](alpha.md) to gamma." in text and "brief only" in text
+    assert text.count("Kind: live dependent") == 1
+
+
+def test_role_requires_the_owner_even_with_supplied_evidence(root):
+    brief = "kb/theory/alpha.brief.md"
+    with pytest.raises(ValueError, match="alpha.md"):
+        criteria.select(root, [brief], ["role"])
+    with pytest.raises(ValueError, match="alpha.md"):
+        inbound.collect(root, brief)
+    with pytest.raises(edits.Stop, match="owning document"):
+        edits.capture_brief(root, brief, "# Brief")
+
+
+def test_undeclared_linking_brief_cannot_supply_intent(root):
+    write(root, "kb/theory/beta.md", "# Beta")
+    write(root, "kb/theory/beta.brief.md", "[Alpha](alpha.md)", "Intent\ntype: types/write-brief.md")
+    with pytest.raises(ValueError, match="not declared"):
+        inbound.collect(root, NOTE)
 
 
 def test_finds_each_passage_that_links_to_the_note(root):
@@ -37,19 +73,19 @@ def test_finds_each_passage_that_links_to_the_note(root):
                              "## About [alpha](./alpha.md)")
     assert tag.path == "kb/tags/theory-README.md"
     text = inbound.collect(root, NOTE)
-    assert "2 file(s) link to this note" in text and "An unrelated item" not in text and "in code" not in text
+    assert "2 referring document(s)" in text and "An unrelated item" not in text and "in code" not in text
     assert "> - [Alpha](./alpha.md) — grounds: the term\n>   wraps onto a second line." in text
 
 
 def test_caps_cut_files_passages_and_long_passages_and_say_so(root, monkeypatch):
-    monkeypatch.setattr(inbound, "MAX_LINKING_FILES", 2)
+    monkeypatch.setattr(inbound, "MAX_LINKING_DOCUMENTS", 2)
     monkeypatch.setattr(inbound, "MAX_PASSAGES_PER_FILE", 1)
     monkeypatch.setattr(inbound, "MAX_PASSAGE_CHARS", 40)
     for name in ("a", "b", "c"):
         write(root, f"kb/theory/{name}.md", f"# {name}\n\n[Alpha](./alpha.md) {'word ' * 20}\n\n"
                                             "Second [link](./alpha.md).\n")
     text = inbound.collect(root, NOTE)
-    assert "3 file(s) link to this note" in text and "1 more were cut" in text
+    assert "3 referring document(s)" in text and "1 more were cut" in text
     assert "kb/theory/b.md" in text and "kb/theory/c.md" not in text
     assert text.count("[cut at 40 characters]") == 2 and "Second" not in text
     assert text.count("Only the first 1 passages are shown; 1 more were cut.") == 2
@@ -78,7 +114,7 @@ def test_prioritizes_live_dependents_and_labels_source_and_historical_records(ro
     assert "dated source record" in full
     assert "historical/archived record (frozen; not a live dependent)" in full
 
-    monkeypatch.setattr(inbound, "MAX_LINKING_FILES", 2)
+    monkeypatch.setattr(inbound, "MAX_LINKING_DOCUMENTS", 2)
     capped = inbound.collect(root, NOTE)
     assert "kb/theory/beta.md" in capped and "kb/sources/paper.ingest.md" in capped
     assert "kb/agent-memory-systems/legacy.md" not in capped

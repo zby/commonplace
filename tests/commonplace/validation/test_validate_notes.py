@@ -1004,6 +1004,17 @@ def brief_fails(results: validation.CheckResults) -> list[str]:
     return [item for item in results.fails if "brief" in item]
 
 
+def test_brief_is_not_an_orphan_or_a_referrer_to_its_own_document(tmp_path: Path) -> None:
+    notes = configure_write_brief_repo(tmp_path)
+    note = write_brief_note(notes)
+    brief = write_brief_file(notes)
+    brief.write_text(brief.read_text() + "\n[Target](./target.md)\n")
+    results = validation.ValidationRun(tmp_path, (note, brief), collection=notes).evaluate().results
+    assert any("orphan check" in info for info in results[note].infos)
+    assert not any("orphan check" in info for info in results[brief].infos)
+    assert not results[brief].fails
+
+
 def test_valid_write_brief_pair_validates_clean(tmp_path: Path) -> None:
     notes = configure_write_brief_repo(tmp_path)
     note = write_brief_note(notes)

@@ -43,6 +43,7 @@ from commonplace.lib import answers, frontmatter
 from commonplace.lib.hashing import content_sha256_for_text as sha256
 from commonplace.lib.naming import (
     WRITE_BRIEF_TYPE,
+    is_write_brief_path,
     slugify_note_filename,
     write_brief_name_for,
 )
@@ -78,6 +79,8 @@ class Conflict(Stop):
 
 def capture_brief(root: Path, note: str, text: str) -> dict[str, str]:
     """Capture the declared sibling brief once; a broken declaration stops before workers launch."""
+    if is_write_brief_path(note):
+        raise Stop("a write brief cannot be revised independently; use cp-skill-edit on its owning document")
     data = frontmatter.parse(text).data
     if "brief" not in data:
         return {}

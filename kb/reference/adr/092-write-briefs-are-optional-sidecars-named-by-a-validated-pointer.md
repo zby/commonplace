@@ -41,11 +41,14 @@ Collection and type contracts say what may live in a collection and what shape a
 - `commonplace-relocate-note` moves a brief together with its document, renames it to the new stem and rewrites the pointer, and refuses to move a brief on its own;
 - retiring a document retires its brief.
 
-Commands need no special case for briefs. Searches, listings, the site and review sweeps may include them.
+Searches, listings, the site and review sweeps may include both files. Count the owner once when assessing document dependencies. Group references before limiting the number of referring documents. Preserve each passage's file of origin: instructions in a brief describe writer intent, not an independent use of a premise. A link from a brief to its owner is a self-reference. A brief needs no inbound links of its own.
+
+Check link integrity and rewrite references in both files. Grouping evidence for a reader does not remove a physical reference.
 
 **Operativity path.**
 
-- **Writing procedure.** `cp-skill-write` reads the brief when the target declares one, with the force stated above.
+- **Writing procedures.** `cp-skill-write` creates a brief as part of a new document. `cp-skill-edit` resolves a brief request to the owner and checks the owner's backlinks. Revision captures the declared brief and checks it again before publication.
+- **Role report.** The collector groups body and brief passages under the owner. The reviewer distinguishes actual use from instructions to future writers.
 - **Validator.** `commonplace-validate` enforces the pairing and the forbidden fields.
 - **Relocation command.** It keeps each pair together.
 - **Retirement procedure.** Retiring a document deletes its brief with it.
@@ -58,11 +61,11 @@ Commands need no special case for briefs. Searches, listings, the site and revie
 
 **A dedicated brief collection instead of sidecars.** This keeps briefs out of every collection's scans, but separates the commission from its document. The operator chose sidecars for locality.
 
-**Exclude briefs from every artifact scanner.** Teaching the directory index, the site build, the review selector and link discovery to skip briefs would keep them out of listings. It lost because it would put a new special case in each command, and a brief found by a search or listing costs little. Revisit it if briefs cause concrete harm, such as noisy review sweeps.
+**Exclude briefs from every artifact scanner.** Teaching the directory index, the site build, the review selector and link discovery to skip briefs would keep them out of listings. It lost because it would put a new special case in each command, and a brief found by a search or listing costs little. Counting files as independent dependents, however, can crowd another document out of a bounded role report. Grouping at that point keeps the evidence without changing every scanner.
 
 **Require a brief for every substantive document.** This would make every commission explicit and reviewable. It lost because most documents' commissions are already carried by their title and opening, and the pilot showed a statement of intent alone adds nothing. A mandatory brief would add a file and a maintenance duty to documents that gain nothing from it.
 
-**Delivery through a context assembler.** A named role in a coded write-context assembler would keep brief lookup out of skill prose. It lost for now. There is one consumer, and a validated pointer read by the writing skill follows the direct-pointer design `type:` already uses (ADR 018). The [assembler proposal](../proposals/deterministic-write-context-assembly.md) remains open as a later route that would not change the brief or its association.
+**Delivery through a context assembler.** A named role in a coded write-context assembler would keep brief lookup out of skill prose. It lost for now. A validated pointer read by writing procedures follows the direct-pointer design `type:` already uses (ADR 018). The [assembler proposal](../proposals/deterministic-write-context-assembly.md) remains open as a later route that would not change the brief or its association.
 
 **Require human acceptance before a brief binds.** Rejected. The pilot's briefs rebuilt from a document still faithful to its commission preserved it nearly as well as the originals, which suggests that agent-written briefs made at commissioning time are adequate. Current user direction always overrides a brief, which bounds the cost of a wrong one.
 

@@ -193,9 +193,11 @@ After publication, write or update the note's
 [write brief](../../types/write-brief.md) from the commission's lasting parts:
 the intended contribution, what must be kept, what must be excluded, and the
 reserved decisions. With a brief, these are the commission's additions to it.
-Leave out the current direction and the sources. Follow
-the type's rules: do not copy the note's claims, evidence or prose; omit an
-empty section; write no brief that would hold only `## Intent`. A new brief
+Leave out the current direction and the sources. Test each proposed addition
+against the agreed commission, not the published draft. If another version
+could meet the lasting commission without it, omit it. Do not turn a worker's
+solution or a review repair into a new requirement. Omit empty sections;
+write no brief that would hold only `## Intent`. A new brief
 needs `brief: <stem>.brief.md` in the note's frontmatter. Validate the note and
 the brief with `commonplace-validate`, one target per call.
 

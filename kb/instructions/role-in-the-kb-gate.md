@@ -11,7 +11,9 @@ A note's text does not show what the KB uses it for. Other notes cite it for a t
 ## Inputs
 
 - The note.
-- `inbound`: the note's inbound contexts. For each file under `kb/` that links to the note, outside `kb/reports/`, `kb/workflow-state/` and `kb/work/`, it gives the file's repository path, its kind (`live dependent`, `dated source record`, or `historical/archived record`), title and description, and each passage that holds a link to the note. Files are ordered live dependents first, then dated source records, then historical/archived records so the file cap never drops live dependents behind frozen records. The text says when a cap cut files or passages. When nothing links to the note, it says so.
+- `inbound`: passages linking to the note under `kb/`, excluding reports, workflow state, workshops, hidden directories and the note and its own brief. The collector groups by referring document before applying the document cap. Each entry gives the owner's path, title, description and kind (live, dated source or historical). Links from its write brief are marked separately with their file path. Passage caps apply per file. Live documents come first. The text reports cuts and empty results.
+
+Count each referring document once, including when a supplied input lists its brief separately. A brief records what writers should preserve or leave elsewhere. Report relevant intent separately under the owner, with the brief path. A brief alone does not establish a live use, duplication or an unmet need. Do not issue a supply finding from it alone.
 
 Judge only from these inputs. Do not open the linking files, and do not search for other links. A file or passage the caps cut is unseen: name the cut where it limits a finding.
 
@@ -61,7 +63,7 @@ outcome: report
 Relied on: <terms and claims>. Unused: <terms and claims no dependent uses>.
 
 ## Dependents
-<one line per linking file: its path and what it needs; the needs themselves are the findings>
+<one entry per referring document: path, actual needs and any separate writer intent; only actual needs generate supply findings>
 
 ## Duplication
 <the overlaps, or "None">

@@ -55,7 +55,7 @@ These artifacts are composition siblings. Before changing their trigger, inputs,
 
 6. **Try to eliminate the incumbent.** Construct the strongest replacement from the admitted source plus existing local artifacts. A replacement is faithful only when it gives the intended consumer the same warranted inference or operation over the same scope. Keep a local remainder only when it changes that use and cannot be recovered from the replacement path. A verbal difference, domain renaming, ungrounded transfer, or subject narrowed until the predicate is true does not earn a separate artifact.
 
-7. **Inspect inbound uses semantically.** Find tracked inbound links with one backlinks query. Classify each as `imports affected claim`, `imports another claim`, or `incidental`. Use the first class to test whether the proposed replacement preserves real imports. Use total link count only to estimate rewiring work; it neither warrants the incumbent nor measures the inherited claim's blast radius. No inbound links do not by themselves justify retirement.
+7. **Inspect inbound uses semantically.** Find tracked inbound links with one backlinks query. Classify each as `imports affected claim`, `imports another claim`, or `incidental`. Group a write brief with its owner; a brief alone records intent, not an actual import. Use the first class to test whether the proposed replacement preserves real imports. Use total link count only to estimate rewiring work; it neither warrants the incumbent nor measures the inherited claim's blast radius. No inbound links do not by themselves justify retirement.
 
 8. **Choose the outcome from the rows, without an outcome prior.** Use these meanings:
 

@@ -493,7 +493,7 @@ class ValidationRun:
                 target = resolve_local_link_target(source, link)
                 if target is None or target.suffix != ".md":
                     continue
-                if target == source:
+                if target == source or (is_write_brief_path(source) and target == write_brief_target_for(source)):
                     continue
                 matched = resolved_index.get(target)
                 if matched is not None:
@@ -612,7 +612,7 @@ class ValidationRun:
                 self.collection is not None
                 and path in inbound
                 and not inbound[path]
-                and result.note_type not in {"text", "type-spec"}
+                and result.note_type not in {"text", "type-spec", "write-brief"}
             ):
                 try:
                     scope = self.collection.relative_to(self.repo_root).as_posix()

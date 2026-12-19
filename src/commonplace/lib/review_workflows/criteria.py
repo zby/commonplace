@@ -45,6 +45,7 @@ from typing import Any
 
 from commonplace.lib import frontmatter
 from commonplace.lib.library import artifact_identity, library_root
+from commonplace.lib.naming import is_write_brief_path, write_brief_target_for
 from commonplace.lib.project_paths import collection_for_path, kb_root
 from commonplace.lib.type_resolver import TypeCollisionError, validate_type_path
 
@@ -370,6 +371,8 @@ def select(root: Path, notes: list[str], requests: list[str] | None = None,
 
     found: list[tuple[str, Criterion]] = []
     for note in notes:
+        if ROLE in resolved and is_write_brief_path(note):
+            raise ValueError(f"request the role report for the owning document: {write_brief_target_for(Path(note))}")
         note_abs, text = root / note, (texts or {}).get(note)
         chosen = [Criterion(gate_identities[gate_id], "gate")
                   for gate_id in applicable_gates(_frontmatter(note_abs, text), catalog)]

@@ -260,6 +260,9 @@ def test_relocate_note_moves_declared_brief_and_rewrites_pointer(
     notes_root = tmp_path / "kb" / "notes"
     write(notes_root / "COLLECTION.md", "# Notes collection\n")
     note, brief = write_pair(notes_root, "old-note")
+    referring_pair = write_pair(notes_root, "referrer")
+    for path in referring_pair:
+        path.write_text(path.read_text() + "\n[Reference](./old-note.md)\n")
     write(tmp_path / "properdocs.yml", "plugins:\n  - redirects:\n      redirect_maps:\n")
 
     result = relocation.relocate_note(
@@ -277,6 +280,8 @@ def test_relocate_note_moves_declared_brief_and_rewrites_pointer(
     assert new_note.is_file() and new_brief.is_file()
     assert "brief: new-note.brief.md\n" in new_note.read_text(encoding="utf-8")
     assert "[target](./new-note.md)" in new_brief.read_text(encoding="utf-8")
+    for path in referring_pair:
+        assert "[Reference](./new-note.md)" in path.read_text()
     properdocs = (tmp_path / "properdocs.yml").read_text(encoding="utf-8")
     assert "'notes/old-note.md': 'notes/new-note.md'" in properdocs
     assert "brief" not in properdocs

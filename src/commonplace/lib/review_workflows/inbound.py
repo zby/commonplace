@@ -4,7 +4,8 @@ The role report (`criteria.ROLE`) judges a note's role in the KB from these
 contexts. `collect()` reads every Markdown file under kb/ except the note,
 kb/reports/, kb/workflow-state/, kb/work/ and hidden directories (such as the ignored source
 snapshots), and keeps each file with a local link that resolves to the note.
-For each it gives the file's repository path, title and description, and
+Group references by owning document before truncation, keeping brief evidence separate.
+For each document give its repository path, title and description, and
 each passage that holds such a link: the list item, table row, heading or
 paragraph around it. Links inside code and quotations do not count, as for
 link validation. The text is bounded by the caps below and says when a cap
@@ -18,6 +19,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from commonplace.lib import frontmatter
+from commonplace.lib.naming import (
+    WRITE_BRIEF_TYPE,
+    is_write_brief_path,
+    write_brief_name_for,
+    write_brief_target_for,
+)
 from commonplace.lib.note_parser import (
     extract_title,
     find_markdown_link_offsets,
@@ -42,7 +49,7 @@ KIND_LABELS = {
     "source": "dated source record (check for untaken recommendations; narrative is dated)",
     "historical": "historical/archived record (frozen; not a live dependent)",
 }
-MAX_LINKING_FILES = 30
+MAX_LINKING_DOCUMENTS = 30
 MAX_PASSAGES_PER_FILE = 5
 MAX_PASSAGE_CHARS = 1200
 _LIST_ITEM = re.compile(r"\s*(?:[-*+]|\d+[.)])\s")
@@ -56,6 +63,7 @@ class Linking:
     description: str
     passages: tuple[str, ...]         # each passage that holds a link to the note, in file order
     kind: str = "live"                # one of KIND_ORDER: live, source, or historical
+    brief_passages: tuple[str, ...] = ()
 
 
 def _kind(kb_rel: Path) -> str:
@@ -103,18 +111,19 @@ def _candidates(root: Path, note: Path) -> list[Path]:
 
 
 def linking(root: Path, note: str) -> list[Linking]:
-    """Every file under kb/, outside the exclusions, that links to the repository-relative `note`.
-
-    Ordered live dependents first, then dated source records, then frozen
-    historical/archived records (alphabetically by path within each kind),
-    so `MAX_LINKING_FILES` never crowds out live dependents behind frozen
-    records.
-    """
+    """Return one entry per referring document, including links found only in its brief."""
     root = root.resolve()
     kb = kb_root(root)
     target = (root / note).resolve()
-    found = []
-    for path in _candidates(root, target):
+    if is_write_brief_path(target):
+        raise ValueError(f"request inbound links for the owning document: {write_brief_target_for(target)}")
+    candidates = _candidates(root, target)
+    available = set(candidates)
+    grouped: dict[Path, dict[Path, tuple[str, ...]]] = {}
+    for path in candidates:
+        owner = write_brief_target_for(path) if is_write_brief_path(path) else path
+        if owner == target:
+            continue
         text = path.read_text(encoding="utf-8")
         if target.name not in text:                     # a link to the note names its file
             continue
@@ -123,12 +132,24 @@ def linking(root: Path, note: str) -> list[Linking]:
             _passage(body, offset) for offset, link in find_markdown_link_offsets(body)
             if resolve_local_link_target(path, link) == target))
         if passages:
-            parsed = frontmatter.parse(text)
-            description = parsed.data.get("description") if parsed.ok else None
-            found.append(Linking(path.relative_to(root).as_posix(), extract_title(body),
-                                 description if isinstance(description, str) else "", passages,
-                                 _kind(path.relative_to(kb))))
-    found.sort(key=lambda entry: (KIND_ORDER[entry.kind], entry.path))
+            if owner != path and frontmatter.parse(text).data.get("type") != WRITE_BRIEF_TYPE:
+                raise ValueError(f"invalid linking brief type: {path}")
+            if owner not in available:
+                raise ValueError(f"linking brief has no available owner: {path}")
+            grouped.setdefault(owner, {})[path] = passages
+
+    found = []
+    for owner, files in grouped.items():
+        text = owner.read_text(encoding="utf-8")
+        parsed = frontmatter.parse(text)
+        description = parsed.data.get("description") if parsed.ok else None
+        brief = owner.with_name(write_brief_name_for(owner))
+        if brief in files and (not parsed.ok or parsed.data.get("brief") != brief.name):
+            raise ValueError(f"linking brief not declared by {owner}: {brief}")
+        found.append(Linking(owner.relative_to(root).as_posix(), extract_title(strip_frontmatter(text)),
+                             description if isinstance(description, str) else "", files.get(owner, ()),
+                             _kind(owner.relative_to(kb)), files.get(brief, ())))
+    found.sort(key=lambda entry: (KIND_ORDER[entry.kind], not entry.passages, entry.path))
     return found
 
 
@@ -138,24 +159,35 @@ def _quoted(passage: str) -> str:
     return "\n".join(f"> {line}" if line.strip() else ">" for line in passage.splitlines())
 
 
+def _render_passages(passages: tuple[str, ...]) -> str:
+    text = "".join(_quoted(p) + "\n" for p in passages[:MAX_PASSAGES_PER_FILE])
+    if len(passages) > MAX_PASSAGES_PER_FILE:
+        text += (f"\nOnly the first {MAX_PASSAGES_PER_FILE} passages are shown; "
+                 f"{len(passages) - MAX_PASSAGES_PER_FILE} more were cut.\n")
+    return text
+
+
 def render(note: str, found: list[Linking]) -> str:
     """The inbound contexts as one Markdown text."""
-    scope = ("Markdown files under kb/, except kb/reports/, kb/workflow-state/, kb/work/, hidden directories and the note itself")
+    scope = ("Markdown files under kb/, except kb/reports/, kb/workflow-state/, kb/work/, hidden directories "
+             "and the note and its brief")
     head = f"# Inbound contexts of `{note}`\n\n"
     if not found:
-        return head + f"No file links to this note. Searched: {scope}.\n"
-    text = head + f"{len(found)} file(s) link to this note. Searched: {scope}.\n"
-    if len(found) > MAX_LINKING_FILES:
-        text += (f"\nOnly the first {MAX_LINKING_FILES} files (live dependents first, then dated source records, "
-                 f"then historical/archived records) are shown; {len(found) - MAX_LINKING_FILES} more were cut.\n")
-    for entry in found[:MAX_LINKING_FILES]:
-        text += (f"\n## `{entry.path}`\n\n- Kind: {KIND_LABELS[entry.kind]}\n- Title: {entry.title}\n"
+        return head + f"No document links to this note. Searched: {scope}.\n"
+    text = head + f"{len(found)} referring document(s), including brief-only links. Searched: {scope}.\n"
+    if len(found) > MAX_LINKING_DOCUMENTS:
+        text += (f"\nOnly the first {MAX_LINKING_DOCUMENTS} documents (live first, then dated source records, "
+                 f"then historical/archived records) are shown; {len(found) - MAX_LINKING_DOCUMENTS} more were cut.\n")
+    for entry in found[:MAX_LINKING_DOCUMENTS]:
+        kind = KIND_LABELS[entry.kind] if entry.passages else f"{entry.kind} document (brief only)"
+        text += (f"\n## `{entry.path}`\n\n- Kind: {kind}\n- Title: {entry.title}\n"
                  f"- Description: {entry.description or '(none)'}\n")
-        for passage in entry.passages[:MAX_PASSAGES_PER_FILE]:
-            text += "\n" + _quoted(passage) + "\n"
-        if len(entry.passages) > MAX_PASSAGES_PER_FILE:
-            text += (f"\nOnly the first {MAX_PASSAGES_PER_FILE} passages are shown; "
-                     f"{len(entry.passages) - MAX_PASSAGES_PER_FILE} more were cut.\n")
+        text += _render_passages(entry.passages)
+        if entry.brief_passages:
+            owner = Path(entry.path)
+            brief = owner.with_name(write_brief_name_for(owner))
+            text += f"\nWriter intent from `{brief.as_posix()}` (not evidence of use in the body):\n"
+            text += _render_passages(entry.brief_passages)
     return text
 
 
