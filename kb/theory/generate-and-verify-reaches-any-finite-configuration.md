@@ -33,9 +33,7 @@ Two points matter when applying this beyond textbook puzzles:
 The lemma itself needs no LLM. Pairing LLMs with classical generate and verify requires no new paradigm either, only two empirical bets that can fail while the lemma stands:
 
 - **[Oracle quality](./questions/can-an-llm-recognize-a-useful-new-concept.md):** an LLM, combined with mechanical checks and world feedback, judges the target problem class reliably enough.
-- **Search speed:** an LLM guides generation toward promising candidates fast enough to fit a practical budget without dropping coverage (for example, by interleaving guided proposals with exhaustive enumeration).
-
-[Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) takes up the search-speed question.
+- **[Search speed](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md):** an LLM guides generation toward promising candidates fast enough to fit a practical budget without dropping coverage (for example, by interleaving guided proposals with exhaustive enumeration).
 
 ## Scope
 

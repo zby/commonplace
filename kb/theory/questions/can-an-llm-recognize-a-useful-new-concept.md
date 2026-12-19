@@ -8,7 +8,7 @@ tags: [learning-theory, discovery, evaluation, llm-reliability]
 
 Suppose someone proposes a new way to classify failures in a software system. Several classifications fit the incidents on record. One of them would help engineers predict which failures will recur after a repair. **Could a language model pick it out before seeing what happens after the repair?**
 
-Here the proposals are already on the table. The model need not have invented any of them. Even if [another process can generate what the model would never propose](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md), that helps little if the model rejects every useful formulation of an unfamiliar idea.
+Here the proposals are already on the table. [Finding them in time](./does-llm-guidance-speed-up-the-search-for-new-concepts.md) is a separate problem. The model need not have invented any of them. Even if [another process can generate what the model would never propose](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md), that helps little if the model rejects every useful formulation of an unfamiliar idea.
 
 ## How good would the judge have to be?
 

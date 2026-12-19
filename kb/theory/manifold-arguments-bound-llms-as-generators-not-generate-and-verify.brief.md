@@ -17,7 +17,7 @@ Help readers spot and answer a motte-and-bailey in public arguments about LLMs a
 
 ## Must exclude
 
-Leave the [reachability proof](./generate-and-verify-reaches-any-finite-configuration.md) and [empirical test designs](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) to their own notes so the reply stays focused.
+Leave the [reachability proof](./generate-and-verify-reaches-any-finite-configuration.md) and empirical questions about [judgment](./questions/can-an-llm-recognize-a-useful-new-concept.md) and [search speed](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md) to their own notes so the reply stays focused.
 
 ## Reserved decisions
 

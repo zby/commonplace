@@ -18,7 +18,7 @@ A learner faces three problems with any new concept:
 
 Learning names a retained change that alters later behavior; improvement is judged separately. Arguing for continuing weight learning after initial training, Sutton and Javed aim one central claim at **formation**: "Well, so think of all the structuring and generation of new concepts that went into creating the large language models. All that is the weight learning. And you want to be able to continue doing that." ([Sutton and Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim)
 
-Whether fixed-weight loops [can form new concepts in localized forms](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) stays open. Once a concept exists, this derivation compares recognition and application across [localized forms](./definitions/representational-form.md#applying-the-labels) (`natural-language` and `formal-symbolic` artifacts) and `distributed-parametric` weights. Internalizing a concept in weights still requires forming features that generalize.
+Whether fixed-weight loops [can originate the distinctions they need](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md#who-supplied-the-distinction) stays open. Once a concept exists, this derivation compares recognition and application across [localized forms](./definitions/representational-form.md#applying-the-labels) (`natural-language` and `formal-symbolic` artifacts) and `distributed-parametric` weights. Internalizing a concept in weights still requires forming features that generalize.
 
 ## Form, path and cost per use
 
@@ -47,7 +47,7 @@ Being active on every call is not unique to weights: always-loaded instructions,
 **Two open empirical questions:**
 
 1. Can localized triggers, abstraction compression, multi-call splitting, and codification keep recognition and application costs bounded at acceptable upkeep as retained experience grows?
-2. [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) Even with costless, infallible delivery and unlimited usable context, originating new abstractions without weight plasticity remains open.
+2. Even with costless, infallible delivery and unlimited usable context, can a fixed-weight system [find useful abstractions in time](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md) and [tell which ones to keep](./questions/can-an-llm-recognize-a-useful-new-concept.md)?
 
 ## Scope
 
@@ -60,7 +60,7 @@ Being active on every call is not unique to weights: always-loaded instructions,
 Relevant Notes:
 
 - [Generate and verify with a good oracle reaches any finite configuration](./generate-and-verify-reaches-any-finite-configuration.md) — contrasts: shows that reaching a valid configuration, which this note sets aside, needs only classical generate and verify given a good oracle
-- [Can fixed-weight systems form new concepts in localized forms?](./questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md) — contrasts: examines the separate concept-origination question that remains open even when delivery and context costs vanish
+- [Does LLM guidance speed up the search for new concepts?](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md) — contrasts: asks how long it takes to find a useful distinction before the recurring costs of using it arise
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — contrasts: sets explicit artifacts' selective editability against the recurring delivery and context costs of bringing them to bear
 - [Representational form](./definitions/representational-form.md) — defined-in: explains why a change of consumer can change the form of the same stored rule
 - [Codification](./definitions/codification.md) — defined-in: defines rewriting an interpreted decision as formal-symbolic rules for mechanical execution
