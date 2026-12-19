@@ -1,6 +1,6 @@
 # Which facts should change the decision?
 
-[**Paper proposal — When background notes become requirements**](../scope-cue-study.md)
+[Follow-up experiments on these rules](../scope-cue-study.md) · [Paper plan](../paper-plan.md)
 
 On 12 December 2026 we tested one extra sentence in a request for a rubric, checklist or scoring function.
 

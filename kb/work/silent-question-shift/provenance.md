@@ -1,6 +1,6 @@
 # Research history and limits
 
-The [workshop README](./README.md) defines the current question. The [paper proposal](./scope-cue-study.md) focuses on decision rules written from mixed notes. This page explains the older terminology and which records support each stage.
+The [workshop README](./README.md) defines the current question and the [paper plan](./paper-plan.md) the current thesis. The [evidence record](./scope-cue-study.md) covers the follow-up experiments on the completed study. This page explains the older terminology and which records support each stage.
 
 ## Commission and inputs
 
@@ -39,6 +39,14 @@ The operator retired these experiments on 2026-12-08. Commit `49f3a7e9c` preserv
 - One model separated all five answers reread by marking the adjacent advice or placing it outside the guide. In the pilot, asking authors to place other priorities in a separate non-blocking section reduced wrong rejections from 36/60 to 3/60. That comparison used one sample per cell and was never rechecked. Treat it as a lead.
 
 The December 12 [pilots](./experiment/README.md) and [twelve-task study](./study/README.md) have separate records. Their counts exclude the retired experiments.
+
+## Widening to overreach, December 2026
+
+On 2026-12-18 the operator proposed that the mistake appears most often in coding, where an agent asked for one change also fixes a perceived defect or adds a check. The same day the operator judged a paper about prompting for decision rules too narrow.
+
+Web searches on 2026-12-18 found that extra work in agent-written code is already measured at benchmark scale. Six sources were ingested on 2026-12-19, each by a fresh drafting worker; the [evidence register](./evidence-register.md#third-pass-2026-12-19) lists them. One figure in each of four ingests was then grounded with retained quotes. The searches had no registered protocol and cannot establish novelty.
+
+The ingests changed the question. The published studies count extra work against a reference and cannot say it is wrong. The one field study does not show overreach to be the most common failure. On 2026-12-19 the operator set the thesis that the workshop's contribution is the case where the extra work enters the requested result and makes it wrong. **Overreach**, **separable** and **conflated overreach** date from that decision. *Conflated* keeps its earlier meaning.
 
 ## Repository snapshot and conventions
 

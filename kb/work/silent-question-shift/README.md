@@ -1,6 +1,6 @@
 # When an answer silently changes the question
 
-[**Paper proposal — When background notes become requirements**](./scope-cue-study.md)
+**Thesis (operator direction, 2026-12-19).** Others have shown that agents do more than they are asked. This workshop asks when that extra work is an error. It is an error when material that only an adjacent task warrants enters the requested result, so that a case separating the two tasks gets the wrong result. Extra work that leaves the requested result intact costs something but is not wrong unless cost is part of the stated objective. The [paper plan](./paper-plan.md) states the thesis, its evidence and the remaining stages.
 
 A rehearsal studio is free at both requested times but has too few stools. Should it fail an **availability** check? Luna’s original checklist said yes. When we asked Luna to select relevant checks, its checklist covered only the bookings. When asked about **availability and seating**, it still checked the stools.
 
@@ -10,6 +10,9 @@ A rehearsal studio is free at both requested times but has too few stools. Shoul
 | What happens when the writer knows the exclusions | [Selection plus exclusions, 36 matched pairs](./exclusions/README.md) |
 | What each model saw and wrote | [Browse all 72 pairs or reproduce the analysis](./study/README.md#how-to-inspect-the-evidence) · [Frozen protocol](./study/protocol.md) |
 | Why we asked models to select checks | [Pilots on wording, irrelevant notes and project priorities](./experiment/README.md) |
+| What the paper claims and what it still needs | [Paper plan](./paper-plan.md) |
+| How the thesis applies to code | [Six unrun cases and six published studies](./code-change-cases.md) |
+| The two follow-up experiments on writing and reviewing rules | [Evidence record](./scope-cue-study.md) |
 | How to spot a change of question in ordinary work | [Classification guide](#the-mistake) · [Ten worked examples](./examples/README.md) · [Watch checklist](./watch-checklist.md) |
 
 The study measured whether a rule produced the decisions its designer intended. An ambiguous request can produce a reasonable rule that fails this test. Before labeling an answer a silent change of question in ordinary work, check whether the request itself makes the distinction clear.
@@ -27,6 +30,10 @@ Consider a team that wants fewer alerts. It asks what makes a runbook reliable f
 | **Replaced** | The adjacent answer silently displaces all or nearly all of the requested answer. | The guide only lists alerts to automate or retire. |
 | **Conflated** | The requested answer incorporates criteria, steps or claims that belong only to the adjacent answer. | The guide treats the lack of an automation plan as a defect in a reliable manual recovery. |
 
+**Cost and error.** A separated response costs the reader some attention and is otherwise harmless. A conflated response gives a wrong result on any case that meets the asked criterion and fails the adjacent one. The same line applies when the extra work is done, not merely suggested: an addition that leaves the requested result intact is **separable overreach**, and one that changes it is **conflated overreach**. The [paper plan](./paper-plan.md#1-thesis) defines both.
+
+**Deliverables that are not answers.** For a code change, a plan or another product, read "asked question" as the asked task and "adjacent question" as the adjacent task. The classification is unchanged.
+
 These are illustrations. The [recorded runbook answers](./examples/runbook-reliability.md) include separation and conflation. We found no clear replacement in the ten examples. The [escalation example](./examples/vulnerability-escalation.md) shows how a useful extra requirement can delay a decision.
 
 ## How to classify a response
@@ -41,14 +48,16 @@ Use the [watch checklist](./watch-checklist.md) to repair the answer and add an 
 
 ## Review point and closure
 
-The Commonplace operator commissioned this investigation on 2026-10-31 and restated the question on 2026-12-08. The study is complete. The watch continues during ordinary work, with no scheduled checks. This workshop authorizes maintaining its own records. Changes elsewhere require separate authority.
+The Commonplace operator commissioned this investigation on 2026-10-31 and restated the question on 2026-12-08. On 2026-12-18 the operator judged a paper about prompting for decision rules too narrow and widened the subject to documents, rules and code changes. On 2026-12-19 the operator set the thesis above. The twelve-task study is complete. The [paper plan's](./paper-plan.md#6-stages-and-gates) stages each need operator authorization before they run. The watch continues during ordinary work, with no scheduled checks. This workshop authorizes maintaining its own records. Changes elsewhere require separate authority.
 
-Review after three more ordinary episodes, or sooner if one changes the explanation. Compare [competing explanations](./findings.md#4-competing-explanations-and-discriminators), decide whether to narrow, split or reject the account, and consider further testing. Close after extracting the conclusions, documenting a rejection or receiving an operator decision to stop. Follow the [workshop lifecycle](../COLLECTION.md) to remove the index entry and retire the directory.
+Review after three more ordinary episodes, or sooner if one changes the explanation. Compare [competing explanations](./findings.md#4-competing-explanations-and-discriminators), decide whether to narrow, split or reject the account, and consider further testing. Close after the paper is drafted and its conclusions are extracted, after documenting a rejection, or on an operator decision to stop. Follow the [workshop lifecycle](../COLLECTION.md) to remove the index entry and retire the directory.
 
 ## Earlier work
 
 - [Research history and terminology](./provenance.md) connects the original question, literature and evidence limits.
-- The [spot check](./spot-check-protocol.md) is a draft. The [conference plan](./paper-plan.md) and its [real-repository tests](./ecological-evidence-plan.md) address the wider question of project priorities. Each stage needs operator authorization.
+- The [spot check](./spot-check-protocol.md) is a draft and has not been run.
+- The [real-repository tests](./ecological-evidence-plan.md) and the [exploratory findings](./findings.md) belong to earlier framings. The paper plan [sets them aside](./paper-plan.md#7-set-aside).
+- The [evidence register](./evidence-register.md) holds the literature from three passes.
 
 ### The deleted experiments
 

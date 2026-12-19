@@ -212,6 +212,21 @@ From the ingest: a peer-reviewed conceptual analysis with no experiment; its onl
 
 **Ingestion:** ingested. The report also notes that Sato (2025, arXiv 2505.10948), the empirical LLM-blending paper Lynn cites, has no ingest.
 
+## Third pass, 2026-12-19
+
+Web searches on 2026-12-18 asked whether agents add unrequested work to code. Each source below has a Commonplace ingest written from a full-text snapshot; read the ingest for results and limits. The classes rate relevance to the [current thesis](./paper-plan.md#1-thesis). The [paper plan](./paper-plan.md#2-position-against-published-work) says what each leaves open.
+
+| Entry | Source | Class |
+|---|---|---|
+| E21 | [Goel, Steenhoek and Hu, over-editing in agent patches](../../sources/coding-agents-over-edit-unneeded-edits-study.ingest.md) | Direct measurement of extra work in code at repository scale; reference is the task's tests |
+| E22 | [Zhu, Lim and Kan, minimal code edits](../../sources/when-models-edit-too-much-minimal-code-edits.ingest.md) | Direct measurement against a known minimal patch; taxonomy of the extra work; one instruction tested |
+| E23 | [Ebrahimi et al., deletion avoidance](../../sources/deletion-avoidance-llm-code-editing.ingest.md) | Neighbouring: code kept that a reference repair removed |
+| E24 | [Mündler et al., fixing correct code](../../sources/eth-sri-coding-agents-fixing-correct-code.ingest.md) | Neighbouring: acting when no change is needed; evidence that an instruction can remove too much |
+| E25 | [Qu et al., overeager coding agents](../../sources/overeager-coding-agents-out-of-scope-actions.ingest.md) | Neighbouring: out-of-scope actions on state, with an explicit scope statement as the manipulated variable |
+| E26 | [How coding agents fail their users](../../sources/how-coding-agents-fail-their-users-misalignment.ingest.md) | Field frequencies of failure types, limited to episodes where the developer objected |
+
+None of the six states an intended result for inputs the task does not mention, and none tests an instruction that asks a reviewer which changes belong. The searches had no registered protocol or screening count and cannot establish novelty.
+
 ## Additional screened material and stop rule
 
 Shi et al.'s [ICML 2023 distractor study](https://proceedings.mlr.press/v202/shi23a.html) was a precursor; E2 supplied the more discriminating graph-level design. The 2026 preprint [The Development of Sycophancy in Language Models](https://arxiv.org/abs/2610.26655) reports checkpoint-lineage analyses that complicate a single-stage origin story. Its exposed text was reviewed, but its inspected revision was not securely pinned; it is not load-bearing here. Creative-blending papers and broad theoretical LLM-blending accounts did not supply the utility-controlled relationship test.

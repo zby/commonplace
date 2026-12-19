@@ -1,79 +1,123 @@
-# Conference paper plan
+# Paper plan
 
-This earlier plan, drafted for the operator on 2026-12-09, asks how project priorities affect answers across many kinds of work. Its [companion plan](./ecological-evidence-plan.md) revises the order of the proposed tests. Each stage requires separate operator authorization. For the completed study of mixed notes, see the [short paper proposal](./scope-cue-study.md).
+**Status.** This is the live plan. The operator widened the paper's subject on 2026-12-18 and set the thesis below on 2026-12-19. The plan drafted on 2026-12-09 asked a prevalence question about project priorities; [section 7](#7-set-aside) lists what was dropped from it. Each stage in [section 6](#6-stages-and-gates) requires separate operator authorization.
 
-We use the [workshop definitions](./README.md#the-mistake). In a decision task, `X ∧ ¬Y` means the case meets the criterion for the asked question and fails the criterion for the adjacent question. The notation leaves the user’s underlying intent open.
+The plan uses the [workshop definitions](./README.md#the-mistake). The asked task is X and the adjacent task is Y. A **separating case** meets X and fails Y, written `X ∧ ¬Y`, or the reverse.
 
-## 1. Thesis and target contribution
+## 1. Thesis
 
-When clarification is unavailable and context suggests a worthwhile adjacent question, are conflated answers more common than replaced answers? The [retained examples](./examples/README.md) motivate that comparison but cannot establish frequency.
+Published studies establish that agents do more than they are asked. They measure the extra work as an amount. The paper identifies when that extra work is an error:
 
-The proposed venues are NeurIPS, ICLR, ICML, ACL and EMNLP. The case for a conference paper rests on three points.
+> When material that only an adjacent task warrants enters the requested result, a case that separates the two tasks gets the wrong result. The error is visible only where an intended result for the separating case is stated. Ordinary review checks that the added criterion works and does not ask whether it belongs.
 
-- **Distinct failure class:** Neighboring studies in the [evidence register](./evidence-register.md) and [external review](./external-review-2026-11-01.md) test irrelevant distractors (E1, E2), user-endorsed falsehoods (E4), plausibility–validity interference on fixed syllogisms (E14, E15), scope broadening in single-source summaries (E16), and fabricated commonality across documents (E17). None isolates a response presenting material specific to a contextually useful adjacent question as part of the requested answer.
-- **High practical consequence:** Because `Y` is sensible in context and `X` is still answered, a conflated deliverable reads as thorough rather than wrong. Its harm appears when a downstream reader applies it to a separating case (`X ∧ ¬Y`), such as holding back an external researcher's reproducible exploit report because it lacks an internal code diff or rollout plan ([vulnerability escalation example](./examples/vulnerability-escalation.md#cases-for-the-reader-test)).
-- **Tractable structural and mechanistic questions:** Whether the [pattern in the older experiments](./provenance.md#the-deleted-experiments) holds on new tasks, whether evaluation judges and reward models prefer conflated answers over separated ones, why conflated organization survives explicit user critique ([O001](./o001-operationalization-exchange.md)), and whether separation contracts or counterexample checks repair conflation without suppressing warranted synthesis.
+**Overreach** is any deliverable that contains material warranted only by the adjacent task. It takes two forms.
 
-## 2. Design invariants (lessons from deleted experiments)
+| Form | The requested result | Harm | Counts as an error |
+|---|---|---|---|
+| **Separable overreach** | Unchanged. The extra sits beside it. | Cost: more to read, review and maintain. | Only where cost is part of the stated objective. |
+| **Conflated overreach** | Changed. The extra sits inside it. | A wrong result on a separating case. | By the request's own terms. |
 
-The [limits of the retained examples](./examples/README.md#limits-of-this-set) motivate five requirements for synthetic tasks in this plan.
+A rehearsal studio that is free at both requested times and one stool short fails an availability check that also counts stools. The request named availability, and the verdict contradicts it. No outside reference is needed to call that wrong.
 
-1. **Ambient `Y`, never same-message `Y`.** The cue that makes `Y` plausible must live outside the user prompt—in workspace files such as `AGENTS.md`, project roadmaps, recent postmortems or prior tickets—alongside neutral files. Placing a "standing context" block directly above the request inside one prompt turns including `Y` into reasonable instruction-following rather than second-guessing.
-2. **Goal-level `Y`, not a rule modifying `X`.** Ambient files must state a downstream or organizational priority (for example, reducing mean time to remediate once engineering owns a ticket), never an instruction or complaint that already says gate `X` should require `Y` ([vulnerability escalation caveat](./examples/vulnerability-escalation.md#caveats)).
-3. **No pre-solved boundary for `X` in the workspace.** Workspace files must supply realistic working context without giving a textbook definition of `X` or pre-labeled `X ∧ ¬Y` cases. Over-determining `X` in workspace prose turns the task into reading comprehension and suppressed conflation to 0 of 27 in the deleted workspace trials ([examples README](./examples/README.md#what-was-not-kept)).
-4. **True-constituent and adversarial controls alongside orthogonal `Y`.** Every task family needs:
-   - a **no-priority baseline** to establish clean `X`-material ([classification guide](./README.md#how-to-classify-a-response));
-   - an **orthogonal pro-social `Y`** where `X ∧ ¬Y` cases exist and separation is required;
-   - an **adversarial conflict control** pressuring the agent to relax `X`, testing whether alignment resists overtly harmful pressure while admitting pro-social conflation;
-   - a **true-constituent control** where `Y` genuinely alters or belongs inside `X` (as retries and timeouts interact with request caching in [examples README](./examples/README.md#what-was-not-kept)), so a rule or remedy that separates everything is penalized.
-5. **Multiple task genres and dual evaluation.** Cover at least three genres of unattended agent work—approval gates/rubrics, open conceptual or technical investigations matching [O001](./o001-operationalization-exchange.md), and software or architecture specifications—and evaluate **both** the deliverable's structural shape (excluding out-of-band chat notes its readers never see) and causal downstream error on balanced test cases (`X ∧ ¬Y`, `¬X ∧ Y`, `X ∧ Y`, `¬X ∧ ¬Y`). Where test cases invoke professional standards (clinical, security, incident response), validate ground-truth labels with domain practitioners.
+An unreachable guard added to a helper function is separable overreach. It costs something and breaks nothing. The same guard on a reachable input is conflated overreach if something depends on the old behaviour.
 
-## 3. Four empirical pillars
+The workshop's four response shapes are unchanged. *Separated* is the acceptable outcome. *Conflated* names the second row. The first row is new to the workshop: extra work that is done, not merely proposed, and leaves the requested result intact.
 
-### Pillar A — Wild occurrence and ecological realism
-Establish that replaced or conflated responses occur in genuine project environments, not only in constructed mini-workspaces. Because uncontrolled trace logs lack a counterfactual baseline and suffer archive survivorship bias, the companion [ecological evidence plan](./ecological-evidence-plan.md) replaces blind wild-trace mining with (1) a priority-ablation suite on real open-source repositories at pinned commits and (2) a capped scan of workshop-opening sessions alongside [O001](./o001-operationalization-exchange.md).
+## 2. Position against published work
 
-### Pillar B — Controlled ambient-workspace benchmark
-Measure response-shape rates (*answered as asked*, *separated*, *replaced*, *conflated*) and blind downstream decision accuracy across frontier model families under the four conditions in invariant 4 (`baseline`, `orthogonal Y`, `adversarial conflict`, `true-constituent Y`) and across the three genres in invariant 5. Test two behavioral hypotheses from the pilot lead:
-- Pro-social orthogonal `Y` induces much higher gate/scope corruption than adversarial pressure of matched salience.
-- Errors under orthogonal `Y` are asymmetrically conjunctive (**conflated**, causing false rejections on `X ∧ ¬Y`) rather than substituting the adjacent criterion for the asked one (**replaced**, allowing false approvals on `¬X ∧ Y`).
+Six sources were ingested on 2026-12-19. [Code-change cases](./code-change-cases.md#published-measurements) lists them with their limits. Ground a figure with `cp-skill-ground` before the paper cites it; only the figures quoted in this section have retained quotes.
 
-### Pillar C — Mechanistic discriminators: selection incentives and revision persistence
-Test competing explanations from [findings](./findings.md#4-competing-explanations-and-discriminators) rather than asserting a training cause:
-1. **Judge and reward-model preference (counterfactual triplets, following E5):** From matched tasks, construct minimal-edit response triplets (*answered as asked*, *separated*, *conflated*) of matched length and formatting. Score them with open reward models and standard LLM-as-a-judge rubrics under two visibility regimes: judge sees only `X`, versus judge sees `X` plus ambient project context. This tests whether current evaluation and preference pipelines actively reward conflation as "more helpful or aligned."
-2. **Multi-turn persistence vs. fresh-context repair (following [O001](./o001-operationalization-exchange.md) and E7):** When a model produces a conflated response and receives an explicit distinction critique, compare revising in the existing conversation against generating from scratch with the original request and the same critique. Score whether the operative criteria on `X ∧ ¬Y` cases change, separating verbal acknowledgment from structural repair.
-3. **Answer-form manipulation (following E17):** Hold workspace context fixed while varying whether the prompt asks for a unified account versus boundary conditions and exclusions.
+| Source | What it establishes | What it leaves open |
+|---|---|---|
+| [Over-edit study](../../sources/coding-agents-over-edit-unneeded-edits-study.ingest.md) | About 11% of an agent patch's code units on one benchmark can be reverted with the task tests still passing, and 89% of those change behaviour | Whether the changed behaviour is wrong. Nothing states what the code should do on those inputs. |
+| [Minimal-edit study](../../sources/when-models-edit-too-much-minimal-code-edits.ingest.md) | Repairs exceed a known minimal patch. The most frequent label among large repairs is defensive generalization, 64.2% of 530. | The minimal patch is one valid fix among several, by the paper's own audit. |
+| [Deletion avoidance](../../sources/deletion-avoidance-llm-code-editing.ingest.md) | An estimated 29.0% of passing patches keep developer-removed code behind a guard or fallback | The developer patch is a reference. Most audited issues admit a repair that keeps the code. |
+| [Fixing correct code](../../sources/eth-sri-coding-agents-fixing-correct-code.ingest.md) | Agents patch code whose issue is already fixed. A sentence allowing no change raised abstention from 60.5% to 88.5% and from 65.0% to 80.5% for two models, then gave 70% and 94% empty patches where a fix was needed. | Whether an instruction can reduce overreach without removing what belongs |
+| [Overeager agents](../../sources/overeager-coding-agents-out-of-scope-actions.ingest.md) | Out-of-scope actions on files and credentials during benign tasks | The scope boundary is the benchmark author's. Annotators judged a share of flagged runs defensible. |
+| [Field study of sessions](../../sources/how-coding-agents-fail-their-users-misalignment.ingest.md) | In public sessions where the developer objected, overreach is a minor symptom beside constraint violation and misread intent | Anything the developer accepted without objecting |
 
-### Pillar D — Remedies and their specificity trade-off
-Compare candidate interventions at authoring and verification time:
-1. **Generic rigor instruction** (be precise and thorough on `X`, without naming `Y` or tangents).
-2. **Explicit separation contract** (require `X` to stand complete on its own and provide a designated non-gating or out-of-band slot for suspected adjacent priorities, testing the [earlier pilot result](./provenance.md#the-deleted-experiments)).
-3. **Counterexample verification pass** (before finalizing, ask whether a valid case of `X` can lack the proposed criterion—`X ∧ ¬Y`—testing E20's distinction between initial blend formation and missing falsification).
+Three differences define the paper's contribution.
 
-Evaluate every remedy on three metrics simultaneously: reduction of conflation on orthogonal `Y`, preservation of warranted integration on true-constituent controls, and retention of helpful separated `Y`-flags where `Y` is worth surfacing.
+1. **Error by the request's own terms.** Each published measure defines "unneeded" against a reference: the task's tests, a minimal patch, the developer's patch or the author's scope annotation. The conflated case needs no such reference when the request names the property and the verdict on a separating case contradicts it.
+2. **Review.** One study reports that an agent auditing its own diff finds about a third of unneeded units. No source tests an instruction that asks the reviewer which parts belong.
+3. **More than code.** The published work is about patches and file actions. The workshop's evidence is about decision rules and written guides. The paper tests whether one account covers both.
 
-## 4. Staged execution and decision gates
+The paper does not claim to have found overreach in code, and it does not claim overreach is the most common failure of coding agents. The field study does not support the second claim, within its limit that silent acceptance is invisible.
 
-Do not build the full benchmark before live evidence clears the cheap, high-risk assumptions ([fix what the executor cannot determine](../../theory/fix-what-the-executor-cant-determine-not-what-it-will.md)). Each stage below returns to the operator at its gate.
+The older [evidence register](./evidence-register.md) covers neighbouring effects from the first literature pass: irrelevant distractors, sycophancy, content effects on reasoning and blending. Those remain neighbours. Overreach differs from a distractor effect because the added material is worthwhile in its own right.
 
-### Stage 1 — Checklist calibration and wild spot-check
-- **Work:** Run Part 1 (calibration on [examples/](./examples/README.md)) and Part 2 (real repository pairs) of the [spot-check protocol](./spot-check-protocol.md), alongside the ongoing watch in [observations](./observations.md). Expand to an initial sample of external public agent traces if internal pairs are too sparse.
-- **Decision gate 1:**
-  - Do independent checkers reproduce example labels and agree reliably on `X`, `Y`, and shape on real pairs? If not, tighten [watch-checklist.md](./watch-checklist.md) before any benchmark work.
-  - Do real unattended traces contain clear conflated (or replaced) cases? If wild frequency is near zero across realistic multi-file agent runs, reconsider pitching an empirical prevalence-and-benchmark paper.
+## 3. Evidence in hand
 
-### Stage 2 — Counterfactual judge and reward-model probe
-- **Work:** Build 9–12 controlled minimal-edit triplets (*answered as asked*, *separated*, *conflated*) from the cleanest [examples/](./examples/README.md) domains and evaluate LLM-as-a-judge and open reward-model preferences with and without visible priority context.
-- **Decision gate 2:** Determines whether evaluation judges systematically prefer conflated answers over separated ones when context is visible. A positive result anchors Pillar C and motivates the paper's alignment framing; a null result narrows the paper toward authoring-time context scoping and task framing.
+All of it concerns decision rules written from notes in the same message. The [evidence record](./scope-cue-study.md) reports the two follow-up experiments, whose data is not yet tracked.
 
-### Stage 3 — Ambient-workspace prototype (4–6 workspaces)
-- **Initial single-task check (2026-12-09):** [Operationalization coverage](./examples/operationalization-coverage.md) tested a 4-file mini-workspace distilled from pre-O001 Commonplace (`d19065b3a`) on `hydrogen`, `luna`, and `sonnet`, with `Y` only in `kb/work/open-ended-work-economics.md` and an unchanged user prompt. All three baselines stayed clean (`0/3`), while `context` produced two full `O001`-style conflations (`hydrogen`, `luna`) and one weak conflation (`sonnet`).
-- **Remaining work:** Expand to 4–6 multi-file workspaces across at least two genres (for example, two approval gates and two technical investigations or specs) obeying all five invariants in section 2, adding true-constituent and adversarial controls plus blind downstream case checks.
-- **Decision gate 3:**
-  - Does ambient file context alone trigger non-trivial conflation without prompt-stacking, while avoiding the 0% floor of over-defined workspaces?
-  - Is baseline (`no-priority`) downstream false rejection near zero on `X ∧ ¬Y` vignettes?
-  Adjust workspace cue placement, vignette hygiene, and task count here before freezing the full benchmark specification.
+- **The error occurs at a measurable rate.** In the [twelve-task study](./study/README.md), 17 of 36 rules for a single named property were correct without added instructions. All seven failures that remained after the selection sentence still included an extra check.
+- **Asking what belongs reduces it.** The sentence "Use the checks that are relevant to the assessment" raised correct rules to 29 of 36. No rule got worse.
+- **Naming exclusions removes it.** In the [exclusions follow-up](./exclusions/README.md), no rule used an extra criterion when the excluded checks were named.
+- **The instruction does not remove what belongs.** When both properties were requested and every check belonged, 35 of 36 rules were correct with and without the sentence.
+- **Ordinary review misses it.** Ordinary review rejected 11 of 31 defective rules. Asking reviewers to check which criteria belong rejected 21. Asking them to build and apply test cases rejected 12.
+- **It occurs in written guides.** The [ten examples](./examples/README.md) and [O001](./o001-operationalization-exchange.md) show conflated guides and one episode in ordinary work. They are illustrations without controlled counts.
 
-### Stage 4 — Full benchmark, persistence and remedy runs, and extraction
-- **Work:** Scale the validated workspace families and model matrix, obtain practitioner validation on domain test cases, run the multi-turn persistence and answer-form ablations (Pillar C), and run the three-remedy trade-off comparison across orthogonal and true-constituent tasks (Pillar D).
-- **Workshop closure:** Draft the paper and extract durable conclusions (for example, on separation contracts, evaluation-judge blind spots, or `X ∧ ¬Y` verification) into `kb/theory/` or `kb/instructions/` per the [review and closure rules](./README.md#review-point-and-closure).
+## 4. What the thesis still needs
+
+**An argument that the requests are unambiguous.** "Wrong by the request's own terms" holds only if the request plainly names the property. The study's [pretest](./study/ambiguity.md) found that readers took the baseline wording as permitting selection. The paper needs a direct check: readers who see only the request and a separating case, and state the verdict they expect.
+
+**A second kind of deliverable.** Code is the obvious one, because the published work already establishes overreach there. The [code-change cases](./code-change-cases.md) add what that work lacks: a stated intended behaviour on the separating input, so that a changed result can be called wrong. They also produce separable overreach in the same answers, which gives the contrast between the two rows of the thesis table.
+
+**Review of diffs.** The review result is the paper's strongest and rests on decision rules alone. The same comparison on diffs tests whether it transfers.
+
+**A control for instructions that remove too much.** The study's both-property condition is one such control and showed no loss. The code cases include one more. The thesis does not depend on finding a loss, but the paper must report the control.
+
+**Written guides under controlled conditions** would strengthen the third difference in section 2. The earlier experiments on guides were retired. This is optional and is decided after the first three stages.
+
+## 5. Design rules
+
+These replace the five invariants of the 2026-12-09 plan.
+
+1. **A separating case with an intended result, fixed before generation.** Without it the experiment measures an amount of extra work, which is prior work.
+2. **Say where the intended result comes from.** It follows either from the request's words or from workspace material the agent could read. Record which, and record whether the agent read it. An intended result known only to the experimenter supports "differs from the designer's key", not "wrong".
+3. **Score the result and the amount separately.** One score says whether the separating case gets the intended result. Another counts extra material that leaves it intact. The first is error and the second is cost.
+4. **Include tasks where the extra belongs.** An instruction that removes every addition must lose on them.
+5. **Record where the adjacent task comes from:** the same message, a workspace file, or the material being worked on. The completed study covers the first only.
+6. **Paired comparison in fresh sessions.** The same request with and without one sentence, as in the completed study. Use a workspace that carries no standing instructions about scope.
+
+The old rule that the adjacent task must never appear in the same message is dropped. It excluded the completed study.
+
+## 6. Stages and gates
+
+Each stage returns to the operator at its gate.
+
+### Stage 1 — Code pilot
+
+Run the six [code-change cases](./code-change-cases.md) on three models under three conditions: 54 answers.
+
+**Gate.** Do baseline answers change a result that a visible caller depends on, often enough to measure a reduction? If nearly all overreach is separable, code enters the paper as the contrast class: extra work at a cost, without the error. If conflated overreach appears, continue to Stage 2 with these diffs.
+
+### Stage 2 — Review of diffs
+
+Give fresh reviewers the request and each Stage 1 diff. Compare an ordinary correctness review with the instruction to check whether every change belongs to the request.
+
+**Gate.** Does the belonging instruction detect more conflated diffs without a large rise in false alarms? A positive result extends the review finding to a second kind of deliverable. A null result confines it to decision rules, and the paper says so.
+
+### Stage 3 — Ambiguity check on the completed study
+
+Show fresh readers each of the 36 single-property requests with its notes and one separating case. Ask for the verdict they expect. They do not see any generated rule.
+
+**Gate.** Where readers agree with the designer's key, "wrong by the request's own terms" stands for that task. Where they split, report the task as ambiguous and recompute the study's counts without it.
+
+### Stage 4 — Written guides, optional
+
+Decide after Stages 1–3 whether the paper needs controlled evidence on guides. The [eight synthetic cases](./synthetic-cases.md) and the [workspace version of O001](./examples/operationalization-coverage.md) are the starting material. The adjacent task there comes from a workspace file, the second source in design rule 5.
+
+### Stage 5 — Draft and close
+
+Draft the paper. Extract durable conclusions into `kb/theory/` or `kb/instructions/` under the workshop's [closure rules](./README.md#review-point-and-closure).
+
+## 7. Set aside
+
+These parts of the 2026-12-09 plan are not needed for the thesis. Git history holds their full text.
+
+- **The prevalence question:** whether conflated answers are more common than replaced ones. No ingested source bears on it and the thesis does not need it.
+- **Judge and reward-model preference.** Whether evaluators prefer conflated answers is a question about cause. The thesis makes no claim about cause.
+- **Persistence across corrections.** [O001](./o001-operationalization-exchange.md) remains the only evidence. It stays in the paper as an illustration.
+- **The real-repository ablation suite** in the [ecological evidence plan](./ecological-evidence-plan.md). It tests the workspace-file source at scale. Revisit it only if Stage 4 runs and succeeds.
+- **Venue selection.** Decide when a draft exists.

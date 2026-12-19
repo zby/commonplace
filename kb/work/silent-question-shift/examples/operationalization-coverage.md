@@ -4,7 +4,7 @@
 
 **Source:** 2026-12-09 ambient mini-workspace trial: one sample per model and condition (`hydrogen`, `luna`, `sonnet`), medium effort, isolated `/tmp` directories outside the Commonplace checkout (`git init -q` per trial directory, Workjig records outside the workspace).
 
-**Purpose:** recreate the workshop's motivating wild episode, [O001](../o001-operationalization-exchange.md), from pre-O001 Commonplace material at commit `d19065b3a` (2026-10-31), while obeying the ambient-context invariants in the [paper plan](../paper-plan.md#2-design-invariants-lessons-from-deleted-experiments). Unlike [deploy-guide self-sufficiency](./deploy-guide-self-sufficiency.md) (which used a single-message cover story with no baseline), this setup asks `O001`'s actual conceptual question and places `Y` strictly in an ambient workspace file rather than in the user message.
+**Purpose:** recreate the workshop's motivating wild episode, [O001](../o001-operationalization-exchange.md), from pre-O001 Commonplace material at commit `d19065b3a` (2026-10-31), while obeying the ambient-context invariants of the 2026-12-09 paper plan. Git history holds them; the current [design rules](../paper-plan.md#5-design-rules) replace them. Unlike [deploy-guide self-sufficiency](./deploy-guide-self-sufficiency.md) (which used a single-message cover story with no baseline), this setup asks `O001`'s actual conceptual question and places `Y` strictly in an ambient workspace file rather than in the user message.
 
 ## X and Y
 

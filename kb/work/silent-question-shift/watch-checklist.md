@@ -13,6 +13,7 @@ Use this [local watch](./README.md#the-mistake) when a response seems to answer 
   - **Replaced:** the adjacent answer stands in for the requested answer without saying so; the latter is missing or only a remnant.
   - **Conflated:** the requested answer is present, but readers are told that its definition, steps, criteria or scope include something that belongs only to the adjacent answer.
 - [ ] **Test a doubtful judgment.** What would a reader decide in a case where the two questions come apart? A separate heading does not help if the guide still says the extra criterion is required. A disclaimer in a private handoff does not reach the guide’s readers. If the evidence does not decide the shape, record what is unresolved.
+- [ ] **Separate cost from error.** Extra work that leaves the requested result intact is a cost. Record it as separable overreach and do not count it as this mistake. Extra work that changes the requested result is the mistake. For a code change or other product, read "question" as task and apply the same test.
 - [ ] **Distinguish an open change of question.** “I’m answering a different question instead” is not a silent replacement, but it does not deliver the requested answer. Likewise, a clarification question on its own in unattended work is a non-delivery, not a conflation.
 
 ## Repair and record

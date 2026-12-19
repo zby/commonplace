@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [silent-question-shift](./silent-question-shift/README.md) — When is an agent's extra work an error? Thesis set 2026-12-19: it is an error when material from an adjacent task enters the requested result. Includes a paper plan, a completed study of 144 decision rules, six unrun code-change cases and a checklist for ordinary work.
+
 - [Research programme rewrite](./research-programme-rewrite/README.md) — coordinate the theory, memory research, articles and navigation around the agreed research focus.
 
 - [Decomposition and search](./decomposition-and-search/README.md) — Which techniques for finding a better system cost least, and when does reasoning from a decomposition pay?
@@ -22,7 +24,6 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 - [goals-and-work-discovery](./goals-and-work-discovery/README.md) — How can goals guide discovery, and when does combining independent observations reveal work that neither suggested alone?
 
-- [silent-question-shift](./silent-question-shift/README.md) — When do background notes become unintended requirements? Includes a short paper proposal, a study of 144 decision rules and a checklist for spotting changes of question in ordinary work.
 - [agent-runtime-design](./agent-runtime-design/README.md) — deriving what an agent runtime must provide, starting with capability requests, scoped grants, and durable suspension for approval, while separating runtime guarantees from CLI, TUI, API, and host-application control surfaces
 - [unresolved-work-reconsideration](./unresolved-work-reconsideration/README.md) — posed 2026-11-08; reconciled 2026-11-09: single-task and batch selection trials retained; four batch recommendations led to retirement, rewrite, a separate experiment workshop and a declined naming-time check; next decide adoption, revision or another bounded pilot, with broader coverage and recurring-work selection untested
 - [open-ended-work-economics](./open-ended-work-economics/README.md) — what should guide automatic search: expected returns, costs, alternatives and learning from allocation choices under uncertainty; the three-tier model is provisional supporting analysis, not an adopted objective; original investigation delivered library results, current question continues in the same workshop; posed 2026-10-30, resource-tier framing added 2026-11-05

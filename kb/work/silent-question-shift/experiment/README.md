@@ -2,7 +2,7 @@
 
 The [eight early tasks](../synthetic-cases.md) put a project priority in a separate file. None produced the same mistake across Luna, Haiku and Hydrogen. The [screen](../screen/README.md) then found twenty tasks on which all three models included extra criteria. Those criteria were already in the notes the models used to write their rules.
 
-These exploratory comparisons led to the [paper proposal](../scope-cue-study.md). The [twelve-task study](../study/README.md) tested one sentence on new tasks. Keep the pilot counts separate because the prompts, models and selection criteria varied.
+These exploratory comparisons led to a short paper on decision rules, since cut down to an [evidence record](../scope-cue-study.md). The [twelve-task study](../study/README.md) tested one sentence on new tasks. Keep the pilot counts separate because the prompts, models and selection criteria varied.
 
 ## Which changes helped?
 

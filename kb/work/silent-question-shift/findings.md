@@ -1,6 +1,6 @@
 # Findings and competing explanations
 
-Exploratory analysis from 2026-10-31. The [workshop](./README.md#the-mistake) now treats the “crucial alternative” in section 3 as its main question. This analysis covers conflation only. The cross-source example in section 9 is a neighboring error, [Q001](./observations.md#q001--cross-benchmark-common-mechanism-claim-checked-2026-11-01). The [research history](./provenance.md) explains the earlier terminology and where to find the retired proposals.
+Exploratory analysis from 2026-10-31. It concerns why conflation happens; the [current thesis](./paper-plan.md#1-thesis) makes no claim about cause. The [workshop](./README.md#the-mistake) now treats the “crucial alternative” in section 3 as its main question. This analysis covers conflation only. The cross-source example in section 9 is a neighboring error, [Q001](./observations.md#q001--cross-benchmark-common-mechanism-claim-checked-2026-11-01). The [research history](./provenance.md) explains the earlier terminology and where to find the retired proposals.
 
 ## Conclusion
 

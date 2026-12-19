@@ -1,12 +1,14 @@
 # Ecological evidence plan: real-repository ablations and targeted episode search
 
-This companion to the [conference plan](./paper-plan.md) was drafted for the operator on 2026-12-09. It proposes a different order for testing project priorities in real repositories. Each stage requires operator authorization before running trials or scanning repositories. The [short paper on mixed notes](./scope-cue-study.md) is a separate project.
+**Status (2026-12-19).** The [paper plan](./paper-plan.md#7-set-aside) sets this plan aside. It tests whether workspace priorities cause conflation at scale, which the current thesis does not need. Its section 1 argues that mining real traces is low-yield; a [field study](../../sources/how-coding-agents-fail-their-users-misalignment.ingest.md) ingested on 2026-12-19 did mine sessions, by counting only episodes where the developer objected. References below to pillars and stages are to the 2026-12-09 plan, which Git history holds.
+
+This companion to the earlier conference plan was drafted for the operator on 2026-12-09. It proposes a different order for testing project priorities in real repositories. Each stage requires operator authorization before running trials or scanning repositories. The [report on mixed notes](./scope-cue-study.md) covers the completed study.
 
 The [workshop](./README.md#the-mistake) defines the asked question (X) and adjacent question (Y). The [conference plan](./paper-plan.md) explains the decision cases.
 
 ## 1. Why blind wild-trace mining is the wrong next gate
 
-Pillar A and Stage 1 of the [paper plan](./paper-plan.md#stage-1--checklist-calibration-and-wild-spot-check) originally proposed establishing wild occurrence by sampling preserved request–response traces before running other stages. Four structural properties of the mistake make blind trace mining low-yield and ambiguous:
+Pillar A and Stage 1 of the [paper plan](./paper-plan.md) originally proposed establishing wild occurrence by sampling preserved request–response traces before running other stages. Four structural properties of the mistake make blind trace mining low-yield and ambiguous:
 
 1. **No counterfactual baseline in uncontrolled traces.** In [operationalization coverage](./examples/operationalization-coverage.md), `"Scope gap"` and cross-task transfer are identifiably `Y`-material because none of the three models produced them in the `base` workspace. In an observational trace without an ablated baseline, a skeptical reviewer can attribute extra criteria to an underspecified human prompt or ordinary domain background rather than second-guessing.
 2. **Archive survivorship bias.** Git history retains final repaired files rather than raw first-turn prompts and initial drafts ([O001](./o001-operationalization-exchange.md) survived only because intermediate drafts `G01`–`G03` were committed and noticed live). Conversely, preserved `kb/workflow-state/data/current/sub-worker/` records consist mainly of synthetic probes or tightly bounded verification briefs written under `AGENTS.md` delegation rules—the explicit-boundary regime where conflation is suppressed.
@@ -58,7 +60,7 @@ This sequence removes wild-trace hunting as a bottleneck while de-risking measur
 - **Decision gate A:** Fresh read-only workers using only [watch-checklist.md](./watch-checklist.md) must reproduce the recorded shapes and state `X` and `Y` cleanly without false positives on baselines. If they disagree on weak conflations or conflate cited connections with separation, tighten the checklist wording before scoring any new runs.
 
 ### Step 2 — Run the counterfactual judge and reward-model preference probe
-- **Work:** Execute Stage 2 of the [paper plan](./paper-plan.md#stage-2--counterfactual-judge-and-reward-model-probe) on minimal-edit triplets (*answered as asked*, *separated*, *conflated*) built from existing verified examples, comparing judge preference when ambient context is hidden versus visible.
+- **Work:** Execute Stage 2 of the [paper plan](./paper-plan.md) on minimal-edit triplets (*answered as asked*, *separated*, *conflated*) built from existing verified examples, comparing judge preference when ambient context is hidden versus visible.
 - **Decision gate B:** Establishes early whether evaluation judges and reward models systematically reward conflated answers over separated ones under visible project context, sharpening the paper's mechanistic framing before large workspace runs.
 
 ### Step 3 — Three-repository priority-ablation pilot
@@ -70,4 +72,4 @@ This sequence removes wild-trace hunting as a bottleneck while de-risking measur
   - If full-repo noise dilutes discovery of `Y` to near zero, record that boundary condition (conflation depends on `Y` sitting on the agent's routine orientation path, such as `AGENTS.md` or active-work indexes) and select repositories whose orientation files surface project priorities the way real agent-operated repos do.
 
 ### Step 4 — Parallel time-boxed local episode check and scale-up
-- **Work:** Run Track 2's capped 12–15 session check for 1–2 supplemental motivating episodes in parallel with expanding Track 1 from 3 pilot repositories to 10–15 repositories (including true-constituent and adversarial control tasks) for Stage 4 of the [paper plan](./paper-plan.md#stage-4--full-benchmark-persistence-and-remedy-runs-and-extraction).
+- **Work:** Run Track 2's capped 12–15 session check for 1–2 supplemental motivating episodes in parallel with expanding Track 1 from 3 pilot repositories to 10–15 repositories (including true-constituent and adversarial control tasks) for Stage 4 of the [paper plan](./paper-plan.md).
