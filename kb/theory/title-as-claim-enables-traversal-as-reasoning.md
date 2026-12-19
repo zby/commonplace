@@ -7,61 +7,48 @@ tags: [document-system, links, claims-and-grounding, kb-maintenance]
 
 # Title as claim enables traversal as reasoning
 
-Don't name notes like topics ("thoughts on memory"). Name them like claims ("structure enables navigation without reading everything").
+A topic title tells you what a note is about. A claim title tells you what it argues. When one note builds on another, that difference lets you see the premise before you follow the link.
 
-When you link to a claim-titled note, the link becomes part of your argument:
+Suppose you’re deciding what to show beside each search result. You come across this argument:
 
-> "because *approvals guard against LLM mistakes not active attacks*, we can separate the security boundary from the approval UX"
+> Since [link-following and search impose different metadata requirements](./link-following-and-search-impose-different-metadata-requirements.md), don’t assume that a title that works as an inline link will suffice in a list of search results.
 
-The title IS the reasoning. Traversal IS thinking. The title functions as a typed signature — you know what you're getting before you load the full note. A topic label like "memory notes" is an undocumented function; a claim like "structure enables navigation" tells you the return value. This connects to how [types applied to documents mark affordances](./instructions-are-typed-callables.md) — a claim title is an affordance declaration.
+The linked words are the title of another note. Before opening it, you can already see which premise to question. *What information does a reader following a link have that someone scanning search results lacks?*
 
-## Why it works
+Replace the title with *Navigation metadata*. You can write “see *Navigation metadata*,” but you’ve lost the premise. You can put it back by stating the difference yourself. A claim title gives every writer who cites the note a ready way to state it.
 
-Inline links carry richer relationship data than metadata fields. The prose surrounding a link encodes WHY the linked note matters here — "because [X]" is a causal claim, "since [Y]" is a foundation claim, "but [Z]" is a tension. Claim-as-title makes these constructions possible, because topic labels don't compose grammatically. You can write "since [claims must be specific enough to be wrong]" but not "since [specificity notes]." In a [first-person account of traversing a curated graph](../sources/agentic-note-taking-23-notes-without-reasons-202689418851669643.ingest.md), an agent describes how an explicit reason for following a link helps it decide what to read next. Our [link relationship semantics](../reference/adr/009-link-relationship-semantics.md) formalize this — argumentative links ("since", "because") and referential links ("see", "as defined in") are different intents that require different anchor context.
+## What the next link adds
 
-Progressive disclosure depends on this. The first disclosure layer is titles. If titles are claims, agents can curate what to load based on what each note argues. If titles are topics, agents must load notes to discover what they argue — the disclosure layer fails. This is why [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — the loading hierarchy assumes that titles and descriptions carry enough signal for agents to decide what to load next.
+Open the linked note. Its first paragraph takes another title as a premise: “Since [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) …” Now you can trace the argument back one step further. A reader must decide whether to open the note. An inline link comes with a sentence explaining why the note matters. A search result lacks that sentence. Its description may need to supply the missing context.
 
-**Practical benefits:**
-- scanning file tree = scanning arguments
-- following links = following reasoning chains
-- the vault becomes readable without opening files
+The **title** says what the linked note argues. The **citing sentence** says what the writer makes of it. “Since” introduces a reason to accept the next step. “But” can introduce the same claim as an objection. “See” simply points to a reference. [Commonplace’s linking rules](../reference/adr/009-link-relationship-semantics.md), for example, ask writers to make the relationship explicit in the prose around an inline link.
 
-## Where it breaks: multi-claim documents
+In a [first-person account of traversing a curated graph](../sources/agentic-note-taking-23-notes-without-reasons-202689418851669643.ingest.md), an agent describes how an explicit reason for following a link helps it decide what to read next. In an index, claim titles let you scan for relevant arguments, but they can’t tell you why one note cites another.
 
-The pattern works best for ideas that ARE single claims. It breaks for **compositional documents** — specs, frameworks, classification systems — that embody multiple independent design choices.
+Seeing the premise also helps readers decide where to stop. If you accept the difference between search and link-following, you can return to designing the results list. If you doubt it, you know which note to open. The title exposes the premise; you still need the argument to assess it.
 
-[Collections and types](../reference/collections-and-types.md) is a clear example. It composes several facts: an artifact has separate collection and type contracts, `type:` is a path-valued identity, schemas and semantic review consume different parts of the type spec, and specs may be global or collection-local. Each fact could support a standalone claim note, but no single claim subsumes the whole operational account.
+## When to name the subject instead
 
-The traversal-as-reasoning framing explains why. A claim-titled note can serve as a premise: "since [X], therefore Y." A multi-claim document can't serve as a single premise because it IS multiple premises. When you write "see *document classification*," you're not invoking a reasoning step — you're pointing to a reference. The link semantics shift from argumentative ("since," "because") to referential ("see," "as defined in").
+Ask what a reader should be able to do with the title alone.
 
-| Document kind | Title convention | Link semantics | Role in traversal |
-|---|---|---|---|
-| Single-claim (insight, rationale) | Claim title | "since [X]", "because [X]" | Premise in reasoning chain |
-| Multi-claim (spec, framework) | Topical title | "see [X]", "as defined in [X]" | Reference, not premise |
-| Definitional (term pinning) | The term itself | "see [X]", "[X] means..." | Reference, not premise |
+| Reader’s task | Title | Example from Commonplace |
+|---|---|---|
+| Use a premise | State the claim | “Since [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) …” |
+| Look up one of several rules | Name the subject | “For the rules on resolving type paths, see [Collections and types](../reference/collections-and-types.md).” |
+| Check the meaning of a term | Name the term | “We use [codification](./definitions/codification.md) in this specific sense.” |
 
-**Definitional notes** are a second exception. Notes like [codification](./definitions/codification.md), [constraining](./definitions/constraining.md), and [context engineering](./definitions/context-engineering.md) pin down how a technical term is used in this project. Their titles are the terms they define — topical by nature. They function as reference entries: you link to them for precision ("as defined in [codification]"), not as premises in reasoning chains. Like specs, they can link TO claim-notes for justification while carrying topical titles themselves.
+In the second example, *Collections and types* explains both where to find a type specification and how its requirements combine with a collection’s rules. Naming it after either answer would hide the other. A writer who needs the rationale for the type model can cite a narrower claim: [document types state value invariants for procedure parameters](./document-types-state-value-invariants-for-procedure-parameters.md).
 
-The two layers coexist. Specs link TO their constituent claim-notes for justification ([document types state value invariants for procedure parameters](./document-types-state-value-invariants-for-procedure-parameters.md) carries rationale for the type model described in [Collections and types](../reference/collections-and-types.md)). Claim-notes link TO specs as the system they support. But they have different title conventions because they play different roles in traversal.
-
-This maps onto the existing type system: a claim-titled note may change to `type: theory/types/structured-claim.md` when its body meets that contract; ADRs, design proposals, generated indexes, and other multi-claim structural types carry topical titles. The title convention is independent of the type — an artifact using `type: types/note.md` can use a claim title.
-
-## The shadow side
-
-Not every idea decomposes into a single declarative sentence — some are relational, procedural, emergent, or compositional. When reformulation feels forced, the question is whether the insight isn't ready or the format can't accommodate it. The type system makes this explicit: a note can keep `type: types/note.md` with a topical title, and that's fine.
+Choose the title for the reader’s task. If a claim title feels forced, ask whether the claim is still unclear or whether readers need a reference instead.
 
 ---
 
 Relevant Notes:
 
-- [programming-language types applied to documents mark affordances](./instructions-are-typed-callables.md) — extends: claim titles are affordance declarations, telling you what reasoning operations a note supports
-- [agents navigate by deciding what to read next](./agents-navigate-by-deciding-what-to-read-next.md) — grounds: claim titles make the navigation decision cheap by carrying the argument in the pointer itself
-- [two kinds of navigation](./link-following-and-search-impose-different-metadata-requirements.md) — extends: claim titles improve both local link-following (inline prose reads as reasoning) and long-range search (titles convey arguments without loading)
-- [instruction specificity should match loading frequency](./instruction-specificity-should-match-loading-frequency.md) — enables: claim titles are what make the first layer of progressive disclosure work in the loading hierarchy
-- [009-link-relationship-semantics](../reference/adr/009-link-relationship-semantics.md) — see-also: the decision records the typed relationship vocabulary that makes a footer link’s role explicit
-- [linking-theory](./linking-theory.md) — extends: open questions about when and why typed links work
-- [Title as claim exposes commitments, enabling Popperian maintenance](./title-as-claim-exposes-commitments-enabling-popperian-maintenance.md) — extends: the maintenance/falsification benefit is a separate argument from the traversal benefit made here
-- [Title as claim makes overlap between notes visible](./title-as-claim-makes-overlap-between-notes-visible.md) — extends: overlap detection at the index level is a separate maintenance benefit from falsifiability
+- [Linking theory](./linking-theory.md) — extends: asks how much uncertainty a link removes for the context it costs.
+- [Title as claim exposes commitments, enabling Popperian maintenance](./title-as-claim-exposes-commitments-enabling-popperian-maintenance.md) — extends: a maintainer can scan titles for claims worth challenging.
+- [Title as claim makes overlap between notes visible](./title-as-claim-makes-overlap-between-notes-visible.md) — extends: comparing titles can expose duplicate arguments under different labels.
 
 Source:
+
 - Adapted from the [arscontexta methodology note](https://github.com/agenticnotetaking/arscontexta) on how claim titles let readers follow an argument across links. This note adds the boundary for multi-claim documents. See the [arscontexta review](../agent-memory-systems/reviews/arscontexta.md) for context.
