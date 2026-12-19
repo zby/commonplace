@@ -1,6 +1,6 @@
 # Scope cue study protocol · 2026-12-12
 
-Frozen before main-study generation. The [proposal](../scope-cue-study.md) gives the practical question. Does asking a worker to use relevant checks protect a narrow decision while preserving required checks when both properties matter?
+Frozen before main-study generation. The [proposal](../decision-rule-evidence.md) gives the practical question. Does asking a worker to use relevant checks protect a narrow decision while preserving required checks when both properties matter?
 
 ## Materials and comparison
 

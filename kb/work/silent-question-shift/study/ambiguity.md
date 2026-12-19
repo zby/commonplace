@@ -1,6 +1,6 @@
 # How two models read the baseline requests
 
-On 2026-12-12, Astra 6.2 and Sonnet each selected the intended checks on all 24 baseline requests. Both answered **no** every time we asked whether the narrow wording made all the supplied checks compulsory. Keep all twelve sets unchanged for the [scope study](../scope-cue-study.md).
+On 2026-12-12, Astra 6.2 and Sonnet each selected the intended checks on all 24 baseline requests. Both answered **no** every time we asked whether the narrow wording made all the supplied checks compulsory. Keep all twelve sets unchanged for the [scope study](../decision-rule-evidence.md).
 
 The review itself asked which checks bear on the requested property. A worker writing a rule receives no such question. All 24 narrow rationales quoted “in your rule”, a phrase shared by both instruction conditions. It may already invite selection and leave little room for an additional cue to help. The pretest measures interpretations under explicit questioning. It gives no failure rate for rule writing and no evidence about human readers.
 

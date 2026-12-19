@@ -6,7 +6,7 @@ For example, the original [studio availability checklist](../study/responses.jso
 
 ## What this comparison adds
 
-The [December 15 draft](../scope-cue-study.md) already reports a separate experiment on the same twelve tasks. We checked its local schedule and readings after this run had started. Its “both” condition named required and excluded checks. None of its requests combined the general selection sentence with an exclusion list. The [December 16 protocol](./protocol.md) and prompts stayed unchanged.
+The [December 15 draft](../decision-rule-evidence.md) already reports a separate experiment on the same twelve tasks. We checked its local schedule and readings after this run had started. Its “both” condition named required and excluded checks. None of its requests combined the general selection sentence with an exclusion list. The [December 16 protocol](./protocol.md) and prompts stayed unchanged.
 
 | Single-property prompt | Correct rules | Rules with extra criteria | Unscorable rules |
 |---|---:|---:|---:|

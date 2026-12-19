@@ -1,6 +1,6 @@
 # Research history and limits
 
-The [workshop README](./README.md) defines the current question and the [paper plan](./paper-plan.md) the current thesis. The [evidence record](./scope-cue-study.md) covers the follow-up experiments on the completed study. This page explains the older terminology and which records support each stage.
+The [workshop README](./README.md) defines the current question and the [paper plan](./paper-plan.md) the current thesis. The [evidence record](./decision-rule-evidence.md) covers the follow-up experiments on the completed study. This page explains the older terminology and which records support each stage.
 
 ## Commission and inputs
 

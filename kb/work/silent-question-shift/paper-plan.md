@@ -48,7 +48,7 @@ The older [evidence register](./evidence-register.md) covers neighbouring effect
 
 ## 3. Evidence in hand
 
-All of it concerns decision rules written from notes in the same message. The [evidence record](./scope-cue-study.md) reports the two follow-up experiments, whose data is not yet tracked.
+All of it concerns decision rules written from notes in the same message. The [evidence record](./decision-rule-evidence.md) reports the two follow-up experiments, whose data is not yet tracked.
 
 - **The error occurs at a measurable rate.** In the [twelve-task study](./study/README.md), 17 of 36 rules for a single named property were correct without added instructions. All seven failures that remained after the selection sentence still included an extra check.
 - **Asking what belongs reduces it.** The sentence "Use the checks that are relevant to the assessment" raised correct rules to 29 of 36. No rule got worse.

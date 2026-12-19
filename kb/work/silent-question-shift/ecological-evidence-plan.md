@@ -2,7 +2,7 @@
 
 **Status (2026-12-19).** The [paper plan](./paper-plan.md#7-set-aside) sets this plan aside. It tests whether workspace priorities cause conflation at scale, which the current thesis does not need. Its section 1 argues that mining real traces is low-yield; a [field study](../../sources/how-coding-agents-fail-their-users-misalignment.ingest.md) ingested on 2026-12-19 did mine sessions, by counting only episodes where the developer objected. References below to pillars and stages are to the 2026-12-09 plan, which Git history holds.
 
-This companion to the earlier conference plan was drafted for the operator on 2026-12-09. It proposes a different order for testing project priorities in real repositories. Each stage requires operator authorization before running trials or scanning repositories. The [report on mixed notes](./scope-cue-study.md) covers the completed study.
+This companion to the earlier conference plan was drafted for the operator on 2026-12-09. It proposes a different order for testing project priorities in real repositories. Each stage requires operator authorization before running trials or scanning repositories. The [report on mixed notes](./decision-rule-evidence.md) covers the completed study.
 
 The [workshop](./README.md#the-mistake) defines the asked question (X) and adjacent question (Y). The [conference plan](./paper-plan.md) explains the decision cases.
 

@@ -12,7 +12,7 @@ A rehearsal studio is free at both requested times but has too few stools. Shoul
 | Why we asked models to select checks | [Pilots on wording, irrelevant notes and project priorities](./experiment/README.md) |
 | What the paper claims and what it still needs | [Paper plan](./paper-plan.md) |
 | How the thesis applies to code | [Six unrun cases and six published studies](./code-change-cases.md) |
-| The two follow-up experiments on writing and reviewing rules | [Evidence record](./scope-cue-study.md) |
+| The two follow-up experiments on writing and reviewing rules | [Evidence record](./decision-rule-evidence.md) |
 | How to spot a change of question in ordinary work | [Classification guide](#the-mistake) · [Ten worked examples](./examples/README.md) · [Watch checklist](./watch-checklist.md) |
 
 The study measured whether a rule produced the decisions its designer intended. An ambiguous request can produce a reasonable rule that fails this test. Before labeling an answer a silent change of question in ordinary work, check whether the request itself makes the distinction clear.

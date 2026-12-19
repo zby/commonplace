@@ -1,6 +1,6 @@
 # Which facts should change the decision?
 
-[Follow-up experiments on these rules](../scope-cue-study.md) · [Paper plan](../paper-plan.md)
+[Follow-up experiments on these rules](../decision-rule-evidence.md) · [Paper plan](../paper-plan.md)
 
 On 12 December 2026 we tested one extra sentence in a request for a rubric, checklist or scoring function.
 

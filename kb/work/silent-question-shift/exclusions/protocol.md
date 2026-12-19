@@ -1,6 +1,6 @@
 # Does naming exclusions help after a general selection instruction?
 
-Frozen before follow-up generation on 2026-12-16. The original results were known. This follow-up tests the advice in the [draft](../scope-cue-study.md) for writers who already know the boundary.
+Frozen before follow-up generation on 2026-12-16. The original results were known. This follow-up tests the advice in the [draft](../decision-rule-evidence.md) for writers who already know the boundary.
 
 ## Comparison
 
