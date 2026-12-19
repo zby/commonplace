@@ -2,7 +2,7 @@
 type: types/review-gate.md
 gate_id: structural/note-atomicity
 name: Note atomicity
-description: "Check whether one note serves independent reader tasks or carries a detour that obscures its intended contribution."
+description: "Check whether a note serves one reader task and which claims or passages could be deleted without weakening it."
 lens: structural
 requires_type: types/note.md
 reading-scope: linked-files
@@ -12,10 +12,10 @@ staleness: changed
 
 ## Failure mode
 
-A reader who needs one contribution has to disentangle it from another
-contribution or an unnecessary detour. The commission itself may require
-multiple jobs. Judge what a reader would retrieve or cite together, not
-whether one reviewer could verify the whole argument in one pass.
+A note can serve one reader task and still contain material the reader
+does not need. A relevant example can repeat the work of an earlier one.
+Conversely, an uncited qualification can be what makes a claim true.
+Judge the division into notes and the value of the parts separately.
 
 ## Test
 
@@ -35,22 +35,47 @@ to the reviewer. Do not edit or propose replacement prose.
    the stated purpose without a prescribed detail? Distinguish possible
    over-specification from a second reader task. Explicit commitments still
    bind; flag a conflict for the operator rather than waiving it.
-3. For each suspected extra task, identify the passage and who would seek
-   it independently. What does the main argument lose without it? Consider
-   the strongest case for keeping it together. A proof, comparison, worked
-   example or qualification can be necessary to one use. Multiple claims,
-   sections or links and word count alone establish nothing.
-4. Give one primary disposition in the review body, with the task,
-   commission assessment, strongest counterargument and evidence limits.
-   For a split, name each resulting task and what still connects them.
-   Keep the evidence for findings in their reasons.
+3. **Test deletion even if the note needs no split.** Identify the
+   substantive claims that no visible live dependent uses. Check those
+   claims and each substantial part of the note, including examples,
+   objections, qualifications, summaries and link commentary. Mentally
+   remove the passage, leaving the rest in place. What specifically can
+   the reader no longer understand, infer, verify or do? What relied-on
+   premise or commitment would be lost? Test repeated passages against
+   each other, not against an imaginary version with both removed.
+4. **Test separation.** For material with value outside the main task,
+   name who would seek it independently. Check whether a supplied passage
+   shows that another note already provides it. Explain what needs to
+   remain here for the argument to work. A separate use does not by itself
+   justify a split.
 
-- KEEP TOGETHER (PASS): the material serves one task.
-- REFOCUS (WARN): a detour obscures that task but needs no independent note.
-- SPLIT (WARN): distinct uses warrant separate retrieval and the boundary
-  preserves the reasoning. Check whether an existing document owns a task.
-- RECONSIDER TASK (WARN): conflicting commitments prevent a coherent choice.
-- INSUFFICIENT EVIDENCE (PASS with an INFO finding): the boundary cannot be
-  judged. This is an abstention, not evidence of atomicity.
+## Decision
 
-Never issue FAIL. Do not recommend changing a binding brief silently.
+Give two judgments in the review body, even on a clean result:
+
+- **Task:** KEEP TOGETHER, SPLIT, RECONSIDER TASK or INSUFFICIENT EVIDENCE.
+  State the reader task, the commission assessment and the strongest case
+  against the judgment. For a split, name each resulting task and what
+  still connects them.
+- **Material:** State which claims lack visible external use and what work
+  they do here. Group related claims with the same rationale. Distinguish
+  missing evidence from evidence of disuse. If no cut is warranted, name
+  the strongest candidate for deletion and the concrete loss that justifies
+  keeping it. Do not defend a passage merely because it fits the topic.
+
+For each actionable finding, identify the passage and give the reason
+in the finding, not a second list in the body:
+
+- DELETE when removal loses no distinct value for the task, dependent or
+  commission. No separate destination is needed. A second example of the
+  same point may qualify even when the point itself is essential.
+- SHORTEN when only part earns its place. Say exactly what must survive.
+- MOVE when another task needs the material. Distinguish a new note from
+  an existing destination. If that destination already supplies the content,
+  recommend deleting the duplicate and retaining any necessary reference.
+
+Give WARN for any proposed cut, move, split or unresolved conflict with
+the commission, even alongside KEEP TOGETHER. Give PASS only when no
+change is warranted. For insufficient evidence, add an INFO finding naming
+what is missing; without another warning this is PASS with INFO, an
+abstention. Never issue FAIL. Do not waive a binding requirement.

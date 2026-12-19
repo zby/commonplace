@@ -1,4 +1,4 @@
-# Can we detect when a note serves more than one reader task?
+# Does the note serve one reader task, and which parts earn their place?
 
 Operator direction, 2026-12-19: test atomicity separately before considering
 integration into automated revision. Start with existing briefs. The check
@@ -55,9 +55,37 @@ notes; no model runs yet.
 These are hypotheses to challenge. Supply only the criterion and case inputs
 above, not this walkthrough, to independent reviewers.
 
-## Next comparison
+## First maintenance batch, 2026-12-19
 
-Before a wider sweep, compare historical and revised versions of the
+The operator chose to inspect older notes and fix useful findings rather
+than run independent reviews of the walkthrough. Five unbriefed notes at
+`17c6bd06b`, one `pi-astra-6-3` review apiece with the draft criterion and
+fresh inbound passages. All guards were clean. Run IDs are relative to
+`kb/workflow-state/data/current/review/runs/v2/`.
+
+| Note | Run | Disposition and decision |
+|---|---|---|
+| [Workshop layer](../../theory/a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) | `20261219T165021Z-4` | Keep together. The closing example shows how to preserve evidence without keeping the working copy. |
+| [Overlap](../../theory/title-as-claim-makes-overlap-between-notes-visible.md) | `20261219T165021Z` | Keep together. The size comparison illustrates the same maintenance cost. |
+| [Short notes](../../theory/short-composable-notes-maximize-combinatorial-discovery.md) | `20261219T165021Z-2` | Keep together. The briefing example distinguishes temporary assembly from a permanent merge. |
+| [Resolution switching](../../theory/a-knowledge-base-should-support-fluid-resolution-switching.md) | `20261219T165021Z-3` | Keep together. The examples show what the navigation questions test. |
+| [Traversal](../../theory/title-as-claim-enables-traversal-as-reasoning.md) | `20261219T165054Z` | Refocus. Removed the survey and research TODO; kept the origin and title-choice table. |
+
+No splits or abstentions. This batch found a removable detour but did not
+exercise the proposed split decision. No post-edit model review was run.
+
+## Change after the first batch
+
+The operator wants a deletion judgment even when the note serves one task.
+The first batch used a single disposition. From the next batch, record the
+task judgment and material findings separately. A note can stay together
+and still need cuts. Check whether each proposed deletion would lose a
+necessary explanation, qualification or use. Do not count the four earlier
+KEEP TOGETHER results as judgments that nothing could be deleted.
+
+## Possible later comparison
+
+To check sensitivity to known structural problems, compare historical and revised versions of the
 reachability lemma and manifold reply with contemporaneous links and briefs.
 Withhold the later decisions from reviewers. Check both missed independent
 tasks and unnecessary splits. Close when the operator decides whether to
