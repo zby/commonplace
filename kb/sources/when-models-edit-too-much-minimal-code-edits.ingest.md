@@ -1,0 +1,108 @@
+---
+description: "Zhu, Lim and Kan measure over-editing in LLM bug repair against known minimal patches; one preservation clause cuts excess edits, reasoning and size do not, and RL with an edit penalty beats SFT out of domain"
+source: https://arxiv.org/abs/2609.04061
+captured: "2026-12-19"
+capture: pdftotext
+capture_scope: full-source
+genre: scientific-paper
+snapshot_sha256: 7462ea61cb56a3a33b211349ae7575894af3f05272a71b814742ba51b0675a3d
+ingested: "2026-12-19"
+learning_claims: true
+type: types/ingest-report.md
+tags: [evaluation, llm-reliability]
+domains: [over-editing, edit-fidelity, minimal-patch, code-repair]
+---
+
+# Ingest: When Models Edit Too Much: On the Fidelity of Minimal Code Edits
+
+## Classification
+
+An empirical machine-learning paper with a constructed benchmark, four research questions, matched-pair significance tests, two small human studies and a post-training comparison with ablations. The capture is arXiv v2, dated 20 October 2026. It carries no acceptance or peer-review statement.
+Author: Tongyao Zhu, Wei Hern Lim and Min-Yen Kan, National University of Singapore. The paper links a code repository, which this ingest did not inspect.
+
+## Summary
+
+The paper studies over-editing: a repair that passes the tests but changes more code than the fix needs. It takes 400 BigCodeBench reference solutions, injects one or two AST-level corruptions into each, and keeps the cases where the corrupted function fails the original tests. The reversal of the corruption is then a known minimal patch. Each model output is scored by Pass@1, by excess token-level Levenshtein distance over that patch, and by added cognitive complexity; the edit measures are averaged over passing repairs only. Across 50 frontier model settings, high Pass@1 coexists with large excess edits. Appending "but keep as much of the original code as possible" to the request lowers mean excess distance from 0.195 to 0.131, lowers added complexity by 26.6% and raises Pass@1 by 2.3 points. Reasoning variants and larger models do not reliably edit less. A model-labelled taxonomy of 530 high-excess passing repairs finds defensive generalization in 64.2% and data-flow rewrites in 63.2% (multi-label). In the post-training part, Qwen3-4B is trained on corrupted DeepCoder programs. Supervised fine-tuning on programmatic minimal repairs reaches 0.932 Pass@1 on seen corruption families and 0.458 on held-out ones. Reinforcement learning with a reward of test success minus excess edit distance reaches 0.782 Pass@1 and 0.050 excess distance on held-out families, and keeps the LiveCodeBench score. All results hold inside one decomposition: single-turn function-level Python repair, synthetic local bugs in otherwise correct code, and "minimal" defined as distance from the corrupted input.
+
+## Contribution assessment (our opinion)
+
+In our opinion the problem matters: correctness-only benchmarks cannot see a patch that passes while rewriting working code, and review cost falls on that blind spot. The paper's main addition is the instrument. Injecting the bug makes the minimal repair known, which turns a judgment call into a measurable excess, and the authors test the measure against human preference instead of assuming it. That is real error elimination for the measurement. The prompt result is well supported within the setup: 50 matched settings, repeated sampling and reworded variants. The training result is a narrower contribution, one small model family on a synthetic distribution, and its headline contrast (SFT versus RL) bundles several differences. We guess the benchmark and the default-behavior finding will last longer than the training ranking. Originality is hard for us to judge: the paper itself cites concurrent work with a similar injected-bug design (PDB) and several minimal-edit training papers, none of which we have read. The central weakness is that the construction makes "preserve" and "correct" coincide, so the paper shows that over-editing is measurable and steerable where the small fix is known to be right, not that smaller edits are better in general.
+
+## Quotes
+
+> Table 2: Common over-editing patterns across all 530 high-excess passing repairs from five frontier models. Categories are multi-label, so a single repair may appear in multiple rows.
+> --- `kb/sources/.snapshots/when-models-edit-too-much-minimal-code-edits.md` @ `sha256:7462ea61cb56a3a33b211349ae7575894af3f05272a71b814742ba51b0675a3d` — Table 2 caption
+
+> Issue Share Meaning Defensive generalization Data-flow rewrite 64.2% Adds broad validation, checks, or fallbacks. 63.2% Re-solves the task instead of locally patching it. Contract drift 34.7% Changes outputs, side effects, or mutation. Feature accretion 23.6% Adds plotting or reporting polish. Dependency fallback 3.2% Adds backup resources or hardcoded data.
+> --- `kb/sources/.snapshots/when-models-edit-too-much-minimal-code-edits.md` @ `sha256:7462ea61cb56a3a33b211349ae7575894af3f05272a71b814742ba51b0675a3d` — Table 2 body; pdftotext interleaved the first two rows, so 64.2% and its meaning belong to Defensive generalization and 63.2% to Data-flow rewrite (Table 13 "Full" column lists the same shares in row order)
+
+## Connections Found
+
+The source is a controlled coding case for the KB's notes on what a passing check establishes. Its lead example passes all five task tests with 60 inserted lines where one changed line suffices. That is evidence for [a check can pass without testing what the user needs](../theory/exact-implementation-does-not-validate-a-requirement.md): the tests check behavior, and the unstated requirement was to leave working code alone. Because the minimal patch is known by construction, the unneeded code is identified without a removal experiment.
+
+For [Oracle strength spectrum](../theory/oracle-strength-spectrum.md), the source shows oracle strength differing by property on the same patches. The pass/fail tests do not rank edit fidelity at all. Excess token distance matches the human majority in 94.8% of decided pairs on reviewability, added cognitive complexity in 72.7%, and a CodeBLEU analogue sometimes prefers the larger rewrite. The strong oracle exists only because the bug was injected.
+
+The source bears on [Weakly discriminated qualities tend to be underselected](../theory/weakly-discriminated-qualities-tend-to-be-underselected.md) through its reward ablation, which is close to the within-quality oracle intervention that note asks for. With a correctness-only reward, excess distance on held-out corruptions is 0.189. Adding the edit term gives 0.050, with Pass@1 0.782 against 0.735. This is an intervention on the selection signal, not an observation. It is partial support: one 4B model, the outcome is measured by the same distance the reward penalizes, and the main setup has no untrained baseline, so it shows that selecting on correctness alone left edit size unselected, not that it made edits larger. Added complexity, which is not in the reward, also fell (0.677 to 0.185).
+
+For [How do we fight bloat in agent-produced systems?](../theory/questions/how-do-we-fight-bloat-in-agent-produced-systems.md), the source quantifies code-side additions and compares correctives within its setup: an instruction helps, a reward term helps, reasoning effort and model size do not help reliably. It also bears on the open diagnosis in [Project-theory possession requires comparing new demands with existing organization](../theory/project-theory-relates-new-demands-to-existing-organization.md). That note lists rival causes of additive patches. Here one clause moves the excess, so in this setting a missing instruction explains much of the rewriting without appeal to missing project theory. The source measures edit size, which that note says is not the outcome measure, and it does not test the note's assimilation mechanism.
+
+On the repair surface, the source compares with [LLM output deviation requires three-way diagnosis](../theory/llm-output-deviation-requires-three-way-diagnosis.md). The generic request permits a rewrite the user did not want, and narrowing what the prompt allows removes much of the deviation. Weight training then changes the model's default under the unchanged prompt. The paper never runs the two repairs against each other on one model. Its comparisons also illustrate [An experiment identifies only the contrast it actually runs](../theory/an-experiment-identifies-only-the-contrast-it-actually-runs.md): the prompt contrast isolates one clause, while the training comparison bundles data source, objective and sampling.
+
+Two source-to-source comparisons are worth keeping. The [Microsoft over-editing study](./coding-agents-over-edit-unneeded-edits-study.ingest.md) uses the opposite instrument: it reverts blocks of real agent patches and reruns tests, and it concludes that patch size is not over-editing. This paper measures size against a known minimal fix on short functions with no agent loop. Each covers the other's blind spot, and they disagree on whether size can stand for excess. Compared with [Why is AI-generated language so hard to understand?](./why-is-ai-generated-language-so-hard-to-understand.ingest.md) on how an RL reward term reshapes a property correctness does not measure, the length penalty there induced harder constructions, while the edit penalty here gave smaller patches with no Pass@1 loss on the evaluated setups.
+
+- [A check can pass without testing what the user needs](../theory/exact-implementation-does-not-validate-a-requirement.md) — is-evidence-for: passing repairs carry large rewrites the tests do not need, with the minimal patch known by construction
+- [Oracle strength spectrum](../theory/oracle-strength-spectrum.md) — is-evidence-for: three measures of edit fidelity agree with human judgment to different degrees, and the test oracle does not rank it
+- [Weakly discriminated qualities tend to be underselected](../theory/weakly-discriminated-qualities-tend-to-be-underselected.md) — is-evidence-for: reward ablation varies the selection signal for edit size; one small model, outcome measured by the rewarded metric
+- [How do we fight bloat in agent-produced systems?](../theory/questions/how-do-we-fight-bloat-in-agent-produced-systems.md) — is-evidence-for: measured code additions and a comparison of instruction, reasoning, scale and reward as correctives, function-level code only
+- [Project-theory possession requires comparing new demands with existing organization](../theory/project-theory-relates-new-demands-to-existing-organization.md) — is-evidence-for: a preservation clause alone reduces rewrites, which bears on the note's rival causes; edit size is not the note's outcome measure
+- [LLM output deviation requires three-way diagnosis](../theory/llm-output-deviation-requires-three-way-diagnosis.md) — compares-with: prompt and weights as repair surfaces for the same deviation
+- [An experiment identifies only the contrast it actually runs](../theory/an-experiment-identifies-only-the-contrast-it-actually-runs.md) — compares-with: a clean one-clause contrast beside a bundled training comparison
+- [How Much Do Coding Agents Over-Edit, and Why?](./coding-agents-over-edit-unneeded-edits-study.ingest.md) — compares-with: how "unneeded" is defined; injected faults with a known fix against reversion of real agent patches
+- [Why is AI-generated language so hard to understand?](./why-is-ai-generated-language-so-hard-to-understand.ingest.md) — compares-with: side effects of an RL reward term on a property correctness does not measure
+
+## Learning Claims (our opinion)
+
+**The source's mechanism.** "Learned" in the paper means weight training of a base model. Four methods are compared on Qwen3-4B. SFT trains on programmatic minimal repairs, the reversals of the injected corruptions. Rejection-sampled SFT (rSFT) trains on the model's own three smallest passing candidates out of eight. DPO prefers the smallest passing candidate over the largest. RL samples 16 repairs per program and scores each one: −0.2 for a failed repair, otherwise 0.1 minus the excess edit distance, so a passing repair with excess above 0.3 scores below a failure. "Out-of-domain" means 20 corruption families not used in training, applied to the same DeepCoder programs. It does not mean a different kind of code; the Defects4J check is the only test of that.
+
+**Mapping.** The RL arm is a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md): the model proposes repairs, the reward evaluates them, and the weight update retains the preference for the next round. rSFT and DPO select once from a fixed candidate pool. Against the [four conditions](../theory/definitions/theory-builder.md), judged separately:
+
+- Localized content: not met. The retained change is in weights or a LoRA adapter. The adapter is a replaceable part, but no unit in it states "edit minimally".
+- Consumption: the changed weights alter repairs, but not through stated content, so the condition does not apply in its own sense.
+- Content-directed criticism: not met. The reward is a score fixed outside the process; nothing argues with what a repair policy says.
+- Iteration: met only in the gradient sense, across RL steps within one training run.
+
+This is the weight-adaptation case the framework excludes, and the paper claims nothing else. Persistence is the interesting part: the change carries across problems, to held-out corruption families and, weakly, to Java bugs.
+
+**Learning and improvement.** That a retained change alters later behavior is well supported: excess distance falls during RL at 4B, 8B and 14B. Improvement is supported more narrowly. In the one-corruption variant, the only one with an untrained baseline, RL moves excess distance from 0.089 to 0.024 with Pass@1 0.745 to 0.753. LiveCodeBench stays flat (+0.6), while SFT loses 14.9 points. On Defects4J the pass rate is unchanged at 7.0% and 14.5%, so the transfer is of edit size among very few passing repairs.
+
+**What the source adds or questions.** The most useful finding for us is that the preference fits in a rank-64 adapter and that the authors call it "a stylistic preference" and not a coding skill. The same behavior is also obtained by one sentence of natural-language instruction. The paper frames training as the more durable route, but it does not compare a trained model with the base model given the clause. On Qwen3-14B a "three-line budget" instruction alone reaches 0.024 excess distance. So the source does not show that the weight change buys anything a stated instruction lacks, apart from not needing the instruction. The "SFT memorizes, RL generalizes" reading is also not isolated. rSFT is supervised and reaches 0.780 Pass@1 on held-out families. The collapse belongs to training on programmatic gold targets from 14 fixed patterns, not to the supervised objective.
+
+**Fixed decomposition.** Following [learning inside a fixed decomposition inherits its mistakes](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), the update space is the weights; the reward's definition of a good edit, the corruption generator and the function-level task are fixed outside it. Improvement inside that space does not test whether distance from the buggy input is the right target. The paper's own audit found 17.7% of determinate high-excess repairs were valid alternative fixes, which the reward would penalize.
+
+## Extractable Value
+
+1. **Inject the fault to get a strong oracle for a soft quality.** Corrupting a known-good artifact makes the minimal repair known, so "changed more than needed" becomes a number. The reach is beyond code: the same construction could test whether an agent asked to fix one defect in a KB note rewrites the rest. The cost is that the surrounding material is correct by construction, which biases the test toward preservation. [experiment]
+2. **Selection on correctness alone leaves edit size unselected; adding the term selects it.** The reward ablation is an intervention on the selection signal, the kind of evidence the underselection conjecture lacks. Within this decomposition, and with the outcome measured by the rewarded metric. [quick-win]
+3. **Validate a proxy against human preference before using it, and report the one that fails.** Token excess distance agreed with reviewers far better than added complexity or CodeBLEU. Adding complexity to the reward made results worse. This is a worked case for the oracle-strength note that a plausible structural metric can be the weaker judge. [quick-win]
+4. **A default policy, not a capability limit.** One clause moved all 50 settings toward smaller edits, and the heaviest over-editors moved most. For agent instructions that edit existing artifacts, this supports stating the preservation requirement instead of assuming it. It holds for single-turn function repair where the small fix is right. [quick-win]
+5. **More reasoning and larger models are not correctives for this deviation.** Reasoning effects differ by model family and sign; in the Qwen2.5-Coder series excess distance rises from 14B to 32B under the generic prompt. No KB note covers this, and one paper does not warrant one. [just-a-reference]
+6. **What over-editing consists of.** Defensive validation and re-solving the task dominate; pure style edits do not. The labels come from an LLM applying an LLM-designed codebook, with five-model agreement between 0.40 and 0.90. Useful as vocabulary for the bloat question's "when do agents add" item. [just-a-reference]
+7. **A small adapter holds the preference.** LoRA rank 64 nearly matches full RL. Relevant if the KB later compares instruction-level and weight-level ways of fixing one behavior; the paper does not run that comparison. [just-a-reference]
+
+## Limitations (our opinion)
+
+In our opinion the paper supports claims about single-turn repair of short Python functions with injected local bugs, and its conclusions about real maintenance work are extrapolation.
+
+- **The construction makes the small fix correct.** Every line outside the corruption is known-good reference code. A model that distrusts the surrounding code is wrong here by design, and the Pass@1 gain from the preservation clause may follow from that: fewer changes to correct code means fewer chances to break it. With real bugs the surrounding code can also be faulty, and the paper has no setting where a broader change is the right repair. The Microsoft study above reaches the opposite reading of size on real patches.
+- **The generic prompt may invite additions.** It presents the code as "the function I have written so far" and asks the model to "fix and complete" it. A reader could reasonably take that as a request to finish unfinished work. This is our reading of the appendix prompt; the paper does not test a baseline that says only "fix the bug". The size of default over-editing is therefore tied to this wording.
+- **Edit measures are conditional on passing.** Each setting is averaged over its own passing repairs, so the generic and explicit conditions are compared on different task subsets. Only the reasoning comparison uses a jointly passing subset. SFT's near-zero out-of-domain excess distance shows the problem: it describes the 46% of repairs that pass.
+- **The minimal patch is not the only valid fix.** The single-annotator audit found 17 of 96 determinate high-excess repairs were valid alternatives, and 8.5% of correct out-of-domain repairs change fewer tokens than the reference. Excess distance penalizes both.
+- **The training comparison is bundled and lacks baselines.** SFT, rSFT, DPO and RL differ in data source, objective and sampling. The rollout ablation addresses only the sampling budget, and the authors state they ran no hyperparameter search. The main table has no untrained row, so the correctness-only reward cannot be said to worsen or improve edit size. No trained model is compared with a prompted base model. Consistent with [an experiment identifies only the contrast it actually runs](../theory/an-experiment-identifies-only-the-contrast-it-actually-runs.md), "RL generalizes better than SFT" is supported only as "this RL configuration beat these configurations on Qwen3-4B".
+- **Held-out is narrow.** The out-of-domain split changes corruption families, not programs or task type. Both lists are one-token AST mutations of similar kind. The Defects4J result rests on pass rates of 7% and 15%.
+- **Human and model judges are thin.** Three volunteer annotators known to the authors judged 100 pairs; one annotator did the high-excess audit. The taxonomy was designed and applied by GPT-5.5, a model in the evaluated pool, though the authors report cross-model agreement and a check excluding its own repairs.
+- **No agent loop, no repository.** Functions average 10.4 executable lines, with a 34-line maximum. Nothing here measures multi-file edits, tool use, or whether smaller patches lower later maintenance cost, which is the outcome the motivation appeals to.
+- **Our inspection.** We read the paper only. We inspected no code or data and reproduced nothing.
+
+## Recommended Next Action
+
+Add this ingest to the evidence in [Weakly discriminated qualities tend to be underselected](../theory/weakly-discriminated-qualities-tend-to-be-underselected.md) as the first intervention on a selection signal cited there: the correctness-only reward gives 0.189 excess edit distance and the reward with an edit term gives 0.050 on held-out corruptions, stated with its limits (one 4B model, no untrained baseline in that table, outcome measured by the rewarded metric).
