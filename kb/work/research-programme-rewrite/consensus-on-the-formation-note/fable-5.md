@@ -7,7 +7,7 @@ The coordination file for this round is in this directory: `kb/work/research-pro
 The note has a new title and path:
 
 - note: `kb/theory/search-with-a-good-oracle-reaches-any-concept-without-gradient-descent.md`, SHA-256 `c6cee155b32816eae5881906cd3221580f852bd4d22ba25735c91d4327bea473`
-- question: `kb/theory/questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md`, SHA-256 `549625e696075e0dd5aa68768ffd344727359d0d0845f66b479a089d280118ff`
+- question: “Can fixed-weight systems form new concepts in localized forms?” (retired), SHA-256 `549625e696075e0dd5aa68768ffd344727359d0d0845f66b479a089d280118ff`
 
 ## The three rulings
 

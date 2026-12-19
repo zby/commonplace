@@ -7,7 +7,7 @@
 Reach consensus on one theory note, so the operator can commit it:
 
 - the note: `kb/theory/fixed-weight-search-with-an-oracle-can-form-any-statable-concept.md`
-- the standing question it leaves open: `kb/theory/questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md`
+- the standing question it leaves open: “Can fixed-weight systems form new concepts in localized forms?” (retired)
 
 Both are uncommitted. Read them as they are on disk.
 

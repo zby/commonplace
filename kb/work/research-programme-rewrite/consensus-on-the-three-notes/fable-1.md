@@ -8,7 +8,7 @@ One long note was split into three. None of the three has been reviewed by anyon
 |---|---|---|---|
 | A. Base argument | `kb/theory/search-with-a-good-oracle-reaches-any-concept-without-gradient-descent.md` | 1956 | `46e188e906dbea7e` |
 | B. Reply to the impossibility arguments | `kb/theory/arguments-that-llms-cannot-form-new-concepts-are-about-the-model-alone.md` | 1340 | `0d9b827cdd34e9bc` |
-| C. Standing question | `kb/theory/questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md` | 1880 | `0561e75378e553d6` |
+| C. Standing question | “Can fixed-weight systems form new concepts in localized forms?” (retired) | 1880 | `0561e75378e553d6` |
 
 The source for B is `kb/sources/misra-why-llms-cant-discover-new-science.ingest.md`, with nine retained quotations. Read it before judging B.
 
