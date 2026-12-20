@@ -1,93 +1,107 @@
-# Can an agent keep improving its methods with fixed model weights?
+# What should one generation of AI agents leave for the next?
 
-> **Working draft for discussion.** Everything here may change, including the choice of a wiki as our main example and the three conjectures. We may treat the transfer of decisions to agents as a measure of progress rather than a prediction. We welcome [comments and counterexamples](https://github.com/zby/commonplace/discussions).
+> **Working draft for discussion.** Everything here may change, including the title and the three conjectures. We welcome [comments and counterexamples](https://github.com/zby/commonplace/discussions).
 
-We built a shortcut so readers of our wiki could skip a search. We could check whether it was safe to skip the search. **How would we know whether anyone did?**
+Suppose a much better language model arrives tomorrow. It can do in one pass what took your agents a carefully written checklist and several rounds of review. You can throw away the checklist. Should you also throw away the record of how you arrived at it?
 
-In [Commonplace](../../index.md), a wiki that people and agents maintain together, each topic has a page of recommended reading. Sometimes a reader needs every note carrying a particular tag. For a time an author could [mark a page complete](../../reference/adr/superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md). Software checked that the page linked to every member. The mark told agents they could skip the membership search.
+One entry might describe a change that looked harmless until it broke an argument in another document. The new model may need no help catching that mistake. But given a dozen such cases, could it work out which arguments depend on one another and build a tool that warns authors *before* they make the next change?
 
-A separate check asked whether every note tagged with a broad topic also carried at least one of a set of narrower tags. [That check turned up a note our search had missed](../../theory/evidence/tag-readme-trace-observed-causal-connection.md#what-changed-afterward). The note listed its tags across several lines. The search pattern expected them on one. We corrected the instructions.
+**How can we organize what agents leave behind so that each new generation can accomplish more than it could without that inheritance?**
 
-The operator, our human maintainer, [saw agents checking membership anyway](../../reference/adr/140-tag-heads-are-selective.md). That observation gave us a reason to question the work of keeping all those links current. We retired the mark. Today a program lists every member. Authors recommend what to read.
-
-Could an agent have recognized that a perfectly complete page might be a waste of effort? What would it have to learn from this episode to spot a similar mistake in a different piece of work?
+This is the question behind [Commonplace](../../index.md). We want to know what makes intellectual work cumulative as the models improve. We’re making a further bet: **even if the models stopped improving tomorrow, today’s agents could keep extending what they can do by changing the knowledge, methods and tools they pass on.**
 
 ## What must the participants themselves learn?
 
-Science and technology give us examples of people improving their methods over generations. They inherit a record of earlier work, add to it and change how they keep it. But the people who use the record keep learning too. How much of their contribution could come from changes to the record itself?
+A scientist can start with a result that took a predecessor years to obtain. Scientists also inherit instruments and methods for testing results. But the people who use this inheritance keep learning too. Science and engineering show what a growing record and changing participants can do together. How much of that progress depends on changes in the participants themselves?
 
-In [Peter Naur’s account of a compiler handover](../../sources/programming-as-theory-building.ingest.md#quotes), a second team had annotated code, design discussions and access to advice. Yet the original team judged that several proposed extensions damaged the design by ignoring facilities already described in the documentation. The successors needed to recognize when a new request was an instance of a problem the compiler already solved.
+In [Peter Naur’s account of a compiler handover](../../sources/programming-as-theory-building.ingest.md#quotes), a second team had annotated code, design discussions and access to advice. Yet the original authors judged that several proposed extensions damaged the design by ignoring facilities already described in the documentation. The successors needed to recognize when a new request was an instance of a problem the compiler already solved.
 
-Naur argued that this understanding was bound to people. The [handover](../../theory/naurs-compiler-case-tests-one-documentation-and-consumption-system.md) shows how a particular attempt to convey it failed. Even if nobody can spell out every criterion for recognizing a useful resemblance, [could a model exercise that judgment](../../theory/naur-equates-machine-execution-with-formulated-criteria.md) when given the relevant history?
+Naur argued that this understanding was bound to people. His example shows how [one attempt to pass it on](../../theory/naurs-compiler-case-tests-one-documentation-and-consumption-system.md) failed. Even if nobody can spell out every criterion for a useful resemblance, [could a model recognize one](../../theory/naur-equates-machine-execution-with-formulated-criteria.md)? After a missed connection we could record why two requests have the same solution, where the analogy breaks, and when to look for an existing facility before building another.
 
-A wiki lets us put that question to work. **The record includes the methods for maintaining the record.** An agent can correct a note, revise the instructions for reviewing notes or change the program that checks them. We can follow the edit into later work. We develop Commonplace this way, although a team can use the wiki for another subject without asking it to improve its own methods.
+With agents we can separate two changes. We can start each new agent with the same model weights and let the shared record and tools change from one generation to the next. When a stronger model arrives, we can hold the record fixed and see what the new model can make of it.
 
-[Commonplace investigates open-ended learning in localized forms](../../reference/commonplace-declared-frame.md#research-focus). The tag example uses [both forms](../../theory/definitions/representational-form.md#applying-the-labels): the natural-language instruction to skip a search and the formal-symbolic rule enforced by the checker. We can point to each rule and change it. Reading both still won’t tell us what readers do.
+## Our first attempt is a wiki
 
-We count a retained change as [learning](../../reference/vocabulary-collisions/learning.md) when it alters later behavior. Whether it helps is a separate question. Our [objective](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is more useful, better supported knowledge work for the human judgment spent. Today [the operator is part of the system](../../reference/commonplace-declared-frame.md#the-boundary) and helps decide what to propose, reject and retain.
+[Commonplace investigates open-ended learning in localized forms](../../reference/commonplace-declared-frame.md#research-focus). By [localized forms](../../theory/definitions/representational-form.md#applying-the-labels) we mean natural language and formal symbols: an explanation someone can challenge, for instance, or a rule a program can enforce. We can change either without retraining a model.
 
-**Can agents with fixed model weights take over those decisions and sustain improvement when they turn to other work?**
+Our first working system is a wiki in Markdown and Git that people and agents maintain together. **The record includes the methods for maintaining the record.** A team can use the wiki simply as a reference. We use Commonplace to develop Commonplace. Ordinary work gives us problems to investigate and a place to try out what we discover.
 
-We can [judge a particular change](../../theory/defining-improvement-for-open-ended-work.md) against the work we expect it to serve. We don’t know what future work will demand, which new problems agents will have to recognize or how to judge sustained progress across them all. The question directs the research. We have no test that settles it.
+We once built a shortcut so readers could skip a search. Each topic has a page of recommended reading. An author could [mark a page complete](../../reference/adr/superseded/026-tag-readme-type-with-completeness-and-coverage-marks.md). Software checked that the page linked to every note carrying the tag. Our instructions told agents they could then skip a separate membership search.
+
+A second check asked whether narrower topics covered a broad one. It [caught a note our search had missed](../../theory/evidence/tag-readme-trace-observed-causal-connection.md#what-changed-afterward). The note listed its tags across several lines. Our search pattern expected them on one. We fixed the instructions.
+
+**Software checked whether skipping the search was safe. Nothing checked whether anyone skipped it.** Our human maintainer, the operator, [saw agents searching anyway](../../reference/adr/140-tag-heads-are-selective.md). We retired the mark. Today a program lists every member and authors recommend what to read.
+
+What should the next agent inherit? The corrected search, the reason we abandoned the shortcut, or a better way of judging shortcuts? Our [comparison of agent memory systems](../../agentic-systems/comparisons/memory/agent-memory-landscape.md) suggests options for delivering a lesson, from searchable archives to instructions read at every review.
+
+A new subject may demand new tools. Changing sources, for instance, may call for software that tracks which version supported each claim. Agents that [build and maintain the software new work demands](../../theory/new-domains-can-turn-theory-builders-into-software-houses.md) would start doing the work of a software house.
 
 ## Why might the weights have to change?
 
 Richard Sutton and Khurram Javed argue that a learner must adapt to the small part of a complex world it encounters. They connect continued concept formation to continued weight updates. “So context can be in the state, too. It could be both, but you still need to be able to update the weights.” ([Interview with Sutton and Javed](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes), verbatim)
 
-Consider what it costs to use a concept once you have it. An agent may have to recognize that an old lesson matters before it knows to look it up. It may need several earlier lessons just to understand that one. If [the cost recurs on every use](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md), adapting the weights could pay. Can we instead teach a program when to run a check, or replace a pile of precedents with a rule an agent can use reliably?
+Consider the [recurring cost of using a lesson](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md). An agent may have to recognize that a lesson matters before it knows to look it up. It may need several earlier lessons just to understand that one. Perhaps better abstractions and checks that run automatically can contain those costs. Perhaps keeping them current consumes the savings.
 
-Finding a new concept poses a different problem. Suppose a useful method can be written as a finite program. [Enumerating strings in order of length](../../theory/generate-and-verify-reaches-any-finite-configuration.md) will eventually produce it without changing any weights. Even if [a language model would never generate that program](../../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md), another generator can. That tells us neither how to recognize the program nor how to find it in time.
+Finding a new idea poses a different problem. Even when [a reliable check makes exhaustive search possible](../../theory/generate-and-verify-reaches-any-finite-configuration.md), we may not have the time. Often we don’t yet know what to check.
 
-Sometimes we know how to check an answer before we know how to find it. [FunSearch](../../sources/mathematical-discoveries-program-search-large-language-models.ingest.md#quotes) combined a frozen large language model (LLM) with an evaluator. The search produced a program that built a larger cap set than any previously known in a particular finite eight-dimensional space: 512 points with no three on a line. The researchers already knew [what to check and what to maximize](../../theory/generate-and-verify-reaches-any-finite-configuration.md#mathematical-discovery-with-a-known-checker): respect the constraint and include as many points as possible.
-
-In the wiki, we knew how to check coverage. We might have found ever cheaper ways to keep the links complete without ever asking how often anyone used the shortcut. The distinction between *permission to skip work* and *work actually saved* suggests three questions about what an LLM could contribute:
-
-- **[Search](../../theory/questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md).** Would its suggestions bring us to a useful change sooner? Would it think to measure searches avoided, or would we have to supply that idea?
-- **[Judgment](../../theory/questions/can-an-llm-judge-an-unfamiliar-claim-without-a-decisive-check.md).** Seeing some agents search again doesn’t tell us how much work the shortcut saves overall. Could the model tell what the evidence warrants and find out what would distinguish competing explanations?
-- **[Future use](../../theory/questions/can-an-llm-recognize-a-useful-new-concept.md).** Of all the lessons we might keep from the episode, would it pick out this distinction as worth pursuing before anyone showed it another shortcut?
+Would a model [think to measure searches avoided](../../theory/questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md)? Could it [judge what a few redundant searches establish](../../theory/questions/can-an-llm-judge-an-unfamiliar-claim-without-a-decisive-check.md) about the shortcut’s overall value? Before seeing the next shortcut, would it [recognize the wider use](../../theory/questions/can-an-llm-recognize-a-useful-new-concept.md) of distinguishing permission to skip work from work actually saved?
 
 ## Three conjectures about learning from ordinary work
 
-The model need not do all three jobs. A program can reject a bad proposal. A reader can report wasted effort. The question for the wiki is what changes on the next job, at what cost and who still has to make the decisions. We propose three predictions about the system as a whole.
+A retained change counts as [learning](../../reference/vocabulary-collisions/learning.md) when it alters later behavior. Our [objective](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is more useful, better-warranted knowledge work for the human judgment spent. Users still decide whether the results are worth the cost.
+
+We can’t list the problems future agents will face or specify [what sustained improvement across them would look like](../../theory/defining-improvement-for-open-ended-work.md). We can make narrower predictions about what one agent leaves another.
 
 ### 1. Retention: can the wiki stay useful as it grows?
 
-**We expect the work per decision to grow more slowly than the range of cases the system can handle reliably.**
+**As borderline cases accumulate, we expect a revised rule and selected examples to reduce the work per decision compared with consulting the case history alone.**
 
-Suppose we import notes from sources that write tags in different ways. We could ask agents to read a growing list of exceptions. Or we could [put the rules in a parser](../../theory/definitions/codification.md). A person could write the parser and the lookup would cost the same as if an agent had written identical code. A cheap lookup tells us nothing about who can discover a rule that replaces a dozen exceptions.
+A program can list notes carrying a tag. Does a new note *deserve* it? A paper might mention a memory store while studying tool choice. Another might never say *memory* but explain how yesterday’s correction changes today’s choice of tool. A rule about what the paper explains could settle both.
 
-Count the formats handled to the same standard of reliability. As that number grows, what happens to the cost per lookup? Include the work of [keeping the rules current](../../theory/maintenance-capacity-must-match-harmful-artifact-inflow.md), checking them and investigating errors. How often each format occurs matters: a rare one spreads its upkeep over few lookups.
-
-If cost per lookup grows as fast as the number of formats, the prediction fails here. Even a cheap parser leaves a harder judgment to investigate. Can a reviewer decide whether a note *deserves* the tag without rereading an ever longer history of borderline cases?
+Compare the same new cases at equal quality. If exceptions force reviewers back through the history, or [upkeep](../../theory/maintenance-capacity-must-match-harmful-artifact-inflow.md) consumes the savings, the prediction fails. A person could have written every rule.
 
 ### 2. Criticism: does keeping a diagnosis help next time?
 
-**We expect a retained diagnosis to lower the total cost of fixing related failures.**
+**We expect a retained explanation to reduce the total work of finding and fixing related failures that look different.**
 
-“The search missed a note” records an outcome. “The pattern assumes all tags fit on one line” tells an agent where else to look. It can check other searches that share the assumption before another reader reports a failure. [One diagnosis could guide several repairs](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md).
+Imagine a review tool that retrieves every earlier objection to a claim. Its authors measure how often it finds the right objections. Someone who knows why we retired the completeness mark might instead watch whether reviewers still reconstruct the objections themselves. The lesson suggests where to look. It doesn’t tell us whether this tool is worth keeping.
 
-A maintainer could supply the diagnosis. A script could then flag every use of the faulty pattern. The harder question for the model is whether it can infer the cause and recognize the same assumption in differently written searches.
+Would the same cases without the explanation, or a general reminder to question assumptions, work just as well? [Fewer trials](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) don’t pay if producing and checking the diagnosis costs more than they save. Success with a supplied diagnosis still leaves open who can discover one.
 
-Would the same model with the same case records find and fix those failures as cheaply without the diagnosis? [Citing it in a repair](../../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) doesn’t show that it helped. Compare work at equal repair quality, accounting for missed searches as well as successful fixes. If producing and checking the diagnosis costs as much as the trials it saves, the advantage disappears.
+### 3. Method change: can agents discover what to investigate next?
 
-### 3. Transfer: who notices that the check is wrong for the job?
+**We expect changes agents make to their review methods after one miss to help them uncover and correct different kinds of defects in later work.**
 
-**We expect agents to take over successive kinds of decisions, including ones for which the operator has yet to establish a routine.**
+While writing this article we [revised two notes](./automated-vs-role-first-revision-episode.md) about whether language models can originate new concepts. Automated reviewers suggested local qualifications. The operator approved patches. Both notes grew harder to read. Then the operator asked what job each note should do. Settling that question let us drop whole arguments along with the qualifications they needed.
 
-In the [original decision about completeness](../../theory/evidence/tag-readme-trace-as-self-improving-loop.md), a maintainer spotted the problem. An agent drew on an earlier argument about incomplete indexes and helped formulate the change. The maintainer judged whether it was worth adopting. Software checked the promise.
+An agent might learn to treat a cluster of objections as a reason to check who needs the disputed claim. Could that habit later expose an unnecessary requirement in a software specification? Would the agent know when removing the requirement would break something a user relies on?
 
-Consider the next proposed shortcut. Suppose the operator leaves the choice of evidence to the agent. The agent might decide that future proposals must show time saved. A shortcut that passes every correctness check could now fail for lack of evidence that anyone benefits. The agent would have [changed the standard for adoption](../../theory/definitions/single-loop-and-double-loop-learning.md) while keeping the objective fixed. Users still judge whether a result is worth what it costs them.
+Compare the revised procedure with the original on fresh work at the same budget. Preventing a repeat is useful, but we’re looking for [an improvement that makes further improvements easier](../../theory/improvements-can-accumulate-without-compounding.md). If false alarms consume the gains or the operator supplies each new diagnosis, we haven’t shown that.
 
-In the [removal test](../../articles/bootstrapping-autonomous-selection-based-learning.md#the-bootstrap), we withhold one kind of operator decision over a stated range of work and period of time. For this example the agent must choose the comparison and the resulting update must pass its checks and take effect. If a reader suggests timing searches, credit the reader with the idea. If the operator dictates the measure, the choice stays with the operator. Applying the same timing rule again is reuse.
+## What happens when a stronger model arrives?
 
-A sound rejection can show independent judgment without demonstrating that an update can go through. When changes are warranted, repeated dependence on a person to spot each new kind of problem counts against the conjecture, even if agents handle every familiar case.
+Return to the checklist. Its instructions may be obsolete. Could a successor use [the cases that led to it](../../theory/discriminating-examples-may-outlast-principles-across-upgrades.md) to build the dependency checker we imagined?
+
+To find out [whether the inheritance becomes more valuable](../../theory/questions/will-stronger-models-dissolve-off-weights-improvements.md), ask what access to the same record adds for **each** model on comparable work. Give both access to the original sources. Compare what each can do with the organized record, with the raw history alone and without either, counting the cost of maintaining and using them.
+
+Suppose the new model does better with the wiki than the old one did. It might still gain *less* from the wiki if it can now reconstruct most of the work cheaply. And if we [assign harder work](../../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md) as models improve, we may keep needing help without keeping a single one of today’s procedures.
+
+The two parts of the program can come apart. Years of fixed-weight progress might leave little of use to a stronger model. Or today’s agents might leave a record they can barely use, from which a successor makes a discovery none of them could afford to pursue.
 
 ## What the evidence can tell us
 
-The [map of agent memory systems](../../agentic-systems/comparisons/memory/agent-memory-landscape.md) draws on 243 analyses. It shows alternative ways to decide what reaches the next task and who receives a correction. It cannot tell us which design saves the most work.
+**All three conjectures remain untested.** Holding the model fixed rules out a model upgrade as the explanation for progress. It leaves the operator’s contribution intact. [We count the operator inside the system](../../reference/commonplace-declared-frame.md#the-boundary) alongside the wiki, tools and agents. The model provider and weights sit outside.
 
-Our own records show a check catching an omission. In [a revision of the research program](../../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md), a model used project notes to develop alternatives and the operator rejected several formulations. We lack a full transcript to isolate the influence of particular notes. Both episodes depended on human decisions. **All three conjectures remain untested.**
+Consider the two notes about concept formation. In a [replay](./historical-replay/README.md), two fresh readers using the same model independently saw that one note risked rebutting a conclusion its source didn’t draw. Neither identified the conflict between the notes’ purposes. Even our neutral request supplied the decision to look again.
 
-The next time an agent questions a shortcut on its own, we’ll have three different things to establish. Did the decision move from the operator? Would the agent have made it without the record of this episode? And [did the change improve later work](../../articles/testing-autonomous-selection-based-learning.md)?
+Why not ask an agent to reflect on the whole system, including the instructions for reflection? Now it has to decide where to look and when to distrust a procedure whose checks keep passing. Can it repeatedly discover and overcome limitations of its own methods, including ones its designers never anticipated?
 
-An agent could have spotted the problem all along. Or it could have learned exactly what we taught it and made matters worse.
+**Any finite demonstration we construct could be met by a system specifically designed to pass it.** Plant a defect and we can test whether the agent finds it. We’ve already chosen [a kind of problem worth looking for](../../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). A stronger test commits to a method before new work arrives and follows what agents discover in the course of doing it.
+
+[The operator is part of the system’s error-detection mechanism](../../theory/removing-the-operator-can-hide-missed-problems.md). If we stop pointing out errors and count only investigations agents open, the record can look better because mistakes go unnoticed. We can keep looking independently and compare findings afterward.
+
+For each episode we want to know [who made the decisions](../../articles/bootstrapping-autonomous-selection-based-learning.md#the-bootstrap), whether the record changed them, and [whether later work improved](../../articles/testing-autonomous-selection-based-learning.md). A finished product can hide the answers.
+
+Consider [the sentence about finite demonstrations](./brainstorming/README.md#who-supplied-what). The operator asked what would distinguish our ambition from [a search that improved a model’s performance by editing the code around it](../../sources/niklaus-evolve-the-harness.ingest.md#quotes). The drafting agent proposed the sentence. The operator picked it out and asked us to discuss the difficulty of writing this article in the article itself.
+
+If we had kept only the finished article and the name of the agent that wrote it, who would we think had decided what mattered?
