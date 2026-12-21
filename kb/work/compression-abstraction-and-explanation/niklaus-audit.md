@@ -18,9 +18,24 @@
 
 - Niklaus’s ingest summary reports 22 evaluated iterations on 24 dev tasks × 3 trials scored by `claude-sonnet-4-6`; `_history_digest()` exposing frontier lineage and rejected orphans so missed mechanisms could be stacked later; causal transcript replay and 5-fix/5-regression task slices; 14 code-only vs. 4 prompt-only candidates (5 of top 6 deterministic code); a ~83% dev plateau; and manual addition of the `0.5` all-pass bonus.
 
-### Missing primary evidence (exact gap — stop before speculating)
+### Primary repo & git-history inspection (`JoelNiklaus/harness-optimization`, `HEAD` `c98a168`)
 
-- **No primary trajectory inspection:** Niklaus’s linked GitHub repository and Hugging Face Bucket run traces were neither inspected nor executed for the ingest. We therefore **cannot** tell from our retained evidence how often the proposer reused or generalized prior `pending_eval.json` rationales across distinct failure classes versus re-diagnosing each failure from raw traces.
+Inspecting the full git history of `legal_agent_bench/`, `SKILL.md`, and `HARNESSES.md` in the local checkout (`related-systems/JoelNiklaus--harness-optimization`) reveals **two nested loops**:
+
+1. **Automated inner loop:** Claude Opus 4.8 editing single-file `agents/*.py` harnesses against the 24-task dev gate, explicitly forbidden by `SKILL.md` from modifying `meta_harness.py`, `benchmark.py`, `harness_api.py`, `run_task.py`, or existing candidates.
+2. **Human + Cursor outer reflective loop (in git commits, June 12–17, 2026):** Nearly every change to how the loop represents history, composes mechanisms, validates candidates, and scores promotions was a manual/co-authored commit outside the automated search:
+   - **`0df0dbc` (2026-06-12) — *compound via copy-and-adapt, not subclassing*:** Discovered that subclassing (`e348a01`) could not stack two loop-level mechanisms inside `run()`, and switched the proposer to flat copy-and-adapt.
+   - **`15dc9d0` (2026-06-15) — *help proposer compound + validate by mechanism class*:** Added `meta_harness._history_digest` and docstring source-of-truth rules explicitly because raw history alone led to *"the dominant historical waste"*: re-deriving orphaned mechanisms lost to eval noise or branching off the wrong parent.
+   - **`2c104bb` (2026-06-15) — *drop brittle mechanism-classification from SKILL*:** Reversed part of `15dc9d0` the same day—dropping type-based validation because it was *"fuzzy to classify, invites gaming, smuggled in a transfer claim"* in favor of a single noise-robustness rule.
+   - **`94fb7e3` (2026-06-15) — *remove the search split (dev is the gate)*:** Simplified the split architecture after earlier iterations (`8c1c552`, `449c030`, `05ff0dd`).
+   - **`bd46bac` (2026-06-15) & `826f382` / `1c15de3` (2026-06-17):** Fixed the `cost_lambda` apples-to-oranges promotion bug (`fd3eee3`) and introduced the blended promotion gate (`pooled + all-pass bonus - light cost`).
+   - **Direct human priming in `SKILL.md` and `HARNESSES.md`:** `f1b5443` placed the `output/` scoring-hygiene diagnosis directly into `SKILL.md` (priming the `deliverable_landing_gate` family); `SKILL.md` also explicitly suggested runtime self-review and best-of-N refinement (priming `matter_audit_quorum` / `matter_audit_allwork`); and `HARNESSES.md` records that `toolcall_json_repair` was **manually promoted** early on while `self_review_revise` and `issue_spotting_playbook` were manual runs outside the loop.
+
+This sharpens the comparison: Niklaus’s repo does **not** show that raw traces plus scalar search obviate reflective methodology revision. It shows an outer human+Cursor loop continuously repairing how the inner loop represents history, composes wins, validates claims, and scores candidates—naming concretely what Commonplace aims to bring inside the system.
+
+### Remaining missing primary evidence (exact gap — stop before speculating)
+
+- **No Hugging Face Bucket proposer-trace inspection:** While the GitHub repo and git history are now inspected, the per-iteration proposer transcripts in the Hugging Face Bucket (`joelniklaus/LAB-results`) have not been downloaded or inspected. We therefore still cannot verify from transcripts how often the inner proposer reused prior `pending_eval.json` rationales across distinct failure classes versus re-diagnosing from raw traces.
 
 ### What remains genuinely untested (Commonplace’s open wager)
 
