@@ -4,6 +4,12 @@ Operator direction, 2026-12-19: test atomicity separately before considering
 integration into automated revision. Start with existing briefs. The check
 may question the commission but cannot change a note, brief or review status.
 
+**Open as of 2026-12-21.** Asking about deletions separately surfaced
+possible cuts in notes that served one reader task. All four notes flagged
+for cuts have since been revised. Neither batch recommended a split, so we
+still need to test whether the check detects independent reader tasks
+before deciding whether to adopt it.
+
 ## Pilot
 
 Run the [draft criterion](./atomicity.md) once per owner, with its brief
@@ -83,7 +89,40 @@ and still need cuts. Check whether each proposed deletion would lose a
 necessary explanation, qualification or use. Do not count the four earlier
 KEEP TOGETHER results as judgments that nothing could be deleted.
 
-## Possible later comparison
+## Second maintenance batch, 2026-12-19
+
+At `e6d7b8d51`, the same five targets and `pi-astra-6-3` profile produced
+five KEEP TOGETHER judgments and eight material findings. All guards were
+clean. The captured inbound passages matched the first batch byte for byte.
+Only the traversal note changed between runs. The table records the
+reviewers’ recommendations, not the subsequent editorial decisions.
+
+| Note | Run | Material judgment |
+|---|---|---|
+| Workshop layer | `20261219T171026Z-2` | Keep. Tracking unfinished work is distinct from suggesting lasting references. |
+| Overlap | `20261219T171026Z-3` | Delete the default-failure claim. Shorten the index example to explain cost without asserting near-certainty at 40 titles. |
+| Short notes | `20261219T171026Z` | Shorten the precedent survey. Delete two footer entries already explained inline. |
+| Resolution switching | `20261219T171026Z-4` | Delete the sentence about an untyped jump between two explanations of the same cue. |
+| Traversal | `20261219T171108Z` | Delete the slogans, type-conversion aside and two duplicated footer entries. |
+
+Three of four unchanged notes drew cut recommendations despite retaining
+one task. One run per version cannot isolate prompt effects from variation
+between runs. The traversal result is a post-edit check, not a paired test
+of the criterion alone.
+
+## Editorial follow-through, 2026-12-19 to 2026-12-21
+
+The four notes with suggested cuts were revised without splitting them:
+
+- Overlap (`1522a9a19`): show how claim titles narrow the search for duplicates.
+- Short notes (`a071793a8`): show which comparisons fit in context.
+- Resolution switching (`38c9f8cde`): show how to check evidence and return to the overview.
+- Traversal (`5209037af`, `9438369b6`): show how titles expose premises and where readers can stop following them.
+
+These revisions went beyond the suggested cuts. The commits do not record
+an accept or reject decision for each recommendation.
+
+## Proposed next comparison
 
 To check sensitivity to known structural problems, compare historical and revised versions of the
 reachability lemma and manifold reply with contemporaneous links and briefs.
