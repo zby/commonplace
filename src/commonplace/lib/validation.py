@@ -1952,11 +1952,16 @@ def _validate_parsed_note(parsed: ParsedNote, *, run: ValidationRun) -> CheckRes
         note_type=parsed.note_type,
         git_ignored=run.is_git_ignored(parsed.path),
     )
-    targets = _local_link_targets(parsed.path, parsed.document.links)
+    links = parsed.document.links
+    if (parsed.document.frontmatter.get("type") == "types/snapshot.md"
+            and parsed.document.frontmatter.get("capture") == "pdftotext"):
+        # PDF extraction can join a bracketed expression to its equation number: exp[x](94).
+        links = tuple(link for link in links if not link.isdecimal())
+    targets = _local_link_targets(parsed.path, links)
     validate_links_from_document(
         base,
         parsed.path,
-        parsed.document.links,
+        links,
         targets=targets,
         available_paths=(set(run.content_overrides) | set(run.criteria.contents)
                          if run.criteria is not None else run.content_overrides),
@@ -1966,7 +1971,7 @@ def _validate_parsed_note(parsed: ParsedNote, *, run: ValidationRun) -> CheckRes
     validate_proposal_archive_links(
         base,
         parsed.path,
-        parsed.document.links,
+        links,
         repo_root=run.repo_root,
         targets=targets,
     )

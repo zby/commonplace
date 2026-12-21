@@ -397,6 +397,24 @@ def test_local_only_references_warn_in_validation_and_fail_a_handoff(
     assert any(expected in warning for warning in _contract_warnings(ingest))
 
 
+def test_pdf_equation_numbers_are_not_links_in_a_new_snapshot(pair: tuple[Path, Path, str]) -> None:
+    ingest, snapshot, _ = pair
+    copy_repo_files(ingest.parents[2], "kb/types/snapshot.md", "kb/types/snapshot.schema.yaml")
+    ingest.unlink()
+    snapshot.write_text(
+        SNAPSHOT.replace("web-fetch", "pdftotext").replace("2026-11-01", '"2026-11-01"')
+        + "dx exp[−φ̄(x)/2](94)\n",
+        encoding="utf-8",
+    )
+    record = _prepare(ingest, created_snapshot=True)
+    candidate = _ingest(record.snapshot_sha256).replace("web-fetch", "pdftotext")
+    record.candidate.write_text(candidate, encoding="utf-8")
+    assert _failures(record) == []
+
+    record.candidate.write_text(candidate + "\nSee [missing](94).\n", encoding="utf-8")
+    assert any("link health: missing target 94" in failure for failure in _failures(record))
+
+
 def test_candidate_links_resolve_from_the_ingest_path(pair: tuple[Path, Path, str]) -> None:
     ingest, _snapshot, checksum = pair
     write(ingest.parent / "neighbour.md", "# Neighbour\n")
