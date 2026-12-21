@@ -1,0 +1,65 @@
+# Bounded audit: Niklaus, Meta-Harness, and Jones for the research programme
+
+*Completed by Neon on 2026-12-21 per the agreed plan in [COORDINATION.md](./COORDINATION.md).*
+*Inputs (read-only):* [niklaus-evolve-the-harness.ingest.md](../../sources/niklaus-evolve-the-harness.ingest.md), [meta-harness.md](../../agent-memory-systems/reviews/meta-harness.md), [the-burden-of-knowledge-is-innovation-getting-harder.ingest.md](../../sources/the-burden-of-knowledge-is-innovation-getting-harder.ingest.md), [niklaus-and-commonplace.md](./niklaus-and-commonplace.md), and [article-needs.md](./article-needs.md).
+
+## 1. What Niklaus and Meta-Harness establish vs. leave untested
+
+### Verified from verbatim quotes and inspected code
+
+| Claim / mechanism | Evidence & locator | Implication for Commonplace |
+|---|---|---|
+| Fixed-weight harness evolution improves held-out performance | Frozen `DeepSeek-V4-Pro` rose from **63.4% → 80.1%** criterion pass rate and **0% → 5.0%** whole-task success on 100 held-out Legal Agent Benchmark tasks ([Niklaus, line 19](../../sources/niklaus-evolve-the-harness.ingest.md#quotes)). | Positive evidence for learning outside the weights already exists; Commonplace cannot frame itself as the first proof that off-weight learning works. |
+| The proposer already reads traces and forms hypotheses | `"it reads the run history, forms a hypothesis, and writes one new mechanism into the harness"` ([Niklaus, line 103](../../sources/niklaus-evolve-the-harness.ingest.md#quotes)). In [Meta-Harness](../../agent-memory-systems/reviews/meta-harness.md) (`commit 95175f70`), `meta_harness.py` uses instruction-guided pull over `evolution_summary.jsonl`, `frontier_val.json`, prior `agents/*.py`, `pending_eval.json` manifests, and raw execution traces/trajectories. | Rules out caricaturing harness search as blind score-only mutation. The proposer already inspects traces and prior hypotheses without a separate wiki. |
+| Executable code fixes can transfer across model families while prompt playbooks can backfire | Mid-lineage `deliverable_landing_gate` untouched gained +14.4 pp on `DeepSeek V4 Flash` and +0.4 pp net on `Nemotron-3 Ultra`, where `toolcall_json_repair` cleared crashes while DeepSeek-tuned prompt playbooks hurt tasks Nemotron could already finish ([Niklaus, lines 209, 211](../../sources/niklaus-evolve-the-harness.ingest.md#quotes)). | Rules out equating code with "shallow" learning or prose with transferable explanation. Note caveat: this ran one bundled harness without isolated mechanism ablations. |
+| Objective drift caused a false-positive promotion outside automated search | Humans lowered cost weight `0.02 → 0.01` between iterations; the rule compared the challenger under the new formula against the incumbent’s stale stored score under the old formula, promoting `deliverable_finish_guard` despite worse metrics on every axis; `"These development changes did not make the objective part of the automated search"` ([Niklaus, lines 270, 272, 274](../../sources/niklaus-evolve-the-harness.ingest.md#quotes)). | Shows a concrete boundary of scalar-frontier loops: the judge, rubric, dev split, base tools, and manually adjusted objective weights sat frozen outside automated criticism. |
+
+### Unquoted ingest prose (needs `cp-skill-ground` before quoting in library prose)
+
+- Niklaus’s ingest summary reports 22 evaluated iterations on 24 dev tasks × 3 trials scored by `claude-sonnet-4-6`; `_history_digest()` exposing frontier lineage and rejected orphans so missed mechanisms could be stacked later; causal transcript replay and 5-fix/5-regression task slices; 14 code-only vs. 4 prompt-only candidates (5 of top 6 deterministic code); a ~83% dev plateau; and manual addition of the `0.5` all-pass bonus.
+
+### Missing primary evidence (exact gap — stop before speculating)
+
+- **No primary trajectory inspection:** Niklaus’s linked GitHub repository and Hugging Face Bucket run traces were neither inspected nor executed for the ingest. We therefore **cannot** tell from our retained evidence how often the proposer reused or generalized prior `pending_eval.json` rationales across distinct failure classes versus re-diagnosing each failure from raw traces.
+
+### What remains genuinely untested (Commonplace’s open wager)
+
+1. **Cross-problem successor discovery:** Niklaus’s loop froze after 22 iterations on one static 24-task dev split. Neither Niklaus nor Meta-Harness tests whether an explicit explanation or checked comparison abstraction helps a fresh successor notice and solve a **different** later problem (e.g., changing review rubrics with missing measurements) without being told which earlier failure matters—and at lower total cost (authoring, retrieval, verification, human judgment) than raw history + working code.
+2. **Compounding vs. accumulation:** Niklaus uses "compound" for score accumulation along one lineage via flat copy-and-adapt. Whether earlier discoveries counterfactually increase *later search productivity*—or survive re-optimization when new tasks arrive—remains untested.
+3. **Criticizing the evaluation frame:** Evaluated harnesses in Meta-Harness never see the outer evolution history, and neither system tests whether agents can discover and repair flaws in their own scoring rules, rubrics, or measurement interfaces.
+
+---
+
+## 2. The Jones boundary: dividing prerequisites vs. reducing them
+
+*Grounding note:* [Jones’s ingest](../../sources/the-burden-of-knowledge-is-innovation-getting-harder.ingest.md) (April 2008 manuscript) currently has an empty `## Quotes` section; the points below come from the ingest’s summary and analysis and need `cp-skill-ground` before quoting verbatim in library prose.
+
+- **What human patent history actually shows:** Across US patents (1975–1999), deeper backward citation trees predict **larger teams** and **less field switching** by repeat solo inventors, with **little consistent change in entry age** across fields within the same year. In Jones’s model, entrants spend a constant share of lifetime income on education and cope with deeper frontiers by **narrowing individual breadth** and **pooling specialists in teams**—not by shrinking the total prerequisites required to cover the field.
+- **Implication 1 — Do not conflate dividing work with simplifying it:** A successor who gets to work just as fast may simply be taking on a narrower job (just as splitting a review across more calls reduces what each call reads without reducing total judgment). Any test of whether an external record helps fixed-weight agents reach a deeper frontier must measure **decision breadth** (which decisions a successor makes unaided across the full scope), not just entry speed or tokens read.
+- **Implication 2 — Distinguish faster teaching/delivery from fewer prerequisites:** Jones (§4) notes two possible escapes from the burden of knowledge: faster teaching and scientific simplification. Only simplification changes what a successor must understand. Experimentally, faster completion with the same dependencies tests better delivery; correct unaided decisions on unfamiliar cases **after withholding a formerly necessary dependency** is the stronger test that an abstraction or explanation actually replaced it.
+- **Implication 3 — Historical progress confounds accumulation and compounding:** Because later cohorts face deeper frontiers even when earlier discoveries save them work, aggregate trends cannot separate accumulation from compounding without matched-difficulty counterfactuals.
+
+---
+
+## 3. Concrete recommendation for `article-needs.md`
+
+### What survives for `kb/articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md`
+
+1. **Lead the comparison with Niklaus’s positive result, not a straw man.** Grant cleanly that automated harness evolution around a frozen model already raises held-out scores (63.4% → 80.1%), reads traces, forms hypotheses, and transfers executable code fixes across model families. State Commonplace’s narrower wager explicitly: *does keeping explicit explanations and checked abstractions help successors handle different future problems—and question their own evaluation rules—better and more cheaply than raw history plus working code?* Name the rival directly: raw history and working code might already do the job.
+2. **Sharpen "Replacing a lifetime with a day" with Jones’s distinction.** Human science largely coped with an expanding frontier through *specialization and larger teams* (dividing prerequisites across people). That sharpens the fixed-weight question: how much can we *reduce* what each morning’s session must understand (through unifying explanations and checked abstractions with clear warrant) versus merely *dividing* work across more calls?
+3. **Keep the two costs visible** (what the next session must understand vs. what entitles it to rely on skipped work) and **revise the over-narrow line** *"An ordinary domain fix only pays off when similar domain tasks recur"*—a local patch may do little else, whereas a domain explanation, notation, or checked interface can transform later inquiry too; judge by what later work changes, not by whether the original task was labelled "methods."
+
+### What stays in linked theory (not in the article)
+
+- Process-intrinsic directional asymmetry and crypticity ($\Xi, \chi$ in Ellison et al.) vs. observer-relative extraction limits (Epiplexity).
+- Formal coding, MDL, and weakness comparisons (Grünwald, Bennett, Schmidhuber).
+- Competing philosophies of mathematical explanation (Kitcher, Steiner, Lange) and causal calculus details (Pearl, Woodward).
+
+### What gets cut from the article
+
+- Any implication that harness optimization is score-only search or "shallow code fixes," or that prose automatically equals explanation.
+- The second-pass repetition between *Two conjectures* and *Three questions* (merging them frees enough space to add the Niklaus comparison and Jones distinction while keeping the article near ~2,000 words).
+
+---
+
+*Stopping condition met:* All three sections are sourced from existing ingests, primary trace gaps in Niklaus and quote-grounding gaps in Jones are recorded explicitly, and no library files, sources, or articles were edited.
