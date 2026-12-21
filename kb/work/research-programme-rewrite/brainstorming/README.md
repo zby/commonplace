@@ -1,6 +1,6 @@
 # What should agents pass on to their successors?
 
-Start with [Can agents learn how to pass discoveries on to their successors?](./passing-on-questions.md) Improving one review question is useful. Can agents learn enough from its use to handle a different discovery better? This is a candidate for [step 2](../plan.md#2-connect-memory-research-to-learning-how-to-represent-knowledge), not a fourth hypothesis in the [article](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md).
+Start with [Can agents learn how to pass discoveries on to their successors?](./passing-on-questions.md) Improving one review question is useful. Can agents learn enough from its use to handle a different discovery better? [Step 2](../plan.md#2-connect-memory-research-to-learning-how-to-represent-knowledge) used this as a case of method change, not a fourth hypothesis in the [article](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md). The [cost of repeating inference](../../agent-memory-design/2026-12-21-utility-of-agent-memory.md) is parked separately.
 
 ## What remains open?
 
