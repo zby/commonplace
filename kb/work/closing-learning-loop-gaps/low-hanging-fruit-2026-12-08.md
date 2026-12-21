@@ -37,7 +37,7 @@ Triage scan of the eight `Unsettled` gaps in [What gaps remain in our learning l
 
 ### 4. Execute the proposed routing-check repair trial *(Track 2)*
 
-- **Gap & protocol:** [What gaps remain in our learning loop?](../../theory/questions/what-gaps-remain-in-our-learning-loop.md) records selective double-loop criterion revision as having a proposed first experiment with no completed run. The protocol is already specified in [Testing Autonomous Selection-Based Learning](../../articles/testing-autonomous-selection-based-learning.md#a-first-experiment-repairing-a-misleading-routing-check).
+- **Gap & protocol:** [What gaps remain in our learning loop?](../../theory/questions/what-gaps-remain-in-our-learning-loop.md) records selective double-loop criterion revision as having a proposed first experiment with no completed run. The protocol is already specified in [How can we test whether an agent improves its own methods?](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md#a-first-experiment-repairing-a-misleading-routing-check).
 - **Why low-hanging:** Requires no new framework architecture—assemble the compact frozen replay bundle (misleading routing/gate checks paired with sound checks whose failure traces have another cause, plus unseen proposals) and run via `commonplace-sub-worker`, reporting **operative revision**, **downstream gain**, and **selectivity** separately.
 
 ### 5. Record cost and context-regime metadata in unattended workflow runs
@@ -65,6 +65,6 @@ Relevant Notes:
 - [Periodic connect-report mining](../../reference/proposals/periodic-connect-report-mining.md) — draws-on: second-pass adoption gate paired with Slice 1
 - [Standalone retention and neighbor-duplication commands](../../reference/proposals/standalone-retention-and-neighbor-triage-commands.md) — draws-on: Option A standalone read-only criteria design for Slice 2
 - [Calibrating semantic gates against labelled fixtures](../../reference/proposals/calibrating-semantic-gates-against-labelled-fixtures.md) — draws-on: non-leaking known-case regression design for Slice 3
-- [Testing Autonomous Selection-Based Learning](../../articles/testing-autonomous-selection-based-learning.md) — draws-on: proposed routing-check repair experiment for Slice 4 / Track 2
+- [How can we test whether an agent improves its own methods?](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md) — draws-on: proposed routing-check repair experiment for Slice 4 / Track 2
 - [Cost-per-yield records for routine controllers](../../reference/proposals/cost-per-yield-records-for-routine-controllers.md) — draws-on: context-regime and coarse resource-figure recording design for Slice 5
 - [Ablation baselines for the declared objective](../../reference/proposals/ablation-baselines-for-the-declared-objective.md) — see-also: explains why full whole-loop net-gain ablations remain outside quick-win scope

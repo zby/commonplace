@@ -178,7 +178,7 @@ available through other records. To attribute a gain to a particular note or
 theory, vary that commitment or its consumption path and state the predicted
 effect in advance. To attribute it to the methodology that built the note,
 compare the production process as well as the resulting artifact. The
-[testing article](../../articles/testing-autonomous-selection-based-learning.md)
+[testing note](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md)
 owns the existing component-comparison design.
 
 ## Outcomes and limits

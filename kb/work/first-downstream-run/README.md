@@ -54,7 +54,7 @@ to this repository.
   [main-path-episodes.md](./main-path-episodes.md) — background, unchanged
   since 2026-09-17: the fuller design for a later scored run at the product
   layer, and three constructed episodes that checked the definitions. The
-  [testing article](../../articles/testing-autonomous-selection-based-learning.md)
+  [testing note](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md)
   carries their substance. They are not needed to use the template, and
   stay because the retained
   [boundary-case report](../../reports/retained/theory-builder-boundary-cases-20260917.md)
