@@ -18,6 +18,8 @@ The comparison is with what the team would otherwise do, using the same evidence
 
 It is easier to observe guidance than to measure its contribution. In [one Commonplace revision](../evidence/commonplace-revision-used-theory-guided-computational-search.md), a model used retained theory to propose changes and a person judged their fit. The episode does not tell us how long an equally useful result would have taken without that help.
 
+Large-scale open-problem runs raise the same question at higher stakes. In OpenAI's `openai/math` repository, "the model was posed approximately 4,000 problems" ([OpenAI math repository](../../sources/openai-math-repository.ingest.md), verbatim) under a fixed procedure averaging "three hours of ChatGPT Pro thinking compute" ([OpenAI math repository](../../sources/openai-math-repository.ingest.md), verbatim) per result — including a claimed proof of the Extended Riemann Hypothesis for Dedekind zeta functions — yet the self-reported catalog leaves open how much depended on problem selection, exceptions to the fixed procedure, or unformalized steps, since "The repository has ~42% top-line results formalized" ([OpenAI math repository](../../sources/openai-math-repository.ingest.md), verbatim).
+
 ## What does the guide miss?
 
 A familiar idea may be a stepping stone to an unfamiliar one. It can also keep the search circling among [variations the model already favors](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). When does reserving time for a broader search uncover a line of inquiry the model would have neglected?
