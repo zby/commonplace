@@ -1,14 +1,48 @@
 # What would count as a better improver?
 
-[Recursive application](./recursive-application.md) explains how agents could investigate their own methods. What does the [third conjecture](../draft-research-article.md#3-method-change-can-agents-discover-what-to-investigate-next) predict beyond that? Neon’s review of the draft at `9a3871389` challenges the example below. The challenge turns on what we want to establish.
+## What would our method miss?
 
-## Is reusing a tool enough?
+Suppose someone objects: “Agents can follow a method of investigation. But who will invent the next one? And who will notice when the method itself has become the obstacle?”
 
-Suppose an agent builds a tool that flags edits authors later undo. A successor sees reviewers qualifying claims that authors eventually delete. It changes the review instructions: ask whether the argument needs the claim before adding qualifications.
+Can we keep improving how we acquire useful knowledge indefinitely? To answer that we would have to settle some of the hardest questions about the limits of science and technology. We can ask a smaller question about our method now.
 
-The tool now flags authors *restoring* claims. Reviewers have been removing claims that other arguments depend on. A successor revises the instructions again, this time to check dependencies.
+**What can investigators using another approach accomplish that agents working through a shared wiki, with the model held fixed, cannot?**
 
-Neon’s objection: perhaps we’ve shown only that the tool helps debug a regression introduced by the first revision. The counterargument: [a reusable instrument can make later improvement cheaper](../../../theory/improvements-can-accumulate-without-compounding.md#feedback-into-later-improvement-is-the-distinction). Why should its reuse disqualify it?
+Start with something the other approach does well. Perhaps an experienced editor notices that an apparently successful review made a note harder to use. Can agents discover the same kind of problem, explain it and change the practice that produced it? Let them find their own way. If the editor has to point out the difficulty, we still have a gap to explain.
+
+The most we could say after a series of successful comparisons is that we haven’t found a missing capability in the work we compared. Say which approaches we tried, what each accomplished and where each needed human judgment. Then ask a separate question: does our way of doing the work offer enough of an advantage to adopt it?
+
+## Three hypotheses about what successors can do
+
+Try framing the [draft’s three conjectures](../draft-research-article.md#three-conjectures-about-learning-from-ordinary-work) as hypotheses about where our method might offer an advantage. All three are untested.
+
+1. **Economical inheritance.** Can agents leave a rule and two borderline examples that let successors decide which notes deserve a tag as well as they could by reconstructing a hundred decisions, at lower total cost? A person might still have supplied the decisive distinction.
+2. **Productive criticism.** Can an inherited explanation help successors discover a fault their predecessors didn’t anticipate? Suppose an earlier diagnosis explains why a completeness mark misled us: we checked that information was present, not whether anyone could use it. A successor might ask *when* reviewers see the objections a retrieval tool finds, and discover they arrive after the assessment is written. Would the cases alone or a reminder to question assumptions have worked as well?
+3. **Improving inquiry.** Can agents devise a way of investigating their own methods that helps successors discover and correct further faults in those methods? Even if an inherited diagnosis suggests a new question, someone still has to work out how to bring evidence of future problems to investigators’ attention.
+
+## Who thought to look at reversals?
+
+While [revising two notes about concept formation](../automated-vs-role-first-revision-episode.md), reviewers suggested qualifications and the operator approved patches. The notes became harder to read. The operator asked what job each note should do. Whole arguments could go, along with their qualifications. **The operator supplied the occasion to reconsider.** Everything that follows is hypothetical.
+
+An agent notices authors undoing edits that reviewers approved. It builds a tool that flags reversals. Successors see reviewers qualifying claims that authors eventually delete. They change the instructions: ask whether the argument needs a claim before adding qualifications.
+
+Now the tool flags authors *restoring* claims. Reviewers have been removing premises that other arguments depend on. A successor adds a dependency check.
+
+Neon’s review of the draft at `9a3871389` raises an objection: perhaps the tool only helped us debug our last revision. But a debugger can earn its keep catching our own mistakes. And an agent that notices an unexpected consequence of its own change may have done more investigative work than one handed a long-standing fault to diagnose.
+
+Try the example another way. Suppose an existing rule rewards brevity. Authors repeatedly restore qualifications that reviewers cut. The tool has exposed a fault it didn’t help create. That answers Neon’s objection about the origin of the fault. It still matters who thought to investigate reversals.
+
+## Who notices what the tool misses?
+
+A successor using a reviewed note to answer a reader’s question struggles through three paragraphs explaining an exception. The history shows that a reviewer removed a short qualification. Instead of restoring it, the author kept the new wording and added the three paragraphs to make it true.
+
+**As far as the reversal tool is concerned, the edit was a success.** How often do authors work around a bad edit rather than undo it?
+
+Suppose the agent asks that question, compares later additions with the edits they accommodate and leaves a way to investigate such cases. A successor discovers that reviewers routinely simplify definitions by moving the burden of explaining exceptions into every note that uses them. Would checking the cost across the affected notes change which simplifications reviewers accept?
+
+Ordinary work matters twice here. It produces edits we can investigate. It also puts an investigator in the position of a reader who encounters a cost the investigation misses. [Recursive application](./recursive-application.md) explains how agents could criticize their own methods. The reader’s difficulty suggests what might prompt them to do it.
+
+But did the reversal tool help anyone make that discovery? Perhaps seeing a costly edit absent from the report prompted the question. Perhaps the reader would have asked it anyway. The second discovery could demonstrate initiative without showing that the first invention made it easier.
 
 ## Which comparison answers which question?
 
@@ -16,7 +50,7 @@ Neon’s objection: perhaps we’ve shown only that the tool helps debug a regre
 - **Was the whole sequence worthwhile?** Compare with keeping the original procedure. Include damage from mistaken deletions, tool upkeep and the cost of the repairs. A cheaper repair can coexist with a net loss.
 - **Did agents get better at deciding what to investigate?** If we hand both groups the disputed deletions, [the replay starts too late](../../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md#paired-replay-cannot-test-changes-to-noticing). Who noticed the pattern in ordinary work? Who proposed looking at reversals in the first place? What problems went unnoticed because authors worked around an edit instead of undoing it?
 
-A fault that predates the new procedure would make the regression explanation less plausible. Treat independence as an evidential gradient rather than a binary definition: catching a regression is real operational reuse, but discovering an independent, pre-existing fault in ordinary work is what tests whether agents got better at deciding what to investigate. Decide which claim belongs in the article before asking one example to establish all three.
+Give experienced editors and agents comparable writing and reading assignments without naming the suspected fault. What does each notice that the other misses? Then compare agents doing ordinary work with and without the tool at equal cost to isolate what the instrument added. Have the operator [independently record missed problems](../../../theory/removing-the-operator-can-hide-missed-problems.md) without tipping off the agents. If we suggest looking for workarounds, we can test the investigation but have [supplied its question](./what-the-test-supplies.md). If we publish this example, future agents who read it inherit that suggestion too.
 
 ## Why reflection alone does not guarantee compounding
 
@@ -28,4 +62,6 @@ Reflection supplies the causal path, not the outcome. Three gaps remain even whe
 - **Aspect-relative blind spots.** Reflection only reaches what the self-representation and signals expose. A reversal-flagging tool cannot notice faults that authors quietly work around, and a loop cannot improve an evaluation or selection rule that sits outside its update space.
 - **Net cost and diminishing returns.** Even genuine improvements to the learning method can accumulate locally without compounding if upkeep, false alarms, or newly introduced regressions consume the savings.
 
-So reflection explains *how* learning about learning can compound, not *that* it will. The article still needs to distinguish weak compounding (an instrument makes a local repair or regression catch cheaper) from strong compounding (changes to the method help successors notice and diagnose independent, pre-existing faults—including faults in the selection rules themselves—at net positive value).
+A [reusable instrument can make later improvement cheaper](../../../theory/improvements-can-accumulate-without-compounding.md#feedback-into-later-improvement-is-the-distinction) even if the whole venture loses money. Keep the comparisons separate rather than calling one result weak compounding and another strong.
+
+For the article, end on a difference the comparison might reveal. Suppose agents and editors both discover the workarounds. The editors abandon the brevity rule because of the cost to readers. The agents keep it until the operator asks them to count that cost. We now have a more precise candidate for what our method lacks: how did the editors recognize whose costs mattered?
