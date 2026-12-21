@@ -106,7 +106,7 @@ and critic concerns how well criticism works.
 ## The current LLM-plus-artifact realization
 
 Commonplace studies [retained theories as a research
-arrangement](../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md).
+arrangement](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md).
 An LLM can interpret natural-language theories before their relevant concepts
 have been fully formalized. An artifact can preserve the theory across bounded
 calls. [Addressability](./definitions/addressable-theory.md) lets

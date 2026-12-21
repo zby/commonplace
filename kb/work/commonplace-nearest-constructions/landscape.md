@@ -45,8 +45,8 @@ defined to collapse their matches into one ranking.
   Recuris, Memento-Skills, and Harness Continual Learning contribute bounded
   mechanisms for attributing failures and accepting or rejecting changes. No
   witness to the
-  [reachability
-  conjecture](../../articles/an-automated-software-house-as-a-second-test-of-a-theory-builder.md)
+  [software-house
+  definition](../../theory/definitions/software-house.md)
   was located in the reviewed corpus.
 
 The report therefore assembles a research heuristic from different systems:
@@ -109,9 +109,9 @@ the components compose or that the conjectured endpoint is reachable.
 
 ### Reachability-obligation crosswalk
 
-The [reachability
-article](../../articles/an-automated-software-house-as-a-second-test-of-a-theory-builder.md)
-states four constructive-witness obligations. This crosswalk shows how they
+The [software-house
+definition](../../theory/definitions/software-house.md)
+underlies four constructive-witness obligations. This crosswalk shows how they
 relate to this report's six endpoint questions and the seven numbered test
 conditions under [Evidence of a reachability
 witness](#evidence-of-a-reachability-witness). The obligations describe a

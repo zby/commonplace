@@ -1,29 +1,25 @@
 ---
-description: "Analytical framework — four conditions for Popperian conjecture and refutation on stated theories (localized content, consumption, criticism, iteration), plus grades of addressability and persistence"
-type: types/note.md
+description: "Definition — a theory builder applies conjecture and refutation to stated theories: it acts on them, criticizes what they say, and lets the result shape the next round; addressability and persistence are graded"
+type: types/definition.md
 tags: [self-improving-systems, learning-theory, theory-builder]
 ---
 
-# Four conditions for criticism of stated theories
+# Theory builder
 
-<!-- Maintenance: when changing this framework, please apply the checks in
+<!-- Maintenance: when changing this definition, please apply the checks in
 [theory-builder-checks.md](./theory-builder-checks.md). -->
 
-> **Unregistered framework.** "Theory builder" was deregistered on 2026-12-16 (see the [writing decision](../../reference/vocabulary-collisions/theory-builder.md)). This note stays at its existing path so retained analyses and ingest instructions keep a stable reference to the four-condition analytical framework, its grades, and its 35 checks without prescribing a project-wide sense of "theory builder".
-
-This analytical framework tests whether a system applies Popper's method of conjecture
-and refutation to theories it keeps as objective knowledge. Such a system works
+A **theory builder** is a system that applies Popper's method of conjecture
+and refutation to theories it keeps as objective knowledge. It works
 through Popper's schema `P1 → TT → EE → P2`: faced with a problem, it proposes a [tentative theory](./tentative-theory.md), attempts to
 eliminate its errors, "especially by way of critical discussion", and takes
 up the new problems that result
 ([Popper 1966](../../sources/popper-a-realist-view-of-logic-physics-and-history-1966.ingest.md#quotes)).
-Commonplace's ingest and system-analysis workflows use these four conditions as an
-evidence checklist without treating them as a registered name for Commonplace's own
-machinery (for Commonplace's update mechanism, see the
-[proposal-selection loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md)
-and [selection-based learning](./selection-based-learning.md)).
+Commonplace defines the term for one mode of learning in localized forms—criticizing what stated theories say—and as a four-condition framework for source ingests and system analyses, rather than as Commonplace's main characterization (see the [declared frame](../../reference/commonplace-declared-frame.md#research-focus) and [selection-based learning](./selection-based-learning.md)).
 
-The framework checks four independent conditions, each grounded in Popper's account.
+The term overlaps with [self-improving system](./self-improving-system.md), [reflective system](./reflective-system.md), and [software house](./software-house.md). A self-improving system that updates weights by gradient descent or selects prompt variants by outcome score without criticizing what a stated unit says is not a theory builder, while a theory builder that revises domain theories for external users under fixed methods need not change its own behavior-determining organization. A system can criticize an external domain theory without representing itself, or use a causally connected self-representation (such as a fixed architecture model) without criticizing what it says. And a software house need not state and criticize its program theory, while a theory builder maintaining only explanatory text on a fixed harness is not a software house.
+
+A system is a theory builder when it meets four independent conditions, each grounded in Popper's account.
 
 1. **Localized content.** Its theories are stated in natural or formal
    language, so identifiable units carry their content: each unit says
@@ -86,10 +82,10 @@ say something, and criticism aims at what they say.
 
 **Error elimination is attempted, not guaranteed.** The parentheses in
 Popper's "(attempted) error-elimination" are his. A system whose criticism
-finds nothing, or whose revisions do not improve later work, still satisfies
-the four conditions. Whether it improves its capacity for future action
+finds nothing, or whose revisions do not improve later work, is still a theory
+builder. Whether it improves its capacity for future action
 ([Simon's criterion](../learning-is-not-only-about-generality.md)) is an
-empirical question about it. The framework does not settle it.
+empirical question about it. The definition does not settle it.
 
 ## Addressability
 
@@ -192,27 +188,27 @@ on score.
 
 ## Boundary cases
 
-- **A research community** meets all four conditions, with the community as the
+- **A research community** is a theory builder, with the community as the
   declared system. It is Popper's own case. No single member holds the whole
   theory or supplies all the criticism.
 - **Commonplace's note-review loop**, with the operator performing internal
-  operations, meets all four conditions as a human-staffed system.
-- **A refinement run such as FORTE** meets all four conditions at a low grade of
+  operations, is a human-staffed theory builder.
+- **A refinement run such as FORTE** is a theory builder at a low grade of
   persistence. Its Horn-clause theory is stated and highly addressable,
   misclassified examples refute it, proof traces assign blame to clauses, and
   each repair is tested again. What it lacks is persistence beyond the run.
 - **A theory built while reasoning and then discarded** is inside at the
   lowest grade when the reasoning states the theory, criticizes it, and
-  revises it in response. Discarding it afterwards ends that run's process.
+  revises it in response. Discarding it afterwards ends that builder.
 - **Criticism applied through weights.** Critique-trained reinforcement
   learning and "textual gradient" methods state a criticism, then use it to
   update weights. The revised theory is the weights, where no unit says
-  anything, so the arrangement is outside. It meets the conditions only when the
+  anything, so the arrangement is outside. It becomes a builder only when the
   criticism aims at a stated theory that the system retains and consumes.
 - **Content located in weights.** Model editing and interpretability methods
   can find weights that carry a particular fact. To that extent those parts
   of a model become localized, and criticism aimed at them can
-  meet condition 3. The framework tracks localization, not substrate, so
+  meet condition 3. The definition tracks localization, not substrate, so
   whether a given model's weights meet condition 1 is an empirical question
   about that model and method.
 - **The Gödel machine** stays open. Its switching is governed by proof from
@@ -226,14 +222,14 @@ on score.
   dispositions as tentative theories in a wider sense. Their content is not
   localized, so they fail condition 1 (for content located in particular
   weights, see Boundary cases), and adjusting them by gradient fails
-  condition 3. A system whose only change is weight adaptation does not meet
-  the four conditions. Its models can still be components of one that does.
+  condition 3. A system whose only change is weight adaptation is not a
+  theory builder. Its models can still be components of one.
 - **Black-box optimization.** Variants of prompts or programs are generated
   and kept by outcome score, with no stated reason bearing on what a variant
   says. The variants are localized, but selection does not aim at what they
   say, so this is trial and error and fails condition 3. Real systems fall
-  between this case and full content-directed criticism; the test is whether a
-  stated reason bears on what a unit says.
+  between this case and a builder; the test is whether a stated reason bears
+  on what a unit says.
 - **A fixed theory.** A stated theory guides decisions and the system never
   criticizes it. It fails condition 3.
 - **Criticism that feeds nothing.** A critic reports errors, but no next
@@ -244,13 +240,13 @@ on score.
 
 ## Misuse Cases
 
-- Attributing the four conditions to a model, prompt, harness, or review pipeline
+- Calling a model, a prompt, a harness, or a review pipeline a theory builder
   when it is only one component of the system that performs the operations.
-- Counting a system as meeting the conditions because it stores prose about its
+- Counting a system as a theory builder because it stores prose about its
   subject or itself. Storage satisfies condition 1 at most.
-- Reading the four conditions as evidence of improvement. A system can criticize and
+- Reading membership as evidence of improvement. A builder can criticize and
   revise without improving; improvement needs its own comparison.
-- Counting a user inside the boundary because their problems or verdicts
+- Counting a user inside the builder because their problems or verdicts
   changed a theory, when they performed none of the internal operations.
 
 ---

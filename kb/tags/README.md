@@ -12,7 +12,7 @@ For current-state documentation about the live Commonplace system rather than tr
   - [Reflection](./reflection-README.md) — reflective systems: addressability, second-order lessons, graded coverage
   - [Warranted autonomy](./warranted-autonomy-README.md) — which decisions a computational actor is warranted to take over, and how far
 
-  - [Theory builder](./theory-builder-README.md) — an earlier definition, due for rewriting
+  - [Theory builder](./theory-builder-README.md) — systems that state, act on, criticize and revise stated theories
 - [Architecture](./architecture-README.md) — responsibility boundaries, state, control planes, and interfaces in agent-operated KBs and runtimes
   - [Commonplace architecture](./commonplace-architecture-README.md) — Commonplace-specific structure, installation, storage choices, subsystem boundaries, and design proposals
 - [Evaluation](./evaluation-README.md) — what works, what doesn't, what needs testing

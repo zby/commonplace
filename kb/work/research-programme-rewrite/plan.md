@@ -19,11 +19,10 @@ Keep the comparison here rather than adding a theory note. The [utility question
 
 ## 3. Revise the articles
 
-- [ ] Start with [retaining a theory rather than just the fix](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md). Which benefits depend on retaining an explanation? Which could cheaper records or a program supply?
+- [x] Move [retaining a theory rather than just the fix](../../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) from `kb/articles/` into `kb/notes/`, and restore [theory builder](../../theory/definitions/theory-builder.md) as a definition in `kb/theory/definitions/`.
 - [ ] Check [bootstrapping](../../articles/bootstrapping-autonomous-selection-based-learning.md) against its [brief](../../articles/bootstrapping-autonomous-selection-based-learning.brief.md). Show how agents could change how they record and use later discoveries.
-- [ ] Revisit [the software house argument](../../articles/an-automated-software-house-as-a-second-test-of-a-theory-builder.md) around the knowledge needed for unforeseen changes.
-- [ ] Compare the [earlier causal tests](../../articles/testing-whether-a-theory-builder-learns.md) with the [current testing article](../../articles/testing-autonomous-selection-based-learning.md). Preserve any distinct tests before merging or retiring material.
-- [ ] Check [model judgment](../../articles/can-an-llm-judge-which-changes-are-worth-making.md) and [automated review](../../articles/what-an-automated-reviewer-should-measure.md) for narrower wording changes. Preserve the [historical survey](../../articles/which-existing-self-improving-systems-are-theory-builders.md) as a dated snapshot.
+- [x] Retire the three September theory-builder companion drafts (*An Automated Software House as a Second Test of a Theory Builder*, *Testing Whether a Theory Builder Learns*, and *Which Existing Self-Improving Systems Are Theory Builders*) with ProperDocs redirects to [software house](../../theory/definitions/software-house.md), the [current testing article](../../articles/testing-autonomous-selection-based-learning.md), and the [theory-builder topic guide](../../tags/theory-builder-README.md).
+- [ ] Check [model judgment](../../articles/can-an-llm-judge-which-changes-are-worth-making.md) and [automated review](../../articles/what-an-automated-reviewer-should-measure.md) for narrower wording changes.
 - [ ] Update the [catalogue](../../articles/README.md). Decide whether older filenames still serve readers. Commit any relocation separately from edits.
 
 ### Remaining checks on supporting notes

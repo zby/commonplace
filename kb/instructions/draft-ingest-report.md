@@ -199,4 +199,4 @@ durable report.
 Relevant Notes:
 
 - [A compact cue can activate a methodology already in model weights](../theory/a-compact-cue-can-activate-a-methodology-already-in-model-weights.md) — rests-on: the NeurIPS cue selects a learned methodology without restating its detailed rules
-- [Four conditions for criticism of stated theories](../theory/definitions/theory-builder.md) — rests-on: the Popperian interpretation connects problems, conjectures, criticism, and revision
+- [Theory builder](../theory/definitions/theory-builder.md) — rests-on: the Popperian interpretation connects problems, conjectures, criticism, and revision

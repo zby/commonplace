@@ -89,7 +89,7 @@ The same note gives the reason for the reflective route: an improvement to the l
 - The software house supplement "rests on the argument that a house which states and criticizes its program theory is a theory builder."
 - "The testing and survey supplements still use the theory builder's vocabulary and are to be re-anchored on selection-based learning."
 
-There are now two testing articles, [Testing whether a theory builder learns](../../articles/testing-whether-a-theory-builder-learns.md) and [Testing autonomous selection-based learning](../../articles/testing-autonomous-selection-based-learning.md). Whether the second replaces the first was not checked.
+There were then two testing articles, *Testing whether a theory builder learns* (since retired) and [Testing autonomous selection-based learning](../../articles/testing-autonomous-selection-based-learning.md). Whether the second replaces the first was not checked.
 
 The survey article restates the four conditions and adds a distinction the hypotheses lack: "We distinguish how a revision is produced from how it is accepted." A system may diagnose and revise by criticism and then accept on an outcome gate, so "a gate does not settle condition 3". *Reading:* criticism can sit in the proposing step as well as in the evaluating step. The note on rejection places examination of content only in the evaluation. That is a gap in the note's level two, not an error, since the note is about what the evaluation uses.
 

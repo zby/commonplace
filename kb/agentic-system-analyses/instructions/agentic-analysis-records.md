@@ -315,8 +315,8 @@ scope conditions and parts, not its storage label. Missing rationale does
 not establish absent formulated criticism. Retained rationale names its
 later reader, if any.
 
-Each condition in the [four-condition framework](../../theory/definitions/theory-builder.md) has
-its own conclusion status and evidence under the schema's local label
+Each [theory-builder](../../theory/definitions/theory-builder.md) condition has
+its own conclusion status and evidence under the schema's label
 `theory-builder conditions 1–4`:
 
 | Condition | Evidence required and limits |

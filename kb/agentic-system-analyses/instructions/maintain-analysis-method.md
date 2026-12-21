@@ -91,7 +91,7 @@ never rewrite the opening method commit of an existing run.
 When a registered definition changes, recheck that the supplied record contract
 still gives workers what they need without following background links:
 
-- [Four conditions for criticism of stated theories](../../theory/definitions/theory-builder.md): localized content, consumption, criticism and iteration remain independently evidenced (unregistered framework; schema keeps the local label `theory-builder conditions 1–4`).
+- [Theory builder](../../theory/definitions/theory-builder.md): localized content, consumption, criticism and iteration remain independently evidenced.
 - [Addressable theory](../../theory/definitions/addressable-theory.md): individual inspection and revision are graded and boundary-relative.
 - [Representational form](../../theory/definitions/representational-form.md): classify the operative part by how its consumer uses it on the named path, not by notation, storage substrate or prompt supply. A change in the standard for conformance alone does not change form.
 - [Explanatory-reach](../../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md): explained transfer remains accountable to fit and premise variation.

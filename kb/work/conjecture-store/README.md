@@ -63,7 +63,7 @@ Verified in this checkout:
   `kb/sources`, `kb/work` and `kb/reports`. There is no theory collection in
   consumer projects, so a conjecture collection is additive there.
 - No controlled theory-builder learning run has been performed
-  ([testing whether a theory builder learns](../../articles/testing-whether-a-theory-builder-learns.md)).
+  ([testing whether an agent can improve its own methods](../../articles/testing-autonomous-selection-based-learning.md)).
 
 ## Target architecture
 

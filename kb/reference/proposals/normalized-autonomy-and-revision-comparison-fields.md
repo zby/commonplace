@@ -7,9 +7,8 @@ type: reference/types/design-proposal.md
 
 ## Problem
 
-The [nearest-constructions supplement](../../articles/which-existing-self-improving-systems-are-theory-builders.md)
-compares systems against the automated software house conjecture's witness
-conditions. Its judgments depend on component fixity, permitted revisions,
+[Comparisons of real self-improving systems](../../tags/self-improving-systems-README.md#compare-real-systems)
+assess systems on component fixity, permitted revisions,
 admission mechanisms, decision roles, operating modes and answer-oracle
 access. Those findings need source evidence before they can support grades.
 

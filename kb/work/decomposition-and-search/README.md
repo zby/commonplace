@@ -19,7 +19,7 @@ The answer did cut across the proposed categories.
 - **Decomposition keeps two roles.** Where a decomposition is evident, a technique can reason from it. And a decomposition is what lets us calculate a cost, for any technique. Where none is evident, the cost has to be measured.
 - **Selection does not divide the techniques.** A comparison completes the techniques that only produce candidates. A technique that derives its candidate can step without one, and is justified in doing so only inside its class of problems.
 
-The library claim this serves is the criticism conjecture in [the article on retaining a theory](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-one-a-formulated-diagnosis-directs-the-next-attempt): a formulated reason for a failure, supplied to later steps, may yield more than variants selected by score. In the present terms, the conjecture says that one technique costs less in total than another for some class of problems. That note is due for rewriting.
+The library claim this serves is the criticism conjecture in [the note on retaining a theory](../../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-one-a-formulated-diagnosis-directs-the-next-attempt): a formulated reason for a failure, supplied to later steps, may yield more than variants selected by score. In the present terms, the conjecture says that one technique costs less in total than another for some class of problems. That note is due for rewriting.
 
 ## What is distinctive in Commonplace's setting
 

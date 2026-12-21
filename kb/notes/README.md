@@ -9,5 +9,6 @@ Short replies, examples and comparisons worth retrieving as written. See the [co
 - [How could we tell if language models lack a necessary capacity?](./how-could-we-tell-if-language-models-lack-a-necessary-capacity.md)
 - [How tag heads compare to Maps of Content](./how-tag-heads-compare-to-maps-of-content.md)
 - [Should you keep a simple harness and wait for a better model?](./should-you-keep-a-simple-harness-and-wait-for-a-better-model.md)
+- [What does a learning system gain by retaining a theory?](./what-does-a-learning-system-gain-by-retaining-a-theory.md)
 - [What would count as a better improver?](./what-would-count-as-a-better-improver.md)
 - [Will better models make review checklists obsolete?](./will-better-models-make-review-checklists-obsolete.md)

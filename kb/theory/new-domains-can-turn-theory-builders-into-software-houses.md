@@ -7,7 +7,7 @@ tags: [self-improving-systems, learning-theory, software-factory]
 
 # A theory builder becomes a software house when new domains require production-machinery changes
 
-Consider a persistent automated system that builds, tests, and revises natural-language theories for external users across domains not fixed in advance. Language models currently supply the broadly applicable semantic operations: interpreting claims, comparing explanations, proposing counterexamples, and revising scope. Software outside model interpretation supplies the corpus, exact state transitions, scheduling, checks, indexes, and rollback.
+Consider a persistent automated [theory builder](./definitions/theory-builder.md) that builds, tests, and revises natural-language theories for external users across domains not fixed in advance. Language models currently supply the broadly applicable semantic operations: interpreting claims, comparing explanations, proposing counterexamples, and revising scope. Software outside model interpretation supplies the corpus, exact state transitions, scheduling, checks, indexes, and rollback.
 
 New domains can bring new manipulation requirements as well as new content. A domain whose claims must be compared across changing versions of a source may require snapshot pins in the note schema and a validator for them, even if no earlier domain needed either. Other domains may require new evidence models, dependency representations, retrieval paths, evaluators, or workflows.
 
@@ -19,6 +19,7 @@ The claim is conditional, not an impossibility theorem about fixed harnesses. A 
 
 Relevant Notes:
 
+- [Theory builder](./definitions/theory-builder.md) — defined-in: a system that states, acts on, criticizes, and iterates on stated theories
 - [Software house](./definitions/software-house.md) — defined-in: the complete persistent producer whose boundary follows internal production roles
 - [Code complements the weight–prompt pair with independently executed symbolic operations](./code-complements-weight-prompt-with-symbolic-operations.md) — grounds: the division between open-ended semantic operations and exact installed transitions
 - [Scheduler-LLM separation exploits an error-correction asymmetry](./scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) — grounds: why exact state, checks, and bookkeeping remain software responsibilities

@@ -34,7 +34,7 @@ how the KB tests claims, chooses rules, defines terms and interprets instruction
 4. **Objectivity is intersubjective testability** (*Logic of Scientific
    Discovery*, §8), and knowledge lives in artifacts
    ([Popper 1968](../sources/popper-epistemology-without-a-knowing-subject-1968.ingest.md)).
-   Applied in the [four-condition framework](../theory/definitions/theory-builder.md).
+   Applied in [theory builder](../theory/definitions/theory-builder.md).
    This commitment keeps point 3 from relativism. The reference set is
    chosen, but choosing it does not make its interpreters converge. Whether
    they converge is a fact, and a test can find that they do not.

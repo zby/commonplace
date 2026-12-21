@@ -18,7 +18,7 @@ Follow the matching term for its writing decision.
 | [projection](./vocabulary-collisions/projection.md) | Executor choice, context view, LLM call, installed skill, and mathematical map |
 | [provisional](./vocabulary-collisions/provisional.md) | Revocable search judgment and ordinary uncertainty |
 | [refinement](./vocabulary-collisions/refinement.md) | Program refinement, iterative improvement, and theory repair |
-| [theory builder](./vocabulary-collisions/theory-builder.md) | Deregistered bundle, Naur's program theory, and ordinary use |
+| [theory builder](./vocabulary-collisions/theory-builder.md) | Popperian criticism of stated theories, Naur's program theory, and concept invention |
 | [worker](./vocabulary-collisions/worker.md) | Delegated agent and ordinary actor |
 
 Add a term when competing uses are retained; remove it when resolved and record the reason in the commit. See the [vocabulary invariant](../theory/vocabulary-collisions-prevented-at-write-time-not-read-time.md) and [write-time collision controls](./proposals/write-time-vocabulary-collision-controls.md).

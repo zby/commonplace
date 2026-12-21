@@ -194,8 +194,10 @@ sound rules that should still pass. Report four results separately:
 A model might fix a faulty check yet routinely rewrite sound ones.
 It might also propose a better standard but fail to put it into effect.
 Even success on all four questions would concern one family of failures,
-not sustained autonomous learning across a store. Other controlled designs
-appear in the [earlier testing supplement](./testing-whether-a-theory-builder-learns.md).
+not sustained autonomous learning across a store. For isolating what a
+retained explanation contributes along one causal path, see
+[intervening on an explicit theory surface](../theory/retained-theory-intervention-isolates-one-explicit-surface.md)
+and [what a learning system gains by retaining a theory](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md).
 
 Every step logs who proposed, diagnosed, selected, and installed the edit.
 People can design the trial and independently assess outcomes afterward
@@ -257,5 +259,6 @@ is separated from the evidence visible only to the scorer.
 - [Bootstrapping an Autonomous Improvement Loop in Commonplace](./bootstrapping-autonomous-selection-based-learning.md)
   — how update decisions move from the operator to computation one kind at
   a time, and the removal test that shows a decision has moved.
-- [Testing Whether a Theory Builder Learns](./testing-whether-a-theory-builder-learns.md)
-  — an earlier companion draft covering additional experimental designs.
+- [What does a learning system gain by retaining a theory?](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md)
+  — counterfactual comparisons for formulated diagnosis, separable premises,
+  and cross-job persistence.

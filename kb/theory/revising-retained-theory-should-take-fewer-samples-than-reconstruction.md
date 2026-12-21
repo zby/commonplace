@@ -33,7 +33,7 @@ criticism, or keep nothing beyond one run. This note tests the persistence
 and revision comparison against reconstruction from records of inputs and
 outcomes only, which carry nothing that criticism produced across runs
 (leaving the addressability-grain contrast against whole-replacement builders
-to the [comparison of two ways to criticize a theory](../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-two-criticism-can-name-a-separable-premise)).
+to the [comparison of two ways to criticize a theory](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-two-criticism-can-name-a-separable-premise)).
 Meeting these conditions does not guarantee improvement: whether the arrangement improves
 capacity for future action is a separate empirical claim.
 
@@ -49,7 +49,7 @@ source-derived theory is in hand. Whether
 is a separate statistical conjecture: a useful supplied theory can deliver a
 reuse benefit without being chosen by an explanatory-reach selector, and a gain
 from the complete arrangement does not establish the selector's contribution.
-The [companion article](../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md)
+The [worked theory-retention note](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md)
 proposes separate tests of the roles of criticism, addressability, and persistence.
 
 ## Explanatory-reach supplies the leverage

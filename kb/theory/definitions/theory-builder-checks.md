@@ -1,8 +1,7 @@
-# Checks for the four-condition framework
+# Checks for the theory-builder definition
 
-Maintenance material for the [four-condition framework](./theory-builder.md)
-(formerly the registered "theory builder" definition, deregistered 2026-12-16).
-Apply the checks when changing that framework, including cross-references that
+Maintenance material for the [theory-builder definition](./theory-builder.md).
+Apply the checks when changing that definition, including cross-references that
 change its meaning. Report affected cases before revising their expected
 classifications; keep case numbers stable and make changes to assumptions
 explicit.
@@ -17,12 +16,12 @@ reclassified under the new definition. Cases 17–35 are new.
 
 ## Purpose
 
-The framework states four independent conditions for Popperian conjecture and
+The definition states four independent conditions for Popperian conjecture and
 refutation on stated theories, so that analyses and research conjectures can
-distinguish them from named alternatives. A separate empirical question is
-whether a system meeting these conditions improves its capacity for future
-action. Classifying outside systems and staying close to Popper are
-constraints on how the framework is written. They do not decide its scope.
+distinguish theory builders from named alternatives. A separate empirical
+question is whether a theory builder improves its capacity for future action.
+Classifying outside systems and staying close to Popper are constraints on how
+the definition is written. They do not decide its scope.
 
 ## Tests for any change to the definition
 

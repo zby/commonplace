@@ -11,7 +11,7 @@ three terms for resource comparisons: *trace strategy*, *effective context*,
 and *derived state*. It separates conditions that require intermediate or
 reusable state from the conjecture that retaining theories supplies that
 state efficiently. The terms remain unadopted. The
-[research arrangement](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-three-carrying-the-tested-account-across-jobs-saves-work)
+[research arrangement](../../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-three-carrying-the-tested-account-across-jobs-saves-work)
 states the persistence conjecture without depending on them.
 
 Adoption would be justified if a comparison needs to distinguish these

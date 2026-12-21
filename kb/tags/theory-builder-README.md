@@ -5,7 +5,7 @@ type: types/tag-readme.md
 
 # Theory builder
 
-After a failure, did the agent reconsider an assumption or just try another option? The [four-condition framework](../theory/definitions/theory-builder.md) tests whether a system acts on theories it states in natural or formal language, locates those statements, criticizes what they say and lets the result shape the next round. Whether it improves is a separate question.
+After a failure, did the agent reconsider an assumption or just try another option? A [theory builder](../theory/definitions/theory-builder.md) acts on theories it states in natural or formal language, locates those statements, criticizes what they say and lets the result shape the next round. Whether it improves is a separate question.
 
 Use this tag for substantive work on these systems, their theories, how they criticize them and what it means to understand a program. This is a child of [self-improving systems](./self-improving-systems-README.md). Keep both tags.
 
