@@ -1,6 +1,6 @@
 # Carry the research focus into the theory, articles and navigation
 
-The operator approved one [lead article](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) to replace both the earlier lead and the research-program note. Step 1 is complete. Next: connect the memory research to decisions about what agents leave their successors. The proposed comparisons are research questions, not publication requirements.
+The operator approved one [lead article](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) to replace both the earlier lead and the research-program note. Steps 1 and 2 have a lead article and a worked comparison. Next: review the companion articles in step 3. The proposed comparisons are research questions, not publication requirements.
 
 Spelling: library notes write "research program"; this workshop's name uses "programme". Use "program" in library text.
 
@@ -58,9 +58,12 @@ The [commission](./commission-for-the-draft-article.md) and [material](./materia
 
 How should a learner represent knowledge for unforeseen uses when each use has a bounded context?
 
-- [ ] Try [a second discovery](./brainstorming/passing-on-questions.md) to distinguish improving one reminder from improving how agents choose what to pass on, when and in what form.
-- [ ] Use the [agent-memory landscape](../../agentic-systems/comparisons/memory/agent-memory-landscape.md) to identify design alternatives. Its mechanism counts cannot establish how much memory helps. Connect [the four requirements for using memory](../../theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md) to [context costs](../../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) and [degradation even when the evidence fits](../../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md).
-- [ ] Relate [changes across forms](../../theory/treat-continual-learning-as-representational-form-coevolution.md) to the [cost of alternative techniques](../decomposition-and-search/techniques-for-finding-a-better-system.md). Include the costs of keeping representations current and checking what an edit affects.
+- [x] Explain [why the program needs memory research](./why-the-program-needs-memory-research.md). The [public topic page](../../agentic-systems/topics/memory.md) connects the program to the comparisons and asks which work each design saves.
+- [x] Work through [a second discovery](./brainstorming/memory-map.md) using the lead replacement. One link found a document with three uses. A document search and a phrase search exposed different candidates. This is a retrospective example, not a test of agent initiative.
+- [x] Compare delivery to an editor with delivery to a later reader. Use the [memory landscape](../../agentic-systems/comparisons/memory/agent-memory-landscape.md) and [correction comparison](../../agentic-systems/comparisons/memory/correction-propagation.md) for design alternatives, not estimates of benefit. Apply the four use-time checks to a missed correction.
+- [x] Compare the cost of recording each use, reading referring documents and searching at correction time. Distinguish software selecting a passage from an editor deciding whether to change it.
+- [x] Keep the comparison in the workshop for now. The library already treats [when to supply a lesson](../../theory/promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md) and [what a linked note needs to retain](../../theory/linked-note-durable-payload-is-what-consumption-path-cannot-supply.md). The open question is [how agents improve their next choice](./brainstorming/passing-on-questions.md), not whether a link guarantees repair. Revisit a theory note if we can explain what lets them make that choice better across different cases.
+**Parked in [Agent memory design](../agent-memory-design/2026-12-21-utility-of-agent-memory.md):** when is it worth paying to avoid repeated LLM inference? This investigation is not required for the rewrite. The operator declined the proposed build-dependency experiment; leave it closed.
 - [ ] Decide whether this synthesis earns a separate theory note once the programme rewrite shows what remains unexplained. The operator declined the proposed build-dependency experiment because it tests only one decomposition in a large design space. Leave it closed.
 
 ## 3. Revise the articles

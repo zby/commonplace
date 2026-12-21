@@ -12,12 +12,13 @@ The wording decision took one workshop. Applying it affects theory notes, articl
 | [Theory building and selection-based learning](../theory-building-and-selection-based-learning/README.md) | Its draft description was deleted on 18 December 2026; [the sections still needed](./material-from-the-draft-description.md) are here. The lead article now states the research program. |
 | [Decomposition and search](../decomposition-and-search/README.md) | Draw on the comparison of costs when explaining how a learner might choose representations. The wider inquiry can continue independently. |
 
-## Next: what should agents pass on?
+## From the research program to the companion articles
 
-The [article](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) separates progress at fixed weights from the value of the same record across upgrades. Explore [how agents could learn to pass discoveries on](./brainstorming/passing-on-questions.md) in step 2. See the [brainstorming index](./brainstorming/README.md) for other open questions.
+The [article](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) separates progress at fixed weights from the value of the same record across upgrades. The [worked comparison](./brainstorming/memory-map.md) asks what an author should record to help a later editor. Next, check how the [companion articles](./plan.md#3-revise-the-articles) relate to the lead. The [open research questions](./brainstorming/README.md) can continue separately.
 
 | File | Role |
 |---|---|
+| [Why the program needs memory research](./why-the-program-needs-memory-research.md) | What work a successor can avoid, and how to distinguish choosing a useful example from improving how agents handle later discoveries. |
 | [Historical replay](./historical-replay/README.md) | Two fresh readers reconsidered the earlier drafts. Both questioned the second draft’s treatment of its source. Neither diagnosed competing responsibilities across the pair. The invitation supplied the decision to look again; see [why removing the operator can hide missed problems](../../theory/removing-the-operator-can-hide-missed-problems.md). |
 | [Commission for the draft article](./commission-for-the-draft-article.md) | The handoff: what the draft must do, keep and exclude. Start here. |
 | [Material for the draft article](./material-for-the-draft-article.md) | The proposals, a suggested outline, the opposing position, the evidence and a reading list |

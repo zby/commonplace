@@ -19,11 +19,18 @@ The economic case explains why a copy may earn its cost. It does not make the co
 
 Checkability does not require a fully symbolic payload. For example, a deterministic generator can reproduce a natural-language paragraph byte for byte inside a delimited region bound to its source. The payload remains natural language, while its envelope and validation path are symbolic. The retained artifact therefore has mixed [representational form](./definitions/representational-form.md). Fully symbolic content is one implementation, not a consequence of checkability alone.
 
-The economic and safety constraints remain distinct. Materialization pulls repeated derivation out of the model's bounded call. Validation compares the cache with the source at check time; an explicit reuse and refresh policy keeps the cache subordinate without implying continuous freshness.
+The economic and safety constraints remain distinct. A stored answer can spare the model a repeated derivation if the model uses it instead. Validation compares the cache with the source at check time; an explicit reuse and refresh policy keeps the cache subordinate without implying continuous freshness.
 
-## An instance, a broader pattern, and a non-instance
+## A checked shortcut that readers still checked
 
-- **Instance — a `mark` on a tag README.** A scoped file sweep can recover the answer that `complete` materializes for an agent to read: whether the head reaches every member in one hop. A validator re-derives the answer and rejects a false mark; the [`tag-readme` type spec](../types/tag-readme.md) defines the contract.
+Commonplace once let authors [mark a topic page complete](../reference/adr/superseded/090-one-completeness-mark-reaches-members-in-one-hop.md). Software checked that the page covered every tagged document, directly or through a linked topic page. An agent looking for all the documents could skip a separate search.
+
+The operator saw agents searching anyway. Authors still had to maintain coverage, but the check didn’t reliably save readers a lookup. [Commonplace retired the mark](../reference/adr/140-tag-heads-are-selective.md). Authors now recommend useful starting points. Readers who need every member can ask a program to list them or consult the published listing.
+
+The check answered “Does this page cover every member?” It couldn’t answer “How much work did readers avoid?” Even an avoided lookup need not save a whole LLM call. To estimate the saving, compare the model work required to get the same answer with and without the shortcut.
+
+## Two related uses of stored results
+
 - **Broader pattern — [frontloading spares execution context](./frontloading-spares-execution-context.md).** Frontloading precomputes or generates parts of a call whose inputs are already known, so the call reads an answer instead of doing the work. The inserted material need not be a copy of a derived value, while this note concerns the narrower store-versus-recompute choice.
 - **Non-instance — a content-hash anchor.** A content-hash anchor records an unrecoverable past state so code can detect later divergence. Its value lies in preserving that historical record, not in caching the answer to a recoverable current query for a model reader.
 

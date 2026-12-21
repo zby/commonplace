@@ -38,7 +38,7 @@ Could the same questions help here? When the author copied the advice, the conne
 
 That gives us places to intervene, not a way to choose among them. How often does the advice change? If changes are rare, searching for copies at correction time might cost less than maintaining links. How many copies would that search miss? What if the source is right in general but the instruction records a deliberate exception?
 
-Here the choice isn’t where to repeat the review question. It’s whether to record a dependency, search at correction time or leave the decision to a later reader. See [the memory map](./memory-map.md) for alternatives to check against actual systems.
+Here the choice isn’t where to repeat the review question. It’s whether to record a dependency, search at correction time or leave the decision to a later reader. [The lead article replacement](./memory-map.md) gives us a real case: one document link, three uses and two attributions that a redirect wouldn’t fix.
 
 ## What would change our minds?
 

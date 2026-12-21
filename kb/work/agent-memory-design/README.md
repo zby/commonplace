@@ -1,47 +1,33 @@
-# Workshop: Agent Memory Design
+# Agent memory design
 
-## Question
+**Parked, 21 December 2026.** What should an agent leave behind so that a successor can do better work within its budget? This workshop develops revisions and companions to [Designing a Memory System for LLM-Based Agents](../../theory/designing-agent-memory-systems.md). It does not prescribe a memory architecture or commission experiments.
 
-What needs to change around [Designing a Memory System for LLM-Based Agents](../../theory/designing-agent-memory-systems.md) now that the first design study exists as a durable synthesis note?
+## Where the design stands
 
-## Why this workshop is back
+The first workshop produced a design study in April 2026. The [current study](../../theory/designing-agent-memory-systems.md#start-with-consumers) starts with the people, agents and programs that will use a memory. It maps requirements rather than proposing a fixed set of layers. The [checklist](../../notes/checklist-for-agentic-memory-systems.md) turns those requirements into questions about particular designs.
 
-The original `agent-memory-design` workshop closed on 2026-04-23 by promoting its coherent argument into `kb/notes/designing-agent-memory-systems.md` with the `synthesis` trait. That was the right closure for the first pass: the workshop had become one durable design study.
-
-The note is now active again as an object of discussion. New questions are appearing around scope, connect-report application, silent-failure extraction, store-everything assumptions, and whether the architecture is software-specific or general across agent work surfaces. Those questions should not bloat the library note directly. They need a workshop where alternatives, objections, and candidate revisions can accumulate before promotion.
-
-This reopened workshop is therefore a **continuation workshop**, not a rollback of the prior closure. The promoted note remains the current library artifact; this space holds discussion material around its next revision or extracted companion notes.
-
-## Current artifact
-
-- [Designing a Memory System for LLM-Based Agents](../../theory/designing-agent-memory-systems.md) — current synthesis note under discussion.
-- [Connection report](../../reports/cache/connect/notes/designing-agent-memory-systems.connect.md) — applied on 2026-04-23 as outbound links, reverse links, and index placements.
-- [Input-vs-output-driven memory](../input-vs-output-driven-memory/README.md) — upstream workshop asking whether memory design should start from observed inputs or output requirements.
-- [Life-cycle management](../lifecycle-management/README.md) — records the first closure of `agent-memory-design` as a single-file promotion with a `synthesis` trait.
+Use the [memory topic page](../../agentic-systems/topics/memory.md) for comparisons of actual systems. The comparisons identify alternatives. Seeing how a system delivers a reminder does not tell us whether the reminder helped, or what it cost to maintain.
 
 ## Discussion threads
 
-1. **Scope generality.** The note has moved from software-project examples toward a broader "agent work surface" framing. Check whether that generality is earned or whether some mechanisms still depend on software-specific artifacts.
-2. **Store-everything premise.** Clarify how this design relates to output-driven memory. Is store-everything a capture substrate, a temporary bootstrap, or a stable architectural commitment?
-3. **Observation taxonomy.** Decide whether silent failures belong as a first-class extraction type alongside corrections, preferences, procedures, and discoveries, or whether they should sit under a broader operational-health category.
-4. **Activation machinery.** Make the typed cue index more operational: what fields, matching rules, and priority budgets are minimally required?
-5. **Promotion oracles.** Separate signals that identify candidates from signals that justify promotion into durable artifacts.
-6. **Companion-note extraction.** Identify claims inside the synthesis note that deserve standalone notes because they are being reused as premises elsewhere.
+- **What work is worth preserving?** Start with [the utility problem of agent memory](./2026-12-21-utility-of-agent-memory.md). Keeping a history and investing in a way to reuse earlier reasoning are different decisions. Can agents improve how they make the second one?
+- **What deserves a place in active memory?** The former input-versus-output workshop produced [a criterion based on what the system must serve](../../theory/open-domain-memory-retention-needs-a-declared-output-spec.md). A purpose can guide selection without listing future questions. What evidence should change that purpose or justify keeping an exception? Separate [trust in a candidate from the value of retaining it](../../theory/choosing-what-to-learn-requires-both-validity-and-learning-value-gates.md).
+- **When should a lesson reach an agent?** The [activation argument](../../theory/promotion-selects-for-unreliable-activation-and-the-regress-ends-only.md) asks what would bring a lesson to mind before the agent knows to request it. Compare a standing reminder, a selective warning and no intervention. Which relevant cases would each miss? What else would it interrupt?
+- **What failures leave no correction?** A reader may quietly work around bad advice. Would a separate search for such cases reveal problems ordinary review misses? The [earlier proposal](./2026-04-23-experiment-split.md#experiment-5-silent-failure-extraction) is a starting point, not a result.
+- **Which requirements travel beyond software?** Revisit the [open questions in the study](../../theory/designing-agent-memory-systems.md#what-remains-open). What replaces a failing test or rejected release when the work is evaluating an argument? Who can authorize a change to the instructions?
 
-## Working conventions
+## April 2026 records
 
-- Keep exploratory objections and alternatives here until they are stable enough to revise the note or extract a companion artifact.
-- Do not link from library notes into this workshop; promote first.
-- Prefer dated discussion files when a thread gets substantial, for example `2026-04-23-scope-generalization.md`.
-- When the workshop produces a durable change, record it under "Graduated changes" below before closing or continuing.
+These files address the design as it then stood. In particular, the four layers and typed cue index were candidate solutions. Do not treat calls to implement or test them as the current plan.
 
-## Graduated changes
+| Record | What to revisit |
+|---|---|
+| [Critique](./2026-04-23-critique.md) | Capture versus use, retirement, and assumptions that depend on software projects. |
+| [Grounding report](./2026-04-23-grounding-report.md) | Which requirements had independent support and which belonged to one design. |
+| [Meta-Harness discussion](./2026-04-23-meta-harness-rework-note.md) | When an investigator needs the original trace rather than a summary. For current evidence, see [diagnostic richness](../../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md). |
+| [Candidate extractions](./2026-04-23-extractable-theory-notes.md) | Check what the library already covers before turning an old proposal into a note. |
+| [Experiment split](./2026-04-23-experiment-split.md) | Separate questions about capture, delivery, behavior and cost. No results are implied. |
 
-- None yet for the reopened workshop.
+## When to close
 
-## What would close this workshop
-
-This continuation closes when either:
-
-- the next revision of `designing-agent-memory-systems.md` absorbs the active discussion threads and no residual questions remain, or
-- the active threads split into standalone notes/workshops and this directory no longer has a coherent center.
+Keep substantial discussions in dated files. Record any resulting library change here. Close when the study and checklist cover the conclusions worth keeping and each remaining question has been dropped or moved to an identified home. The [life-cycle workshop](../lifecycle-management/README.md) records why the first study stayed together.

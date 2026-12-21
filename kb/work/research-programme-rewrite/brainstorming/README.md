@@ -11,7 +11,7 @@ The [article](../../../articles/what-should-one-generation-of-ai-agents-leave-fo
 - [When to reconsider](./when-to-reconsider.md) — did the agent miss the evidence, lack permission or decide the investigation wasn’t worth it? Count settled decisions reopened for nothing.
 - [Inherited constraints](./inherited-constraints.md) — does a rule hide better alternatives? Does the history of failures still discourage them after the rule goes?
 - [New uses of old records](./new-uses-of-old-records.md) — when does a rejected alternative become useful? The article uses the upgrade example. Keep the comparisons here.
-- [Memory map](./memory-map.md) — find contrasting ways to propagate a correction. What happens to advice copied before the correction?
+- [What should an author record now to make a later correction cheaper?](./memory-map.md) — one link found three uses in the bootstrap article. When is a full read enough, and what should stay available during repair?
 
 ## Keep for designing comparisons
 

@@ -1,9 +1,18 @@
 # Agent Memory
 
-Agent memory is retained information that can become available to later work.
-The research problem is not just where information is stored: it is how
-information is admitted, selected, revised and consumed under a limited
-context budget.
+An agent spends an afternoon tracing a failure to a missing check. What
+should it leave for the next agent? The full investigation, a short
+explanation, a check that runs automatically, or some combination of the three?
+
+The full record may let a successor reconstruct the answer. The explanation
+may save it that work. A program may catch the next occurrence without a
+model call. But what if the next failure looks different, or the explanation
+turns out to be wrong?
+
+Commonplace’s [research program](../../reference/commonplace-declared-frame.md#research-focus)
+asks how agents can learn to represent knowledge for uses they cannot
+anticipate. We compare memory systems to find out what choices agents have:
+what to keep, how to bring it to the right decision and how to correct it.
 
 Start with the [agent-memory landscape](../comparisons/memory/agent-memory-landscape.md),
 a source-grounded snapshot of 243 analyses from November 2026. Use the
@@ -23,16 +32,28 @@ an architectural claim.
 
 ## Research questions
 
-Admission, selection and correction are separate choices whose interactions
-need investigation. The [future-work agenda](./README.md#future-work) proposes
-delivery and correction tests; the existing comparisons supply candidate
-mechanisms, not proof that every combination works.
+### What work does memory save?
+
+Compare [three ways to get an answer](../../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md):
+ask a model to derive it, have ordinary software compute it on demand, or
+reuse an earlier result. If the agent reads an answer and repeats the whole
+investigation anyway, what did storing it buy?
+
+Look for work that shifted to someone else. A summary may spare a reader
+several model calls but require another agent to review it after each change.
+A standing reminder costs attention on every task, including those where it
+never helps. Even when the whole history fits, [a model may overlook the
+relevant passage](../../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md).
+
+The [design study](../../theory/designing-agent-memory-systems.md) starts
+with who needs the result. The [future-work agenda](./README.md#future-work)
+proposes tests of delivery and correction.
 
 ### What information is retained?
 
-Distinguish raw conversations, extracted facts, summaries, procedures and
-derived representations. A storage format does not by itself explain what
-later work can use. The [memory accounts](../comparisons/memory/systems.md)
+Distinguish a record of what happened from the conclusions and procedures
+derived from it. Can a successor [find, load, combine and judge](../../theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md#four-tests-for-remembered-knowledge)
+what it needs within the task’s budget? The [memory accounts](../comparisons/memory/systems.md)
 trace retained objects and consumers; the
 [landscape's curation discussion](../comparisons/memory/agent-memory-landscape.md#curation-changing-retained-content-does-not-certify-new-knowledge)
 compares the transformations identified in its frozen population.
@@ -70,7 +91,7 @@ Can automatic injection coexist with reliable withdrawal of stale context?
 ### How does experience modify future behavior?
 
 Retaining a trace does not establish that later behavior changes.
-The [trace-learning discussion](../comparisons/memory/agent-memory-landscape.md#trace-learning-widely-wired-uneven-in-depth)
+The [trace-learning discussion](../comparisons/memory/agent-memory-landscape.md#trace-learning-one-classification-different-durable-changes)
 distinguishes wired update routes and their limits. Follow the
 [Workflow & Recovery topic](./workflow.md) when the experience comes from a
 multi-step run, and [Knowledge & Verification](./epistemic.md) when a retained
@@ -81,8 +102,14 @@ conclusion must be checked before reliance.
 A retrieval route, an observed read and a controlled improvement are separate
 findings. The frozen landscape distinguishes
 [static wiring from narrow observations of experiment artifacts](../comparisons/memory/agent-memory-landscape.md#wiring-dominates-the-observation-exception-is-narrow);
-neither establishes causal performance improvement. Experiments need to measure
-downstream decisions and compare conditions with and without the memory route.
+neither establishes causal performance improvement.
+
+Compare later work with and without the proposed aid. Give both groups the
+original records if the question is what a summary adds. At comparable
+quality, count the model calls and tokens spent producing, finding, checking
+and using the summary, including retries. Track human judgment and ordinary
+computation separately. At a fixed budget, what could agents accomplish
+that they couldn’t afford before?
 
 ## Find systems and data
 
