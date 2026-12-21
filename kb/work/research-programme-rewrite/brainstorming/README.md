@@ -8,6 +8,8 @@ On 19 December 2026 the operator asked for brainstorming notes after Gemini 4 Ne
 
 ## Which seeds still matter after the 20 December rewrite?
 
+[Can agents improve how they make further discoveries?](./recursive-application.md) asks whether the third conjecture needs a separate mechanism or whether agents can apply the first two to their own methods. What would distinguish that from reusing one lesson in a new domain?
+
 The [merged draft](../draft-research-article.md#what-happens-when-a-stronger-model-arrives) puts [new uses of old records](./new-uses-of-old-records.md) at the center. [What to question](./what-to-question.md) explores one mechanism: can agents use earlier failures to improve how later discoveries reach the people who need them? The [third conjecture](../draft-research-article.md#3-method-change-can-agents-discover-what-to-investigate-next) asks whether changes agents devise help uncover different defects on later work.
 
 - **Still open:** retention and criticism now have comparisons. Can we recognize equally good judgments, count upkeep and detect missed failures? The model-and-system question remains: which insights did the agent have to supply?
@@ -22,6 +24,7 @@ The article should explain why each difficulty matters to the program. These see
 - [When to reconsider](./when-to-reconsider.md) — what prompts an agent to interrupt ordinary work and exercise a critical ability it already has?
 - [What the test supplies](./what-the-test-supplies.md) — which decisions did we make for the agent even if we supplied no answer?
 - [New uses of old records](./new-uses-of-old-records.md) — could a stronger model extract a new benefit from the history of a procedure it no longer needs?
+- [Inherited constraints](./inherited-constraints.md) — can a rule that protected earlier work prevent a successor from demonstrating a better approach?
 
 ## Who supplied what?
 
