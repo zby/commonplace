@@ -10,6 +10,8 @@ On 19 December 2026 the operator asked for brainstorming notes after Gemini 4 Ne
 
 [Can agents improve how they make further discoveries?](./recursive-application.md) asks whether the third conjecture needs a separate mechanism or whether agents can apply the first two to their own methods. What would distinguish that from reusing one lesson in a new domain?
 
+[What would count as a better improver?](./what-would-count-as-a-better-improver.md) separates three questions about the third conjecture: did a tool help with a later repair, did the whole sequence pay, and who decided what to investigate?
+
 The [merged draft](../draft-research-article.md#what-happens-when-a-stronger-model-arrives) puts [new uses of old records](./new-uses-of-old-records.md) at the center. [What to question](./what-to-question.md) explores one mechanism: can agents use earlier failures to improve how later discoveries reach the people who need them? The [third conjecture](../draft-research-article.md#3-method-change-can-agents-discover-what-to-investigate-next) asks whether changes agents devise help uncover different defects on later work.
 
 - **Still open:** retention and criticism now have comparisons. Can we recognize equally good judgments, count upkeep and detect missed failures? The model-and-system question remains: which insights did the agent have to supply?
