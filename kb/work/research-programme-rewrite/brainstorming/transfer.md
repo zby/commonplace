@@ -2,7 +2,7 @@
 
 Suppose an agent challenges a proposed shortcut without being prompted. It asks for evidence that readers save time. The operator used to supply that question. What changed?
 
-The [removal test](../../../articles/bootstrapping-autonomous-selection-based-learning.md#the-bootstrap) asks whether a kind of decision can move. Three histories could produce the same successful update:
+The [removal test](../../../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md#the-bootstrap) asks whether a kind of decision can move. Three histories could produce the same successful update:
 
 1. The model could always do it. The operator stopped intervening.
 2. The record now says to time every shortcut. The agent applied a rule.

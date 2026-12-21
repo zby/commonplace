@@ -6,6 +6,7 @@ Short replies, examples and comparisons worth retrieving as written. See the [co
 - [Checklist for Agentic Memory Systems](./checklist-for-agentic-memory-systems.md)
 - [Epiplexity by example: what entropy and complexity miss](./epiplexity-by-example-what-entropy-and-complexity-miss.md)
 - [How can a skill budget tool calls across harnesses?](./how-can-a-skill-budget-tool-calls-across-harnesses.md)
+- [How can Commonplace bootstrap an autonomous improvement loop?](./how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md)
 - [How could we tell if language models lack a necessary capacity?](./how-could-we-tell-if-language-models-lack-a-necessary-capacity.md)
 - [How tag heads compare to Maps of Content](./how-tag-heads-compare-to-maps-of-content.md)
 - [Should you keep a simple harness and wait for a better model?](./should-you-keep-a-simple-harness-and-wait-for-a-better-model.md)

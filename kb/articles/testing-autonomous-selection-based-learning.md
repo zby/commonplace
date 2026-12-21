@@ -206,7 +206,7 @@ model-drafted repairs *is* inside it, making the run human-assisted.
 
 ## Why the development path matters
 
-The [bootstrap proposal](./bootstrapping-autonomous-selection-based-learning.md)
+The [bootstrap note](../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md)
 withholds one kind of operator decision at a time and asks whether the
 update still completes. The comparisons above test whether the resulting
 edits improve later work. The practical question is how much human judgment
@@ -249,14 +249,14 @@ is separated from the evidence visible only to the scorer.
 
 ## Where to go next
 
-- [What should one generation of AI agents leave for the next?](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md)
+- [Can fixed-weight AI agents sustain open-ended progress?](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md)
   — what inherited knowledge might add at fixed weights and across model upgrades.
 - [Can an LLM Judge Which Changes Are Worth Making?](./can-an-llm-judge-which-changes-are-worth-making.md)
   — how to separate judging the available facts from finding them.
 - [Selection-based learning](../theory/definitions/selection-based-learning.md)
   and the [loop checks](../theory/definitions/selection-based-learning-checks.md)
   — the analytical view and tests of the particular mechanism studied here.
-- [Bootstrapping an Autonomous Improvement Loop in Commonplace](./bootstrapping-autonomous-selection-based-learning.md)
+- [How can Commonplace bootstrap an autonomous improvement loop?](../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md)
   — how update decisions move from the operator to computation one kind at
   a time, and the removal test that shows a decision has moved.
 - [What does a learning system gain by retaining a theory?](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md)
