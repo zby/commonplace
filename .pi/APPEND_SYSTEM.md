@@ -7,6 +7,20 @@ An analysis needs no `subagent` launches: `commonplace-analysis run` launches
 its own workers through the worker profile's headless harness. Use the
 extension only for work you were commissioned to delegate.
 
+## Named models
+
+Before a native model override, check the exact provider and model in
+`pi --list-models`. A listing does not prove usable quota. Do not silently
+switch providers (for example, from Google to OpenRouter).
+
+If the requested model is unavailable through an authorized native route,
+check `kb/instructions/worker-profiles.yaml` for a matching harness profile.
+For an operator-requested, one-shot verification of public material, consult
+`kb/instructions/verify/SKILL.md` and suggest `commonplace-sub-worker` with
+that profile. Do not launch it automatically. For other tasks report the
+blocker. A headless check cannot replace a required native sub-agent or
+bypass permissions, budget limits or a workflow stop.
+
 ## Dispatch format
 
 - `agent` is an agent definition's name, not `single`, a workflow job name,
