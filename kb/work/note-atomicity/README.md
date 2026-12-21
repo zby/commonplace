@@ -6,9 +6,9 @@ may question the commission but cannot change a note, brief or review status.
 
 **Open as of 2026-12-21.** Asking about deletions separately surfaced
 possible cuts in notes that served one reader task. All four notes flagged
-for cuts have since been revised. Neither batch recommended a split, so we
-still need to test whether the check detects independent reader tasks
-before deciding whether to adopt it.
+for cuts have since been revised. Neither maintenance batch nor the historical comparison produced a split.
+We still lack a case where we independently expect a split. The check
+remains standalone.
 
 ## Pilot
 
@@ -122,19 +122,47 @@ The four notes with suggested cuts were revised without splitting them:
 These revisions went beyond the suggested cuts. The commits do not record
 an accept or reject decision for each recommendation.
 
+## Historical comparison, 2026-12-21
+
+Four independent `pi-astra-6-3` reviews used the criterion at `bf4e4d252`
+in detached worktrees. Each received the contemporary note and inbound
+passages (six referring documents for reachability, four for manifold).
+Only the revised manifold reply declared a brief. Reviewers did not see
+later editorial decisions. Local run archives are under
+`kb/workflow-state/data/current/review/atomicity-pilot-20261221/<revision>/<run>/`.
+
+All four returned KEEP TOGETHER with WARN for cuts. All guards were clean.
+There were no moves, splits or abstentions.
+
+| Revision | Note | Run | What the reviewer would keep and cut |
+|---|---|---|---|
+| `8ad70cff8` | Reachability | `20261221T215153Z` | Keep objections that distinguish printing from selection and possibility from cost. Drop repeated scope bullets and shorten the efficiency discussion. |
+| `0de1e8372` | Reachability | `20261221T215108Z` | Keep the acceptance conditions and limits on what enumeration proves. Trim repeated encoding examples and the duplicate referral to the manifold reply. |
+| `8ad70cff8` | Manifold | `20261221T215108Z` | Keep the qualification about unrolling an algorithm: the counterexample does not refute the model limit. Drop the repeated concession and synthesis analogy. |
+| `0de1e8372` | Manifold | `20261221T215156Z` | Keep the public claim, independent generator and open questions. Shorten the interview and verifier discussion to meet the brief’s 750-word limit. Drop the claim that checking is easier. |
+
+The historical reachability reviewer noticed that the standing question
+promised replies. It defended specific objections as conditions for using
+the proof, not a separate FAQ. Both manifold reviewers kept the distinction
+between judgment and search speed. The later one cited the brief assigning
+test designs to the standing question. These are reasons to keep the
+distinctions without importing the empirical investigation.
+
+The comparison did not establish whether the criterion misses necessary
+splits. Neither historical version had an independently established split
+requirement. A useful next test would pair a known two-task note with a
+one-task note whose qualifications are necessary. No cuts were applied.
+
 ## Proposed next comparison
 
-To check sensitivity to known structural problems, compare historical and revised versions of the
-reachability lemma and manifold reply with contemporaneous links and briefs.
-Withhold the later decisions from reviewers. Check both missed independent
-tasks and unnecessary splits.
-
 The [Develop replay](../develop-skill/purpose-assessment-experiments.md#what-the-citing-note-changes)
-adds a question for this comparison: does a referral to both a proof and
+motivated a question: does a referral to both a proof and
 replies reveal two independent reader tasks, or do the replies supply
 conditions needed to use the proof? Record which passages support each
-judgment. A separate, unrun comparison would vary only the referral, not
-the draft. Neither comparison authorizes changing a citing note.
+judgment. The historical comparison changed both the note and its context.
+To isolate the referral, vary only the two promises of replies in a copy
+of the historical inbound passages. This test remains unrun. Neither
+comparison authorizes changing a citing note.
 
 Close when the operator decides whether to
 adopt, revise or retire the check. Extract any adopted procedure and
