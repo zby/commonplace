@@ -23,7 +23,8 @@ Keep the comparison here rather than adding a theory note. The [utility question
 - [x] Move [bootstrapping an autonomous improvement loop](../../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md) from `kb/articles/` into `kb/notes/`, incorporating representation and indexing changes ([ADR 140](../../reference/adr/140-tag-heads-are-selective.md)) alongside the removal test.
 - [x] Move [testing whether an agent improves its own methods](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md) from `kb/articles/` into `kb/notes/`, tightening the protocol and pruning unrun probe notes.
 - [x] Retire the three September theory-builder companion drafts (*An Automated Software House as a Second Test of a Theory Builder*, *Testing Whether a Theory Builder Learns*, and *Which Existing Self-Improving Systems Are Theory Builders*) with ProperDocs redirects to [software house](../../theory/definitions/software-house.md), the [method-testing note](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md), and the [theory-builder topic guide](../../tags/theory-builder-README.md).
-- [ ] Check [model judgment](../../articles/can-an-llm-judge-which-changes-are-worth-making.md) and [automated review](../../articles/what-an-automated-reviewer-should-measure.md) for narrower wording changes.
+- [x] Move [model judgment](../../notes/can-an-llm-judge-which-changes-are-worth-making.md) from `kb/articles/` into `kb/notes/`, aligning it with [on-balance judgment](../../theory/on-balance-judgment-with-an-llm.md) and trimming duplicate examples.
+- [ ] Check [automated review](../../articles/what-an-automated-reviewer-should-measure.md) for narrower wording changes or placement.
 - [ ] Update the [catalogue](../../articles/README.md). Decide whether older filenames still serve readers. Commit any relocation separately from edits.
 
 ### Remaining checks on supporting notes

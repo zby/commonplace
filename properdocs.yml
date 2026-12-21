@@ -163,6 +163,7 @@ plugins:
         'articles/bootstrapping-the-first-automated-software-house.md': 'notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md'
         'articles/building-a-theory-builder-from-todays-llms.md': 'notes/what-does-a-learning-system-gain-by-retaining-a-theory.md'
         'articles/can-a-theory-builder-running-on-fixed-weight-llms-learn.md': 'notes/what-does-a-learning-system-gain-by-retaining-a-theory.md'
+        'articles/can-an-llm-judge-which-changes-are-worth-making.md': 'notes/can-an-llm-judge-which-changes-are-worth-making.md'
         'articles/conjectural-learning-with-fixed-models.md': 'notes/what-does-a-learning-system-gain-by-retaining-a-theory.md'
         'articles/continual-learning-outside-the-weights.md': 'notes/what-does-a-learning-system-gain-by-retaining-a-theory.md'
         'articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md': 'articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md'

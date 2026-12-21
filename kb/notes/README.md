@@ -3,6 +3,7 @@
 Short replies, examples and comparisons worth retrieving as written. See the [collection contract](./COLLECTION.md) for placement. Looking for the former notes collection? Its design claims are in [Theory](../theory/README.md).
 
 - [Can an agent read an archive larger than its context window?](./can-an-agent-read-an-archive-larger-than-its-context-window.md)
+- [Can an LLM judge which changes are worth making?](./can-an-llm-judge-which-changes-are-worth-making.md)
 - [Checklist for Agentic Memory Systems](./checklist-for-agentic-memory-systems.md)
 - [Epiplexity by example: what entropy and complexity miss](./epiplexity-by-example-what-entropy-and-complexity-miss.md)
 - [How can a skill budget tool calls across harnesses?](./how-can-a-skill-budget-tool-calls-across-harnesses.md)
