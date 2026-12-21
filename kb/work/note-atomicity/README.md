@@ -127,6 +127,15 @@ an accept or reject decision for each recommendation.
 To check sensitivity to known structural problems, compare historical and revised versions of the
 reachability lemma and manifold reply with contemporaneous links and briefs.
 Withhold the later decisions from reviewers. Check both missed independent
-tasks and unnecessary splits. Close when the operator decides whether to
+tasks and unnecessary splits.
+
+The [Develop replay](../develop-skill/purpose-assessment-experiments.md#what-the-citing-note-changes)
+adds a question for this comparison: does a referral to both a proof and
+replies reveal two independent reader tasks, or do the replies supply
+conditions needed to use the proof? Record which passages support each
+judgment. A separate, unrun comparison would vary only the referral, not
+the draft. Neither comparison authorizes changing a citing note.
+
+Close when the operator decides whether to
 adopt, revise or retire the check. Extract any adopted procedure and
 evidence before removing this workshop and its index entry.

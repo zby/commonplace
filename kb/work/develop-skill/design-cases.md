@@ -1,7 +1,8 @@
 # Design cases for the development skill
 
-Questions and proposed tests from independent Astra 6.3 and Gemini 4 Neon
-reviews, 2026-12-19. These are not adopted procedures or trial results.
+The original cases come from independent Astra 6.3 and Gemini 4 Neon
+reviews, 2026-12-19. The referral case comes from the 21 December replay.
+These are proposed tests, not adopted procedures.
 
 ## Route by the decision left open
 
@@ -36,6 +37,22 @@ the operator to reconfirm every settled point.
 | A more tractable thesis emerges | Does it answer the original question or quietly replace it? Identify what the narrower claim leaves unanswered. Repeat [KB orientation](../../instructions/orient-before-writing.md) and [source checks](../../instructions/guard-named-source-dependencies.md) where earlier checks no longer cover the claims. Distinguish missing evidence from contrary evidence. |
 | Four useful treatments emerge | Try a coherent subset and name deferred work. Do not pack leftovers into note three. If no bounded set meets the purpose, report the scope conflict. Decide whether three is a hard limit or a point to seek permission. |
 | Evidence refutes the thesis, or another note already does the job | Recommend no new note. Retain the decisive evidence or existing note, any surviving question and a proposed disposition of the draft. This does not authorize deletion. |
+
+## When a citing note promises more than the proof
+
+In the [reachability replay](./purpose-assessment-experiments.md#what-the-citing-note-changes),
+a question points readers to the draft for both a proof and replies to
+objections. Only the draft is open for editing.
+
+- Which replies supply conditions the proof needs? Which answer a separate
+  reader question? Check whether integrating a reply into the argument
+  still lets a reader following the referral find the answer.
+- Compare keeping the replies here with having the question take them on.
+  What would each reader lose? A referral establishes a current use, not
+  that the current location is best.
+- If the recommendation depends on changing the question, name the affected
+  passages and the additional authorization needed. Do not edit the neighbor
+  or publish a partial change that leaves its promise unmet.
 
 ## One editorial decision, possibly several publication steps
 

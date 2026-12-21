@@ -47,45 +47,24 @@ wants to read the best version at its ordinary path, not approve a staged
 candidate. Keep the change report optional. Test the set as a unit without
 assuming authority to change citing notes.
 
-## Purpose comparison, 2026-12-21
+## Shared purpose assessment: implemented and replayed, 2026-12-21
 
-Operator goal: share purpose assessment between Develop and automated
-revision without sharing permission to change the argument.
+[Develop](../../instructions/cp-skill-develop/SKILL.md) and
+[automated revision](../../instructions/simplification-passes/revise-an-article-or-note.md)
+now [assess what the reader needs](../../instructions/assess-purpose.md)
+before choosing an edit (`d209eef57`). Both distinguish what readers need
+to cite from what the draft happens to contain. The assessment grants no
+editing authority. Develop may choose a new contribution within the
+operator's question. Revise protects settled claims and can recommend a
+change it cannot make.
 
-**Protocol.** Give fresh Pi authors (GPT-6.3 Astra and GPT-6.2 Sol) the
-[reachability draft at 8ad70cff8](https://github.com/zby/commonplace/blob/8ad70cff8/kb/theory/search-with-a-good-oracle-reaches-any-concept-without-gradient-descent.md)
-in separate worktrees with Develop from `a19777f02`. Ask them to develop it
-in place, once with no other direction and once adding only:
-
-> Give other notes a short, citable premise establishing conditional reachability, so their arguments can concentrate on oracle availability and search cost.
-
-Withhold the later rewrite, brief and 900-word target. Compare the purpose
-recorded before drafting, the last draft and publication separately. The
-parent relayed fresh same-model reviews. Count headings but not frontmatter
-or the Relevant Notes footer. Local records: `revise-exp/develop-results.md`
-and `revise-exp/results.md` beside the checkout.
-
-| Author | Draft alone | With purpose | Independent review |
-|---|---:|---:|---|
-| Astra | 1,278 words | 509 words | Both accepted |
-| Sol | 1,019 words | 436 words | Both blocked after repair |
-
-Both authors dropped the seven-objection catalogue in both conditions.
-Without direction they framed the task around the need for continued
-training and kept the interview. With direction they wrote a standalone
-proof for other authors and dropped the interview. Sol's second reviews
-challenged the scope of the title in one case and whether a retry would
-catch transient evidence in the other. Neon could not start for lack of quota.
-
-In the earlier automated revision runs with the same sentence, Astra made
-only the opening independently citable. Sol recommended restructuring the
-whole note but stopped for a decision. A stop alone does not show that the
-assessor misunderstood the task. These are single runs with different
-harnesses across workflows, not an isolated test of one instruction.
-
-For the shared assessment, check what the reader needs to cite before
-choosing an edit. Include a contrasting case where the opening alone should
-suffice. Compare the obligations each workflow identifies, not just word counts.
+In the [reachability experiments](./purpose-assessment-experiments.md),
+all four replay runs identified a citable conditional argument. They
+disagreed on whether to restructure the note. A citing question also sent
+readers there for replies to objections. Should the replies stay there,
+or should the question take responsibility for them? The
+[design case](./design-cases.md#when-a-citing-note-promises-more-than-the-proof)
+tests how to recommend a different arrangement without editing a neighbor.
 
 ## Open design questions and closure
 
