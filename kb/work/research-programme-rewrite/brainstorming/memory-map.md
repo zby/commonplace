@@ -1,6 +1,6 @@
 # Which choice could the memory map change?
 
-The [draft](../draft-research-article.md#what-the-evidence-can-tell-us) now asks whether a diagnosis should reach a reviewer through the instructions or through a search of the history. Which alternatives would the survey put on the table that we might otherwise overlook?
+The [draft](../draft-research-article.md#2-criticism-does-keeping-a-diagnosis-help-next-time) asks why a reviewer would look up the history of a topic page. What alternatives to a standing review question does the survey suggest? Which would change [how agents pass on the next discovery](./passing-on-questions.md)?
 
 Start with a correction: a reviewer discovers that an earlier explanation was wrong. How does the next agent avoid repeating it?
 
