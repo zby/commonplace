@@ -1,113 +1,62 @@
 ---
-description: "Defines resolution-switching as movement among KB views with different scope and detail, then inventories the mechanisms and limits of that qualitative criterion"
+description: "How to test whether readers can reach the evidence behind a decision and find their way back to the alternatives that remain once they’ve checked it."
 type: types/note.md
 traits: [title-as-claim]
 tags: [context-engineering]
 ---
 
-# A knowledge base should support fluid resolution-switching
+# A knowledge base should make it easy to move between overview and detail
 
-A reader using a knowledge base alternates between broad views that expose
-possible routes and narrower views that supply detail. This note calls movement
-between those views **resolution-switching**. Resolution here means the scope
-and detail exposed by a view, not an intrinsic abstraction rank assigned to an
-artifact.
+You’re choosing a walk for Sunday. A local guide lists three routes from the station. The riverside walk looks promising, but there’s a notice beside it: *Check whether the footbridge is open.*
 
-A knowledge base should make task-relevant switches inexpensive in both
-directions. A broad view should lead to specific claims or evidence. A detailed
-artifact should leave a discoverable route back to wider organizing context.
-This is a qualitative design criterion, not yet a metric or a claim that every
-task needs the same sequence of views.
+You open the notice. The bridge is closed until Monday.
 
-## Commonplace mechanisms
+Back at the list, you see the same notice beside the woodland walk. That route uses the bridge too. The ridge walk avoids it.
 
-**Titles, descriptions, and bodies expose different amounts of detail.** A
-claim title carries the assertion. A description adds a fixed routing cue. The
-body supplies the mechanism, qualifications, and evidence. Because a
-[title-as-claim supports traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md),
-a reader can inspect a chain of assertions before choosing which bodies to load.
+Now imagine starting with a search that takes you straight to the closure notice. It tells you exactly when the bridge will reopen, but it doesn’t name the walks that cross it. How would you find out which routes are still an option?
 
-**Indexes and notes expose different scopes.** A curated index groups claims
-and explains their roles in a topic. Following an entry reaches the narrower
-claim and its support. Returning to the index restores the topic-level view.
-Search supplies another broad entry route, while local link-following uses the
-reader's current context. Those routes have [different metadata
-requirements](./link-following-and-search-impose-different-metadata-requirements.md),
-but both can participate in a resolution switch.
+## What changes when you switch views
 
-**Link context preserves bearings during a switch.** A contextual phrase says
-why the target matters in the current argument. It lets a reader move to a
-different scope without reducing the connection to an untyped jump. The link's
-relation does not by itself determine which artifact is more abstract; its role
-is to preserve the task-relative relationship across the transition. This is
-the navigational value of [encoding link strength in position and
-prose](./link-strength-is-encoded-in-position-and-prose.md).
+The overview helped you choose a detail worth checking. The detail changed what you needed from the overview. At first you were comparing walks that looked inviting. Now you’re comparing walks you can actually take.
 
-**Progressive disclosure supplies intermediate views.** Titles, descriptions,
-contextual link phrases, generated summaries, and full bodies can form a cost
-gradient. A reader first inspects a cheaper pointer and loads a more expensive
-view only when needed. The gradient is useful only when each pointer supports a
-sound [decision to follow or skip it](./agents-navigate-by-deciding-what-to-read-next.md).
-[Pointer types trade off specificity, cost, availability, and accuracy](./pointer-design-tradeoffs-in-progressive-disclosure.md).
+Moving between views like these is **resolution-switching**. A view can change in two ways:
 
-## The evaluative criterion
+- **Scope:** the list shows several walks together. A route page shows one.
+- **Detail:** the notice beside a walk flags a possible closure. The full notice gives the dates.
 
-**Resolution-switching fluidity** asks whether a reader can move among the
-views a task needs without paying avoidable transition cost or losing the
-relationship between them. It complements retrieval accuracy: a system may
-retrieve the right detailed artifact yet make its wider context hard to recover,
-or offer an elegant overview that never reaches the required detail.
+You can change one without changing the other. Adding the closure dates to the list gives you more detail about the same set of walks.
 
-The criterion prompts four questions:
+What counts as an overview depends on the question. The route page narrows your choice from three walks to one. For someone planning where to stop along that walk, the same page is an overview of its stages.
 
-- Can a reader choose a narrower target from the broader view without opening
-  every candidate body?
-- Can the reader reach the needed detail without loading unrelated material?
-- After opening the detail, can the reader recover a relevant broader view
-  through an available route such as an authored link, index, or search?
-- Does the transition preserve why the two views belong together for this task?
+## What makes the switch easy?
 
-These questions identify possible friction. They do not yet supply a scoring
-rule or universal threshold.
+**Give readers enough information to choose what to open.** “Check whether the footbridge is open” tells you why the notice matters. “Local news” leaves you to find out.
 
-## Connection to discovery
+In a knowledge base, a [title that states a claim](./title-as-claim-enables-traversal-as-reasoning.md) lets you scan several arguments before choosing which to examine. A short summary can help you [decide whether to read on](./agents-navigate-by-deciding-what-to-read-next.md). There are [trade-offs in what to show in a preview](./pointer-design-tradeoffs-in-progressive-disclosure.md). Longer entries take more time to scan. Even a short summary can go stale. If only the original notice is kept up to date, copying the dates into the route list adds clutter without saving a trip to the notice.
 
-[Recognizing shared structure](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md)
-requires more than navigation. Broad views can place several candidate claims in
-one context, while detailed reads can expose the mechanisms needed for
-comparison. Resolution-switching helps a reader assemble those views; it does
-not perform the recognition or guarantee a discovery.
+**Let readers reach the part they need.** A link to the start of a year’s worth of maintenance notices still leaves you searching for the bridge. For an agent, the cost depends on [the smallest unit its tools can load](./addressability-grain-sets-a-matched-selective-read-floor.md): one notice or the entire log. Retrieving the exact notice solves only half the problem.
 
-## Boundaries
+**Make the wider view reachable from the detail.** The back button takes you to the route list if you came from there. If [a search took you straight to the notice](./link-following-and-search-impose-different-metadata-requirements.md), it takes you back to the search results.
 
-Resolution-switching is not the same as addressability grain. Grain sets the
-smallest amount one access path can retrieve for a matched target;
-resolution-switching asks whether useful views at different scopes exist and
-whether the reader can move among them. It is also distinct from pointer
-accuracy and retrieval recall. Those properties can enable or defeat a switch,
-but none alone establishes bidirectional navigability.
+You could search the guide for the bridge or look up every walk that links to the notice. Either way, a walk that passes *under* the bridge might appear too. Seeing [the words around each mention](./link-strength-is-encoded-in-position-and-prose.md) can save you from opening every route page.
 
-An artifact does not need an outbound link in every case. Backlinks, an index,
-or search may supply the outward route. Nor does every task need to return to a
-broad view after reading detail. Fluidity is relative to the task and to the
-navigation operations actually available to the reader.
+Even a perfect list of walks that cross the bridge leaves out the ridge walk. To find that alternative, open the riverside walk from the list of pages linking to the notice. On the route page, follow “Other walks from this station” to the full list.
 
-## Open questions
+In a knowledge base, a shared tag can take you from one note to a topic index. The closure notice itself needn’t link to every overview where the closure matters.
 
-- Which cost should a measurement use: navigation steps, bytes or tokens read,
-  inference calls, or time to a task-relevant view?
-- How should a test distinguish a genuine dead end from a route intentionally
-  supplied by search or backlinks rather than an authored outbound link?
-- How does the useful number of intermediate views vary with the task and the
-  reader's available operations?
+## How to test a knowledge base
+
+Pick a decision or a claim that could change in light of one fact. Use only the tools available to the intended reader. Set a budget suited to the task, such as time spent, tool calls or tokens read. Can the reader complete each of these trips within that budget?
+
+- **From the overview:** Choose what to check and reach the evidence. Count the false starts and the unrelated material the reader has to load.
+- **From the detail:** Find the wider view, distinguish what depends on the fact from what merely mentions it, and identify which options or conclusions still stand.
+
+If the reader only wants the reopening date, the notice alone is enough. If they’re choosing a walk, [retrieving the right notice is only part of the task](./knowledge-access-architecture-must-be-evaluated-end-to-end.md).
 
 ---
 
 Relevant Notes:
 
-- [Title as claim enables traversal as reasoning](./title-as-claim-enables-traversal-as-reasoning.md) — enables: titles expose assertions as a lower-cost view before a reader loads their full support
-- [Link-following and search impose different metadata requirements](./link-following-and-search-impose-different-metadata-requirements.md) — enables: supplies the two entry routes whose views can differ in scope and context
-- [Link strength is encoded in position and prose](./link-strength-is-encoded-in-position-and-prose.md) — enables: contextual articulation preserves why a target matters across a transition
-- [Pointer design tradeoffs in progressive disclosure](./pointer-design-tradeoffs-in-progressive-disclosure.md) — grounds: supplies the pointer tiers and trade-offs that can form intermediate views
-- [Addressability grain sets a matched selective-read floor](./addressability-grain-sets-a-matched-selective-read-floor.md) — contrasts: grain prices the smallest retrievable matched unit, while resolution-switching evaluates transitions among views
-- [Knowledge-access architecture must be evaluated end to end, not by retrieval alone](./knowledge-access-architecture-must-be-evaluated-end-to-end.md) — extends: places resolution-switching inside a wider task-relative evaluation
+- [Pointer design tradeoffs in progressive disclosure](./pointer-design-tradeoffs-in-progressive-disclosure.md) — grounds: compares the cost and accuracy of titles, descriptions and other previews.
+- [Link strength is encoded in position and prose](./link-strength-is-encoded-in-position-and-prose.md) — extends: shows how the sentence around a link distinguishes reliance on a claim from a passing reference.
+- [Recognition, not linking, is the hard problem in knowledge systems](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md) — contrasts: bringing several claims into view makes comparison possible without guaranteeing that readers will spot a shared pattern.
