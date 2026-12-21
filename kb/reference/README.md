@@ -54,6 +54,7 @@ For exact implementation facts, inspect `src/commonplace/` (or locate the instal
 - [What would `status: current` assert?](./case-studies/what-would-status-current-assert.md) — why the distinction between endorsing a claim and attributing it accurately mattered when Commonplace removed ordinary note status.
 
 - [Where change candidates come from in Commonplace](./case-studies/where-change-candidates-come-from-in-commonplace.md) — how a problem noticed by a check or report becomes a proposed change, and where that still needs a maintainer.
+- [Who reconsidered the two concept formation notes?](./case-studies/who-reconsidered-the-two-concept-formation-notes.md) — what the operator contributed and what fresh readers noticed when invited to reconsider.
 
 ## System-coupled notes and declarations
 
