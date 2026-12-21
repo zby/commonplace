@@ -582,7 +582,8 @@ if frame.removeprefix("Task:\n").startswith("Assess one artifact"):
 def stopping(repo, tmp_path, monkeypatch):
     """The rewrite repository with the revise passes, and a fake whose assessor stops and commissions the rewrite."""
     files = {f"kb/instructions/simplification-passes/{p.name}": p.read_text(encoding="utf-8") for p in PASSES.glob("*.md")}
-    files[FIX] = (REPO_ROOT / FIX).read_text(encoding="utf-8")
+    for rel in (FIX, "kb/instructions/assess-purpose.md"):
+        files[rel] = (REPO_ROOT / rel).read_text(encoding="utf-8")
     for rel, text in files.items():
         (repo[0] / rel).parent.mkdir(parents=True, exist_ok=True)
         (repo[0] / rel).write_text(text, encoding="utf-8", newline="\n")

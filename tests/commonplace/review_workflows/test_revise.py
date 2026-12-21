@@ -195,7 +195,8 @@ def repo(tmp_path, monkeypatch):
     files = {rel: (REPO_ROOT / rel).read_text(encoding="utf-8")
              for rel in (*NOTE_TYPE_SPECS, "kb/workflow-state/.gitignore")}
     files |= {f"kb/instructions/simplification-passes/{p.name}": p.read_text(encoding="utf-8") for p in PASSES.glob("*.md")}
-    files |= {rel: (REPO_ROOT / rel).read_text(encoding="utf-8") for rel in (*EDIT_TYPES, FIX)}
+    files |= {rel: (REPO_ROOT / rel).read_text(encoding="utf-8")
+              for rel in (*EDIT_TYPES, FIX, "kb/instructions/assess-purpose.md")}
     files |= {"kb/instructions/worker-profiles.yaml": PROFILES, "kb/notes/COLLECTION.md": "# Notes\n"}
     for rel, text in files.items():
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -400,6 +401,7 @@ def test_fixed_single_pass_has_no_planner_dependency_and_publishes_without_a_sto
     assert call["inputs"]["must-keep"] == "- Alpha body holds.\n"
     assert call["inputs"]["execution"] == (repo[0] / "kb" / revise_module.EXECUTION_REL).read_text()
     assert "passes" not in call["inputs"]
+    assert "purpose-assessment" not in call["inputs"]
 
 
 def test_an_unchanged_candidate_publishes_nothing(repo, capsys, tmp_path):
@@ -774,6 +776,7 @@ def test_brief_is_captured_for_assessment_passes_lists_and_apply(repo, capsys):
     assert all(c["inputs"]["brief"] == brief.read_text() for c in calls)
     assert all("## Headless write briefs" in c["inputs"]["execution"] for c in calls if c["kind"] != "assess")
     [assess] = [c for c in calls if c["kind"] == "assess"]
+    assert assess["inputs"]["purpose-assessment"] == (PASSES.parent / "assess-purpose.md").read_text()
     assert "The plan starts from the brief" in assess["inputs"]["criterion"], \
         "the planning instruction tells the assessor to add to the brief's Must keep, not restate it"
     assert ready["outcome"] == "completed" and ready["published"] and len(ready["publications"]) == 1
@@ -1563,7 +1566,10 @@ def test_full_reviews_then_assesses_with_findings_and_depth_one_reports(reviewed
     assert not (bundle / "high-impact-simplification-synthesis.md").exists(), "the synthesis publishes no result"
     assert (store / "kb/types/note.md").is_file() and (store / "kb/notes/COLLECTION.md").is_file(), \
         "the type and collection reviews run though their criteria declare no depth"
-    [call] = [c for c in captured_inputs(repo[2]) if c["kind"] == "assess"]
+    [stop, call] = [c for c in captured_inputs(repo[2]) if c["kind"] in ("stop-check", "assess")]
+    for assessment in (stop, call):
+        assert assessment["inputs"]["purpose-assessment"] == (PASSES.parent / "assess-purpose.md").read_text()
+        assert assessment["inputs"]["purpose"] == "p"
     assert call["inputs"]["finding-1"] == (store / "prose/warned.md").read_text()
     assert "finding-2" not in call["inputs"]
     reports = sorted(text for name, text in call["inputs"].items() if name.startswith("report-"))

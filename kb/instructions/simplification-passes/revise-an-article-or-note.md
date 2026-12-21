@@ -14,10 +14,12 @@ instead of assessing again.
 
 ## Prerequisites
 
-- A purpose in one line: who the reader is and what they should notice or be
-  able to do. If the operator named only the artifact, propose the purpose
-  at the top of the assessment and proceed under it; the operator corrects
-  it if it is wrong.
+- Before each assessment, including the stop check, apply
+  [Assess what the reader needs](../assess-purpose.md) (headless input
+  `purpose-assessment`). Start the assessment with the result. If no purpose
+  was supplied, propose one and proceed under it, subject to the brief and
+  stop rules. Use the supplied or proposed purpose in the plan. Keep the
+  reasoning in the assessment.
 - The artifact's claims are settled. A claim in dispute goes to the operator
   as a question, not into a pass.
 
@@ -42,7 +44,9 @@ instead of assessing again.
 
    Before recommending a claim decision, distinguish a missing passage in an already-cited ingest from a passage that does not support the inference. For the former, list distinct `evidence-gaps` in priority order: the exact repository-relative ingest path and the source-side question. Pause without planning edits; put only independent stop reasons in `stop`. Do not ground or write as assessor. In direct use the calling agent handles the same evidence gap as in [continue a revise pass](../continue-a-revise-pass.md), including the request-wide allowance and targeted review. Run `commonplace-review NOTE --criteria semantic/grounding-alignment --force` for that recheck. Fixed passes do not assess evidence.
 
-   **Stop check.** Passes cannot correct a wrong or unsupported claim.
+   **Stop check.** Rank restructuring against the reader's task even when
+   every individual defect admits a local fix. Apply the choice rules below.
+   Passes cannot correct a wrong or unsupported claim.
    Test the smallest correction against the purpose and write brief. If
    a qualification preserves the thesis and argument structure, treat it
    as a local defect even when several passages need the qualification.
@@ -101,8 +105,11 @@ instead of assessing again.
    Two things the passes cannot own belong in the assessment too. For each
    candidate overclaim, propose whether the sentence is support (may be
    narrowed) or divergence (must be kept); the divergence items become the
-   packets' `Must keep:` line unless the operator objects. And list
-   qualifications that have gone stale against the body: a scope bullet
+   packets' `Must keep:` line unless the operator objects. Tie each inferred
+   protection to the purpose assessment. Protect the claim, not the section
+   merely because it contains that claim. This does not authorize a pass to
+   drop a claim. Also list qualifications that have gone stale against the
+   body: a scope bullet
    qualifying words the body no longer uses, a table cell filed under the
    wrong row, a cross-note ordinal pointing at the wrong list. These are
    claim questions for the operator, applied as their own commits after
@@ -314,7 +321,7 @@ result with an approved finding.
 
 The full procedure (`--full`) reviews the artifact in two phases:
 
-1. Run the applicable critique, friction, premises, grounding-alignment and collection reviews, plus the role report on inbound contexts. Apply only Step 1's stop rules to this evidence; do not plan passes yet. Return any missing-passage questions before proceeding, keeping independent stop reasons separate. For an ordinary stop, return the reason. The run retains the ordinary stopped plan and answers file and launches no further reviews. Otherwise return `stop: null`; the rationale is kept in `artifact/phase-1-assessment.md`.
+1. Run the applicable critique, friction, premises, grounding-alignment and collection reviews, plus the role report on inbound contexts. Assess purpose and apply only Step 1's stop rules to this evidence; do not plan passes yet. Return any missing-passage questions before proceeding, keeping independent stop reasons separate. For an ordinary stop, return the reason. The run retains the ordinary stopped plan and answers file and launches no further reviews. Otherwise return `stop: null`; the rationale is kept in `artifact/phase-1-assessment.md`.
 2. Run the remaining applicable depth-declaring criteria and the type review, then the compression synthesis if there are compression results. Apply the whole of Step 1 to the fresh warn and fail findings, the depth 1 reports, the synthesis and the role report from phase 1. Plan passes on unaffected passages even when a local claim question remains, if the passes serve the purpose.
 
 Both ordinary sweeps publish to the shared store and reuse fresh results. The role report and compression synthesis stay in the run. A review that ends without a result stops the run. After edits, only the criteria whose findings were fixed are re-checked on the published or held text. Every

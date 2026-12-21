@@ -232,6 +232,7 @@ REVIEW_WORKERS = 4
 FOCUSED_PURPOSE ="Apply this one operation as its instruction directs; the operator named no other purpose."
 """The purpose of a one-entry plan made with `--pass` or `--finding` when the operator gives none."""
 INSTRUCTION_REL = f"{PASSES_DIR}/revise-an-article-or-note.md"
+PURPOSE_ASSESSMENT_REL = "instructions/assess-purpose.md"
 EXECUTION_REL = edit_operations.EXECUTION_REL
 ATTEMPTS = 3
 CONVERSATION = "narrow-overclaims"
@@ -602,6 +603,7 @@ The artifact is `{artifact}` in this repository; its text is {artifact_input}. \
 Judge this input text; the file on disk may differ. The instruction is \
 {criterion_input}: do its step 1, the assessment, and nothing after it. The \
 plan is validated and ordinary passes run automatically. \
+First apply {purpose_assessment} and include the result in the assessment. \
 {purpose}{must_keep}{brief}The passes you may recommend are listed in {passes_input}; \
 choose only from them, by name.
 {findings}
@@ -618,7 +620,8 @@ instruction says to stop for an independent reason. {gap_fields} {rewrite_field}
 """
 
 STOP_CHECK_PROMPT = """\
-Assess only whether to stop before the remaining reviews. Apply only the stop-check part of Step 1 in \
+Assess only whether to stop before the remaining reviews. First apply {purpose_assessment} and include \
+the result in the assessment. Then apply only the stop-check part of Step 1 in \
 {criterion_input} to `{artifact}` as captured in {artifact_input}. Do not plan passes. \
 {purpose}{must_keep}{brief}{findings}
 Write the assessment and rationale to {assessment}. Write a YAML mapping to {decision}: \
@@ -668,7 +671,9 @@ def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep
     as a section after them. When there is either, the assessor receives
     them as `earlier-decisions`, and the request is otherwise unchanged.
     """
-    inputs = {"artifact": text, "criterion": (library_root() / INSTRUCTION_REL).read_text(encoding="utf-8"), **brief}
+    root = library_root()
+    inputs = {"artifact": text, "criterion": (root / INSTRUCTION_REL).read_text(encoding="utf-8"),
+              "purpose-assessment": (root / PURPOSE_ASSESSMENT_REL).read_text(encoding="utf-8"), **brief}
     if not stop_only:
         inputs["passes"] = catalog(known if findings else {k: v for k, v in known.items() if not v.responds_to})
     if purpose:
@@ -697,6 +702,7 @@ def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep
         decision=output_ref("decision"),
         problem=PROBLEM_REF, artifact=artifact, artifact_input=input_ref("artifact"),
         criterion_input=input_ref("criterion"), passes_input=input_ref("passes"),
+        purpose_assessment=input_ref("purpose-assessment"),
         purpose=(f"The operator's purpose is {input_ref('purpose')}. " if purpose
                  else "The operator named no purpose: propose one as the instruction directs. "),
         must_keep=(f"The operator's must-keep list for this run is {input_ref(MUST_KEEP)}. " if must_keep
