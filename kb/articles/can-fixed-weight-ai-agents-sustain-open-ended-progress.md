@@ -5,6 +5,8 @@ status: draft
 byline: Zbigniew Lukasiak
 source_notes:
   - kb/reference/commonplace-declared-frame.md
+  - kb/theory/shorter-learning-loops-can-accelerate-discovery.md
+  - kb/theory/treat-continual-learning-as-representational-form-coevolution.md
   - kb/theory/definitions/reflective-system.md
   - kb/theory/reflection-buys-addressability.md
   - kb/theory/reflection-makes-retained-lessons-second-order.md
@@ -50,6 +52,18 @@ This thought experiment replaces a human lifetime with a single day.
 Human scientists face the same constraint on a slower clock. Every generation begins without prior knowledge and has a bounded lifespan to reach an expanding frontier and extend it. Many major intellectual inventions—algebraic notation, calculus, modular software, standardized instruments and structured syntheses—made earlier achievements cheaper to learn, manipulate and build upon.
 
 In human science, however, better books and tools always develop alongside scientists gaining decades of personal experience. Fixed-weight language models separate those two factors. Every session starts with the same weights, so when we hold human help steady, we can observe how far the shared record and tools carry progress on their own. This leads directly to the general question behind our work: **how can a community of bounded intellectual workers sustain open-ended intellectual progress?**
+
+## Why keep the weights fixed?
+
+One of the first things our scientists might try to invent is a cure for amnesia. Why study what they can do without one?
+
+Our immediate reason is practical. We can run experiments with a hosted model whose weights we cannot change, and we lack the computing resources to train a comparable model ourselves. But even with the hardware, we would want to know how quickly the scientists can put a conjecture to the test, find out what they got wrong and try again.
+
+Suppose a laboratory gets inconsistent measurements. The scientists revise the calibration procedure and try it that morning. The discrepancy persists, but now they notice that it follows the order in which they test the samples. They spend the afternoon reversing the order. Running more copies of the morning’s experiment in parallel would not have tested an idea they only got from seeing its results.
+
+An agent might try several revisions of a written procedure in the time it would take to prepare and check one round of training. When each result suggests the next experiment, [a shorter learning loop could accelerate discovery](../theory/shorter-learning-loops-can-accelerate-discovery.md). We might want both: rapid experiments with written procedures, followed by occasional training so the model can apply well-tested lessons without consulting the instructions every time.
+
+We start with fixed weights because the experiment is simpler. We can compare the old and new procedures on the same model. If we change both at once, we also have to find out how much of the gain depends on the new model and procedure working together. We leave [that coevolution](../theory/treat-continual-learning-as-representational-form-coevolution.md) for future work. After a round of training, for example, which instructions should the scientists keep, revise or retire?
 
 ## Commonplace: a laboratory for the fixed-weight predicament
 
