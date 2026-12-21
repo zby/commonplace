@@ -7,8 +7,8 @@ description: "Commission for the bootstrap supplement: explain how Commonplace b
 
 ## Intent
 
-Explain to an external technical reader how Commonplace intends to reach the
-lead article's autonomous proposal-selection loop: start human-assisted and
+Explain to an external technical reader how Commonplace intends to reach an
+autonomous proposal-selection loop: start human-assisted and
 reflective, retain selected updates, let the system build its own software,
 transfer update decisions to computation one kind at a time, and judge
 progress by a removal test with stated failure conditions.
@@ -16,9 +16,8 @@ progress by a removal test with stated failure conditions.
 ## Must keep
 
 - Distinguish the view in `kb/theory/definitions/selection-based-learning.md`
-  from the proposal-selection loop the lead article
-  `continual-learning-with-fixed-model-weights-llm-selected-updates.md`
-  proposes to automate.
+  from the mechanism in
+  `kb/theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md`.
 - Early in the body, state plainly that the full machinery being built is a
   reflective self-improving system, linking the reflective-system
   and self-improving-system definitions. Give the process no short name.
@@ -33,7 +32,7 @@ progress by a removal test with stated failure conditions.
 - Use one example to distinguish correcting a note, changing a method and
   revising the standard for accepting method changes. Better enforcement
   of the same standard does not establish criterion revision.
-- The lead article's boundary: outside input (tasks, bug reports,
+- Keep the autonomy boundary: outside input (tasks, bug reports,
   objections) does not make the loop human-assisted; a person making an
   internal update decision does.
 - Keep the removal test (decisions moved) separate from whether selected

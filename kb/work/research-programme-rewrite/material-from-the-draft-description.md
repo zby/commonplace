@@ -18,7 +18,7 @@ These are questions about particular changes, not deployment tiers. A system tha
 
 **Name the reflective path.** A [reflective system](../../theory/definitions/reflective-system.md) can use a representation of some aspect of itself that tracks and can affect its operation. For example, an installation might inspect the actual instructions that govern its reviews, criticize the stated reason for a check, and select revised instructions that later reviews load. A retrospective essay about the check, disconnected from review practice, would not establish this path. This illustrates the [proposed connection to theory building](../theory-building-and-selection-based-learning/hypotheses.md#working-hypotheses-agent-proposals-not-adopted), not a finding about every installation.
 
-The [main article](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) makes the stronger empirical bet: sustained autonomous improvement with fixed model weights, without a single scalar score, eventually outgrowing the initial human-designed machinery. Describing the system as reflective and as running a proposal-selection loop does not establish that result.
+The [main article](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) makes the stronger empirical bet: sustained autonomous improvement with fixed model weights, without a single scalar score, eventually outgrowing the initial human-designed machinery. Describing the system as reflective and as running a proposal-selection loop does not establish that result.
 
 ## Learning by doing
 

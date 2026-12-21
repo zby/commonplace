@@ -1,6 +1,6 @@
 # Carry the research focus into the theory, articles and navigation
 
-18 December 2026. The operator asked to keep this plan and work through it one step at a time. Codex proposed the sequence below. Fable added step 0 and five items to step 1 on the same day. Updated 19 December 2026. Step 1 is in progress.
+The operator approved one [lead article](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) to replace both the earlier lead and the research-program note. Step 1 is complete. Next: connect the memory research to decisions about what agents leave their successors. The proposed comparisons are research questions, not publication requirements.
 
 Spelling: library notes write "research program"; this workshop's name uses "programme". Use "program" in library text.
 
@@ -15,28 +15,25 @@ Done on 18 December 2026 by Fable (Claude Fable 5.2) at the operator's request.
 
 ## 1. Write the statement of the research program
 
-### Next: assess the trial question and predictions
+### Editorial trials
 
-Read the [commission](./commission-for-the-draft-article.md) and [material](./material-for-the-draft-article.md) before revising. The [draft](./draft-research-article.md) is a candidate lead, not a decision to replace the current one.
+The [commission](./commission-for-the-draft-article.md) and [material](./material-for-the-draft-article.md) record the starting choices. The [article](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) states the result.
 
-- [x] Rewrite the workshop draft (`99dbff2a6`). Replace the broad concept-formation question in [Why might the weights have to change?](./draft-research-article.md#why-might-the-weights-have-to-change). Distinguish the recurring cost of using a concept from the difficulty of finding and assessing it. Explain why reachability alone settles neither. Link to the supporting notes below rather than repeating their arguments. For each addition, name what was cut.
+- [x] Rewrite the workshop draft (`99dbff2a6`). Replace the broad concept-formation question in [Why might the weights have to change?](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#why-might-the-weights-have-to-change). Distinguish the recurring cost of using a concept from the difficulty of finding and assessing it. Explain why reachability alone settles neither. Link to the supporting notes below rather than repeating their arguments. For each addition, name what was cut.
 - [x] Review the rewrite as a whole. Neon questioned whether the predictions address the difficulties raised in the first half. The [brainstorming seeds](./brainstorming/README.md) separate those gaps from questions about examples and framing.
-- [x] Try [three conjectures](./draft-research-article.md#three-conjectures-about-learning-from-ordinary-work) about retention, criticism and method change. Treat transfer as a measure. [Review the seeds](./brainstorming/README.md#what-remains-open). The Niklaus example replaces the FunSearch illustration; the revision episode replaces the hypothetical transfer test. The shorter model questions and retention example make room for the limits of finite demonstrations and the article’s own history.
-- [x] Distinguish fixing a procedure from improving later inquiry. The [third hypothesis](./draft-research-article.md#3-method-change-can-agents-discover-what-to-investigate-next) asks whether the reversal tool helped successors notice what it missed. Treat [how lessons reach later work](./brainstorming/what-to-question.md#a-possible-trio-of-predictions) as one case to explore in step 2.
+- [x] Try [three conjectures](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#three-hypotheses-about-learning-from-ordinary-work) about retention, criticism and method change. Treat transfer as a measure. [Review the seeds](./brainstorming/README.md#what-remains-open). The Niklaus example replaces the FunSearch illustration; the revision episode replaces the hypothetical transfer test. The shorter model questions and retention example make room for the limits of finite demonstrations and the article’s own history.
+- [x] Distinguish fixing a procedure from improving later inquiry. The [third hypothesis](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#3-method-change-can-agents-discover-what-to-investigate-next) asks whether the reversal tool helped successors notice what it missed. Treat [how lessons reach later work](./brainstorming/what-to-question.md#a-possible-trio-of-predictions) as one case to explore in step 2.
 
 ### Decisions and placement
 
-- [ ] Before publication, replace workshop links to the [revision episode](./automated-vs-role-first-revision-episode.md) and [replay](./historical-replay/README.md) with durable evidence if cited. Preserve [who supplied what](./brainstorming/README.md#who-supplied-what) in the article without linking into the workshop.
+- [x] Place the finished text in Articles as the circulating lead draft. It keeps three hypotheses and measures transfer separately. A working paper or frozen publication requires a separate status decision.
+- [x] Replace workshop citations with the [revision and replay case study](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md). Credit the operator and drafting agent in the article.
+- [x] Retire both predecessors and redirect their addresses to the lead. The [three comparisons about retaining a theory](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md) and the [four conditions](../../theory/definitions/theory-builder.md) remain available. The old claim about prompts lacking formal semantics is not carried forward.
+- [x] Leave Collins out of the article. The handover example uses Naur.
 
-- [x] Merge the two workshop drafts around cumulative intellectual development. The wiki is the first realization. Distinguish the fixed-weight bet from [what stronger models can do with the same record](./brainstorming/new-uses-of-old-records.md).
-- [ ] Obtain the operator’s [reserved decisions](./commission-for-the-draft-article.md#reserved-decisions): the smaller conjectures, the role of transfer, the title, audience and destination.
-- [ ] Revise the draft after the ruling and place it. The operator is considering whether it replaces [the lead article](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md). Keep it short: each addition is paired with a removal, and claims that can stand alone move into theory notes. See [keeping the article short](./keeping-the-article-short.md).
-- [ ] Rework or retire [the earlier programme note](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) to agree. If it is renamed, use `commonplace-relocate-note` and commit the result alone, before any content edit. On 18 December 2026, 26 files linked to the note. Six links use anchors: `#three-conjectures` (3), `#research-program-and-development-path` (2) and `#evidence` (1). Keep those headings or update the six links.
-- [ ] Remove the note's statement that a prompt program "has no formal semantics", which [another note](../../theory/prompting-changes-failure-diagnosis-with-the-semantic-reference.md) contradicts.
-- [ ] Ingest Collins on tacit knowledge if the statement is to cite it. Naur on programming as theory building is already ingested and answered by two notes; see [keeping the article short](./keeping-the-article-short.md#2-a-record-built-by-participants-who-keep-learning-does-not-show-that-its-form-suffices).
 ### Completed work and supporting theory
 
-- [x] Write the [first draft](./draft-research-article.md) and revise it as a candidate lead after independent reviews (`fde140ba3`).
+- [x] Write the [first draft](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) and revise it as a candidate lead after independent reviews (`fde140ba3`).
 - [x] Write [the case for weight updates based on recurring costs](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) from [its commission](./commission-for-the-note-on-weight-updates-and-cost.md). Shorten the draft’s weight-update section and link it to the cost note and the original question.
 - [x] Argue that concept formation is possible without gradient descent. Done on 18 December 2026 in `d436752b3`, then refocused and retitled on 19 December 2026 (`bd4d51d99`..`994901716`; method comparison recorded in [automated vs. role-first revision episode](./automated-vs-role-first-revision-episode.md)):
   - [Generate and verify with a good oracle reaches any finite configuration](../../theory/generate-and-verify-reaches-any-finite-configuration.md): the classical CS reachability lemma. Needs no LLM, covers rules, programs, and finite-precision weights alike, and moves the dispute to verification and search cost.
@@ -55,7 +52,7 @@ Read the [commission](./commission-for-the-draft-article.md) and [material](./ma
 - [ ] Check the [FunSearch ingest](../../sources/mathematical-discoveries-program-search-large-language-models.ingest.md) for direct support for scoring intermediate constructions before the record was broken. Retain a supporting passage or narrow the statement in the reachability note.
 - [ ] Cite [LLMs can't jump](../../sources/llms-cant-jump.ingest.md) and [its reply](../../sources/hot-take-llm-can-jump.ingest.md) in the note on impossibility arguments, after reading both ingests. They pose the same relativity question as Misra.
 - [ ] Add the catch on the human record to the Bitter Lesson note, as [proposed](./keeping-the-article-short.md#how-to-apply-it).
-- [ ] Check the notes that cite the old programme.
+- [x] Check direct citations of the retired program and point each to the relevant comparison, framework or current program.
 
 ## 2. Connect memory research to learning how to represent knowledge
 
@@ -70,18 +67,19 @@ How should a learner represent knowledge for unforeseen uses when each use has a
 
 Revisit the order after the first two steps. The [article catalogue](../../articles/README.md) records the current drafts and their status.
 
-- [ ] Reframe [the lead](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md). Present LLM selection without a single score as one approach within the programme.
+- [x] Replace the former lead. The bootstrap and testing articles cover narrower questions about automating decisions.
 - [ ] Present [retaining a theory](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md) as a representation choice with distinct potential benefits and costs.
 - [ ] Show how [bootstrapping](../../articles/bootstrapping-autonomous-selection-based-learning.md) could change how an agent records and uses later discoveries.
 - [ ] Rebuild [the software house argument](../../articles/an-automated-software-house-as-a-second-test-of-a-theory-builder.md) around knowledge needed for unforeseen changes.
 - [ ] Reconcile the [earlier causal tests](../../articles/testing-whether-a-theory-builder-learns.md) with the [current testing article](../../articles/testing-autonomous-selection-based-learning.md). Check the judgment and automated-reviewer drafts for narrower wording changes. Preserve the historical survey as a dated snapshot. Update the catalogue.
-- [ ] Ask the operator before editing the lead. Earlier workshops treated it as the operator's main line and gave agents no authority to change it.
+- [x] Obtain operator approval to replace the lead and the research-program note.
 - [ ] Decide whether to rename files. Five article files and one brief carry "theory-builder" or "selection-based-learning" in their names. A rename is a relocation and is committed alone.
 
 ## 4. Update navigation
 
 - [ ] Check [Consult Commonplace](../../consult.md), [Agentic Systems](../../agentic-systems/README.md) and [Agent Memory](../../agentic-systems/topics/memory.md). Give readers a route between the programme, the design alternatives and the evidence about their effects.
-- [ ] Review the [continual learning](../../tags/continual-learning-README.md), [learning theory](../../tags/learning-theory-README.md) and [theory builder](../../tags/theory-builder-README.md) entry points. Keep the four-condition framework available for analyses. Check where representation choices belong in [the open learning-loop question](../../theory/questions/what-gaps-remain-in-our-learning-loop.md). Check for concurrent edits before changing it.
+- [x] Link the program from the root README, KB home, Articles and relevant topic guides. Keep the four-condition framework available for analyses.
+- [ ] Check where representation choices belong in [the open learning-loop question](../../theory/questions/what-gaps-remain-in-our-learning-loop.md).
 
 ## 5. Close the outstanding workshop work
 

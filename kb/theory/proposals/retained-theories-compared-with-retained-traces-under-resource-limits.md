@@ -11,8 +11,8 @@ three terms for resource comparisons: *trace strategy*, *effective context*,
 and *derived state*. It separates conditions that require intermediate or
 reusable state from the conjecture that retaining theories supplies that
 state efficiently. The terms remain unadopted. The
-[research arrangement](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)
-already states the persistence conjecture without depending on them.
+[research arrangement](../../articles/what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-three-carrying-the-tested-account-across-jobs-saves-work)
+states the persistence conjecture without depending on them.
 
 Adoption would be justified if a comparison needs to distinguish these
 resource conditions repeatedly and ordinary descriptions no longer suffice.
@@ -109,10 +109,7 @@ untested behavior.
 
 The conjecture is that, for some demands, explanatory content preserves more
 of what later decisions need per unit of total cost than competing retained
-forms. Commonplace's [research
-program](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)
-also treats the effect on sample efficiency as an empirical conjecture.
-[Structured shifts](../revising-retained-theory-should-take-fewer-samples-than-reconstruction.md)
+forms. [Structured shifts](../revising-retained-theory-should-take-fewer-samples-than-reconstruction.md)
 may favor reusable explanations when relevant relations survive while other
 features change. Mistaken abstractions can instead cause negative transfer.
 An aggregate may preserve the information needed for a task exactly; derived

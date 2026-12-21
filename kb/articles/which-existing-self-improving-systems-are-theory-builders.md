@@ -7,7 +7,6 @@ source_notes:
   - kb/theory/definitions/theory-builder.md
   - kb/theory/definitions/operative-change.md
   - kb/theory/a-complete-theory-path-does-not-establish-improved-capacity.md
-  - kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md
   - kb/theory/definitions/system-definition-artifact.md
   - kb/theory/evidence/commonplace-revision-used-theory-guided-computational-search.md
 ---

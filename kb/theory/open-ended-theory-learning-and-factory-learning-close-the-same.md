@@ -8,7 +8,7 @@ tags: [self-improving-systems, learning-theory, software-factory, reflection, th
 # Open-ended theory learning and factory learning close the same reflective loop
 
 Two research directions in
-[Commonplace's arrangement](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md),
+[Commonplace's arrangement](./evidence/commonplace-as-a-reflective-system.md),
 in which results persist into later work and the system directs its own
 revisions, look like separate programs. One
 asks how a system acquires, tests, and revises explanatory theories about its

@@ -4,7 +4,6 @@ type: articles/types/article.md
 status: draft
 byline: Zbigniew Lukasiak
 source_notes:
-  - kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md
   - kb/theory/definitions/theory-builder.md
   - kb/theory/definitions/addressable-theory.md
   - kb/theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md
@@ -20,7 +19,7 @@ source_notes:
 A deployed agent system can improve with fixed model weights by keeping the
 updates that win: it proposes changes to its own procedures, checks them,
 and retains the ones that make later work better. The
-[lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
+[bootstrap article](./bootstrapping-autonomous-selection-based-learning.md)
 describes that loop. This article asks a narrower question for a
 maintainer deciding what to build: is it worth paying to also retain an
 explanation of *why* a winning patch works, and to keep testing it? We see
@@ -119,15 +118,14 @@ covers the first: the system states content, acts on it, criticizes what it
 says, and carries the result into the next round. Reflecting on its own
 method is a separate property that a builder may or may not have.
 
-The lead's loop can also select a self-edit without stating why it works.
+A proposal-selection loop can also select a self-edit without stating why it works.
 Keeping "inspect build inputs" because it won a replay is selection of a
 self-edit, not theory building. The bets here concern what the stated
 account adds on top.
 
 ## Status
 
-These three conjectures come from [Commonplace’s earlier theory-builder
-research note](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md).
+These three conjectures predate the current [research program](./what-should-one-generation-of-ai-agents-leave-for-the-next.md).
 They concern the additional choice to retain and criticize theories, not
 every system that selects changes to its own methods. The example is hypothetical and no comparison has been run.
 Commonplace itself is maintained by people and agents together, so its

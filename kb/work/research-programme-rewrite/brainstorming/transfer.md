@@ -14,4 +14,4 @@ The [removal test](../../../articles/bootstrapping-autonomous-selection-based-le
 
 What evidence would expose a missed opportunity when the operator steps back? A later reader complaint might reveal one. Silence might mean there was nothing to fix. When would stalled transfer count against the prediction rather than reflect a lack of relevant work?
 
-The [trial draft](../draft-research-article.md#what-the-evidence-can-tell-us) takes the first option. Keep who decided, what the record contributed and whether later work improved separate. Could our way of measuring transfer [hide occasions the operator would have noticed](../../../theory/removing-the-operator-can-hide-missed-problems.md)?
+The [trial draft](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#what-the-evidence-can-tell-us) takes the first option. Keep who decided, what the record contributed and whether later work improved separate. Could our way of measuring transfer [hide occasions the operator would have noticed](../../../theory/removing-the-operator-can-hide-missed-problems.md)?

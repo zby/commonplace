@@ -22,7 +22,7 @@ source_notes:
 > and counterexamples are welcome on
 > [the repository's GitHub Discussions page](https://github.com/zby/commonplace/discussions).
 
-[The lead article](./what-does-a-learning-system-gain-by-retaining-a-theory.md) bets
+[The companion article](./what-does-a-learning-system-gain-by-retaining-a-theory.md) bets
 that a fully automated theory builder that learns can be made from today's
 fixed-weight LLMs, and tests the bet first with a knowledge base, whose failures are slow
 and partly judged by people. This supplement states a second arrangement: an
@@ -78,8 +78,7 @@ or replaces those that fail; and the result of criticism shapes the next
 conjecture. An automated house meets them when its program theory is written
 down as commitments like the two above, later changes consult them, a broken
 release or a rejected change is traced to a commitment that was wrong, and the
-revised commitment governs the next request. Software failures then do the
-error-elimination step of the lead's cycle.
+revised commitment governs the next request. Software failures then reveal which commitments need revision.
 
 Naur's account is in tension with the first condition. He held that program theory cannot
 be expressed as rules or criteria, and that it is bound to the people who

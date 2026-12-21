@@ -9,6 +9,8 @@ Use this tag for substantive work on how systems learn, verify or improve. It co
 
 Work that meets any of the seven child areas' inclusion rules below also qualifies. That includes definitions, mechanisms and boundary cases, even when the system under study never learns. Mention alone doesn't qualify. For how to design a comparison, see [evaluation](./evaluation-README.md); for what to put in one model call, see [context engineering](./context-engineering-README.md). Neither question alone establishes a learning-theory topic.
 
+[What should one generation of AI agents leave for the next?](../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) introduces Commonplace’s research program on what agents inherit at fixed model weights and across upgrades.
+
 ## Which child area fits?
 
 - [Continual learning](./continual-learning-README.md) — what changes or gets forgotten across successive experiences, in the model's weights or elsewhere?

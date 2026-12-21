@@ -14,7 +14,7 @@ The most we could say after a series of successful comparisons is that we haven�
 
 ## Three hypotheses about what successors can do
 
-Try framing the [draft’s three conjectures](../draft-research-article.md#three-conjectures-about-learning-from-ordinary-work) as hypotheses about where our method might offer an advantage. All three are untested.
+Try framing the [draft’s three conjectures](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#three-hypotheses-about-learning-from-ordinary-work) as hypotheses about where our method might offer an advantage. All three are untested.
 
 1. **Economical inheritance.** Can agents leave a rule and two borderline examples that let successors decide which notes deserve a tag as well as they could by reconstructing a hundred decisions, at lower total cost? A person might still have supplied the decisive distinction.
 2. **Productive criticism.** Can an inherited explanation help successors discover a fault their predecessors didn’t anticipate? Suppose an earlier diagnosis explains why a completeness mark misled us: we checked that information was present, not whether anyone could use it. A successor might ask *when* reviewers see the objections a retrieval tool finds, and discover they arrive after the assessment is written. Would the cases alone or a reminder to question assumptions have worked as well?

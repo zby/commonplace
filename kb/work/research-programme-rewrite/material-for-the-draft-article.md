@@ -86,7 +86,7 @@ Read the first group in full. Use the rest as needed.
 **Start here.**
 
 - [The declared frame](../../reference/commonplace-declared-frame.md): the focus, the boundary and the objective.
-- [The old research note](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md), 2,350 words: what the program said before. Its sections on three conjectures, evidence and scope are the nearest thing to reuse.
+- [The old research note](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md), 2,350 words: what the program said before. Its sections on three conjectures, evidence and scope are the nearest thing to reuse.
 - [The bootstrapping article](../../articles/bootstrapping-autonomous-selection-based-learning.md), 2,250 words: transfer, the removal test and the failure condition.
 - [The consultation record](./consultation-on-the-framing.md): what three critical readings said.
 

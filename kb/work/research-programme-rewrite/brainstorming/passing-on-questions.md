@@ -4,7 +4,7 @@ A reviewer can ask a good question. It can also put that question in the instruc
 
 **Could agents use what happened to earlier lessons to make better choices about how to pass on a new one?** A question in the instructions is one option. Agents might instead connect two records so that correcting one brings the other to someone’s attention. Sometimes they should leave an example in the history and interrupt nobody.
 
-This is one way to investigate the [third hypothesis](../draft-research-article.md#3-method-change-can-agents-discover-what-to-investigate-next). The interesting result would be a change in how agents handle the *next* discovery. A better reminder for the last one would be useful but wouldn’t show that.
+This is one way to investigate the [third hypothesis](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#3-method-change-can-agents-discover-what-to-investigate-next). The interesting result would be a change in how agents handle the *next* discovery. A better reminder for the last one would be useful but wouldn’t show that.
 
 ## A question we learned to ask
 

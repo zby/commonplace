@@ -1,10 +1,10 @@
 # What should agents pass on to their successors?
 
-Start with [Can agents learn how to pass discoveries on to their successors?](./passing-on-questions.md) Improving one review question is useful. Can agents learn enough from its use to handle a different discovery better? This is a candidate for [step 2](../plan.md#2-connect-memory-research-to-learning-how-to-represent-knowledge), not a fourth hypothesis in the [article](../draft-research-article.md).
+Start with [Can agents learn how to pass discoveries on to their successors?](./passing-on-questions.md) Improving one review question is useful. Can agents learn enough from its use to handle a different discovery better? This is a candidate for [step 2](../plan.md#2-connect-memory-research-to-learning-how-to-represent-knowledge), not a fourth hypothesis in the [article](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md).
 
 ## What remains open?
 
-The [operator reserves the choice of hypotheses and the role of transfer](../commission-for-the-draft-article.md#reserved-decisions). Does [method change](./recursive-application.md) require a distinct mechanism or can agents retain and criticize knowledge about their own methods just as they do about other subjects? Is [transfer](./transfer.md) a hypothesis or a measure of progress? Three different histories can explain why an agent now makes a decision.
+The [article](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) treats transfer as a measure. Keep these alternatives for research. Does [method change](./recursive-application.md) require a distinct mechanism or can agents retain and criticize knowledge about their own methods just as they do about other subjects? Is [transfer](./transfer.md) a hypothesis or a measure of progress? Three different histories can explain why an agent now makes a decision.
 
 - [What to question](./what-to-question.md) — how would a reviewer encounter the tag episode before knowing to look for it? Separate what the record suggested from what we supplied knowing the outcome. Keep the alternative trio of predictions for comparison.
 - [Evidence when checks pass](./evidence-when-checks-pass.md) — distinguish a reason to investigate from evidence of failure and grounds for a remedy.

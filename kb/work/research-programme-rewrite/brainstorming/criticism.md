@@ -1,6 +1,6 @@
 # When does a diagnosis repay the work of producing it?
 
-The [draft](../draft-research-article.md#2-criticism-does-keeping-a-diagnosis-help-next-time) now asks whether the shortcut diagnosis could have prompted a different kind of review. Compare a narrower case: the search missed tags spread over several lines. A script might find every copy of the faulty pattern. What would a diagnosis buy once the next failure looks different?
+The [draft](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#2-criticism-does-keeping-a-diagnosis-help-next-time) now asks whether the shortcut diagnosis could have prompted a different kind of review. Compare a narrower case: the search missed tags spread over several lines. A script might find every copy of the faulty pattern. What would a diagnosis buy once the next failure looks different?
 
 Imagine an importer that silently drops a valid alternative spelling. The old pattern is nowhere in the code. Would the earlier explanation lead an agent to ask which valid inputs the importer assumes away? Or would “check the input format” be just as useful?
 

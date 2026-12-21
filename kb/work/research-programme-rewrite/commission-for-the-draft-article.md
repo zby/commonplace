@@ -66,7 +66,7 @@ The operator reserves these decisions. Make the working assumptions clear withou
 
 - **Which smaller conjectures best serve the program.** Retention, criticism and method change are candidates, not required sections.
 - **Whether transfer is a conjecture or a measure of progress.** The current trial tracks which decisions move to agents. That alone does not establish what the agents learned or whether the work improved.
-- **What "research article" means.** Assume a self-standing piece for outside readers, in the register of `kb/articles/`. The old [research note](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) in `kb/theory/` is a different artifact, and its rewrite or retirement follows later. If the operator meant the note, the content still applies and the register changes.
+- **What "research article" means.** Assume a self-standing piece for outside readers, in the register of `kb/articles/`. The old [research note](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) in `kb/theory/` is a different artifact, and its rewrite or retirement follows later. If the operator meant the note, the content still applies and the register changes.
 - **The title and where the article is placed.**
 
 ## Rules the draft must follow

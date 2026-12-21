@@ -53,7 +53,7 @@ The baselines this produces:
 | Addressability above the minimum | A theory criticized and replaced whole | 26 |
 | Persistence above the minimum | Records of inputs and outcomes only | 4 |
 
-[Commonplace builds a theory builder and tests whether it learns](../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) turns these into three conjectures: criticism of content against trial and error, addressability against whole-theory criticism, and persistence against reconstruction. The first is the same contrast as level two of the note on rejection, written before that note existed.
+[Commonplace builds a theory builder and tests whether it learns](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) turns these into three conjectures: criticism of content against trial and error, addressability against whole-theory criticism, and persistence against reconstruction. The first is the same contrast as level two of the note on rejection, written before that note existed.
 
 *Reading:* this answers the operator's question whether the term illuminates anything. A proposal-selection loop says a change can be rejected. The theory builder says by what kind of evaluation, and supplies the comparison arrangements. The main article's four terms state the bet; they do not name what to run against it.
 

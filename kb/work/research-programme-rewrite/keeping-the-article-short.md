@@ -101,7 +101,7 @@ The general statement, with the table of techniques and the split between what i
 
 Operator, 18 December 2026: "it could in fact replace the lead article too". Not decided.
 
-The [lead](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) is 3,380 words and lists 22 source notes. Its sections, with their lengths:
+The [lead](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) is 3,380 words and lists 22 source notes. Its sections, with their lengths:
 
 | Lead section | Words | In the new article | Carried by |
 |---|---|---|---|

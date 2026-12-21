@@ -12,7 +12,6 @@ source_notes:
   - kb/theory/retained-theory-intervention-isolates-one-explicit-surface.md
   - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
   - kb/theory/a-claim-without-external-assessment-carries-three-obligations.md
-  - kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md
   - kb/theory/improvements-can-accumulate-without-compounding.md
   - kb/theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md
   - kb/theory/disconnected-witnesses-do-not-establish-a-causal-path-through-theory.md
@@ -39,7 +38,7 @@ show that retained revisions cause later improvement at all.
 
 A system has learned only if experience produces a durable change in
 retained state that affects later capacity. The
-[lead article](./what-does-a-learning-system-gain-by-retaining-a-theory.md) gives the
+[companion article](./what-does-a-learning-system-gain-by-retaining-a-theory.md) gives the
 causal structure:
 
 > K(t) → conjecture and criticism → K(t+1) → different later behaviour
@@ -90,7 +89,7 @@ causal effect each need their own evidence: a retained revision
 - **reconstruction** — does retaining the revision reduce total cost at
   comparable decision quality relative to re-deriving it from the episode
   records each time? This is the
-  [persistence conjecture](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md#three-conjectures)
+  [persistence conjecture](./what-does-a-learning-system-gain-by-retaining-a-theory.md#bet-three-carrying-the-tested-account-across-jobs-saves-work)
   in testable form.
 - **transfer** — does the revision help on new cases? This is the
   [sample-efficiency conjecture](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md)
@@ -166,9 +165,8 @@ depended on. At the other end is note review in Commonplace, a knowledge
 base currently maintained by people and agents together. There the operator,
 the person who maintains the knowledge base, reviews and accepts notes. That
 review is evaluation inside the builder: its verdicts assess the note's
-text; its performance in use needs a separate test. The arrangement
-[this research program](../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md#research-program-and-development-path)
-tests sits between them: Commonplace producing a
+text; its performance in use needs a separate test. One possible test of the
+[research program](./what-should-one-generation-of-ai-agents-leave-for-the-next.md) sits between them: Commonplace producing a
 knowledge base for a consuming project, whose failing tests, rejected
 releases, and bug reports reach the builder from outside it.
 

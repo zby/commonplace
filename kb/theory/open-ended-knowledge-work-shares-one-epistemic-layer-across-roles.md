@@ -126,7 +126,7 @@ layer supports. A system meeting the four conditions states theories in localize
 on them, criticizes what they say and lets the result shape the next round.
 Commonplace is the first worked case: it builds such a system and tests
 whether it improves
-([research companion](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md)).
+([research program](../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md)).
 Without the layer, a theory's status lives in the actor's context and ends
 with the episode.
 
@@ -197,7 +197,7 @@ Relevant Notes:
 - [codify-versus-LLM decision heuristics](./codify-versus-llm-decision-heuristics.md) — extends: the stake-and-odds lens is role 2 priced; this note says why odds need the decided status recorded
 - [weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) — mechanism: how role 4's failure operates under named selection conditions
 - [revising an improvement objective is licensed from outside it](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: the weak point, goal change licensed from outside the work
-- [commonplace builds a theory builder and tests whether it learns](./commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — extends: role 6's worked case
+- [Commonplace as a reflective self-improving system](./evidence/commonplace-as-a-reflective-system.md) — exemplifies: role 6's worked case
 - [ADR 113](../reference/adr/superseded/113-artifact-runs-execute-declared-plans-with-pinned-judgments.md) — abstracted-from: the conversion whose recorded premise named its retiring condition
 - [ADR 090](../reference/adr/superseded/090-one-completeness-mark-reaches-members-in-one-hop.md) — abstracted-from: the conversion that named no condition and was retired by attrition
 - [reusable commitment support across kinds of knowledge work](../reference/proposals/reusable-commitment-support-across-kinds-of-knowledge-work.md) — see-also: the architecture-level conjecture this note leaves out

@@ -6,7 +6,7 @@ Written 2026-12-16 by an agent (Claude Fable 5.2) at the operator's direction. T
 
 The operator withdrew the phrase "reflective self-improvement by selection" on 2026-12-16. [Selection-based learning](../../theory/definitions/selection-based-learning.md) names a view of learning systems, not a subgroup of learners. Any update can be described as a selection, so "by selection" distinguishes no process from any other. The [workshop README](./README.md#fixed-by-the-operator) records the decision.
 
-The [main article](../../articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) still names its process with that phrase. Change the article so that it describes the process by its mechanisms and gives it no short name.
+The [main article](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) still names its process with that phrase. Change the article so that it describes the process by its mechanisms and gives it no short name.
 
 This is a local edit, not a rewrite. The article already separates the view from the [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) and does not use "theory builder".
 

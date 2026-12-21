@@ -1,6 +1,6 @@
 # Can accumulated experience make judgment cheaper?
 
-A parser can answer “Does this note carry the tag?” The [draft](../draft-research-article.md#1-retention-can-the-wiki-stay-useful-as-it-grows) now asks “Does this note deserve it?”
+A parser can answer “Does this note carry the tag?” The [draft](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#1-retention-can-the-wiki-stay-useful-as-it-grows) now asks “Does this note deserve it?”
 
 Imagine a topic on agent memory. A paper mentions a memory store but studies how agents choose tools. Another never uses the word *memory* but shows how a correction changes the next tool choice. What would a reviewer need to decide which belongs?
 

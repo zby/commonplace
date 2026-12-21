@@ -142,7 +142,7 @@ We use Commonplace to develop its own methods. Today [an operator](./kb/referenc
 
 Our [LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) keeps review instructions alongside research notes. When [using the wiki exposes a problem](./kb/theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) in an instruction, we can revise it and [later reviews use the change](./kb/theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md). This is one way a [reflective system](./kb/theory/definitions/reflective-system.md) can change its own methods.
 
-Our draft on [continual learning with fixed model weights](./kb/articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) proposes one approach. Agents compare proposed changes, can reject them and use the accepted changes in later work. We have yet to test the whole process without human judgment.
+Our research program asks: [What should one generation of AI agents leave for the next?](./kb/articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) We ask what the same record adds when a stronger model arrives and whether agents can improve their methods even without a model upgrade.
 
 The [rendered site](https://zby.github.io/commonplace/) is the primary reading surface for the research. Key entry points:
 

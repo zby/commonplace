@@ -1,6 +1,6 @@
 # Can agents improve how they make further discoveries?
 
-Is [method change](../draft-research-article.md#3-method-change-can-agents-discover-what-to-investigate-next) a third mechanism, or can agents apply the first two to their own methods? After Neon questioned the boundary between the second and third conjectures, the drafting agent proposed this alternative for investigation:
+Is [method change](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#3-method-change-can-agents-discover-what-to-investigate-next) a third mechanism, or can agents apply the first two to their own methods? After Neon questioned the boundary between the second and third conjectures, the drafting agent proposed this alternative for investigation:
 
 1. **Economical accumulation.** Can successors use inherited knowledge more cheaply than they could reconstruct it, counting upkeep and human judgment?
 2. **Productive inheritance.** Can that knowledge help successors make discoveries their predecessors did not make?
@@ -8,7 +8,7 @@ Is [method change](../draft-research-article.md#3-method-change-can-agents-disco
 
 ## Provisional answer
 
-The operator’s suggestion is to change the subject of inquiry before positing another mechanism. If agents can use inherited knowledge to make discoveries, why couldn’t they investigate how they make discoveries? The [earlier research program](../../../theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md#research-program-and-development-path) already proposed this route.
+The operator’s suggestion is to change the subject of inquiry before positing another mechanism. If agents can use inherited knowledge to make discoveries, why couldn’t they investigate how they make discoveries? The [earlier research program](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md#research-program-and-development-path) already proposed this route.
 
 [Reflection](../../../theory/definitions/reflective-system.md) connects the inquiry to practice. Reviewers can criticize their instructions in light of what happened during reviews. Revised instructions can govern later reviews, including reviews of those instructions. The same intellectual operations could serve both purposes.
 

@@ -43,7 +43,7 @@ to computation, one kind at a time, until the system can revise its own
 methods while working on other problems? That is the bootstrap. An
 installation can serve as a knowledge base without doing any of this.
 
-[The lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
+[The lead article](./what-should-one-generation-of-ai-agents-leave-for-the-next.md)
 asks whether a system can keep improving while the weights of its large
 language model (LLM) stay fixed. A [selection-based view](../theory/definitions/selection-based-learning.md)
 asks what favors some alternatives over others and what persists. The
@@ -66,8 +66,7 @@ decisions: noticing a problem, diagnosing it, generating candidate changes
 and the checks that discriminate between them, choosing which candidate to
 keep, installing it, and revising the criterion by which it chooses.
 People remain outside the loop as users. They supply tasks, bug reports,
-and objections, and they judge the results against what they asked for. As
-the lead article puts it, depending on such outside input does not make the
+and objections, and they judge the results against what they asked for. Depending on such outside input does not make the
 loop human-assisted; a person deciding which update to install does.
 
 We do not know how to automate every decision at the outset. During the
@@ -181,7 +180,7 @@ A hand-built start fits Richard Sutton's Bitter Lesson
 computation must take over supplying the knowledge each new demand needs.
 Automation therefore grows one decision at a time.
 
-Take a hypothetical case from the lead article. An agent keeps filing
+Take a hypothetical case. An agent keeps filing
 unfinished drafts into the collection reserved for finished proposals.
 Early in the bootstrap, the operator notices the misfiling, diagnoses its
 cause in the routing instructions, asks the model for candidate rule

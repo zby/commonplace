@@ -262,7 +262,7 @@ Relevant Notes:
 - [Addressable theory](./addressable-theory.md) — defined-in: localized content, condition 1's minimum, and the graded property above it
 - [Reflective system](./reflective-system.md) — defined-in: the causal connection the reflective qualifier requires
 - [Learning is not only about generality](../learning-is-not-only-about-generality.md) — grounds: the sense of learning the definition leaves to test
-- [Commonplace builds a theory builder and tests whether it learns](../commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md) — extends: the research program's conjectures about builders
+- [A complete theory path does not establish improved capacity](../a-complete-theory-path-does-not-establish-improved-capacity.md) — extends: what evidence of improvement requires beyond the four conditions
 - [Popper, A realist view of logic, physics, and history](../../sources/popper-a-realist-view-of-logic-physics-and-history-1966.ingest.md) — evidenced-by: the schema, objective knowledge, and consumption
 - [Popper, Epistemology without a knowing subject](../../sources/popper-epistemology-without-a-knowing-subject-1968.ingest.md) — evidenced-by: formulation as a condition of criticism, action guided by objective knowledge, self-criticism
 - [Popper, Conjectures and Refutations](../../sources/popper-conjectures-and-refutations.ingest.md) — evidenced-by: the critical method against trial and error, and locating the refuted hypothesis
