@@ -29,7 +29,11 @@ The strongest contribution is a constraint on explanations of why more researche
 
 ## Quotes
 
-No source quotes have been retained yet.
+> with greater knowledge depth, might respond through both longer educational periods and greater specialization. In cross-section, I develop a measure of "knowledge depth" and show that (iv) teamwork and (v) specialization are greater in …elds with deeper knowledge. Like the time series results, these cross-sectional patterns are robust to numerous controls and, furthermore, seem natural within an informal theory of the "burden of knowledge".
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Introduction, cross-sectional facts (iv)–(vi)
+
+> Second, even if the stock of knowledge accumulates over long periods, some future revolution in science may simplify the knowledge space, causing a fall in the burden of knowledge. Scienti…c revolutions –Kuhnian "paradigm" shifts (Kuhn 1962) –might therefore have signi…cant bene…ts by easing the inter-generational transmission of knowledge. Related to this point, the e¢ ciency of education –the rate at which we transfer knowledge from one generation to the next –becomes a policy parameter with …rst-order implications for the organization of innovative activity and for growth. Future improvements in knowledge transfer rates could potentially overcome growth in the knowledge stock. While this transfer rate probably faces physiological limits, policy choices in education take on further importance, as policy features from teacher pay to curricular design and the need for a ‘liberal arts’education all impact the rate at which human capital can be transferred to the
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Section 4, escapes from the burden of knowledge (simplification vs. transfer efficiency)
 
 ## Connections Found
 

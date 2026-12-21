@@ -50,7 +50,7 @@ Every such invention faces two distinct costs: **what the next morning’s scien
 
 This thought experiment replaces a human lifetime with a single day.
 
-Human scientists face the same constraint on a slower clock. Every generation begins without prior knowledge and has a bounded lifespan to reach an expanding frontier and extend it. Many major intellectual inventions—algebraic notation, calculus, modular software, standardized instruments and structured syntheses—made earlier achievements cheaper to learn, manipulate and build upon.
+Human scientists face the same constraint on a slower clock. Every generation begins without prior knowledge and has a bounded lifespan to reach an expanding frontier and extend it. Many major intellectual inventions—algebraic notation, calculus, modular software, standardized instruments and structured syntheses—made earlier achievements cheaper to learn, manipulate and build upon, even though human science also relies heavily on narrowing individual specialties and pooling larger teams ([dividing prerequisites across specialists is not reducing them](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md)).
 
 In human science, however, better books and tools always develop alongside scientists gaining decades of personal experience. Fixed-weight language models separate those two factors. Every session starts with the same weights, so when we hold human help steady, we can observe how far the shared record and tools carry progress on their own. This leads directly to the general question behind our work: **how can a community of bounded intellectual workers sustain open-ended intellectual progress?**
 
