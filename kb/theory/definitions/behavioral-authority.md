@@ -16,7 +16,7 @@ The **channel** may be retrieval, prompt assembly, execution, configuration, val
 
 The **force** may be advice, instruction, enforcement, selection or ranking influence, audit trigger, or learning input. Audit records do not have force by themselves; they matter when a consumer acts on them.
 
-Use **consumption path** for the route by which an operative part reaches and acts on a consumer, whether in one step or several. A behavioral authority record describes one step. Its **channel** names how that consumer receives or applies the part. For example, a retriever selects a note and a prompt assembler includes it in a model’s input. The model still receives the note through prompt assembly if the assembler always includes it and skips retrieval.
+Use **consumption path** for the route by which an operative part reaches and acts on a consumer, whether in one step or several. A behavioral authority record describes one step, where one consumer's output can enter the next step's channel. Its **channel** names how that consumer receives or applies the part. For example, a retriever selects a note and a prompt assembler includes it in a model’s input. The model still receives the note through prompt assembly if the assembler always includes it and skips retrieval.
 
 Use the term behavioral authority to make the older knowledge/system-definition distinction precise. A [knowledge artifact](./knowledge-artifact.md) is consumed as evidence, reference, context, explanation, or advice. A [system-definition artifact](./system-definition-artifact.md) is consumed with instruction, enforcement, routing, validation, configuration, evaluation, or learning force. These categories group uses of an artifact. A record gives the specific consumer, channel and force.
 

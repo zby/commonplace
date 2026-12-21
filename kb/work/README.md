@@ -6,9 +6,17 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
-- [silent-question-shift](./silent-question-shift/README.md) — When is an agent's extra work an error? Thesis set 2026-12-19: it is an error when material from an adjacent task enters the requested result. Includes a paper plan, a completed study of 144 decision rules, six unrun code-change cases and a checklist for ordinary work.
+- [Research programme rewrite](./research-programme-rewrite/README.md) — review the companion articles against the new lead, starting with what retaining a theory adds.
 
-- [Research programme rewrite](./research-programme-rewrite/README.md) — coordinate the theory, memory research, articles and navigation around the agreed research focus.
+- [Agent memory design](./agent-memory-design/README.md) — parked: when does organizing earlier results save more LLM inference than it costs?
+
+- [Exact bookkeeping and the limits of gradient-based learning](./exactness-and-the-limits-of-gradient-learning/README.md) — parked 2026-12-21: does training favor approximations even when a model can implement an exact bookkeeping rule?
+
+- [Note atomicity](./note-atomicity/README.md) — test whether a standalone check can distinguish separate reader tasks from necessary support.
+
+- [Develop a draft](./develop-skill/README.md) — design a separate skill that recommends one finished result of up to three notes while revision protects established work.
+
+- [silent-question-shift](./silent-question-shift/README.md) — When is an agent's extra work an error? Thesis set 2026-12-19: it is an error when material from an adjacent task enters the requested result. Includes a paper plan, a completed study of 144 decision rules, six unrun code-change cases and a checklist for ordinary work.
 
 - [Decomposition and search](./decomposition-and-search/README.md) — Which techniques for finding a better system cost least, and when does reasoning from a decomposition pay?
 
@@ -118,7 +126,6 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 - [latent-space-generation-without-training](./latent-space-generation-without-training/README.md) — exploring whether embedding-guided novelty-generation papers can become a practical no-large-training workflow
 - [auditable-llm-editing](./auditable-llm-editing/README.md) — testing whether sparse, anchored writing state prevents accidental claim drift across repeated LLM editing passes
 - [aris-full-trial](./aris-full-trial/README.md) — running a private full-ARIS paper-production trial while keeping only framing and lessons learned in the public KB
-- [agent-memory-design](./agent-memory-design/README.md) — continuation workshop for discussing revisions and companion artifacts around `kb/theory/designing-agent-memory-systems.md`
 - [philosophy-borrowing](./philosophy-borrowing/README.md) — evaluating Peirce's abduction, Quine's web of belief, speech-act theory, and Carnap's explication as operational borrowings for KB methodology
 - [token-wiki-review](./token-wiki-review/README.md) — deciding and executing the durable promotion path for the completed Token Wiki analysis
 - [obsidian-affordances](./obsidian-affordances/README.md) — deciding which Obsidian-facing affordances are useful compatibility layers versus representation drift for a repo-native KB

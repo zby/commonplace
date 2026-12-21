@@ -44,7 +44,7 @@ A joint optimizer has to handle **pace mismatch** — either it runs at the slow
 
 ## Starting point
 
-Coevolution is the right conceptual frame, but a three-way joint optimizer isn't the near-term plan. [The readable-artifact loop is the tractable unit for continual learning](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) argues for starting with readable natural-language artifacts plus readable scripts and validators, on the basis of their context coupling and bounded validation costs, not a readability guarantee attached to either form.
+Coevolution is the right conceptual frame, but a three-way joint optimizer isn't the near-term plan. [The readable-artifact loop is the tractable unit for continual learning](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) argues for starting with readable natural-language artifacts plus readable scripts and validators, on the basis of their context coupling and bounded validation costs, not a readability guarantee attached to either form. That starting slice leaves two pressures toward distributed-parametric updates explicit: [the recurring cost of using retained experience](./one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) across consumption paths, and whether fixed-weight loops [can form needed new concepts in localized forms](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md#who-supplied-the-distinction).
 
 ---
 
