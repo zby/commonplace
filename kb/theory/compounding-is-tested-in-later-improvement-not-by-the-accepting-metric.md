@@ -94,6 +94,17 @@ A frozen-artifact replay works only after an improvement episode exists. Some ch
 
 The contribution of such a change is therefore read through rates, such as relevant episodes initiated per window, plus a trace showing what surfaced them. Fluctuating maintainer attention confounds such rates especially strongly. That paired replay cannot test noticing is a structural boundary of the method, not a reason to assume the contribution.
 
+## Repairing a self-induced regression is weaker evidence than an independent fault
+
+Episode 1 can revise a procedure and also leave behind an instrument that surfaces later failures. Suppose Episode 2 uses that instrument to catch and repair a regression that Episode 1's own revision introduced. Holding the revised procedure fixed and removing the instrument can still show a real local saving: the instrument made the second repair cheaper.
+
+Two limits keep that case weaker than discovering an independent, pre-existing fault:
+
+- **Whole-sequence net value.** A local saving relative to the broken Episode-1 procedure can coexist with a net loss relative to keeping the original pre-Episode-1 procedure, once regression damage, repair work, and instrument upkeep are counted. Testing local repair efficiency does not replace testing whether the whole sequence paid off.
+- **Scope of noticing.** Catching breakage introduced by the system's own edit does not test whether the instrument helps successors notice faults that predate the change or arise independently in ordinary work.
+
+Treat fault independence as an evidential gradient rather than a binary exclusion. A traced regression repair is local evidence of instrument reuse when checked alongside whole-sequence net cost; a traced, unprompted discovery of an independent fault is stronger evidence that the system became a better improver.
+
 ## Reading published studies against the requirements
 
 The requirements give a checklist. A study can satisfy some items and miss others:
