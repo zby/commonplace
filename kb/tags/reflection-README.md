@@ -17,7 +17,7 @@ Notes on reflective systems: systems that read and change their own organization
 
 ## Scope and limits of reflective coverage
 
-- [How Commonplace revises its own search instructions](../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#commonplace-a-laboratory-for-the-fixed-weight-predicament) — a check verified links but not whether readers saved work.
+- [How Commonplace revises its own search instructions](../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md#commonplace-a-laboratory-for-the-fixed-weight-predicament) — a check verified links but not whether readers saved work.
 - [Moving interpretation into enforcement](../theory/moving-the-interpretation-enforcement-boundary-requires-coverage.md) — governing the transfer needs coverage of both forms and their mapping
 - [Theory and factory learning share a path](../theory/open-ended-theory-learning-and-factory-learning-close-the-same.md) — a revisable self-theory guides changes and meets their consequences
 - [Distinct precedents for theory building](../theory/theory-building-has-distinct-precedents.md) — causal self-representation is separate from criticism and persistence

@@ -8,4 +8,4 @@ Imagine a request for a new feature. The system already has a facility that woul
 
 Now make the third request deceptively similar but incompatible with the facility. Would the record help the agent see where the analogy breaks, or merely encourage reuse?
 
-The question is not whether the original team could have written more. It is whether revising how later participants encounter and challenge the record reduces what each must discover anew. What would we need to see before giving that possibility more than a question in the [article](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#what-must-the-participants-themselves-learn)?
+The question is not whether the original team could have written more. It is whether revising how later participants encounter and challenge the record reduces what each must discover anew. What would we need to see before giving that possibility more than a question in the [article](../../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md#what-must-the-participants-themselves-learn)?

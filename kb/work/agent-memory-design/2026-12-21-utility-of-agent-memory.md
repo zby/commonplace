@@ -1,6 +1,6 @@
 # The utility problem of agent memory
 
-**Parked question, 21 December 2026.** When is preserving the results of LLM inference a better investment than repeating the inference? This came out of the [research program](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md). No experiment or change to the memory system is proposed here.
+**Parked question, 21 December 2026.** When is preserving the results of LLM inference a better investment than repeating the inference? This came out of the [research program](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md). No experiment or change to the memory system is proposed here.
 
 ## What keeping everything would settle
 

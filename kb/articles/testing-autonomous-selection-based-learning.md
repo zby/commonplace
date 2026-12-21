@@ -34,7 +34,7 @@ An operator could have supplied an excellent rule. The agent could have
 chosen a bad one on its own. Evidence of improvement and evidence of
 autonomy answer different questions.
 
-The [research program](./what-should-one-generation-of-ai-agents-leave-for-the-next.md)
+The [research program](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md)
 asks whether agents can improve their methods at fixed model weights.
 Can a large language model (LLM) help find candidate changes and
 discriminating checks, then select updates without a person choosing
@@ -247,7 +247,7 @@ is separated from the evidence visible only to the scorer.
 
 ## Where to go next
 
-- [What should one generation of AI agents leave for the next?](./what-should-one-generation-of-ai-agents-leave-for-the-next.md)
+- [What should one generation of AI agents leave for the next?](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md)
   — what inherited knowledge might add at fixed weights and across model upgrades.
 - [Can an LLM Judge Which Changes Are Worth Making?](./can-an-llm-judge-which-changes-are-worth-making.md)
   — how to separate judging the available facts from finding them.

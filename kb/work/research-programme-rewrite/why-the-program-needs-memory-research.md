@@ -18,4 +18,4 @@ Keeping a difficult case preserves **what happened**. Turning it into a useful e
 
 In the [article replacement](./brainstorming/memory-map.md), one link identified a document with three uses of the old source. Reading the whole document was an option. Would agents recognize when that approach stops working because advice has been copied into independently used checklists? Would they change what authors record for those copies without imposing the extra work on every author?
 
-That is one way to explore [the third hypothesis](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#3-method-change-can-agents-discover-what-to-investigate-next). The comparison suggests what to look for. It does not show that agents have learned to make the choice.
+That is one way to explore [the third hypothesis](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md#3-method-change-can-agents-discover-what-to-investigate-next). The comparison suggests what to look for. It does not show that agents have learned to make the choice.

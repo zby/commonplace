@@ -166,7 +166,7 @@ base currently maintained by people and agents together. There the operator,
 the person who maintains the knowledge base, reviews and accepts notes. That
 review is evaluation inside the builder: its verdicts assess the note's
 text; its performance in use needs a separate test. One possible test of the
-[research program](./what-should-one-generation-of-ai-agents-leave-for-the-next.md) sits between them: Commonplace producing a
+[research program](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md) sits between them: Commonplace producing a
 knowledge base for a consuming project, whose failing tests, rejected
 releases, and bug reports reach the builder from outside it.
 

@@ -44,7 +44,7 @@ experience
   -> theory revision
 ```
 
-Its value is empirical: if direct use of retained experience produces comparable capacity at comparable cost, the path loses support. [Commonplace's research program](../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) asks whether this path improves capacity; meeting the four conditions does not settle that question. A theory that survives criticism stays on the path without a text revision, because the recorded result still shapes later reliance on it.
+Its value is empirical: if direct use of retained experience produces comparable capacity at comparable cost, the path loses support. [Commonplace's research program](../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) asks whether this path improves capacity; meeting the four conditions does not settle that question. A theory that survives criticism stays on the path without a text revision, because the recorded result still shapes later reliance on it.
 
 The reverse path runs regardless. A constructive commitment creates machinery, the machinery produces new experience, and that experience can support, narrow, or defeat the theory that guided the construction. The two kinds of commitment can co-evolve without collapsing into one kind of retained state.
 

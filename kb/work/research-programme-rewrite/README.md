@@ -1,6 +1,6 @@
 # Research programme rewrite
 
-**Next: [review the companion articles](./plan.md#3-revise-the-articles).** The operator approved [What should one generation of AI agents leave for the next?](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) as the single statement of the research program. It replaces both the former lead and the separate theory note. The lead circulates as a draft. No further rewrite of it is planned.
+**Next: [review the companion articles](./plan.md#3-revise-the-articles).** The operator approved [What should one generation of AI agents leave for the next?](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) as the single statement of the research program. It replaces both the former lead and the separate theory note. The lead circulates as a draft. No further rewrite of it is planned.
 
 Use the [plan](./plan.md) for the remaining article, navigation and workshop decisions. The [declared frame](../../reference/commonplace-declared-frame.md#research-focus) fixes the scope. The wiki is the first application, not the limit of the program.
 

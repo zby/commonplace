@@ -125,7 +125,7 @@ account adds on top.
 
 ## Status
 
-These three conjectures predate the current [research program](./what-should-one-generation-of-ai-agents-leave-for-the-next.md).
+These three conjectures predate the current [research program](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md).
 They concern the additional choice to retain and criticize theories, not
 every system that selects changes to its own methods. The example is hypothetical and no comparison has been run.
 Commonplace itself is maintained by people and agents together, so its

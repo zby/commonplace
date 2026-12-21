@@ -43,7 +43,7 @@ to computation, one kind at a time, until the system can revise its own
 methods while working on other problems? That is the bootstrap. An
 installation can serve as a knowledge base without doing any of this.
 
-[The lead article](./what-should-one-generation-of-ai-agents-leave-for-the-next.md)
+[The lead article](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md)
 asks whether a system can keep improving while the weights of its large
 language model (LLM) stay fixed. A [selection-based view](../theory/definitions/selection-based-learning.md)
 asks what favors some alternatives over others and what persists. The

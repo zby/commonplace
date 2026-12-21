@@ -4,7 +4,7 @@
 
 ## 1. Write the statement of the research program
 
-Complete. The [lead article](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) replaces the old lead and theory note. Use the [declared frame](../../reference/commonplace-declared-frame.md#research-focus) and the [operator’s decisions](./decisions-carried-from-the-focus-workshop.md) when checking companions.
+Complete. The [lead article](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) replaces the old lead and theory note. Use the [declared frame](../../reference/commonplace-declared-frame.md#research-focus) and the [operator’s decisions](./decisions-carried-from-the-focus-workshop.md) when checking companions.
 
 - The main question guides the work. The three narrower hypotheses concern retention, criticism and improving inquiry. All remain untested. Track which decisions move from people to agents separately from whether later work improves.
 - Distinguish progress at fixed weights from the value a stronger model can recover from earlier records. Keep [the recurring cost of using a lesson](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) separate from the ability to form a concept.
@@ -42,5 +42,7 @@ The root README, KB home, Articles and relevant topic guides now point to the le
 ## 5. Close the outstanding workshop work
 
 - [ ] Check remaining decisions in the [vocabulary workshop](../theory-building-and-selection-based-learning/README.md). Transfer what still matters and close it when its own conditions hold.
-- [ ] Compare the two proposals in the [revision episode](./automated-vs-role-first-revision-episode.md) with the current [draft development skill](../../instructions/cp-skill-develop/SKILL.md) and [atomicity work](../note-atomicity/README.md). Record what remains unresolved.
+- [x] Compare the two proposals in the [revision episode](./automated-vs-role-first-revision-episode.md#candidate-method-changes-to-evaluate-at-workshop-close) with [Develop](../../instructions/cp-skill-develop/SKILL.md) and the [atomicity pilot](../note-atomicity/README.md). Findings, 2026-12-21:
+  - **Reconsider the role before adding qualifications.** The [shared assessment](../../instructions/assess-purpose.md) now asks what the reader needs before planning edits, without waiting for a count of local defects. The [replay](../develop-skill/purpose-assessment-experiments.md) did not test a numerical trigger. It leaves open when to reconsider the division of work between citing and cited notes. The [referral case](../develop-skill/design-cases.md#when-a-citing-note-promises-more-than-the-proof) records that question.
+  - **Avoid redundant Scope sections.** The [note type](../../types/note.md) still calls for a separate section when limits are known. The [atomicity check](../note-atomicity/atomicity.md) tests deletion even for a single task. Neither it nor Develop compared keeping limits beside claims alone with repeating them under a heading. Whether a separate section helps readers find independent limits remains open; no template change follows from these runs.
 - [ ] Check that retained decisions, evidence and open questions have destinations. Remove this workshop and its active-list entry only when the [closure conditions](./README.md) hold.

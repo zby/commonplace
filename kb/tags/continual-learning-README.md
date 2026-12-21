@@ -9,7 +9,7 @@ Commonplace’s work on continual learning asks what a system learns from succes
 
 Assign the tag when learning across experiences, or a mechanism or limit of that learning, is substantive. Deployment alone is not enough. [Improvement loop](./improvement-loop-README.md) focuses instead on how proposed changes are selected.
 
-[What should one generation of AI agents leave for the next?](../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md) introduces Commonplace’s research program on what agents inherit at fixed model weights and across upgrades.
+[What should one generation of AI agents leave for the next?](../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) introduces Commonplace’s research program on what agents inherit at fixed model weights and across upgrades.
 
 ## Where learning lives in a deployed system
 

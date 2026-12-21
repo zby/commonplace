@@ -1,6 +1,6 @@
 # Can agents improve how they make further discoveries?
 
-Is [method change](../../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#3-method-change-can-agents-discover-what-to-investigate-next) a third mechanism, or can agents apply the first two to their own methods? After Neon questioned the boundary between the second and third conjectures, the drafting agent proposed this alternative for investigation:
+Is [method change](../../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md#3-method-change-can-agents-discover-what-to-investigate-next) a third mechanism, or can agents apply the first two to their own methods? After Neon questioned the boundary between the second and third conjectures, the drafting agent proposed this alternative for investigation:
 
 1. **Economical accumulation.** Can successors use inherited knowledge more cheaply than they could reconstruct it, counting upkeep and human judgment?
 2. **Productive inheritance.** Can that knowledge help successors make discoveries their predecessors did not make?
