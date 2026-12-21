@@ -34,10 +34,11 @@ An operator could have supplied an excellent rule. The agent could have
 chosen a bad one on its own. Evidence of improvement and evidence of
 autonomy answer different questions.
 
-The [lead article](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
-bets that a large language model (LLM) can help find candidate changes and
-discriminating checks, and can select updates without a person choosing
-each one. We can test that bet in Commonplace, a framework for
+The [research program](./what-should-one-generation-of-ai-agents-leave-for-the-next.md)
+asks whether agents can improve their methods at fixed model weights.
+Can a large language model (LLM) help find candidate changes and
+discriminating checks, then select updates without a person choosing
+each one? We can test that in Commonplace, a framework for
 agent-operated knowledge bases. A comparison on fresh work tests the value of the whole
 loop. More focused comparisons distinguish finding a repair from judging
 one, and changing a procedure from changing how future repairs are judged.
@@ -134,6 +135,11 @@ for costs local approvals miss: judgment errors,
 and store accretion. When compatible measures pull apart, the verdict is
 reported as open. Neither withholding the entire store nor showing one
 successful repair establishes the net benefit of continued revision.
+
+If the evolving store beats the starting store, try a second comparison.
+Let another team append the same observations without revising or pruning
+earlier entries. Does managing the store pay for itself as the record grows,
+or was access to the extra observations enough?
 
 Even a whole-loop gain does not establish that more computation buys more
 gain. That requires varying the compute budget. Nor does it establish that
@@ -241,9 +247,8 @@ is separated from the evidence visible only to the scorer.
 
 ## Where to go next
 
-- [Continual Learning with Fixed Model Weights: LLM-Selected Updates Without a Single Score](./continual-learning-with-fixed-model-weights-llm-selected-updates.md)
-  — why a change to the system’s own method can close a learning loop, and
-  which further gains require separate evidence.
+- [What should one generation of AI agents leave for the next?](./what-should-one-generation-of-ai-agents-leave-for-the-next.md)
+  — what inherited knowledge might add at fixed weights and across model upgrades.
 - [Can an LLM Judge Which Changes Are Worth Making?](./can-an-llm-judge-which-changes-are-worth-making.md)
   — how to separate judging the available facts from finding them.
 - [Selection-based learning](../theory/definitions/selection-based-learning.md)
