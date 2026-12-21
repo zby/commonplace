@@ -49,3 +49,4 @@ Relevant Notes:
 - [Addressable theory](../definitions/addressable-theory.md) — defined-in: theory whose assumptions and scope conditions can be inspected and revised individually
 - [Representational form](../definitions/representational-form.md) — defined-in: distinguishes consumer paths with explicit rule units from distributed-parametric combinations
 - [When do we need decomposability?](./when-do-we-need-decomposability.md) — contrasts: asks when bounded agents and inspectors need block-and-interface partitions rather than dense learned approximations
+- [Will stronger models dissolve off-weights improvements?](./will-stronger-models-dissolve-off-weights-improvements.md) — contrasts: connects weight-side dependency dropping to the broader standing question on whether stronger models dissolve off-weights advantages

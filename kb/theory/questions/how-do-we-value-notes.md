@@ -48,3 +48,4 @@ Relevant Notes:
 - [Evaluate a log entry for note creation](../../instructions/evaluate-log-entry-for-note-creation.md) — see-also: the current Commonplace checklist for deciding whether a log entry warrants a note
 - [Marginal-value redundancy](../../instructions/compression-bundle/marginal-value-redundancy.md) — see-also: the review gate for checking whether true, consistent passages earn their attention cost
 - [Can In-Context Learning Support Intrinsic Curiosity?](../../sources/can-in-context-learning-support-intrinsic-curiosity.ingest.md) — evidenced-by: bounds fixed-transcript observation-masking scores, showing that stateful transitions can retain coupling between consecutive observations beyond the hidden rules
+- [Will stronger models dissolve off-weights improvements?](./will-stronger-models-dissolve-off-weights-improvements.md) — contrasts: pairs individual note valuation under upgrades with the system-level standing question on off-weights machinery

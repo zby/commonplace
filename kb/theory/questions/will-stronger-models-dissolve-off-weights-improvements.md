@@ -1,7 +1,8 @@
 ---
 type: types/note.md
 description: "Standing query on whether model scaling absorbs off-weights machinery, gathering the KB's answers on externality, frontier demand, persistent amplification, and loop speed."
-tags: [learning-theory, continual-learning, context-engineering]
+tags: [learning-theory, continual-learning, context-engineering, architecture]
+connected: "2026-12-21"
 ---
 
 # Will stronger models dissolve off-weights improvements?
@@ -41,3 +42,17 @@ Relevant Notes:
 - [When do we need decomposability?](./when-do-we-need-decomposability.md) — extends: examines when block-and-interface decomposition—one candidate for persistent amplification—beats dense or monolithic handling under binding budgets
 - [What gaps remain in our learning loop?](./what-gaps-remain-in-our-learning-loop.md) — extends: maps the concrete open gaps in Commonplace's fixed-weight learning loop
 - [The deployed system, not the model alone, is the unit of learning](../the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: frames off-weights artifacts and model weights as co-operating parts of one learning system
+- [Codification and relaxing navigate the bitter lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — mechanism: separates exact-spec codifications from proxy-theory decompositions and identifies relaxing as the operation that reopens choices when scaling makes a general method competitive
+- [Treat continual learning as representational-form coevolution](../treat-continual-learning-as-representational-form-coevolution.md) — extends: frames off-weights readable loops and in-weights updates as coevolving representational forms rather than a one-way absorption race
+- [Localized retention pays when sparse changes have bounded impact in a matching decomposition](../localized-retention-pays-where-change-is-sparse-in-a-matching.md) — grounds: states the three conditions required for the off-weights loop's bounded validation radius to hold and shows why it fails under dense drift
+- [The bitter lesson selects against unearned reach, not against structure](../bitter-lesson-selects-against-unearned-reach-not-against-structure.md) — contrasts: argues scaling selects against asserted rather than earned reach, separating claim durability from off-weights carrier survival
+- [The Bitter Lesson applies compute to design rather than intellectual execution](../the-bitter-lesson-applies-compute-to-design-not-execution.md) — extends: reframes the Bitter Lesson around moving compute from intellectual execution to design
+- [Measurable, widespread model failures are candidates for upstream fixes](../measurable-widespread-model-failures-and-upstream-fixes.md) — mechanism: identifies three conditions predicting which Class 1 capability-compensation workarounds upstream model upgrades absorb fastest
+- [Operational signals that a component is a relaxing candidate](../operational-signals-that-a-component-is-a-relaxing-candidate.md) — enables: supplies operational signals for spotting off-weights components that scaling has made candidates to relax
+- [A linked note's durable payload is what its consumption path cannot reliably supply](../linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) — extends: operationalizes the unsettled retain-versus-regenerate boundary with a behavioral ablation test
+- [Which distinctions can a learner drop?](./which-distinctions-can-a-learner-drop.md) — contrasts: asks whether weight training can drop irrelevant dependencies from few examples without off-target regressions, which would narrow the off-weights advantage
+- [How do we fight bloat in agent-produced systems?](./how-do-we-fight-bloat-in-agent-produced-systems.md) — extends: addresses the retirement and maintenance side of keeping an off-weights framework ahead of growing artifact volume
+- [How should we design experiments to accumulate explanatory knowledge?](./how-can-we-design-experiments-to-accumulate-explanatory-knowledge.md) — extends: addresses which experimental designs and recorded details survive a model upgrade
+- [An optimal long-run learning strategy invests in its own machinery](../an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md) — grounds: states the long-horizon allocation argument for investing in reusable learning machinery bounded by persistence and maintenance cost
+- [Machinery persists by warrant, not position, in a reflective loop](../machinery-persists-by-warrant-not-position-in-a-reflective-loop.md) — extends: distinguishes Bitter-Lesson pressure on task-specific competence from fixed general production machinery whose persistence turns on earned warrant
+- [Ablation baselines for the declared objective](../../reference/proposals/ablation-baselines-for-the-declared-objective.md) — see-also: proposes a comparative ablation including a bare stronger-model arm testing the absorption objection
