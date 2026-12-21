@@ -8,7 +8,7 @@ tags: [improvement-loop, continual-learning, self-improving-systems, learning-th
 
 ## Stakes
 
-Saving a note or patching a script can change what a fixed-weight agent does next time. Can those changes [keep paying as the record grows](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#1-retention-can-the-wiki-stay-useful-as-it-grows)? Patches can conflict, context windows can fill up and a search can miss the right entry. Who notices when the store needs repair?
+Saving a note or patching a script can change what a fixed-weight agent does next time. Can those changes [keep paying as the record grows](../../articles/what-should-one-generation-of-ai-agents-leave-for-the-next.md#1-can-knowledge-accumulate-faster-than-the-cost-of-finding-using-and-maintaining-it-grows)? Patches can conflict, context windows can fill up and a search can miss the right entry. Who notices when the store needs repair?
 
 Even a system that fixes every reported failure could still depend on a person to decide **what would be worth understanding next**. Suppose three procedures work reliably. Each has a different explanation. Nobody has asked whether one mechanism explains all three, or what it would predict about a fourth. Who originates that inquiry, and why spend time on it rather than on a known defect?
 
