@@ -20,6 +20,7 @@ source_notes:
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
   - kb/theory/definitions/codification.md
   - kb/theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md
+  - kb/theory/why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md
   - kb/theory/discriminating-examples-may-outlast-principles-across-upgrades.md
   - kb/theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md
   - kb/notes/what-does-a-learning-system-gain-by-retaining-a-theory.md
@@ -58,7 +59,7 @@ This is how [an abstraction can remove prerequisites for the next advance](../th
 
 Suppose the next dip arrives on time. This time a second telescope watches too. It sees no dip at all.
 
-The astronomer compares the times of the dips with the log of where the telescope was pointing. At every dip, the star’s image fell on the same narrow strip of the detector. She looks up other stars whose images crossed that strip. They appeared to dim too.
+That morning’s astronomer has only the written prediction and the observatory’s records to go on. She compares the times of the dips with the log of where the telescope was pointing. At every dip, the star’s image fell on the same narrow strip of the detector. She looks up other stars whose images crossed that strip. They appeared to dim too.
 
 The eleven-day rhythm came from the observatory’s new schedule of small shifts in the telescope’s aim. Once each cycle, the star’s image crossed a strip where the detector was less sensitive. The original tests had kept each star on the same patch of the detector. Nobody thought to put that condition on the list.
 
@@ -170,9 +171,11 @@ Suppose a new class arrives one morning that understands in an hour what took it
 
 We can try withholding parts of the record to see [what the new class still needs](../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). A stronger class might readily invent a better way to search for periodic dips. It could hardly deduce from first principles when this observatory changed the way it pointed its telescope. And the [hard-won pair of observations](../theory/discriminating-examples-may-outlast-principles-across-upgrades.md) in which only one telescope saw the dip could give the new class a quick test of its correction program.
 
-[Joel Niklaus tested one such transfer between model families](../sources/niklaus-evolve-the-harness.ingest.md#quotes), rather than an upgrade to a stronger model. He reported that code for repairing malformed tool calls stopped crashes on the new model, while instructions tuned to the original model hurt performance on tasks the new model could already finish. He tested the code and instructions together, so the experiment didn’t measure their effects separately.
+Even written advice can travel between model families. In [one experiment](../sources/knowledge-centric-self-improvement-2607.19592.ingest.md#quotes), agents received a short memo for each new problem, drawn from another model’s accumulated experience. On both coding problems and visual puzzles, the memos helped whichever of the two model families supplied the advice. In [another experiment](../sources/niklaus-evolve-the-harness.ingest.md#quotes), the researcher reported that instructions tailored to one model hindered another, even as code for repairing tool calls helped it. The two were tested together, so we don’t know how much each contributed.
 
-For upgrades, we need two comparisons. On the same tasks, how much does each class gain from the inherited work over what it can do unaided or with searchable history alone? Then give each class the [hardest work it can reasonably attempt](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). Which tools and checks still help there?
+What happens when the new model is *stronger*? In [a comparison on 63 tasks](../theory/why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md#evidence-that-qualifies-the-claim), researchers tried both a minimal set of tools and instructions and the model provider’s usual setup. Averaged across two model families, the simpler setup fell behind on the less capable models but came out ahead on the stronger ones. The tasks stayed the same.
+
+For our scientists, that leaves two questions. On the same tasks, how much does each class gain from the inherited work over what it can do unaided or with searchable history alone? Then give each class the [hardest work it can reasonably attempt](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). Which tools and checks still help there?
 
 ## How far could the scientists get?
 
