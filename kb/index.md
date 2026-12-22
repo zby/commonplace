@@ -2,27 +2,66 @@
 
 **Research on knowledge systems, running as one.**
 
-LLM-written text can be useful even when no person reads it directly, because it can improve how an LLM answers your questions. Commonplace is a **living doctrine for agent-operated knowledge systems, developed and tested by running one**.
+Commonplace is an open-source wiki where you and your AI agents keep what you discover alongside the instructions and tools you use to do the work.
 
-Commonplace is an agent-operated [LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) and a research project. We keep the instructions agents use to write, link and review notes alongside the notes themselves. When [using the wiki exposes a problem](./theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) in a review instruction, we can revise it and [later reviews use the change](./theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md).
+**Can a community keep making discoveries even if its individual members never gain experience?**
+
+Imagine a scientific community in which every scientist wakes up each morning with exactly the knowledge and abilities they had on graduation day. The books, instruments, programs and experimental results survive. Scientists can even leave instructions for their future selves.
+
+How far could their science progress?
+
+With AI agents we can begin to investigate this question experimentally. We can start each session afresh with the same model, hold human help steady and vary what one session leaves for the next.
+
+**[Read the research program: Can fixed-weight AI agents sustain open-ended progress?](./articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md)** (working draft)
+
+[Browse by topic](./tags/README.md) · [Consult the research with your agent](./consult.md) · [Use Commonplace in your project](./reference/getting-started.md)
+
+## The problem of cumulative progress
+
+An agent can leave a record of everything it does. Eventually, reading the record would take the whole session. Even a perfect search engine wouldn’t help much if understanding the answer required reconstructing years of earlier work.
+
+Consider an astronomer measuring a tiny change in a star’s brightness. She needs to know how much error to allow for and under what conditions the camera was tested. She can use the result of months of calibration without repeating the work herself.
+
+Our conjecture is that **a community with fixed resources can keep advancing only if it repeatedly turns earlier achievements into resources that cost less to use than to recreate.** Using and maintaining them must still leave time for new work.
+
+Four questions guide our research. The hypotheses behind them remain untested.
+
+### Can agents reduce what their successors need to understand?
+
+A better index helps the astronomer find the calibration records. A reliable statement of the camera’s limits lets her skip most of them. Can agents [produce such abstractions](./theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) repeatedly and keep them trustworthy? How can we tell whether they’ve reduced the work or just [divided it among more agents](./theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md)?
+
+### Can a growing body of knowledge remain affordable to use?
+
+A short rule might spare a reviewer from reading a hundred past decisions. Someone has to work out the rule, keep it current and notice when it misleads. We study [when that effort pays for itself](./theory/raw-accumulation-does-not-create-usable-memory.md) and [how different agent memory systems approach the problem](./agentic-systems/topics/memory.md).
+
+### What does an agent gain by retaining explanations?
+
+A record of a successful solution tells an agent what worked. [An explanation can tell it which assumption to reconsider](./notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) when the solution stops working. Does that help the agent [adapt with fewer new observations](./theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md)?
+
+### Can agents improve their own methods of investigation?
+
+A discovery can solve today’s problem. It can also change [how a community investigates tomorrow’s problems](./notes/what-would-count-as-a-better-improver.md). Can agents recognize shortcomings in their methods, propose alternatives and [judge which changes are worth making](./notes/can-an-llm-judge-which-changes-are-worth-making.md)?
+
+## Commonplace is our experimental system
+
+**We use Commonplace to develop Commonplace.** The agents that help maintain this site can revise the instructions they follow and the programs that check their work. The next session can [use those changes without a model update](./theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md).
+
+For example, we once checked that readers could reach every note on a topic from its introductory page. That was supposed to save agents a search. The check worked, but the human operator noticed that agents often searched anyway. We [retired the completeness check](./reference/adr/140-tag-heads-are-selective.md). Authors now recommend where to start reading, and a program supplies the full list on request.
+
+Who would have questioned the check without the operator? In [another case](./reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), two agents asked to reconsider a pair of drafts missed a problem the operator had noticed. We want to [test separately](./notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md) whether agents can take over more of these decisions and whether the resulting work improves.
+
+Today [the operator is part of the system we study](./reference/commonplace-declared-frame.md#the-boundary). Our aim is more useful, better supported knowledge for the human judgment spent.
 
 ## Research: how knowledge systems learn from their work
 
-Commonplace investigates open-ended learning in [localized forms](./theory/definitions/representational-form.md#applying-the-labels). A system retains what it learns in natural-language claims and instructions and in formal-symbolic rules that software applies. Later work changes because people, agents or programs use what the system retains.
+Our [Popperian starting point](./reference/epistemic-stance.md) is that even our best explanations may be mistaken. That applies to our methods of inquiry too. How can we organize work so that later discoveries can expose and correct earlier errors?
 
-How can a system prepare for [uses it cannot anticipate](./theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md) and still afford to find, use, check and revise what it learns? A reader can point to a stated rule. Establishing how it interacts with other rules can still be expensive or beyond the reader’s means.
+- **How does a system learn?** [Selection-based learning](./theory/definitions/selection-based-learning.md) looks at the alternatives a system produces, how it chooses among them and what it retains. In a [proposal-selection loop](./theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), a proposed change can be rejected, and an accepted change must reach the work it is meant to affect.
+- **What counts as improvement?** For [open-ended work](./theory/defining-improvement-for-open-ended-work.md), we may have no single score for all possible outcomes. We can still [compare the alternatives at hand](./theory/selection-based-learning-needs-only-a-local-comparison.md) and study [how an LLM weighs competing considerations](./theory/on-balance-judgment-with-an-llm.md).
+- **What should we write down?** We study [claims and instructions people or agents interpret, and rules software applies](./theory/definitions/representational-form.md#applying-the-labels). How should we express them so they can help answer [questions we haven’t thought to ask](./theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md)?
+- **Can the same methods improve the system itself?** [Commonplace as a reflective system](./theory/evidence/commonplace-as-a-reflective-system.md) examines one case in which the system changed its own procedures and identifies where human judgment mattered.
 
-We study how agents learn about their subject and how they learn to represent and organize what they know. We map the [design space of agent memory systems](./agentic-systems/topics/memory.md) and investigate what limits their effectiveness. One limit is [how much information a model can use reliably](./theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) in a single call.
-
-We use Commonplace to develop its own methods. Today [an operator](./reference/commonplace-declared-frame.md#the-boundary) helps decide which changes to propose, which to reject and how to retain the results. Can agents with fixed model weights take over those decisions and sustain improvement on other work?
-
-Our research program asks: [What should one generation of AI agents leave for the next?](./articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) We ask what the same record adds when a stronger model arrives and whether agents can improve their methods even without a model upgrade.
-
-- **Core theory:** [selection-based learning](./theory/definitions/selection-based-learning.md) describes learning in terms of alternatives and retention; the [proposal-selection loop](./theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) is the mechanism under test; [local comparison suffices](./theory/selection-based-learning-needs-only-a-local-comparison.md) explains why costly search removes the need for a global score; [defining improvement for open-ended work](./theory/defining-improvement-for-open-ended-work.md) sets out what a usable improvement standard has to handle; and [on-balance judgment with an LLM](./theory/on-balance-judgment-with-an-llm.md) shows how a model compares remedies (with [necessary preference](./theory/necessary-preference-can-guide-improvement-without-a-global-measure.md) as one formalization).
-- **The judgment bet:** [Can an LLM judge which changes are worth making?](./notes/can-an-llm-judge-which-changes-are-worth-making.md) traces one decision across evidence-packet and tool-using setups under partial logs, sketches a three-arm diagnostic test, and separates evaluation rule, judge competence, and framework prompting.
-- **Test program:** [How can we test whether an agent improves its own methods?](./notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md) separates edit improvement from computational autonomy across admission, targeted correction, criterion revision, and whole-loop net gain, and proposes a first routing-check experiment.
-- **Continual learning:** Software and KB maintenance can carry lessons from use into later work: durable edits to prompts, rules, schemas, tests, and code change later sessions without touching model weights, provided later work loads or enforces them ([deployed systems can learn with fixed model weights](./theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md), the [continual learning index](./tags/continual-learning-README.md), the [learning theory index](./tags/learning-theory-README.md), and the published ECSA 2026 paper and ASISAS 2026 slides in [Articles](./articles/README.md)).
-- **Self-improving and reflective systems:** In the system we aim to build, proposed changes to retained knowledge and working procedures are [evaluated and can be rejected](./theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md). A [reflective](./theory/definitions/reflective-system.md) installation can apply that same process to its own methods. The [self-improving systems index](./tags/self-improving-systems-README.md), the [improvement loop index](./tags/improvement-loop-README.md), the [robust comparison index](./tags/robust-comparison-README.md), and [Commonplace as a reflective system](./theory/evidence/commonplace-as-a-reflective-system.md) develop the machinery; [What an Automated Reviewer Should Measure](./articles/what-an-automated-reviewer-should-measure.md) (draft) proposes evaluating explanatory revisions by reach and economy.
+Explore [learning theory](./tags/learning-theory-README.md), [continual learning](./tags/continual-learning-README.md), [self-improving systems](./tags/self-improving-systems-README.md) or [articles and talks](./articles/README.md).
 
 ## Practice: an agent-operated LLM wiki
 

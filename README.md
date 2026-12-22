@@ -2,7 +2,13 @@
 
 **An LLM wiki you and your agent maintain together, in Markdown and Git.**
 
-Commonplace gives your agent tools to turn sources and project work into linked notes, check what those notes claim, and keep them useful as the project changes. Install it in your own repository or [browse ours](https://zby.github.io/commonplace/). We use it daily to maintain the research and instructions behind Commonplace itself.
+Commonplace is an open-source wiki where you and your AI agents keep what you discover alongside the instructions and tools you use to do the work.
+
+Agents can turn sources and project experience into linked Markdown notes, check claims against evidence and revise decisions as circumstances change. Keeping the reasons behind a decision gives the next session a place to start when an assumption changes.
+
+We use Commonplace to develop Commonplace itself. You can install it in your own repository or [browse our research](https://zby.github.io/commonplace/) without installing anything.
+
+**[Quick start](#quick-start)** · **[Installation](./INSTALL.md)** · **[First session](./kb/reference/getting-started.md)** · **[Research program](./kb/articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md)**
 
 ## What you can ask your agent to do
 
@@ -10,6 +16,14 @@ Commonplace gives your agent tools to turn sources and project work into linked 
 - **“Which rough notes get linked to most?”** `commonplace-promotion-candidates` ranks unstructured files by incoming links so you can decide which to develop first.
 - **“What else in the wiki bears on this?”** `cp-skill-connect` proposes connections in a separate report. You choose which links to add.
 - **“Can we rename this note without breaking links?”** `commonplace-relocate-note` previews the move and backlink updates before you apply them.
+
+### “We keep making this mistake. Can we prevent it next time?”
+
+Suppose several reviews found citations that support only part of a claim. Ask your agent:
+
+> Compare these cases. What did the earlier reviews miss? Propose a change to our review instructions and show me examples where it would make a difference. Don’t edit anything yet.
+
+If you adopt the change, keep examples of both adequate and inadequate citations alongside the instruction. In a later session, try the old and new instructions on fresh notes. Does the revised instruction catch more unsupported claims? How often does it flag a sound citation?
 
 ## Maintaining a growing wiki (experimental)
 
@@ -130,27 +144,17 @@ Skills (`cp-skill-*`) are agent procedures auto-loaded by compatible harnesses w
 
 Explicitly invoked Markdown procedures and review gates live under [`kb/instructions/`](./kb/instructions/README.md).
 
-## Research: how knowledge systems learn from their work
+## Why we are building Commonplace
 
-Commonplace investigates open-ended learning in [localized forms](./kb/theory/definitions/representational-form.md#applying-the-labels). A system retains what it learns in natural-language claims and instructions and in formal-symbolic rules that software applies. Later work changes because people, agents or programs use what the system retains.
+How far could a community of AI agents get if each session started with the same abilities but could build on everything earlier sessions had discovered?
 
-How can a system prepare for [uses it cannot anticipate](./kb/theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md) and still afford to find, use, check and revise what it learns? A reader can point to a stated rule. Establishing how it interacts with other rules can still be expensive or beyond the reader’s means.
+We use our own wiki to study that question. Can agents make earlier results easier to use, keep them trustworthy as the wiki grows, adapt explanations when conditions change and improve their own methods of investigation? Holding the model’s weights fixed helps us distinguish the effects of better records and tools from the effects of a model upgrade.
 
-We study how agents learn about their subject and how they learn to represent and organize what they know. We map the [design space of agent memory systems](./kb/agentic-systems/topics/memory.md) and investigate what limits their effectiveness. One limit is [how much information a model can use reliably](./kb/theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) in a single call.
+Today a human operator still helps choose problems and judge proposed changes. Whether agents can take over those decisions and sustain improvement remains open.
 
-We use Commonplace to develop its own methods. Today [an operator](./kb/reference/commonplace-declared-frame.md#the-boundary) helps decide which changes to propose, which to reject and how to retain the results. Can agents with fixed model weights take over those decisions and sustain improvement on other work?
-
-Our [LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) keeps review instructions alongside research notes. When [using the wiki exposes a problem](./kb/theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) in an instruction, we can revise it and [later reviews use the change](./kb/theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md). This is one way a [reflective system](./kb/theory/definitions/reflective-system.md) can change its own methods.
-
-Our research program asks: [What should one generation of AI agents leave for the next?](./kb/articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) We ask what the same record adds when a stronger model arrives and whether agents can improve their methods even without a model upgrade.
-
-The [rendered site](https://zby.github.io/commonplace/) is the primary reading surface for the research. Key entry points:
-
-- **Core theory:** the [selection-based view of learning](./kb/theory/definitions/selection-based-learning.md), the [proposal-selection loop](./kb/theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) Commonplace aims to automate, [local comparison suffices](./kb/theory/selection-based-learning-needs-only-a-local-comparison.md), [defining improvement for open-ended work](./kb/theory/defining-improvement-for-open-ended-work.md), and [on-balance judgment with an LLM](./kb/theory/on-balance-judgment-with-an-llm.md) (with [necessary preference](./kb/theory/necessary-preference-can-guide-improvement-without-a-global-measure.md) as one formalization).
-- **The judgment bet:** [Can an LLM judge which changes are worth making?](./kb/notes/can-an-llm-judge-which-changes-are-worth-making.md) — packet curation vs. tool-using inquiry under partial logs, a three-arm diagnostic test, and keeping evaluation rule, judge competence, and framework prompting apart.
-- **Test program:** [How can we test whether an agent improves its own methods?](./kb/notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md) — discriminating comparisons for admission, targeted correction, criterion revision, and whole-loop net gain, plus a proposed first routing-check experiment.
-- **Continual learning:** [Deployed systems can learn from feedback with fixed model weights](./kb/theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md), the [continual learning index](./kb/tags/continual-learning-README.md), the [learning theory index](./kb/tags/learning-theory-README.md), and the published ECSA 2026 paper and ASISAS 2026 slides in [Articles](./kb/articles/README.md).
-- **Self-improving and reflective systems:** the [self-improving systems index](./kb/tags/self-improving-systems-README.md), the [improvement loop index](./kb/tags/improvement-loop-README.md), the [robust comparison index](./kb/tags/robust-comparison-README.md), [Commonplace as a reflective system](./kb/theory/evidence/commonplace-as-a-reflective-system.md), and [What an Automated Reviewer Should Measure](./kb/articles/what-an-automated-reviewer-should-measure.md) (draft).
+- [Can fixed-weight AI agents sustain open-ended progress?](./kb/articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) — the research program and four hypotheses we have yet to test.
+- [Explore the research](https://zby.github.io/commonplace/) — theory, case studies and open questions.
+- [Agent memory systems](./kb/agentic-systems/topics/memory.md) — how other systems retain and use experience.
 
 ## Repository layout
 
