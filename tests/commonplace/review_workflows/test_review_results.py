@@ -17,6 +17,7 @@ from commonplace.lib.review_workflows.results import (
     read_result,
     result_path,
     status,
+    stored,
     summarize,
     write_result,
 )
@@ -138,6 +139,24 @@ def test_shared_validation_context_does_not_cache_evidence(repo: Path, field) ->
     path.write_text("not a review result")
     with pytest.raises(ValueError, match="unsupported review-result"):
         read_result(path, context=context)
+
+
+def test_collection_result_does_not_govern_the_local_type_result_below_it(repo: Path) -> None:
+    # Results mirror criterion paths, so the review against kb/notes/COLLECTION.md
+    # sits in a parent directory of the review against kb/notes/types/local.md.
+    contract, local_type = "kb/notes/COLLECTION.md", "kb/notes/types/local.md"
+    _write(repo, "kb/workflow-state/COLLECTION.md", "---\ntype: types/collection-contract.md\n---\n\n# State\n")
+    _write(repo, contract, "---\ntype: types/collection-contract.md\n---\n\n# Notes\n")
+    _write(repo, local_type, "# Local type\n")
+    _, collection_result = _review(repo, NOTE, contract)
+    _, type_result = _review(repo, NOTE, local_type)
+    assert type_result.is_relative_to(collection_result.parent)
+
+    fresh = [Freshness("fresh")] * 2
+    assert _states(repo, [(NOTE, contract), (NOTE, local_type)]) == fresh
+    assert [row.freshness for row in stored(repo)[0]] == fresh
+    _review(repo, NOTE, local_type, outcome="warn")
+    assert read_result(type_result).outcome == "warn"
 
 
 def test_part_content_cannot_forge_a_part_boundary(repo: Path) -> None:

@@ -357,15 +357,17 @@ class ValidationRun:
         """The `outbound-links` declaration governing path, or None outside any collection.
 
         The governing contract is the nearest `COLLECTION.md` of the contract
-        type other than path itself, so a review result named `COLLECTION.md`
-        after its criterion is governed by the state tree's contract.
+        type other than path itself. Review results keep their criterion's name,
+        so a `COLLECTION.md` in the review state tree is an assessment: skip it
+        unread, because pinned criteria do not hold it.
         """
         boundary = kb_root(self.repo_root).resolve()
+        reviews = boundary / "workflow-state/data/current/review"
         for directory in path.resolve().parents:
             if directory == boundary or boundary not in directory.parents:
                 return None
             contract = directory / "COLLECTION.md"
-            if contract == path.resolve() or not contract.is_file():
+            if contract == path.resolve() or directory.is_relative_to(reviews) or not contract.is_file():
                 continue
             data = self.load_frontmatter(contract).data or {}
             if data.get("type") != COLLECTION_CONTRACT_TYPE:
