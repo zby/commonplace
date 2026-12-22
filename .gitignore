@@ -60,8 +60,6 @@ tmp/
 # agent mailbox
 kb/messages/
 
-kb/work/agent-memory-design/
-
 kb/work/auditable-llm-editing/experiment-01-memory-derivation/
 kb/work/auditable-llm-editing/experiment-02-full-memory-article/
 
