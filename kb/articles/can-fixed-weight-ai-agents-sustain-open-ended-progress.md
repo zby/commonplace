@@ -58,15 +58,17 @@ This is how [an abstraction can remove prerequisites for the next advance](../th
 
 Suppose the next dip arrives on time. This time a second telescope watches too. It sees no dip at all.
 
-It turns out that the observatory began repeating an eleven-day sequence of small shifts in the telescope’s aim. Once each cycle, the star’s image crosses a narrow strip where the camera is less sensitive. The original tests always kept each star on the same patch of the detector. Nobody thought to put that on the list.
+The astronomer compares the times of the dips with the log of where the telescope was pointing. At every dip, the star’s image fell on the same narrow strip of the detector. She looks up other stars whose images crossed that strip. They appeared to dim too.
+
+The eleven-day rhythm came from the observatory’s new schedule of small shifts in the telescope’s aim. Once each cycle, the star’s image crossed a strip where the detector was less sensitive. The original tests had kept each star on the same patch of the detector. Nobody thought to put that condition on the list.
+
+Suppose the astronomer maps the strip and changes the program to flag observations made there. The next astronomer can dismiss a similar false alarm in minutes. She spends the rest of the morning investigating another star and finds a dip that both telescopes recorded.
 
 Even when the conditions are clear, someone has to keep the guarantee trustworthy. If a programmer rewrites the correction program for speed, who checks that it still meets the old error limit? If every astronomer has to repeat the calibration, the saving disappears.
 
 Here is our central conjecture:
 
-> **For a community of bounded agents to keep advancing on the strength of earlier work, it must repeatedly turn achievements into resources that cost less to use than to recreate. And the total cost of using and maintaining those resources must leave room for new work.**
-
-The astronomer could make a prediction because her predecessors had measured the limits of their instrument. Can she now leave a better test of those limits for the next astronomer?
+> **For a community with fixed resources to keep advancing on the strength of earlier work, it must repeatedly turn achievements into resources that cost less to use than to recreate. And the total cost of using and maintaining those resources must leave room for new work.**
 
 ## A day, a lifetime, or a larger team?
 
@@ -100,11 +102,11 @@ In [Peter Naur’s account of a compiler handover](../sources/programming-as-the
 
 **Using past experience may cost too much.** Each morning the scientists must notice which lessons apply, find them and keep enough of them in mind to do the work. An experienced scientist may recognize the situation at once. For an agent, even a free search leaves [the cost of fitting the relevant lessons](../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) into the limited amount of text the model can consider at once.
 
-Sometimes the community can build an instrument that does the recognizing. The astronomers could [turn a rule into an automatic check](../theory/definitions/codification.md) that flags every measurement made on the suspect strip. Nobody would have to remember to look for it.
+Sometimes the community can build an instrument that does the recognizing. By [turning a rule into an automatic check](../theory/definitions/codification.md), the astronomer spared every successor the trouble of remembering where the faulty strip was and when to check for it.
 
 **The scientists may be unable to invent the next instrument.** [Richard Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) argue that continual concept formation requires updating weights rather than only adapting context state. Even if every relevant record arrived for free, could a community of unchanged individuals keep finding new ways to make sense of those records?
 
-A program might reveal a pattern invisible to anyone reading the observations one star at a time. But someone still has to think of grouping the dips by where they fell on the detector rather than by which star dimmed. What would help the community come up with that idea?
+Once the astronomer knew about the strip, it was easy to say what the program should check. The harder step was thinking to group the observations by where the light fell on the detector rather than by which star it came from. What would help the community come up with that idea?
 
 ## Commonplace: a laboratory for the fixed-weight predicament
 
@@ -158,7 +160,9 @@ To tell whether agents [got better at improving their methods](../theory/improve
 
 If we ask agents to investigate the examples, we’ve already [chosen the problem for them](../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). Would they have chosen it themselves?
 
-In [one Commonplace case](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the operator noticed that two drafts had tangled separate questions. Two fresh agent sessions missed the problem even when asked to reconsider the drafts. To learn what agents notice during ordinary work, we need [independent observations](../theory/removing-the-operator-can-hide-missed-problems.md) of problems they pass over. A record of the investigations they start can never tell us that on its own.
+In [one Commonplace case](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the operator noticed that two drafts had tangled separate questions. Two fresh agent sessions missed the problem even when asked to reconsider the drafts. Two misses don’t establish that human judgment was indispensable.
+
+To learn what agents notice during ordinary work, we need [independent observations](../theory/removing-the-operator-can-hide-missed-problems.md) of problems they pass over. A record of the investigations they start can never tell us that on its own.
 
 ## When a stronger graduating class arrives
 
@@ -166,7 +170,9 @@ Suppose a new class arrives one morning that understands in an hour what took it
 
 We can try withholding parts of the record to see [what the new class still needs](../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). A stronger class might readily invent a better way to search for periodic dips. It could hardly deduce from first principles when this observatory changed the way it pointed its telescope. And the [hard-won pair of observations](../theory/discriminating-examples-may-outlast-principles-across-upgrades.md) in which only one telescope saw the dip could give the new class a quick test of its correction program.
 
-We need two comparisons. On the same tasks, how much does each class gain from the inherited work over what it can do unaided or with searchable history alone? Then give each class the [hardest work it can reasonably attempt](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). Which tools and checks still help there?
+[Joel Niklaus tested one such transfer between model families](../sources/niklaus-evolve-the-harness.ingest.md#quotes), rather than an upgrade to a stronger model. He reported that code for repairing malformed tool calls stopped crashes on the new model, while instructions tuned to the original model hurt performance on tasks the new model could already finish. He tested the code and instructions together, so the experiment didn’t measure their effects separately.
+
+For upgrades, we need two comparisons. On the same tasks, how much does each class gain from the inherited work over what it can do unaided or with searchable history alone? Then give each class the [hardest work it can reasonably attempt](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). Which tools and checks still help there?
 
 ## How far could the scientists get?
 
