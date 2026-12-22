@@ -12,9 +12,9 @@ This note states [which people and components count as Commonplace](#the-boundar
 
 How can a community of bounded agents sustain open-ended intellectual progress? In particular, how can each generation build on earlier achievements once the accumulated work exceeds what any one agent can reconstruct?
 
-Our conjecture is that what any one agent must understand to contribute to the next advance has to stay within what that agent can take in, however much the work behind it grows. The community must therefore keep finding ways to let its members rely on earlier work without reconstructing it.
+What each agent needs to understand to contribute must fit within that agent’s capacity. A larger team can divide the prerequisites among more agents. Our conjecture is that a community can also repeatedly turn earlier achievements into starting points that [reduce what its members need to understand](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) to make the next advance.
 
-Adding agents does not remove this limit, because each agent remains bounded. Whether progress can also continue on a fixed total budget is a harder, separate question. The cost of using and maintaining earlier work must then leave room for new work.
+Whether progress can also continue on a fixed total budget is a harder, separate question. The cost of using and maintaining earlier work must then leave room for new work.
 
 Our research program, *Can fixed-weight AI agents sustain open-ended progress?*, proposes four hypotheses. All four remain untested:
 

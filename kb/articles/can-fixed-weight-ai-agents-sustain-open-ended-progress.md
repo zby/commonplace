@@ -46,7 +46,7 @@ How far could science progress under these conditions?
 
 Until recently this would have been a rather impractical thought experiment. Today we can build something remarkably close to it. A language model with fixed weights starts every session with the same abilities; what it learned yesterday is gone unless something outside the model kept it. **Can fixed-weight agents keep making discoveries as the work they build on grows beyond what any one session can reconstruct?**
 
-We don’t know. We think it depends at least on whether the community can keep what each agent needs to understand within what one session can take in, however much earlier work there is to build on. This article explains why, and proposes four hypotheses to test.
+We don’t know. But some discoveries make it easier for the next scientist to reach the frontier. Could that happen often enough to keep the frontier within reach? We propose four hypotheses to test.
 
 ## Did the star really dim?
 
@@ -72,9 +72,9 @@ Suppose the astronomer maps the strip and changes the program to flag observatio
 
 Even when the conditions are clear, someone has to keep the guarantee trustworthy. If a programmer rewrites the correction program for speed, who checks that it still meets the old error limit? If every astronomer has to repeat the calibration, the saving disappears.
 
-Here is our central conjecture:
+However much knowledge the community accumulates, each scientist still has only a day to understand enough to contribute. A growing team can divide the work among more people. Our central conjecture is that the discoveries themselves can help too:
 
-> **For a community of finite agents to keep advancing on the strength of earlier work, what any one agent must understand to contribute to the next advance has to stay within what that agent can take in, however much the work behind it grows. So the community must keep finding ways to let its members rely on earlier work without reconstructing it.**
+> **A community can repeatedly turn earlier achievements into starting points that reduce what its members need to understand to make the next advance.**
 
 ## A day, a lifetime, or a larger team?
 
@@ -83,7 +83,7 @@ Human scientists have a lifetime rather than a day to catch up with their predec
 Suppose it takes a year to master everything a research project requires. There are three ways to start sooner:
 
 - **Teach it faster.** A better textbook covers the same material in six months.
-- **Divide it.** Two specialists each spend six months on different parts, then work together. [The project still takes a year of study](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md), plus time to coordinate. Each must also understand enough of the other’s work to use it.
+- **Divide it.** Two specialists each spend six months on different parts, then work together. Between them, [the specialists still spend a year studying](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md), plus time coordinating their work. Each must also understand enough of the other’s work to use it.
 - **Need less of it.** Someone discovers a theorem that lets the researchers skip half the material.
 
 The theorem does for the researchers what the calibration guarantee did for our astronomer: it reduces what they need to understand before they can begin.
@@ -98,7 +98,9 @@ A model’s weights are the numbers that training adjusts. By keeping them fixed
 
 There is a practical reason too. We work with hosted frontier models whose weights we cannot change, so improving performance at that frontier means improving what happens outside the weights. Training a comparable model ourselves would cost far more than editing records.
 
-Researchers working on continual learning aim to make weight updates fast and reliable. Editable records already give us a [tight feedback loop](../theory/shorter-learning-loops-can-accelerate-discovery.md): we can revise an instruction after one task and try it on the very next one. That matters when the outcome of one experiment gives us the idea for the next. We can also read a revised instruction and see exactly what changed.
+Researchers working on continual learning aim to make weight updates fast and reliable. Editable records already give us a [tight feedback loop](../theory/shorter-learning-loops-can-accelerate-discovery.md): we can revise an instruction after one task and try it on the very next one. That matters when the outcome of one experiment gives us the idea for the next.
+
+Two other potential benefits are **interpretability** and **sample efficiency**. We can read a revised instruction and see exactly what changed. And when conditions change, revising a written explanation may take fewer new observations than working out the solution again. We return to this possibility in [Hypothesis 3](#3-does-keeping-an-explanation-help-when-the-problem-changes).
 
 A system can already improve without changes to its model’s weights. In one experiment, Joel Niklaus left a model’s weights alone and "let an automated loop rewrite only the code around it" ([Niklaus](../sources/niklaus-evolve-the-harness.ingest.md), verbatim). A different language model proposed the changes. On legal tasks the loop had never seen, the share of grading criteria met rose from 63.4% to 80.1%. The share of tasks completed in full rose from none to 5%. [People, often working with a coding assistant, repaired the loop itself](../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md) along the way, including how it kept its history and chose between candidates.
 
@@ -156,11 +158,13 @@ Perhaps agents with good search tools, a full history of the work and working co
 
 Our astronomer could use months of calibration work without repeating it. She then turned her own discovery into a check that spared her successors another investigation. **Could this process continue for a hundred generations of astronomers?** Or would the accumulated conditions, exceptions and checks eventually take up the whole working day?
 
-This is the most direct test of our central conjecture. Imagine two groups of agents working independently on the same sequence of problems, with the same total budget. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
+To test one way of reducing prerequisites, we can limit the next step to one agent working for one session. Imagine two groups of agents working independently on the same sequence of problems, with the same total budget. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
 
-At intervals, give one fresh agent from each group a new problem that depends on several earlier results, and a single session to solve it. Keep going until the work behind those results is far more than one session could reconstruct. Can each agent still take the next step? Which earlier arguments does it have to reconstruct? Change the conditions, as the observatory did when it began shifting the telescope, and see whether the agents notice which results need checking again.
+At intervals, give one fresh agent from each group the same new problem, one that depends on several earlier results. Keep going until the work behind those results is far more than one session could reconstruct. Can each agent still take the next step? Which earlier arguments does it have to reconstruct? Change the conditions, as the observatory did when it began shifting the telescope, and see whether the agents notice which results need checking again.
 
-We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors, even once the earlier work has outgrown a single session. If the group with only programs and history keeps up even then, its agents didn’t need the statements to stay within their limits.
+We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors, even once the earlier work has outgrown a single session.
+
+If the group with only programs and history keeps up, its agents didn’t need the explicit guarantees for these problems. They may already have inherited enough abstraction in the programs themselves.
 
 ### 2. Can knowledge accumulate faster than the cost of finding, using and maintaining it grows?
 
