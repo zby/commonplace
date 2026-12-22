@@ -31,6 +31,54 @@ Rather than predict at write time which facts a future task will need, Tardigrad
 > Sonnet 5.5: stateless 0.350, raw logs 0.407, raw logs plus wiki 0.634.
 > --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — same figure, Sonnet
 
+> In this direction, we tested a memory system without any encoding or consolidation step. For retrieval, we let the agent run SQL queries and FTS5 search on its own event logs.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Memory system
+
+> Encoding and consolidation in memory systems compress raw events into a store, aiming to reduce uncertainty in future queries during retrieval. However, this approach loses valuable information by trying to guess future queries.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Deferring compression until query time
+
+> On DolphinBench, using the leaderboard&#x27;s GPT-5.6 Luna model, the raw-log approach scores 85.7% at $4.73, beating Graphon (84.0% at $11.84) at less than half the cost and outperforming memory stores like Mem0 (70.7% at $96.21) at a twentieth of the cost.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Results, agentic search beats specialised systems
+
+> Drawing from cognitive science, we classify memory tests into recall and transfer. Recall tests whether an agent can retrieve information from past events verbatim, while transfer tests whether it can apply general rules or concepts learned from those events to a new situation.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Benchmarks
+
+> An example of a task from DolphinBench, which tests recall and transfer of preference
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Benchmarks, DolphinBench example
+
+> Episodic recall
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — benchmark table, LongMemEval V1 row, Tests column
+
+> Semantic &amp; procedural recall
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — benchmark table, LongMemEval V2 row, Tests column
+
+> Long-horizon recall
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — benchmark table, BEAM row, Tests column
+
+> An example of a task from Continual Learning Bench, which tests transfer of knowledge across sessions
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Benchmarks, Continual Learning Bench example
+
+> CL-Bench database_exploration (40 SQL episodes, mid-run schema migration, medium effort).
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — CL-Bench results figure caption
+
+> Adding sleep-time wiki consolidation helps smaller and mid-tier models (+0.227 on Sonnet 5.5, +0.134 on Haiku 5.5, and +0.118 on GPT-6 Luna), reduces to +0.039 within run-to-run spread on GPT-6.1 Sol, and disappears on the strongest models (-0.004 on GPT-6.1 Terra and -0.011 on Opus 5.5). Wikis act as a scaffold for weaker models, while stronger models reconstruct what they need better from the raw event log.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Dreaming adds no gain over logs on strong models
+
+> While letting a model search the event log for every query might in principle lead to better performance, it might not be practical for all tasks.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Maximising the epistemic value of search
+
+> Information scent also prevents the class of problem where an agent gives up search too early.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Memory as an index over past events
+
+> In addition to these, summaries of logical episodes in the event logs could also act as an index.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Memory as an index over past events
+
+> We propose a design for a memory system that&#x27;s built as a hierarchy of derived views over an immutable event log.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — A bitter-lesson friendly memory system
+
+> This essay doesn&#x27;t go deeper into an implementation of this approach and how it performs.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — A bitter-lesson friendly memory system, closing paragraph
+
 ## Connections Found
 
 DolphinBench supports the distinction in [Preserve evidence without making history the next context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history) but qualifies its advice about when to read traces. Finding a user's coffee preference to place an order is ordinary execution, not audit. The agent can read the relevant turn without loading thousands of unrelated ones. The comparison with [Anthropic's memory experiments](./components-of-agent-memory.ingest.md) turns on the baseline: a gain over stateless sessions can reflect access to prior work. Only the comparison with logs already searchable measures the added value of Hatchery's reflection-and-wiki step on its SQL suite.

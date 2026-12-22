@@ -1,0 +1,67 @@
+---
+type: types/note.md
+description: "Use as a public reply when someone cites Hatchery's bitter-lesson article, or its one-SQLite-database summary, as the solution for agent long-term memory."
+traits: [has-comparison, has-external-sources]
+tags: [agent-memory, context-engineering, learning-theory]
+---
+
+# Are searchable raw logs enough for agent memory?
+
+Raw logs are a good source, and full-text search over them is a strong baseline. But logs plus search are not a complete solution. They give the agent little help in knowing where to look, and they make it repeat work it has already done. In our own project the logs are temporary: we take out what must last, with enough evidence for it to stand alone, and [accept losing the rest](../reference/adr/149-session-logs-expire-and-lasting-content-is-extracted.md).
+
+The case for logs comes from Hatchery's article [The bitter lesson for agent memory](../sources/the-bitter-lesson-for-agent-memory.ingest.md). Its agent queried its own event logs with SQL and full-text search. On DolphinBench it scored 85.7% for $4.73, against 70.7% for $96.21 with Mem0, a dedicated memory store. The article is more careful than the summary "one SQLite database is enough". It says that searching the log for every query "might not be practical for all tasks", and it proposes a cache and an index on top of the log.
+
+## Search works better when it knows where to look
+
+The information an agent needs may all be in the logs. The agent still cannot load them all, and when a search returns nothing, it cannot tell "this is not there" from "I used the wrong words".
+
+Now suppose that decisions, known failures, procedures and user preferences are each kept in their own place. This sounds too trivial to mention, which may be why it goes unnoticed. It helps in three ways:
+
+- **It narrows the search.** An agent asking why a design was chosen looks through the decisions, not through every conversation that mentions the design.
+- **It makes an empty result more informative.** If decisions are filed reliably, finding none on a topic is some evidence that none was recorded. An agent can often read every title in a small category. It cannot do that with the whole log.
+- **It lets the kind of task trigger the lookup.** "Before changing a design, check the decisions" is a rule an agent can follow without already suspecting that a relevant decision exists.
+
+The article objects that preparing memory in advance "loses valuable information by trying to guess future queries". That is a good objection to extracting a few facts and discarding the rest. It applies much less to filing. Extraction has to predict when something will be needed. Filing asks what kind of thing it is, which can usually be answered when it is written. Choosing the categories still takes some foresight about broad kinds of use, but not about particular queries. This is our reasoning, not a tested result.
+
+Filing settles where something goes, not whether to keep it. Because we let the logs expire, the objection does apply to us there. Suppose an agent tracks down a memory leak and records the cause and the fix. A month later someone wants the exact command that reproduced it. Unless that command was saved, it is gone. We accept such losses because we do not want to keep and search everything forever. A system whose main job is recalling past conversations may reasonably choose the opposite.
+
+The article does address agents that give up too early: its index would hold strong cues pointing into the log. But its example is an index of episode summaries, organized by what happened rather than by kind of knowledge. An agent looking for a decision must still guess which episode contains it.
+
+## Injecting memories does not avoid the problem
+
+Another answer is to have the system put the right memories into the context automatically. Sometimes a simple signal, such as a file path or a tool name, is enough to choose them. Without one, [something has to judge what is relevant](../theory/rule-based-context-selection-needs-a-pre-existing-signal.md) to the current task. A separate model can do that and spare the main agent's context, but this [moves the judgment rather than removing it](../theory/semantic-work-can-be-relocated-but-not-eliminated.md). It may work well alongside structure, which gives either model a smaller place to look.
+
+## Logs alone make the agent repeat its work
+
+Suppose the answer is not in any one record but has to be worked out from many: why a service keeps failing, or how a user likes to work. With logs alone, the agent must work it out again each time. If an earlier session already stated the conclusion, the agent must find it again, along with any later corrections, and decide again which one stands. If it saves the result somewhere it will reuse it, that is a good idea, but the system is no longer only a log.
+
+The full-text index is itself computed in advance and kept. It saves the work of finding records. It does not save the work of combining them.
+
+Saving a result is not always worth it. It pays when the question recurs, when the saved answer [replaces the work rather than adding a step](../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md), and when keeping it current costs less than working it out again. What is saved need not be a theory. It can be a summary, a table or a list of settled decisions.
+
+## What the evidence shows, and what it does not
+
+Hatchery's benchmarks mostly test recall: finding something already stated in the history. Raw logs do well there, as one would expect. One suite, 40 SQL episodes, tests transfer from earlier sessions to later ones. On it, Hatchery compared logs alone with logs plus a wiki written by an agent after each task. The wiki raised Sonnet 5.5's mean reward from 0.407 to 0.634 and also helped two smaller models. It added nothing for Opus 5.5 (0.768 with logs alone, 0.757 with the wiki) and little or nothing for the two strongest GPT models tested.
+
+That counts against assuming that prepared notes always help. It does not settle the matter, because it is one suite and one way of writing a wiki. The cache, index and log hierarchy that the article proposes is also untested: the article leaves its implementation and performance for later.
+
+Structure has its own failures. Things get misfiled, and no category is guaranteed to be complete. The worst case is a category that looks complete, because the agent then [stops before a search that would have found more](../theory/indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md). So broad search should stay available as a fallback, over all the notes and whatever logs still exist, especially when a miss would be costly.
+
+## What would show us wrong
+
+Give the same agent the same history in two arrangements: searchable logs alone, and the same logs plus filed, maintained notes. Vary how many records an answer must combine and how often the answer is reused. A third arrangement, the notes without the logs, would show what letting the logs expire costs. Then compare:
+
+- the total cost at equal quality, including writing, filing and maintaining the notes;
+- how often the agent misses a relevant item;
+- how often it wrongly concludes that nothing exists.
+
+We expect the notes to win as answers combine more records and are reused more often, and to reduce the misses and false "nothing exists" conclusions. If logs alone match them on all three counts even there, we are wrong, and one SQLite database is enough.
+
+---
+
+Relevant Notes:
+
+- [Ingest: The bitter lesson for agent memory](../sources/the-bitter-lesson-for-agent-memory.ingest.md) — evidenced-by: retained quotations for the benchmark results, the objection to guessing queries and the proposed hierarchy
+- [Retaining episode evidence keeps a distilled rule open to re-examination](../theory/retaining-episode-evidence-keeps-a-distilled-rule-open-to.md) — see-also: why a saved conclusion should carry the evidence behind it
+- [Retained theories compared with retained traces under resource limits](../theory/proposals/retained-theories-compared-with-retained-traces-under-resource-limits.md) — see-also: a proposal working through when repeated reconstruction becomes too costly
+- [What does a learning system gain by retaining a theory?](./what-does-a-learning-system-gain-by-retaining-a-theory.md) — see-also: the wider, still untested case for saving explanations
