@@ -91,7 +91,7 @@ For AI agents we have to count all the sessions, including failed attempts and u
 
 An experienced scientist brings years of practice to a new problem. She also has better books and instruments than she had as a student. How much does she owe to each?
 
-A model’s weights are the numbers that training adjusts. By keeping them fixed, starting each session afresh and holding human help steady, we can study how far better records and tools take us on their own.
+A model’s weights are the numbers that training adjusts. By keeping them fixed and starting each session afresh, we can study what better records and tools contribute without a model upgrade. We still have to account for what people contribute. An experienced operator may spot a problem in minutes that went unnoticed for months.
 
 Researchers working on continual learning aim to make weight updates fast and reliable. Editable records already give us a [tight feedback loop](../theory/shorter-learning-loops-can-accelerate-discovery.md): we can revise an instruction after one task and try it on the very next one. That matters when the outcome of one experiment gives us the idea for the next. Our loop still depends on human judgment.
 
@@ -105,13 +105,15 @@ Why spend our time writing instructions for agents when we could let them discov
 
 Suppose our agents keep reporting planets that aren’t there. A human astronomer spots the pattern of false alarms and traces it to the faulty strip. She could prepare training examples and fine-tune the model to flag observations made on that strip. Or she could write the same advice into the agents’ instructions. Either way, **we still needed the astronomer to make the discovery.**
 
-Now suppose the agents notice that the two telescopes disagree. They try grouping the false alarms by date, by star and by position on the detector. They find the faulty strip, test their explanation on other observations and add the very instruction the astronomer would have written. They could also use what they found to train the model.
+Could the agents discover the fault themselves? Suppose a program tried many ways of grouping the observations. If the agents recognized that the false alarms clustered on one strip and confirmed the pattern on other stars, they could write the very same instruction. **Reading the instruction wouldn’t tell us who made the discovery.**
 
-On our reading, the Bitter Lesson favors [using computation to discover the correction](../theory/the-bitter-lesson-selects-production-methods-not-representational.md). Whether to keep it in the weights or in writing is a separate question.
+But why tell a model about the strip at all? Give it the observations, including where each star’s image fell on the detector, and train it to predict which dips a second telescope will confirm. With enough examples, the model might learn to discount dips on the faulty strip without anyone ever identifying the strip. The same training process could both discover the pattern and retain it.
 
-That gives us a reason to prefer a tight feedback loop. A hundred parallel searches for periodic dips might turn up a hundred more false alarms. It may take the failure of the first prediction to suggest a different search altogether. If the agents can revise an instruction and test it against the archive sooner than they can retrain and test the model, they can follow more such leads in a day. If they have to wait for an astronomer to suggest each new search, neither method saves them that wait.
+On our reading, the Bitter Lesson favors [methods that use computation to discover what works](../theory/the-bitter-lesson-selects-production-methods-not-representational.md). It leaves open how far we can get by having agents search for better written instructions and test them against experience.
 
-So we’d ask the same question of both approaches: **How much human judgment does the next improvement require, and can computation take over more of that work?**
+So far we’ve asked whether the community can keep advancing on a fixed budget. Now ask what happens as we increase it. Suppose an astronomer suggests comparing the dips with the pointing log. More computing power lets the agents check more stars and test competing explanations.
+
+That could give us a better diagnosis today. **But if every new comparison has to come from a person, how long will adding computers keep helping?**
 
 ## What might a lifetime of experience give us that a library cannot?
 
@@ -125,7 +127,7 @@ Sometimes the community can build an instrument that does the recognizing. By [t
 
 **Our scientists may be too generous a model of an AI agent.** We took for granted that a scientist with no memory of yesterday can still have a new idea. Can a language model? [Richard Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) argue that continual concept formation requires updating the weights. Vishal Misra says of today’s models: "these models navigate, they do not create" ([Misra](../sources/misra-why-llms-cant-discover-new-science.ingest.md), verbatim).
 
-The astronomer’s hardest step was thinking to group the dips by where the light fell on the detector rather than by which star it came from. Perhaps an agent would never think of that. But a program could try many groupings and leave the agents to test the promising ones. [A limit on what the model proposes need not limit what the whole system can find](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). Two questions remain. Can the agents recognize a good idea they would not have had themselves? And can the search reach it in time?
+The astronomer’s hardest step was thinking to group the dips by where the light fell on the detector rather than by which star it came from. Perhaps an agent would never think of that. But as we saw, [a program could propose the groupings](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). Two questions remain. Can the agents recognize a good idea they would not have had themselves? And can the search reach it in time?
 
 ## Commonplace: a laboratory for the fixed-weight predicament
 
@@ -137,7 +139,13 @@ Did agents skip it? [In the operator’s experience](../reference/adr/140-tag-he
 
 The check worked as written. The mistake was assuming that passing it reliably saved a search.
 
-Today [the human operator is part of the system we study](../reference/commonplace-declared-frame.md#the-boundary). The operator helps notice problems, choose investigations and judge the results. Our [practical aim](../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is to produce more useful, better supported work for the human judgment spent. We also want to know which of those judgments agents can take over.
+Today [the human operator is part of the system we study](../reference/commonplace-declared-frame.md#the-boundary). The operator helps notice problems, choose investigations and judge the results. Our [practical aim](../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is to produce more useful, better supported work for the human judgment spent.
+
+How could we tell whether Commonplace makes good use of more computation today? Suppose an editor asks why reviewers keep missing unsupported claims. With a larger computing budget, agents could try several revisions to the review instructions and compare them on fresh notes. Which changes caught more errors? Which led reviewers to question sound claims? Did two changes that helped separately interfere with each other?
+
+Here training has an advantage. It offers a general way to use errors in a model’s predictions to adjust many weights at once. When a reviewer misses a claim, which of a thousand interacting notes, instructions and checks should change? We know of [no equally general method](../theory/the-bitter-lesson-selects-production-methods-not-representational.md#the-machinery-asymmetry-explains-the-misreading) for answering that question.
+
+An editor can choose the question without having to suggest every comparison. If agents find a better review procedure, every later session can use it. **A community in which people choose the questions and agents help improve the methods could still keep advancing.** We also want to know whether agents can take over more of those choices.
 
 ## Four hypotheses we have yet to test
 
