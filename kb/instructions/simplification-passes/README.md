@@ -36,7 +36,8 @@ Simple passes run in a fresh worker on a cheaper model or lower effort;
 judgment passes run on the stronger profile. Each edit operation declares
 `decision`: `none` when it applies its changes, `per-item` when it first
 returns proposals for the operator to decide in an
-[answers](../../types/answers.md) file. The passes in the depth order
+[answers](../../types/answers.md) file. With `--apply-proposals` it applies
+them all instead, and no operator decision is recorded. The passes in the depth order
 of the orchestrating procedure also declare `depth` (1 runs first); a pass
 without `depth` may run at any point.
 

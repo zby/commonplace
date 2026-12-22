@@ -115,6 +115,11 @@ command acts on a stop's output by naming the file or the run:
    proposal with the same `quote` and `change` as an earlier decided item
    starts decided as before, with `carried-from` naming the earlier answers
    file.
+   With `apply_proposals` (`--apply-proposals`) no per-item pass stops: each
+   applies every change it would propose, in one ask with the `automatic`
+   input, and the later entries run on its text. No answers file is written,
+   so no item is recorded as the operator's decision; the report says
+   `apply-proposals`, and the publication is `automatic` like any other.
 4. **Interactive passes.** `narrow-overclaims` takes its evidence from the
    conversation, which no headless worker has; it runs only when the plan's
    `must-keep` list carries that evidence explicitly (is non-empty), and is
@@ -379,7 +384,7 @@ def without_rejected(findings: list[Finding], earlier: list[dict]) -> list[Findi
     return kept
 
 
-def catalog(known: dict[str, Pass]) -> str:
+def catalog(known: dict[str, Pass], apply_proposals: bool = False) -> str:
     """The passes the assessor may choose from, one line each, for its `passes` input."""
     def note(current: Pass) -> str:
         if current.name in INTERACTIVE:
@@ -389,7 +394,10 @@ def catalog(known: dict[str, Pass]) -> str:
         if current.responds_to:
             return (f" Each entry names one review result file as `{FINDING}` and takes the depth of that "
                     "result's criterion; list one entry per finding.")
-        return " The operator decides its proposals before any is applied." if current.decision == "per-item" else ""
+        if current.decision != "per-item":
+            return ""
+        return (" This run applies every change it would propose, without the operator's decision." if apply_proposals
+                else " The operator decides its proposals before any is applied.")
 
     def depth(current: Pass) -> str:
         if current.responds_to:
@@ -546,6 +554,7 @@ class ReviseReport:
     run_dir: str
     artifact: str
     mode: str = "fixed-plan"
+    apply_proposals: bool = False     # per-item passes applied their changes without the operator's decision
     plan: dict | None = None
     answers: list[str] = field(default_factory=list)    # the answers files this run consumed, as named
     reviews: list[dict] = field(default_factory=list)    # the review step's sweep reports, in the full procedure
@@ -659,7 +668,8 @@ def _rel(root: Path, path: Path) -> str:
 def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep: list[str],
                         known: dict[str, Pass], brief: dict[str, str], findings: list[Finding] = (),
                         reports: list[Finding] = (), told: list[dict] = (),
-                        stops: list[dict] = (), *, stop_only: bool = False) -> tuple[str, dict[str, str]]:
+                        stops: list[dict] = (), *, stop_only: bool = False,
+                        apply_proposals: bool = False) -> tuple[str, dict[str, str]]:
     """The assessor's prompt and inputs.
 
     `findings` are the stored warn and fail results the assessor may turn
@@ -675,7 +685,8 @@ def _assessment_request(artifact: str, text: str, purpose: str | None, must_keep
     inputs = {"artifact": text, "criterion": (root / INSTRUCTION_REL).read_text(encoding="utf-8"),
               "purpose-assessment": (root / PURPOSE_ASSESSMENT_REL).read_text(encoding="utf-8"), **brief}
     if not stop_only:
-        inputs["passes"] = catalog(known if findings else {k: v for k, v in known.items() if not v.responds_to})
+        inputs["passes"] = catalog(known if findings else {k: v for k, v in known.items() if not v.responds_to},
+                                   apply_proposals)
     if purpose:
         inputs["purpose"] = purpose
     if must_keep:
@@ -965,7 +976,9 @@ def _passes(run: Run, root: Path, artifact: str, start: str, plan: dict, known: 
     `finding_answers` maps a triage's finding to the operator's answers on
     it; the fix of that finding receives them as `finding-answers`. `given`
     maps a `per-item` entry's label to the operator's answers on its
-    proposals, which the pass applies without proposing again.
+    proposals, which the pass applies without proposing again. With
+    `report.apply_proposals`, a `per-item` pass without answers applies its
+    changes itself and the run goes on.
     """
     finding_answers, given = finding_answers or {}, given or {}
     text = base = start                     # `base`: the note's text, the run's last publication or `start`
@@ -1004,7 +1017,10 @@ def _passes(run: Run, root: Path, artifact: str, start: str, plan: dict, known: 
                     if finding and finding.path in finding_answers else {}),
                  **(told if operation.decision == "per-item" or current.responds_to else {})}
         profile = profiles[current.effort]
-        proposing = operation.decision == "per-item" and state.name not in given
+        undecided = operation.decision == "per-item" and state.name not in given
+        proposing = undecided and not report.apply_proposals
+        if undecided and report.apply_proposals:
+            roles[edit_operations.AUTOMATIC] = edit_operations.AUTOMATIC_INPUT
         if proposing and text != base:
             if edits.new_warnings(root, artifact, start, text):
                 return text, "held"
@@ -1033,7 +1049,7 @@ def _passes(run: Run, root: Path, artifact: str, start: str, plan: dict, known: 
         state.report = _rel(root, run.accept(f"reports/{state.name}.md", edit.body))
         if edit.outcome == "unchanged":
             state.state = "no-change"
-            if proposing:
+            if undecided:
                 state.reason = "the pass found no candidate"
             continue
         if proposing:
@@ -1359,7 +1375,8 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
            must_keep: list[str] = (), named_plan: str | None = None, review: Profile | None = None,
            triage: bool = False, consumed: list[dict] = (), given: dict[str, dict] | None = None,
            finding_answers: dict[str, dict] | None = None, timeout: float | None = None,
-           harnesses=HARNESSES, rewrite_route=None, bundles: gates.Bundles | None = None) -> ReviseReport:
+           harnesses=HARNESSES, rewrite_route=None, bundles: gates.Bundles | None = None,
+           apply_proposals: bool = False) -> ReviseReport:
     """Revise the repository-relative `artifact` in the new run at `run_dir`.
 
     The artifact's current text is the start text. Validated plans run
@@ -1376,14 +1393,16 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
     its continuation record (`continuation()`) and its report (`REPORT`).
     `rewrite_route(commission)` starts the rewrite run of a commission the
     assessor drafted beside a stop and returns that run's report as a mapping;
-    without it the commission is kept and nothing is started.
+    without it the commission is kept and nothing is started. With
+    `apply_proposals`, `per-item` passes apply their changes and do not stop.
     """
     root = root.resolve()
     if sum((named_plan is not None, review is not None, triage)) > 1:
         raise ValueError("choose one of a named plan, the review step or the triage")
     report = ReviseReport(_rel(root, run_dir.resolve()), artifact,
                           mode="answers" if consumed else "fixed-plan" if named_plan is not None
-                          else "full" if review else "triage" if triage else "quick")
+                          else "full" if review else "triage" if triage else "quick",
+                          apply_proposals=apply_proposals)
     known = passes()
     before = gates.checkout_state(root)
     start = (root / artifact).read_text(encoding="utf-8")
@@ -1412,7 +1431,8 @@ def revise(root: Path, artifact: str, profiles: dict[str, Profile], run_dir: Pat
                 stops = decisions.earlier_stops(root, artifact, run_dir)
                 observations.atomic_json(run_dir / STOPS_FILE, {"stops": stops})
                 request = partial(_assessment_request, artifact, start, purpose, list(must_keep), known, brief,
-                                  told=decisions.planning_decisions(earlier), stops=stops)
+                                  told=decisions.planning_decisions(earlier), stops=stops,
+                                  apply_proposals=apply_proposals)
                 reports = []
                 if review is not None:
                     reviewed, supplied = review_pairs(root, artifact, start)
@@ -1737,7 +1757,9 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
                 own = [f"{artifact_dir}/{CONTINUE_DIR}/{len(items) + 1}.yaml"]
                 edits.write_text(root / own[0], one_entry_plan(current.name, state.finding, purpose, must_keep,
                                                                state.scope, state.findings))
-                command = shlex.join([COMMAND, artifact, "--plan", own[0]])
+                command = shlex.join([COMMAND, artifact, "--plan", own[0],
+                                      *(["--apply-proposals"] if report.apply_proposals
+                                        and current.decision == "per-item" else [])])
             if state.finding:
                 item = add("fix-entry", f"The plan entry `{state.name}` was not run: it fixes a finding made on "
                            "an earlier text" + (", as the operator's answers decide" if state.answers else "") + ".",
@@ -1746,6 +1768,7 @@ def continuation(root: Path, artifact: str, run_dir: Path, report: ReviseReport,
             elif current.decision == "per-item":
                 item = add("per-item-entry", f"The plan entry `{state.name}` was not run; " + (
                            "it applies the items the operator approved." if state.answers
+                           else "it applies its changes without the operator's decision." if report.apply_proposals
                            else "its proposals then wait for the operator."), "worker", effort=state.effort,
                            after=after, command=command, evidence=[*evidence, *state.findings, *own])
             else:

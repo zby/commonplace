@@ -47,6 +47,10 @@ draws is a claim question, and the decision is per term, not per occurrence.
 5. Run again with the operator's `answers` input, apply only the items
    whose `state` is `approved`, each throughout the text.
 
+## Automatic run
+
+When the caller asks for an automatic run (`--apply-proposals`, or an instruction that applies this pass without a stop), apply every change you would have proposed, by the same rules, each throughout the text. Then list each applied change with its passage, replacement and reason. Nobody has decided these changes: do not write an answers file or call them approved.
+
 ## Report
 
 Per term, the decision, the deciding occurrence when the term is kept, and

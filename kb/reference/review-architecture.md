@@ -60,7 +60,9 @@ comes from `edit_operations.ask()`, which also serves `commonplace-revise try`. 
 directory, and the next step works on it. Code writes a text atomically and
 only over the text the run last knew: its start text, or the text the run
 last published itself. A revise run publishes without a stop, before a
-per-item entry's proposals and when it ends. A rewrite candidate that
+per-item entry's proposals and when it ends. With `--apply-proposals`,
+per-item entries apply their changes without a stop or an answers file
+([ADR 148](./adr/148-revise-can-apply-per-item-proposals-without-an-operator-decision.md)). A rewrite candidate that
 changes the note, and a revise candidate that adds a validation warning,
 are held; `commonplace-revise publish RUN` writes one on the operator's word. Any other text in
 the note is a change made outside the run: the run writes nothing and

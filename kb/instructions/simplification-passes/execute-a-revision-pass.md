@@ -27,6 +27,8 @@ role. The revise workflow supplies these roles:
   protected, but claims still may not change generally.
 - `brief`: the note's write brief. Its Must keep binds as `must-keep` does.
 - `answers`: the operator's answered list of this operation's proposals.
+- `automatic`: the caller wants a `per-item` operation to apply its changes
+  without the operator's decision.
 - `kb-role`: what the note is for in the KB, and which of its terms and claims
   other notes rely on. The full procedure supplies it from the note's role
   report. Do not rename, redefine or drop a term or claim it lists as relied
@@ -76,6 +78,15 @@ the `rejected` and `deferred` items with the
 operator's reasons in the report. Apply no other item and introduce no new
 change. The operator's answers do not widen the operation or
 scope.
+
+With an `automatic` input, a `per-item` operation runs once. Apply every
+change you would have proposed and return `outcome: changed`, or `unchanged`
+when there is none. Keep the operation's rules for what to keep and what to
+report as a question. Do not apply, unchanged, a change that
+`earlier-decisions` says the operator rejected or deferred, unless the
+passage or its context changed in a way that answers the operator's reason.
+Give each change's passage, replacement and reason. The operator has decided
+none of them, so do not call them approved.
 
 ## Headless write briefs
 

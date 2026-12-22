@@ -12,7 +12,7 @@ Replace wording that costs the reader effort without carrying meaning: figures
 that display the writer, unusual words where a common word says the same
 thing, and exclusions that deny what the sentence has already ruled out.
 
-Effort: simple. Listing and marking against a recorded threshold; the operator decides each proposal.
+Effort: simple. Listing and marking against a recorded threshold; the operator decides each proposal, except in an [automatic run](#automatic-run).
 
 ## Steps
 
@@ -66,9 +66,13 @@ Effort: simple. Listing and marking against a recorded threshold; the operator d
 7. Run again with the operator's `answers` input, apply only the items
    whose `state` is `approved`, each as proposed.
 
+## Automatic run
+
+When the caller asks for an automatic run (`--apply-proposals`, or an instruction that applies this pass without a stop), apply every change you would have proposed, by the same rules. Leave the kept candidates and the questions of step 6 unapplied. Then list each applied change with its passage, replacement and reason. Nobody has decided these changes: do not write an answers file or call them approved.
+
 ## Report
 
-On the proposing run: the kept candidates with their reasons, and the
+On the proposing run and an automatic run: the kept candidates with their reasons, and the
 questions of step 6. On the applying run: the applied replacements, one line
 each, then the rejected and deferred items with the operator's reasons. The
 rejections and their reasons are the threshold for the next run.

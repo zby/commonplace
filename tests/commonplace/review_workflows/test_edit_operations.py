@@ -63,6 +63,10 @@ def result(outcome, **fields):
 if "This operation asks before it edits" in frame:
     quotes = ["Nonexistent passage" if defect == "badquote" else "Alpha body", "Closing sentence"]
     result("proposed", proposals=[{"quote": quote, "change": quote.upper(), "reason": "plainer"} for quote in quotes])
+elif "This run is automatic" in frame and "UNCHANGED" not in text:
+    outputs["candidate"].write_text(text.replace("Alpha body", "ALPHA BODY").replace("Closing sentence", "CLOSING SENTENCE"),
+                                    newline="\n", encoding="utf-8")
+    result("changed", changes=["applied both"])
 elif "The operator answered" in frame:
     import yaml
     answers = yaml.safe_load(inputs["answers"].read_text(encoding="utf-8").split("---\n")[1])
@@ -342,6 +346,33 @@ def test_answers_to_another_operation_are_refused(repo, capsys):
     (repo[0] / "kb" / other).write_text((repo[0] / "kb" / PER_ITEM_OP).read_text())
     code, error, launches = edit(repo, capsys, other, NOTE_PATH, "--input", f"answers={path}")
     assert code == 2 and f"not of kb/{other}" in error and launches == [], error
+
+
+@pytest.mark.parametrize("words, outcome", [("", "changed"), ("UNCHANGED", "unchanged")])
+def test_automatic_per_item_operation_applies_everything_in_one_call(repo, capsys, words, outcome):
+    set_note(repo, words)
+    code, report, launches = edit(repo, capsys, PER_ITEM_OP, NOTE_PATH, "--apply-proposals")
+    assert code == 0 and report["outcome"] == outcome and len(launches) == 1, report
+    assert "answers" not in launches[0]["inputs"] and "proposals" not in result(repo, report).data
+    if outcome == "changed":
+        candidate = (repo[0] / report["candidate"]).read_text()
+        assert "ALPHA BODY" in candidate and "CLOSING SENTENCE" in candidate
+
+
+def test_automatic_run_is_refused_for_a_none_operation_or_with_answers(repo, capsys):
+    _, _, launches = refused = edit(repo, capsys, NONE_OP, NOTE_PATH, "--apply-proposals")
+    assert refused[0] == 2 and "per-item" in refused[1] and launches == []
+    code, error, launches = edit(repo, capsys, PER_ITEM_OP, NOTE_PATH, "--apply-proposals",
+                                 "--input", f"answers={NOTE_PATH}")
+    assert code == 2 and "answers" in error and launches == []
+
+
+def test_fixture_reruns_an_automatic_edit_as_automatic(repo, capsys):
+    _, report, _ = edit(repo, capsys, PER_ITEM_OP, NOTE_PATH, "--apply-proposals")
+    fixture = fixtures.create(repo[0], report["run-dir"], report["observation"].rsplit("/", 1)[-1],
+                              substitute_executor=True)
+    assert revise_main(["try", "--fixture", fixture.relative_to(repo[0]).as_posix()], harnesses=repo[1]) == 0
+    assert json.loads(capsys.readouterr().out)["observations"][0]["outcome"] == "changed"
 
 
 def test_edit_fixture_reruns_one_execution_and_show_validates_it(repo, capsys):

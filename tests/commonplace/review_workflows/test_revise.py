@@ -468,6 +468,36 @@ def test_a_run_publishes_and_ends_at_a_per_item_pass_and_later_runs_continue_it(
     assert note_text(repo).endswith("plain-wording applied alpha gamma.\nplace-external-systems (all).\n")
 
 
+def test_apply_proposals_runs_every_pass_and_records_no_operator_decision(repo, capsys, tmp_path):
+    start(repo)
+    code, done, launches = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path, passes=THREE)),
+                                  "--apply-proposals")
+    assert code == 0 and done["outcome"] == "completed" and done["apply-proposals"]
+    assert launches == [ORDINARY[0], "pass plain-wording small", "pass place-external-systems small"]
+    [publication] = done["publications"]
+    assert publication["entries"] == list(THREE)
+    assert not artifact_file(repo, done, "plain-wording-answers.md").exists()
+    assert {(e["class"], e["decided-by"]) for e in decisions.entries(repo[0])} == {("publication", "automatic")}
+
+
+def test_a_failed_automatic_run_continues_as_automatic(repo, capsys, tmp_path):
+    start(repo)
+    (repo[0] / "fail-plain-wording").touch()
+    code, ended, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path, passes=THREE)),
+                            "--apply-proposals")
+    assert code == 1
+    commands = [item["how"].get("command", "") for item in ended["continuation"]["items"]
+                if item["kind"] in ("per-item-entry", "direct-entry")]
+    assert ["--apply-proposals" in command for command in commands] == [True, False]
+
+
+def test_automatic_run_receives_earlier_operator_decisions(repo, capsys, tmp_path):
+    first_decisions(repo, capsys, tmp_path)
+    revise(repo, capsys, NOTE_PATH, "--pass", "plain-wording", "--apply-proposals")
+    calls = [json.loads(line) for line in Path(str(repo[2]) + ".inputs").read_text().splitlines()]
+    assert calls[-1]["kind"] == "pass" and "beta" in calls[-1]["inputs"]["earlier-decisions"]
+
+
 def test_an_edit_after_the_proposals_overtakes_their_answers(repo, capsys, tmp_path):
     start(repo)
     _, ended, _ = revise(repo, capsys, NOTE_PATH, "--plan", str(named_plan(tmp_path, passes=THREE)))

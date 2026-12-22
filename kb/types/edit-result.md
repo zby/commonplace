@@ -20,7 +20,7 @@ An edit result has no freshness state. It names the hash of the text it was made
 | `proposed` | `proposals`, applied to nothing | each proposal's `quote` occurs exactly once in the input, by the shared prose quote matcher |
 | `problem` | what blocked the operation, as the worker's problem report | no changes, proposals or candidate are present |
 
-A `none` operation returns `changed` or `unchanged`. A `per-item` operation returns `proposed` or `unchanged` on its first run. Run again with an [answers](./answers.md) file over that result as its `answers` input, it applies the `approved` items and returns `changed`.
+A `none` operation returns `changed` or `unchanged`. A `per-item` operation returns `proposed` or `unchanged` on its first run. Run again with an [answers](./answers.md) file over that result as its `answers` input, it applies the `approved` items and returns `changed`. In an automatic run (`--apply-proposals`) it applies every change it would propose and returns `changed` or `unchanged`; `changes` lists them, and no operator decision exists.
 
 Each proposal holds `quote`, a passage of the input that identifies where the change applies; `change`, the proposed replacement or decision; and `reason`. A quote is matched after whitespace and typographic quote marks are normalized.
 

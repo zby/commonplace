@@ -18,7 +18,7 @@ These rules hold for every instance, so no instance repeats them. The worker rec
 - **Reads.** Files only: the text to edit, the operation, and the input files the caller names by role. An instance that needs something no file carries does not meet this contract.
 - **May change.** The note's body, within the kind of change the instance's goal names.
 - **Must preserve.** The title, the H1, the type and the brief declaration. Every link target, unless the result names its removal. Every quoted span. Every claim, qualification and example the instance does not explicitly permit changing. A needed title or claim change is reported, not applied, except that the built-in [claim title repair](../instructions/simplification-passes/repair-claim-title.md) can edit the H1 and description without changing the claim, body, or path.
-- **Returns.** The changed text with one report line per change; or the unchanged text with a report of why nothing changed; or, for a `per-item` instance, a list of proposed changes applied to nothing. An instance that cannot proceed within these bounds reports a problem.
+- **Returns.** The changed text with one report line per change; or the unchanged text with a report of why nothing changed; or, for a `per-item` instance outside an automatic run, a list of proposed changes applied to nothing. An instance that cannot proceed within these bounds reports a problem.
 
 An instance does not edit the checkout, commit, launch other work or choose another operation.
 
@@ -29,11 +29,11 @@ An instance does not edit the checkout, commit, launch other work or choose anot
 | `type` | Yes | `types/edit-operation.md` |
 | `description` | Yes | The trigger condition: when the operation should be chosen. |
 | `effort` | Yes | `simple` when a fresh worker on a cheaper profile can run it; `judgment` when it needs the stronger profile. |
-| `decision` | Yes | `none` when the operation applies its changes. `per-item` when it first returns a list and the operator decides each entry; the second run applies the approved entries. |
+| `decision` | Yes | `none` when the operation applies its changes. `per-item` when it first returns a list and the operator decides each entry; the second run applies the approved entries. An automatic run applies every entry without that decision. |
 | `depth` | No | Integer from 1. The operation's place in the [order of concerns](../reference/README-REVIEW-SYSTEM.md#order-of-concerns), on the scale review operations share; 1 runs first. A best-effort declaration, corrected from runs. |
 | `responds-to` | No | Review criteria or lenses whose findings select this operation. A best-effort declaration. Without it, a plan or the operator selects the operation. |
 
-`decision` records what the operation does. It does not grant authority to skip the operator's decision.
+`decision` records what the operation does. It does not grant authority to skip the operator's decision. The caller grants that for one run with `--apply-proposals`, or an instruction the operator invoked grants it. The changes are then never recorded as approved ([ADR 148](../reference/adr/148-revise-can-apply-per-item-proposals-without-an-operator-decision.md)).
 
 ## Body
 

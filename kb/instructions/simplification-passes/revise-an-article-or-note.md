@@ -414,6 +414,13 @@ judgment; worker prompts name inputs, not additional criteria.
    fresh examples before seeking separate authorization to remove a
    selection stop. This requires no new automatic learning infrastructure;
    fewer proposals alone do not establish reliability.
+
+   With `--apply-proposals`, the operator waives this stop for one run. Each
+   per-item pass applies every change it would propose, and the later passes
+   run on its text. The run writes no answers file, so the changes never
+   count as operator approvals and never carry over as decisions. Its report
+   says `apply-proposals: true`; the changes are in the pass's report and the
+   published diff.
 4. Narrow-overclaims runs only when the plan's `must-keep` list is not empty.
    Split-out-a-treatment does not run. Both are reported as skipped, left
    for this procedure in a conversation.

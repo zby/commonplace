@@ -14,7 +14,7 @@ is given with a path prefix, such as `./status`.
     commonplace-review acknowledge RUN LAUNCH      # confirm a launch an earlier controller left unsettled has stopped
 
     commonplace-revise NOTE [--full | --quick | --pass NAME | --finding RESULT | --plan FILE]
-                            [--purpose TEXT] [--must-keep CLAIM ...]
+                            [--apply-proposals] [--purpose TEXT] [--must-keep CLAIM ...]
                             [--main-profile NAME] [--profile-review NAME]
                             [--profile-simple NAME] [--profile-judgment NAME] [--timeout SECONDS]
     commonplace-revise apply FILE [FILE ...]      # apply the approved items of decided answers files; writes the note
@@ -26,7 +26,7 @@ is given with a path prefix, such as `./status`.
     commonplace-revise decisions [--note PATH] [--class NAME] [--json]  # the operator-decision record; read-only
     commonplace-revise rewrite NOTE --commission FILE [--profile NAME] [--timeout SECONDS]   # holds its candidate
     commonplace-revise try OPERATION NOTE [--input ROLE=PATH ...] [--text PATH] [--profile NAME]
-                           [--timeout SECONDS]    # one edit operation; writes nothing to the checkout
+                           [--apply-proposals] [--timeout SECONDS]    # one edit operation; writes nothing to the checkout
     commonplace-revise try --fixture PATH
 
 Of the `commonplace-revise` invocations, the note-first form, `apply` and
@@ -84,6 +84,8 @@ writes the pending answers file (types/answers.md) for that result; after
 the operator decides its items, `--input answers=PATH` applies the
 `approved` items and returns `changed`. The validator must accept the answers,
 and their question must be a result of the same operation on the same text.
+With `--apply-proposals`, a `per-item` operation applies every change it
+would propose in one run and returns `changed`; no answers file exists.
 It exits 0 for an accepted result other than `problem`, 1 otherwise, and 2
 when the command failed. The guard's finding is in the report and does not
 change the exit status.
@@ -120,6 +122,12 @@ kept as `artifact/publications/1.md` with its diff `1.diff`, and recorded in
 the run's `published.json` with its hash, the plan entries it covers and the
 time; the report lists it under `publications` and says `published: true`.
 Nothing is committed: `git diff` shows the change, and git reverses it.
+
+`--apply-proposals` removes the per-item stop from a note-first run: each
+`per-item` pass applies every change it would propose, and the run goes on
+to the later passes. The changes are listed in the pass's report and recorded
+as an automatic publication, never as the operator's approval. Every other
+stop and check stays.
 
 A run that leaves work unfinished writes `continuation.json` and reports it
 as `continuation`: `made-for`, the note's hash and text when the run ended,
@@ -353,6 +361,10 @@ def _run_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--timeout", type=float, help="seconds a launch may take")
 
 
+APPLY_PROPOSALS = ("let a per-item operation, such as plain-wording or abstractions, apply every change it would "
+                   "propose; nothing is recorded as approved by the operator")
+
+
 def _revise_parser() -> argparse.ArgumentParser:
     """`commonplace-revise NOTE`: a run that may write the note."""
     rev = argparse.ArgumentParser(prog="commonplace-revise",
@@ -370,6 +382,7 @@ def _revise_parser() -> argparse.ArgumentParser:
     mode.add_argument("--finding", metavar="RESULT",
                       help="execute a one-entry plan that fixes this review result of the artifact, without assessment")
     _run_options(rev)
+    rev.add_argument("--apply-proposals", action="store_true", help=APPLY_PROPOSALS)
     rev.add_argument("--profile-review", help="override all full review workers, including rechecks")
     rev.set_defaults(command="revise", answers=None, triage=False)
     return rev
@@ -380,7 +393,7 @@ def _revise_verbs() -> argparse.ArgumentParser:
                                      description="Follow-up actions on revise and rewrite runs.")
     commands = parser.add_subparsers(dest="command", required=True)
     unchosen = {"plan": None, "pass_name": None, "finding": None, "quick": False, "full": False,
-                "profile_review": None}
+                "profile_review": None, "apply_proposals": False}
     apply = commands.add_parser("apply", help="apply the approved items of the operator's decided answers files: "
                                 "one file over a per-item pass's proposals, or files over review results such as "
                                 "a triage's; naming a file approves it. Writes the note")
@@ -443,6 +456,7 @@ def _revise_verbs() -> argparse.ArgumentParser:
     edit.add_argument("note", nargs="?", help="the note the operation edits")
     edit.add_argument("--input", action="append", default=[], metavar="ROLE=PATH",
                       help="a file the operation reads under ROLE, such as findings or answers; repeat for each")
+    edit.add_argument("--apply-proposals", action="store_true", help=APPLY_PROPOSALS)
     edit.add_argument("--text", help="a repository file holding the start text, in place of the note's file")
     edit.add_argument("--profile", help="worker profile (default: the profile file's `effort` mapping "
                       "for the operation's effort)")
@@ -606,6 +620,7 @@ def _gates(root: Path, arguments: argparse.Namespace, harnesses) -> int:
 def _edit(root: Path, arguments: argparse.Namespace, harnesses) -> int:
     if arguments.fixture:
         if (arguments.operation or arguments.note or arguments.input or arguments.text or arguments.profile
+                or arguments.apply_proposals
                 or arguments.timeout is not None):
             raise ValueError("fixture supplies its operation, note, inputs and profile; overrides are not supported")
         report = _trial(root, arguments.fixture, harnesses, edit_operations.FAMILY)
@@ -619,13 +634,19 @@ def _edit(root: Path, arguments: argparse.Namespace, harnesses) -> int:
     source = observations.safe_path(root, arguments.text) if arguments.text else root / note
     text = source.read_bytes().decode("utf-8")
     roles = _inputs(root, arguments.input)
+    if edit_operations.AUTOMATIC in roles:
+        raise ValueError(f"give --apply-proposals instead of an `{edit_operations.AUTOMATIC}` input")
+    if arguments.apply_proposals:
+        if operation.decision != "per-item" or edit_operations.ANSWERS in roles:
+            raise ValueError("--apply-proposals is for a per-item operation without an `answers` input")
+        roles[edit_operations.AUTOMATIC] = edit_operations.AUTOMATIC_INPUT
     profile = (load_profile(gates.profiles(), arguments.profile, "review") if arguments.profile
                else edit_operations.effort_profiles({})[operation.effort])
     run_dir = _run_dir(root, None)
     observations.atomic_json(run_dir / SWEEP, {
         "format": observations.VERSION, "workflow": "edit", "profile": asdict(profile),
         "selection": {"operation": operation.identity, "note": note, "text": arguments.text,
-                      "inputs": arguments.input}})
+                      "inputs": arguments.input, "apply-proposals": arguments.apply_proposals}})
     report = edit_operations.run(root, operation, note, text, roles, profile, run_dir, timeout=arguments.timeout,
                                  harnesses=harnesses)
     print(json.dumps(report, indent=2))
@@ -690,7 +711,8 @@ def _revise(root: Path, arguments: argparse.Namespace, harnesses) -> int:
                                 review if arguments.profile_review is not None else profiles["simple"])
     run_dir = edits.new_run_dir(root, "revise", artifact)
     observations.atomic_json(run_dir / SWEEP, {
-        "format": observations.VERSION, "workflow": "revise", "mode": mode, "purpose": arguments.purpose,
+        "format": observations.VERSION, "workflow": "revise", "mode": mode,
+        "apply-proposals": arguments.apply_proposals, "purpose": arguments.purpose,
         revise.MUST_KEEP: arguments.must_keep, "plan": named_plan, "answers": [item["origin"] for item in consumed],
         "profiles": {effort: asdict(profile) for effort, profile in profiles.items()},
         "review-profile": asdict(review) if review else None, "bundles": asdict(bundles) if bundles else None})
@@ -710,7 +732,8 @@ def _revise(root: Path, arguments: argparse.Namespace, harnesses) -> int:
                            named_plan=named_plan if mode in ("fixed-plan", "answers") else None,
                            review=review, bundles=bundles, triage=mode == "triage", consumed=consumed, given=given,
                            finding_answers=finding_answers, timeout=arguments.timeout, harnesses=harnesses,
-                           rewrite_route=rewrite_route if mode in ("full", "quick") else None)
+                           rewrite_route=rewrite_route if mode in ("full", "quick") else None,
+                           apply_proposals=arguments.apply_proposals)
     print(json.dumps(report.to_dict(), indent=2))
     return 0 if report.ok else 1
 

@@ -26,6 +26,11 @@ returns `changed`. Code accepts the answers only when the validator accepts
 them and their question is an edit result of the same operation on the same
 input text (`decided()`). The worker applies the `approved` items; code
 checks that the passage of every other item is still in the candidate.
+
+With the `automatic` input (`AUTOMATIC_INPUT`) a `per-item` operation runs
+once: the worker applies every change it would propose and returns
+`changed`. No proposal list or answers file exists, so nothing records an
+operator decision on an item.
 """
 
 from __future__ import annotations
@@ -72,13 +77,19 @@ OUTCOMES = ("changed", "unchanged", "proposed", "problem")
 WORKER_FIELDS = frozenset({"type", "outcome", "changes", "proposals", "removed-links"})
 ANSWERS = "answers"
 """The input role of an answered list, which makes a `per-item` operation apply the approved entries."""
+AUTOMATIC = "automatic"
+"""The input role that makes a `per-item` operation apply every change it would propose, with no decision."""
+AUTOMATIC_INPUT = {"origin": "option:--apply-proposals",
+                   "text": "Apply every change this operation would propose. The operator has decided none of them.\n"}
 CLAIM_TITLE_REL = "instructions/simplification-passes/repair-claim-title.md"
 EXECUTION_REL = "instructions/simplification-passes/execute-a-revision-pass.md"
 """The shared edit contract every worker receives as its `execution` input."""
 RESERVED = frozenset({"text", "operation", "execution"})
 ATTEMPTS = 3
-ALLOWED = {"edit": ("changed", "unchanged"), "propose": ("proposed", "unchanged"), "apply": ("changed",)}
-"""The outcomes a worker may return: by a `none` operation, a `per-item` first run, and a run with answers."""
+ALLOWED = {"edit": ("changed", "unchanged"), "propose": ("proposed", "unchanged"), "apply": ("changed",),
+           "automatic": ("changed", "unchanged")}
+"""The outcomes a worker may return: by a `none` operation, a `per-item` first run, a run with answers, and an
+automatic run."""
 
 
 class Rejected(ValueError):
@@ -201,6 +212,11 @@ TASKS = {
               "Each item's `proposal` holds a `quote`, a `change` and a `reason`. Apply each item whose "
               "`state` is `approved`, as the operation directs. Apply no other item and make no other "
               "change.\n"),
+    "automatic": ("\nThis run is automatic: find the changes this operation would propose and apply every one of "
+                  "them in this run. Where the operation says to return proposals or wait for the operator, apply "
+                  "the change instead. What it says to keep, or to report as a question, stays unapplied. Under "
+                  "`changes`, give each applied change's passage, replacement and reason. The operator has decided "
+                  "none of these changes; do not describe them as approved.\n"),
 }
 
 OUTCOME_RULES = {
@@ -217,13 +233,15 @@ OUTCOME_RULES = {
 def _mode(operation: Operation, roles: dict) -> str:
     if ANSWERS in roles:
         return "apply"
+    if AUTOMATIC in roles:
+        return "automatic"
     return "propose" if operation.decision == "per-item" else "edit"
 
 
 def prompt(operation: Operation, note: str, roles: dict) -> str:
     mode = _mode(operation, roles)
     listed = "".join(f"- `{role}` (from `{item['origin']}`): {input_ref(role)}\n"
-                     for role, item in roles.items() if role != ANSWERS)
+                     for role, item in roles.items() if role not in (ANSWERS, AUTOMATIC))
     return PROMPT.format(
         problem=PROBLEM_REF, note=note, text_input=input_ref("text"), operation=operation.identity,
         operation_input=input_ref("operation"), execution_input=input_ref("execution"),
@@ -301,6 +319,8 @@ def ask(run: Run, root: Path, operation: Operation, note: str, text: str, roles:
     clash = sorted(role for role in roles if role in RESERVED or role.startswith("output-contract"))
     if clash:
         raise ValueError(f"input roles {', '.join(clash)} are reserved by the edit route")
+    if AUTOMATIC in roles and (operation.decision != "per-item" or ANSWERS in roles):
+        raise ValueError(f"{operation.identity}: `{AUTOMATIC}` is for a per-item operation without `{ANSWERS}`")
     mode = _mode(operation, roles)
     withheld: list[dict] = []
     if mode == "apply":
