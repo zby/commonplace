@@ -17,7 +17,7 @@ METRICS = {
 def records(name):
     return [
         json.loads(line, parse_float=Decimal)
-        for line in (STUDY / f"{name}.jsonl").read_text().splitlines()
+        for line in (STUDY / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
     ]
 
 
@@ -272,7 +272,7 @@ def comparison_page(plan, cases, responses, decisions):
     data = {"items": [pairs[k] for k in sorted(pairs)], "cases": cases}
     payload = json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c")
     template = Path(__file__).with_name("scope_cue_comparisons.html")
-    return template.read_text().replace("__STUDY_JSON__", payload)
+    return template.read_text(encoding="utf-8").replace("__STUDY_JSON__", payload)
 
 
 def main():

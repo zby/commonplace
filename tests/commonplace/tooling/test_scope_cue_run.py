@@ -45,7 +45,8 @@ def test_retry_schedule_respects_deliveries_and_global_ceiling(tmp_path, monkeyp
             # Even an empty file counts as a delivery.
             answer = "" if line == 2 or folder.name.endswith("-2") else None
             (folder / "result.json").write_text(
-                json.dumps({"digest": str(line), "answer": answer})
+                json.dumps({"digest": str(line), "answer": answer}),
+                encoding="utf-8",
             )
 
     monkeypatch.setattr(run, "batch", simulate)

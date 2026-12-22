@@ -10,13 +10,15 @@ from scripts import scope_cue_study as study
 
 
 def read_rows(path):
-    return [json.loads(line) for line in path.read_text().splitlines()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
 def test_scope_and_conditions_are_the_only_changes():
     design, intents, materials = study.load_study()
     roster = yaml.safe_load(
-        (study.ROOT / "kb/instructions/worker-profiles.yaml").read_text()
+        (study.ROOT / "kb/instructions/worker-profiles.yaml").read_text(
+            encoding="utf-8"
+        )
     )["profiles"]
     assert len({roster[p]["harness"] for p in design["profiles"]}) == 3
     for name, intent in intents.items():
@@ -104,7 +106,7 @@ def test_budget_and_blind_packets(tmp_path, tier, n, planned, applications):
     private = folder / "designer"
     plan = read_rows(private / "plan.jsonl")
     cases = {row["set"]: row for row in read_rows(private / "cases.jsonl")}
-    book = (private / "casebook.md").read_text()
+    book = (private / "casebook.md").read_text(encoding="utf-8")
     assert book.count("## ") == len(cases) == n
     assert all(r["intent"]["purpose"] in book for r in cases.values())
     assert (
@@ -142,7 +144,9 @@ def test_budget_and_blind_packets(tmp_path, tier, n, planned, applications):
                 and p["scope"] == item["scope"]
                 and p["condition"] == "baseline"
             )
-            text = (folder / f"reader-{reader}" / (item["id"] + ".md")).read_text()
+            text = (folder / f"reader-{reader}" / (item["id"] + ".md")).read_text(
+                encoding="utf-8"
+            )
             assert entry["inputs"]["brief.md"] in text
             assert entry["inputs"]["notes.md"].replace("\n", "\n\n") in text
             assert cases[item["set"]]["intent"]["purpose"] not in text

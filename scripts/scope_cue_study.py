@@ -21,7 +21,7 @@ QUESTIONS = (
 
 def load_study():
     design, intents, materials = [
-        yaml.safe_load((STUDY / f"{name}.yaml").read_text())
+        yaml.safe_load((STUDY / f"{name}.yaml").read_text(encoding="utf-8"))
         for name in ("design", "intent", "materials")
     ]
     if intents.keys() != materials.keys() or len(intents) != 12:
@@ -172,7 +172,8 @@ def build(output, tier, seed):
     private = output / "designer"
     private.mkdir()
     (private / "run.json").write_text(
-        json.dumps({"tier": tier, "seed": seed, "status": design["status"]}) + "\n"
+        json.dumps({"tier": tier, "seed": seed, "status": design["status"]}) + "\n",
+        encoding="utf-8",
     )
     write_jsonl(
         private / "cases.jsonl",
@@ -182,7 +183,8 @@ def build(output, tier, seed):
         ),
     )
     (private / "casebook.md").write_text(
-        "\n\n".join(casebook(names, intents, materials, examples)) + "\n"
+        "\n\n".join(casebook(names, intents, materials, examples)) + "\n",
+        encoding="utf-8",
     )
     # Shuffle within each set/profile block. Only inputs can enter a worker call.
     blocks = [(name, profile) for name in names for profile in design["profiles"]]
@@ -233,7 +235,9 @@ def build(output, tier, seed):
                 f"{i}. {question}\n\n   Answer here."
                 for i, question in enumerate(QUESTIONS, 1)
             )
-            (directory / f"{label}.md").write_text("\n\n".join(form) + "\n")
+            (directory / f"{label}.md").write_text(
+                "\n\n".join(form) + "\n", encoding="utf-8"
+            )
     write_jsonl(private / "reader-key.jsonl", lookup)
 
 

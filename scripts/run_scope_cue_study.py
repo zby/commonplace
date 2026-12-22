@@ -50,7 +50,7 @@ def card_for(cell, case, answer):
 
 
 def read_record(folder):
-    return json.loads((folder / "result.json").read_text())
+    return json.loads((folder / "result.json").read_text(encoding="utf-8"))
 
 
 def launch(folder, profile_name, task, inputs):
@@ -82,7 +82,9 @@ def launch(folder, profile_name, task, inputs):
             "problem": dict(attempt.problem) if attempt.problem else None,
             "answer": result.outputs.get("answer.md"),
         }
-        (folder / "result.json").write_text(json.dumps(row, ensure_ascii=False))
+        (folder / "result.json").write_text(
+            json.dumps(row, ensure_ascii=False), encoding="utf-8"
+        )
         print(folder.name, profile_name, row["model"], row["status"], flush=True)
         if result.status in ("usage_limit", "launch_error", "process_error"):
             raise RuntimeError(f"Check {folder.name} before continuing")
@@ -172,7 +174,7 @@ def verified(folder, profile, task, inputs):
     ):
         raise ValueError(f"Workjig record mismatch in {folder.name}")
     if profile in ("sonnet", "haiku"):
-        stdout = view.launch_files(attempt).stdout.read_text().splitlines()
+        stdout = view.launch_files(attempt).stdout.read_text(encoding="utf-8").splitlines()
         if stdout:
             row["reported_usd"] = json.loads(stdout[-1]).get("total_cost_usd")
     return row
