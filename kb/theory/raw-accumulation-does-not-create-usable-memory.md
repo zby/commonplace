@@ -1,7 +1,7 @@
 ---
-description: "Accumulation preserves material, but usable agent memory requires ingress work that adds handles, scope, relationships, provenance, trust signals, and lifecycle pressure."
+description: "Stored material needs further work before it is usable memory; compares doing that work at entry (ingress) with doing it at lookup, and says what neither can recover"
 type: types/note.md
-traits: [title-as-claim]
+traits: [title-as-claim, has-comparison, has-external-sources]
 tags: [agent-memory, context-engineering, learning-theory]
 ---
 
@@ -11,15 +11,28 @@ Accumulation is a real learning operation: adding facts, traces, sources, decisi
 
 For remembered material to improve future work, it needs the artifact qualities named by [agent memory needs discoverable, composable, trusted knowledge under bounded context](./agent-memory-needs-discoverable-composable-trusted-knowledge-under.md). It must be findable when relevant, shaped enough to combine with task context and other memories, and reliable enough for calibrated reliance. A store can grow while all three properties get worse: search gets noisier, fragments lose scope, contradictions accumulate, and agents cannot tell which remembered material should steer action.
 
-The missing step is **ingress**: the work that turns incoming material into memory-shaped artifacts. Ingress gives accumulated material handles, boundaries, relationships, status, provenance, review signals, and lifecycle pressure. A title or retrieval key makes a memory addressable. A description states why it should be loaded. A type or schema sets expectations. Links make relationships inspectable. Status, validation, provenance, and review tell an agent how much weight to give it. Pruning and retirement prevent stale material from retaining authority just because it was once stored.
+Someone has to do further work, either when material enters or each time it is looked up. **Ingress** is that work done at entry: it turns incoming material into memory-shaped artifacts. Ingress gives accumulated material handles, boundaries, relationships, status, provenance, review signals, and lifecycle pressure. A title or retrieval key makes a memory addressable. A description states why it should be loaded. A type or schema sets expectations. Links make relationships inspectable. Status, validation, provenance, and review tell an agent how much weight to give it. Pruning and retirement prevent stale material from retaining authority just because it was once stored.
 
-This is why agentic KBs matter as memory systems. Their distinctive contribution is not that they store text; files, databases, logs, and vector stores can all do that. An agentic KB makes ingress explicit through authored artifacts, collection conventions, type contracts, descriptions, links, validation, review, indexes, and pruning. Those mechanisms do not decorate memory after the fact. They create the conditions under which accumulated material can become discoverable, composable, and trusted.
+This is why agentic KBs matter as memory systems. Their distinctive contribution is not that they store text; files, databases, logs, and vector stores can all do that. An agentic KB makes ingress explicit through authored artifacts, collection conventions, type contracts, descriptions, links, validation, review, indexes, and pruning. Those mechanisms do not decorate memory after the fact. They make accumulated material discoverable, composable and trusted before a reader needs it.
 
-Retrieval cannot fully repair failed ingress. A good search layer can surface a poorly shaped fragment, but it cannot recover missing scope, lost provenance, absent authority, unstated relationships, or the reason a claim mattered. Long context has the same limit: loading more raw material can increase the chance that the answer is present while decreasing the chance that the agent can use it correctly. If ingress failed to preserve why a fragment should be trusted and how it composes, later context construction has to reconstruct that work under pressure.
+## What can be left until lookup
 
-The learning operations around a KB are therefore memory-creation operations, not only maintenance. **Constraining** narrows interpretation space by moving material into types, schemas, validators, or executable checks. **Adaptation** reshapes diffuse material into focused artifacts that can be loaded and reused. **Discovery** names a general pattern that lets existing particulars compose. **Pruning** removes material whose continued presence reduces trust or discoverability. Accumulation supplies the raw material; these operations decide whether it becomes usable memory.
+Ingress is not the only way to make material usable. Hatchery gave agents verbatim event logs "without any encoding or consolidation step" ([The bitter lesson for agent memory](../sources/the-bitter-lesson-for-agent-memory.ingest.md), verbatim), together with search and SQL tools, and reports strong results on benchmarks that mostly test recall. The agent did the remaining work at lookup: it searched, read the surrounding events and judged what they meant.
 
-Explanatory-reach affects the value of what enters, but it does not remove the ingress requirement. A fact with low explanatory-reach can be useful when it has a clear scope and retrieval path. A theory with high explanatory-reach can become harmful if its boundary, provenance, or downstream implications are unclear. The point is not that every memory must be general. The point is that whatever is accumulated must cross an ingress boundary that preserves how future agents should find it, combine it, and rely on it.
+What lookup can repair depends on what was captured:
+
+- **Captured but not marked.** A verbatim log usually keeps the context of a statement: who said it, when, and what came before. A capable reader can often work out its scope and provenance from that. Here the raw record can be better than a badly made extract, because extraction may drop the very context that a later reader needs.
+- **Never captured, or since discarded.** No search can recover a reason nobody stated, or a detail that was dropped after its source was gone. [Decision rationale](./structure-inference-needs-capture-at-the-decision-surface.md) is the common case.
+
+Leaving the work until lookup has its own costs. It is [relocated, not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md): each lookup may have to work out again what a fragment means, whether it still holds and how it fits with others. It depends on the reader's ability. It also needs [a search route that matches what the reader knows](./agent-memory-needs-search-routes-that-match-what-the-agent-knows.md), and matches on wording alone can outgrow the context as the store grows. Loading more raw material does not avoid this. It raises the chance that the answer is present, but can lower the chance that the agent uses it correctly.
+
+So ingress earns its cost when the same work would otherwise be repeated, when the needed context is available only at entry, or when readers cannot be relied on to do the work themselves. For material that is rarely consulted and well captured, lookup may be the better place.
+
+## Learning operations create memory
+
+The learning operations around a KB create usable memory; they are not only maintenance. **Constraining** narrows interpretation space by moving material into types, schemas, validators, or executable checks. **Adaptation** reshapes diffuse material into focused artifacts that can be loaded and reused. **Discovery** names a general pattern that lets existing particulars compose. **Pruning** removes material whose continued presence reduces trust or discoverability. Accumulation supplies the raw material; these operations make it usable without repeating the work at each lookup.
+
+Explanatory-reach affects the value of what enters, but it does not remove the need for this work. A fact with low explanatory-reach can be useful when it has a clear scope and retrieval path. A theory with high explanatory-reach can become harmful if its boundary, provenance, or downstream implications are unclear. The point is not that every memory must be general. The point is that something must establish how to find it, combine it and rely on it, and what was not captured cannot be supplied later.
 
 ---
 
