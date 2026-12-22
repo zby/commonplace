@@ -101,33 +101,27 @@ There are two further potential benefits. One is **interpretability**: we can re
 
 ## Doesn’t this run against the Bitter Lesson?
 
-Why spend our time writing instructions for agents when we could let them discover what works? In *The Bitter Lesson*, Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
+We’ve asked whether the community can keep advancing on a fixed budget. In *The Bitter Lesson*, Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
 
-Suppose our agents keep reporting planets that aren’t there. A human astronomer spots the pattern of false alarms and traces it to the faulty strip. She could prepare training examples and fine-tune the model to flag observations made on that strip. Or she could write the same advice into the agents’ instructions. Either way, **we still needed the astronomer to make the discovery.**
+A model trained to predict which dips a second telescope will confirm might learn to discount observations on the faulty strip without anyone identifying it. Could agents instead discover the fault and write a rule for future observers? On [our reading of the Bitter Lesson](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), what matters is how the community discovers what works, not whether the result is retained in the model’s weights or in instructions for future agents.
 
-Could the agents discover the fault themselves? Suppose a program tried many ways of grouping the observations. If the agents recognized that the false alarms clustered on one strip and confirmed the pattern on other stars, they could write the very same instruction. **Reading the instruction wouldn’t tell us who made the discovery.**
-
-But why tell a model about the strip at all? Give it the observations, including where each star’s image fell on the detector, and train it to predict which dips a second telescope will confirm. With enough examples, the model might learn to discount dips on the faulty strip without anyone ever identifying the strip. The same training process could both discover the pattern and retain it.
-
-On our reading, the Bitter Lesson favors [methods that use computation to discover what works](../theory/the-bitter-lesson-selects-production-methods-not-representational.md). It leaves open how far we can get by having agents search for better written instructions and test them against experience.
-
-So far we’ve asked whether the community can keep advancing on a fixed budget. Now ask what happens as we increase it. Suppose an astronomer suggests comparing the dips with the pointing log. More computing power lets the agents check more stars and test competing explanations.
-
-That could give us a better diagnosis today. **But if every new comparison has to come from a person, how long will adding computers keep helping?**
+More computers can test an astronomer’s idea against more stars. **But if every new idea has to come from a person, how long will adding computers keep helping?**
 
 ## What might a lifetime of experience give us that a library cannot?
+
+**Our scientists may be too generous a model of an AI agent.** We took for granted that a scientist with no memory of yesterday can still have a new idea. Can a language model? [Richard Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) argue that continual concept formation requires updating the weights. Vishal Misra says of today’s models: "these models navigate, they do not create" ([Misra](../sources/misra-why-llms-cant-discover-new-science.ingest.md), verbatim).
+
+The astronomer’s hardest step was thinking to group the dips by where the light fell on the detector rather than by which star it came from. Perhaps an agent would never think of that. But [a program could try many ways of grouping the observations](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). Two questions remain. Can the agents recognize a good idea they would not have had themselves? And can the search reach it in time?
+
+**Even if agents can discover new ideas, how will they recognize when to use them?**
 
 Consider an experienced programmer who hears a request for a new feature and immediately recognizes that the program already does the job. A newcomer could read the account of the existing feature and understand it perfectly. What would prompt the newcomer to look it up?
 
 In [Peter Naur’s account of a compiler handover](../sources/programming-as-theory-building.ingest.md#quotes), a motivated team with annotated code, extensive design documents and personal advice still proposed extensions that ignored documented facilities. The handover shows how recognition can fail even when the information is available. It leaves open [whether a different way of presenting that information would have helped](../theory/naurs-compiler-case-tests-one-documentation-and-consumption-system.md).
 
-**Using past experience may cost too much.** Each morning the scientists must notice which lessons apply, find them and keep enough of them in mind to do the work. An experienced scientist may recognize the situation at once. For an agent, even a free search leaves [the cost of fitting the relevant lessons](../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) into the limited amount of text the model can consider at once.
+Each morning the scientists must notice which lessons apply, find them and keep enough of them in mind to do the work. An experienced scientist may recognize the situation at once. For an agent, even a free search leaves [the cost of fitting the relevant lessons](../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) into the limited amount of text the model can consider at once.
 
 Sometimes the community can build an instrument that does the recognizing. By [turning a rule into an automatic check](../theory/definitions/codification.md), the astronomer spared every successor the trouble of remembering where the faulty strip was and when to check for it.
-
-**Our scientists may be too generous a model of an AI agent.** We took for granted that a scientist with no memory of yesterday can still have a new idea. Can a language model? [Richard Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) argue that continual concept formation requires updating the weights. Vishal Misra says of today’s models: "these models navigate, they do not create" ([Misra](../sources/misra-why-llms-cant-discover-new-science.ingest.md), verbatim).
-
-The astronomer’s hardest step was thinking to group the dips by where the light fell on the detector rather than by which star it came from. Perhaps an agent would never think of that. But as we saw, [a program could propose the groupings](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). Two questions remain. Can the agents recognize a good idea they would not have had themselves? And can the search reach it in time?
 
 ## Commonplace: a laboratory for the fixed-weight predicament
 
