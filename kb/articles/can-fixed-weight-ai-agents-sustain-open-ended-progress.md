@@ -101,11 +101,11 @@ There are two further potential benefits. One is **interpretability**: we can re
 
 ## Doesn’t this run against the Bitter Lesson?
 
-We’ve asked whether the community can keep advancing on a fixed budget. In *The Bitter Lesson*, Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
+We spend much of our time writing instructions for agents. Why not let computation discover what works instead? In *The Bitter Lesson*, Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
 
-A model trained to predict which dips a second telescope will confirm might learn to discount observations on the faulty strip without anyone identifying it. Could agents instead discover the fault and write a rule for future observers? On [our reading of the Bitter Lesson](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), what matters is how the community discovers what works, not whether the result is retained in the model’s weights or in instructions for future agents.
+Suppose we train a model on the observations, including where each star’s image fell on the detector, to predict which dips a second telescope will confirm. It might learn to discount dips on the faulty strip without anyone identifying the strip. Could agents instead discover the fault and write a rule for future observers? On [our reading of the Bitter Lesson](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), what matters is how the community discovers what works, not whether the result is retained in the model’s weights or in instructions for future agents.
 
-More computers can test an astronomer’s idea against more stars. **But if every new idea has to come from a person, how long will adding computers keep helping?**
+So far we’ve asked whether the community can keep advancing on a fixed budget. With a larger budget, more computers can test an astronomer’s idea against more stars. **But if every new idea has to come from a person, how long will adding computers keep helping?**
 
 ## What might a lifetime of experience give us that a library cannot?
 
