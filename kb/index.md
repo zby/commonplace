@@ -22,7 +22,7 @@ An agent can leave a record of everything it does. Eventually, reading the recor
 
 Consider an astronomer measuring a tiny change in a star’s brightness. She needs to know how much error to allow for and under what conditions the camera was tested. She can use the result of months of calibration without repeating the work herself.
 
-Each scientist has only so much time to catch up. A larger team can divide the work among more people. **Our conjecture is that a community can also repeatedly turn earlier achievements into starting points that reduce what its members need to understand to make the next advance.**
+Each scientist has only so much time to catch up. A larger team can divide the work among more people. **Our conjecture is that a community can also turn earlier achievements into starting points that reduce what its members need to understand to make the next advance, often enough to keep the frontier within reach.**
 
 Four questions guide our research. The hypotheses behind them remain untested.
 

@@ -74,7 +74,7 @@ Even when the conditions are clear, someone has to keep the guarantee trustworth
 
 However much knowledge the community accumulates, each scientist still has only a day to understand enough to contribute. A growing team can divide the work among more people. Our central conjecture is that the discoveries themselves can help too:
 
-> **A community can repeatedly turn earlier achievements into starting points that reduce what its members need to understand to make the next advance.**
+> **A community can turn earlier achievements into starting points that reduce what its members need to understand to make the next advance, often enough to keep the frontier within reach.**
 
 ## A day, a lifetime, or a larger team?
 
@@ -164,7 +164,7 @@ At intervals, give one fresh agent from each group the same new problem, one tha
 
 We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors, even once the earlier work has outgrown a single session.
 
-If the group with only programs and history keeps up, its agents didn’t need the explicit guarantees for these problems. They may already have inherited enough abstraction in the programs themselves.
+If the group with only programs and history keeps up, its agents didn’t need the explicit guarantees for these problems. They may already have inherited enough abstraction in the programs themselves. If neither group can take the next step, the reductions didn’t keep pace with the growing work in this case.
 
 ### 2. Can knowledge accumulate faster than the cost of finding, using and maintaining it grows?
 
