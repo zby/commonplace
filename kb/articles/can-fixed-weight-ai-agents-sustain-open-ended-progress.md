@@ -8,6 +8,7 @@ source_notes:
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
   - kb/theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md
   - kb/theory/shorter-learning-loops-can-accelerate-discovery.md
+  - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
   - kb/theory/raw-accumulation-does-not-create-usable-memory.md
   - kb/theory/maintenance-capacity-must-match-harmful-artifact-inflow.md
   - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
@@ -97,6 +98,20 @@ Researchers working on continual learning aim to make weight updates fast and re
 Editing records is also much cheaper for us than training a comparable model. We work with hosted frontier models whose weights we cannot change. Improving what happens outside the weights is the only route available to us for improving performance at that frontier.
 
 There are two further potential benefits. One is **interpretability**: we can read a revised instruction and see exactly what changed. The other is **sample efficiency**: revising a written explanation may take fewer new observations than working it out again.
+
+## Doesn’t this run against the Bitter Lesson?
+
+Why spend our time writing instructions for agents when we could let them discover what works? In *The Bitter Lesson*, Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
+
+Suppose our agents keep reporting planets that aren’t there. A human astronomer spots the pattern of false alarms and traces it to the faulty strip. She could prepare training examples and fine-tune the model to flag observations made on that strip. Or she could write the same advice into the agents’ instructions. Either way, **we still needed the astronomer to make the discovery.**
+
+Now suppose the agents notice that the two telescopes disagree. They try grouping the false alarms by date, by star and by position on the detector. They find the faulty strip, test their explanation on other observations and add the very instruction the astronomer would have written. They could also use what they found to train the model.
+
+On our reading, the Bitter Lesson favors [using computation to discover the correction](../theory/the-bitter-lesson-selects-production-methods-not-representational.md). Whether to keep it in the weights or in writing is a separate question.
+
+That gives us a reason to prefer a tight feedback loop. A hundred parallel searches for periodic dips might turn up a hundred more false alarms. It may take the failure of the first prediction to suggest a different search altogether. If the agents can revise an instruction and test it against the archive sooner than they can retrain and test the model, they can follow more such leads in a day. If they have to wait for an astronomer to suggest each new search, neither method saves them that wait.
+
+So we’d ask the same question of both approaches: **How much human judgment does the next improvement require, and can computation take over more of that work?**
 
 ## What might a lifetime of experience give us that a library cannot?
 
