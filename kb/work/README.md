@@ -6,15 +6,13 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
-- [Research programme rewrite](./research-programme-rewrite/README.md) — review the companion articles against the new lead, starting with what retaining a theory adds.
+- [Exact bookkeeping and the limits of gradient-based learning](./exactness-and-the-limits-of-gradient-learning/README.md) — parked 2026-12-21: do bookkeeping errors come from learning a shortcut, losing state or failing to exclude irrelevant inputs?
 
-- [Agent memory design](./agent-memory-design/README.md) — parked: when does organizing earlier results save more LLM inference than it costs?
+- [Compression, abstraction and explanation](./compression-abstraction-and-explanation/README.md) — posed 2026-12-21: investigate prior work on what makes earlier discoveries cheaper to use and what the fixed-weight research programme article needs.
 
-- [Exact bookkeeping and the limits of gradient-based learning](./exactness-and-the-limits-of-gradient-learning/README.md) — parked 2026-12-21: does training favor approximations even when a model can implement an exact bookkeeping rule?
+- [Develop a draft](./develop-skill/README.md) — compare purpose assessment across Develop and Revise and test what to do when a better recommendation needs a change to a citing note.
 
 - [Note atomicity](./note-atomicity/README.md) — test whether a standalone check can distinguish separate reader tasks from necessary support.
-
-- [Develop a draft](./develop-skill/README.md) — design a separate skill that recommends one finished result of up to three notes while revision protects established work.
 
 - [silent-question-shift](./silent-question-shift/README.md) — When is an agent's extra work an error? Thesis set 2026-12-19: it is an error when material from an adjacent task enters the requested result. Includes a paper plan, a completed study of 144 decision rules, six unrun code-change cases and a checklist for ordinary work.
 
