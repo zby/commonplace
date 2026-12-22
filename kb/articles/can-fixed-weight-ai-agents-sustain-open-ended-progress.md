@@ -19,6 +19,7 @@ source_notes:
   - kb/theory/naurs-compiler-case-tests-one-documentation-and-consumption-system.md
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
   - kb/theory/definitions/codification.md
+  - kb/theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md
   - kb/theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md
   - kb/theory/why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md
   - kb/theory/discriminating-examples-may-outlast-principles-across-upgrades.md
@@ -105,9 +106,9 @@ In [Peter Naur’s account of a compiler handover](../sources/programming-as-the
 
 Sometimes the community can build an instrument that does the recognizing. By [turning a rule into an automatic check](../theory/definitions/codification.md), the astronomer spared every successor the trouble of remembering where the faulty strip was and when to check for it.
 
-**The scientists may be unable to invent the next instrument.** [Richard Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) argue that continual concept formation requires updating weights rather than only adapting context state. Even if every relevant record arrived for free, could a community of unchanged individuals keep finding new ways to make sense of those records?
+**Our scientists may be too generous a model of an AI agent.** We took for granted that a scientist with no memory of yesterday can still have a new idea. Can a language model? [Richard Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) argue that continual concept formation requires updating the weights. Vishal Misra says of today’s models: "these models navigate, they do not create" ([Misra](../sources/misra-why-llms-cant-discover-new-science.ingest.md), verbatim).
 
-Once the astronomer knew about the strip, it was easy to say what the program should check. The harder step was thinking to group the observations by where the light fell on the detector rather than by which star it came from. What would help the community come up with that idea?
+The astronomer’s hardest step was thinking to group the dips by where the light fell on the detector rather than by which star it came from. Perhaps an agent would never think of that. But a program could try many groupings and leave the agents to test the promising ones. [A limit on what the model proposes need not limit what the whole system can find](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). Two questions remain. Can the agents recognize a good idea they would not have had themselves? And can the search reach it in time?
 
 ## Commonplace: a laboratory for the fixed-weight predicament
 
