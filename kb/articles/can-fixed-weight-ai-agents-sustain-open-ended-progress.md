@@ -76,9 +76,11 @@ Here is our central conjecture:
 
 Human scientists have a lifetime rather than a day to catch up with their predecessors. They too must find a way to reach the frontiers of a growing science and still have time to extend them.
 
+Abstraction is one way of coping with this problem. It’s worth distinguishing it from two others.
+
 Suppose it takes a year to master everything a research project requires. A better textbook might teach the same material in six months. Two specialists might each spend six months studying different parts, then work together. Or someone might discover that a single theorem lets the researchers skip half the material.
 
-The textbook teaches the same prerequisites faster. [Dividing the work between specialists](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md) still takes a year of study between them, plus time to coordinate. Only the theorem reduces what the team needs to study.
+The textbook teaches the same prerequisites faster. [Dividing the work between specialists](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md) still takes a year of study between them, plus time to coordinate. The theorem does for the researchers what the calibration guarantee did for our astronomer: it reduces what they need to understand before they can begin.
 
 The distinction matters when we ask what would count as progress. If we can hire more scientists every year, the community might keep advancing even as each discovery takes more work. Can it keep advancing with the same number of scientists, the same working day and the same computing budget? That’s a harder question. Harder still: can the scientists improve their methods enough to make *more* progress with those resources?
 
@@ -128,11 +130,13 @@ Perhaps agents with good search tools, a full history of the work and working co
 
 ### 1. Can agents repeatedly reduce what their successors need to understand?
 
-Two groups work independently on the same sequence of problems. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
+Our astronomer could use months of calibration work without repeating it. She then turned her own discovery into a check that spared her successors another investigation. **Could this process continue for a hundred generations of astronomers?** Or would the accumulated conditions, exceptions and checks eventually take up the whole working day?
+
+To test this, imagine two groups of agents working independently on the same sequence of problems. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
 
 At intervals, give both groups a new problem that depends on several earlier results. Can they solve it correctly within the same budget? Which earlier arguments do they have to reconstruct? Change the conditions, as the observatory did when it began shifting the telescope, and see whether they notice which results need checking again.
 
-We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can **repeat the achievement**. Can they leave an equally useful starting point for the next group, after checking and repairing what they inherited?
+We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors.
 
 ### 2. Can knowledge accumulate faster than the cost of finding, using and maintaining it grows?
 
