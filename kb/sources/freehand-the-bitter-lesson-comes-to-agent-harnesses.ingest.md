@@ -36,6 +36,24 @@ The most informative test asks whether the choice of harness changes when only t
 >  Model family (first-party harness)                   Lower ∆ Frontier ∆ Reversal (DiD)     95% CI      pperm    pHolm,2     pt   pWilc Claude family (Sonnet 5.5 → Opus 5.5; Claude Code)    −6.7      +7.0        +13.7        [+4.1, +23.5] <0.001 0.001 <0.001 0.001 GPT-6 family (GPT-6 Sol → GPT-6-astra; Codex)         −5.7      +2.5        +8.3         [−1.6, +18.1] 0.052 0.052 0.044 0.055 Pooled across both families (63 tasks × 5 rounds)     −6.2      +4.8        +11.0        [+3.7, +18.6] <0.001     —       <0.001 0.002
 > --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Appendix G, Table 13
 
+> We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter—and let it decide everything else.
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Abstract
+
+> Rather than specifying workflows, coding conventions, or tool-use preferences, it leaves task organization to the model and injects no runtime reminders. Single bash primitive (A2). Freehand exposes a single function tool—bash(command, timeout_s?)—with no task-specific wrappers or auxiliary tools
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Section 3, Freehand prompt and tool interface
+
+> Fewer tools alone do not explain the gain: a harness that also offers only bash but still fixes the workflow, the timeouts, and the history (mini-swe-agent [9]) trails Freehand at higher cost.
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Section 1
+
+> we compare Freehand against each model’s first-party harness (Codex; Claude Code; Gemini CLI)
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Section 4.1
+
+> All harnesses are pinned to their latest default versions at evaluation time
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Section 4.1
+
+> Codex leads Freehand by 5.7 pp on GPT-6 Sol (34.9% vs. 29.2%), Claude Code leads by 6.7 pp on Claude Sonnet 5.5 (41.6% vs. 34.9%), and DeepSeek Harness leads by 5.1 pp on DeepSeek V4.1 Flash (28.9% vs. 23.8%). On frontier models, the outcome flips completely: within the same GPT-6 and Claude families, Freehand leads by 2.5 pp on GPT-6-astra (57.1% vs. 54.6%) and 7.0 pp on Claude Opus 5.5 (61.9% vs. 54.9%)
+> --- `kb/sources/.snapshots/freehand-the-bitter-lesson-comes-to-agent-harnesses.md` @ `sha256:b8fe36ec6bc0e4deaa133763a04f48eaacebf8148d89cefdf87d38b3a2fec906` — Section 4, Terminal-Bench 4 comparison across model tiers
+
 ## Connections Found
 
 Freehand supplies the fixed-workload evidence in [Scaling absorbs scaffolding at fixed task difficulty](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). The study holds the 63 tasks constant as model tier changes. The note’s separate claim about the value of external structure when operators assign harder work still needs a deployment comparison. The [Claude Workstream Kit report](./claude-workstream-kit-fable-agent-scaffolding.ingest.md) illustrates the distinction in practice. Its author retired compliance checks after a model upgrade and retained project state for later sessions. Freehand’s context comparison concerns history available during one task.

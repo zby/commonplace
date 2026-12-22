@@ -106,11 +106,11 @@ A system can already improve without changes to its model’s weights. In one ex
 
 This is one practitioner’s experiment, and it leaves two questions open. Can such gains keep building on one another? And how many of those repairs could agents have made without a person directing them?
 
-We have to account for what people contribute in our own work too. An experienced operator may spot a problem in minutes that went unnoticed for months.
+We have to account for what people contribute in our own work too. If the operator spots a problem and the agents fix it, it would be easy to credit the agents with the whole improvement.
 
 ## Doesn’t this run against the Bitter Lesson?
 
-We spend much of our time writing instructions for agents. Why not let computation discover what works instead? In *The Bitter Lesson*, Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
+We spend much of our time writing instructions for agents. Why not let computation discover what works instead? In his essay *The Bitter Lesson*, reinforcement-learning researcher Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
 
 Suppose we train a model on the observations, including where each star’s image fell on the detector, to predict which dips a second telescope will confirm. It might learn to discount dips on the faulty strip without anyone identifying the strip. Could agents instead discover the fault and write a rule for future observers? On [our reading of the Bitter Lesson](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), what matters is how the community discovers what works, not whether the result is retained in the model’s weights or in instructions for future agents.
 
@@ -118,7 +118,7 @@ So far we’ve asked how agents can keep building on earlier work when each can 
 
 ## What might a lifetime of experience give us that a library cannot?
 
-**Our scientists may be too generous a model of an AI agent.** We took for granted that a scientist with no memory of yesterday can still have a new idea. Can a language model? [Richard Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) argue that continual concept formation requires updating the weights. Vishal Misra says of today’s models: "these models navigate, they do not create" ([Misra](../sources/misra-why-llms-cant-discover-new-science.ingest.md), verbatim).
+**Our scientists may be too generous a model of an AI agent.** We took for granted that a scientist with no memory of yesterday can still have a new idea. Can a language model? [Sutton and Khurram Javed](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes), who founded a lab to work on continual learning, argue that continual concept formation requires updating the weights. Vishal Misra, a computer scientist at Columbia University, says of today’s models: "these models navigate, they do not create" ([Misra](../sources/misra-why-llms-cant-discover-new-science.ingest.md), verbatim).
 
 The astronomer’s hardest step was thinking to group the dips by where the light fell on the detector rather than by which star it came from. Perhaps an agent would never think of that. But [a program could try many ways of grouping the observations](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). Two questions remain. Can the agents recognize a good idea they would not have had themselves? And can the search reach it in time?
 
@@ -164,7 +164,9 @@ At intervals, give one fresh agent from each group the same new problem, one tha
 
 We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors, even once the earlier work has outgrown a single session.
 
-If the group with only programs and history keeps up, its agents didn’t need the explicit guarantees for these problems. They may already have inherited enough abstraction in the programs themselves. If neither group can take the next step, the reductions didn’t keep pace with the growing work in this case.
+If the group with only programs and history keeps up, its agents didn’t need the explicit guarantees for these problems. They may already have inherited enough abstraction in the programs themselves.
+
+If neither group can take the next step, we still need to find out why. Did the agents spend the session catching up, or did they get stuck on the new problem itself? One way to tell is to give a fresh agent the earlier results it needs, already selected and explained, and see how far it gets in one session.
 
 ### 2. Can knowledge accumulate faster than the cost of finding, using and maintaining it grows?
 
@@ -194,7 +196,7 @@ To tell whether agents [got better at improving their methods](../theory/improve
 
 Who chose the problem is a separate question. If we ask agents to investigate the examples, we’ve already [chosen it for them](../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). Would they have chosen it themselves?
 
-In [one Commonplace case](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the operator noticed that two drafts had tangled separate questions. Two fresh agent sessions missed the problem even when asked to reconsider the drafts. Two misses don’t establish that human judgment was indispensable.
+In [one Commonplace case](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the operator asked what job a draft was meant to do. That led the operator and authors to separate questions that two drafts had tangled together. Two fresh agent sessions missed the tangle even when asked to reconsider the drafts. Two misses don’t establish that human judgment was indispensable.
 
 To learn what agents notice during ordinary work, we need [independent observations](../theory/removing-the-operator-can-hide-missed-problems.md) of problems they pass over. A record of the investigations they start can never tell us that on its own.
 
@@ -204,9 +206,9 @@ Suppose a new class arrives one morning that understands in an hour what took it
 
 We can try withholding parts of the record to see [what the new class still needs](../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). A stronger class might readily invent a better way to search for periodic dips. It could hardly deduce from first principles when this observatory changed the way it pointed its telescope. And the [hard-won pair of observations](../theory/discriminating-examples-may-outlast-principles-across-upgrades.md) in which only one telescope saw the dip could give the new class a quick test of its correction program.
 
-Written advice can travel between model families. In [one experiment](../sources/knowledge-centric-self-improvement-2607.19592.ingest.md#quotes), agents received a short memo for each new problem, drawn from another model’s accumulated experience. On both coding problems and visual puzzles, the memos helped whichever of the two model families supplied the advice. In the experiment on legal tasks, [Niklaus reported](../sources/niklaus-evolve-the-harness.ingest.md#quotes) that instructions tailored to one model hindered another, even as code for repairing tool calls helped it. The two were tested together, so we don’t know how much each contributed.
+Written advice can travel between model families. In [one experiment](../sources/knowledge-centric-self-improvement-2607.19592.ingest.md#quotes), agents received a short memo for each new problem, drawn from another model’s accumulated experience. No matter which of the two model families supplied the advice, the memos helped on both coding problems and visual puzzles. In the experiment on legal tasks, [Niklaus reported](../sources/niklaus-evolve-the-harness.ingest.md#quotes) that instructions tailored to one model hindered another, even as code for repairing tool calls helped it. The two were tested together, so we don’t know how much each contributed.
 
-What happens when the new model is *stronger*? In [a comparison on 63 tasks](../sources/freehand-the-bitter-lesson-comes-to-agent-harnesses.ingest.md#quotes), researchers tried both a minimal set of tools and instructions and the model provider’s usual setup. Averaged across two model families, the simpler setup fell behind on the less capable models but came out ahead on the stronger ones. So a stronger model may need less general guidance on the same tasks. The study didn’t test records built up from earlier work, or harder tasks.
+What happens when the new model is *stronger*? In [a comparison on 63 tasks](../sources/freehand-the-bitter-lesson-comes-to-agent-harnesses.ingest.md#quotes), researchers tried both a simple setup that leaves most decisions to the model and the model provider’s usual setup. Averaged across two model families, the simpler setup fell behind on the less capable models but came out ahead on the stronger ones. So a stronger model may need less of the provider’s usual setup on the same tasks. The study didn’t test records built up from earlier work, or harder tasks.
 
 For our scientists, that leaves two questions. On the same tasks, how much does each class gain from the inherited work over what it can do unaided or with searchable history alone? Then give each class the [hardest work it can reasonably attempt](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). Which tools and checks still help there?
 
