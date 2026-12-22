@@ -22,6 +22,7 @@ source_notes:
   - kb/theory/definitions/codification.md
   - kb/theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md
   - kb/theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md
+  - kb/theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md
   - kb/theory/why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md
   - kb/theory/discriminating-examples-may-outlast-principles-across-upgrades.md
   - kb/theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md
@@ -44,6 +45,8 @@ Everything else survives. The laboratories, instruments, books, computer program
 How far could science progress under these conditions?
 
 Until recently this would have been a rather impractical thought experiment. Today we can build something remarkably close to it. A language model with fixed weights starts every session with the same abilities; what it learned yesterday is gone unless something outside the model kept it. **Can fixed-weight agents keep making discoveries as the work they build on grows beyond what any one session can reconstruct?**
+
+We don’t know. We think it depends at least on whether the community can keep what each agent needs to understand within what one session can take in, however much earlier work there is to build on. This article explains why, and proposes four hypotheses to test.
 
 ## Did the star really dim?
 
@@ -71,7 +74,7 @@ Even when the conditions are clear, someone has to keep the guarantee trustworth
 
 Here is our central conjecture:
 
-> **For a community with fixed resources to keep advancing on the strength of earlier work, it must repeatedly turn achievements into resources that cost less to use than to recreate. And the total cost of using and maintaining those resources must leave room for new work.**
+> **For a community of finite agents to keep advancing on the strength of earlier work, what any one agent must understand to contribute to the next advance has to stay within what that agent can take in, however much the work behind it grows. So the community must keep finding ways to let its members rely on earlier work without reconstructing it.**
 
 ## A day, a lifetime, or a larger team?
 
@@ -81,9 +84,9 @@ Abstraction is one way of coping with this problem. It’s worth distinguishing 
 
 Suppose it takes a year to master everything a research project requires. A better textbook might teach the same material in six months. Two specialists might each spend six months studying different parts, then work together. Or someone might discover that a single theorem lets the researchers skip half the material.
 
-The textbook teaches the same prerequisites faster. [Dividing the work between specialists](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md) still takes a year of study between them, plus time to coordinate. The theorem does for the researchers what the calibration guarantee did for our astronomer: it reduces what they need to understand before they can begin.
+The textbook teaches the same prerequisites faster. [Dividing the work between specialists](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md) still takes a year of study between them, plus time to coordinate. Each must also understand enough of the other’s work to use it. The theorem does for the researchers what the calibration guarantee did for our astronomer: it reduces what they need to understand before they can begin.
 
-The distinction matters when we ask what would count as progress. If we can hire more scientists every year, the community might keep advancing even as each discovery takes more work. Can it keep advancing with the same number of scientists, the same working day and the same computing budget? That’s a harder question. Harder still: can the scientists improve their methods enough to make *more* progress with those resources?
+The distinction matters when we ask what would count as progress. If we can hire more scientists every year, the community might keep advancing even as each discovery takes more work, as long as no scientist’s share outgrows what one person can learn. Can it keep advancing with the same number of scientists, the same working day and the same computing budget? That’s a harder question. The total cost of using and maintaining earlier work must then leave room for new work. Harder still: can the scientists improve their methods enough to make *more* progress with those resources?
 
 For AI agents we have to count all the sessions, including failed attempts and upkeep. A task may fit comfortably into one session because a hundred others did the preparation.
 
@@ -99,13 +102,17 @@ Editing records is also much cheaper for us than training a comparable model. We
 
 There are two further potential benefits. One is **interpretability**: we can read a revised instruction and see exactly what changed. The other is **sample efficiency**: revising a written explanation may take fewer new observations than working it out again.
 
+A system can already improve without changes to its model’s weights. In one experiment, Joel Niklaus left a model’s weights alone and "let an automated loop rewrite only the code around it" ([Niklaus](../sources/niklaus-evolve-the-harness.ingest.md), verbatim). A different language model proposed the changes. On legal tasks the loop had never seen, the share of grading criteria met rose from 63.4% to 80.1%. The share of tasks completed in full rose from none to 5%. [People, often working with a coding assistant, repaired the loop itself](../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md) along the way, including how it kept its history and chose between candidates.
+
+This is one practitioner’s experiment, and it leaves two questions open. Can such gains keep building on one another? And how many of those repairs could agents have made without a person directing them?
+
 ## Doesn’t this run against the Bitter Lesson?
 
 We spend much of our time writing instructions for agents. Why not let computation discover what works instead? In *The Bitter Lesson*, Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
 
 Suppose we train a model on the observations, including where each star’s image fell on the detector, to predict which dips a second telescope will confirm. It might learn to discount dips on the faulty strip without anyone identifying the strip. Could agents instead discover the fault and write a rule for future observers? On [our reading of the Bitter Lesson](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), what matters is how the community discovers what works, not whether the result is retained in the model’s weights or in instructions for future agents.
 
-So far we’ve asked whether the community can keep advancing on a fixed budget. With a larger budget, more computers can test an astronomer’s idea against more stars. **But if every new idea has to come from a person, how long will adding computers keep helping?**
+So far we’ve asked how agents can keep building on earlier work when each can take in only so much. What would adding computers change? They could test an astronomer’s idea against more stars. **But if every new idea has to come from a person, how long will adding computers keep helping?**
 
 ## What might a lifetime of experience give us that a library cannot?
 
@@ -149,11 +156,11 @@ Perhaps agents with good search tools, a full history of the work and working co
 
 Our astronomer could use months of calibration work without repeating it. She then turned her own discovery into a check that spared her successors another investigation. **Could this process continue for a hundred generations of astronomers?** Or would the accumulated conditions, exceptions and checks eventually take up the whole working day?
 
-To test this, imagine two groups of agents working independently on the same sequence of problems. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
+This is the most direct test of our central conjecture. Imagine two groups of agents working independently on the same sequence of problems. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
 
 At intervals, give both groups a new problem that depends on several earlier results. Can they solve it correctly within the same budget? Which earlier arguments do they have to reconstruct? Change the conditions, as the observatory did when it began shifting the telescope, and see whether they notice which results need checking again.
 
-We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors.
+We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors. If the group with only programs and history does equally well throughout, the statements gave no net advantage on these problems.
 
 ### 2. Can knowledge accumulate faster than the cost of finding, using and maintaining it grows?
 
@@ -193,7 +200,7 @@ Suppose a new class arrives one morning that understands in an hour what took it
 
 We can try withholding parts of the record to see [what the new class still needs](../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). A stronger class might readily invent a better way to search for periodic dips. It could hardly deduce from first principles when this observatory changed the way it pointed its telescope. And the [hard-won pair of observations](../theory/discriminating-examples-may-outlast-principles-across-upgrades.md) in which only one telescope saw the dip could give the new class a quick test of its correction program.
 
-Written advice can travel between model families. In [one experiment](../sources/knowledge-centric-self-improvement-2607.19592.ingest.md#quotes), agents received a short memo for each new problem, drawn from another model’s accumulated experience. On both coding problems and visual puzzles, the memos helped whichever of the two model families supplied the advice. In [another experiment](../sources/niklaus-evolve-the-harness.ingest.md#quotes), the researcher reported that instructions tailored to one model hindered another, even as code for repairing tool calls helped it. The two were tested together, so we don’t know how much each contributed.
+Written advice can travel between model families. In [one experiment](../sources/knowledge-centric-self-improvement-2607.19592.ingest.md#quotes), agents received a short memo for each new problem, drawn from another model’s accumulated experience. On both coding problems and visual puzzles, the memos helped whichever of the two model families supplied the advice. In the experiment on legal tasks, [Niklaus reported](../sources/niklaus-evolve-the-harness.ingest.md#quotes) that instructions tailored to one model hindered another, even as code for repairing tool calls helped it. The two were tested together, so we don’t know how much each contributed.
 
 What happens when the new model is *stronger*? In [a comparison on 63 tasks](../sources/freehand-the-bitter-lesson-comes-to-agent-harnesses.ingest.md#quotes), researchers tried both a minimal set of tools and instructions and the model provider’s usual setup. Averaged across two model families, the simpler setup fell behind on the less capable models but came out ahead on the stronger ones. So a stronger model may need less general guidance on the same tasks. The study didn’t test records built up from earlier work, or harder tasks.
 

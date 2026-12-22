@@ -22,7 +22,7 @@ An agent can leave a record of everything it does. Eventually, reading the recor
 
 Consider an astronomer measuring a tiny change in a star’s brightness. She needs to know how much error to allow for and under what conditions the camera was tested. She can use the result of months of calibration without repeating the work herself.
 
-Our conjecture is that **a community with fixed resources can keep advancing only if it repeatedly turns earlier achievements into resources that cost less to use than to recreate.** Using and maintaining them must still leave time for new work.
+Our conjecture is that **a community of finite agents can keep advancing only if what any one of them must understand to contribute to the next advance stays within what that agent can take in, however much the work behind it grows.** So the community must keep finding ways to let its members rely on earlier work without reconstructing it.
 
 Four questions guide our research. The hypotheses behind them remain untested.
 

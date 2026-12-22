@@ -12,7 +12,9 @@ This note states [which people and components count as Commonplace](#the-boundar
 
 How can a community of bounded agents sustain open-ended intellectual progress? In particular, how can each generation build on earlier achievements once the accumulated work exceeds what any one agent can reconstruct?
 
-Our conjecture is that, with fixed resources, the community must repeatedly turn achievements into resources that cost less to use than to recreate. Using and maintaining them must still leave room for new work.
+Our conjecture is that what any one agent must understand to contribute to the next advance has to stay within what that agent can take in, however much the work behind it grows. The community must therefore keep finding ways to let its members rely on earlier work without reconstructing it.
+
+Adding agents does not remove this limit, because each agent remains bounded. Whether progress can also continue on a fixed total budget is a harder, separate question. The cost of using and maintaining earlier work must then leave room for new work.
 
 Our research program, *Can fixed-weight AI agents sustain open-ended progress?*, proposes four hypotheses. All four remain untested:
 
@@ -51,7 +53,7 @@ Its terms can pull apart: stricter checks can raise warrant while consuming more
 
 ## Interpreting evidence of progress
 
-A change can serve our practical objective while requiring more computation. That result does not establish that progress can continue on a fixed budget. To assess cumulative progress, identify the earlier work each advance depended on and report which resources stayed fixed and which grew. Count preparation, failed attempts and upkeep as well as the final step.
+A change can serve our practical objective while requiring more computation. That result does not establish that progress can continue on a fixed budget. To assess cumulative progress, identify the earlier work each advance depended on and what the agents making it had to understand. Report which resources stayed fixed and which grew. Count preparation, failed attempts and upkeep as well as the final step.
 
 The operator retains experience across sessions. **Holding the time spent on human assistance constant does not hold its contribution constant.** In the same ten minutes, an experienced operator might recognize a recurring failure and suggest the decisive test where a newcomer would only report a symptom.
 
