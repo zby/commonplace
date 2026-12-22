@@ -80,11 +80,13 @@ Here is our central conjecture:
 
 Human scientists have a lifetime rather than a day to catch up with their predecessors. They too must find a way to reach the frontiers of a growing science and still have time to extend them.
 
-Abstraction is one way of coping with this problem. It’s worth distinguishing it from two others.
+Suppose it takes a year to master everything a research project requires. There are three ways to start sooner:
 
-Suppose it takes a year to master everything a research project requires. A better textbook might teach the same material in six months. Two specialists might each spend six months studying different parts, then work together. Or someone might discover that a single theorem lets the researchers skip half the material.
+- **Teach it faster.** A better textbook covers the same material in six months.
+- **Divide it.** Two specialists each spend six months on different parts, then work together. [The project still takes a year of study](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md), plus time to coordinate. Each must also understand enough of the other’s work to use it.
+- **Need less of it.** Someone discovers a theorem that lets the researchers skip half the material.
 
-The textbook teaches the same prerequisites faster. [Dividing the work between specialists](../theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md) still takes a year of study between them, plus time to coordinate. Each must also understand enough of the other’s work to use it. The theorem does for the researchers what the calibration guarantee did for our astronomer: it reduces what they need to understand before they can begin.
+The theorem does for the researchers what the calibration guarantee did for our astronomer: it reduces what they need to understand before they can begin.
 
 The distinction matters when we ask what would count as progress. If we can hire more scientists every year, the community might keep advancing even as each discovery takes more work, as long as no scientist’s share outgrows what one person can learn. Can it keep advancing with the same number of scientists, the same working day and the same computing budget? That’s a harder question. The total cost of using and maintaining earlier work must then leave room for new work. Harder still: can the scientists improve their methods enough to make *more* progress with those resources?
 
@@ -92,19 +94,17 @@ For AI agents we have to count all the sessions, including failed attempts and u
 
 ## Why keep the weights fixed?
 
-An experienced scientist brings years of practice to a new problem. She also has better books and instruments than she had as a student. How much does she owe to each?
+A model’s weights are the numbers that training adjusts. By keeping them fixed and starting each session afresh, we can study what better records and tools contribute without a model upgrade.
 
-A model’s weights are the numbers that training adjusts. By keeping them fixed and starting each session afresh, we can study what better records and tools contribute without a model upgrade. We still have to account for what people contribute. An experienced operator may spot a problem in minutes that went unnoticed for months.
+There is a practical reason too. We work with hosted frontier models whose weights we cannot change, so improving performance at that frontier means improving what happens outside the weights. Training a comparable model ourselves would cost far more than editing records.
 
-Researchers working on continual learning aim to make weight updates fast and reliable. Editable records already give us a [tight feedback loop](../theory/shorter-learning-loops-can-accelerate-discovery.md): we can revise an instruction after one task and try it on the very next one. That matters when the outcome of one experiment gives us the idea for the next. Our loop still depends on human judgment.
-
-Editing records is also much cheaper for us than training a comparable model. We work with hosted frontier models whose weights we cannot change. Improving what happens outside the weights is the only route available to us for improving performance at that frontier.
-
-There are two further potential benefits. One is **interpretability**: we can read a revised instruction and see exactly what changed. The other is **sample efficiency**: revising a written explanation may take fewer new observations than working it out again.
+Researchers working on continual learning aim to make weight updates fast and reliable. Editable records already give us a [tight feedback loop](../theory/shorter-learning-loops-can-accelerate-discovery.md): we can revise an instruction after one task and try it on the very next one. That matters when the outcome of one experiment gives us the idea for the next. We can also read a revised instruction and see exactly what changed.
 
 A system can already improve without changes to its model’s weights. In one experiment, Joel Niklaus left a model’s weights alone and "let an automated loop rewrite only the code around it" ([Niklaus](../sources/niklaus-evolve-the-harness.ingest.md), verbatim). A different language model proposed the changes. On legal tasks the loop had never seen, the share of grading criteria met rose from 63.4% to 80.1%. The share of tasks completed in full rose from none to 5%. [People, often working with a coding assistant, repaired the loop itself](../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md) along the way, including how it kept its history and chose between candidates.
 
 This is one practitioner’s experiment, and it leaves two questions open. Can such gains keep building on one another? And how many of those repairs could agents have made without a person directing them?
+
+We have to account for what people contribute in our own work too. An experienced operator may spot a problem in minutes that went unnoticed for months.
 
 ## Doesn’t this run against the Bitter Lesson?
 
@@ -156,11 +156,11 @@ Perhaps agents with good search tools, a full history of the work and working co
 
 Our astronomer could use months of calibration work without repeating it. She then turned her own discovery into a check that spared her successors another investigation. **Could this process continue for a hundred generations of astronomers?** Or would the accumulated conditions, exceptions and checks eventually take up the whole working day?
 
-This is the most direct test of our central conjecture. Imagine two groups of agents working independently on the same sequence of problems. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
+This is the most direct test of our central conjecture. Imagine two groups of agents working independently on the same sequence of problems, with the same total budget. Each morning, fresh agents inherit their group’s programs and searchable history. In one group the agents also pass on checked statements of what the programs do and when it is safe to use them. Making and maintaining those statements comes out of that group’s budget.
 
-At intervals, give both groups a new problem that depends on several earlier results. Can they solve it correctly within the same budget? Which earlier arguments do they have to reconstruct? Change the conditions, as the observatory did when it began shifting the telescope, and see whether they notice which results need checking again.
+At intervals, give one fresh agent from each group a new problem that depends on several earlier results, and a single session to solve it. Keep going until the work behind those results is far more than one session could reconstruct. Can each agent still take the next step? Which earlier arguments does it have to reconstruct? Change the conditions, as the observatory did when it began shifting the telescope, and see whether the agents notice which results need checking again.
 
-We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors. If the group with only programs and history does equally well throughout, the statements gave no net advantage on these problems.
+We expect that agents who inherit reliable guarantees will sometimes be able to take a step that the other group cannot finish in time. The important test is whether they can leave an equally useful starting point for their successors, even once the earlier work has outgrown a single session. If the group with only programs and history keeps up even then, its agents didn’t need the statements to stay within their limits.
 
 ### 2. Can knowledge accumulate faster than the cost of finding, using and maintaining it grows?
 
@@ -188,7 +188,7 @@ Later, the wiki supplies reviewers with borderline examples. Would agents check 
 
 To tell whether agents [got better at improving their methods](../theory/improvements-can-accumulate-without-compounding.md), we’d examine [later investigations](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md). Did they use the lesson? How good were their proposals, and what did they cost, compared with the old procedure or a simple reminder to look for wasted work?
 
-If we ask agents to investigate the examples, we’ve already [chosen the problem for them](../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). Would they have chosen it themselves?
+Who chose the problem is a separate question. If we ask agents to investigate the examples, we’ve already [chosen it for them](../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). Would they have chosen it themselves?
 
 In [one Commonplace case](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the operator noticed that two drafts had tangled separate questions. Two fresh agent sessions missed the problem even when asked to reconsider the drafts. Two misses don’t establish that human judgment was indispensable.
 
