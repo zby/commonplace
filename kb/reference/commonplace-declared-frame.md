@@ -14,6 +14,10 @@ Commonplace investigates open-ended learning in [localized forms](../theory/defi
 
 We study how agents learn about their subject and how they choose representations for [uses they cannot anticipate](../theory/rules-can-support-questions-we-have-not-yet-thought-to-ask.md). Our [agent memory research](../agentic-systems/topics/memory.md) examines what it costs to find, use, check and revise retained knowledge. Identifying a stated rule can be easy even when establishing its interactions with other rules exceeds the available resources. [How much a model can reliably use in one call](../theory/soft-degradation-often-binds-before-the-hard-cap-when-evidence-fits.md) is one constraint.
 
+We define this focus by form because form is known before the questions are. [Decomposition-based answerability](../theory/definitions/decomposition-based-answerability.md) needs a stated question. It can assess a particular use, but it cannot bound open-ended learning, whose questions cannot be listed in advance.
+
+An installation can serve as a knowledge base without doing its own learning. The research question concerns systems that do learn.
+
 Today the operator helps decide which changes to propose, which to reject and how to retain the results. Those decisions count toward the human contribution inside this frame. Whether agents with fixed model weights can take over those decisions and sustain improvement on other work remains open.
 
 ## The boundary
