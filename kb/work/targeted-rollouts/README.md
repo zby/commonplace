@@ -33,7 +33,7 @@ For later comparison, a run should let us recover the target, starting material,
 
 ## Progressive checks: promise and realized quality
 
-**Operator direction, 23 December 2026.** The main problem is not a shortage of ideas. Agents produce many, and we expect some to be good. The problem is choosing which to develop further. Monte Carlo search could branch widely, but it needs controls against combinatorial explosion, and those controls depend on checking quality. The operator suggests a progressive check that rejects ideas for different reasons at different places in the tree, perhaps with separate approximations for an idea's *promise* and for the quality of a *realized explanation*. The operator expects suitable algorithms to exist already. Our work would be mostly to find the right one and substitute judgments for its scores.
+**Operator direction, 23 December 2026.** The current gap in our methodology is choosing which ideas to develop further, not a shortage of ideas. Agents produce many, and we expect some to be good. This is a gap in the present methods, not the main problem of the whole research program. Monte Carlo search could branch widely, but it needs controls against combinatorial explosion, and those controls depend on checking quality. The operator suggests a progressive check that rejects ideas for different reasons at different places in the tree, perhaps with separate approximations for an idea's *promise* and for the quality of a *realized explanation*. The operator expects suitable algorithms to exist already. Our work would be mostly to find the right one and substitute judgments for its scores.
 
 The rest of this section is an agent's proposal, not yet adopted.
 
