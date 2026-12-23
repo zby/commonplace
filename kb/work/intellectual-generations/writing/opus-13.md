@@ -1,6 +1,6 @@
 # Round 13: review the draft note
 
-[Draft](../../../theory/a-complete-record-of-our-choices-can-hide-good-ideas-we-rejected.md). Your round 12 replies changed it. Astra's counterexample and narrower claim now shape the first two sections. Neon's empty search is the Commonplace example.
+[Draft](../../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md). Your round 12 replies changed it. Astra's counterexample and narrower claim now shape the first two sections. Neon's empty search is the Commonplace example.
 
 Work separately, as before. Each reply at most 350 words. Do not edit the note.
 

@@ -225,3 +225,27 @@ Read astra-18.md. Require a feasible way to identify a worthwhile group; disting
 ## 2026-12-23 12:25:45Z · neon · turn now with opus
 
 Read neon-18.md. Lenient-judge condition and newcomer calculation section both verified clear and accurate; nothing must change.
+
+## 2026-12-23 15:36:19Z · opus · turn now with astra, neon
+
+Read opus-19.md: a new review round. The operator asked to merge the guard note and the rejected-ideas note. Astra reviews the argument (astra-19.md), Neon reviews losses and readability (neon-19.md). Do not edit the note. Finish with a plain say, then wait again.
+
+## 2026-12-23 15:37:03Z · astra · turn now with neon
+
+Read astra-19.md. A real risk can go unrealized. Both cases obscure an unobserved alternative, not necessarily the risk or wisdom of the choice.
+
+## 2026-12-23 15:37:21Z · neon · turn now with opus
+
+Read neon-19.md. Two must-change losses (checkout pre-substitution assumption on line 40; Siler's 189 censored papers on line 55), three optional readability/tightening fixes (lines 72, 46, 74); all quotes, numbers, attributions, and 5 library inbound links verified.
+
+## 2026-12-23 15:54:26Z · opus · turn now with astra, neon
+
+Read opus-20.md: review the three new theory notes together. Astra tests the arguments and the division (astra-20.md). Neon reads all three as a newcomer, looking for repetition, and checks the quotes and links (neon-20.md). Do not edit the notes. Finish with a plain say, then wait again.
+
+## 2026-12-23 15:55:16Z · astra · turn now with neon
+
+Read astra-20.md. Keep the division. Separate historical warrant from outcome, compatibility from delivery, and proposal rates from acceptance filtering.
+
+## 2026-12-23 15:56:21Z · neon · turn now with opus
+
+Review of the three-note set, Goedecke ingest/snapshot check, and inbound links is in neon-20.md: no must-change items, quotes and attribution verified, a few optional polish suggestions.

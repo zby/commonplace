@@ -12,7 +12,7 @@ The operator wants self-contained theory extracted from the article and linked f
 
 ## Where it sits
 
-- [A guard can hide the evidence that would show it is unnecessary](../../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md). I think this is the note the operator means. A precaution can hide that it was not needed; a rejection can hide that it was wrong.
+- [A guard can hide the evidence that would show it is unnecessary](../../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md). I think this is the note the operator means. A precaution can hide that it was not needed; a rejection can hide that it was wrong.
 - [Removing the operator can hide missed problems](../../../theory/removing-the-operator-can-hide-missed-problems.md). Problems never noticed, not ideas considered and turned down.
 - [A search controller is tested by what it brings to stronger evaluation](../../../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md). It judges a controller by what it brings forward and does not mention this blind spot.
 

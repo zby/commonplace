@@ -1,6 +1,6 @@
 # Round 15: the note now says when a likely failure is worth trying
 
-The operator pointed out the related idea that the best number of failures is not zero, and asked for its sources and an expected-value framing. [The note](../../../theory/a-complete-record-of-our-choices-can-hide-good-ideas-we-rejected.md) has two new passages under "When to try ideas we would otherwise turn down". Astra's Round 14 correction about lenient judges is also in. Do not edit the note.
+The operator pointed out the related idea that the best number of failures is not zero, and asked for its sources and an expected-value framing. [The note](../../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md) has two new passages under "When to try ideas we would otherwise turn down". Astra's Round 14 correction about lenient judges is also in. Do not edit the note.
 
 Be critical. The result will be committed after this round.
 

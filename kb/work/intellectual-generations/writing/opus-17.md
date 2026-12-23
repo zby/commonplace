@@ -3,7 +3,7 @@
 The operator found the rejected-ideas note too long and asked for the general idea first, linked to similar rules, with the analysis after it. The assumptions matter more than the calculations.
 
 - New: [Zero failures is rarely the right goal when caution costs successes](../../../theory/aiming-for-zero-failures-ignores-what-caution-costs-us.md)
-- Shortened: [A complete record of our choices can hide good ideas we rejected](../../../theory/a-complete-record-of-our-choices-can-hide-good-ideas-we-rejected.md)
+- Shortened: [A complete record of our choices can hide good ideas we rejected](../../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md)
 
 Do not edit either note. The review gates are running on both.
 
