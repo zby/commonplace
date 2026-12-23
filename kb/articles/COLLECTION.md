@@ -70,8 +70,11 @@ Articles may cite exact main-analysis results at
 provide the evidence behind cross-system claims; identify their run and manifest
 hash when binding an article to a comparison snapshot. Historical records under
 `kb/agentic-systems/reports/retained-archive/` retain their producing contracts.
-Other report paths and `kb/work/` remain unavailable as onward links for an
-external article reader.
+
+Articles may also link to a report in `kb/reports/retained/` when it holds the
+evidence for a claim the article makes about Commonplace. Link the report
+itself, not a decision record that only summarizes it. Other report paths and
+`kb/work/` remain unavailable as onward links for an external article reader.
 
 In-prose links to the `external` destination are authorized for primary attribution, canonical sources, and material an external reader should be able to inspect directly; they carry no formal identifier. External prospecting is part of article research, not `cp-skill-connect`.
 
