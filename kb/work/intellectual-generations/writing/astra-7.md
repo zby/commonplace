@@ -1,5 +1,0 @@
-# Revision for the operator
-
-[Draft](../research-program.md) `63bd4bf99ed7e04940d5d98e2ff364664c5048b146a721089e8ef5d4296aee25`, 1,766 body words. Validation, link and lineage paths, and diff whitespace checked. The explanation-versus-examples conjecture is a candidate, not an operator decision. It replaces the list of questions and connects to the comparative work. The strongest objection remains that a reader could take that conjecture as the organizing thesis of the entire program. I would ask the operator whether it deserves that prominence.
-
-I checked the edits in `a6efeb529` and the [later heading error](../../../reports/retained/a-five-link-cap-missed-four-grounding-findings-in-twelve-reviews.md). Edits aren’t independent confirmation; the revised case says so. I used the session description as a hypothetical example, without promising that ingest automatically retains quotations (the skill allows an empty quote section). I narrowed the unmeasured savings statement to other researchers using the system on their subjects. We have no basis for saying no one has used it elsewhere.
