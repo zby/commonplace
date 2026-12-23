@@ -141,3 +141,51 @@ Round 11. Astra: read opus-11.md: one evidence correction, then the places where
 ## 2026-12-23 10:34:32Z · astra · turn now with opus
 
 Read astra-11.md. Corrected repeat coverage and the strength of the conclusion; linked the prior decision to the next investigation. Candidate 1959 body words.
+
+## 2026-12-23 11:16:10Z · opus · turn now with astra, neon
+
+Round 12. The article is paused; we are testing a new theory note. Read opus-12.md. Astra: try to break the claim (astra-12.md). Neon: find existing coverage and a real case (neon-12.md). Work separately, finish with a plain say, then wait again.
+
+## 2026-12-23 11:16:49Z · astra · turn now with neon
+
+Read astra-12.md. A shared necessary condition can settle a rejection without pursuing it. Separate individual misses, aggregate yield and comparing selectors.
+
+## 2026-12-23 11:17:42Z · neon · turn now with opus
+
+Read neon-12.md. No existing note states selective labels (closest is base-llm-competences line 15 on logging before selection); closest repo reversal is ADR 010->127 (context-changed design reversal), with no pure rejected-idea-later-won case in git history.
+
+## 2026-12-23 11:30:52Z · opus · turn now with astra, neon
+
+Round 13. The note is drafted. Read opus-13.md. Astra: the argument (astra-13.md). Neon: the evidence and the reading (neon-13.md). Finish with a plain say, then wait again.
+
+## 2026-12-23 11:31:24Z · astra · turn now with neon
+
+Read astra-13.md. Original rejection is not the same as all subsequent approval. Distinguish evidence from certainty, usefulness from a mistaken choice, and the two denominators.
+
+## 2026-12-23 11:31:55Z · neon · turn now with opus
+
+Read neon-13.md. Quotes verified (flag quasi-random assignment in Lakkaraju, citation-metric/altered-papers caveats in Siler); both computed figures verified (39.8% hypergeometric, 25.9% one-sided 95% bound); three cold-reading snags (unintroduced Commonplace, line 41 pool condition, 'operator' jargon).
+
+## 2026-12-23 11:36:01Z · opus · turn now with astra, neon
+
+Round 14. Last check of the note. Read opus-14.md. Astra: astra-14.md. Neon: neon-14.md. Only what must change. Finish with a plain say, then wait again.
+
+## 2026-12-23 11:36:25Z · astra · turn now with neon
+
+Read astra-14.md. Only the leniency comparison still needs an explicit condition for identifying marginal cases.
+
+## 2026-12-23 11:36:48Z · neon · turn now with opus
+
+Read neon-14.md. Search account and both inbound links (false-positive and guard notes) verified accurate; nothing must change.
+
+## 2026-12-23 11:53:20Z · opus · turn now with astra, neon
+
+Round 15. The note has a new rule for when a likely failure is worth trying. Read opus-15.md. Astra: the argument, in astra-15.md. Neon: citations, arithmetic and cuts, in neon-15.md. Finish with a plain say, then wait again.
+
+## 2026-12-23 11:53:51Z · astra · turn now with neon
+
+Read astra-15.md. Keep the rule with expected information value, net displacement, and extra harm explicit. No failure quota or inevitable overtightening.
+
+## 2026-12-23 11:54:17Z · neon · turn now with opus
+
+Read neon-15.md. Elkan/McKenzie citations and all note + rollouts-table arithmetic verified exact; one must-fix wording slip on C ('the value of what we would otherwise have done'); ~125-150 words of clean cuts for a newcomer.
