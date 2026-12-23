@@ -35,6 +35,24 @@ The strongest contribution is a constraint on explanations of why more researche
 > Second, even if the stock of knowledge accumulates over long periods, some future revolution in science may simplify the knowledge space, causing a fall in the burden of knowledge. Scienti…c revolutions –Kuhnian "paradigm" shifts (Kuhn 1962) –might therefore have signi…cant bene…ts by easing the inter-generational transmission of knowledge. Related to this point, the e¢ ciency of education –the rate at which we transfer knowledge from one generation to the next –becomes a policy parameter with …rst-order implications for the organization of innovative activity and for growth. Future improvements in knowledge transfer rates could potentially overcome growth in the knowledge stock. While this transfer rate probably faces physiological limits, policy choices in education take on further importance, as policy features from teacher pay to curricular design and the need for a ‘liberal arts’education all impact the rate at which human capital can be transferred to the
 > --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Section 4, escapes from the burden of knowledge (simplification vs. transfer efficiency)
 
+> Using the data available over the 1975-1999 time period, we can de…ne two useful measures directly: Team Size. The number of inventors listed with each patent.
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Section 2.1, data window and team-size measure
+
+> The lower right panel of Figure 1 shows that team size is increasing at a rapid rate, rising from an average of 1.73 in 1975 to 2.33 at the end of the period, for a 35% increase overall.
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Section 2.2, team size
+
+> For the specialization analysis we will therefore focus on solo inventors, for whom increased specialization is associated with a decreased capability of switching …elds.
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Section 2.1, specialization measured on solo inventors
+
+> This strategy eliminates the bias problem at the cost of limiting our data analysis to the 1975-1993 period and making our results applicable only to the sub-sample of “faster”innovators.
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Section 2.2, sample restriction for the specialization trend
+
+> indicate a smooth decrease in the probability of switching …elds. The decline is again quite steep. Using the central estimate for the trend of -.003, we can interpret a 6% increase in specialization every ten years.
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Section 2.2, specialization trend
+
+> The …nal fact is then particularly surprising: (vi) the average age at …rst invention is strikingly similar across 2 …elds and does not vary with the depth of knowledge.
+> --- `kb/sources/.snapshots/the-burden-of-knowledge-is-innovation-getting-harder.md` @ `sha256:1043b1681ff2988a687445e3ce1a8b3e8265ae1dcb87372902ef3e2bfb0c2d19` — Introduction, cross-sectional fact (vi); the stray “2” is a page number
+
 ## Connections Found
 
 Jones supplies a comparison for [scheduling work across bounded calls](../theory/semantic-sub-goals-that-exceed-one-context-window-become-scheduling.md). A specialist can master a smaller share of the foundations while the team still needs them all. Likewise, splitting a review across calls can reduce what each call reads without removing any judgment from the review. The limits differ: acquiring expertise costs a person time, whereas a call has limited space for material. The patent results do not test agent scheduling.
