@@ -1,30 +1,45 @@
-# Plan: what this workshop still has to use
+# Workshop decisions and material for the two articles
 
-Working material, not an article. It collects what the earlier drafts and discussions left unfinished. Reorganize it as the work changes.
+Read the [research program plan](./research-program-plan.md) for the argument, proposed tests and open questions. This file keeps the reasons for our choices and material that needn’t go into the article.
 
 ## Guiding ideas for the research program
 
-**Working proposal, not an article outline.** The operator wants at most three kinds of guiding idea and at most three ideas of each kind. Keep an idea only if abandoning it would change what we investigate or how. Leave places empty rather than fill a quota.
+The operator’s limit is **at most three kinds of idea and three ideas of each kind**. One is enough if only one earns its place. Keep an idea if abandoning it would change what we investigate or how. The six questions the program should answer are not six required article sections:
 
-**Motivation.** LLMs let us attempt intellectual tasks before we understand how to do them or even how to specify success. The gaps become visible when we try to improve the results. Remembering experience leads to the problem of learning from it. [Correcting a recurring mistake](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md) forces us to ask which failures share a cause. Asking an agent to take initiative raises the problem of choosing worthwhile inquiries. These problems depend on one another: improving memory requires judgment about what to keep, and improving judgment requires a record of what happened.
+| Question | Where the plan addresses it |
+|---|---|
+| What can’t we yet do well? | Practical tasks that expose deeper problems |
+| Why expect progress now? | Actionable knowledge, repeatable comparisons and work already done in science |
+| What do we suspect? | Two conjectures about sustained improvement and adaptation |
+| What should we investigate next? | The gap between generating ideas and recognizing promise |
+| How can we find out? | Developing our own research instruments and comparing arrangements of work |
+| What would count as progress? | Changes in understanding, useful capability and the cost of human judgment |
 
-The same document can explain a method and help an agent carry it out. That makes developing better explanations a practical possibility for improving agents. It also brings us to science, our primary model: scientists have long studied how to create, criticize and transmit knowledge. Sometimes we need distinctions from philosophy just to state the engineering problem precisely.
+### How we narrowed the original nine candidates
 
-### Guiding conjectures
+| Original group | Candidate | Working decision |
+|---|---|---|
+| Knowledge and learning | Explanatory knowledge | Keep as a conjecture about adapting to change. |
+| | Critical selection | Park. When do repeated local choices improve later work rather than satisfy the judges? A [local comparison](../../theory/selection-based-learning-needs-only-a-local-comparison.md) doesn’t settle that. |
+| | Reduction of prerequisites | Develop in the companion essay. Distinguish eliminating work from shifting it to a specialist. |
+| Possibilities for agents | Actionable knowledge | Motivation. A document can help implement a method even if an explanation transfers no better than examples. |
+| | Learning without weight updates | Keep. Distinguish changes in behavior from sustained improvement and from superiority to updating weights. |
+| | Organization compensating for individual limits | Open. A claim about when a specific arrangement helps would guide research; “better organization helps” would not. |
+| Methodology | Practical problems and research instruments | Keep. This affects which tools we build, not just how we evaluate them. |
+| | Study existing solutions | Explain why we keep returning to science and philosophy in the motivation. |
+| | Experiment with organization | Keep. Compare alternatives without confusing more computation with better organization. |
 
-1. **A system can keep learning without changing its model’s weights.** We suspect that changing external knowledge, instructions and tools can sustain substantial improvement across many investigations. For some tasks it may even be preferable to updating weights: feedback may be faster, fewer observations may suffice, and mistakes may be easier to inspect and correct. Compare these gains with the recurring cost of finding, applying and maintaining what the system retains.
-2. **Retaining explanations may help agents adapt with fewer observations.** When a problem changes, an agent that knows why an earlier method worked may recognize which assumption to revise. The rival is that good examples and the model’s own reasoning suffice. [Compare the two](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) on changed problems. Keep this conjecture only if we can say when to expect a difference and what would count against it.
+### What the reviews changed
 
-### Methodological principles
+In Workjig consultations Fable and Neon challenged the grouping. Both distinguished observing that a prompt works from predicting when an explanation helps. Both pressed for a clearer link between judging ideas and judging their eventual results.
 
-1. **Build and use our own research instruments.** We develop tools based on our theories and use them to develop and criticize those same theories. An editing tool might reveal an unsupported inference or repeat its designer’s blind spot. Practical use exposes failures; check separately whether the tool improves later investigations.
-2. **Experiment with the organization of intellectual work.** Resume an investigation from the same point with different information, roles or opportunities for criticism. Compare what each arrangement discovers, misses and costs in human judgment. Give a single agent comparable computational resources to check whether the gain comes from organization rather than simply doing more work. Repeat with a stronger model to see which benefits persist.
+- **Fable** asked whether upkeep erases the gains, a stronger model supplies them unaided, or the operator supplies them. The plan now tests those alternatives. Fable would combine using our own tools with controlled comparisons; we keep them separate because practical use can reveal problems we wouldn’t think to put in an experiment.
+- **Neon** asked which arrangement of work we expect to outperform a single agent. That is an open research question, not a prerequisite for the program. Neon would combine the two conjectures. We treat explanation as one possible mechanism: other changes to instructions or software could sustain improvement even if explanations add nothing.
+- **Both questioned the weight-update comparison.** Keep it as a long-term question. A study holding weights fixed cannot answer it. Faster improvement of our research methods likewise needs evidence from later work, not a separate slot by default.
 
-### Where these ideas lead
+**Decision after the third consultation.** Both reviewers noted that we could investigate idea selection without either guiding conjecture. That’s true, but the operator rejected the requirement that the conjectures cover the whole program. The practical need to make faster progress gives this investigation its direction. Keep the two conjectures and two methodological principles. Investigating independent criticism needn’t wait for a third conjecture.
 
-Our [current priority](../targeted-rollouts/README.md) is how agents can originate ideas and choose which deserve development. Recognizing a promising beginning may differ from judging a finished explanation. That gives us a practical problem on which to try the methods above, not a definition of the program.
-
-**Parked:** Can repeated criticism and selection improve later work without a predetermined measure of quality, or merely satisfy the judges? Reconsider this as a guiding conjecture when we have a more specific account of when it works. The [companion essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) takes up how discoveries can reduce what successors need to understand.
+Fable’s suggestion remains worth trying on its own merits: do agents given the reasons for past selection decisions recognize promising ideas with fewer examples than agents given the decisions alone? Neon raised a separate attribution problem: fresh model sessions start over, but the researcher gains experience. To distinguish what the wiki contributes from what the researcher now knows, repeat a comparison with fixed instructions or with a researcher new to the project.
 
 ## Origin story, parked for later
 
@@ -39,15 +54,13 @@ Zbigniew Lukasiak’s recollection, not the research program:
 The operator agreed to this division on 2026-12-23. The [essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) keeps the imagined observatory, the question of whether discoveries can keep the frontier within reach, and Hypothesis 1. The [article](./research-program.md) holds the real case and the research agenda. **Nobody edits the essay until the article is in place and the operator asks for it.**
 
 - **Shrink:** the section on Commonplace as a laboratory, to a short pointer to the article, and "Where to go next".
-- **Move out:** the wrapper "Four hypotheses we have yet to test", and Hypotheses 2, 3 and 4. The article already covers versions of 3 and 4 in "What we want to discover".
-- **Find a home for:**
-  - Hypothesis 2, whether knowledge can grow faster than the cost of finding, using and maintaining it. The article mentions only the cost of a guide to past decisions.
+- **Move out:** the four-hypothesis framing and Hypotheses 2–4. The [research program plan](./research-program-plan.md) covers the costs of growing knowledge (2), adapting explanations (3) and improving later investigations (4). The article needn’t enumerate them.
+- **Decide whether the articles still need these examples:**
   - The topic-page completeness mark. It is recorded in [ADR 140](../../reference/adr/140-tag-heads-are-selective.md) and in the superseded ADR 090.
   - The [two drafts on concept formation](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md).
 - **Repair two links** that point at essay sections: one in `kb/tags/reflection-README.md`, to the laboratory section, and one in `kb/theory/questions/what-gaps-remain-in-our-learning-loop.md`, to Hypothesis 2.
-- **Watch for:** moving Hypotheses 2 to 4 could turn the article into a list of untested claims. Neon raised this as the strongest objection to the division.
 
-All four hypotheses are untested. Keep saying so wherever they go.
+Preserve the untested status of all four hypotheses.
 
 ## Scientific practices to try with agents
 

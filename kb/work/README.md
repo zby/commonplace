@@ -10,7 +10,7 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 - [Note atomicity](./note-atomicity/README.md) — test whether a standalone check can distinguish two reader tasks from necessary qualifications for one.
 
-- [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — the [research program article](./intellectual-generations/research-program.md) is drafted and waiting for the operator to read it. Next: revise it from their comments, then split the circulating thought experiment as [planned](./intellectual-generations/plan.md).
+- [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — review the [research program plan](./intellectual-generations/research-program-plan.md) before rewriting the [article](./intellectual-generations/research-program.md). Revisit the [essay split](./intellectual-generations/plan.md#splitting-the-circulating-essay) separately.
 
 - [Exact bookkeeping and the limits of gradient-based learning](./exactness-and-the-limits-of-gradient-learning/README.md) — parked 2026-12-21: do bookkeeping errors come from learning a shortcut, losing state or failing to exclude irrelevant inputs?
 

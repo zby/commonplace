@@ -1,6 +1,6 @@
 # The Commonplace research program and the forgetful scientists
 
-**Now:** the [research program article](./research-program.md) is drafted, and the operator is going to read it.
+**Now:** review the [research program plan](./research-program-plan.md) before rewriting the [article draft](./research-program.md). The operator found the draft’s examples too repetitive to explain what distinguishes the program.
 
 ## Goal
 
@@ -10,13 +10,13 @@ The operator decided on 2026-12-23 to develop **two self-standing articles and a
 
 - **Research program article.** Its subject is open-ended knowledge work with AI agents: work for which we can't specify in advance all the problems, the knowledge needed or the methods. Science is our primary model, not the subject. The article's [brief](./research-program.brief.md) says what it must keep.
 - **[Existing essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md).** The forgetful scientists, and whether progress can continue across generations. It stays unchanged for now. Keep its address, byline, draft status and incoming links working unless the operator says otherwise.
-- **Living plan.** Rough questions, competing proposals and possible experiments. It doesn't need a settled order. [plan.md](./plan.md) holds what this workshop has so far. The [targeted rollouts workshop](../targeted-rollouts/README.md) owns the design for choosing which ideas to develop.
+- **Living plan.** Rough questions, competing proposals and possible experiments. It doesn't need a settled order. The [workshop record](./plan.md) keeps the selection rationale, alternatives and material for both articles. The [targeted rollouts workshop](../targeted-rollouts/README.md) owns the design for choosing which ideas to develop.
 
 Don't call an intention a **preregistered** experiment. Keep that word for a protocol fixed before the runs, with its outcomes and interpretation rules stated.
 
 ## Next steps
 
-1. The operator reads the article. Revise it from their comments.
+1. Settle the guiding ideas with the operator. Use the brief to decide what belongs in the article; don’t reproduce the plan.
 2. Rerun the review gates and ask the operator whether to move it to `kb/articles/`. Then consider the [landing page](../../index.md), the [declared frame](../../reference/commonplace-declared-frame.md), which still calls the essay our research program, and the repository README.
 3. With the operator, split the essay as described in [the plan](./plan.md#splitting-the-circulating-essay).
 
