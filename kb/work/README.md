@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — redirected 2026-12-23: reconstruct the broader research program for a separate article before revisiting the circulating thought experiment.
+
 - [Exact bookkeeping and the limits of gradient-based learning](./exactness-and-the-limits-of-gradient-learning/README.md) — parked 2026-12-21: do bookkeeping errors come from learning a shortcut, losing state or failing to exclude irrelevant inputs?
 
 - [Compression, abstraction and explanation](./compression-abstraction-and-explanation/README.md) — posed 2026-12-21: investigate prior work on what makes earlier discoveries cheaper to use and what the fixed-weight research programme article needs.
