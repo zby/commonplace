@@ -163,6 +163,7 @@ This decision stops at location and the keep rule. Location is not
 retention: the state repository, once created, captures a bundle only when
 it is committed there. Commit cadence, history pruning, version capture
 inside a bundle and churn exceptions are outside this decision. For the
-second repository, see the [public state repository workshop](../../work/public-state-repository/README.md).
+second repository, see the [workflow state landing](../../workflow-state/README.md) and
+the closed [public state repository workshop](https://github.com/zby/commonplace/blob/4d45642bf90a0414b6bef78b890343999d38b853/kb/work/public-state-repository/README.md).
 It does not cover workflows outside the four families, and it does not make
 anything in the tree safe to publish.
