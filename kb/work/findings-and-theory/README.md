@@ -10,7 +10,7 @@ Raw trial directories (`field-trial/`, `theory-trial/`, `direction-trial/`, `con
 
 | Candidate / trial thread | Disposition | Result / reason |
 |---|---|---|
-| Guard evidence, replay distortion & rescue-on-demand (`direction-trial` 2 → guard draft) | **Landed** | Incorporated into [the revised guard note](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) |
+| Guard evidence, replay distortion & rescue-on-demand (`direction-trial` 2 → guard draft) | **Landed** | Incorporated into [the revised guard note](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md) |
 | Fixed per-item ranking for pairs (`theory-trial` C) | **Folded in** | Too narrow as a standalone note; exposed the single-note assumption in [how-do-we-value-notes.md](../../theory/questions/how-do-we-value-notes.md) (added set-level valuation under `## Unsettled`) |
 | Live withdrawal / audit disturbance (`direction-trial` 1 & 2, `theory-trial` D) | **Dropped** | Mostly avoidable bundling plus standard off-policy divergence; lesson recorded in [contrived-examples-and-avoidable-bundling.md](contrived-examples-and-avoidable-bundling.md) |
 | Blind second review cost (`theory-trial` A) | **Dropped** | Too specialized |

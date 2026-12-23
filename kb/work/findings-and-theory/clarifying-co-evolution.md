@@ -25,7 +25,7 @@ A place to look for further cases: **decisions reopened because a later stage fo
 
 If we judge improvements using our present understanding, how can we accept a successor that exceeds it? The predecessor can direct attention to a problem, supply concepts for stating it and make predictions that expose its own inadequacy. A rival can then be asked to recover both the old successes and the cases the old account failed to explain.
 
-The [guard note before correction](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) at Git `f2be11154^` specified what would refute it. That gave critics a target even though the author had not found the counterexample. **Can two theories of comparable current accuracy differ substantially in how much they help us improve on them?** Which properties explain that difference?
+The [guard note before correction](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md) at Git `f2be11154^` specified what would refute it. That gave critics a target even though the author had not found the counterexample. **Can two theories of comparable current accuracy differ substantially in how much they help us improve on them?** Which properties explain that difference?
 
 ## 4. Can a system learn its own intellectual categories?
 

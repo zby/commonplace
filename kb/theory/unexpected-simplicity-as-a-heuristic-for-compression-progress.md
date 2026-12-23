@@ -25,7 +25,7 @@ In a library of explanations we seldom have probabilities for the arguments we w
 Consider two explanations of what a successful task tells us.
 
 - An agent retrieves a page. [A fallback can mask a broken helper](./final-task-success-does-not-establish-intended-path-health.md): the agent may have tried the prescribed tool, got an error and retrieved a cached copy instead.
-- An editor finds a note written five minutes ago. [Rebuilding the index after every edit](./a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) leaves us wondering whether a slower update would have mattered. Faced with a missing result, would the editor have written a duplicate or checked recent additions?
+- An editor finds a note written five minutes ago. [Rebuilding the index after every edit](./even-complete-records-may-not-show-that-we-were-too-cautious.md) leaves us wondering whether a slower update would have mattered. Faced with a missing result, would the editor have written a duplicate or checked recent additions?
 
 Both cases involve software. That description is short, but in a collection about software we expected the match before reading either argument. It gives us no reason to investigate this pair.
 

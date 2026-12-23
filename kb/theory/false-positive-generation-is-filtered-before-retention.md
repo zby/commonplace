@@ -21,7 +21,7 @@ The asymmetry is between the two kinds of *false positive*. Search produces some
 
 Search's other failures are not filtered, because there is nothing to filter. Search also fails by **omission** — never generating the candidate worth having, choosing the wrong target, stopping too early — and those errors are invisible and permanent. No evaluator recovers them: [evaluation cannot select a candidate that search never reaches](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md). They are not *retained* either, since nothing enters the system; they are simply forgone, and the system cannot tell that they were.
 
-Evaluation has a hidden error of its own: rejecting a candidate that was worth having. If rejection ends the work on it, [even a complete record of the choices may not reveal the mistake](./a-complete-record-of-our-choices-can-hide-good-ideas-we-rejected.md).
+Evaluation has a hidden error of its own: rejecting a candidate that was worth having. If rejection ends the work on it, [even a complete record of the choices may not reveal the mistake](./even-complete-records-may-not-show-that-we-were-too-cautious.md).
 
 The precise claim is:
 

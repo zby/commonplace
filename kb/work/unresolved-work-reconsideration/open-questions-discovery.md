@@ -37,7 +37,7 @@ rg -ni '^#{1,6}[[:space:]]+.*open questions' kb/theory --glob '*.md' | sort
 - [theory/a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md](../../theory/a-functioning-kb-needs-a-workshop-layer-not-just-a-library.md) — line 70: `## Open questions`
 - [theory/agents-md-should-be-organized-as-a-control-plane.md](../../theory/agents-md-should-be-organized-as-a-control-plane.md) — line 122: `## Open questions`
 - [theory/a-goal-holding-interpreter-fails-soft-workarounds-tax-a-bounded-budget.md](../../theory/a-goal-holding-interpreter-fails-soft-workarounds-tax-a-bounded-budget.md) — line 33: `## Open Questions`
-- [theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md) — line 165: `## Open Questions`
+- [theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md) — line 165: `## Open Questions`
 - [theory/a-knowledge-base-should-support-fluid-resolution-switching.md](../../theory/a-knowledge-base-should-support-fluid-resolution-switching.md) — line 95: `## Open questions`
 - [theory/alexander-patterns-and-knowledge-system-design.md](../../theory/alexander-patterns-and-knowledge-system-design.md) — line 36: `## Open questions`
 - [theory/a-linked-note-discharges-its-own-grounding-so-a-citing-note-owes.md](../../theory/a-linked-note-discharges-its-own-grounding-so-a-citing-note-owes.md) — line 97: `## Open Questions`

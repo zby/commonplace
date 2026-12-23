@@ -8,7 +8,7 @@ The operator wants a system that can decide **what would be worth trying to unde
 
 The operator expects better models to be able to replace some of the intellectual work we now do for them. If you see a promising intervention, ask what judgment it supplies on the model’s behalf. A way of getting the model to exercise that judgment itself addresses a different problem from a more accurate way for us to make the judgment. Temporary help can still be worthwhile.
 
-When a counterexample defeats a claim, recover what made the claim worth offering. In the [guard case](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md), it was the hidden cost of a useful precaution. The replacement showed how to avoid the cost but lost the warning. A correction that keeps the warning and explains its limits is worth more here than a new general theory about reasoning from absence.
+When a counterexample defeats a claim, recover what made the claim worth offering. In the [guard case](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md), it was the hidden cost of a useful precaution. The replacement showed how to avoid the cost but lost the warning. A correction that keeps the warning and explains its limits is worth more here than a new general theory about reasoning from absence.
 
 Do not treat the latest conjecture as the commitment. The operator may have invented it because an attractive earlier idea proved hard to use. If you can address that difficulty another way, bring the alternative rather than merely strengthening the conjecture.
 

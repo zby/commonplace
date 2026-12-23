@@ -38,7 +38,7 @@ The problem is important because accuracy treats all errors alike, while most pr
 
 For the question about trying research ideas, the source is a technical basis. It supplies the form of the calculation but none of the inputs. The paper concerns classifiers, loans and card transactions, so every application to research ideas or KB gates below is our inference.
 
-It **compares with** [A complete record of our choices can hide good ideas we rejected](../theory/a-complete-record-of-our-choices-can-hide-good-ideas-we-rejected.md) on when to act although success is unlikely. The note says a trial is worth it when expected benefit exceeds cost, and counts both the idea's yield and what the result teaches. Elkan turns the first part into a break-even probability. The rule prices only the decision at hand and has no term for what a trial teaches.
+It **compares with** [A complete record of our choices can hide good ideas we rejected](../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md) on when to act although success is unlikely. The note says a trial is worth it when expected benefit exceeds cost, and counts both the idea's yield and what the result teaches. Elkan turns the first part into a break-even probability. The rule prices only the decision at hand and has no term for what a trial teaches.
 
 It also **compares with** [The Selective Labels Problem](./selective-labels-problem-unobservables.ingest.md) on what a yes/no rule needs. Elkan takes the probabilities as given or adjusts them empirically. Lakkaraju and colleagues study cases where refusals remove the outcomes that such an adjustment needs. Theorem 2 does not fill that gap: it corrects for a changed base rate only if the cases within each class are distributed as before. Choosing ideas by how promising they look is likely to break that condition.
 
@@ -81,4 +81,4 @@ A trained classifier is retained and alters later decisions, so it counts as lea
 
 ## Recommended Next Action
 
-Update [A complete record of our choices can hide good ideas we rejected](../theory/a-complete-record-of-our-choices-can-hide-good-ideas-we-rejected.md): in "When to try ideas we would otherwise turn down", add the break-even rule `p* = (k - I) / V`, define its four quantities, say that all of the inputs are estimates and that the learning term `I` is our extension, and cite this ingest for the underlying threshold.
+Update [A complete record of our choices can hide good ideas we rejected](../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md): in "When to try ideas we would otherwise turn down", add the break-even rule `p* = (k - I) / V`, define its four quantities, say that all of the inputs are estimates and that the learning term `I` is our extension, and cite this ingest for the underlying threshold.

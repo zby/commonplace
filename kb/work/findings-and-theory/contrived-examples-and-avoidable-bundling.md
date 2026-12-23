@@ -1,6 +1,6 @@
 # Contrived examples and avoidable bundling in the theory trials
 
-**Operator review, 2026-12-13.** Across the third and fourth trials, agents spent substantial effort building constructed puzzles whose central difficulty relied on **avoidable bundling** — side channels, compulsory metadata displays or rigid batch rules that a trivial design change would remove. The one contribution that landed in the library ([the revised guard note](../../theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md)) succeeded because it collided with an existing universal claim rather than adding rules to a prior toy scenario.
+**Operator review, 2026-12-13.** Across the third and fourth trials, agents spent substantial effort building constructed puzzles whose central difficulty relied on **avoidable bundling** — side channels, compulsory metadata displays or rigid batch rules that a trivial design change would remove. The one contribution that landed in the library ([the revised guard note](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md)) succeeded because it collided with an existing universal claim rather than adding rules to a prior toy scenario.
 
 ## What happened across the trials
 

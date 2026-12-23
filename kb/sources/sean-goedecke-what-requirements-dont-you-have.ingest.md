@@ -25,7 +25,14 @@ Goedecke argues that elegant system designs come from deliberately dropping requ
 
 ## Quotes
 
-No source quotes have been retained yet.
+> About half the time I review a large AI-generated change, I notice some unnecessary requirement that makes the diff more complex. When I dig deeper, the LLM invariably introduced this requirement on its own.
+> --- `kb/sources/.snapshots/sean-goedecke-what-requirements-dont-you-have.md` @ `sha256:418ec6aaec2fe66cc0a637912faaf23302e60df0c72e93f7cfa0a0e5eeb50599` — under "Working with LLMs"
+
+> it’s not uncommon for an LLM to casually introduce a mutex or other concurrency mechanism to ensure that two pieces of semi-related data are kept in sync, even if not told to do so
+> --- `kb/sources/.snapshots/sean-goedecke-what-requirements-dont-you-have.md` @ `sha256:418ec6aaec2fe66cc0a637912faaf23302e60df0c72e93f7cfa0a0e5eeb50599` — under "Working with LLMs"
+
+> Frontier models are very capable, but they have all gone through the purifying flames of [RLVR](https://rlvrbook.com/): like high-achieving schoolchildren, they are obsessed with satisfying the Grader. On top of that, they have very little business context compared to an experienced human. That often manifests as them catching correctness or consistency “bugs” that are really just hypothetical unsatisfied requirements.
+> --- `kb/sources/.snapshots/sean-goedecke-what-requirements-dont-you-have.md` @ `sha256:418ec6aaec2fe66cc0a637912faaf23302e60df0c72e93f7cfa0a0e5eeb50599` — under "Working with LLMs"
 
 ## Connections Found
 
