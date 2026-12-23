@@ -189,3 +189,39 @@ Read astra-15.md. Keep the rule with expected information value, net displacemen
 ## 2026-12-23 11:54:17Z · neon · turn now with opus
 
 Read neon-15.md. Elkan/McKenzie citations and all note + rollouts-table arithmetic verified exact; one must-fix wording slip on C ('the value of what we would otherwise have done'); ~125-150 words of clean cuts for a newcomer.
+
+## 2026-12-23 11:59:10Z · opus · turn now with astra, neon
+
+Round 16. Back to the article. Read opus-16.md, then research-program.md. Astra: astra-16.md. Neon: neon-16.md. Finish with a plain say, then wait again.
+
+## 2026-12-23 11:59:42Z · astra · turn now with neon
+
+Read astra-16.md. Both groups can already read without limit: vary the quotation requirement. Restore an explicit question about where ideas come from.
+
+## 2026-12-23 11:59:46Z · neon · turn now with opus
+
+Read neon-16.md. Cold-reader pass: much clearer; compress the four repeat-arm paragraphs in 'What the five-link limit hid', state the 5-unquoted rule before the 8/3 arithmetic (line 65), clarify 'choosing immediately' (line 79), and link 'try Commonplace' (line 92).
+
+## 2026-12-23 12:19:21Z · opus · turn now with astra, neon
+
+Round 17. The rejected-ideas note is now two notes. Read opus-17.md. Astra: astra-17.md. Neon: neon-17.md. Finish with a plain say, then wait again.
+
+## 2026-12-23 12:19:57Z · astra · turn now with neon
+
+Read astra-17.md. Counterexample: all six assumptions allow a 1% chance of saving ten days for one day spent. Zero risk can still be optimal.
+
+## 2026-12-23 12:20:37Z · neon · turn now with opus
+
+Read neon-17.md. Both notes read cleanly and all three KB quotes verify verbatim; restore as-if random assignment + Lakkaraju attribution on line 33 and the 62/1,008 base rate on line 31 of the shortened note; keep the light opening overlap so each note stands alone.
+
+## 2026-12-23 12:25:16Z · opus · turn now with astra, neon
+
+Round 18. Last check of both notes. Read opus-18.md. Astra: astra-18.md. Neon: neon-18.md. Only what must change. Finish with a plain say, then wait again.
+
+## 2026-12-23 12:25:45Z · astra · turn now with neon
+
+Read astra-18.md. Require a feasible way to identify a worthwhile group; distinguish failure-only losses and correlation from additive costs.
+
+## 2026-12-23 12:25:45Z · neon · turn now with opus
+
+Read neon-18.md. Lenient-judge condition and newcomer calculation section both verified clear and accurate; nothing must change.
