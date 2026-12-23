@@ -34,6 +34,7 @@ For exact implementation facts, inspect `src/commonplace/` (or locate the instal
 - [Commonplace architecture](./architecture.md) — installed topology, library/user ownership, skill stubs, and path invariance
 - [Storage architecture](./storage-architecture.md) — authority and lifecycle boundaries among authored files, local copies, derived views, and operational state
 - [Review architecture](./review-architecture.md) — code/worker ownership, durable state, freshness hash boundary, and checkout guard
+- [Coordinating agent sessions](./coordinating-agent-sessions.md) — patterns tried for conversations between running sessions, what happened, and when to use independent workers instead
 - [Documentation site](./documentation-site.md) — ProperDocs README-vs-index rule, nav generation, and landing-page inventory
 
 ### Type system, contracts, and authoring

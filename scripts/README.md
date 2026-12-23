@@ -35,9 +35,11 @@ beyond the task the operator gave.
 
 ### For the operator
 
-Use it when two or more sessions should settle something between themselves,
-or when one session should get independent readings from others, and you do
-not want to relay each turn.
+Use it when two or more sessions should settle something between themselves
+or criticize each other's work, and you do not want to relay each turn. For
+independent assessments, use separate workers run through Workjig instead.
+[Coordinating agent sessions](../kb/reference/coordinating-agent-sessions.md)
+describes the patterns tried so far and what to ask the sessions for.
 
 1. Pick the task directory, usually a workshop, and a name for each session.
 2. Tell the session that starts:
@@ -61,8 +63,6 @@ that may be writing and then edit `turn:` or set `status: closed` by hand.
 
 Every session must stay running while it waits. Say a turn limit in the
 purpose if you want one; the script does not count turns.
-
-First written on 18 December 2026 and not yet used in a real exchange.
 
 ## Isolated installation rehearsal
 

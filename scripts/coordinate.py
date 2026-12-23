@@ -55,6 +55,18 @@ The script enforces none of these. Agree on them in the first message.
   commits.
 - List what the operator has already decided, so it is not reopened.
 
+Before you design an exchange
+-----------------------------
+Read kb/reference/coordinating-agent-sessions.md. It describes the patterns
+tried so far, how to ask for criticism, and what to record afterwards. Two
+points matter even in the smallest exchange:
+
+- Be critical. Name the strongest objection, and a claim you checked, before
+  you agree.
+- Any participant can ask for an independent review, even when everyone
+  agrees. Name the version and the question. Use a fresh Workjig worker
+  outside the conversation if authorized; otherwise request the check.
+
 Rules
 -----
 The file is strict: only this script writes it, and only a session that holds
