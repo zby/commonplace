@@ -1,6 +1,6 @@
 # What did the reachability note need to do?
 
-**All four draft-only runs with the shared assessment identified a result worth citing. They disagreed about what else belonged in the note.** The historical draft served two documented uses: establishing a conditional result and answering objections. A shorter proof was one possible editorial choice, not a requirement the workers had missed.
+**Removing the referral to objection replies did not change which workflows kept a separate objections section.** With and without the referral, Revise kept all seven exchanges and Develop integrated the useful distinctions into the argument. All eight draft-only runs with the shared assessment identified a result worth citing. They disagreed about what else belonged in the note.
 
 ## Comparison and evidence
 
@@ -58,10 +58,25 @@ All retained the interview. Sol's Revise decision changed from local edits to re
 
 The [historical standing question](https://github.com/zby/commonplace/blob/8ad70cff812bfe05a49932b5c8cdf3aa851e6668/kb/theory/questions/can-fixed-weight-systems-form-new-concepts-in-localized-forms.md#L20) says the note “answers the objections raised so far”. Its footer repeats the referral. Revise/Astra concluded: “A bare proof would lose that second use. Short replies can serve it.” Revise/Sol identified a competing FAQ but judged the derivation primary. Neither the referral nor the proof requires seven separate dialogues.
 
-**Open question, not a scheduled run:** Did the referral affect which responsibilities the workers assigned to the note? Keep the draft and instructions fixed. In a comparison copy change only the two promises of replies, retaining the citation to the proof. Withhold later decisions. Compare the inferred tasks, proposed home for the replies and effect on readers before comparing length. Separately test a reference where a citable opening really is enough.
+### Referral comparison, 21 December 2026
+
+We repeated the four draft-only runs above. In fresh copies of the standing question, we removed “answers the objections raised so far” from the body and “and replies to the common objections” from the footer, adjusting punctuation. Both links to the proof remained. The draft, instructions, requests and model profiles were unchanged. Both Revise reviewers received the same citing passages as before apart from those deletions.
+
+We compared what the assessors thought readers needed before comparing length. Without the referral, Revise/Astra said readers needed to cite the result independently of the interview and objections. It still saw a use for the replies in debate. Revise/Sol assigned the broader applications to companion notes but now recommended local edits rather than restructuring. Develop/Sol explicitly said the proof need not repeat the standing question's objections. Neither Develop author proposed changing a neighbor.
+
+| Workflow and model | With referral, words | Without referral, words | Without referral, decision |
+|---|---:|---:|---|
+| Revise, Astra | 1,968 | 2,019 | Readability edit; wording proposals pending |
+| Revise, Sol | 2,094 (stopped) | 2,059 | Readability edit; claim questions remain |
+| Develop, Astra | 1,370 | 1,137 | Accepted on first review |
+| Develop, Sol | 1,043 | 857 | Accepted after repair |
+
+All eight versions retained the interview. Both Develop replacements were shorter without the referral, but examples and wording also varied. Each comparison uses one earlier run and one new run. The modified question was visible in Git status. These pairs do not isolate an effect on length.
+
+Deleting a promise did not remove the possible reader need. The trials did not test whether readers would be better served by moving replies to another note. The shared assessment investigation ends here for this draft. A reference where a citable opening alone suffices remains a contrasting case.
 
 The [design case](./design-cases.md#when-a-citing-note-promises-more-than-the-proof) asks what an author may do if the better arrangement needs a change outside the commission. The [atomicity pilot](../note-atomicity/README.md#proposed-next-comparison) asks whether reviewers can distinguish independent tasks from support for one task.
 
 ## Local records
 
-In the `revise-exp/` directory beside the checkout, `results.md` indexes the Revise reports (including later runs that supersede the initial quota failures), `develop-results.md` indexes the first Develop trials and `shared-results.md` indexes the replay. Sol's quoted decision is in `purpose-sol.out` under `plan.stop`. The quoted Astra assessments are in the `purpose-astra` and `shared-revise-astra` worktrees under `kb/workflow-state/data/current/review/runs/v2/revise/kb/theory/`, in each run's `artifact/assessment.md`. Raw reports, private reviews and worktrees are not part of this workshop.
+In the `revise-exp/` directory beside the checkout, `results.md` indexes the Revise reports (including later runs that supersede the initial quota failures), `develop-results.md` indexes the first Develop trials and `shared-results.md` indexes the replay. For the referral comparison, `trial-b-protocol.md` records the design before dispatch and `trial-b-results.md` links to the assessments, edits and reviews. Sol's quoted decision is in `purpose-sol.out` under `plan.stop`. The quoted Astra assessments are in the `purpose-astra` and `shared-revise-astra` worktrees under `kb/workflow-state/data/current/review/runs/v2/revise/kb/theory/`, in each run's `artifact/assessment.md`. Raw reports, private reviews and worktrees are not part of this workshop.

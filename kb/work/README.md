@@ -6,15 +6,15 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [Develop a draft](./develop-skill/README.md) — the purpose comparison is complete. What can an author recommend when a better arrangement requires changing a citing note?
+
+- [Note atomicity](./note-atomicity/README.md) — test whether a standalone check can distinguish two reader tasks from necessary qualifications for one.
+
 - [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — redirected 2026-12-23: reconstruct the broader research program for a separate article before revisiting the circulating thought experiment.
 
 - [Exact bookkeeping and the limits of gradient-based learning](./exactness-and-the-limits-of-gradient-learning/README.md) — parked 2026-12-21: do bookkeeping errors come from learning a shortcut, losing state or failing to exclude irrelevant inputs?
 
 - [Compression, abstraction and explanation](./compression-abstraction-and-explanation/README.md) — posed 2026-12-21: investigate prior work on what makes earlier discoveries cheaper to use and what the fixed-weight research programme article needs.
-
-- [Develop a draft](./develop-skill/README.md) — compare purpose assessment across Develop and Revise and test what to do when a better recommendation needs a change to a citing note.
-
-- [Note atomicity](./note-atomicity/README.md) — test whether a standalone check can distinguish separate reader tasks from necessary support.
 
 - [silent-question-shift](./silent-question-shift/README.md) — When is an agent's extra work an error? Thesis set 2026-12-19: it is an error when material from an adjacent task enters the requested result. Includes a paper plan, a completed study of 144 decision rules, six unrun code-change cases and a checklist for ordinary work.
 

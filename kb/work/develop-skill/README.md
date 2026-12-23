@@ -58,13 +58,12 @@ editing authority. Develop may choose a new contribution within the
 operator's question. Revise protects settled claims and can recommend a
 change it cannot make.
 
-In the [reachability experiments](./purpose-assessment-experiments.md),
-all four replay runs identified a citable conditional argument. They
-disagreed on whether to restructure the note. A citing question also sent
-readers there for replies to objections. Should the replies stay there,
-or should the question take responsibility for them? The
-[design case](./design-cases.md#when-a-citing-note-promises-more-than-the-proof)
-tests how to recommend a different arrangement without editing a neighbor.
+The [reachability comparison](./purpose-assessment-experiments.md#what-the-citing-note-changes)
+is complete. With and without a citing note's promise of replies, Revise
+kept the objection catalogue and Develop integrated the replies into the
+argument. Neither outcome tells us where readers would prefer to find them.
+The [design case](./design-cases.md#when-a-citing-note-promises-more-than-the-proof)
+asks how to recommend a change that would require editing a neighbor.
 
 ## Open design questions and closure
 

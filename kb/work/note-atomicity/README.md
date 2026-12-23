@@ -150,19 +150,22 @@ distinctions without importing the empirical investigation.
 
 The comparison did not establish whether the criterion misses necessary
 splits. Neither historical version had an independently established split
-requirement. A useful next test would pair a known two-task note with a
-one-task note whose qualifications are necessary. No cuts were applied.
+requirement. No cuts were applied.
+
+The separate [referral comparison](../develop-skill/purpose-assessment-experiments.md#what-the-citing-note-changes)
+held the historical draft fixed and removed only the citing question's
+two promises of replies. With and without those promises, Revise kept
+the seven exchanges and Develop folded the relevant distinctions into
+the argument. That comparison tested editorial decisions, not this
+standalone criterion. It did not establish that the replies serve a
+second independent task.
 
 ## Proposed next comparison
 
-The [Develop replay](../develop-skill/purpose-assessment-experiments.md#what-the-citing-note-changes)
-motivated a question: does a referral to both a proof and
-replies reveal two independent reader tasks, or do the replies supply
-conditions needed to use the proof? Record which passages support each
-judgment. The historical comparison changed both the note and its context.
-To isolate the referral, vary only the two promises of replies in a copy
-of the historical inbound passages. This test remains unrun. Neither
-comparison authorizes changing a citing note.
+Pair a known two-task note with a one-task note whose qualifications
+are necessary. Establish the reader tasks independently of the review.
+Check for both a missed split and an unnecessary one. Ask which passages
+support each judgment. This comparison does not authorize edits.
 
 Close when the operator decides whether to
 adopt, revise or retire the check. Extract any adopted procedure and
