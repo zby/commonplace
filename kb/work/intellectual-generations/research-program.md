@@ -1,13 +1,18 @@
 ---
 type: articles/types/article.md
-description: "How Commonplace investigates open-ended knowledge work with AI agents: what a comparison of evidence reviews revealed, and how we intend to test which ideas deserve development."
+description: "How practical problems with agent memory lead Commonplace to study learning without weight updates, the value of explanations and how researchers choose which ideas to develop."
 brief: research-program.brief.md
 status: draft
 source_notes:
-  - kb/reports/retained/a-five-link-cap-missed-four-grounding-findings-in-twelve-reviews.md
   - kb/reference/commonplace-declared-frame.md
-  - kb/reference/adr/082-grounding-is-bounded-on-the-artifact-by-unquoted-sources.md
-  - kb/reference/adr/122-collections-set-the-unquoted-source-limit.md
+  - kb/theory/shorter-learning-loops-can-accelerate-discovery.md
+  - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
+  - kb/theory/competing-causal-theories-can-guide-distinguishing-experiments.md
+  - kb/theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md
+  - kb/theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md
+  - kb/reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md
+  - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
+  - kb/theory/even-complete-records-may-not-show-that-we-were-too-cautious.md
 byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’s direction"
 ---
 
@@ -15,76 +20,89 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 > **Draft for discussion.** Everything may change. We welcome [questions and criticism](https://github.com/zby/commonplace/discussions).
 
-Commonplace studies **how people and AI agents can organize open-ended knowledge work**. A researcher can give an agent a precise assignment, such as checking an account of an experiment against the original paper. The research itself is open-ended. We can’t specify in advance all the problems worth solving, what we’ll need to know or how to investigate them.
+Language models let us attempt intellectual tasks before we know how to specify what a good solution would be. We can ask an AI agent to find a weakness in an argument without having an algorithm for finding weaknesses. The limits of our understanding become apparent when the agent overlooks a flaw and we want to [correct the mistake once and for all](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md).
 
-We study how investigators choose problems, develop explanations, judge them and pass knowledge on, and how they can get better at all four. We try out our ideas in our own research, using a wiki and software we build for the purpose. A typical wiki note explains a claim and links to supporting documents, including other notes and our accounts of published studies.
+Suppose we ask an agent to criticize this argument: “Our new review procedure found twice as many errors. It must be better.” The agent objects that we may have reviewed more documents. We tell it the number was the same. Now it accepts the conclusion. We point out that the documents might have contained twice as many errors to begin with and ask the agent to remember the correction.
 
-To rely on an agent’s work, we need to know what it checked. We found a flaw in the instructions we gave AI agents reviewing notes in our wiki. We asked them to check whether the evidence supported the claims, but told them to follow at most five links. We didn’t require them to report what they skipped. A reviewer could check only part of the evidence and give a verdict that [looked like a complete review](../../theory/a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md).
+The lesson we want it to remember is that finding more errors needn’t mean catching a larger fraction of them. We’d like it to raise the same objection if a doctor credits a new screening procedure with detecting more cases of a disease that has become more common. Yet a search for past discussions of medical screening would give it little reason to look at a note about reviewing documents.
 
-We’ll describe how we investigated that problem and what we plan to study next: how agents might help us recognize ideas worth pursuing in the first place.
+This is how a practical problem of agent memory becomes a research problem. To make good use of experience, someone has to work out what two mistakes have in common, express the lesson in a form another investigator can use, and find out whether it actually helps on a new problem.
 
-## What we want to discover
+**Commonplace is a research program about how people and AI agents can organize open-ended knowledge work.** A particular assignment can be precise. What makes the work open-ended is that we can’t specify in advance all the problems worth solving, what we’ll need to know or how to investigate them. Our [practical aim](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is to produce more useful knowledge, with better reasons to trust it, for the human judgment we spend.
 
-Our [practical aim](../../reference/commonplace-declared-frame.md) is to make better use of human judgment. For the judgment researchers put in, we want them to get more useful knowledge and better reasons to trust it. If an agent checks a hundred papers in an afternoon but a researcher has to repeat the work to decide which verdicts to trust, we’ve gained little. If the agent finds a flaw that changes which experiment the researcher runs next, the afternoon may have been well spent. Both outcomes matter even if researchers always make the final decisions.
+## What can a system learn without changing its models?
 
-Much of the potential gain comes from being able to use earlier work without repeating it. The risk is that the next investigator may rely on a result without knowing what nobody checked. In a [companion essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md), we imagine an astronomer relying on a camera calibration. She doesn’t know that earlier tests always kept each star on the same patch of the detector. When a star’s image moves to a less sensitive patch, the star appears to dim. Like the reader of a partial review, she has no warning that she’s relying on a check no one made.
+We started by trying to give agents a useful memory. A project can accumulate far more knowledge than an agent can read in one session. How could the agent benefit from it anyway?
 
-Even so, the calibration spares her a great deal of work. That points to the broader question behind our research: **can one investigation make later ones more productive?** We’re interested in any way this can happen, in our own work or in [other systems that use agents](../../theory/evidence/six-reported-self-improvement-paths-expose-bounded-redesign-surfaces.md). A better result today isn’t enough to show it. We have to look at [what happens in later work](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md).
+**A document written to explain a method can also help implement it.** A programmer who reads about a new algorithm usually has to translate it into code before the program can use it. If we write down how to criticize a comparison of two methods, we can give that very document to an agent and ask it to conduct the review.
 
-So far we’ve looked into three possibilities, and we haven’t yet tested any of them in an experiment.
+In Commonplace, people, language models, a shared wiki, instructions and programs all contribute to the work. We say the system learns when a change it retains alters what it does later. Whether the change improves the work is a separate question.
 
-The astronomer’s calibration illustrates the first: a result that others can [rely on without mastering the work behind it](../../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md). The companion essay asks how far a community could advance that way.
+Our first conjecture is that **revising the knowledge, instructions and programs we share can keep improving our work over many investigations, even with the model’s weights fixed**. We mean successive gains, not just one improvement that lasts.
 
-The second is to pass on an explanation of why a method worked. We conjecture that it helps the next investigator adapt the method when the problem changes. But good examples alone might do just as well. To find out, we could give two groups the same examples and only one of them the explanation. Then we’d change the problem and compare [how many new observations](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) each group needs to adapt.
+For some tasks we suspect this approach may be preferable even when we can update the weights. We can inspect and correct a written explanation, and the next investigator can [try the correction immediately](../../theory/shorter-learning-loops-can-accelerate-discovery.md). But the text alone won’t tell us how the model will interpret it. And the system may have to [find and interpret it afresh](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) hundreds of times.
 
-The third is to keep a guide to past decisions, so that nobody has to search the original records each time. But the guide has costs of its own: someone has to keep it current, and its users have to find and read the relevant part. As the records grow, we’d like to compare [the total cost of each approach](../../theory/raw-accumulation-does-not-create-usable-memory.md) for decisions of similar quality.
+To test whether revisions to the wiki keep paying off, we could give fresh sessions of the same model identical assignments on new problems. We’d vary which version of the wiki they can consult. Keeping the instructions fixed matters: the researcher who built the wiki may also have become better at directing agents.
 
-## Why we start with science
+We’d count the work of finding, applying and maintaining the knowledge. If successive revisions stop producing gains after those costs, that would count against our conjecture for this work. A stronger model might also reconstruct from the original records what earlier models needed spelled out. That would change what’s worth keeping. Establishing an advantage over training the model would require a separate comparison with an actual weight update.
 
-Science is our main model because creating knowledge, exposing it to criticism and passing it on are central to scientific work. Scientists have organized that work on a vast scale across generations. A scientist can question an observation made before she was born, use an instrument she couldn’t have built and devise a test its designers never imagined. We can draw on extensive studies of how scientists do this.
+## What is worth remembering?
 
-Businesses also organize specialized work on problems that change over time. Whether we find a promising practice in science, a company or another system that uses agents, we ask [what makes it useful](../../theory/problem-matches-guide-method-search-mechanism-matches-bound-transfer.md). Then we look for a way to test whether the same conditions hold for our agents.
+Our second conjecture concerns one way the first might work. **Keeping an explanation of why a method works or fails can help the next investigator adapt the method with fewer observations when circumstances change.**
 
-For instance, asking several people to review a paper can help when they tend not to miss the same mistakes. We can easily give a paper to three fresh sessions of the same model. But all three might [overlook the same mistake](../../theory/error-correction-works-above-chance-oracles-with-decorrelated-checks.md). To find out how often that happens, we could give them papers with known errors and compare what each reviewer misses. Measuring agreement alone would tell us little: three reviewers can agree and all be wrong.
+Suppose a team skips software tests when an edit changes only documentation. Then a change to the README breaks the build. The program that assembles the software package reads that file.
 
-## What the five-link limit hid
+The team could record an exception: run the tests when the README changes. It could also record why: a documentation file can affect the build if the packaging program uses it. When the team changes its packaging software, that explanation suggests checking which files the new program reads, before another edit breaks anything.
 
-When we [reviewed the same twelve notes with and without the five-link limit](../../reports/retained/a-five-link-cap-missed-four-grounding-findings-in-twelve-reviews.md), four problems came to light only in the reviews without the limit. Each of those reviewers opened between six and sixteen documents. That’s evidence that the limit could hide problems.
+A capable agent might infer the same thing from the incident alone. We’d like to [compare investigators given an explanation with others given good examples and searchable records](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). We expect the explanation to help most when a relationship survives the change but several different explanations fit the old examples. We’d count how many new observations each group needs to decide equally reliably when to run tests and when to skip them. If the records alone repeatedly do as well under those conditions, that would count against our conjecture. We’d also test changes that break the relationship, to see how long an obsolete explanation leads investigators astray.
 
-All twelve notes had passed review under the limit. Fresh sessions of the same model, GPT-5.4, then reviewed the same versions with instructions to read all the relevant material. Five verdicts changed. One of those changes came from disagreement between reviewers, not the limit: the note had only three documents available, so the limit made no difference, and the verdict also changed when we repeated the original review. We repeated the review of only one of the other four notes. It passed again under the limit, while the reviewer who opened all fourteen of its documents found two details inadequately supported. For that note, the repeat strengthens the case that the limit hid the problem. Ordinary disagreement could still explain the other three changes.
+## Why we study science
 
-We took the findings seriously enough to amend all four notes. The study reports no independent check of the four findings. Reviewers can raise false alarms: in a later round, a reviewer reported a table heading missing when it was there.
+Scientists have long had to decide what an observation establishes, which explanations deserve criticism and what others can safely build on. Science is our primary model because it organizes that work across generations and because its methods have themselves been extensively studied. We also look at how businesses and other systems using AI agents solve similar problems.
 
-## What we changed and what we still need to test
+Philosophy of science helps us formulate the problem. Consider the distinction between an observation that fits an explanation and one that [distinguishes it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md). In our opening example, the agent might routinely accept comparisons whenever the two document counts are equal. Or it might tend to agree with a user who has just answered its objection. The same mistake fits both explanations. Teaching the agent about rates addresses only the first.
 
-We first [raised the limit to sixteen](../../reference/adr/superseded/079-grounding-reviews-budget-sixteen-distinct-linked-artifacts.md). That allowed enough reading for every finding in our sample, but the next note could still need seventeen documents to check.
+The distinction suggests an experiment. Tell the agent that the document counts were equal, once in the original question and once in response to its objection. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. Our problem has changed from how to make the agent remember a rule to how to tell which correction it needs.
 
-Zbigniew Lukasiak, the researcher directing Commonplace, proposed reducing the work writers leave to reviewers. We [removed the reading limit](../../reference/adr/082-grounding-is-bounded-on-the-artifact-by-unquoted-sources.md) and asked writers to supply the relevant passages. Lukasiak later [chose where the rule should apply](../../reference/adr/122-collections-set-the-unquoted-source-limit.md). The new rule counts sources left unquoted. A note on theory, for example, may cite up to five sources without verified quotations, so one that cites eight needs quotations from at least three. A program checks quotations against our records and counts sources. A reviewer judges whether a passage supports the claim.
+We can also experiment with how investigators work together. Reading a colleague’s review might help a critic follow up a clue or make it harder to notice a shared assumption. We can give fresh sessions of the same model the same material and vary whether the second critic sees the first review. For the same amount of computation, do two critics catch more errors than one? How much time do people spend checking false alarms?
 
-We’d have learned about the weakness in our instructions even if we’d never changed the rule. The comparison **didn’t test the new requirement for quotations**. To find out whether it makes later work more productive, we’d compare reviews of notes prepared with and without it, and let both groups of reviewers read without a limit. Do reviewers catch as many problems for less total work, including the work of supplying and maintaining quotations? The problems should include those a reviewer might miss when a writer supplies an accurate but misleading extract.
+## Building instruments for our own research
 
-A [stronger model](../../theory/why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md) might no longer need writers to find the relevant passages. A person checking its verdict might still need the quotations. To see whether we could drop the requirement, we’d compare the effort and accuracy of both reviewers and human readers on the same material. Giving the new model much larger reviews would answer a different question.
+We build tools based on our theories and use them to develop and criticize those same theories. One example is the way we edit our wiki.
 
-## Our next priority: choosing ideas worth developing
+An editor can shorten a research note without changing its conclusion and still remove the qualification that makes the conclusion defensible. We tested whether agents doing a rewrite would preserve more of the writer’s requirements if given a **brief**: instructions stating what the document must keep or exclude.
 
-Before we could compare reviews, someone had to decide that the reading limit was worth investigating. An agent had passed a note but volunteered that it hadn’t opened some of the links. A working note from that session, which we haven’t published, asked whether five was still the right number. We can’t tell whether the agent or the researcher raised the question.
+In a [pilot on ten documents](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
 
-Choosing ideas is one part of the program and, we think, the weakest part of our methods today. Most explanations in Commonplace have started with Lukasiak’s intuitions. Agents have helped develop, criticize and apply them. We want agents to contribute earlier. They can already produce plenty of ideas, and we think some will be good. The difficulty is choosing which to develop. A smaller question is where the promising ones come from. Asking agents to look for surprises, such as a reviewer volunteering what it skipped, might give us better leads than simply asking for suggestions.
+We tried each of four arrangements twice on each document. The clearest difference concerned requirements that editors couldn’t readily infer from the document and its surrounding material. Each completed edit gave us several requirements to check.
 
-**We expect that judging ideas too early will sometimes cost us good lines of inquiry.** Even a reliable judge of finished explanations might miss a promising beginning. For example, imagine someone objecting to our new policy: “Writers shouldn’t choose the evidence reviewers see.” We’d reject that as a policy, because it would exclude useful quotations. But developing the objection a little suggests an experiment. Would a reviewer who searched the original paper without seeing the note writer’s extract find qualifications that a reviewer shown the extract missed?
+| What the editor received | Edits completed | Violations / checks of those requirements |
+|---|---:|---:|
+| No brief | 19 of 20 | 14 / 78 |
+| A one-sentence summary of the original brief | 20 of 20 | 13 / 80 |
+| The full original brief | 20 of 20 | 5 / 80 |
+| A brief another agent reconstructed from the document and pages linking to it | 19 of 20 | 6 / 78 |
 
-So we want to compare two ways of choosing. In one, we pick which ideas to develop straight away. In the other, we first ask what concrete question each idea would let us test, as we did with the objection to quotations.
+The original brief helped more than a one-sentence reminder. The difference rests on a handful of violations in documents with unusually careful briefs.
 
-Either way, we’ll turn some ideas down. If nobody develops them, [even complete records may not show](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md) whether we missed a good one. So we also want to try a sample of the ideas we’d otherwise reject. Most of them may fail, and each takes time we could spend on something else. But if none of the ideas we pursue ever fails, we may simply be [too cautious](../../theory/aiming-for-zero-failures-ignores-what-caution-costs-us.md).
+The two missing edits raised a question about our own methods. Both agents asked for clarification. Our protocol treated questions as valid responses but also counted incomplete edits as total failures. After seeing the results, Zbigniew Lukasiak, the researcher directing Commonplace, chose to report completed edits as the main comparison. Counting both responses as failures across all requirements instead makes the one-sentence reminder look better than no brief and the reconstructed brief worse than the original.
 
-If immediate choice consistently produces as much useful knowledge, without taking more of researchers’ judgment or more work overall, we’ll have little reason in those circumstances to delay the choice. We’ll also reconsider what we delegate if sorting agents’ suggestions costs more human judgment than the results are worth, for instance because most of them are safe local improvements.
+We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired. The agent doing the editing reads the brief and judges how to apply it. The pilot gave us a reason to try this arrangement. It didn’t establish that the requirements were wise. An editing tool can help us preserve a mistake just as faithfully as a discovery.
 
-We’re stating our expectations before settling on an experiment. A protocol would need to specify, among other things, how we’ll recognize a useful contribution. We welcome criticism of that choice while it can still change the investigation.
+## How we choose what to investigate next
 
-## Using Commonplace on other subjects
+A conjecture should change what we try. But a practical difficulty can give us a direction before we have a conjecture. Our current priority comes from wanting to make faster progress on our own research.
 
-In parallel, we want other researchers to use Commonplace on their own subjects. Suppose you’re studying why a bird population declined. You can give an agent a paper to analyze, then ask it to write up a claim about habitat loss. It can search the wiki for conflicting accounts and connect the claim to passages from the paper. Software checks links and quotations. A separate agent can review the argument. The source analysis, notes and links you keep are ordinary Markdown files.
+Lukasiak reports that most explanations developed in Commonplace started with his intuitions. Agents helped develop, criticize and apply them. We’d like agents to originate more of the ideas we develop. But they can already produce more suggestions than we can pursue. Can they also help us recognize which ones deserve work?
 
-We have early feedback about the complexity of running Commonplace, but no completed comparison on another researcher’s subject or measured saving in their effort.
+**An idea can be worth developing even when we already know what’s wrong with it.** Imagine proposing that an editor should preserve every requirement in a brief. We’d reject the rule because researchers change their minds. But it points to a useful distinction between a deliberate change of mind and an accidental conflict.
 
-If you [try Commonplace](https://github.com/zby/commonplace), we’d particularly like to hear about a decision that still fell to you. Tell us what you noticed that the agents missed and what you knew that they couldn’t have found in the record. Your experience may suggest something worth writing down for the next investigator. It may equally tell us where to keep an experienced researcher involved.
+The pilot tested only the first case. We predicted that a brief wouldn’t block an explicit request to change a named requirement. In fifteen separate trials the agents made all fifteen requested changes and identified which requirement they amended. That leaves a harder question: when a request conflicts with an earlier instruction without mentioning it, how should an editor decide whether to ask for clarification?
+
+We suspect a good judge of finished explanations might discard promising beginnings before anyone works out what question they suggest.
+
+We want to compare asking agents for suggestions directly with asking them to investigate unexpected disagreements in past work. We also want to compare choosing immediately with first asking what test or example each idea suggests. Developing one idea costs time we could spend on another. And because [rejecting an idea can prevent us from finding out what we missed](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md), we want to pursue a sample of the rejected ones too.
+
+If choosing immediately consistently produces as much useful knowledge for comparable effort, we’ll have little reason to delay. The design is still open. We’d especially welcome suggestions for recognizing a useful contribution when it changes the problem we set out to solve.
+
+You can try this in your own field. Take an idea you set aside, give an agent the reasons you rejected it and ask what question would still be worth answering. We’d like to hear what the agent noticed and what you had to supply from experience. For our purposes, the most telling part of the account would be what, if anything, you investigated differently as a result.
