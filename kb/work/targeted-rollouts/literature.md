@@ -28,6 +28,23 @@ Start several lines toward the same operator target. Give each the same kind of 
 
 Where feasible, record a provisional choice at the first decision without acting on it in the reserved condition. Later ask which initially disfavored lines produced something worth keeping, **what became knowable in the intervening steps**, and what else the same budget could have bought. Inspect intermediate products too. Keep distinct the best contribution found in hindsight, what the system actually selected, and whether a later investigator benefited. Finding a rescued idea alone does not establish a better allocation policy.
 
+## Which algorithms could we adapt?
+
+Second pass, 23 December 2026, prompted by the operator's expectation that we mostly need to find the right algorithm and substitute judgments for its scores. Selected passages were read, not whole papers.
+
+| Method | What it controls | Judgment we would substitute | What may not carry over |
+|---|---|---|---|
+| [Successive halving](https://arxiv.org/abs/1502.07943) (Jamieson and Talwalkar) | Gives many candidates a little effort, then repeatedly drops the weaker ones and gives the rest more | Compare ideas after equal development | Its analysis assumes each candidate's measured loss converges to a limit. An idea can change abruptly when someone finds the right example |
+| [Hyperband](https://arxiv.org/abs/1603.06560) (Li et al.) | Runs successive halving with several trade-offs between many candidates and long development | The same comparison | Costs more, but avoids fixing in advance how early to eliminate |
+| [Progressive widening](https://arxiv.org/abs/1805.09613) (§3.1, crediting Coulom and Chaslot et al.) | Lets a node have more children only as it receives more visits | Decide when a branch has earned another variant | Limits branching; does not say which variant is good |
+| [Math-Shepherd](https://arxiv.org/abs/2312.08935) (Wang et al.) | Scores a reasoning step by how often sampled completions from it reach the known answer | Score an early idea by the verdicts on several sampled developments | We have no known answer, so errors of the final judge enter every score |
+
+Math-Shepherd is the closest match to *promise as a forecast of realized quality*. Successive halving is the simplest controller to try. Its elimination is final, so a version for ideas should set branches aside instead.
+
+**The closest study to our allocation question is a warning.** [Zhang, Budgeted Subset Refinement](https://arxiv.org/abs/2607.14118) asks which LLM-generated research ideas deserve deeper refinement. Refining a random subset of four was a strong baseline. The best policy selected for diversity as well as quality; a cheap triage for recoverable weak ideas did not beat it. Quality was rated by an LLM judge, and the author does not claim downstream success. For us: include random selection as a baseline, and check whether apparent skill at choosing is only avoidance of duplicates.
+
+The substitution is not automatic. These methods assume that scores are comparable between candidates and that spending more brings a score closer to the outcome we care about. Whether an LLM's judgment of an explanation behaves that way is the thing to test.
+
 ## Search boundary
 
 Exploratory OpenAlex searches combined *Monte Carlo*, *rollout*, *lookahead*, *tree search* and *stepping stones* with *prompt optimization*, *text optimization*, *textual gradients*, *scientific discovery*, *research ideation* and related terms. I inspected selected methods and results in accessible papers, not implementations. These links are reading leads, not completed source ingests. A keyword trap: [Monte Carlo-Based Textual Gradient Descent](https://doi.org/10.26782/jmcms.2025.09.00008) samples simulated **inputs** to estimate expected loss (Eq. 4), not sequences of future edits. Conversely, a method can protect a trajectory without using MCTS at all.

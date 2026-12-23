@@ -31,6 +31,19 @@ Keep this workshop small: the research question, deliberately selected examples,
 
 For later comparison, a run should let us recover the target, starting material, budget and actual effort, what happened before each consequential judgment, whose judgment it was, what continued and what it produced. Keep the distinction between an untried alternative and a tried failure. No file format or automatic cleanup policy is settled. A move that normally edits the library needs an isolated working copy and a way to keep its outputs in run state before it can be used here. Adoption into the live KB is a separate decision.
 
+## Progressive checks: promise and realized quality
+
+**Operator direction, 23 December 2026.** The main problem is not a shortage of ideas. Agents produce many, and we expect some to be good. The problem is choosing which to develop further. Monte Carlo search could branch widely, but it needs controls against combinatorial explosion, and those controls depend on checking quality. The operator suggests a progressive check that rejects ideas for different reasons at different places in the tree, perhaps with separate approximations for an idea's *promise* and for the quality of a *realized explanation*. The operator expects suitable algorithms to exist already. Our work would be mostly to find the right one and substitute judgments for its scores.
+
+The rest of this section is an agent's proposal, not yet adopted.
+
+- **Change the evidence with depth, not just the strictness.** Early, close only duplicates and ideas with a demonstrable fatal flaw; vagueness is normal. Later, ask what the last round of development gained. At the end, criticize the explanation in full. A later check earns its cost by using something development made visible, such as a worked example, a prediction or an attempted use. Otherwise it repeats the earlier opinion, which is [UPA's objection](literature.md#start-with-these-contrasts) to longer rollouts.
+- **Treat promise as a forecast.** Before allocating more effort, record how the evaluator expects the finished explanation to be judged. Compare the forecast with the later verdict. Low promise sets a branch aside; it does not refute the idea.
+- **Share results between branches.** Merge branches that reach the same idea. Let a counterexample close every branch that depends on the refuted claim, and reopen them if the counterexample fails.
+- **Test the final judge first.** A forecast is only as good as the verdict it predicts. Give a judge older notes as first written, without their later history, and ask which would prove useful. Compare its ranking with whether later work relied on them, corrected them or dropped them. That history is imperfect evidence: some notes were used because the operator favoured them, and the judge may recognize a note. A judge that does no better than chance would be a reason not to build a search on it yet.
+
+[Which algorithms could we adapt?](literature.md#which-algorithms-could-we-adapt) lists candidates and the judgment each would need. The test of the judge needs no search machinery, so it could come before the first comparison below. Neither is authorized here.
+
 ## Where to resume
 
 The next decision is an operator target and a bounded first comparison. For example, [how would a system discover that its own division of work is wrong?](../findings-and-theory/clarifying-co-evolution.md) Prior [findings trials](../findings-and-theory/two-hour-conclusions.md) warn against substituting organization of findings for developing the original ideas. The conversation inquiry separately asks what judgments dialogue might elicit. Neither needs to be settled before trying a targeted rollout.
