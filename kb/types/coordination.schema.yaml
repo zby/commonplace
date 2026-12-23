@@ -16,6 +16,10 @@ allOf:
             enum:
               - open
               - closed
+          participants:
+            type: string
+            pattern: '^[\w.-]+(, [\w.-]+)*$'
+            description: session names taking part in the coordination, separated by a comma and a space
           turn:
             type: string
             pattern: '^[\w.-]+(, [\w.-]+)*$'

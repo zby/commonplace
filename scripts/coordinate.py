@@ -16,20 +16,26 @@ The session that starts (fable):
        example kb/work/task/fable-1.md: the goal, what is fixed, what you
        ask, how the exchange ends.
     2. echo "<purpose, who takes part, how it ends>" |
-           coordinate.py init kb/work/task --as fable --title "<title>"
+           coordinate.py init kb/work/task --as fable \
+               --participants fable,astra --title "<title>"
     3. echo "Read fable-1.md. <one line>" |
            coordinate.py say kb/work/task --as fable --to astra
     4. coordinate.py wait kb/work/task --as fable
 
-A session that joins (astra):
+A session that joins (when the operator says "follow <path>/COORDINATION.md",
+or "you are <name>, follow <path>/COORDINATION.md"):
 
-    1. coordinate.py wait kb/work/task --as astra
+    1. Read COORDINATION.md. Determine your name: use the name the operator
+       gave; otherwise match your model/harness against ``participants``.
+       If zero or more than one participant matches, stop and ask the
+       operator which participant you are -- never guess.
+    2. coordinate.py wait kb/work/task --as astra
        It returns at once if the turn is already yours.
-    2. Read COORDINATION.md and the message its last entry points to.
-    3. Do the work. Write the reply as astra-1.md.
-    4. echo "See astra-1.md. <one line>" |
+    3. Read COORDINATION.md and the message its last entry points to.
+    4. Do the work. Write the reply as astra-1.md.
+    5. echo "See astra-1.md. <one line>" |
            coordinate.py say kb/work/task --as astra --to fable
-    5. coordinate.py wait kb/work/task --as astra
+    6. coordinate.py wait kb/work/task --as astra
 
 Both then repeat: wait, read, work, say, wait. The session that sees the goal
 met ends the exchange with ``say --close``.
@@ -75,20 +81,24 @@ the turn may write. Its frontmatter is:
     ---
     type: types/coordination.md
     description: "..."
+    participants: fable, astra, neon
     turn: astra, neon
     then: fable
     status: open
     ---
 
-``turn`` lists who should act now. ``then`` names who gets the turn when the
-list is empty. This script reads and rewrites only ``turn``, ``then`` and
-``status``. It appends entries and never reads them.
+``participants`` (optional) lists every session name taking part in the task;
+when present, ``wait`` and ``say`` reject names outside it. ``turn`` lists who
+should act now. ``then`` names who gets the turn when the list is empty. This
+script rewrites only ``turn``, ``then`` and ``status``. It appends entries and
+never reads them.
 
-Every command takes the task directory. The script does not know which task a
-session is working on.
+Every command takes the task directory or the COORDINATION.md path. The script
+does not know which task a session is working on.
 
-``init DIR --as NAME --title TITLE`` creates DIR/COORDINATION.md with the turn
-held by NAME. The purpose text comes from standard input.
+``init DIR --as NAME [--participants A,B,...] --title TITLE`` creates
+DIR/COORDINATION.md with the turn held by NAME. If ``--participants`` is given,
+NAME is included automatically. The purpose text comes from standard input.
 
 ``wait DIR --as NAME`` blocks until NAME is in ``turn``.
 
@@ -109,12 +119,16 @@ or close.
 
 Names
 -----
-Each session needs a name that no other session on the task uses. Use the
-model's name: fable, astra, neon. When that is ambiguous, because two sessions
-run the same model, add a suffix that says what the session is there for:
-fable-independent, fable-writer. The session that creates the
-file, or the operator, assigns the names and writes them in the opening text.
-Two sessions that wait under one name both wake and both start work.
+Each session needs a name that no other session on the task uses. When each
+session runs a distinct model or harness, use a name that session can recognize
+as itself (or note each participant's model/harness in the opening text) so the
+operator can start it with just ``follow <path>/COORDINATION.md``. When two
+sessions run the same model, add a suffix that says what the session is there
+for (fable-independent, fable-writer) and tell the operator which sessions need
+``you are <name>``. The session that creates the file, or the operator, assigns
+the names and records them in ``participants`` and the opening text. Two
+sessions that wait under one name both wake and both start work, so never guess
+when your name is ambiguous: stop and ask the operator.
 
 Exit status of ``wait``
 -----------------------
@@ -153,7 +167,8 @@ EXIT_CLOSED = 3
 EXIT_TIMEOUT = 4
 FILE_NAME = "COORDINATION.md"
 TYPE = "types/coordination.md"
-FIELD = re.compile(r"^(turn|then|status):\s*(.*?)\s*$")
+MUTABLE_FIELD = re.compile(r"^(turn|then|status):\s*(.*?)\s*$")
+FIELD = re.compile(r"^(participants|turn|then|status):\s*(.*?)\s*$")
 NAME = re.compile(r"^[\w.-]+$")
 
 
@@ -212,9 +227,16 @@ def cmd_wait(args: argparse.Namespace) -> int:
             if current.get("status") == "closed":
                 print(f"closed: {args.file}")
                 return EXIT_CLOSED
-            if args.name in names(current.get("turn", "")):
+            holders = names(current.get("turn", ""))
+            if args.name in holders:
                 print(f"your turn, {args.name}: {args.file}")
                 return EXIT_TURN
+            roster = names(current.get("participants", ""))
+            if roster and args.name not in roster:
+                sys.exit(
+                    f"{args.name} is not in participants ({', '.join(roster)}). "
+                    "Check your name or ask the operator."
+                )
         if time.monotonic() >= deadline:
             if isinstance(current, dict):
                 state = f"the turn is still with {current.get('turn') or 'nobody'}"
@@ -252,6 +274,15 @@ def cmd_say(args: argparse.Namespace) -> int:
             )
         if args.to:
             turn, then = args.to, args.then or ""
+        roster = names(current.get("participants", ""))
+        if roster:
+            targets = [*(args.to or []), *([args.then] if args.then else [])]
+            unknown = [name for name in targets if name not in roster]
+            if unknown:
+                sys.exit(
+                    f"{', '.join(unknown)} not in participants ({', '.join(roster)}). "
+                    "Nothing written."
+                )
         if not turn and then:
             turn, then = names(then), ""
         status = "closed" if args.close else current.get("status", "open")
@@ -260,7 +291,7 @@ def cmd_say(args: argparse.Namespace) -> int:
                 "this would leave the turn with nobody; pass --to, or --close. Nothing written."
             )
 
-        kept = [line for line in front if not FIELD.match(line)]
+        kept = [line for line in front if not MUTABLE_FIELD.match(line)]
         new = [f"turn: {', '.join(turn)}"] if turn else []
         if then:
             new.append(f"then: {then}")
@@ -285,9 +316,18 @@ def cmd_init(args: argparse.Namespace) -> int:
         f"Whose move it is among the agent sessions working on {args.title}; "
         "written only by scripts/coordinate.py"
     ).replace('"', "'")
+    participants_line = ""
+    if args.participants:
+        roster = (
+            args.participants
+            if args.name in args.participants
+            else [args.name, *args.participants]
+        )
+        participants_line = f"participants: {', '.join(roster)}\n"
     text = (
         f'---\ntype: {TYPE}\ndescription: "{description}"\n'
-        f"turn: {args.name}\nstatus: open\n---\n\n# Coordination: {args.title}\n"
+        f"{participants_line}turn: {args.name}\nstatus: open\n---\n\n"
+        f"# Coordination: {args.title}\n"
     )
     if purpose:
         text += "\n" + purpose + "\n"
@@ -347,6 +387,11 @@ def main() -> int:
         type=one_name,
         required=True,
         help="who holds the first turn",
+    )
+    init.add_argument(
+        "--participants",
+        type=name_list,
+        help="comma-separated session names taking part (--as is included automatically)",
     )
     init.add_argument("--title", required=True)
     init.set_defaults(run=cmd_init)

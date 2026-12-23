@@ -73,7 +73,7 @@ and what, if anything, that changes. A request does not authorize an edit.
 
 - **Keep one list of what the operator has decided**, with dates and the operator's words. The writing exchange uses `decisions.md`, owned by one session. Without it, sessions work from an older direction.
 - **Hand out other work while the operator decides.** In one exchange the coordinator held the turn for 50 of the first 56 minutes.
-- **Put the plan and the rules in the opening text of `COORDINATION.md`.** The script cannot change that text later, so put anything likely to change in a message file.
+- **Put the plan and the rules in the opening text of `COORDINATION.md`, and the roster in `participants` via `init --participants`.** The script cannot change that text later, so put anything likely to change in a message file. Listing `participants` with recognizable model/harness names lets the operator start joining sessions with just `follow <path>/COORDINATION.md` (or `you are <name>, follow <path>/COORDINATION.md` when ambiguous).
 - **The operator cannot yet act through the script.** To move a turn, the operator edits the file by hand, as `--help` describes. This happened in two exchanges.
 
 ## Not tried yet

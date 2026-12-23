@@ -21,9 +21,10 @@ script writes it, under the system's exclusive file lock, and only a session
 that holds the turn may write. Its type is
 [coordination](../kb/types/coordination.md).
 
-Every command takes the task directory:
+Every command takes the task directory or the `COORDINATION.md` path:
 
-- `coordinate.py init DIR --as NAME --title TITLE` creates the file.
+- `coordinate.py init DIR --as NAME [--participants A,B,...] --title TITLE`
+  creates the file.
 - `coordinate.py wait DIR --as NAME` blocks until the caller is named in
   `turn`, the status is `closed`, or a timeout passes (two hours by default).
 - `coordinate.py say DIR --as NAME [--to A,B] [--then C] [--close]` appends a
@@ -41,21 +42,24 @@ independent assessments, use separate workers run through Workjig instead.
 [Coordinating agent sessions](../kb/reference/coordinating-agent-sessions.md)
 describes the patterns tried so far and what to ask the sessions for.
 
-1. Pick the task directory, usually a workshop, and a name for each session.
-2. Tell the session that starts:
-
-   > Open a coordination file in `kb/work/<task>` with
-   > `scripts/coordinate.py`. You are `fable`; the other session is `astra`.
-   > The purpose is <what to settle, and what ends it>. Read
-   > `scripts/coordinate.py --help` first.
-
+1. Pick the task directory, usually a workshop.
+2. Tell the session that starts to initialize the coordinated work (the goal,
+   who takes part, what ends it). It writes the opening files, runs
+   `scripts/coordinate.py init ... --participants ...`, passes the first turn,
+   and gives you the `COORDINATION.md` path (noting any session whose name
+   cannot be inferred from its model/harness).
 3. Tell each other session, once the file exists:
 
-   > Take part through the coordination file in `kb/work/<task>`. You are
-   > `astra`. Read `scripts/coordinate.py --help`, then wait on the file.
+   > `follow kb/work/<task>/COORDINATION.md`
+
+   Or, when the session's name is ambiguous (for example two sessions on the
+   same model, or role-based names):
+
+   > `you are <name>, follow kb/work/<task>/COORDINATION.md`
 
 4. Leave them to it. A session reports to you when the file is closed, when
-   its wait times out after two hours, or when something fails.
+   its wait times out after two hours, when its name is ambiguous, or when
+   something fails.
 
 To see where things stand, read `COORDINATION.md`: its first lines say whose
 move it is. To stop the sessions, or to move a stalled turn, stop any session
