@@ -2,6 +2,38 @@
 
 Working material, not an article. It collects what the earlier drafts and discussions left unfinished. Reorganize it as the work changes.
 
+## Guiding ideas for the research program
+
+**Working proposal, not an article outline.** The operator wants at most three kinds of guiding idea and at most three ideas of each kind. Keep an idea only if abandoning it would change what we investigate or how. Leave places empty rather than fill a quota.
+
+**Motivation.** LLMs let us attempt intellectual tasks before we understand how to do them or even how to specify success. The gaps become visible when we try to improve the results. Remembering experience leads to the problem of learning from it. [Correcting a recurring mistake](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md) forces us to ask which failures share a cause. Asking an agent to take initiative raises the problem of choosing worthwhile inquiries. These problems depend on one another: improving memory requires judgment about what to keep, and improving judgment requires a record of what happened.
+
+The same document can explain a method and help an agent carry it out. That makes developing better explanations a practical possibility for improving agents. It also brings us to science, our primary model: scientists have long studied how to create, criticize and transmit knowledge. Sometimes we need distinctions from philosophy just to state the engineering problem precisely.
+
+### Guiding conjectures
+
+1. **A system can keep learning without changing its model’s weights.** We suspect that changing external knowledge, instructions and tools can sustain substantial improvement across many investigations. For some tasks it may even be preferable to updating weights: feedback may be faster, fewer observations may suffice, and mistakes may be easier to inspect and correct. Compare these gains with the recurring cost of finding, applying and maintaining what the system retains.
+2. **Retaining explanations may help agents adapt with fewer observations.** When a problem changes, an agent that knows why an earlier method worked may recognize which assumption to revise. The rival is that good examples and the model’s own reasoning suffice. [Compare the two](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) on changed problems. Keep this conjecture only if we can say when to expect a difference and what would count against it.
+
+### Methodological principles
+
+1. **Build and use our own research instruments.** We develop tools based on our theories and use them to develop and criticize those same theories. An editing tool might reveal an unsupported inference or repeat its designer’s blind spot. Practical use exposes failures; check separately whether the tool improves later investigations.
+2. **Experiment with the organization of intellectual work.** Resume an investigation from the same point with different information, roles or opportunities for criticism. Compare what each arrangement discovers, misses and costs in human judgment. Give a single agent comparable computational resources to check whether the gain comes from organization rather than simply doing more work. Repeat with a stronger model to see which benefits persist.
+
+### Where these ideas lead
+
+Our [current priority](../targeted-rollouts/README.md) is how agents can originate ideas and choose which deserve development. Recognizing a promising beginning may differ from judging a finished explanation. That gives us a practical problem on which to try the methods above, not a definition of the program.
+
+**Parked:** Can repeated criticism and selection improve later work without a predetermined measure of quality, or merely satisfy the judges? Reconsider this as a guiding conjecture when we have a more specific account of when it works. The [companion essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) takes up how discoveries can reduce what successors need to understand.
+
+## Origin story, parked for later
+
+Zbigniew Lukasiak’s recollection, not the research program:
+
+- Agent memory came first: how could an agent use more knowledge than fits in its context? Notes on LLMs and agentic systems outgrew the `llm-do` library they documented and became Commonplace.
+- `llm-do` let callers use the same interface for a function or a prompt interpreted by an LLM. Once Commonplace existed, Lukasiak saw the implication: **a document written to explain a method could itself help implement it.** Could accumulating knowledge about how agents should work actually build a better agentic system?
+- Proactivity was both a subject of our research on agentic systems and a way we hoped to speed up that research by giving our own agents more initiative, including in choosing what to investigate.
+
 ## Splitting the circulating essay
 
 The operator agreed to this division on 2026-12-23. The [essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) keeps the imagined observatory, the question of whether discoveries can keep the frontier within reach, and Hypothesis 1. The [article](./research-program.md) holds the real case and the research agenda. **Nobody edits the essay until the article is in place and the operator asks for it.**

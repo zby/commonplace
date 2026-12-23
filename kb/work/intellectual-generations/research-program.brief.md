@@ -1,20 +1,20 @@
 ---
 type: types/write-brief.md
-description: "Commission for the Commonplace research program article: show how we investigate open-ended knowledge work through a completed study and a prospective commitment."
+description: "Commission for the research program article: explain what AI agents let us investigate about how people organize open-ended knowledge work."
 ---
 
 # Brief: The Commonplace research program
 
 ## Intent
 
-Help a researcher new to Commonplace understand what we want to discover about open-ended knowledge work with AI agents, why science is our primary model, and how to challenge our conjectures.
+Show a researcher new to Commonplace why AI agents make the organization of open-ended knowledge work worth studying now. What could we discover by changing how investigators work together while holding their individual capabilities fixed?
 
 ## Must keep
 
-- Connect choosing problems, developing explanations, judging them, passing knowledge on and improving methods. Trace what people, agents and software each contribute in one case. Briefly explain what a stronger model might make redundant and what would still need doing.
-- Pair a completed investigation with a public statement of what we intend to investigate next: how to generate ideas and choose which deserve further work. Distinguish promise from finished quality. Say what would change our minds.
-- Treat idea selection as today’s gap, not the whole program. Other researchers using Commonplace on their own subjects is a parallel aim.
+- Explain why science is our primary model. Take a practice we think helps investigators build on one another’s work. Explain why it might work, what might change with stronger models and what evidence would change our minds.
+- Show how we use Commonplace to investigate our own methods. Use a completed case to show what we learned and what the researcher, agents and software each contributed. Explain what another researcher could try on their own subject.
+- State our next question before we know the answer: how can agents originate ideas and recognize which deserve development? Distinguish promise from finished quality. This is today’s gap, not the whole program.
 
 ## Must exclude
 
-Don’t present a research intention as a preregistered experiment. Leave protocols and changing priorities to the working records.
+Don’t catalogue the program or present examples of one idea as separate conjectures. Leave the thought experiment to the companion essay. Don’t imply that a proposed investigation is preregistered.
