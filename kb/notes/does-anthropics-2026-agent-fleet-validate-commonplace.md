@@ -2,7 +2,8 @@
 description: "Reply assessing whether Anthropic's 2026 internal agent fleet validates Commonplace: separates observed multi-agent costs and red-team findings from untested KB remedies and flags risks for LLM review and growing rule sets."
 type: types/note.md
 traits: [has-external-sources]
-tags: [architecture, commonplace-architecture, evaluation, learning-theory, llm-reliability]
+tags: [architecture, evaluation, failure-modes, learning-theory, llm-reliability, observability]
+connected: "2026-12-23"
 ---
 
 # Does Anthropic's 2026 agent fleet validate Commonplace?
@@ -60,6 +61,11 @@ Commonplace's [declared frame](../reference/commonplace-declared-frame.md) compr
 Relevant Notes:
 
 - [Should you keep a simple harness and wait for a better model?](./should-you-keep-a-simple-harness-and-wait-for-a-better-model.md) — see-also: companion reply separating durable external functions from replaceable Markdown/KB carriers
+- [How can we test whether an agent improves its own methods?](./how-can-we-test-whether-an-agent-improves-its-own-methods.md) — see-also: companion note specifying the matched baselines needed to test KB controls and rule accretion, supplying the comparison the Anthropic and METR reports lack
+- [Where does an instruction live, and how does it get used?](./where-does-an-instruction-live-and-how-does-it-get-used.md) — see-also: companion worked cases contrasting on-demand skill lookup with tool-level refusal, illustrating the same activation-versus-enforcement gap
 - [Agent orchestration needs coordination guarantees, not just coordination channels](../theory/agent-orchestration-needs-coordination-guarantees-not-just.md) — see-also: fuller taxonomy of uncoordinated-composition failure modes beyond the incidents cited here
+- [Warranted autonomy is bounded by oracle domain](../theory/warranted-autonomy-is-bounded-by-oracle-domain.md) — see-also: fuller distinction between bare autonomy and warranted evaluation autonomy bounded by check discrimination
+- [Cheap adoption and weak retirement accumulate cost](../theory/cheap-adoption-and-weak-retirement-accumulate-cost.md) — see-also: lifecycle mechanism behind rising standing rules and compliance overhead when adoption is cheaper than retirement
+- [How do we fight bloat in agent-produced systems?](../theory/questions/how-do-we-fight-bloat-in-agent-produced-systems.md) — see-also: standing question organizing open problems for bounding agent-produced procedural and rule bloat
 - [Runtime structure determines the control surfaces available to governance](../theory/runtime-structure-determines-governance-control-surfaces.md) — see-also: architectural map showing which control surfaces belong to the host scheduler versus Commonplace
 - [Review architecture](../reference/review-architecture.md) — evidenced-by: how Commonplace structures code-owned workflows over LLM semantic review workers
