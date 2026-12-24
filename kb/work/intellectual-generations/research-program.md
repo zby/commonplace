@@ -46,7 +46,9 @@ We started by trying to give agents a useful memory. A project can accumulate fa
 
 Why not let agents [search the logs of past sessions](../../notes/are-searchable-raw-logs-enough-for-agent-memory.md) and work out what they need from the records? Why not give them larger context windows, retrieve relevant material automatically or train them on their experience?
 
-We expect each approach to have its uses and its limits. That goes for our own practice of keeping a wiki of explanations too. We want to understand when each approach pays, how they can complement one another and when to change the way we organize our knowledge.
+For now, we favor a wiki that people and agents develop together. We hope shared wikis can do for knowledge work what relational databases have done for software development. A relational database is a natural starting point for organizing data in a wide range of applications, even though it’s far from the only choice.
+
+How widely could we recommend a shared wiki as a starting point for open-ended knowledge work? We want to find out where other approaches work better and where they complement the wiki.
 
 ## Where should we invest in continual learning?
 
