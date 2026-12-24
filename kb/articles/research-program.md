@@ -60,9 +60,9 @@ But a project can accumulate far more knowledge than an agent can read in one se
 
 Giving agents a memory leaves us with another problem: **how should we organize what they remember?**
 
-We had to [choose how to organize our own work](../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md) before we knew which way would work best. Even to compare different approaches, we needed somewhere to record what we tried, what happened and why we changed our minds. We chose a shared wiki.
+We had to [choose how to organize our own work](../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md) before we knew which way would work best. Even to compare different approaches, we needed somewhere to record what we tried, what happened and why we changed our minds. We chose a shared wiki: a collection of linked pages that people and agents can both read and edit. The record of our investigations is also part of our agents’ memory.
 
-What attracted us was how little we had to decide in advance. Once we notice what document review and medical screening have in common, we can write a page about comparing detection methods and link to it from both fields. We can use the exchange about document review as an example.
+What attracted us was how little we had to decide in advance. Once we notice what document review and medical screening have in common, we can write a page about comparing detection methods, using the exchange about document review as an example. An agent following a link from our page on screening tests can now find a lesson from a field it had no reason to look up.
 
 Another investigator might notice something quite different about that exchange. The agent accepted our conclusion as soon as we answered its first objection. Does it often do that? She can link to the same exchange from a page comparing cases in which agents stopped criticizing an argument too soon.
 
@@ -70,17 +70,17 @@ Both investigations can draw on the same material. We didn’t have to anticipat
 
 Sometimes [searching past sessions](../notes/are-searchable-raw-logs-enough-for-agent-memory.md) is enough. Sometimes a sentence and a link are all the organization we need. When a need recurs, we can [build an index](../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md). For example, if investigators often ask whether we’ve already ruled out a proposal, we can keep an index of decisions.
 
-We hope shared wikis can become as natural a starting point for organizing knowledge work as relational databases are for organizing application data. How widely could we recommend them? Where would other approaches work better, and where would they complement the wiki?
+**We’ve committed to using a shared wiki for our investigations.** How widely we can recommend one is an open question. We hope shared wikis can become as natural a starting point for organizing knowledge work as relational databases are for organizing application data.
 
 ## Where should we invest in continual learning?
 
-A shared wiki is one way of letting experience change how an AI system works. Training the model on that experience is another.
-
-Suppose we add “Out of how many?” to the checklist for comparing methods. Now the question reaches an agent reviewing a screening study even if it never looks up the document review. But every item we add takes some of the reviewer’s attention. Would it be better to train the model to ask the question without being reminded?
-
-One advantage of a shared wiki is that **a document written to explain a method can also help implement it**. A programmer who reads about a new algorithm usually has to translate it into code before the program can use it. We can give an agent the very document that explains how to criticize a comparison and ask it to conduct the review.
+**Writing something down doesn’t guarantee that it will change what an agent does.** Suppose we add a checklist to our wiki page about comparing detection methods and give it to agents whenever they review such a comparison. We add the question “Out of how many?” Now it reaches the agent reviewing a screening study even if the agent never looks up the original discussion.
 
 We say the system *learns* when a change it retains alters what it does later. Revising the checklist can do that without changing the model’s weights. Whether the work improves is a separate question.
+
+**A document written to explain a method can also help implement it.** A programmer who reads about a new algorithm usually has to translate it into code before the program can use it. We can give an agent the very document that explains how to criticize a comparison and ask it to conduct the review.
+
+When each review gives us a reason to rethink our advice, we can inspect and revise the checklist before the next review. But every item on the checklist takes some of the reviewer’s attention. Would it be better to train the model to ask the question without being reminded?
 
 **Our first conjecture.** For much of open-ended knowledge work, investing in better methods of acquiring, criticizing and reorganizing explicit knowledge will yield greater returns than investing the same resources in better methods of updating model weights.
 
@@ -88,7 +88,7 @@ We say the system *learns* when a change it retains alters what it does later. R
 
 That objection applies to much of what we do in Commonplace today. People still identify lessons worth keeping and decide which changes to accept. But [how we discover what works is a different question from how we record it](../theory/the-bitter-lesson-selects-production-methods-not-representational.md). An agent could propose revisions to our checklist, try them on arguments with known flaws and keep the revisions that help reviewers catch more of them.
 
-In [Joel Niklaus’s experiment](../sources/niklaus-evolve-the-harness.ingest.md), an automated process searched for improvements to the code around a fixed model. [People helped steer and repair the process](../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md). On previously unseen legal tasks, the share of grading criteria met rose from 63.4% to 80.1%, though the system solved only 5% of tasks in full. But a search that finds fixes for tool crashes may not work as well for written guidance, and the experiment didn’t compare it with training.
+In [Joel Niklaus’s experiment](../sources/niklaus-evolve-the-harness.ingest.md), an automated process searched for improvements to the code around a fixed model. [People helped steer and repair the process](../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md). On previously unseen legal tasks, the share of grading criteria met rose from 63.4% to 80.1%, though the system solved only 5% of tasks in full. Would the same approach work as well for written guidance as for code? And what would the same investment in training have achieved?
 
 We’d favor explicit knowledge when the lesson from one investigation becomes the subject of the next. Suppose we try our new checklist on the original argument. The agent still asks how many *documents* we reviewed. Now we can see the ambiguity in our own advice. Would it help to ask instead, “What fraction of all the errors did each procedure catch?”
 
@@ -157,7 +157,7 @@ To test our conjecture, we’d compare two costs at successive stages of an inve
 
 We’d require equally reliable conclusions and exclude from both costs the work the original investigation required in any case.
 
-We predict that the ratio of reconstruction cost to reuse cost will rise. If reconstruction costs twice as much as reuse at every stage, keeping the account pays off. But the ratio isn’t rising, so our prediction is wrong.
+We predict that the ratio of reconstruction cost to reuse cost will rise. Suppose reconstruction costs twice as much as reuse at every stage. Keeping the account would pay off, but the ratio would stay constant. Our prediction would be wrong.
 
 **TODO:** Specify how to count the cost of preparing a result once when investigators reuse it at several stages.
 
@@ -220,13 +220,13 @@ Editors violated fewer of these requirements with either the full brief or the r
 
 **A failed prediction.** We expected the one-sentence reminder to help editors preserve the central claim even if they lost some qualifications. But among completed edits, even editors without a brief almost always kept the claim. There was little room for the reminder to help.
 
-**Why keep a brief if we can reconstruct it?** Among completed edits, the full brief helped more than a one-sentence reminder. The surprise was how close the reconstructed brief came to the original.
+The surprise was how close the reconstructed brief came to the original. The comparison rests on a handful of violations in documents with unusually careful briefs.
+
+**Why keep a brief if we can reconstruct it?** The agent reconstructed each brief from a document that still met the writer’s requirements. What if an earlier editor had already dropped the condition from our conjecture? An agent reconstructing the brief might faithfully preserve the mistake.
 
 How much did reconstruction depend on the organization of the wiki itself? The agent could read not only the document but also the pages linking to it. Would it have done as well with the document alone?
 
-The comparison rests on a handful of violations in documents with unusually careful briefs. And our second conjecture suggests two further questions. How would the costs compare over successive rewrites? Would reconstruction remain as reliable?
-
-The agent reconstructed each brief from a document that still met the writer’s requirements. What if an earlier editor had already dropped the condition from our conjecture? An agent reconstructing the brief might faithfully preserve the mistake.
+Our second conjecture suggests two further questions. How would the costs compare over successive rewrites? Would reconstruction remain as reliable?
 
 We now [keep a brief alongside some documents](../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired, but the agent doing the editing has to judge how to apply the brief.
 
@@ -252,9 +252,9 @@ We’d like agents to originate more of the ideas that grow into useful explanat
 
 But give the proposal another minute. When a new request contradicts an earlier instruction, how can an editor tell whether the researcher has changed their mind or simply forgotten the instruction? When should the editor ask?
 
-**Our conjecture about choosing ideas.** For the same research budget, we expect a greater return in useful knowledge if we briefly investigate each proposal before choosing which to pursue. The alternative is to pick the most convincing ones immediately.
+**Our conjecture about choosing ideas.** For the same research budget, we expect a greater return in useful knowledge if agents briefly investigate each proposal before people choose which to pursue. The alternative is to pick the most convincing ones immediately.
 
-We could start by asking an agent what test or example each idea suggests. But an agent might make a poor idea sound persuasive without making it any better. We might spend so much time checking false leads that we have little left to pursue the best ones.
+We could ask an agent to suggest a test for each idea. Comparing the proposed tests might help us decide where to spend our time. But an agent might make a poor idea sound persuasive without making it any better. We might spend so much time checking false leads that we have little left to pursue the best ones.
 
 Choosing research ideas is itself a kind of screening. We notice when we waste a month pursuing a bad idea. We may never find out that an idea we rejected would have led to a discovery.
 
@@ -262,7 +262,7 @@ Here’s our own **missing denominator**: we can count the ideas that paid off, 
 
 The analogy has a limit. A screening test looks for a disease that’s already there. What an idea is worth may depend on how we develop it.
 
-We could give two groups the same proposals and the same total budget. One would choose immediately. The other would spend part of its budget investigating the proposals before choosing. If the first group consistently produces as much useful knowledge, we’ll have little reason to delay.
+We could give two groups the same proposals and the same total budget. One would choose immediately. The other would spend part of its budget having agents investigate the proposals before choosing. If the first group consistently produces as much useful knowledge, we’ll have little reason to delay.
 
 A separate study could give a sample of ideas rejected by each group as much attention as the ones it chose. What did each method miss? We’d especially welcome suggestions for recognizing a useful contribution when it changes the problem we set out to solve.
 
