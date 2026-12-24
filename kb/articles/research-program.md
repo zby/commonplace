@@ -19,7 +19,7 @@ source_notes:
   - kb/theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md
   - kb/theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md
   - kb/reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md
-  - kb/articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md
+  - kb/articles/the-forgetful-scientists.md
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
   - kb/theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md
   - kb/theory/checking-retained-results-trades-cost-against-reliance-risk.md
@@ -126,7 +126,7 @@ This is one sense in which **abstraction is a form of compression**. A few lines
 
 What if following all those proofs would take longer than a mathematician’s lifetime? Now the question is whether the next discovery is possible at all. Even if preparing results for others to use costs the community more work in total, it may bring the next step within one investigator’s reach.
 
-Our companion essay, [*The forgetful scientists*](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md), asks whether agents can keep making discoveries once the work they build on exceeds what any one agent can reconstruct in a session.
+Our companion essay, [*The forgetful scientists*](./the-forgetful-scientists.md), asks whether agents can keep making discoveries once the work they build on exceeds what any one agent can reconstruct in a session.
 
 **Would larger context windows make abstraction less important?** Perhaps for some problems. We don’t know how much context we need to solve the problems we already face, and [we expect our ambitions to grow with our capabilities](../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). The two advances may complement each other: larger contexts let us consider more material at once, while better abstractions let us [build on more knowledge than we can consider at once](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md).
 

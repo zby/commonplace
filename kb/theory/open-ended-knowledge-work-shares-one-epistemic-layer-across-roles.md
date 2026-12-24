@@ -126,7 +126,7 @@ layer supports. A system meeting the four conditions states theories in localize
 on them, criticizes what they say and lets the result shape the next round.
 Commonplace is the first worked case: it builds such a system and tests
 whether it improves
-([research program](../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md)).
+([research program](../articles/the-forgetful-scientists.md)).
 Without the layer, a theory's status lives in the actor's context and ends
 with the episode.
 

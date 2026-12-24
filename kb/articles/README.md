@@ -27,7 +27,7 @@ The slides show the terminology changes with strikeouts.
 ## In draft
 
 - [The Commonplace research program](./research-program.md) — how can people and AI agents organize open-ended knowledge work?
-- [The forgetful scientists](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md) — Can fixed-weight AI agents sustain open-ended progress?
+- [The forgetful scientists](./the-forgetful-scientists.md) — Can fixed-weight AI agents sustain open-ended progress?
 - [What an Automated Reviewer Should Measure](./what-an-automated-reviewer-should-measure.md) — a proposal for automated review of explanatory articles, especially theory revisions. The reviewer assesses *explanatory reach* and *explanatory economy*, relative to a declared reader's prior account, as evidence of compression progress: capturing more of a domain's structure, or the same structure more simply. It gives the reviewer's procedure: recover five parts of a revision, derive consequences beyond the motivating cases, check them, and record the extra assumptions each extension needed. That leaves two claims to test separately: whether the assessment tracks compression progress, measured by predictive coding where that is feasible, and whether that progress improves the reader's performance on relevant tasks. A favourable assessment does not certify an article's evidence or reasoning. Nothing in it has been run.
 
 ## Superseded

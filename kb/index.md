@@ -12,7 +12,7 @@ How far could their science progress?
 
 With AI agents we can begin to investigate this question experimentally. We can start each session afresh with the same model, hold human help steady and vary what one session leaves for the next.
 
-**[The forgetful scientists](./articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md)** (working draft)
+**[The forgetful scientists](./articles/the-forgetful-scientists.md)** (working draft)
 
 [Browse by topic](./tags/README.md) · [Consult the research with your agent](./consult.md) · [Use Commonplace in your project](./reference/getting-started.md)
 

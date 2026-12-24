@@ -1,6 +1,6 @@
 # What the research programme article needs from this inquiry
 
-The [article](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) opens with scientists who wake up each morning knowing only what they knew at graduation. It shows why they cannot reread their entire history. **It still owes the reader an account of how they could reach a frontier that keeps moving away from graduation.** That is the job of this investigation for the article. The article need not settle what every explanation is.
+The [article](../../articles/the-forgetful-scientists.md) opens with scientists who wake up each morning knowing only what they knew at graduation. It shows why they cannot reread their entire history. **It still owes the reader an account of how they could reach a frontier that keeps moving away from graduation.** That is the job of this investigation for the article. The article need not settle what every explanation is.
 
 ## The argument to earn
 

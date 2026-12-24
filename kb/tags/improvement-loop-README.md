@@ -52,7 +52,7 @@ This is a child of [self-improving-systems](./self-improving-systems-README.md).
 - [Single-loop or double-loop learning?](../theory/definitions/single-loop-and-double-loop-learning.md) — for a given class of changes, can the learner revise the criterion governing later decisions?
 - [Changing the objective](../theory/revising-an-improvement-objective-is-licensed-from-outside-it.md) — distinguish repairing a proxy from replacing the goal. What outside standard could justify the latter?
 - [Can we revise again?](../theory/an-improvement-can-close-the-path-to-further-improvement.md) — a faster successor might disable the very process that produced it. Would the comparison catch that loss?
-- [Commonplace's research program](../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) — can agents develop ways to investigate their methods that help successors find further faults?
+- [Commonplace's research program](../articles/the-forgetful-scientists.md) — can agents develop ways to investigate their methods that help successors find further faults?
 
 ## Related Tags
 

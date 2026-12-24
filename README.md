@@ -152,7 +152,7 @@ We use our own wiki to study that question. Can agents make earlier results easi
 
 Today a human operator still helps choose problems and judge proposed changes. Whether agents can take over those decisions and sustain improvement remains open.
 
-- [The forgetful scientists](./kb/articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) — Can fixed-weight AI agents sustain open-ended progress?
+- [The forgetful scientists](./kb/articles/the-forgetful-scientists.md) — Can fixed-weight AI agents sustain open-ended progress?
 - [Explore the research](https://zby.github.io/commonplace/) — theory, case studies and open questions.
 - [Agent memory systems](./kb/agentic-systems/topics/memory.md) — how other systems retain and use experience.
 

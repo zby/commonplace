@@ -12,7 +12,7 @@ The workshop began with a wider question: how to state the specialized system Co
 ## Fixed by the operator
 
 - **Selection-based learning stays as the base.** It is broader than what Commonplace builds, and that is intended. As first fixed (2026-12-15) it was a definition of a kind of learning. It is now a view, and what Commonplace builds is described by the mechanisms the view picks out.
-- **The main line is the [research program](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md).** This workshop is secondary to it.
+- **The main line is the [research program](../../articles/the-forgetful-scientists.md).** This workshop is secondary to it.
 - **"Theory builder" need not be a registered term** (2026-12-15). It is to be used in the ordinary way, and deregistered (2026-12-16). Our own machinery does not need it, or "software factory".
 - **The terms for the parts and mechanisms are the selection-based view, the proposal-selection loop and the reflective system.** On 2026-12-15 the operator named "selection-based learning" and "reflective system". Since `5e32186b9` (2026-12-16) [selection-based learning](../../theory/definitions/selection-based-learning.md) names a view of learning systems and the [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) names the mechanism.
 - **"Reflective selection-based learner" is withdrawn** (2026-12-16). The operator accepted it on 2026-12-15 and withdrew it once the term stopped naming a kind of learner: "not good any more". No replacement phrase is fixed.
@@ -61,7 +61,7 @@ All files were revised on 2026-12-16 to the vocabulary of `5e32186b9`. Where a f
 
 ## Not done, and known limits
 
-- The remaining article checks are in the [improvement log](../../log.md). The [new lead](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) replaces the old research note.
+- The remaining article checks are in the [improvement log](../../log.md). The [new lead](../../articles/the-forgetful-scientists.md) replaces the old research note.
 - Campbell's "Evolutionary Epistemology" (1974) was identified as bearing on selection by criteria applied before use. It was not read, and nothing here may be attributed to it.
 
 ## Bookkeeping

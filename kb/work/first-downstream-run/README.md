@@ -72,7 +72,7 @@ to this repository.
 ## Commission history
 
 The operator posed this workshop on 2026-09-17 to run the first assessment
-of the [research program](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md)
+of the [research program](../../articles/the-forgetful-scientists.md)
 adopted that day. The operator re-scoped it on 2026-09-19 to providing the
 template.
 

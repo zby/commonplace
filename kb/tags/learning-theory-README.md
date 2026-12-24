@@ -9,7 +9,7 @@ Use this tag for substantive work on how systems learn, verify or improve. It co
 
 Work that meets any of the seven child areas' inclusion rules below also qualifies. That includes definitions, mechanisms and boundary cases, even when the system under study never learns. Mention alone doesn't qualify. For how to design a comparison, see [evaluation](./evaluation-README.md); for what to put in one model call, see [context engineering](./context-engineering-README.md). Neither question alone establishes a learning-theory topic.
 
-[The forgetful scientists](../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) asks whether fixed-weight AI agents can keep making discoveries as the work they inherit grows beyond what any one session can reconstruct.
+[The forgetful scientists](../articles/the-forgetful-scientists.md) asks whether fixed-weight AI agents can keep making discoveries as the work they inherit grows beyond what any one session can reconstruct.
 
 ## Which child area fits?
 

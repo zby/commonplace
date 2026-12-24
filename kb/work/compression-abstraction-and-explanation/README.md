@@ -1,6 +1,6 @@
 # Compression, abstraction and explanation
 
-Posed by the operator on 2026-12-21 while discussing the [fixed-weight research programme](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md).
+Posed by the operator on 2026-12-21 while discussing the [fixed-weight research programme](../../articles/the-forgetful-scientists.md).
 
 **Can the same discovery make yesterday’s work cheaper to understand and tomorrow’s work possible?** Investigate whether compression explains why knowledge travels beyond its original problem, or whether compression, abstraction and explanation sometimes coincide for different reasons. Expect substantial prior work. A good outcome may be identifying who already answered which question.
 
@@ -13,4 +13,4 @@ Posed by the operator on 2026-12-21 while discussing the [fixed-weight research 
 
 These are research seeds, not adopted definitions. The operator wants the literature investigated **before** settling the thesis or writing a new library note. Record findings beside the relevant question with a source locator, what the source establishes, and what remains our inference. Keep external captures in the source workflow. This workshop does not commission ingests, article edits, renames or experiments.
 
-**Close when** we can give a sourced answer or a specific unresolved alternative for each anchor case, identify what the Niklaus comparison does and does not establish, say what survives for the article, and decide which results belong in existing notes, a separate note, or nowhere. Extract any durable conclusions through the appropriate writing procedures before retiring the workshop. Propose article changes against the [research program article](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md); keep one programme statement.
+**Close when** we can give a sourced answer or a specific unresolved alternative for each anchor case, identify what the Niklaus comparison does and does not establish, say what survives for the article, and decide which results belong in existing notes, a separate note, or nowhere. Extract any durable conclusions through the appropriate writing procedures before retiring the workshop. Propose article changes against the [research program article](../../articles/the-forgetful-scientists.md); keep one programme statement.
