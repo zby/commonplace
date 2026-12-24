@@ -6,6 +6,7 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [Why a wiki?](./why-a-wiki/README.md) — parked 2026-12-24: what do hypertext and shared editing add to search and indexes when investigators cannot predict future needs?
 
 - [Targeted rollouts](./targeted-rollouts/README.md) — Can we learn which intellectual moves and evaluations help reach an operator’s research target by letting investigations develop before choosing among them?
 
