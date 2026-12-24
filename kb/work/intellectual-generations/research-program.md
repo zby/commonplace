@@ -22,6 +22,8 @@ source_notes:
   - kb/notes/what-does-a-learning-system-gain-by-retaining-a-theory.md
   - kb/theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md
   - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
+  - kb/theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md
+  - kb/theory/automated-synthesis-is-missing-good-oracles.md
   - kb/theory/even-complete-records-may-not-show-that-we-were-too-cautious.md
 byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’s direction"
 ---
@@ -52,6 +54,8 @@ But a project can accumulate far more knowledge than an agent can read in one se
 
 Our approach is to have people and agents develop a shared wiki. Instead of leaving the lesson buried in a discussion about document review, we can write about the general problem of comparing detection methods and link to it from both fields.
 
+We can’t anticipate all the questions future investigators will ask. But we may be able to [anticipate what they’ll know when they start looking for an answer](../../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md). An agent comparing screening tests already knows it’s comparing detection methods.
+
 There are many appealing arguments for simpler approaches. Why maintain a wiki when agents can [search the logs of past sessions](../../notes/are-searchable-raw-logs-enough-for-agent-memory.md)? Why invest in organizing knowledge when models will soon have much larger context windows?
 
 **Where do these arguments hold, and where do they break down?** Sometimes a simpler approach really is enough. Sometimes it turns out to need much of what it was supposed to make unnecessary. A proposal to replace organized knowledge with searchable logs, for example, may end up introducing an elaborate system of indexes.
@@ -60,7 +64,9 @@ We want to subject our own proposal to the same scrutiny. We hope shared wikis c
 
 ## Where should we invest in continual learning?
 
-Suppose we add “Out of how many?” to the checklist for comparing methods. Now the question reaches an agent reviewing a screening study even if it never looks up the document review. But every item we add takes some of the reviewer’s attention. Which lessons deserve a place on the checklist?
+A shared wiki is one way of letting experience change how an AI system works. Training the model on that experience is another.
+
+Suppose we add “Out of how many?” to the checklist for comparing methods. Now the question reaches an agent reviewing a screening study even if it never looks up the document review. But every item we add takes some of the reviewer’s attention. Would it be better to train the model to ask the question without being reminded?
 
 One advantage of a shared wiki is that **a document written to explain a method can also help implement it**. A programmer who reads about a new algorithm usually has to translate it into code before the program can use it. We can give an agent the very document that explains how to criticize a comparison and ask it to conduct the review.
 
@@ -74,6 +80,8 @@ We can try the revised instruction without waiting to retrain the model. When th
 
 **The case for training** starts with our medical screening example. A model trained to ask about the denominator might do so without the checklist. For a stable rule applied thousands of times, the [recurring cost of finding and interpreting the rule](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) could outweigh the cost of training.
 
+[A stronger model can change what’s worth keeping](../../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). It might spot a missing denominator without our checklist but still need the record of how we established the number of errors in the documents.
+
 The two investments can also complement each other. We might train agents to spot ambiguities in the instructions we write.
 
 **Where would you invest?** Suppose two teams start with the same system for reviewing research papers. Both can learn from each new round of reviews. One invests in improving how it trains the model on that experience. The other invests in turning mistakes into guidance that reviewers can test and revise.
@@ -82,7 +90,7 @@ We’d give the teams comparable development budgets and follow them through eno
 
 We’d reconsider our conjecture if training consistently gave better returns even in fields where reviewers often have to rethink earlier lessons.
 
-## Why keep what we could reconstruct?
+## How much of the past must we reconstruct?
 
 Even if we never update a model’s weights, we still have a choice. Which parts of the work should the next investigator have to do again?
 
@@ -94,23 +102,19 @@ Suppose we use ten such theorems to prove a new one. Our proof must establish th
 
 This is one sense in which **abstraction is a form of compression**. A few lines stating a theorem can stand in for hundreds of pages of reasoning. We can keep the proofs available for criticism without requiring every mathematician to study them.
 
-**What if context windows become large enough?** For some projects they may already be. If an agent can read the entire history of a project whenever it needs to, maintaining a separate account of what we know may be more trouble than it’s worth.
+What if following all those proofs would take longer than a mathematician’s lifetime? Now the question is whether the next discovery is possible at all. Even if preparing results for others to use costs the community more work in total, it may bring the next step within one investigator’s reach.
 
-We don’t know how much larger context windows would have to become to accommodate the knowledge needed to solve the problems we already face. And as our capacity to use knowledge grows, [we expect the scale of the problems we attempt to grow with it](../../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md).
+Our companion essay, [*Can fixed-weight AI agents sustain open-ended progress?*](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md), asks whether agents can keep making discoveries once the work they build on exceeds what any one agent can reconstruct in a session.
 
-Larger context windows and better abstractions may be complementary. One lets us consider more material at once. The other lets us [build on more knowledge than we can consider at once](../../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md). How much progress can we make with each, and how much more with both?
+**Would larger context windows make abstraction less important?** Perhaps for some problems. We don’t know how much context we need to solve the problems we already face, and [we expect our ambitions to grow with our capabilities](../../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md). The two advances may complement each other: larger contexts let us consider more material at once, while better abstractions let us [build on more knowledge than we can consider at once](../../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md).
 
-How much of that saving can we achieve outside mathematics? Suppose an agent can search the logs of every investigation its predecessors conducted.
+Suppose all the evidence an agent needs is in the logs of earlier investigations, but it won’t fit in one context window. The agent might work through the logs in stages, recording intermediate conclusions as it goes.
 
-First it has to know what to look for. An agent considering a design change may want to check whether an earlier decision rules it out. It knows it’s looking for a decision, but it may have no idea how that decision was phrased.
+**[Why discard that work](../../notes/are-searchable-raw-logs-enough-for-agent-memory.md#logs-alone-make-the-agent-repeat-its-work) at the end of the investigation?** The next investigator may need the same intermediate results to answer an entirely different question.
 
-We could make its job easier by keeping an index of decisions. But notice what we’ve done. We’ve started organizing knowledge around [what future investigators will know when they come looking for it](../../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md).
+Here the question is economic. If the agent has to work out those results anyway, [what extra work would it take to make them reusable](../../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md#what-does-it-cost-to-keep-work-already-done)? A later investigator might find a conclusion in seconds yet spend hours working out whether to trust it. Which assumptions did it depend on? Who checked them? Did later findings overturn it?
 
-**We can’t anticipate all the questions future investigators will ask. But we may be able to anticipate what they’ll know when they start looking for an answer.**
-
-Finding an answer is only part of the work. Even if the agent finds it in seconds, working out whether it can rely on it may take much longer. Which assumptions did the investigators make? Who checked them? Did later findings overturn any of them?
-
-We could leave each investigator to reconstruct from the logs which results still hold and why. Or we could maintain an account of those results and the conditions under which others can rely on them.
+We could leave each investigator to reconstruct those answers from the logs. Or we could maintain an account of what we know and the conditions under which others can rely on it.
 
 **Our second conjecture.** In investigations where new discoveries build on earlier ones, the cost of repeatedly reconstructing what we know will grow faster than the cost of maintaining and using an up-to-date account of it.
 
@@ -120,11 +124,7 @@ Of course, the library grows too. We have to find the right account and [check t
 
 There’s also a benefit to working things out afresh. Different sessions of the same model can produce different explanations of the same evidence. Repeating the search might turn up a better one, though we have to count the work of judging the alternatives.
 
-[A stronger model can change what’s worth keeping](../../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). It might spot a missing denominator without our checklist but still need the record of how we established the number of errors in the documents.
-
-To test our conjecture, we’d compare [the costs of reaching equally reliable conclusions](../../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md) at successive stages of an investigation. We’d count the work of preparing the account as well as finding, checking and revising it. If reconstruction costs twice as much throughout, the account pays for itself. But our prediction about growth is wrong.
-
-Our companion essay, [*Can fixed-weight AI agents sustain open-ended progress?*](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md), asks a further question. Can a community keep reducing what its members need to understand to make the next discovery, even as the work they build on grows beyond what any one member can reconstruct?
+To test our conjecture, we’d compare the costs of reaching equally reliable conclusions at successive stages of an investigation. We’d compare the work of reconstructing earlier results with the extra work of preparing them for reuse, finding them, checking them and keeping them current. We wouldn’t charge either approach alone for work the original investigation required in any case. If reconstruction costs twice as much throughout, the account pays for itself. But our prediction about growth is wrong.
 
 ## What makes explanations valuable?
 
@@ -146,9 +146,11 @@ When an explanation lets us replace a long list of facts with a short account, w
 
 ## Why we study science
 
-Science is our primary model for organizing inquiry across generations. A scientist today can use an explanation proposed centuries ago and can still challenge it. With AI agents, a version of that problem arises every time a fresh session starts. How can the next investigator build on earlier work without taking its conclusions for granted?
+Science gives us some of the most striking examples of explanations that both organize existing knowledge and lead to new discoveries. It also gives us centuries of experience in organizing the work of producing, criticizing and improving those explanations.
 
-We study science for examples of how to organize inquiry. We turn to philosophy of science for help in formulating the problems we investigate. When several explanations fit the same observation, for example, we can ask [what further observation would distinguish them](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
+A scientist today can use an explanation proposed centuries ago and can still challenge it. With AI agents, a version of that problem arises every time a fresh session starts. How can the next investigator build on earlier work without taking its conclusions for granted?
+
+We turn to philosophy of science for help in formulating the problems we investigate. When several explanations fit the same observation, for example, we can ask [what further observation would distinguish them](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
 
 **Why did the agent miss the denominator?** Perhaps it treats equal document counts as sufficient for a fair comparison. Or perhaps it’s more likely to agree with us once we’ve answered its first objection. That could be an instance of *sycophancy*, a tendency to favor the user’s view. The same mistake fits both hypotheses. A reminder to check the denominator might help in either case.
 
@@ -177,27 +179,37 @@ How much does a brief help when it tells the editor something the document itsel
 | Full original brief | 20 of 20 | 5 / 80 |
 | Brief reconstructed by another agent from the document and pages linking to it | 19 of 20 | 6 / 78 |
 
+**What counts as failure?** Two editors asked for clarification. Our protocol allowed questions but counted incomplete edits as total failures. After seeing the results, the human operator directing the experiment chose to compare completed edits. If we count incomplete edits as total failures, as the original protocol specified, the reminder looks better than no brief and the reconstructed brief looks worse than the original.
+
+**A failed prediction.** We expected the one-sentence reminder to help editors preserve the central claim even if they lost some qualifications. But among completed edits, even editors without a brief almost always kept the claim. There was little room for the reminder to help.
+
 **Why keep a brief if we can reconstruct it?** Among completed edits, the full brief helped more than a one-sentence reminder. The surprise was how close the reconstructed brief came to the original.
 
 Here was a case where we might be able to dispense with something we’d gone to considerable trouble to organize and maintain. Perhaps we could simply reconstruct the writer’s intentions whenever we needed them.
 
-The comparison rests on a handful of violations in documents with unusually careful briefs. And our second conjecture suggests two further questions. How would the costs compare over successive rewrites? And would reconstruction remain as reliable?
+How much did reconstruction depend on the organization of the wiki itself? The agent could read not only the document but also the pages linking to it. Would it have done as well with the document alone?
+
+The comparison rests on a handful of violations in documents with unusually careful briefs. And our second conjecture suggests two further questions. How would the costs compare over successive rewrites? Would reconstruction remain as reliable?
 
 The agent reconstructed each brief from a document that still met the writer’s requirements. What if an earlier editor had already dropped the condition from our conjecture? An agent reconstructing the brief might faithfully preserve the mistake.
-
-**A failed prediction.** We expected the one-sentence reminder to help editors preserve the central claim even if they lost some qualifications. But among completed edits, even editors without a brief almost always kept the claim. There was little room for the reminder to help.
-
-**What counts as failure?** Two editors asked for clarification. Our protocol allowed questions but counted incomplete edits as total failures. After seeing the results, the human operator directing the experiment chose to compare completed edits. If we count incomplete edits as total failures, as the original protocol specified, the reminder looks better than no brief and the reconstructed brief looks worse than the original.
 
 We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired, but the agent doing the editing has to judge how to apply the brief.
 
 ## How we choose what to investigate next
 
-A conjecture should change what we try. Sometimes a practical difficulty gives us a research direction before we have a conjecture. Our current priority began that way.
+Our conjectures guide what we investigate. But we don’t always start with a conjecture. Sometimes we start with a practical difficulty and have to work out what problem we’re trying to solve.
 
-Agents already suggest more ideas than we have time to pursue. Yet the operator reports that most explanations developed in Commonplace started with his intuitions. Agents helped develop, criticize and apply them.
+Once someone recognizes what document review and medical screening have in common, we can record the connection in a wiki. **How do we discover such connections in the first place?**
 
-How can agents originate more of the ideas that grow into useful explanations? One difficulty is that we may not recognize a promising idea when we first encounter it. Before concluding that agents rarely produce such ideas, we should ask how many we overlook.
+One possibility is to pick two ideas at random and ask an agent what might follow from combining them. The operator explored this approach in an earlier experiment, [DayDreaming](https://github.com/zby/DayDreamingDayDreaming).
+
+How would we know whether such a method works? We could give the agent the ingredients of a discovery we already know about and see whether it makes the connection. But then [we know which idea to look for](../../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). When we’re looking for something new, how do we [recognize a promising idea](../../theory/automated-synthesis-is-missing-good-oracles.md) among all the proposals the agent generates?
+
+We already face that problem in Commonplace. Agents suggest more ideas than we have time to pursue. Improving their ability to generate ideas without improving our ability to evaluate them might simply increase the demands on human judgment.
+
+Yet the operator reports that most explanations developed here started with his intuitions. Agents helped develop, criticize and apply them.
+
+We’d like agents to originate more of the ideas that grow into useful explanations. Before concluding that they rarely propose such ideas, we should ask how many we overlook. That’s why our current priority is to investigate how we choose which ideas to pursue.
 
 **An idea can be worth developing even when we already know what’s wrong with it.** Consider the proposal that an editor should preserve every requirement in a brief. We know immediately why that’s wrong: researchers change their minds.
 
