@@ -146,9 +146,14 @@ Of course, the library grows too. We have to find the right account and [check t
 
 There’s also a benefit to working things out afresh. Different sessions of the same model can produce different explanations of the same evidence. Repeating the search might turn up a better one, though we have to count the work of judging the alternatives.
 
-To test our conjecture, we’d compare the costs of reaching equally reliable conclusions at successive stages of an investigation. There are two: reconstructing earlier results, and maintaining an account of them. The second includes preparing results for reuse, finding them, checking them and keeping them current. Neither includes work the original investigation required in any case. We predict that the ratio of the first to the second will rise.
+To test our conjecture, we’d compare two costs at successive stages of an investigation:
 
-If reconstruction costs twice as much as maintaining the account at every stage, the account pays off. But the ratio isn’t rising, so our prediction is wrong.
+- **Reconstruction:** working out again from the logs which earlier results still hold and why.
+- **Reuse:** preparing results for others to use, finding them, checking them and keeping them current.
+
+We’d require equally reliable conclusions and exclude from both costs the work the original investigation required in any case.
+
+We predict that the ratio of reconstruction cost to reuse cost will rise. If reconstruction costs twice as much as reuse at every stage, keeping the account pays off. But the ratio isn’t rising, so our prediction is wrong.
 
 **TODO:** Specify how to count the cost of preparing a result once when investigators reuse it at several stages.
 
@@ -194,9 +199,9 @@ An editor can shorten a conjecture by cutting the condition that makes it defens
 
 Would an agent doing the editing preserve more of the writer’s requirements if given a **brief** stating what the document must keep or exclude?
 
-In a [pilot on ten documents](../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. We tried four arrangements twice per document: no brief, a one-sentence reminder summarizing the brief, the full brief, and a brief another agent reconstructed from the document and the pages linking to it. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
+In a [pilot on ten documents](../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. We varied what the editor received and tried each arrangement twice per document. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
 
-For each completed edit, we checked several requirements that were difficult to infer from the document and its surrounding material. Editors violated fewer of these requirements with either the full brief or the reconstructed brief. The one-sentence reminder made little difference.
+The table shows how often editors violated requirements that were difficult to infer from the document and its surrounding material. We counted violations only for completed edits.
 
 | What the editor received | Edits completed | Violations / checks of those requirements |
 |---|---:|---:|
@@ -204,6 +209,8 @@ For each completed edit, we checked several requirements that were difficult to 
 | One-sentence summary of the original brief | 20 of 20 | 13 / 80 |
 | Full original brief | 20 of 20 | 5 / 80 |
 | Brief reconstructed by another agent from the document and pages linking to it | 19 of 20 | 6 / 78 |
+
+Editors violated fewer of these requirements with either the full brief or the reconstructed brief. The one-sentence reminder made little difference.
 
 **What counts as failure?** Two editors asked for clarification. Our protocol allowed questions but counted incomplete edits as total failures. After seeing the results, the operator (the person directing the agents) chose to compare completed edits. If we count incomplete edits as total failures, the reminder looks better than no brief and the reconstructed brief looks worse than the original.
 
