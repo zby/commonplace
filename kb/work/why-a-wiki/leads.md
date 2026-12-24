@@ -14,6 +14,14 @@ Compare the same investigator’s selection and explanation as a saved result li
 
 For the separate question of discovery during construction, hold access to the records constant. The [economics workshop’s reconciliation](../open-ended-work-economics/reconciliation.md) and [comparison of routine decisions](../open-ended-work-economics/routine-conversion-account.md) offer a case to examine: why did exposure move from the prose into the comparison table? What depended on linking rather than on making the comparison at all?
 
+## Who has to recognize the connection, and when?
+
+The [index note](../../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md#when-the-agent-must-recognize-its-problem-first) stops at the distinction between looking up a general problem and following a link from a familiar case. The part still to investigate is whether we can preserve a useful resemblance **before anyone knows how to generalize it**.
+
+Suppose an investigator puts the citation and document-review exchanges side by side but cannot yet say which other cases belong with them. Can a successor use that pairing to recognize a third case? Compare a link with a short explanation, the same explanation in an annotated index, and a named category with criteria for membership. Include the work of devising those criteria. Does [naming the problem](../../theory/recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md#naming-amortizes-recognition) help chiefly when the cases recur? When does the original resemblance lead the successor astray?
+
+Even if the pairing helps, would a citation between read-only documents have worked just as well? Look for a case where a later investigator needs to revise the comparison itself before attributing the benefit to shared editing.
+
 ## Questions from the first plan reviews
 
 Fable and Neon independently challenged the distinction between anticipated indexes and unforeseen links. Someone can invent a tag after seeing the exchange, too. Compare what each investigator can add, where a later reader can see it and who can revise it.
