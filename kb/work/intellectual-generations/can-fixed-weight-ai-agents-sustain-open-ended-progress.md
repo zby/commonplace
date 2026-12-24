@@ -168,7 +168,7 @@ A community in which people choose the problems and agents help solve them could
 
 We don’t know whether the astronomers can keep advancing indefinitely. No finite experiment could establish that. But we can try to take them past a point where we had good reason to expect progress to stop.
 
-The result we would most like to see in [the Commonplace research program](./research-program.md) is a chain of discoveries long enough that no single session could reconstruct it. An agent notices a problem its predecessors had overlooked, uses their work to solve it and leaves something that lets a successor go further. We want to see that happen repeatedly with the same model, while keeping account of the total work and identifying the decisions people still make.
+The result we would most like to see in [the Commonplace research program](../../articles/research-program.md) is a chain of discoveries long enough that no single session could reconstruct it. An agent notices a problem its predecessors had overlooked, uses their work to solve it and leaves something that lets a successor go further. We want to see that happen repeatedly with the same model, while keeping account of the total work and identifying the decisions people still make.
 
 Perhaps our scientists will eventually spend every morning checking yesterday’s results and every afternoon repairing the instruments. Perhaps they will encounter a problem that only someone with years of personal experience could recognize.
 

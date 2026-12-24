@@ -51,7 +51,7 @@ Zbigniew Lukasiak’s recollection, not the research program:
 
 ## Splitting the circulating essay
 
-The operator agreed to this division on 2026-12-23. The [essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) keeps the imagined observatory, the question of whether discoveries can keep the frontier within reach, and Hypothesis 1. The [article](./research-program.md) holds the real case and the research agenda. **Nobody edits the essay until the article is in place and the operator asks for it.**
+The operator agreed to this division on 2026-12-23. The [essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) keeps the imagined observatory, the question of whether discoveries can keep the frontier within reach, and Hypothesis 1. The [article](../../articles/research-program.md) holds the real case and the research agenda. **Nobody edits the essay until the article is in place and the operator asks for it.**
 
 - **Shrink:** the section on Commonplace as a laboratory, to a short pointer to the article, and "Where to go next".
 - **Move out:** the four-hypothesis framing and Hypotheses 2–4. The [research program plan](./research-program-plan.md) covers the costs of growing knowledge (2), adapting explanations (3) and improving later investigations (4). The article needn’t enumerate them.

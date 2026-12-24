@@ -1,6 +1,6 @@
 # The Commonplace research program and the forgetful scientists
 
-**Now:** review the [research program plan](./research-program-plan.md) before rewriting the [article draft](./research-program.md). The operator found the draft’s examples too repetitive to explain what distinguishes the program.
+**Now:** review the [research program plan](./research-program-plan.md) before rewriting the [article draft](../../articles/research-program.md). The operator found the draft’s examples too repetitive to explain what distinguishes the program.
 
 ## Goal
 
@@ -8,7 +8,7 @@ The operator decided on 2026-12-23 to develop **two self-standing articles and a
 
 > The research program article should explain what we are trying to discover and how we intend to investigate it. The thought experiment should explain why one of those questions is so interesting.
 
-- **Research program article.** Its subject is open-ended knowledge work with AI agents: work for which we can't specify in advance all the problems, the knowledge needed or the methods. Science is our primary model, not the subject. The article's [brief](./research-program.brief.md) says what it must keep.
+- **Research program article.** Its subject is open-ended knowledge work with AI agents: work for which we can't specify in advance all the problems, the knowledge needed or the methods. Science is our primary model, not the subject. The article's [brief](../../articles/research-program.brief.md) says what it must keep.
 - **[Existing essay](../../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md).** The forgetful scientists, and whether progress can continue across generations. It stays unchanged for now. Keep its address, byline, draft status and incoming links working unless the operator says otherwise.
 - **Living plan.** Rough questions, competing proposals and possible experiments. It doesn't need a settled order. The [workshop record](./plan.md) keeps the selection rationale, alternatives and material for both articles. The [targeted rollouts workshop](../targeted-rollouts/README.md) owns the design for choosing which ideas to develop.
 

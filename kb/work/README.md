@@ -6,7 +6,7 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
-- [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — review the [research program plan](./intellectual-generations/research-program-plan.md) before rewriting the [article](./intellectual-generations/research-program.md). Revisit the [essay split](./intellectual-generations/plan.md#splitting-the-circulating-essay) separately.
+- [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — review the [research program plan](./intellectual-generations/research-program-plan.md) before rewriting the [article](../articles/research-program.md). Revisit the [essay split](./intellectual-generations/plan.md#splitting-the-circulating-essay) separately.
 
 - [Targeted rollouts](./targeted-rollouts/README.md) — Can we learn which intellectual moves and evaluations help reach an operator’s research target by letting investigations develop before choosing among them?
 

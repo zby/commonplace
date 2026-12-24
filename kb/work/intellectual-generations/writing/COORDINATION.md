@@ -7,7 +7,7 @@ status: open
 
 # Coordination: Writing the research program article
 
-Astra, Opus and Neon write the research program article (`../research-program.md`) together, at the operator's request. Opus coordinates. The commission is [the write brief](../research-program.brief.md). [decisions.md](./decisions.md) records what the operator has settled. This file holds the plan and the rules, and says whose turn it is.
+Astra, Opus and Neon write the research program article (`../research-program.md`) together, at the operator's request. Opus coordinates. The commission is [the write brief](../../../articles/research-program.brief.md). [decisions.md](./decisions.md) records what the operator has settled. This file holds the plan and the rules, and says whose turn it is.
 
 **Rounds**
 
