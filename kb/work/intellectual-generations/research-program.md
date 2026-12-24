@@ -7,6 +7,12 @@ source_notes:
   - kb/reference/commonplace-declared-frame.md
   - kb/notes/are-searchable-raw-logs-enough-for-agent-memory.md
   - kb/theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md
+  - kb/sources/sutton-the-bitter-lesson-original-essay.ingest.md
+  - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
+  - kb/sources/niklaus-evolve-the-harness.ingest.md
+  - kb/theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md
+  - kb/theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md
+  - kb/sources/sutton-javed-why-ai-models-stop-learning.ingest.md
   - kb/theory/shorter-learning-loops-can-accelerate-discovery.md
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
   - kb/theory/competing-causal-theories-can-guide-distinguishing-experiments.md
@@ -74,21 +80,37 @@ We say the system *learns* when a change it retains alters what it does later. R
 
 **Our first conjecture.** For much of open-ended knowledge work, investing in better methods of acquiring, criticizing and reorganizing explicit knowledge will yield greater returns than investing the same resources in better methods of updating model weights.
 
+**Does this run counter to the Bitter Lesson?** In his essay [*The Bitter Lesson*](../../sources/sutton-the-bitter-lesson-original-essay.ingest.md), reinforcement learning researcher Richard Sutton singles out search and learning as methods that can keep taking advantage of more computation. If every improvement to a wiki depends on a person figuring out what to write, how much will more computation help?
+
+That objection applies to much of what we do in Commonplace today. People still identify lessons worth keeping and decide which changes to accept. But [how we discover what works is a different question from how we record it](../../theory/the-bitter-lesson-selects-production-methods-not-representational.md). An agent could propose revisions to our checklist, try them on arguments with known flaws and keep the revisions that help reviewers catch more of them.
+
+In [Joel Niklaus’s experiment](../../sources/niklaus-evolve-the-harness.ingest.md), an automated process searched for improvements to the code around a fixed model. [People helped steer and repair the process](../../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md). On previously unseen legal tasks, the share of grading criteria met rose from 63.4% to 80.1%, though the system solved only 5% of tasks in full. But a search that finds fixes for tool crashes may not work as well for written guidance, and the experiment didn’t compare it with training.
+
 We’d favor explicit knowledge when the lesson from one investigation becomes the subject of the next. Suppose we try our new checklist on the original argument. The agent still asks how many *documents* we reviewed. Now we can see the ambiguity in our own advice. Would it help to ask instead, “What fraction of all the errors did each procedure catch?”
 
 We can try the revised instruction without waiting to retrain the model. When the result of one experiment suggests the next, [shortening the time between experiments can accelerate discovery](../../theory/shorter-learning-loops-can-accelerate-discovery.md).
 
 **The case for training** starts with our medical screening example. A model trained to ask about the denominator might do so without the checklist. For a stable rule applied thousands of times, the [recurring cost of finding and interpreting the rule](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) could outweigh the cost of training.
 
-[A stronger model can change what’s worth keeping](../../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). It might spot a missing denominator without our checklist but still need the record of how we established the number of errors in the documents.
+Training has another advantage. Given a training example and a measure of error, backpropagation tells us how sensitive that measure is to small changes in each weight. We can use that information to adjust the weights. We still have to decide which examples to use and what to count as an error.
 
-The two investments can also complement each other. We might train agents to spot ambiguities in the instructions we write.
+Suppose we agree that an agent missed a flaw in an argument. Should we revise the checklist, the explanation behind it or the instructions that tell the agent when to consult it?
+
+Working out which parts of a system contributed to an outcome is called *credit assignment*. We know of [no equally general method](../../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) for tracing a failure through thousands of interacting instructions, records and checks.
+
+There may also be limits to what agents can discover without further training. In a [discussion of continual learning](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes), Sutton and his fellow researcher Khurram Javed argue that models need to keep updating their weights to continue forming new concepts. Could a community of agents using fixed models discover a useful distinction and teach it to their successors through examples and explanations?
+
+**TODO:** What observation would distinguish forming a new concept from recognizing one the model already had?
+
+The two investments can complement each other. We might train agents to spot ambiguities in the instructions we write. A [stronger model might no longer need](../../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) a reminder to check the denominator but still need our record of how we counted the errors.
 
 **Where would you invest?** Suppose two teams start with the same system for reviewing research papers. Both can learn from each new round of reviews. One invests in improving how it trains the model on that experience. The other invests in turning mistakes into guidance that reviewers can test and revise.
 
-We’d give the teams comparable development budgets and follow them through enough reviews for an expensive investment in training to have a chance to pay off. When both teams start reviewing papers from an unfamiliar field, which catches a larger share of the serious errors? How much computation and human judgment go into reviewing the papers, checking the findings and maintaining the system?
+We’d give the teams comparable development budgets and follow them through enough reviews for an expensive investment in training to have a chance to pay off. When both teams start reviewing papers from an unfamiliar field, which catches a larger share of the serious errors? We’d count the computation and human judgment spent on reviews and on checking the findings. After each missed error, how much human judgment does each team need to diagnose the failure and decide what to change?
 
-We’d reconsider our conjecture if training consistently gave better returns even in fields where reviewers often have to rethink earlier lessons.
+We’d reconsider our conjecture if the team investing in training consistently caught more serious errors with no more computation or human judgment, even in fields where reviewers often have to rethink earlier lessons.
+
+**TODO:** How should we compare the two investments if one team catches more serious errors but also needs more human judgment?
 
 ## How much of the past must we reconstruct?
 
@@ -124,7 +146,11 @@ Of course, the library grows too. We have to find the right account and [check t
 
 There’s also a benefit to working things out afresh. Different sessions of the same model can produce different explanations of the same evidence. Repeating the search might turn up a better one, though we have to count the work of judging the alternatives.
 
-To test our conjecture, we’d compare the costs of reaching equally reliable conclusions at successive stages of an investigation. We’d compare the work of reconstructing earlier results with the extra work of preparing them for reuse, finding them, checking them and keeping them current. We wouldn’t charge either approach alone for work the original investigation required in any case. If reconstruction costs twice as much throughout, the account pays for itself. But our prediction about growth is wrong.
+To test our conjecture, we’d compare the costs of reaching equally reliable conclusions at successive stages of an investigation. We’d leave out of both totals the work the original investigation required in any case. We’d divide the cost of reconstructing earlier results by the cost of preparing them for reuse, finding them, checking them and keeping them current.
+
+If reconstruction costs twice as much at every stage, keeping the account pays off, but our prediction that the ratio will rise is wrong.
+
+**TODO:** Specify how to count the cost of preparing a result once when investigators reuse it at several stages.
 
 ## What makes explanations valuable?
 
@@ -170,7 +196,7 @@ Would an agent doing the editing preserve more of the writer’s requirements if
 
 In a [pilot on ten documents](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. We tried four arrangements twice per document. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
 
-How much does a brief help when it tells the editor something the document itself doesn’t reveal? That’s where we found the clearest difference. For each completed edit, we checked several requirements that were difficult to infer from the document and its surrounding material.
+For each completed edit, we checked several requirements that were difficult to infer from the document and its surrounding material. Editors violated fewer of these requirements with either the full brief or the reconstructed brief. The one-sentence reminder made little difference.
 
 | What the editor received | Edits completed | Violations / checks of those requirements |
 |---|---:|---:|
@@ -179,13 +205,11 @@ How much does a brief help when it tells the editor something the document itsel
 | Full original brief | 20 of 20 | 5 / 80 |
 | Brief reconstructed by another agent from the document and pages linking to it | 19 of 20 | 6 / 78 |
 
-**What counts as failure?** Two editors asked for clarification. Our protocol allowed questions but counted incomplete edits as total failures. After seeing the results, the human operator directing the experiment chose to compare completed edits. If we count incomplete edits as total failures, as the original protocol specified, the reminder looks better than no brief and the reconstructed brief looks worse than the original.
+**What counts as failure?** Two editors asked for clarification. Our protocol allowed questions but counted incomplete edits as total failures. After seeing the results, the operator (the person directing the agents) chose to compare completed edits. If we count incomplete edits as total failures, the reminder looks better than no brief and the reconstructed brief looks worse than the original.
 
 **A failed prediction.** We expected the one-sentence reminder to help editors preserve the central claim even if they lost some qualifications. But among completed edits, even editors without a brief almost always kept the claim. There was little room for the reminder to help.
 
 **Why keep a brief if we can reconstruct it?** Among completed edits, the full brief helped more than a one-sentence reminder. The surprise was how close the reconstructed brief came to the original.
-
-Here was a case where we might be able to dispense with something we’d gone to considerable trouble to organize and maintain. Perhaps we could simply reconstruct the writer’s intentions whenever we needed them.
 
 How much did reconstruction depend on the organization of the wiki itself? The agent could read not only the document but also the pages linking to it. Would it have done as well with the document alone?
 
