@@ -33,11 +33,13 @@ Another answer is to have the system put the right memories into the context aut
 
 ## Logs alone make the agent repeat its work
 
-Suppose the answer is not in any one record but has to be worked out from many: why a service keeps failing, or how a user likes to work. With logs alone, the agent must work it out again each time. If an earlier session already stated the conclusion, the agent must find it again, along with any later corrections, and decide again which one stands. If it saves the result somewhere it will reuse it, that is a good idea, but the system is no longer only a log.
+Suppose an agent is investigating why a service keeps failing. A full-text index can help it find the incident reports. It cannot tell the agent what the incidents have in common.
 
-The full-text index is itself computed in advance and kept. It saves the work of finding records. It does not save the work of combining them.
+What if even the relevant evidence is too much to consider in one context window? The agent can [work through the reports in stages](./can-an-agent-read-an-archive-larger-than-its-context-window.md). It might build a table with one row per incident: which version was running, what changed just before the failure and what restored service. It can then compare those rows to see whether the same change preceded several failures.
 
-Saving a result is not always worth it. It pays when the question recurs, when the saved answer [replaces the work rather than adding a step](../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md), and when keeping it current costs less than working it out again. What is saved need not be a theory. It can be a summary, a table or a list of settled decisions.
+**Why discard that table at the end of the investigation?** The agent already did the work of assembling it to answer the first question. A later investigator asking which fixes lasted could start with those same rows. Without it, someone may have to assemble the incident histories again. Even if the rows survive somewhere in the log, the next agent must find them and work out which later corrections apply.
+
+Perhaps nobody will need the table again. Perhaps only its author can tell which service each version number refers to. The cost of keeping it for others is [the extra work needed for reuse](../theory/llm-recompute-cost-inverts-the-store-vs-recompute-default.md#what-does-it-cost-to-keep-work-already-done): explaining the entries, linking them to evidence, keeping them current and making them easy to find and check. How much work would that save the next investigator?
 
 ## What the evidence shows, and what it does not
 
@@ -49,13 +51,13 @@ Structure has its own failures. Things get misfiled, and no category is guarante
 
 ## What would show us wrong
 
-Give the same agent the same history in two arrangements: searchable logs alone, and the same logs plus filed, maintained notes. Vary how many records an answer must combine and how often the answer is reused. A third arrangement, the notes without the logs, would show what letting the logs expire costs. Then compare:
+Give the same agent the same history in two arrangements: searchable logs alone, and the same logs plus filed, maintained notes. Let both use temporary notes during each investigation. Vary how many records an answer must combine and how often later questions need the same intermediate results. A third arrangement, the notes without the logs, would show what letting the logs expire costs. Then compare:
 
 - the total cost at equal quality, including writing, filing and maintaining the notes;
 - how often the agent misses a relevant item;
 - how often it wrongly concludes that nothing exists.
 
-We expect the notes to win as answers combine more records and are reused more often, and to reduce the misses and false "nothing exists" conclusions. If logs alone match them on all three counts even there, we are wrong, and one SQLite database is enough.
+We expect the notes to win as investigations combine more records and reuse more of the same intermediate results, and to reduce the misses and false "nothing exists" conclusions. If logs alone match them on all three counts even there, we are wrong, and one SQLite database is enough.
 
 ---
 

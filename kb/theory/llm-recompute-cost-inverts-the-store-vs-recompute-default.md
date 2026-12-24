@@ -13,6 +13,12 @@ For a value consumed by a model, however, model-side derivation can be unusually
 
 Expensive model-side derivation does not by itself justify persistence. Code may instead derive the narrow answer on demand and return only that answer to the model. The relevant comparison has three paths: model-side derivation, external on-demand derivation, and persisted checked materialization. For a stated validity window, compare their total expected costs, including creation, expected reads, source changes, validation and invalidation, retrieval, context use, and failure recovery. [Opposed recompute factors do not decide documentation segmentation](./opposed-recompute-factors-do-not-decide-documentation-segmentation.md) supplies the general cache ledger. The LLM-specific change is that model-side derivation can make the recomputation term much larger.
 
+## What does it cost to keep work already done?
+
+Suppose an agent builds a table of incidents to diagnose a recurring failure. If it would build the same table even to use it once, that work counts on both sides of the choice between discarding the table and keeping it. It cancels out of the comparison. A program that can answer the question on demand without building the table shares no such cost.
+
+Charge retention for the extra work it causes. A reusable table may need stable service identifiers, links to the incident reports and a rule for incorporating corrections. Count the cost of finding and checking it on later uses, along with any reconstruction still needed. Compare the total with the cheapest alternative that answers the same questions as reliably over the same period. Different questions can repay the investment if they reuse the same intermediate result.
+
 ## Checked materialization needs a deterministic checking path
 
 The economic case explains why a copy may earn its cost. It does not make the copy safe: [checking retained results trades cost against reliance risk](./checking-retained-results-trades-cost-against-reliance-risk.md). Mechanical checking needs a judgment-free rule, a locatable copy and source, source availability at check time, and a sufficiently trustworthy checker. A system can choose enforcement before every consumption and fallback on failure, but this is a strict policy, not a consequence of checkability. Checking once and reusing across reads preserves more of the saving while accepting risk between checks.
