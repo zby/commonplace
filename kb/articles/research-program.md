@@ -64,7 +64,7 @@ We can’t anticipate all the questions future investigators will ask. But we ma
 
 There are many appealing arguments for simpler approaches. Why maintain a wiki when agents can [search the logs of past sessions](../notes/are-searchable-raw-logs-enough-for-agent-memory.md)? Why invest in organizing knowledge when models will soon have much larger context windows?
 
-**Where do these arguments hold, and where do they break down?** Sometimes a simpler approach really is enough. Sometimes it turns out to need much of what it was supposed to make unnecessary. A proposal to replace organized knowledge with searchable logs, for example, may end up introducing an elaborate system of indexes.
+**Where do these arguments hold, and where do they break down?** Sometimes a simpler approach really is enough. Sometimes the work it promised to save comes back in another form. A proposal to replace organized knowledge with searchable logs, for example, may end up introducing an elaborate system of indexes.
 
 We want to subject our own proposal to the same scrutiny. We hope shared wikis can become as natural a starting point for organizing knowledge work as relational databases are for organizing application data. How widely could we recommend them? Where would other approaches work better, and where would they complement the wiki?
 
@@ -106,11 +106,11 @@ The two investments can complement each other. We might train agents to spot amb
 
 **Where would you invest?** Suppose two teams start with the same system for reviewing research papers. Both can learn from each new round of reviews. One invests in improving how it trains the model on that experience. The other invests in turning mistakes into guidance that reviewers can test and revise.
 
-We’d give the teams comparable development budgets and follow them through enough reviews for an expensive investment in training to have a chance to pay off. When both teams start reviewing papers from an unfamiliar field, which catches a larger share of the serious errors? We’d count the computation and human judgment spent on reviews and on checking the findings. After each missed error, how much human judgment does each team need to diagnose the failure and decide what to change?
+We’d give the teams comparable development budgets. We’d follow them through many reviews, because an expensive investment in training may take time to pay off. When both teams start reviewing papers from an unfamiliar field, which catches a larger share of the serious errors? We’d count the computation and human judgment spent on reviews and on checking the findings. After each missed error, how much human judgment does each team need to diagnose the failure and decide what to change?
 
-We’d reconsider our conjecture if the team investing in training consistently caught more serious errors with no more computation or human judgment, even in fields where reviewers often have to rethink earlier lessons.
+We’d reconsider our conjecture if the team investing in training consistently caught a larger share of the serious errors without using more computation or human judgment. That would have to hold even in fields where reviewers often rethink earlier lessons.
 
-**TODO:** How should we compare the two investments if one team catches more serious errors but also needs more human judgment?
+**TODO:** How should we compare the two investments if one team catches a larger share of the serious errors but also needs more human judgment?
 
 ## How much of the past must we reconstruct?
 
@@ -146,9 +146,9 @@ Of course, the library grows too. We have to find the right account and [check t
 
 There’s also a benefit to working things out afresh. Different sessions of the same model can produce different explanations of the same evidence. Repeating the search might turn up a better one, though we have to count the work of judging the alternatives.
 
-To test our conjecture, we’d compare the costs of reaching equally reliable conclusions at successive stages of an investigation. We’d leave out of both totals the work the original investigation required in any case. We’d divide the cost of reconstructing earlier results by the cost of preparing them for reuse, finding them, checking them and keeping them current.
+To test our conjecture, we’d compare the costs of reaching equally reliable conclusions at successive stages of an investigation. There are two: reconstructing earlier results, and maintaining an account of them. The second includes preparing results for reuse, finding them, checking them and keeping them current. Neither includes work the original investigation required in any case. We predict that the ratio of the first to the second will rise.
 
-If reconstruction costs twice as much at every stage, keeping the account pays off, but our prediction that the ratio will rise is wrong.
+If reconstruction costs twice as much as maintaining the account at every stage, the account pays off. But the ratio isn’t rising, so our prediction is wrong.
 
 **TODO:** Specify how to count the cost of preparing a result once when investigators reuse it at several stages.
 
@@ -174,13 +174,13 @@ When an explanation lets us replace a long list of facts with a short account, w
 
 Science gives us some of the most striking examples of explanations that both organize existing knowledge and lead to new discoveries. It also gives us centuries of experience in organizing the work of producing, criticizing and improving those explanations.
 
-A scientist today can use an explanation proposed centuries ago and can still challenge it. With AI agents, a version of that problem arises every time a fresh session starts. How can the next investigator build on earlier work without taking its conclusions for granted?
+A scientist today can use an explanation proposed centuries ago and can still challenge it. With AI agents, we face a similar challenge every time a fresh session starts: how can the next investigator build on earlier work without taking its conclusions for granted?
 
 We turn to philosophy of science for help in formulating the problems we investigate. When several explanations fit the same observation, for example, we can ask [what further observation would distinguish them](../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
 
 **Why did the agent miss the denominator?** Perhaps it treats equal document counts as sufficient for a fair comparison. Or perhaps it’s more likely to agree with us once we’ve answered its first objection. That could be an instance of *sycophancy*, a tendency to favor the user’s view. The same mistake fits both hypotheses. A reminder to check the denominator might help in either case.
 
-The competing hypotheses suggest an experiment. In one session, include the equal document counts in the opening question. In another, give it that information only after it objects. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. Our problem has changed from how to make the agent remember a rule to how to tell which correction it needs.
+The competing hypotheses suggest an experiment. In one session, include the equal document counts in the opening question. In another, give it that information only after it objects. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. We started by asking how to make the agent remember a rule. Now we’re asking which correction it needs.
 
 We can also experiment with how investigators work together. **Should reviewers work independently?** Reading a colleague’s review might help us follow up a clue we would otherwise have missed. It might also make it harder to question an assumption we now share.
 
@@ -194,7 +194,7 @@ An editor can shorten a conjecture by cutting the condition that makes it defens
 
 Would an agent doing the editing preserve more of the writer’s requirements if given a **brief** stating what the document must keep or exclude?
 
-In a [pilot on ten documents](../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. We tried four arrangements twice per document. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
+In a [pilot on ten documents](../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. We tried four arrangements twice per document: no brief, a one-sentence reminder summarizing the brief, the full brief, and a brief another agent reconstructed from the document and the pages linking to it. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
 
 For each completed edit, we checked several requirements that were difficult to infer from the document and its surrounding material. Editors violated fewer of these requirements with either the full brief or the reconstructed brief. The one-sentence reminder made little difference.
 
