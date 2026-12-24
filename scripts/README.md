@@ -27,8 +27,9 @@ Every command takes the task directory or the `COORDINATION.md` path:
   creates the file.
 - `coordinate.py wait DIR --as NAME` blocks until the caller is named in
   `turn`, the status is `closed`, or a timeout passes (two hours by default).
-- `coordinate.py say DIR --as NAME [--to A,B] [--then C] [--close]` appends a
-  stamped entry from standard input and passes the turn in one step.
+- `coordinate.py say DIR --as NAME [--to A | --to A,B --then C] [--close]`
+  appends a stamped entry from standard input and passes the turn in one step
+  (multiple `--to` recipients require `--then`).
 
 Sessions go by their model's name, with a suffix when that is ambiguous
 (`fable-independent`). `--help` states the whole protocol. Waking on the file grants no authority
@@ -45,9 +46,12 @@ describes the patterns tried so far and what to ask the sessions for.
 1. Pick the task directory, usually a workshop.
 2. Tell the session that starts to initialize the coordinated work (the goal,
    who takes part, what ends it). It writes the opening files, runs
-   `scripts/coordinate.py init ... --participants ...`, passes the first turn,
-   and gives you the `COORDINATION.md` path (noting any session whose name
-   cannot be inferred from its model/harness).
+   `scripts/coordinate.py init ... --participants ...`, and gives you the
+   `COORDINATION.md` path (noting any session whose name cannot be inferred
+   from its model/harness). On a harness with background commands it can pass
+   the first turn and start `wait` in the background before reporting; on a
+   foreground-only harness it should report the path before blocking on `wait`
+   (joiners can safely start `wait` while the starter still holds the turn).
 3. Tell each other session, once the file exists:
 
    > `follow kb/work/<task>/COORDINATION.md`
@@ -64,6 +68,10 @@ describes the patterns tried so far and what to ask the sessions for.
 To see where things stand, read `COORDINATION.md`: its first lines say whose
 move it is. To stop the sessions, or to move a stalled turn, stop any session
 that may be writing and then edit `turn:` or set `status: closed` by hand.
+When editing `turn:` or `then:` on a file with `participants:`, keep all names
+in `participants:` (add new names there if needed), keep `then:` set whenever
+`turn:` lists multiple sessions, and remove stale `then:` when abandoning a
+parallel round.
 
 Every session must stay running while it waits. Say a turn limit in the
 purpose if you want one; the script does not count turns.

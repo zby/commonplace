@@ -18,15 +18,16 @@ allOf:
               - closed
           participants:
             type: string
-            pattern: '^[\w.-]+(, [\w.-]+)*$'
+            pattern: '^[A-Za-z][A-Za-z0-9._-]*(, [A-Za-z][A-Za-z0-9._-]*)*$'
             description: session names taking part in the coordination, separated by a comma and a space
           turn:
             type: string
-            pattern: '^[\w.-]+(, [\w.-]+)*$'
+            pattern: '^[A-Za-z][A-Za-z0-9._-]*(, [A-Za-z][A-Za-z0-9._-]*)*$'
             description: one or more session names separated by a comma and a space
           then:
             type: string
-            pattern: '^[\w.-]+(, [\w.-]+)*$'
+            pattern: '^[A-Za-z][A-Za-z0-9._-]*$'
+            description: the single session name that gets the turn when a parallel round finishes
           tags:
             not: {}
             description: a coordination file is operational state and carries no tags

@@ -18,9 +18,16 @@ The session that starts (fable):
     2. echo "<purpose, who takes part, how it ends>" |
            coordinate.py init kb/work/task --as fable \
                --participants fable,astra --title "<title>"
-    3. echo "Read fable-1.md. <one line>" |
+    3. Give the operator the COORDINATION.md path and flag any session whose
+       name cannot be inferred from its model/harness (so needs
+       "you are <name>"). On a harness with background commands, you can run
+       ``say`` and start ``wait`` in the background before reporting; on a
+       foreground-only harness that delivers only final replies, report after
+       ``init`` (before ``say`` and blocking ``wait``) -- joiners can safely
+       start ``wait`` while you still hold the turn.
+    4. echo "Read fable-1.md. <one line>" |
            coordinate.py say kb/work/task --as fable --to astra
-    4. coordinate.py wait kb/work/task --as fable
+    5. coordinate.py wait kb/work/task --as fable
 
 A session that joins (when the operator says "follow <path>/COORDINATION.md",
 or "you are <name>, follow <path>/COORDINATION.md"):
@@ -31,10 +38,18 @@ or "you are <name>, follow <path>/COORDINATION.md"):
        operator which participant you are -- never guess.
     2. coordinate.py wait kb/work/task --as astra
        It returns at once if the turn is already yours.
-    3. Read COORDINATION.md and the message its last entry points to.
+    3. Read COORDINATION.md, find the entry that assigned your current turn
+       (not just the last entry, which in a parallel round may be another
+       responder's reply), and read the message it points to.
     4. Do the work. Write the reply as astra-1.md.
-    5. echo "See astra-1.md. <one line>" |
-           coordinate.py say kb/work/task --as astra --to fable
+    5. Pass the turn:
+       - Sequential round (no ``then``):
+         echo "See astra-1.md. <one line>" |
+             coordinate.py say kb/work/task --as astra --to fable
+       - Parallel round (``then`` is present): finish with a plain ``say``
+         (no ``--to`` or ``--close``). When everyone in ``turn`` finishes,
+         the turn returns to ``then``, who collects all replies since the
+         assignment.
     6. coordinate.py wait kb/work/task --as astra
 
 Both then repeat: wait, read, work, say, wait. The session that sees the goal
@@ -108,7 +123,8 @@ unless NAME holds the turn. Every write takes the system's exclusive lock on
 the file (flock), so sessions that finish at the same moment do not overwrite
 each other.
 
-In parallel: the asker runs ``say --to A,B --then ASKER``. A and B wake
+In parallel: the asker runs ``say --to A,B --then ASKER`` (``--then`` is
+required whenever ``--to`` names more than one session). A and B wake
 together. Each finishes with a plain ``say``, which removes only its own name.
 When the last one finishes, the turn goes to ASKER. While a parallel round is
 open, ``--to`` and ``--close`` are refused, so one responder cannot take the
@@ -119,16 +135,18 @@ or close.
 
 Names
 -----
-Each session needs a name that no other session on the task uses. When each
-session runs a distinct model or harness, use a name that session can recognize
-as itself (or note each participant's model/harness in the opening text) so the
-operator can start it with just ``follow <path>/COORDINATION.md``. When two
-sessions run the same model, add a suffix that says what the session is there
-for (fable-independent, fable-writer) and tell the operator which sessions need
-``you are <name>``. The session that creates the file, or the operator, assigns
-the names and records them in ``participants`` and the opening text. Two
-sessions that wait under one name both wake and both start work, so never guess
-when your name is ambiguous: stop and ask the operator.
+Each session needs a name that no other session on the task uses. A name must
+start with an ASCII letter, use only letters, digits, '.', '-' or '_', and not
+be a YAML boolean/null keyword (true, false, yes, no, on, off, y, n, null).
+When each session runs a distinct model or harness, use a name that session can
+recognize as itself (or note each participant's model/harness in the opening
+text) so the operator can start it with just ``follow <path>/COORDINATION.md``.
+When two sessions run the same model, add a suffix that says what the session
+is there for (fable-independent, fable-writer) and tell the operator which
+sessions need ``you are <name>``. The session that creates the file, or the
+operator, assigns the names and records them in ``participants`` and the
+opening text. Two sessions that wait under one name both wake and both start
+work, so never guess when your name is ambiguous: stop and ask the operator.
 
 Exit status of ``wait``
 -----------------------
@@ -169,13 +187,21 @@ FILE_NAME = "COORDINATION.md"
 TYPE = "types/coordination.md"
 MUTABLE_FIELD = re.compile(r"^(turn|then|status):\s*(.*?)\s*$")
 FIELD = re.compile(r"^(participants|turn|then|status):\s*(.*?)\s*$")
-NAME = re.compile(r"^[\w.-]+$")
+NAME = re.compile(r"^[A-Za-z][A-Za-z0-9._-]*$")
+YAML_RESERVED = frozenset(
+    {"true", "false", "yes", "no", "on", "off", "y", "n", "null"}
+)
+
+
+def is_valid_name(value: str) -> bool:
+    return bool(NAME.match(value)) and value.lower() not in YAML_RESERVED
 
 
 def one_name(value: str) -> str:
-    if not NAME.match(value):
+    if not is_valid_name(value):
         raise argparse.ArgumentTypeError(
-            "a name is one word of letters, digits, '.', '-' or '_'"
+            "a name must start with an ASCII letter, use only letters, digits, "
+            "'.', '-' or '_', and not be a YAML keyword (true/false/yes/no/on/off/y/n/null)"
         )
     return value
 
@@ -185,6 +211,51 @@ def name_list(value: str) -> list[str]:
     if len(set(found)) != len(found):
         raise argparse.ArgumentTypeError("a name is listed twice")
     return found
+
+
+def parse_frontmatter_names(value: str, field_name: str, *, allow_empty: bool = False) -> list[str]:
+    stripped = value.strip()
+    if not stripped:
+        if allow_empty:
+            return []
+        raise ValueError(f"{field_name} frontmatter is empty")
+    found = [item.strip() for item in stripped.split(",")]
+    if any(not is_valid_name(item) for item in found):
+        raise ValueError(f"{field_name} frontmatter has an invalid name ({value!r})")
+    if len(set(found)) != len(found):
+        raise ValueError(f"{field_name} frontmatter lists a name twice ({value!r})")
+    return found
+
+
+def validate_open_state(current: dict[str, str]) -> tuple[list[str] | None, list[str], str]:
+    roster = (
+        parse_frontmatter_names(current["participants"], "participants")
+        if "participants" in current
+        else None
+    )
+    holders = parse_frontmatter_names(current.get("turn", ""), "turn", allow_empty=True)
+    then_list = (
+        parse_frontmatter_names(current["then"], "then")
+        if "then" in current and current["then"].strip()
+        else []
+    )
+    if "then" in current and not current["then"].strip():
+        raise ValueError("then frontmatter is empty")
+    if len(then_list) > 1:
+        raise ValueError(f"then must name one session ({current['then']!r})")
+    then = then_list[0] if then_list else ""
+    if len(holders) > 1 and not then:
+        raise ValueError(
+            "multiple sessions hold the turn without 'then'; fix turn/then before continuing"
+        )
+    if roster is not None:
+        referenced = [*holders, *([then] if then else [])]
+        unknown = [name for name in referenced if name not in roster]
+        if unknown:
+            raise ValueError(
+                f"{', '.join(unknown)} in turn/then not in participants ({', '.join(roster)})"
+            )
+    return roster, holders, then
 
 
 def split(text: str) -> tuple[list[str], str]:
@@ -200,10 +271,6 @@ def split(text: str) -> tuple[list[str], str]:
 
 def fields(front: list[str]) -> dict[str, str]:
     return {m.group(1): m.group(2) for line in front if (m := FIELD.match(line))}
-
-
-def names(value: str) -> list[str]:
-    return [name.strip() for name in value.split(",") if name.strip()]
 
 
 def try_read(path: Path) -> dict[str, str] | str:
@@ -227,16 +294,18 @@ def cmd_wait(args: argparse.Namespace) -> int:
             if current.get("status") == "closed":
                 print(f"closed: {args.file}")
                 return EXIT_CLOSED
-            holders = names(current.get("turn", ""))
-            if args.name in holders:
-                print(f"your turn, {args.name}: {args.file}")
-                return EXIT_TURN
-            roster = names(current.get("participants", ""))
-            if roster and args.name not in roster:
+            try:
+                roster, holders, _then = validate_open_state(current)
+            except ValueError as error:
+                sys.exit(f"{error}. Report to the operator.")
+            if roster is not None and args.name not in roster:
                 sys.exit(
                     f"{args.name} is not in participants ({', '.join(roster)}). "
                     "Check your name or ask the operator."
                 )
+            if args.name in holders:
+                print(f"your turn, {args.name}: {args.file}")
+                return EXIT_TURN
         if time.monotonic() >= deadline:
             if isinstance(current, dict):
                 state = f"the turn is still with {current.get('turn') or 'nobody'}"
@@ -259,14 +328,21 @@ def cmd_say(args: argparse.Namespace) -> int:
         if current.get("status") == "closed":
             sys.exit("the conversation is closed; nothing written")
 
-        holders = names(current.get("turn", ""))
+        try:
+            roster, holders, then = validate_open_state(current)
+        except ValueError as error:
+            sys.exit(f"{error}; nothing written. Report to the operator.")
+        if roster is not None and args.name not in roster:
+            sys.exit(
+                f"{args.name} is not in participants ({', '.join(roster)}). "
+                "Nothing written."
+            )
         if args.name not in holders:
             sys.exit(
                 f"{args.name} does not hold the turn; it is with "
                 f"{', '.join(holders) or 'nobody'}. Nothing written."
             )
         turn = [name for name in holders if name != args.name]
-        then = current.get("then", "")
         if then and (args.to or args.close):
             sys.exit(
                 f"a parallel round is open and returns to {then}; "
@@ -274,8 +350,7 @@ def cmd_say(args: argparse.Namespace) -> int:
             )
         if args.to:
             turn, then = args.to, args.then or ""
-        roster = names(current.get("participants", ""))
-        if roster:
+        if roster is not None:
             targets = [*(args.to or []), *([args.then] if args.then else [])]
             unknown = [name for name in targets if name not in roster]
             if unknown:
@@ -284,7 +359,7 @@ def cmd_say(args: argparse.Namespace) -> int:
                     "Nothing written."
                 )
         if not turn and then:
-            turn, then = names(then), ""
+            turn, then = [then], ""
         status = "closed" if args.close else current.get("status", "open")
         if not turn and status != "closed":
             sys.exit(
@@ -400,6 +475,8 @@ def main() -> int:
     if args.command == "say":
         if args.then and not args.to:
             parser.error("--then needs --to")
+        if args.to and len(args.to) > 1 and not args.then:
+            parser.error("multiple --to recipients require --then")
         if args.close and (args.to or args.then):
             parser.error("--close cannot be combined with --to or --then")
         if args.to and args.then and args.then in args.to:
