@@ -150,10 +150,10 @@ def test_append_quotes_cli_preserves_crlf_and_refuses_other_sections(pair, tmp_p
     ingest.write_bytes(incumbent)
     quotes = _populated_quotes(checksum).split('\n\n')[1]
     items = tmp_path / 'items.md'
-    items.write_text(quotes + '\n\n## Summary\n\nAn unauthorized edit.', encoding="utf-8")
+    write(items, quotes + '\n\n## Summary\n\nAn unauthorized edit.')
     argv = ['append-quotes', str(ingest), str(items)]
     assert handoff_main(argv) == 1 and ingest.read_bytes() == incumbent
-    items.write_text(quotes, encoding="utf-8")
+    write(items, quotes)
     assert handoff_main(argv) == 0
     assert ingest.read_bytes() == incumbent.replace(
         b'No source quotes have been retained yet.', quotes.replace('\n', '\r\n').encode())
@@ -188,7 +188,7 @@ def test_a_new_report_is_drafted_outside_the_library_and_published(
     assert record.retained_quotes_path.read_text(encoding="utf-8") == CANONICAL_EMPTY_QUOTES
     assert _failures(record) == [f"candidate: {record.candidate} is missing or empty"]
 
-    record.candidate.write_text(draft, encoding="utf-8", newline="\n")
+    write(record.candidate, draft)
     assert _failures(record) == []
     assert not ingest.exists()
 
@@ -208,10 +208,7 @@ def test_a_failing_candidate_is_not_published_and_the_incumbent_is_untouched(
     ingest, _snapshot, checksum = pair
     incumbent = ingest.read_bytes()
     record = _prepare(ingest)
-    record.candidate.write_text(
-        _ingest(checksum).replace("## Recommended Next Action\n\nNo action.\n", ""),
-        encoding="utf-8", newline="\n",
-    )
+    write(record.candidate, _ingest(checksum).replace("## Recommended Next Action\n\nNo action.\n", ""))
 
     result = publish_handoff(record, repo_root=ingest.parents[2])
 
@@ -219,10 +216,13 @@ def test_a_failing_candidate_is_not_published_and_the_incumbent_is_untouched(
     assert ingest.read_bytes() == incumbent
     assert record.candidate.is_file()
 
+    root = ingest.parents[2]
+    assert prune_published(repo_root=root, older_than_days=0) == []
     close_handoff(record)
+    assert prune_published(repo_root=root, older_than_days=0) == []
+    assert record.path.is_file()
     assert ingest.read_bytes() == incumbent
     assert record.candidate.is_file()
-    root = ingest.parents[2]
     assert load_record(record.path, repo_root=root).outcome == "closed"
 
     # A finished run does not block the next one; only the last run is kept.
@@ -238,7 +238,7 @@ def test_the_record_keeps_every_check_and_prune_removes_old_published_runs(
     root = ingest.parents[2]
     record = _prepare(ingest)
     assert check_handoff(record, repo_root=root).failures
-    record.candidate.write_text(_ingest(checksum), encoding="utf-8", newline="\n")
+    write(record.candidate, _ingest(checksum))
     assert publish_handoff(record, repo_root=root).failures == []
 
     checks = yaml.safe_load(record.path.read_text(encoding="utf-8"))["checks"]
@@ -250,24 +250,15 @@ def test_the_record_keeps_every_check_and_prune_removes_old_published_runs(
     assert not record.path.parent.exists()
 
 
-def test_prune_keeps_open_and_closed_runs(pair: tuple[Path, Path, str]) -> None:
-    ingest, _snapshot, _checksum = pair
-    root = ingest.parents[2]
-    record = _prepare(ingest)
-    assert prune_published(repo_root=root, older_than_days=0) == []
-    close_handoff(record)
-    assert prune_published(repo_root=root, older_than_days=0) == []
-    assert record.path.is_file()
-
 
 def test_an_incumbent_changed_during_drafting_is_not_overwritten(
     pair: tuple[Path, Path, str],
 ) -> None:
     ingest, _snapshot, checksum = pair
     record = _prepare(ingest)
-    record.candidate.write_text(_ingest(checksum), encoding="utf-8", newline="\n")
+    write(record.candidate, _ingest(checksum))
     grounded = _ingest(checksum, quotes=_populated_quotes(checksum))
-    ingest.write_text(grounded, encoding="utf-8", newline="\n")
+    write(ingest, grounded)
 
     result = publish_handoff(record, repo_root=ingest.parents[2])
 
@@ -279,7 +270,7 @@ def test_prepare_refuses_a_changed_observation_before_writing(
     pair: tuple[Path, Path, str],
 ) -> None:
     ingest, snapshot, _checksum = pair
-    snapshot.write_text(SNAPSHOT + "An appended line.\n", encoding="utf-8")
+    write(snapshot, SNAPSHOT + "An appended line.\n")
 
     with pytest.raises(HandoffError, match="instruction re-ingest with Target"):
         _prepare(ingest)
@@ -294,7 +285,7 @@ def test_prepare_refuses_a_missing_snapshot_duplicate_quotes_and_an_open_run(
     with pytest.raises(HandoffError, match="unfinished ingest run"):
         _prepare(ingest)
 
-    ingest.write_text(_ingest(checksum, quotes=CANONICAL_EMPTY_QUOTES * 2), encoding="utf-8", newline="\n")
+    write(ingest, _ingest(checksum, quotes=CANONICAL_EMPTY_QUOTES * 2))
     with pytest.raises(HandoffError, match="2 Quotes blocks"):
         _prepare(ingest)
 
@@ -306,13 +297,13 @@ def test_prepare_refuses_a_missing_snapshot_duplicate_quotes_and_an_open_run(
 def test_snapshot_bytes_changed_after_dispatch_fail(pair: tuple[Path, Path, str]) -> None:
     ingest, snapshot, checksum = pair
     record = _prepare(ingest)
-    record.candidate.write_text(_ingest(checksum), encoding="utf-8", newline="\n")
-    snapshot.write_text(SNAPSHOT + "An appended line.\n", encoding="utf-8")
+    write(record.candidate, _ingest(checksum))
+    write(snapshot, SNAPSHOT + "An appended line.\n")
 
     assert any(f.startswith("snapshot: bytes changed since dispatch") for f in _failures(record))
 
     # A worker that re-pinned the candidate to the changed bytes is still refused.
-    record.candidate.write_text(_ingest(snapshot_sha256(snapshot)), encoding="utf-8", newline="\n")
+    write(record.candidate, _ingest(snapshot_sha256(snapshot)))
     assert any(f.startswith("snapshot: candidate snapshot_sha256") for f in _failures(record))
 
 
@@ -328,90 +319,82 @@ def test_a_refresh_must_keep_the_incumbent_quotes_byte_for_byte(
     assert record.retained_quotes_path.read_bytes() == quotes.encode("utf-8")
 
     # The worker dropped the retained quotes for the empty block.
-    record.candidate.write_text(_ingest(checksum), encoding="utf-8", newline="\n")
+    write(record.candidate, _ingest(checksum))
     assert any(f.startswith("quotes: the block does not equal") for f in _failures(record))
 
-    record.candidate.write_text(
-        incumbent.replace("> Shorter contexts", ">  Shorter contexts"), encoding="utf-8", newline="\n"
-    )
+    write(record.candidate, incumbent.replace("> Shorter contexts", ">  Shorter contexts"))
     assert any(f.startswith("quotes: the block does not equal") for f in _failures(record))
 
     # Verification reads the incumbent, not the worker's convenience copy.
-    record.retained_quotes_path.write_text(CANONICAL_EMPTY_QUOTES, encoding="utf-8", newline="\n")
-    record.candidate.write_text(_ingest(checksum), encoding="utf-8", newline="\n")
+    write(record.retained_quotes_path, CANONICAL_EMPTY_QUOTES)
+    write(record.candidate, _ingest(checksum))
     assert any(f.startswith("quotes: the block does not equal") for f in _failures(record))
 
     alternate = incumbent.replace(newline, "\r\n" if newline == "\n" else "\n")
     record.candidate.write_bytes(alternate.encode("utf-8"))
     assert any(f.startswith("quotes: the block does not equal") for f in _failures(record))
 
-    record.candidate.write_text(incumbent.replace("essay argues", "essay claims"), encoding="utf-8", newline="\n")
+    write(record.candidate, incumbent.replace("essay argues", "essay claims"))
     assert _failures(record) == []
 
 
 def test_occasion_is_required_exactly_when_supplied(pair: tuple[Path, Path, str]) -> None:
     ingest, _snapshot, checksum = pair
     record = _prepare(ingest, occasion="Why shorten?")
-    record.candidate.write_text(_ingest(checksum), encoding="utf-8", newline="\n")
+    write(record.candidate, _ingest(checksum))
     assert any(f.startswith("occasion:") for f in _failures(record))
 
-    record.candidate.write_text(_ingest(checksum, extra='occasion: "Why shorten?"\n'), encoding="utf-8", newline="\n")
+    write(record.candidate, _ingest(checksum, extra='occasion: "Why shorten?"\n'))
     assert _failures(record) == []
 
     close_handoff(record)
     without = _prepare(ingest)
-    without.candidate.write_text(_ingest(checksum, extra='occasion: "Why shorten?"\n'), encoding="utf-8", newline="\n")
+    write(without.candidate, _ingest(checksum, extra='occasion: "Why shorten?"\n'))
     assert any(f.startswith("occasion:") for f in _failures(without))
 
 
 def test_code_grounding_must_match_the_run(pair: tuple[Path, Path, str]) -> None:
     ingest, _snapshot, checksum = pair
     record = _prepare(ingest, code_grounded=True)
-    record.candidate.write_text(_ingest(checksum), encoding="utf-8", newline="\n")
+    write(record.candidate, _ingest(checksum))
     failures = _failures(record)
     assert "code grounding: secondary_sources is missing" in failures
     assert "code grounding: '## Code Grounding' section is missing" in failures
 
 
-@pytest.mark.parametrize(
-    ("sentence", "expected"),
-    [
-        ("See [the copy](./.snapshots/paper.md).", "links into .snapshots/"),
-        ("The code is in related-systems/tool/main.py.", "related-systems/ checkout"),
-        ("Discovery in paper.connect.md found none.", "generated connect report"),
-    ],
-)
 def test_local_only_references_warn_in_validation_and_fail_a_handoff(
-    pair: tuple[Path, Path, str], sentence: str, expected: str
+    pair: tuple[Path, Path, str],
 ) -> None:
     ingest, _snapshot, checksum = pair
-    content = _ingest(checksum).replace("A conceptual essay.", f"A conceptual essay. {sentence}")
+    references = (
+        "See [the copy](./.snapshots/paper.md).",
+        "The code is in related-systems/tool/main.py.",
+        "Discovery in paper.connect.md found none.",
+    )
+    content = _ingest(checksum).replace("A conceptual essay.", " ".join(references))
     record = _prepare(ingest)
-    record.candidate.write_text(content, encoding="utf-8", newline="\n")
-
+    write(record.candidate, content)
     result = verify_handoff(record, repo_root=ingest.parents[2])
-    assert any(expected in failure for failure in result.failures)
-    assert not any(expected in warning for warning in result.warnings)
-
-    ingest.write_text(content, encoding="utf-8", newline="\n")
-    assert any(expected in warning for warning in _contract_warnings(ingest))
+    write(ingest, content)
+    warnings = _contract_warnings(ingest)
+    for expected in ("links into .snapshots/", "related-systems/ checkout", "generated connect report"):
+        assert any(expected in failure for failure in result.failures), expected
+        assert not any(expected in warning for warning in result.warnings), expected
+        assert any(expected in warning for warning in warnings), expected
 
 
 def test_pdf_equation_numbers_are_not_links_in_a_new_snapshot(pair: tuple[Path, Path, str]) -> None:
     ingest, snapshot, _ = pair
     copy_repo_files(ingest.parents[2], "kb/types/snapshot.md", "kb/types/snapshot.schema.yaml")
     ingest.unlink()
-    snapshot.write_text(
-        SNAPSHOT.replace("web-fetch", "pdftotext").replace("2026-11-01", '"2026-11-01"')
-        + "dx exp[−φ̄(x)/2](94)\n",
-        encoding="utf-8",
-    )
+    pdf = SNAPSHOT.replace("web-fetch", "pdftotext").replace("2026-11-01", '"2026-11-01"')
+    write(snapshot, pdf + "dx exp[−φ̄(x)/2](94)\n")
     record = _prepare(ingest, created_snapshot=True)
     candidate = _ingest(record.snapshot_sha256).replace("web-fetch", "pdftotext")
-    record.candidate.write_text(candidate, encoding="utf-8")
+    write(record.candidate, candidate)
     assert _failures(record) == []
 
-    record.candidate.write_text(candidate + "\nSee [missing](94).\n", encoding="utf-8")
+    write(record.candidate, candidate + "\nSee [missing](94).\n")
     assert any("link health: missing target 94" in failure for failure in _failures(record))
 
 
@@ -420,22 +403,17 @@ def test_candidate_links_resolve_from_the_ingest_path(pair: tuple[Path, Path, st
     write(ingest.parent / "neighbour.md", "# Neighbour\n")
     record = _prepare(ingest)
 
-    record.candidate.write_text(
-        _ingest(checksum).replace("None.", "- [Neighbour](./neighbour.md) — compares-with: fixture"),
-        encoding="utf-8", newline="\n",
-    )
+    draft = _ingest(checksum)
+    write(record.candidate, draft.replace("None.", "- [Neighbour](./neighbour.md) — compares-with: fixture"))
     assert _failures(record) == []
 
-    record.candidate.write_text(
-        _ingest(checksum).replace("None.", "- [Missing](./missing.md) — compares-with: fixture"),
-        encoding="utf-8", newline="\n",
-    )
+    write(record.candidate, draft.replace("None.", "- [Missing](./missing.md) — compares-with: fixture"))
     assert any("missing.md" in f for f in _failures(record))
 
 
 def test_quote_attributions_may_name_the_snapshot(pair: tuple[Path, Path, str]) -> None:
     ingest, _snapshot, checksum = pair
-    ingest.write_text(_ingest(checksum, quotes=_populated_quotes(checksum)), encoding="utf-8", newline="\n")
+    write(ingest, _ingest(checksum, quotes=_populated_quotes(checksum)))
     assert _contract_warnings(ingest) == []
 
 
@@ -474,17 +452,17 @@ def test_contract_warns_on_quotes_position_and_uncopied_capture_metadata(
         CANONICAL_EMPTY_QUOTES + "## Connections Found\n\nNone.\n\n",
         "## Connections Found\n\nNone.\n\n" + CANONICAL_EMPTY_QUOTES,
     )
-    ingest.write_text(moved, encoding="utf-8", newline="\n")
+    write(ingest, moved)
     assert any("not immediately before" in w for w in _contract_warnings(ingest))
 
-    ingest.write_text(content.replace("capture_scope: full-source\n", ""), encoding="utf-8", newline="\n")
+    write(ingest, content.replace("capture_scope: full-source\n", ""))
     assert any("'capture_scope' was not copied" in w for w in _contract_warnings(ingest))
 
-    ingest.write_text(content.replace('captured: "2026-11-01"', 'captured: "2026-11-02"'), encoding="utf-8", newline="\n")
+    write(ingest, content.replace('captured: "2026-11-01"', 'captured: "2026-11-02"'))
     assert any("'captured' is" in w for w in _contract_warnings(ingest))
 
     # A quoted date equals the snapshot's bare YAML date.
-    ingest.write_text(content, encoding="utf-8", newline="\n")
+    write(ingest, content)
     assert _contract_warnings(ingest) == []
 
 
@@ -505,7 +483,7 @@ def test_commands_run_prepare_check_and_publish(
     assert fields["snapshot_sha256"] == checksum
 
     candidate = root / fields["candidate_path"]
-    candidate.write_text(refreshed.replace(CANONICAL_EMPTY_QUOTES, ""), encoding="utf-8", newline="\n")
+    write(candidate, refreshed.replace(CANONICAL_EMPTY_QUOTES, ""))
     assert validate_main([fields["candidate_path"], "--handoff", fields["handoff_record"]]) == 1
     out = capsys.readouterr().out
     assert out.startswith("HANDOFF FAILED: kb/workflow-state/data/current/ingest/paper/candidate.md for kb/sources/paper.ingest.md")
@@ -516,7 +494,7 @@ def test_commands_run_prepare_check_and_publish(
     assert validate_main(["kb/sources/paper.ingest.md", "--handoff", fields["handoff_record"]]) == 2
     capsys.readouterr()
 
-    candidate.write_text(refreshed, encoding="utf-8", newline="\n")
+    write(candidate, refreshed)
     assert validate_main([fields["candidate_path"], "--handoff", fields["handoff_record"]]) == 0
     assert capsys.readouterr().out.startswith("HANDOFF CLEAN:")
     assert handoff_main(["publish", fields["handoff_record"]]) == 0

@@ -167,6 +167,10 @@ for that term. If it appears, follow the linked record’s writing decision.
   `Model: <model id>` for an agent commit. See ADR 074 and ADR 075.
 - Commit `commonplace-relocate-*` results alone, without content edits, so
   `git log --follow` survives the rename.
+- Before pushing, check the latest GitHub Test run on the destination branch
+  (`gh run list -w ci.yml -b <branch> -L 1`). Report outstanding failures.
+  After pushing, check the run for the pushed SHA. Report pending or unavailable
+  checks explicitly; local tests do not verify Windows CI.
 - Never `git reset --hard` or force-push without explicit permission.
 
 ## Using the KB

@@ -195,12 +195,31 @@ def test_worker_writing_the_checkout_is_reported_by_the_guard_without_failing_th
     assert report["counts"] == {"reviewed": 1}
 
 
-def test_status_reports_fresh_stale_missing_and_orphaned_results(repo, capsys):
+def test_status_filters_and_reports_fresh_stale_missing_and_orphaned_results(repo, capsys):
     root, harnesses, _ = repo
-    write(root, "kb/notes/gamma.md", note("Gamma", "Gamma body."))
-    assert review(repo, capsys, "kb/notes", "--criteria", "prose/body-gate")[0] == 0   # a FAIL is a result
+    write(root, "kb/notes/gamma.md", note("Gamma", "Gamma FAILME body."))
+    assert review(repo, capsys, "kb/notes", "--criteria", "prose/body-gate")[0] == 0
+    write(root, "kb/notes/gamma.md", note("Gamma", "Gamma FAILME body, edited."))      # its fail is stale
+    write(root, "kb/notes/delta.md", note("Delta", "Delta body."))                     # never reviewed
+
+    # Without NOTES: every stored result, so a fixer needs no note list to find the current failures.
+    assert status_rows(repo, capsys, "--outcome", "fail", "--outcome", "pass") == [
+        ("kb/notes/alpha.md", "fresh", "pass"), ("kb/notes/beta.md", "fresh", "fail"),
+        ("kb/notes/gamma.md", "stale", "fail")]
+    assert status_rows(repo, capsys, "--stale") == [("kb/notes/gamma.md", "stale", "fail")]
+    # With NOTES, a pair never reviewed is not fresh either.
+    assert status_rows(repo, capsys, "kb/notes", "--criteria", "prose/body-gate", "--stale") == [
+        ("kb/notes/delta.md", "missing", None), ("kb/notes/gamma.md", "stale", "fail")]
+
+    assert main(["status", "--fresh", "--outcome", "fail", "--json"], harnesses=repo[1]) == 0
+    [row] = json.loads(capsys.readouterr().out)["pairs"]
+    assert (row["note"], row["freshness"], row["outcome"]) == ("kb/notes/beta.md", "fresh", "fail")
+    assert row["criterion-id"] == "prose/body-gate"
+    assert read_result(root / row["result"]).findings[0]["level"] == "fail"
+    assert main(["status", "--criteria", "prose", "--json"], harnesses=repo[1]) == 2
+    capsys.readouterr()
+
     write(root, "kb/notes/alpha.md", note("Alpha", "Alpha body, edited."))
-    write(root, "kb/notes/delta.md", note("Delta", "Delta body."))
     (root / "kb/notes/gamma.md").unlink()
     assert main(["status", "kb/notes", "--criteria", "prose/body-gate", "--json"], harnesses=harnesses) == 0
     status = json.loads(capsys.readouterr().out)
@@ -259,30 +278,6 @@ def status_rows(repo, capsys, *args: str) -> list[tuple[str, str, str | None]]:
     assert main(["status", *args, "--json"], harnesses=harnesses) == 0
     payload = json.loads(capsys.readouterr().out)
     return [(row["note"], row["freshness"], row["outcome"]) for row in payload["pairs"]]
-
-
-def test_status_filters_list_current_findings_and_what_a_sweep_would_ask(repo, capsys):
-    root = repo[0]
-    write(root, "kb/notes/gamma.md", note("Gamma", "Gamma FAILME body."))
-    assert review(repo, capsys, "kb/notes", "--criteria", "prose/body-gate")[0] == 0
-    write(root, "kb/notes/gamma.md", note("Gamma", "Gamma FAILME body, edited."))      # its fail is stale
-    write(root, "kb/notes/delta.md", note("Delta", "Delta body."))                     # never reviewed
-
-    # Without NOTES: every stored result, so a fixer needs no note list to find the current failures.
-    assert status_rows(repo, capsys, "--fresh", "--outcome", "fail") == [("kb/notes/beta.md", "fresh", "fail")]
-    assert status_rows(repo, capsys, "--outcome", "fail", "--outcome", "pass") == [
-        ("kb/notes/alpha.md", "fresh", "pass"), ("kb/notes/beta.md", "fresh", "fail"),
-        ("kb/notes/gamma.md", "stale", "fail")]
-    assert status_rows(repo, capsys, "--stale") == [("kb/notes/gamma.md", "stale", "fail")]
-    # With NOTES, a pair never reviewed is not fresh either.
-    assert status_rows(repo, capsys, "kb/notes", "--criteria", "prose/body-gate", "--stale") == [
-        ("kb/notes/delta.md", "missing", None), ("kb/notes/gamma.md", "stale", "fail")]
-
-    assert main(["status", "--fresh", "--outcome", "fail", "--json"], harnesses=repo[1]) == 0
-    [row] = json.loads(capsys.readouterr().out)["pairs"]
-    assert row["criterion-id"] == "prose/body-gate"
-    assert read_result(root / row["result"]).findings[0]["level"] == "fail"
-    assert main(["status", "--criteria", "prose", "--json"], harnesses=repo[1]) == 2
 
 
 @pytest.mark.slow

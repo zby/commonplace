@@ -21,6 +21,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Check byte-sensitive ingest fixtures
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if git grep -nE '\.write_text[[:space:]]*\(' -- tests/commonplace/sources/test_ingest_handoff.py; then
+            echo 'Use validation_helpers.write for UTF-8 fixtures or write_bytes for explicit line endings.'
+            exit 1
+          fi
+
       - name: Set up uv
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:

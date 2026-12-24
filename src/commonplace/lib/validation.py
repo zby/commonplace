@@ -432,9 +432,11 @@ class ValidationRun:
         them. A missing Git executable or non-worktree root fails closed: the
         ordinary authored limits remain in force.
         """
+        self._prime_git_ignored_keys(tuple(self._resolve(path) for path in paths))
+
+    def _prime_git_ignored_keys(self, keys: tuple[Path, ...]) -> None:
         pending: dict[str, Path] = {}
-        for path in paths:
-            key = path.resolve()
+        for key in keys:
             if key in self._git_ignored:
                 continue
             try:
@@ -475,15 +477,15 @@ class ValidationRun:
         if self.assume_authored:
             # A publication slot is authored even if its working directory is ignored.
             return False
-        key = path.resolve()
-        self.prime_git_ignored((key,))
+        key = self._resolve(path)
+        # Resolving again can change the key as other workers create directories.
+        self._prime_git_ignored_keys((key,))
         return self._git_ignored[key]
 
     def inbound_info(self, paths: tuple[Path, ...]) -> dict[Path, bool]:
         """Build authored-link inbound presence once for this evaluation."""
-        keys = tuple(path.resolve() for path in paths)
+        keys = tuple(self._resolve(path) for path in paths)
         inbound: dict[Path, bool] = {path: False for path in keys}
-        resolved_index = {path.resolve(): path for path in keys}
         for source in keys:
             try:
                 loaded = self.load_document(source)
@@ -497,9 +499,8 @@ class ValidationRun:
                     continue
                 if target == source or (is_write_brief_path(source) and target == write_brief_target_for(source)):
                     continue
-                matched = resolved_index.get(target)
-                if matched is not None:
-                    inbound[matched] = True
+                if target in inbound:
+                    inbound[target] = True
 
         return inbound
 

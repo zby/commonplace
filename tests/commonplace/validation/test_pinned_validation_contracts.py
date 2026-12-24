@@ -152,8 +152,11 @@ def test_virtual_note_keeps_its_identity_when_path_resolution_changes(tmp_path, 
     monkeypatch.setattr(Path, "resolve", resolve_during_publication)
     run = ValidationRun(tmp_path, (note,), content_overrides={note: data},
                         criteria=snapshot(tmp_path, {"type": "object"}))
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_bytes(b"fixture.md\n")
     note.parent.mkdir(parents=True)
 
+    assert run.is_git_ignored(note)
     assert run.read_bytes(note) == data
     assert not run.validate(note).fails
 
