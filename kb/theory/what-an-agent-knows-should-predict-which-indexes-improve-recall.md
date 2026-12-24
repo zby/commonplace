@@ -78,12 +78,14 @@ An instruction to check precedent names the kind of record. An index by general 
 
 Suppose a team credited a new document-review procedure with catching a larger share of errors because it found twice as many. Nobody asked whether there were twice as many to find. Someone files the lesson on a page about comparing detection methods. Later, an agent compares two screening tests for a disease. A text search for "screening" or "sensitivity" may miss a lesson written about errors in documents. But the agent knows it is comparing two ways of detecting something. If it describes its task that way, it can find the page without suspecting that document review is relevant.
 
-This takes two acts of recognition:
+Looking up the lesson by general problem takes two acts of recognition:
 
 - **When the lesson is filed,** someone must see the general problem in the document-review case. That happens once. [Naming the problem](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md#naming-amortizes-recognition), with a test for what counts as an instance, lets later readers match their task against the name instead of rediscovering the similarity.
 - **At each lookup,** the agent must describe its own task at the same level. An agent that thinks of its task only as evaluating a cancer test may never open the page. A standing instruction to consult past lessons [doesn't tell it which lesson applies](./fixed-review-rules-must-identify-when-incident-lessons-apply.md).
 
 We therefore expect an index by general problem to improve recall less reliably than an index by a kind the instruction names. A designer can supply part of the missing clue by asking agents to state what general problem they face before they search. To test the explanation, give agents the same screening task with and without that request, and with and without the problem index. The index should help more when the request is present.
+
+An agent already reading a page on screening tests might instead see a link labelled “Before comparing the number of cases detected, check how many cases there were to find.” The author has recognized the connection. The agent still has to judge whether the link is relevant, but it need not think of searching for “comparing detection methods.” That is [a different starting point](./link-following-and-search-impose-different-metadata-requirements.md) from the one the index conjecture addresses.
 
 ## When an empty result means something
 

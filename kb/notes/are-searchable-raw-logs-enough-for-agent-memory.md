@@ -55,9 +55,11 @@ Give the same agent the same history in two arrangements: searchable logs alone,
 - how often the agent misses a relevant item;
 - how often it wrongly concludes that nothing exists.
 
-We expect the notes to cost less and miss fewer relevant items as investigations combine more records and reuse more of the same intermediate results. If logs alone match them on cost and misses even there, we are wrong, and one SQLite database is enough.
+We expect the notes to cost less and miss fewer relevant items as investigations combine more records and reuse more of the same intermediate results. If searchable logs alone match the notes on both counts even there, we are wrong about those benefits.
 
 We are more cautious about false "nothing exists" conclusions. With ordinary filing, we expect only that the notes will not make them more common, since a missing entry can mislead the agent. We expect a reduction where the filing has been checked for completeness. More of them in the first case, or no fewer in the second, would also count against us.
+
+These comparisons ask what maintaining notes adds to searchable logs. In Commonplace we chose a shared wiki for that work. Even a clear advantage for maintained notes wouldn’t tell us whether a wiki was the best way to organize them.
 
 ---
 
