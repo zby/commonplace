@@ -13,7 +13,9 @@ source_notes:
   - kb/reference/adr/140-tag-heads-are-selective.md
 ---
 
-# Can fixed-weight AI agents sustain open-ended progress?
+# The forgetful scientists
+
+*Can fixed-weight AI agents sustain open-ended progress?*
 
 > **Working draft for discussion.** Everything may change. We welcome [comments and counterexamples](https://github.com/zby/commonplace/discussions).
 

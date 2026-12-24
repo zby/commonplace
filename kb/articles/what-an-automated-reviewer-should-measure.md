@@ -242,7 +242,7 @@ compression](../theory/reverse-compression-is-when-llm-output-expands-without-ad
 Gain per token alone would hide the trade-off between total benefit and cost.
 
 This experiment connects to [Commonplace's research
-program](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md): that program
+program](./research-program.md): that program
 asks what inherited explanations and methods add while model weights
 remain fixed. This experiment tests one article's effect, not whether
 criticizing and revising retained theories improves a whole system's
@@ -277,8 +277,7 @@ develops the reader-relative baseline.
 [Explanatory reach](../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md)
 and [how explanatory reach is assessed](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) develop the
 property and its assessment.
-[Can fixed-weight AI agents sustain open-ended
-progress?](./can-fixed-weight-ai-agents-sustain-open-ended-progress.md) develops the
-research program behind the retained-artifact comparison, and [what a learning
+[The Commonplace research program](./research-program.md) explains the
+motivation for the retained-artifact comparison, and [what a learning
 system gains by retaining a theory](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md)
 works through counterfactual tests of retained explanations against bare fixes.

@@ -16,7 +16,7 @@ What each agent needs to understand to contribute must fit within that agent’s
 
 Whether progress can also continue on a fixed total budget is a harder, separate question. The cost of using and maintaining earlier work must then leave room for new work.
 
-Our research program, *Can fixed-weight AI agents sustain open-ended progress?*, proposes four hypotheses. All four remain untested:
+Our essay [*The forgetful scientists*](../articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md) explores the first of four untested hypotheses:
 
 - Agents can repeatedly [reduce what their successors need to understand](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) to make the next advance.
 - For recurring decisions, organizing and maintaining knowledge can cost less than [reinterpreting searchable history](../theory/raw-accumulation-does-not-create-usable-memory.md) each time.
