@@ -6,16 +6,12 @@ byline: Zbigniew Lukasiak
 source_notes:
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
   - kb/theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md
-  - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
-  - kb/theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md
   - kb/reference/commonplace-declared-frame.md
   - kb/theory/naurs-compiler-case-tests-one-documentation-and-consumption-system.md
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
   - kb/theory/definitions/codification.md
-  - kb/theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md
   - kb/theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md
   - kb/theory/discriminating-examples-may-outlast-principles-across-upgrades.md
-  - kb/theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md
   - kb/reference/adr/superseded/090-one-completeness-mark-reaches-members-in-one-hop.md
   - kb/reference/adr/140-tag-heads-are-selective.md
 ---
@@ -30,7 +26,9 @@ Everything else survives. The laboratories, instruments, books, computer program
 
 How far could science progress under these conditions?
 
-Until recently this would have been a rather impractical thought experiment. Today we can build something remarkably close to it. A language model with fixed weights starts every session with the same abilities; what it learned yesterday is gone unless something outside the model kept it. **Can fixed-weight agents keep making discoveries as the work they build on grows beyond what any one session can reconstruct?**
+Until recently this would have been a rather impractical thought experiment. Today we can build something remarkably close to it. A language model’s weights are the numbers adjusted during training. If we keep them fixed and start a fresh session every morning, yesterday’s work can affect what the agent does today only through something that survives outside the model.
+
+**Can these agents keep making discoveries as the work they build on grows beyond what any one session can reconstruct?**
 
 We don’t know. But some discoveries reduce how much the next scientist has to understand before she can make a discovery of her own. Could that happen often enough to keep the frontier within reach?
 
@@ -68,7 +66,7 @@ At the observatory, one discovery led to another. The calibration made it worth 
 
 **Could a chain like that continue for a hundred generations of astronomers?** Here’s our conjecture:
 
-> **A scientific community can repeatedly turn its discoveries into starting points that leave the next scientist less to understand and enough time to make a further advance.**
+> **A scientific community can turn its discoveries into starting points that reduce what the next scientist needs to understand, often enough to keep the frontier within reach.**
 
 Saving work isn’t enough. Suppose it takes a year to understand what’s needed for the next discovery. A brilliant textbook brings that down to a week. Our scientists still have only a day.
 
@@ -94,49 +92,15 @@ We encountered a smaller version of this problem in Commonplace, our research pr
 
 Yet [the person directing the agents reported](../../reference/adr/140-tag-heads-are-selective.md) that they often searched anyway. The check worked as written. Our mistake was assuming it saved a search.
 
-## A test with fresh agents
-
-We already have evidence that an AI system can improve without changes to the underlying model’s weights. In [Joel Niklaus’s experiment](../../sources/niklaus-evolve-the-harness.ingest.md), an automated process revised the code around a fixed model. On legal tasks the process had never seen, the share of grading criteria met rose from 63.4% to 80.1%, though only 5% of tasks were solved in full. [People helped repair the process itself](../../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md).
-
-The astronomers face a different challenge. **Can they keep making discoveries once they can no longer reconstruct in a day the work they depend on?**
-
-Here’s a test we haven’t run. Choose a sequence of problems in which each solution helps solve the next. As the chain grows, ask a separate set of fresh agents to reconstruct the earlier results from the original evidence. We want to find the point at which they can no longer do that reliably in one session.
-
-We’d start with a harder test than our conjecture requires. We’d limit the community’s total resources as well as each agent’s time.
-
-Give two groups of agents the same model, the same sequence of problems and equal budgets. Each fresh session inherits its group’s programs and searchable history. One group also passes on checked statements of what the programs do and when it is safe to use them. Preparing and maintaining those statements comes out of its budget.
-
-At intervals, give a fresh agent from each group the same new problem, one that draws on several earlier results. Allow one session apiece. Occasionally change a condition, as the observatory did when it began shifting the telescope. Do the agents notice which results need checking again?
-
-**Can either group keep advancing past the point where reconstruction breaks down?** Compare the fraction of follow-up problems each group solves correctly in one session on either side of that point. We expect the checked statements to let some agents keep advancing where their counterparts get stuck.
-
-If the group with only programs and history keeps up, we have little reason to insist on separate guarantees for these problems. They may already have inherited enough abstraction in the programs themselves.
-
-If neither group can take the next step, we still need to find out why. Did the agents spend the session catching up, or did they get stuck on the new problem itself? One way to tell is to give a fresh agent the earlier results it needs, already selected and explained, and see how far it gets in one session.
-
-Choosing the problems ourselves lets us test whether the agents can take the next step. It leaves open whether they would have noticed the problem. An agent asked to look for gaps in the observations deserves only part of the credit for discovering the blind spot.
-
-## Why not just train?
-
-A model’s weights are the numbers that training adjusts. Holding them fixed lets us study what agents gain from the records and tools they inherit. But if we want the agents to get better at recognizing faulty observations, why impose that restriction?
-
-In his essay *The Bitter Lesson*, reinforcement-learning researcher Richard Sutton asks which methods can keep taking advantage of more computation. His answer: "The two methods that seem to scale arbitrarily in this way are search and learning." ([Sutton](../../sources/sutton-the-bitter-lesson-original-essay.ingest.md), verbatim)
-
-Suppose we train a model on the observations, including where each star’s image fell on the detector, to predict which dips a second telescope will confirm. It might learn to discount dips on the faulty strip without anyone identifying the strip. Could agents instead discover the fault and write a rule for future observers? On [our reading of the Bitter Lesson](../../theory/the-bitter-lesson-selects-production-methods-not-representational.md), what matters is how the community discovers what works, not whether the result is retained in the model’s weights or in instructions for future agents.
-
-Training has one considerable advantage. It gives us a general way to use prediction errors to adjust the model’s weights. Our astronomers face a different problem. When the telescopes disagree, should they revise the calibration, the observing procedure, the correction program or their interpretation of the dip? We know of [no equally general method](../../theory/the-bitter-lesson-selects-production-methods-not-representational.md#the-machinery-asymmetry-explains-the-misreading) for deciding which of their earlier conclusions to revise.
-
-In our story, someone had the idea of comparing the dips with the pointing log. More computers could test that idea against more stars. **But if every new idea has to come from a person, how long will adding computers keep helping?**
-
 ## What might a lifetime of experience give us that a library cannot?
 
-We took away the scientists’ memories of yesterday but left them their inventiveness. **Have we granted our AI agents too much?**
+We’ve been generous to our astronomers. When the two telescopes disagreed, it occurred to one of them to group observations by where the light fell on the detector rather than by which star it came from. Where did she get that idea?
 
-[Sutton and Khurram Javed](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes), who founded a lab to work on continual learning, argue that continual concept formation requires updating the weights. Vishal Misra, a computer scientist at Columbia University, says of today’s models: "these models navigate, they do not create" ([Misra](../../sources/misra-why-llms-cant-discover-new-science.ingest.md), verbatim).
+Suppose she would normally acquire an eye for such discrepancies by spending a month tracking down faults in instruments. Her colleagues could leave her a month’s worth of exercises, complete with worked solutions. Every morning she could do the first day’s exercises perfectly.
 
-The astronomer’s hardest step was thinking to group the dips by where the light fell on the detector rather than by which star it came from. Perhaps an agent would never think of that. But [a program could try many ways of grouping the observations](../../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). Two questions remain. Can the agents recognize a good idea they would not have had themselves? And can the search reach it in time?
+**Could she ever do the second day’s?**
 
-**Even if agents can discover new ideas, how will they recognize when to use them?**
+It depends on what the first day gave her. If she worked out how to correct an image, she could leave herself the program. But if she got better at noticing when something was wrong with an image, what could she leave herself that would let her start tomorrow where she left off today?
 
 Consider an experienced programmer who hears a request for a new feature and immediately recognizes that the program already does the job. A newcomer could read the account of the existing feature and understand it perfectly. What would prompt the newcomer to look it up?
 
@@ -146,17 +110,59 @@ An AI agent might search the documentation quite differently. But both the newco
 
 Each morning the scientists must notice which lessons apply, find them and keep enough of them in mind to do the work. An experienced scientist may recognize the situation at once. Even if an agent could find the right lesson instantly, it would still have to [fit that lesson alongside everything else it needs to consider](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md).
 
-Sometimes the community can build an instrument that does the recognizing. By [turning a rule into an automatic check](../../theory/definitions/codification.md), the astronomer spared her successors the trouble of remembering where the faulty strip was. The flags also gave them a way to find the gaps in their observations.
+Sometimes the community can build an instrument that does the recognizing. By [turning a rule into an automatic check](../../theory/definitions/codification.md), the astronomer spared her successors the trouble of remembering where the faulty strip was.
+
+The program could tell them which observations to distrust. It didn’t tell them which observations they were now failing to make. One of our graduates had to think of plotting the gaps.
+
+Perhaps no graduate could finish that month’s apprenticeship. Could the community find another way to do the work? Or will some discovery have to wait for someone who can remember a month of her own mistakes?
 
 ## When a stronger graduating class arrives
 
-There’s a practical objection to the whole thought experiment. Why worry about the limits of today’s model if a better one will arrive before we reach them?
-
-Imagine a new class of scientists arriving at the observatory. They understand in an hour what took their predecessors a day. Was the earlier work wasted?
+Suppose the astronomers reach just such an impasse. Then one morning a new class arrives. They understand in an hour what took their predecessors a day.
 
 We can try withholding parts of the record to see [what the new class still needs](../../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). A stronger class might readily invent a better way to search for periodic dips. It could hardly deduce from first principles when this observatory changed the way it pointed its telescope. And the [hard-won pair of observations](../../theory/discriminating-examples-may-outlast-principles-across-upgrades.md) in which only one telescope saw the dip could give the new class a quick test of its correction program.
 
-We can ask two different questions about the new graduates. On their predecessors’ problems, how much of the old guidance can they now do without? And when we give them the [hardest work they can reasonably attempt](../../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md), which tools and checks do they need then?
+Now let the new class work for a year. **What could the original graduates do if we brought them back?**
+
+Suppose the new graduates write a program that simulates a planet passing in front of a star. Whenever a simulated passage coincides with an observation, the program dims the star in a copy of that observation. They can now try thousands of imaginary planets and see which ones their search fails to find. The original graduates might never have devised that test. But given the program, they might notice that it misses planets with certain orbital periods and work out how to change the observing schedule.
+
+We could try this with two AI models. Give fresh sessions of the weaker model the same new problems, some with the tools the stronger model developed and some without. Which problems come within reach only with the tools? And when the stronger model is no longer around, can the weaker one keep improving the tools?
+
+## An experiment with forgetful scientists
+
+We can’t ask a generation of astronomers to forget everything they learned after graduation. But we can start a thousand fresh sessions of the same language model.
+
+Let’s go back to our original scientists, with no help from a stronger class. **Can they keep making discoveries once they can no longer reconstruct in a day the work they depend on?**
+
+Here’s a test we haven’t run. Choose a sequence of problems in which each solution helps solve the next. As the chain grows, ask a separate set of fresh agents to reconstruct the earlier results from the original evidence. Let them search, run programs and keep intermediate notes. At what point, if any, can they no longer reconstruct those results reliably in one session?
+
+We’d start with a harder test than our conjecture requires. We’d limit the community’s total resources as well as each agent’s time.
+
+Give two groups of agents the same model, the same sequence of problems and equal budgets. Each fresh session inherits its group’s programs and searchable history. One group also passes on checked statements of what the programs do and when it is safe to use them. Preparing and maintaining those statements comes out of its budget.
+
+At intervals, give a fresh agent from each group the same new problem, one that draws on several earlier results. Allow one session apiece. Occasionally change a condition, as the observatory did when it began shifting the telescope. Do the agents notice which results need checking again?
+
+**Can either group keep advancing past the point where reconstruction breaks down?** Compare the fraction of follow-up problems each group solves correctly in one session on either side of that point. We expect the checked statements to let some agents keep advancing where their counterparts get stuck.
+
+We’d look for cases where an agent used an inherited result to solve a problem. **Did it also leave a starting point that let its successor go further?** We could try withholding its solution from some fresh sessions to see what difference it made.
+
+If the group with only programs and history keeps up, we have little reason to insist on separate guarantees for these problems. They may already have inherited enough abstraction in the programs themselves.
+
+If neither group can take the next step, we still need to find out why. Did the agents spend the session catching up, or did they get stuck on the new problem itself? One way to tell is to give a fresh agent the earlier results it needs, already selected and explained, and see how far it gets in one session.
+
+### Who noticed the problem?
+
+Give three fresh agents the same observatory records, up to the day the astronomers began excluding the flagged measurements. Vary only the assignment:
+
+1. Given the map of the faulty strip, could the gaps in the observations hide a planet that passes in front of its star every eleven days?
+2. Check whether our search for planets has any systematic blind spots.
+3. Continue the observatory’s search for planets.
+
+The same model might succeed at the first assignment and never investigate the gaps on the third. How much of the discovery did we make ourselves when we wrote the assignment?
+
+Even on the third assignment, we know which discovery to look for. The agent might notice a different problem we hadn’t thought of. Would we recognize it?
+
+A community in which people choose the problems and agents help solve them could still keep advancing. How much of that work the agents could do on their own is a separate question.
 
 ## How far could the scientists get?
 
