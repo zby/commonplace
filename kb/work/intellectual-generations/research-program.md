@@ -1,6 +1,6 @@
 ---
 type: articles/types/article.md
-description: "How practical problems with agent memory lead Commonplace to study learning without weight updates, the value of explanations and how researchers choose which ideas to develop."
+description: "How practical problems with agent memory lead Commonplace to study where to invest in continual learning, the value of explanations and how researchers choose which ideas to develop."
 brief: research-program.brief.md
 status: draft
 source_notes:
@@ -34,7 +34,7 @@ Yet a search for past discussions of medical screening would give the agent litt
 
 This is how a practical problem of agent memory becomes a research problem. To teach another investigator a lesson that transfers from document review to medical screening, we have to work out what the two mistakes have in common. Then we can test whether the lesson helps on a new problem.
 
-## What can a system learn without changing its models?
+## Where should we invest in continual learning?
 
 We started by trying to give agents a useful memory. A project can accumulate far more knowledge than an agent can read in one session. How could the agent benefit from it anyway?
 
@@ -44,17 +44,19 @@ Consider a familiar example of organizational learning. After a reviewer misses 
 
 In Commonplace, people, language models, a shared wiki, instructions and programs all contribute to the work. We say the system learns when a change it retains alters what it does later. Whether the change improves the work is a separate question.
 
-Our first conjecture is that **revising the knowledge, instructions and programs we share can keep improving our work over many investigations, even with the model’s weights fixed**.
+Our first conjecture concerns how best to invest in continual learning. **For a substantial part of open-ended intellectual work, we expect greater returns from improving how systems acquire, criticize and reorganize explicit knowledge than from improving how they update their models’ weights.**
 
-We suspect that for some tasks this approach is preferable even when we can update the weights. We can inspect and correct a written explanation, and the next investigator can [try the correction immediately](../../theory/shorter-learning-loops-can-accelerate-discovery.md). But the text alone won’t tell us how the model will interpret it. And the system may have to [find and interpret it afresh](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) hundreds of times.
+The two approaches can complement each other. Training might make a model a better critic of written explanations. Suppose we already have a team of agents reviewing research papers. Should we spend our next month improving how they learn from past reviews through training, or how they turn the mistakes they find into guidance that other reviewers can test and revise?
 
-To test whether revisions to the wiki keep paying off, we could choose new problems independently of the revisions, including some that require earlier lessons. We’d give fresh sessions of the same model the same mix of problems and vary which version of the wiki they can consult. Keeping the instructions fixed matters: the researcher who built the wiki may also have become better at directing agents.
+We’d favor the second investment when the lesson from one investigation often becomes the subject of the next. Once we write down why equal document counts don’t settle the question, another reviewer can challenge our reasoning, extend it to medical screening or [try a correction immediately](../../theory/shorter-learning-loops-can-accelerate-discovery.md). But reading the guidance won’t tell us how a model will interpret it. And if reviewers apply the same lesson thousands of times, training may save them the cost of [finding and interpreting it afresh](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md).
 
-We’d count the work of finding, applying and maintaining the knowledge. If net gains level off, that would count against further wiki revisions under those instructions. A stronger model might also reconstruct from the original records what earlier models needed spelled out. That would change what’s worth keeping. Establishing an advantage over training the model would require a separate comparison with an actual weight update.
+We can investigate one side of the comparison by giving fresh sessions of the same model different versions of our wiki. We’d give each group the same mix of new problems, chosen independently of the revisions. We’d hold the instructions fixed so we don’t credit the wiki for gains that came from the researcher getting better at directing agents. A stronger model might also reconstruct from the original records what earlier models needed spelled out.
+
+To test the conjecture we’d need to compare actual investments in both approaches. Starting with the same system and past reviews, we could give two teams comparable budgets for development and use. On later papers, which team’s changes help reviewers catch more consequential errors? How much human judgment goes into maintaining the system and checking its findings? If training consistently gave better returns even across fields where reviewers frequently have to rethink earlier lessons, we’d reconsider our conjecture.
 
 ## What is worth remembering?
 
-Our second conjecture concerns one way the first might work. **Keeping an explanation of why a method works or fails can help the next investigator adapt the method with fewer observations when circumstances change.**
+Why might that investment pay off? Our second conjecture concerns changes that leave an underlying relationship intact. **We expect investigators who retain an explanation of that relationship to need fewer new observations to adapt, on average, than equally capable investigators who must reconstruct it from the same records.**
 
 Suppose a team skips software tests when an edit changes only documentation. Then a change to the README breaks the build. The program that assembles the software package reads that file.
 
@@ -62,7 +64,7 @@ The team could **remember the exception**: run the tests when the README changes
 
 The exception tells us what to do with the old packaging software. The explanation tells us what to investigate when we switch to a new one: which files does it read?
 
-A capable agent might infer the same thing from the incident alone. We’d like to [compare investigators given an explanation with others given good examples and searchable records](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). We expect the explanation to help most when a relationship survives the change but several different explanations fit the old examples. We’d count how many new observations each group needs to reach the same level of accuracy. We’d measure accuracy separately for edits that require tests and those that don’t. If the records alone repeatedly do as well under those conditions, that would count against our conjecture. We’d also test changes that break the relationship, to see how long an obsolete explanation leads investigators astray.
+A capable agent might infer the same thing from the incident alone. We’d like to [compare investigators given an explanation with others given good examples and searchable records](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). We expect the largest advantage when several different explanations fit the old examples. We’d count how many new observations each group needs to reach the same level of accuracy. We’d measure accuracy separately for edits that require tests and those that don’t. If the records alone repeatedly do as well under those conditions, that would count against our conjecture. We’d also test changes that break the relationship, to see how long an obsolete explanation leads investigators astray.
 
 ## Why we study science
 
@@ -97,6 +99,8 @@ We tried each of four arrangements twice on each document. The clearest differen
 
 The original brief helped more than a one-sentence reminder. The difference rests on a handful of violations in documents with unusually careful briefs.
 
+One of our predictions failed when we compared completed edits. We’d expected the one-sentence reminder to help editors preserve the central claim even if they lost some qualifications. But even without a brief, editors almost always kept the central claim. There was little room for the reminder to help.
+
 The two missing edits raised a question about our own methods. Both agents asked for clarification. Our protocol treated questions as valid responses but also counted incomplete edits as total failures. After seeing the results, Zbigniew Lukasiak, the researcher directing Commonplace, chose to report completed edits as the main comparison. Counting both responses as failures across all requirements instead makes the one-sentence reminder look better than no brief and the reconstructed brief worse than the original.
 
 We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired. The agent doing the editing reads the brief and judges how to apply it. The pilot gave us a reason to try this arrangement. An editing tool can help us preserve a mistake just as faithfully as a discovery.
@@ -111,9 +115,9 @@ Lukasiak reports that most explanations developed in Commonplace started with hi
 
 The pilot tested only the first case. We predicted that a brief wouldn’t block an explicit request to change a named requirement. In fifteen separate trials the agents made all fifteen requested changes and identified which requirement they amended. That leaves a harder question: when a request conflicts with an earlier instruction without mentioning it, how should an editor decide whether to ask for clarification?
 
-We suspect that good judges of finished explanations sometimes discard promising beginnings too early.
+Where should agents look for ideas like this one? We want to compare asking them for suggestions directly with asking them to investigate unexpected disagreements in past work.
 
-We want to compare asking agents for suggestions directly with asking them to investigate unexpected disagreements in past work. We also want to compare choosing immediately with first asking what test or example each idea suggests.
+Which ideas should we pursue? **For the same research budget, we expect to produce more useful knowledge by briefly investigating each idea before choosing than by immediately picking the most convincing proposals.** For instance, we could ask what test or example each idea suggests. That might reveal a promising question hidden in a poor answer, but it would leave less time to pursue the ideas we choose.
 
 Choosing research ideas is itself a kind of screening. A *false positive* can cost us time pursuing an unpromising idea. A *false negative* can cost us a discovery. And here we face our own missing denominator: we can count the ideas that paid off, but [how many did we miss](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md)?
 
