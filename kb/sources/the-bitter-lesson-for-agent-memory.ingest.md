@@ -79,6 +79,18 @@ Rather than predict at write time which facts a future task will need, Tardigrad
 > This essay doesn&#x27;t go deeper into an implementation of this approach and how it performs.
 > --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — A bitter-lesson friendly memory system, closing paragraph
 
+> Run read-only SQL queries directly against the event log.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — single-session log, query
+
+> Run SQLite FTS5 full-text search across events in the log, returning ranked snippets.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — single-session log, search
+
+> It searches for &quot;electronics price&quot; in the event log, spots <code>items_g2</code> and <code>prc_v2</code> around event positions 67-68. Then it runs a query (<code>&quot;SELECT ... FROM events WHERE position &gt;= 76 OR record LIKE &#x27;%prc_v2%&#x27;&quot;</code>) to read the exact post-migration tail.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — CL-Bench, Opus 5.5 with raw logs
+
+> Log plus wiki setup: each task enters the agent, which appends to and searches the event log and produces feedback. After each task, a reflection step reads the event log and the task feedback and writes notes into a wiki, which the agent reads on the next task. The log only setup is the same loop without the reflection step and the wiki.
+> --- `kb/sources/.snapshots/the-bitter-lesson-for-agent-memory.md` @ `sha256:8db4831922fff110b54b559b897a48ca6c4e2ed681b38fac71f84ed6758aa7fb` — Log + wiki setup, figure accessible description
+
 ## Connections Found
 
 DolphinBench supports the distinction in [Preserve evidence without making history the next context](../notes/checklist-for-agentic-memory-systems.md#preserve-evidence-without-loading-history) but qualifies its advice about when to read traces. Finding a user's coffee preference to place an order is ordinary execution, not audit. The agent can read the relevant turn without loading thousands of unrelated ones. The comparison with [Anthropic's memory experiments](./components-of-agent-memory.ingest.md) turns on the baseline: a gain over stateless sessions can reflect access to prior work. Only the comparison with logs already searchable measures the added value of Hatchery's reflection-and-wiki step on its SQL suite.
