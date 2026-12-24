@@ -1,5 +1,5 @@
 ---
-description: "Compares a decision index with searches by wording, speaker and time. Paired tasks test whether the same index helps agents check precedent but not retrieve a recent exchange."
+description: "When an extra index helps an agent find records: compares decision and general-problem indexes with searches by wording, speaker and time, and argues that recurring tasks are easier to anticipate than questions."
 type: types/note.md
 traits: [title-as-claim, has-comparison, has-external-sources]
 tags: [agent-memory, context-engineering, learning-theory]
@@ -36,6 +36,7 @@ This is not a new retrieval principle. Cataloguing already separates the kind of
 | Decision records marked as a group | That it is a decision | Judgment, unless a step such as an approval records it |
 | The same decisions, unmarked | Some of the wording; otherwise the reader must classify texts on each lookup | Nobody |
 | Map of content (a curated page of links on a topic) | The topic | Judgment, which also arranges the entries |
+| Page on a general problem | That the task is a case of that problem | Judgment |
 | Embedding search | Similar wording or meaning | An embedding model |
 
 Four points qualify the table.
@@ -62,6 +63,27 @@ Judgment—by a person or a classifying prompt—assigns categories that capture
 **3. Is it worth preparing in advance?** We can plan to mark decisions without anticipating whether a future agent will ask about archives, access rights or costs. The bet is that the instruction to check precedent will recur even as the questions change. A designer can analyse the choice by listing the operations that need a lookup and what inputs the agent has at that point. Commonplace's [content routing](../reference/content-routing.md)—its table deciding which directory stores each kind of content—does part of this: it justifies each storage location by what already carries the content and which operation reads it. Such analysis opens the choice to criticism; it does not guarantee that the categories are right. A poor set of categories can be replaced while the records still exist, at a cost that grows with the store.
 
 A coarse label has a corresponding limit. Commonplace's note on types observes that directory placement and declared document type add "only a coarse prior" about [what kind of document a hit is](./why-notes-have-types.md); such a prior is weak for judging one hit, yet still narrows where a lookup starts.
+
+## Why tasks may be easier to anticipate than questions
+
+The bet on precedent checks depends on where each clue comes from. The particular question comes from the case at hand: which design, which archive, which change. The reason for looking often comes from the procedure the agent is following, and one procedure covers many cases. Whoever writes "before changing a design, check the decisions" fixes what kind of record every agent following that instruction will look for. Nothing comparable fixes the cases.
+
+This clue is easier to predict because it says less. Knowing that an agent wants a decision doesn't tell us which one, so the agent must still search or read within the group. A designer could instead generate likely questions for each record and index those. An anticipated question can lead straight to the answer, but only if someone asks something close to it.
+
+We therefore expect an index by kind to do better when a procedure recurs while its cases vary. We expect anticipated questions to do better when readers keep asking variants of the same question. This is a conjecture; we have not compared the two.
+
+## When the agent must recognize its problem first
+
+An instruction to check precedent names the kind of record. An index by general problem asks more of the agent: it must recognize that its task is a case of that problem.
+
+Suppose a team credited a new document-review procedure with catching a larger share of errors because it found twice as many. Nobody asked whether there were twice as many to find. Someone files the lesson on a page about comparing detection methods. Later, an agent compares two screening tests for a disease. A text search for "screening" or "sensitivity" may miss a lesson written about errors in documents. But the agent knows it is comparing two ways of detecting something. If it describes its task that way, it can find the page without suspecting that document review is relevant.
+
+This takes two acts of recognition:
+
+- **When the lesson is filed,** someone must see the general problem in the document-review case. That happens once. [Naming the problem](./recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md#naming-amortizes-recognition), with a test for what counts as an instance, lets later readers match their task against the name instead of rediscovering the similarity.
+- **At each lookup,** the agent must describe its own task at the same level. An agent that thinks of its task only as evaluating a cancer test may never open the page. A standing instruction to consult past lessons [doesn't tell it which lesson applies](./fixed-review-rules-must-identify-when-incident-lessons-apply.md).
+
+We therefore expect an index by general problem to improve recall less reliably than an index by a kind the instruction names. A designer can supply part of the missing clue by asking agents to state what general problem they face before they search. To test the explanation, give agents the same screening task with and without that request, and with and without the problem index. The index should help more when the request is present.
 
 ## When an empty result means something
 
@@ -91,19 +113,15 @@ Count lookup costs separately from filing and upkeep. A gain in recall alone can
 
 ## Open questions
 
-**TODO: Why expect it to be easier to anticipate what readers will know than what they will ask?** A designer could generate likely questions for each record and index those instead. At equal preparation cost, compare the two indexes on later tasks unseen during preparation. Do kind labels win when the questions change but the instruction to check precedent recurs? Do anticipated questions win when readers repeatedly ask variants of the same question?
-
-**How do we discover unexpected connections?** An investigator comparing medical screening tests may never think to look for a lesson from document review. We need not wait for someone to formulate the right query. Before Commonplace, the operator tried picking two ideas at random and asking an agent what might follow from combining them in an experiment called DayDreaming.
-
-We have several ways to generate candidate connections. Our present difficulty is [recognizing which ones are worth pursuing](./automated-synthesis-is-missing-good-oracles.md). A connection that looks unpromising at first might lead to a useful explanation after a few more steps. If we reject it immediately, we may mistake a failure of judgment for a failure of the method that generated it.
-
-**TODO:** How can we compare methods of discovering unexpected connections when we cannot reliably evaluate the ideas they produce? How far should we develop an idea before deciding whether to pursue it further?
+- **Do kind labels beat anticipated questions?** At equal preparation cost, compare the two indexes on later tasks unseen during preparation. Include tasks where the questions change but the instruction to check precedent recurs, and tasks where readers repeatedly ask variants of the same question.
+- **How often do agents describe their task at the level of the general problem without being asked?** If they usually do, the request to state it adds little.
 
 ## Scope
 
 - **Stores within one context window.** When the entire store fits alongside the task in one call, reading everything needs no lookup routes.
 - **Low-reuse categories.** Categories consulted too rarely for lookup savings to repay filing lose on net cost even if they improve single-lookup recall.
 - **Incomplete or selective filing.** A selective topic page can prevent a false conclusion of absence by leading the agent to the record. Its omissions make a miss weak evidence of absence.
+- **Connections nobody has noticed.** An index by general problem helps only after someone has recognized the problem and filed a lesson under it. Discovering such connections is a separate difficulty, limited by our ability to [tell which candidates are worth pursuing](./automated-synthesis-is-missing-good-oracles.md).
 - **Following links.** The conjecture covers routes that start a lookup; following a link starts from a record the agent has already reached.
 - **Default ordering.** Pinned or frequently used records can reach the agent without any clue from the task. The conjecture concerns searches directed by the task, not the usefulness of a default reading list.
 - **Automatic context injection.** When a system selects records using task words, file paths or workflow stage, it performs the lookup on the agent's behalf.
@@ -118,3 +136,4 @@ Relevant Notes:
 - [Link-following and search impose different metadata requirements](./link-following-and-search-impose-different-metadata-requirements.md) — contrasts: compares the context each navigation mode gives the reader; this note compares what the reader must bring
 - [Flat memory predicts specific cross-contamination failures that are empirically testable](./flat-memory-predicts-specific-cross-contamination-failures-that-are.md) — contrasts: separates records by lifecycle to prevent contamination, not to match what a reader knows
 - [Why directories despite their costs](./why-directories-despite-their-costs.md) — contrasts: weighs one way of marking groups for human navigation and local rules
+- [Rules can support questions we have not yet thought to ask](./rules-can-support-questions-we-have-not-yet-thought-to-ask.md) — contrasts: prepares premises that can be reused across unknown questions; this note prepares routes for finding records
