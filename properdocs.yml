@@ -1017,6 +1017,7 @@ plugins:
         'theory/a-guard-against-a-conjectured-requirement-removes-the-experiment-that.md': 'theory/even-complete-records-may-not-show-that-we-were-too-cautious.md'
         'theory/a-retained-instruction-preserves-what-testing-selected.md': 'theory/testing-model-generated-instructions-can-yield-a-reusable-choice.md'
         'theory/a-system-can-learn-across-runs-even-when-it-discards-the-program.md': 'theory/rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md'
+        'theory/agent-memory-needs-search-routes-that-match-what-the-agent-knows.md': 'theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md'
         'theory/agent-memory-requirements/activate-behavior-changing-memory.md': 'notes/checklist-for-agentic-memory-systems.md'
         'theory/agent-memory-requirements/adaptation-survey-corroborates-memory-requirements.md': 'theory/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md'
         'theory/agent-memory-requirements/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md': 'theory/adaptation-taxonomies-by-optimization-locus-omit-artifact-governance.md'

@@ -13,7 +13,7 @@ The case for logs comes from Hatchery's article [The bitter lesson for agent mem
 
 ## Raw logs plus search is already a structure
 
-Logs with search are not the unstructured option. They let an agent look things up by wording, time and session. So the question is not whether to have structure, but which routes to provide. We think [agent memory needs search routes that match what the agent knows](../theory/agent-memory-needs-search-routes-that-match-what-the-agent-knows.md) when it comes looking.
+Logs with search are not the unstructured option. They let an agent look things up by wording, time and session. So the question is not whether to have structure, but which routes to provide. We think [agent memory needs search routes that match what the agent knows](../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md) when it comes looking.
 
 Often it does not know the wording. An agent about to change a design knows that it should check for an earlier decision, but not how that decision was phrased. Suppose decisions, known failures, procedures and user preferences are each marked as such, by a directory, a file name or a field. This sounds too trivial to mention, which may be why it goes unnoticed. It helps in three ways:
 

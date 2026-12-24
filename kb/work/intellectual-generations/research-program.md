@@ -6,7 +6,7 @@ status: draft
 source_notes:
   - kb/reference/commonplace-declared-frame.md
   - kb/notes/are-searchable-raw-logs-enough-for-agent-memory.md
-  - kb/theory/agent-memory-needs-search-routes-that-match-what-the-agent-knows.md
+  - kb/theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md
   - kb/theory/shorter-learning-loops-can-accelerate-discovery.md
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
   - kb/theory/competing-causal-theories-can-guide-distinguishing-experiments.md
@@ -104,7 +104,7 @@ How much of that saving can we achieve outside mathematics? Suppose an agent can
 
 First it has to know what to look for. An agent considering a design change may want to check whether an earlier decision rules it out. It knows it’s looking for a decision, but it may have no idea how that decision was phrased.
 
-We could make its job easier by keeping an index of decisions. But notice what we’ve done. We’ve started organizing knowledge around [what future investigators will know when they come looking for it](../../theory/agent-memory-needs-search-routes-that-match-what-the-agent-knows.md).
+We could make its job easier by keeping an index of decisions. But notice what we’ve done. We’ve started organizing knowledge around [what future investigators will know when they come looking for it](../../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md).
 
 **We can’t anticipate all the questions future investigators will ask. But we may be able to anticipate what they’ll know when they start looking for an answer.**
 
