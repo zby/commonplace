@@ -11,7 +11,7 @@ An agent about to change a design asks, “Did we ever rule this out?” Another
 
 A **lookup route** narrows the store by an attribute the reader supplies. Searchable raw logs already provide structured access. An agent can try several text queries and filter by captured fields such as time, session and speaker. A decision index adds a route by kind: it identifies records that state decisions, leaving the original logs available.
 
-Our statistical conjecture is that the same index improves recall more when the task supplies the attribute it indexes than when the task supplies a different attribute already searchable in the logs. Recall is the fraction of applicable records the agent finds. For stores too large to read in full at each lookup, we make two predictions at each model tier:
+We expect an index to improve recall more when it lets the agent search by something it knows but couldn't use to search the logs. A decision index should therefore help the first agent more than the second. The first knows it wants a decision, but raw logs don't mark which records are decisions. The second knows who spoke and when, and can already search the logs by both. This is a statistical conjecture: it concerns average recall across many lookups, not every lookup. Recall is the fraction of applicable records the agent finds. For stores too large to read in full at each lookup, we make two predictions at each model tier:
 
 - **Checking precedent.** When a proposed change paraphrases an earlier decision, adding a decision index should raise recall.
 - **Retrieving a recent exchange.** When the task names a speaker and a recent time period, we expect no recall gain from the same index, even when the exchange contains a decision.
