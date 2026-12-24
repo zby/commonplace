@@ -20,15 +20,15 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 > **Draft for discussion.** Everything may change. We welcome [questions and criticism](https://github.com/zby/commonplace/discussions).
 
-Language models let us attempt intellectual tasks before we know how to specify what a good solution would be. We can ask an AI agent to find a weakness in an argument without having an algorithm for finding weaknesses. The limits of our understanding become apparent when the agent overlooks a flaw and we want to [correct the mistake once and for all](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md).
+**Commonplace is a research program about how people and AI agents can organize open-ended knowledge work.** A particular assignment can be precise. What makes the work open-ended is that we can’t specify in advance all the problems worth solving, what we’ll need to know or how to investigate them. Our [practical aim](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is to produce more useful knowledge, with better reasons to trust it, for the human judgment we spend.
+
+Language models let us attempt intellectual tasks before we know how to specify what a good solution would be. Even if we have no algorithm for finding weaknesses in arguments, we can ask an AI agent to find one. The limits of our understanding become apparent when the agent overlooks a flaw and we want to [correct the mistake once and for all](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md).
 
 Suppose we ask an agent to criticize this argument: “Our new review procedure found twice as many errors. It must be better.” The agent objects that we may have reviewed more documents. We tell it the number was the same. Now it accepts the conclusion. We point out that the documents might have contained twice as many errors to begin with and ask the agent to remember the correction.
 
 The lesson we want it to remember is that finding more errors needn’t mean catching a larger fraction of them. We’d like it to raise the same objection if a doctor credits a new screening procedure with detecting more cases of a disease that has become more common. Yet a search for past discussions of medical screening would give it little reason to look at a note about reviewing documents.
 
-This is how a practical problem of agent memory becomes a research problem. To make good use of experience, someone has to work out what two mistakes have in common, express the lesson in a form another investigator can use, and find out whether it actually helps on a new problem.
-
-**Commonplace is a research program about how people and AI agents can organize open-ended knowledge work.** A particular assignment can be precise. What makes the work open-ended is that we can’t specify in advance all the problems worth solving, what we’ll need to know or how to investigate them. Our [practical aim](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is to produce more useful knowledge, with better reasons to trust it, for the human judgment we spend.
+This is how a practical problem of agent memory becomes a research problem. To teach another investigator a lesson that transfers from document review to medical screening, we have to work out what the two mistakes have in common. Then we can test whether the lesson helps on a new problem.
 
 ## What can a system learn without changing its models?
 
@@ -42,9 +42,9 @@ Our first conjecture is that **revising the knowledge, instructions and programs
 
 For some tasks we suspect this approach may be preferable even when we can update the weights. We can inspect and correct a written explanation, and the next investigator can [try the correction immediately](../../theory/shorter-learning-loops-can-accelerate-discovery.md). But the text alone won’t tell us how the model will interpret it. And the system may have to [find and interpret it afresh](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) hundreds of times.
 
-To test whether revisions to the wiki keep paying off, we could give fresh sessions of the same model identical assignments on new problems. We’d vary which version of the wiki they can consult. Keeping the instructions fixed matters: the researcher who built the wiki may also have become better at directing agents.
+To test whether revisions to the wiki keep paying off, we could choose new problems independently of the revisions, including some that require earlier lessons. We’d give fresh sessions of the same model the same mix of problems and vary which version of the wiki they can consult. Keeping the instructions fixed matters: the researcher who built the wiki may also have become better at directing agents.
 
-We’d count the work of finding, applying and maintaining the knowledge. If successive revisions stop producing gains after those costs, that would count against our conjecture for this work. A stronger model might also reconstruct from the original records what earlier models needed spelled out. That would change what’s worth keeping. Establishing an advantage over training the model would require a separate comparison with an actual weight update.
+We’d count the work of finding, applying and maintaining the knowledge. If net gains level off, that would count against further wiki revisions under those instructions. It would leave open whether revising the instructions or programs could produce further gains. A stronger model might also reconstruct from the original records what earlier models needed spelled out. That would change what’s worth keeping. Establishing an advantage over training the model would require a separate comparison with an actual weight update.
 
 ## What is worth remembering?
 
@@ -54,17 +54,17 @@ Suppose a team skips software tests when an edit changes only documentation. The
 
 The team could record an exception: run the tests when the README changes. It could also record why: a documentation file can affect the build if the packaging program uses it. When the team changes its packaging software, that explanation suggests checking which files the new program reads, before another edit breaks anything.
 
-A capable agent might infer the same thing from the incident alone. We’d like to [compare investigators given an explanation with others given good examples and searchable records](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). We expect the explanation to help most when a relationship survives the change but several different explanations fit the old examples. We’d count how many new observations each group needs to decide equally reliably when to run tests and when to skip them. If the records alone repeatedly do as well under those conditions, that would count against our conjecture. We’d also test changes that break the relationship, to see how long an obsolete explanation leads investigators astray.
+A capable agent might infer the same thing from the incident alone. We’d like to [compare investigators given an explanation with others given good examples and searchable records](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). We expect the explanation to help most when a relationship survives the change but several different explanations fit the old examples. We’d count how many new observations each group needs to reach the same level of accuracy. We’d measure accuracy separately for edits that require tests and those that don’t. If the records alone repeatedly do as well under those conditions, that would count against our conjecture. We’d also test changes that break the relationship, to see how long an obsolete explanation leads investigators astray.
 
 ## Why we study science
 
 Scientists have long had to decide what an observation establishes, which explanations deserve criticism and what others can safely build on. Science is our primary model because it organizes that work across generations and because its methods have themselves been extensively studied. We also look at how businesses and other systems using AI agents solve similar problems.
 
-Philosophy of science helps us formulate the problem. Consider the distinction between an observation that fits an explanation and one that [distinguishes it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md). In our opening example, the agent might routinely accept comparisons whenever the two document counts are equal. Or it might tend to agree with a user who has just answered its objection. The same mistake fits both explanations. Teaching the agent about rates addresses only the first.
+Philosophy of science helps us formulate the problem. Consider the distinction between an observation that fits an explanation and one that [distinguishes it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md). In our opening example, the agent might routinely accept comparisons whenever the two document counts are equal. Or it might tend to agree with a user who has just answered its objection. The same mistake fits both explanations. Teaching the agent about rates targets the first explanation but might help in either case.
 
-The distinction suggests an experiment. Tell the agent that the document counts were equal, once in the original question and once in response to its objection. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. Our problem has changed from how to make the agent remember a rule to how to tell which correction it needs.
+The distinction suggests an experiment. In one session, include the equal document counts in the opening question. In another, give it that information only after it objects. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. Our problem has changed from how to make the agent remember a rule to how to tell which correction it needs.
 
-We can also experiment with how investigators work together. Reading a colleague’s review might help a critic follow up a clue or make it harder to notice a shared assumption. We can give fresh sessions of the same model the same material and vary whether the second critic sees the first review. For the same amount of computation, do two critics catch more errors than one? How much time do people spend checking false alarms?
+We can also experiment with how investigators work together. Reading a colleague’s review might help a critic follow up a clue or make it harder to notice a shared assumption. We can give fresh sessions of the same model the same material and vary whether the second critic sees the first review. For the same amount of computation, does seeing the first review help the second critic catch errors the first missed? How much time do people spend checking false alarms in each case?
 
 ## Building instruments for our own research
 
@@ -91,9 +91,9 @@ We now [keep a brief alongside some documents](../../reference/adr/092-write-bri
 
 ## How we choose what to investigate next
 
-A conjecture should change what we try. But a practical difficulty can give us a direction before we have a conjecture. Our current priority comes from wanting to make faster progress on our own research.
+A conjecture should change what we try. But a practical difficulty can give us a direction before we have a conjecture. Our current priority starts with one such difficulty: agents can already suggest more ideas than we have time to pursue.
 
-Lukasiak reports that most explanations developed in Commonplace started with his intuitions. Agents helped develop, criticize and apply them. We’d like agents to originate more of the ideas we develop. But they can already produce more suggestions than we can pursue. Can they also help us recognize which ones deserve work?
+Lukasiak reports that most explanations developed in Commonplace started with his intuitions. Agents helped develop, criticize and apply them. We’d like agents to originate more of the ideas we develop. Can they also help us recognize which ones deserve work?
 
 **An idea can be worth developing even when we already know what’s wrong with it.** Imagine proposing that an editor should preserve every requirement in a brief. We’d reject the rule because researchers change their minds. But it points to a useful distinction between a deliberate change of mind and an accidental conflict.
 
@@ -101,7 +101,7 @@ The pilot tested only the first case. We predicted that a brief wouldn’t block
 
 We suspect a good judge of finished explanations might discard promising beginnings before anyone works out what question they suggest.
 
-We want to compare asking agents for suggestions directly with asking them to investigate unexpected disagreements in past work. We also want to compare choosing immediately with first asking what test or example each idea suggests. Developing one idea costs time we could spend on another. And because [rejecting an idea can prevent us from finding out what we missed](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md), we want to pursue a sample of the rejected ones too.
+We want to compare asking agents for suggestions directly with asking them to investigate unexpected disagreements in past work. We also want to compare choosing immediately with first asking what test or example each idea suggests. Because [rejecting an idea can prevent us from finding out what we missed](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md), we want to pursue a sample of the rejected ones too.
 
 If choosing immediately consistently produces as much useful knowledge for comparable effort, we’ll have little reason to delay. The design is still open. We’d especially welcome suggestions for recognizing a useful contribution when it changes the problem we set out to solve.
 
