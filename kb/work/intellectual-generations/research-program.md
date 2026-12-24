@@ -20,106 +20,122 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 > **Draft for discussion.** Everything may change. We welcome [questions and criticism](https://github.com/zby/commonplace/discussions).
 
-**Commonplace studies how people and AI agents can organize open-ended knowledge work.** We can’t specify in advance all the problems worth solving, what we’ll need to know or how to investigate them. Our [aim](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is more useful knowledge, with better reasons to trust it, for the human judgment we spend.
+**Commonplace is a research program about how people and AI agents can organize open-ended knowledge work.** A particular assignment can be precise. What makes the work open-ended is that we can’t specify in advance all the problems worth solving, what we’ll need to know or how to investigate them. Our [practical aim](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is to produce more useful knowledge, with better reasons to trust it, for the human judgment we spend.
 
-We can ask an agent to find a flaw in an argument even if we have no algorithm for doing so. Suppose we give it this one:
+We can ask an AI agent to find a weakness in an argument even when we have no algorithm for doing so. Suppose we give it this argument:
 
 > Our new review procedure found twice as many errors. It must be better.
 
-The agent asks whether we reviewed more documents. We say no. Now it accepts the conclusion.
+The agent asks whether we reviewed more documents. We tell it the number was the same. Now it accepts the conclusion.
 
 **Twice as many errors out of how many?** If the documents contained twice as many errors to begin with, we caught exactly the same fraction. The agent missed the denominator.
 
 An information retrieval researcher might ask, *Did recall improve?* A doctor whose new screening procedure detects more cases faces the same question: *Did sensitivity improve?*
 
-What would it take to [correct the agent’s mistake once and for all](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md), so it asks the doctor, “More cases out of how many actual cases?”
+What would it take to [correct the agent’s mistake once and for all](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md)? We’d like it to recognize the missing denominator even when the subject changes from document review to medical screening.
 
-A project can accumulate more knowledge than an agent can read in one session, so it has to search. But a search for medical screening is unlikely to turn up a note about document review. To give agents a useful memory, we have to work out what the two mistakes have in common and test whether the lesson transfers.
+Suppose we wrote an excellent explanation of the mistake. What would lead an agent investigating medical screening to look for it in a discussion of document review?
+
+We started by trying to give agents a useful memory. Now we have to work out what the two problems have in common and how to teach a lesson that transfers from one to the other.
 
 ## Where should we invest in continual learning?
 
-A team can add “Out of how many?” to its review checklist. We can give an agent the very document that explains how to criticize a comparison and ask it to conduct the next review. We needn’t translate the method into code or change the model.
+After a reviewer misses the denominator, a team adds “Out of how many?” to its review checklist. The team can change how it works even if no one acquires a new skill.
 
-In Commonplace, the team includes people and agents who share a wiki, instructions and programs. We say the system *learns* when a change it retains alters what it does later. Whether the work improves is a separate question.
+With AI agents, **a document written to explain a method can also help implement it**. A programmer who reads about a new algorithm usually has to translate it into code before the program can use it. We can give an agent the very document that explains how to criticize a comparison and ask it to conduct the review.
+
+In Commonplace, people, language models, a shared wiki, instructions and programs all contribute to the work. We say the system learns when a change it retains alters what it does later. Whether the change improves the work is a separate question.
 
 **Our first conjecture.** For a substantial part of open-ended intellectual work, we expect greater returns from improving how systems acquire, criticize and reorganize explicit knowledge than from improving how they update their models’ weights.
 
-We’d favor explicit knowledge when **the lesson from one investigation becomes the subject of the next**. Another reviewer can challenge our reasoning about document counts, extend it to screening or [try a correction immediately](../../theory/shorter-learning-loops-can-accelerate-discovery.md).
+We’d favor explicit knowledge when the lesson from one investigation becomes the subject of the next. Suppose we try our new checklist and the agent still asks how many *documents* we reviewed. Now we can see the ambiguity in our own advice. Would it help to ask instead, “What fraction of all the errors did each procedure catch?”
 
-Reading the guidance won’t tell us how a model will interpret it. The two investments can complement each other: training might make the model a better critic of written explanations. And if reviewers apply the same lesson thousands of times, training may save them the cost of [finding and interpreting it afresh](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md).
+We can try the revised instruction without waiting to retrain the model. When the result of one experiment suggests the next, [shortening the time between experiments can accelerate discovery](../../theory/shorter-learning-loops-can-accelerate-discovery.md).
 
-**How would we tell?** To isolate the effect of wiki revisions, we could give fresh sessions of the same model different versions of the wiki. We’d choose new problems independently of the revisions and hold instructions fixed so we don’t credit the wiki for gains from better prompting. Which revisions pay off may depend on the model: a stronger one might reconstruct from the records what earlier models needed spelled out.
+Training and written guidance can also complement each other. We might train agents to spot ambiguities in the instructions we write. Or we might train the model to apply a well-tested rule without the checklist, saving the [cost of finding and interpreting it](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) on every review.
 
-To compare investments, we’d give two teams reviewing research papers the same starting system, past reviews and budget for development and use. One team would improve how it trains the model on past reviews. The other would improve how reviewers turn past mistakes into shared guidance. On new papers, who catches more consequential errors? How much human judgment goes into upkeep and checking findings? We’d reconsider if training consistently gave better returns even in fields where reviewers often rethink earlier lessons.
+**Where would you spend the next month?** Suppose two teams use agents to review research papers. Both start with the same system and the same past reviews. One proposes to improve its method for training the model on past reviews. The other wants to turn past mistakes into guidance that reviewers can test and revise.
+
+We’d give the teams comparable budgets for development and use. On new papers, which team catches more consequential errors? How much human judgment goes into maintaining the system and checking its findings? We’d reconsider our conjecture if training consistently gave better returns even in fields where reviewers often have to rethink earlier lessons.
 
 ## What is worth remembering?
 
-A team skips software tests when an edit changes only documentation. Then a change to the README breaks the build. The packaging program reads that file.
+Suppose a team skips software tests when an edit changes only documentation. Then a change to the README breaks the build. The program that assembles the software package reads that file.
 
-- **Remember the exception:** run the tests when the README changes.
-- **Remember the reason:** a documentation file can affect the build if the packaging program uses it.
+The team could record either of two rules:
 
-When the team switches packaging programs, the explanation suggests what to investigate: *which files does the new program read?* But a capable agent might infer that from the incident alone.
+- **Remember the exception.** Run the tests when the README changes.
+- **Remember the reason.** Run the tests when a change affects a file the packaging program uses, even if it’s documentation.
+
+If the README is the only documentation file the program reads, the two rules give the same advice on every documentation edit. Now the team switches to a new packaging program. The second rule suggests a question the first doesn’t: *which files does the new program read?*
+
+Suppose it reads three other documentation files. One look at its configuration could tell us to test changes to all three before we’ve seen a single build fail.
 
 **Our second conjecture.** When an underlying relationship survives a change, we expect investigators who retain an explanation of it to need fewer new observations to adapt, on average, than equally capable investigators who [reconstruct it from examples and searchable records](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md).
 
-We expect the largest advantage when several explanations fit the old examples. How many new observations does each group need to reach the same accuracy? We’d score decisions separately for edits that require tests and those that don’t. If records alone repeatedly do as well under those conditions, we’d reconsider. When the relationship breaks, we’d ask how long an obsolete explanation leads investigators astray.
+A capable agent might think to check the configuration from the incident alone. As models improve, some explanations we take pains to record may cease to be worth keeping.
+
+We expect the largest advantage when several explanations fit the old examples. That’s where we’d put the conjecture to the test. Do investigators with the records alone reach the same accuracy with just as few new observations? If they repeatedly do, we’d reconsider. We’d also like to know how long an obsolete explanation leads investigators astray when the relationship breaks.
 
 ## Why we study science
 
-Scientists have to decide what an observation establishes and what others can safely build on. Science is our primary model because it organizes that work across generations and its methods have been extensively studied. We also look at how businesses and other teams using AI agents solve similar problems.
+A scientist can criticize an explanation proposed by someone who died centuries ago. Science is our primary model for organizing inquiry across generations. Its methods have themselves been extensively studied, so we can draw on that work when deciding what to try with agents.
 
-Philosophy of science gives us a practical distinction: an observation can fit an explanation without [distinguishing it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
+Philosophy of science helps us formulate the problem. Consider the distinction between an observation that fits an explanation and one that [distinguishes it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
 
-**Why did the agent miss the denominator?** Perhaps it thinks equal document counts make the comparison fair. Or perhaps it’s too eager to agree once we’ve answered its first objection. The same mistake fits both hypotheses. A reminder to check the denominator might help either way.
+**Why did the agent miss the denominator?** Perhaps it thinks equal document counts make the comparison fair. Or perhaps it’s too eager to agree with us once we’ve answered its first objection, a tendency known as *sycophancy*. The same mistake fits both hypotheses. A reminder to check the denominator might help in either case.
 
-Try giving the agent the document counts up front in some sessions and only after it objects in others. If it accepts the argument mainly after the exchange, we have reason to investigate the conversation itself. We started out asking how to make the agent remember a rule. Now we’re asking how to tell which correction it needs.
+The competing hypotheses suggest an experiment. In one session, include the equal document counts in the opening question. In another, give it that information only after it objects. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. Our problem has changed from how to make the agent remember a rule to how to tell which correction it needs.
 
-**Should reviewers work independently?** A colleague’s review might supply a clue or make a shared assumption harder to question. Give fresh sessions of the same model the same paper and vary whether the second critic sees the first review. For the same computation, which arrangement catches more errors the first critic missed? How long do people spend checking false alarms?
+We can also experiment with how investigators work together. **Should reviewers work independently?** Reading a colleague’s review might help us follow up a clue we would otherwise have missed. It might also make it harder to question an assumption we now share.
+
+With AI agents we can repeat the review of the same paper using fresh sessions of the same model. We can change just one thing: whether the second critic sees the first review. For the same amount of computation, which arrangement catches more errors the first critic missed?
 
 ## Building instruments for our own research
 
-We build tools based on our theories and use them to criticize those same theories. Take the way we edit our wiki.
+We build tools based on our theories and use them to develop and criticize those same theories. One example is the way we edit our wiki.
 
-An editor can shorten a research note, keep its conclusion and cut the qualification that makes it defensible. Would a **brief** listing what the document must keep or exclude prevent that?
+Suppose an editor shortens “We expect this to work when the underlying relationship survives” to “We expect this to work.” The sentence is shorter and the conjecture is different.
 
-In a [pilot on ten documents](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), agents tackled requests such as cutting a document to 60% of its length. We tried each of four arrangements twice per document. Other agents checked each requirement without knowing what the editor had received. All used Claude Opus models.
+Would an agent doing the editing preserve more of the writer’s requirements if given a **brief** stating what the document must keep or exclude?
 
-The clearest difference concerned requirements editors couldn’t readily infer from the document and surrounding material. Each completed edit gave us several such requirements to check.
+In a [pilot on ten documents](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
+
+We tried each of four arrangements twice on each document. The clearest difference concerned requirements that editors couldn’t readily infer from the document and its surrounding material. Each completed edit gave us several requirements to check.
 
 | What the editor received | Edits completed | Violations / checks of those requirements |
 |---|---:|---:|
 | No brief | 19 of 20 | 14 / 78 |
-| One-sentence summary | 20 of 20 | 13 / 80 |
+| One-sentence summary of the original brief | 20 of 20 | 13 / 80 |
 | Full original brief | 20 of 20 | 5 / 80 |
 | Brief reconstructed by another agent from the document and pages linking to it | 19 of 20 | 6 / 78 |
 
-Among completed edits, we counted 14 violations in 78 checks without a brief and 5 in 80 with the full brief. The reconstructed brief did nearly as well. The differences rest on a handful of violations in documents with unusually careful briefs.
+The full brief helped more than a one-sentence reminder. What surprised us was how close the reconstructed brief came to the original. We’d judged these requirements hard to infer from the documents. Had we underestimated what an agent could infer when that was its only job? The comparison rests on a handful of violations in documents with unusually careful briefs.
 
-**A failed prediction.** We expected a one-sentence reminder to help editors preserve the central claim even if they lost qualifications. But even without a brief, editors almost always kept the claim. There was little room for the reminder to help.
+**A failed prediction.** We expected the reminder to help editors preserve the central claim even if they lost some qualifications. But among completed edits, even editors without a brief almost always kept the claim. There was little room for the reminder to help.
 
-**What counts as failure?** Two editors asked for clarification instead of completing the edit. Our protocol treated questions as valid responses but counted incomplete edits as total failures. After seeing the results, Zbigniew Lukasiak, who directs Commonplace, chose completed edits as the main comparison. Counting both questions as failures on every requirement makes the reminder look better than no brief and the reconstructed brief worse than the original.
+**What counts as failure?** Two agents asked for clarification instead of completing the edit. Our protocol treated questions as valid responses but also counted incomplete edits as total failures. After seeing the results, Zbigniew Lukasiak, the researcher directing Commonplace, chose to report completed edits as the main comparison. Counting both responses as failures across all requirements instead makes the one-sentence reminder look better than no brief and the reconstructed brief worse than the original.
 
-We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks the pairing. The editor judges how to apply the brief. The same tool can preserve a mistake as faithfully as a discovery.
+We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired, but the agent doing the editing has to judge how to apply the brief. An editing tool can help us preserve a mistake just as faithfully as a discovery.
 
 ## How we choose what to investigate next
 
-A conjecture should change what we try. But a practical difficulty can give us direction before we have a conjecture. Agents already suggest more ideas than we can pursue. Yet Lukasiak reports that most explanations developed in Commonplace started with his intuitions. Our current priority is to find out how agents can help both originate promising ideas and recognize them.
+A conjecture should change what we try. But a practical difficulty can give us a direction before we have a conjecture. Our current priority starts with one such difficulty: agents can already suggest more ideas than we have time to pursue.
 
-An idea can be worth developing even when we know what’s wrong with it. Take the rule that *an editor should preserve every requirement in a brief*. Researchers change their minds. But the rule raises a useful question: **how can an editor tell a deliberate change of mind from an accidental conflict?**
+Lukasiak reports that most explanations developed in Commonplace started with his intuitions. Agents helped develop, criticize and apply them. We’d like agents to originate more of the ideas we develop. Can they also help us recognize which ones deserve work?
 
-The pilot included fifteen separate trials where we explicitly asked editors to change a named requirement. All fifteen made the change and identified the requirement they amended, as predicted. What if the request conflicts with an earlier instruction without mentioning it? When should the editor ask for clarification?
+**An idea can be worth developing even when we already know what’s wrong with it.** Consider the proposal that an editor should preserve every requirement in a brief. We know immediately why that’s wrong: researchers change their minds.
 
-**Where should agents look for ideas like this one?** We want to compare asking for suggestions directly with asking agents to investigate unexpected disagreements in past work.
+But give the proposal another minute. When a new request contradicts an earlier instruction, how can the editor tell whether the researcher has changed their mind or simply forgotten the instruction? When should it ask for clarification?
 
-**Our conjecture about choosing ideas.** For the same research budget, we expect to produce more useful knowledge by briefly investigating each idea before choosing than by immediately picking the most convincing proposals. Asking what test or example each idea suggests might reveal a good question hidden in a poor answer. It also leaves less time to pursue the ideas we choose.
+**Our conjecture about choosing ideas.** For the same research budget, we expect to produce more useful knowledge by briefly investigating each idea before choosing than by immediately picking the most convincing proposals. We could start by asking what test or example each idea suggests. The cost is less time to pursue the ideas we choose.
 
-Choosing ideas is itself a kind of screening. Here’s our own **missing denominator**: we can count the ideas that paid off, but [how many did we miss](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md)?
+Choosing research ideas is itself a kind of screening. We notice when we waste a month pursuing a bad idea. We may never find out that an idea we rejected would have led to a discovery.
 
-The analogy has a limit. Screening looks for a disease that’s already there. An idea’s value may depend on how we develop it. So we want to give a sample of rejected ideas as much attention as the ones we choose.
+Here’s our own **missing denominator**: we can count the ideas that paid off, but [how many did we miss](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md)?
 
-If choosing immediately consistently yields as much useful knowledge for comparable effort, we’ll have little reason to delay.
+The analogy has a limit. A screening test looks for a disease that’s already there. What an idea is worth may depend on how we develop it. So we want to put comparable effort into developing a sample of the ideas we’d otherwise reject.
 
-The design is still open. How should we recognize a useful contribution when it changes the problem we set out to solve?
+If choosing immediately consistently produces as much useful knowledge for comparable effort, we’ll have little reason to delay. The design is still open. We’d especially welcome suggestions for recognizing a useful contribution when it changes the problem we set out to solve.
 
-**Try it in your field.** Give an agent an idea you set aside and your reasons for rejecting it. Ask what question would still be worth answering. What did the agent notice? What did you have to supply from experience? We’d especially like to hear what, if anything, you investigated differently as a result.
+**Try it in your field.** Take an idea you set aside, give an agent the reasons you rejected it and ask what question would still be worth answering. What did the agent notice? What did you have to supply from experience? We’d especially like to hear what, if anything, you investigated differently as a result.
