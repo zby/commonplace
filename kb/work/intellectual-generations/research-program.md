@@ -38,13 +38,13 @@ We started by trying to give agents a useful memory. A project can accumulate fa
 
 In Commonplace, people, language models, a shared wiki, instructions and programs all contribute to the work. We say the system learns when a change it retains alters what it does later. Whether the change improves the work is a separate question.
 
-Our first conjecture is that **revising the knowledge, instructions and programs we share can keep improving our work over many investigations, even with the model’s weights fixed**. We mean successive gains, not just one improvement that lasts.
+Our first conjecture is that **revising the knowledge, instructions and programs we share can keep improving our work over many investigations, even with the model’s weights fixed**.
 
-For some tasks we suspect this approach may be preferable even when we can update the weights. We can inspect and correct a written explanation, and the next investigator can [try the correction immediately](../../theory/shorter-learning-loops-can-accelerate-discovery.md). But the text alone won’t tell us how the model will interpret it. And the system may have to [find and interpret it afresh](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) hundreds of times.
+We suspect that for some tasks this approach is preferable even when we can update the weights. We can inspect and correct a written explanation, and the next investigator can [try the correction immediately](../../theory/shorter-learning-loops-can-accelerate-discovery.md). But the text alone won’t tell us how the model will interpret it. And the system may have to [find and interpret it afresh](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) hundreds of times.
 
 To test whether revisions to the wiki keep paying off, we could choose new problems independently of the revisions, including some that require earlier lessons. We’d give fresh sessions of the same model the same mix of problems and vary which version of the wiki they can consult. Keeping the instructions fixed matters: the researcher who built the wiki may also have become better at directing agents.
 
-We’d count the work of finding, applying and maintaining the knowledge. If net gains level off, that would count against further wiki revisions under those instructions. It would leave open whether revising the instructions or programs could produce further gains. A stronger model might also reconstruct from the original records what earlier models needed spelled out. That would change what’s worth keeping. Establishing an advantage over training the model would require a separate comparison with an actual weight update.
+We’d count the work of finding, applying and maintaining the knowledge. If net gains level off, that would count against further wiki revisions under those instructions. A stronger model might also reconstruct from the original records what earlier models needed spelled out. That would change what’s worth keeping. Establishing an advantage over training the model would require a separate comparison with an actual weight update.
 
 ## What is worth remembering?
 
@@ -87,7 +87,7 @@ The original brief helped more than a one-sentence reminder. The difference rest
 
 The two missing edits raised a question about our own methods. Both agents asked for clarification. Our protocol treated questions as valid responses but also counted incomplete edits as total failures. After seeing the results, Zbigniew Lukasiak, the researcher directing Commonplace, chose to report completed edits as the main comparison. Counting both responses as failures across all requirements instead makes the one-sentence reminder look better than no brief and the reconstructed brief worse than the original.
 
-We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired. The agent doing the editing reads the brief and judges how to apply it. The pilot gave us a reason to try this arrangement. It didn’t establish that the requirements were wise. An editing tool can help us preserve a mistake just as faithfully as a discovery.
+We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired. The agent doing the editing reads the brief and judges how to apply it. The pilot gave us a reason to try this arrangement. An editing tool can help us preserve a mistake just as faithfully as a discovery.
 
 ## How we choose what to investigate next
 
@@ -99,7 +99,7 @@ Lukasiak reports that most explanations developed in Commonplace started with hi
 
 The pilot tested only the first case. We predicted that a brief wouldn’t block an explicit request to change a named requirement. In fifteen separate trials the agents made all fifteen requested changes and identified which requirement they amended. That leaves a harder question: when a request conflicts with an earlier instruction without mentioning it, how should an editor decide whether to ask for clarification?
 
-We suspect a good judge of finished explanations might discard promising beginnings before anyone works out what question they suggest.
+We suspect that good judges of finished explanations sometimes discard promising beginnings too early.
 
 We want to compare asking agents for suggestions directly with asking them to investigate unexpected disagreements in past work. We also want to compare choosing immediately with first asking what test or example each idea suggests. Because [rejecting an idea can prevent us from finding out what we missed](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md), we want to pursue a sample of the rejected ones too.
 
