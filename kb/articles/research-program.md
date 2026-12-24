@@ -64,7 +64,7 @@ We can’t anticipate all the questions future investigators will ask. But we ma
 
 There are many appealing arguments for simpler approaches. Why maintain a wiki when agents can [search the logs of past sessions](../notes/are-searchable-raw-logs-enough-for-agent-memory.md)? Why invest in organizing knowledge when models will soon have much larger context windows?
 
-**Where do these arguments hold, and where do they break down?** Sometimes a simpler approach really is enough. Sometimes it turns out to need much of what it was supposed to make unnecessary. A proposal to replace organized knowledge with searchable logs, for example, may end up introducing an elaborate system of indexes.
+**Where do these arguments hold, and where do they break down?** Sometimes a simpler approach really is enough. Sometimes the work it promised to save comes back in another form. A proposal to replace organized knowledge with searchable logs, for example, may end up introducing an elaborate system of indexes.
 
 We want to subject our own proposal to the same scrutiny. We hope shared wikis can become as natural a starting point for organizing knowledge work as relational databases are for organizing application data. How widely could we recommend them? Where would other approaches work better, and where would they complement the wiki?
 
