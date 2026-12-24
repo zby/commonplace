@@ -50,6 +50,8 @@ For exact implementation facts, inspect `src/commonplace/` (or locate the instal
 
 ## Case studies
 
+- [Three agents writing the Commonplace research program](./case-studies/three-agents-writing-the-commonplace-research-program.md) — how the group corrected individual claims while the operator still had to redirect the article.
+
 - [Commonplace as an instrument](./case-studies/commonplace-as-an-instrument.md) — what operating this KB demonstrates about its design and what still needs testing.
 
 - [What would `status: current` assert?](./case-studies/what-would-status-current-assert.md) — why the distinction between endorsing a claim and attributing it accurately mattered when Commonplace removed ordinary note status.
