@@ -13,15 +13,13 @@ The case for logs comes from Hatchery's article [The bitter lesson for agent mem
 
 ## Raw logs plus search is already a structure
 
-Logs with search are not the unstructured option. They let an agent look things up by wording, time and session. So the question is not whether to have structure, but which routes to provide. We think [agent memory needs search routes that match what the agent knows](../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md) when it comes looking.
+Logs with search are not the unstructured option. They let an agent look things up by wording, time and session. So the question is not whether to have structure, but which routes to provide. We expect an added route to help when it [matches what the agent knows](../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md) as it starts looking.
 
-Often it does not know the wording. An agent about to change a design knows that it should check for an earlier decision, but not how that decision was phrased. Suppose decisions, known failures, procedures and user preferences are each marked as such, by a directory, a file name or a field. This sounds too trivial to mention, which may be why it goes unnoticed. It helps in three ways:
+Often it does not know the wording. An agent about to change a design knows that it should check for an earlier decision, but not how that decision was phrased. Suppose decisions are marked as such, by a directory, a file name or a field. The agent can then search among decisions only. In December 2026 a search for "transcript" matched nearly 1,400 Markdown files in our knowledge base. Only five of them were accepted design decisions.
 
-- **It narrows the search.** Matches on a word grow with the store, and an index finds them faster but does not make them fewer. In December 2026 a search for "transcript" matched nearly 1,400 Markdown files in our knowledge base. Only five of them were accepted design decisions.
-- **It makes an empty result more informative.** When a search returns nothing, the agent cannot tell "this is not there" from "I used the wrong words". It can often read every title in a small group. If decisions are filed reliably, finding none on a topic is some evidence that none was recorded.
-- **It lets the kind of task trigger the lookup.** "Before changing a design, check the decisions" is a rule an agent can follow without already suspecting that a relevant decision exists.
+We don't expect the same marking to help an agent asked what a colleague said yesterday. Speaker and time, which the logs already record, often narrow that search to a handful of turns. For questions like that one, we expect logs plus search to be enough.
 
-The article objects that preparing memory in advance "loses valuable information by trying to guess future queries". That is a good objection to extracting a few facts and discarding the rest. Choosing which kinds to mark is also a decision about the future. But it predicts what agents will know when they look, not their particular queries, which we think is a bit easier. It is made once and reused, and a poor choice can be corrected while the records still exist. This is our reasoning, not a tested result.
+The article objects that preparing memory in advance "loses valuable information by trying to guess future queries". That is a good objection to extracting a few facts and discarding the rest. Choosing which kinds to mark is also a decision about the future. But it predicts what agents will know when they look, not their particular queries. We think that is easier, because [one procedure prompts the same kind of lookup in many different cases](../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md#why-tasks-may-be-easier-to-anticipate-than-questions). It is made once and reused, and a poor choice can be corrected while the records still exist. This is our reasoning, not a tested result.
 
 Marking what kind of thing a record is does not settle whether to keep it. Because we let the logs expire, the objection does apply to us there. Suppose an agent tracks down a memory leak and records the cause and the fix. A month later someone wants the exact command that reproduced it. Unless that command was saved, it is gone. We accept such losses because we do not want to keep and search everything forever. A system whose main job is recalling past conversations may reasonably choose the opposite.
 
@@ -57,7 +55,9 @@ Give the same agent the same history in two arrangements: searchable logs alone,
 - how often the agent misses a relevant item;
 - how often it wrongly concludes that nothing exists.
 
-We expect the notes to win as investigations combine more records and reuse more of the same intermediate results, and to reduce the misses and false "nothing exists" conclusions. If logs alone match them on all three counts even there, we are wrong, and one SQLite database is enough.
+We expect the notes to cost less and miss fewer relevant items as investigations combine more records and reuse more of the same intermediate results. If logs alone match them on cost and misses even there, we are wrong, and one SQLite database is enough.
+
+We are more cautious about false "nothing exists" conclusions. With ordinary filing, we expect only that the notes will not make them more common, since a missing entry can mislead the agent. We expect a reduction where the filing has been checked for completeness. More of them in the first case, or no fewer in the second, would also count against us.
 
 ---
 
