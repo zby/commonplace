@@ -58,15 +58,19 @@ What would it take to [correct the agent’s mistake once and for all](../theory
 
 But a project can accumulate far more knowledge than an agent can read in one session. Even if we wrote an excellent explanation of the mistake, what would lead an agent investigating medical screening to consult a note about document review?
 
-Our approach is to have people and agents develop a shared wiki. Instead of leaving the lesson buried in a discussion about document review, we can write about the general problem of comparing detection methods and link to it from both fields.
+Giving agents a memory leaves us with another problem: **how should we organize what they remember?**
 
-We can’t anticipate all the questions future investigators will ask. But we may be able to [anticipate what they’ll know when they start looking for an answer](../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md). An agent comparing screening tests already knows it’s comparing detection methods.
+We had to [choose how to organize our own work](../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md) before we knew which way would work best. Even to compare different approaches, we needed somewhere to record what we tried, what happened and why we changed our minds. We chose a shared wiki.
 
-There are many appealing arguments for simpler approaches. Why maintain a wiki when agents can [search the logs of past sessions](../notes/are-searchable-raw-logs-enough-for-agent-memory.md)? Why invest in organizing knowledge when models will soon have much larger context windows?
+What attracted us was how little we had to decide in advance. Once we notice what document review and medical screening have in common, we can write a page about comparing detection methods and link to it from both fields. We can use the exchange about document review as an example.
 
-**Where do these arguments hold, and where do they break down?** Sometimes a simpler approach really is enough. Sometimes the work it promised to save comes back in another form. A proposal to replace organized knowledge with searchable logs, for example, may end up introducing an elaborate system of indexes.
+Another investigator might notice something quite different about that exchange. The agent accepted our conclusion as soon as we answered its first objection. Does it often do that? She can link to the same exchange from a page comparing cases in which agents stopped criticizing an argument too soon.
 
-We want to subject our own proposal to the same scrutiny. We hope shared wikis can become as natural a starting point for organizing knowledge work as relational databases are for organizing application data. How widely could we recommend them? Where would other approaches work better, and where would they complement the wiki?
+Both investigations can draw on the same material. We didn’t have to anticipate either use when we recorded the conversation.
+
+Sometimes [searching past sessions](../notes/are-searchable-raw-logs-enough-for-agent-memory.md) is enough. Sometimes a sentence and a link are all the organization we need. When a need recurs, we can [build an index](../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md). For example, if investigators often ask whether we’ve already ruled out a proposal, we can keep an index of decisions.
+
+We hope shared wikis can become as natural a starting point for organizing knowledge work as relational databases are for organizing application data. How widely could we recommend them? Where would other approaches work better, and where would they complement the wiki?
 
 ## Where should we invest in continual learning?
 
@@ -230,7 +234,9 @@ We now [keep a brief alongside some documents](../reference/adr/092-write-briefs
 
 Our conjectures guide what we investigate. But we don’t always start with a conjecture. Sometimes we start with a practical difficulty and have to work out what problem we’re trying to solve.
 
-Once someone recognizes what document review and medical screening have in common, we can record the connection in a wiki. **How do we discover such connections in the first place?**
+The same conversation can help us investigate why agents miss denominators and why they sometimes stop criticizing an argument too soon. But someone has to notice these connections before we can record them in the wiki.
+
+**How do we discover such connections in the first place?**
 
 One possibility is to pick two ideas at random and ask an agent what might follow from combining them. The operator explored this approach in an earlier experiment, [DayDreaming](https://github.com/zby/DayDreamingDayDreaming).
 
