@@ -24,9 +24,13 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 Language models let us attempt intellectual tasks before we know how to specify what a good solution would be. Even if we have no algorithm for finding weaknesses in arguments, we can ask an AI agent to find one. The limits of our understanding become apparent when the agent overlooks a flaw and we want to [correct the mistake once and for all](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md).
 
-Suppose we ask an agent to criticize this argument: “Our new review procedure found twice as many errors. It must be better.” The agent objects that we may have reviewed more documents. We tell it the number was the same. Now it accepts the conclusion. We point out that the documents might have contained twice as many errors to begin with and ask the agent to remember the correction.
+Suppose we ask an agent to criticize this argument: “Our new review procedure found twice as many errors. It must be better.” The agent asks whether we reviewed more documents. We tell it the number was the same. Now it accepts the conclusion.
 
-The lesson we want it to remember is that finding more errors needn’t mean catching a larger fraction of them. We’d like it to raise the same objection if a doctor credits a new screening procedure with detecting more cases of a disease that has become more common. Yet a search for past discussions of medical screening would give it little reason to look at a note about reviewing documents.
+The agent has missed a familiar problem: **the missing denominator**. We found twice as many errors, but out of how many? If the documents contained twice as many errors to begin with, we caught exactly the same fraction.
+
+In information retrieval, the fraction of relevant items found is called *recall*. In medical screening, the fraction of actual cases detected is called *sensitivity*. We’d like the agent to ask the same question when a doctor credits a new screening procedure with detecting more cases of a disease: out of how many actual cases?
+
+Yet a search for past discussions of medical screening would give the agent little reason to look at a note about reviewing documents.
 
 This is how a practical problem of agent memory becomes a research problem. To teach another investigator a lesson that transfers from document review to medical screening, we have to work out what the two mistakes have in common. Then we can test whether the lesson helps on a new problem.
 
@@ -35,6 +39,8 @@ This is how a practical problem of agent memory becomes a research problem. To t
 We started by trying to give agents a useful memory. A project can accumulate far more knowledge than an agent can read in one session. How could the agent benefit from it anyway?
 
 **A document written to explain a method can also help implement it.** A programmer who reads about a new algorithm usually has to translate it into code before the program can use it. If we write down how to criticize a comparison of two methods, we can give that very document to an agent and ask it to conduct the review.
+
+Consider a familiar example of organizational learning. After a reviewer misses the denominator, a team adds “Out of how many?” to its review checklist. The team can change how it works even if no one acquires a new skill. Could a system of AI agents learn in much the same way without changing the models?
 
 In Commonplace, people, language models, a shared wiki, instructions and programs all contribute to the work. We say the system learns when a change it retains alters what it does later. Whether the change improves the work is a separate question.
 
@@ -52,7 +58,9 @@ Our second conjecture concerns one way the first might work. **Keeping an explan
 
 Suppose a team skips software tests when an edit changes only documentation. Then a change to the README breaks the build. The program that assembles the software package reads that file.
 
-The team could record an exception: run the tests when the README changes. It could also record why: a documentation file can affect the build if the packaging program uses it. When the team changes its packaging software, that explanation suggests checking which files the new program reads, before another edit breaks anything.
+The team could **remember the exception**: run the tests when the README changes. It could also **remember the reason for the exception**: a documentation file can affect the build if the packaging program uses it.
+
+The exception tells us what to do with the old packaging software. The explanation tells us what to investigate when we switch to a new one: which files does it read?
 
 A capable agent might infer the same thing from the incident alone. We’d like to [compare investigators given an explanation with others given good examples and searchable records](../../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). We expect the explanation to help most when a relationship survives the change but several different explanations fit the old examples. We’d count how many new observations each group needs to reach the same level of accuracy. We’d measure accuracy separately for edits that require tests and those that don’t. If the records alone repeatedly do as well under those conditions, that would count against our conjecture. We’d also test changes that break the relationship, to see how long an obsolete explanation leads investigators astray.
 
@@ -60,11 +68,15 @@ A capable agent might infer the same thing from the incident alone. We’d like 
 
 Scientists have long had to decide what an observation establishes, which explanations deserve criticism and what others can safely build on. Science is our primary model because it organizes that work across generations and because its methods have themselves been extensively studied. We also look at how businesses and other systems using AI agents solve similar problems.
 
-Philosophy of science helps us formulate the problem. Consider the distinction between an observation that fits an explanation and one that [distinguishes it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md). In our opening example, the agent might routinely accept comparisons whenever the two document counts are equal. Or it might tend to agree with a user who has just answered its objection. The same mistake fits both explanations. Teaching the agent about rates targets the first explanation but might help in either case.
+Philosophy of science helps us formulate the problem. Consider the distinction between an observation that fits an explanation and one that [distinguishes it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
 
-The distinction suggests an experiment. In one session, include the equal document counts in the opening question. In another, give it that information only after it objects. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. Our problem has changed from how to make the agent remember a rule to how to tell which correction it needs.
+Why did the agent in our opening example overlook the missing denominator? Perhaps it thinks equal document counts make the comparison fair. Or perhaps it’s too eager to agree with us once we’ve answered its first objection, a tendency known as *sycophancy*. The same mistake fits both hypotheses. A reminder to check the denominator might help in either case.
 
-We can also experiment with how investigators work together. Reading a colleague’s review might help a critic follow up a clue or make it harder to notice a shared assumption. We can give fresh sessions of the same model the same material and vary whether the second critic sees the first review. For the same amount of computation, does seeing the first review help the second critic catch errors the first missed? How much time do people spend checking false alarms in each case?
+The competing hypotheses suggest an experiment. In one session, include the equal document counts in the opening question. In another, give it that information only after it objects. If it accepts the argument mainly after the exchange, we have a reason to investigate the conversation itself. Our problem has changed from how to make the agent remember a rule to how to tell which correction it needs.
+
+We can also experiment with how investigators work together. Should reviewers work independently? Reading a colleague’s review might help a critic follow up a clue or make it harder to question an assumption they now share.
+
+We can test the value of independent review by giving fresh sessions of the same model the same material and varying whether the second critic sees the first review. For the same amount of computation, does seeing the first review help the second critic catch errors the first missed? How much time do people spend checking false alarms in each case?
 
 ## Building instruments for our own research
 
@@ -101,7 +113,11 @@ The pilot tested only the first case. We predicted that a brief wouldn’t block
 
 We suspect that good judges of finished explanations sometimes discard promising beginnings too early.
 
-We want to compare asking agents for suggestions directly with asking them to investigate unexpected disagreements in past work. We also want to compare choosing immediately with first asking what test or example each idea suggests. Because [rejecting an idea can prevent us from finding out what we missed](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md), we want to pursue a sample of the rejected ones too.
+We want to compare asking agents for suggestions directly with asking them to investigate unexpected disagreements in past work. We also want to compare choosing immediately with first asking what test or example each idea suggests.
+
+Choosing research ideas is itself a kind of screening. A *false positive* can cost us time pursuing an unpromising idea. A *false negative* can cost us a discovery. And here we face our own missing denominator: we can count the ideas that paid off, but [how many did we miss](../../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md)?
+
+The analogy has a limit. A screening test looks for a disease that’s already there. What an idea is worth may depend on how we develop it. So we want to put comparable effort into developing a sample of the ideas we’d otherwise reject.
 
 If choosing immediately consistently produces as much useful knowledge for comparable effort, we’ll have little reason to delay. The design is still open. We’d especially welcome suggestions for recognizing a useful contribution when it changes the problem we set out to solve.
 

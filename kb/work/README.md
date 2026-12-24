@@ -6,11 +6,11 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — review the [research program plan](./intellectual-generations/research-program-plan.md) before rewriting the [article](./intellectual-generations/research-program.md). Revisit the [essay split](./intellectual-generations/plan.md#splitting-the-circulating-essay) separately.
+
 - [Develop a draft](./develop-skill/README.md) — the purpose comparison is complete. What can an author recommend when a better arrangement requires changing a citing note?
 
 - [Note atomicity](./note-atomicity/README.md) — test whether a standalone check can distinguish two reader tasks from necessary qualifications for one.
-
-- [The Commonplace research program and the forgetful scientists](./intellectual-generations/README.md) — review the [research program plan](./intellectual-generations/research-program-plan.md) before rewriting the [article](./intellectual-generations/research-program.md). Revisit the [essay split](./intellectual-generations/plan.md#splitting-the-circulating-essay) separately.
 
 - [Exact bookkeeping and the limits of gradient-based learning](./exactness-and-the-limits-of-gradient-learning/README.md) — parked 2026-12-21: do bookkeeping errors come from learning a shortcut, losing state or failing to exclude irrelevant inputs?
 
