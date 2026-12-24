@@ -1,7 +1,7 @@
 ---
 description: "How to choose between occasional decisive checks, correct inherited mistakes and adapt rollout search when outcomes lack a reliable numerical value."
 type: types/note.md
-traits: [has-comparison]
+traits: [has-comparison, has-external-sources]
 connected: "2026-12-24"
 tags: [evaluation, improvement-loop, self-improving-systems, learning-theory, continual-learning, robust-comparison]
 ---
@@ -50,3 +50,13 @@ Could we still sample diverse continuations, delay selection and compare what ea
 - **New checks.** Can a costly investigation leave behind a cheaper test? Does it [catch a known regression or cover a new class of errors](../oracle-accumulation-improves-the-selection-environment.md)?
 
 A useful comparison would give two review processes the same budget for decisive checks. One corrects only the notes that fail. The other also revises the reasons it uses to select future edits. On fresh cases, does the second preserve more of the earlier gains, or merely get better at passing the checks it has already seen?
+
+## Further reading: Inquiring Lines
+
+These secondary analyses are leads to primary studies, not evidence that any approach yields cumulative improvement.
+
+- **Verification.** Can we [make an open-ended task easier to check](https://inquiringlines.com/inquiring-lines/what-distinguishes-verifiable-ai-research-domains-from-open-ended-scientific-que/)? What would [a scientific discovery score](https://inquiringlines.com/inquiring-lines/can-scoring-functions-alone-constitute-verification-of-scientific-discovery/) still leave unsettled?
+- **Calibration.** If we [weaken the verifier](https://inquiringlines.com/inquiring-lines/does-weakening-a-verifier-reduce-self-improvement-frequency-measurably/), do we accept more changes but improve less often? Which [outside signals](https://inquiringlines.com/inquiring-lines/what-external-signals-make-self-improvement-loops-bounded-rather-than-circular/) could reveal the difference?
+- **Search.** When does [autonomous optimization](https://inquiringlines.com/notes/domain-suitability-for-autoresearch-requires-four-properties-immediate-scalar-me/) need an immediate numerical score? What feedback do [pairwise self-judgment](https://inquiringlines.com/notes/verifier-free-rl-is-converging-on-three-substitutable-patterns-pairwise-self-jud/) and [Monte Carlo tree search](https://inquiringlines.com/notes/mcts-integration-enables-llm-self-improvement-without-annotations-by-replacing-h/) still require?
+- **Retention.** Under [noisy evaluation](https://inquiringlines.com/notes/harness-evolution-under-noisy-verifier-fitness-lets-a-variant-enter-the-archive/), should we require stronger evidence to let a variant guide future search than to keep it for another trial?
+- **Changing criteria.** If we [revise the objective](https://inquiringlines.com/notes/fixed-objective-functions-are-imperfect-proxies-for-grand-scientific-challenges/) or [improve the evaluator alongside the agent](https://inquiringlines.com/notes/co-evolving-the-evaluator-with-the-agent-extends-recursive-self-improvement-to-h/), how can we compare gains across the change?
