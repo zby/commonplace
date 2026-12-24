@@ -6,6 +6,7 @@ status: draft
 source_notes:
   - kb/reference/commonplace-declared-frame.md
   - kb/notes/are-searchable-raw-logs-enough-for-agent-memory.md
+  - kb/theory/agent-memory-needs-search-routes-that-match-what-the-agent-knows.md
   - kb/theory/shorter-learning-loops-can-accelerate-discovery.md
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
   - kb/theory/competing-causal-theories-can-guide-distinguishing-experiments.md
@@ -14,6 +15,7 @@ source_notes:
   - kb/reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md
   - kb/articles/can-fixed-weight-ai-agents-sustain-open-ended-progress.md
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
+  - kb/theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md
   - kb/theory/checking-retained-results-trades-cost-against-reliance-risk.md
   - kb/theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md
   - kb/theory/first-principles-reasoning-selects-for-explanatory-reach-over.md
@@ -28,9 +30,11 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 > **Draft for discussion.** Everything may change. We welcome [questions and criticism](https://github.com/zby/commonplace/discussions).
 
-**Commonplace is a research program about how people and AI agents can organize open-ended knowledge work.** An assignment can be precise. What makes the work open-ended is that we can’t specify in advance all the problems worth solving, what we’ll need to know or how to investigate them. Our [practical aim](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is to produce more knowledge worth using, with better reasons to trust it, for the human judgment we spend.
+**Commonplace is a research program about how people and AI agents can organize open-ended knowledge work.** Because we can’t anticipate all the problems worth solving, we can’t fully specify in advance the knowledge and methods we’ll need to solve them.
 
-We can ask an AI agent to find a weakness in an argument even when we have no algorithm for doing so. Suppose we give it this argument:
+Our [practical question](../../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is this: **how can we produce more useful knowledge, with better reasons to trust it, for a given amount of human judgment?**
+
+What makes AI agents particularly interesting for open-ended work is that we can ask them to do things we don’t know how to specify algorithmically. For example, we can ask an agent to find a weakness in the following argument:
 
 > Our new review procedure found twice as many errors. It must be better.
 
@@ -42,13 +46,17 @@ An information retrieval researcher might ask, *Did recall improve?* A doctor wh
 
 What would it take to [correct the agent’s mistake once and for all](../../theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md)? We’d like it to recognize the missing denominator even when the subject changes from document review to medical screening.
 
-We started by trying to give agents a useful memory. A project can accumulate far more knowledge than an agent can read in one session. Even if we wrote an excellent explanation of the mistake, what would lead an agent investigating medical screening to consult a note about document review?
+**Our first thought was to give agents a memory.** If we could explain the mistake once, perhaps agents could use that explanation whenever they encountered a similar problem.
 
-Why not let agents [search the logs of past sessions](../../notes/are-searchable-raw-logs-enough-for-agent-memory.md) and work out what they need from the records? Why not give them larger context windows, retrieve relevant material automatically or train them on their experience?
+But a project can accumulate far more knowledge than an agent can read in one session. Even if we wrote an excellent explanation of the mistake, what would lead an agent investigating medical screening to consult a note about document review?
 
-For now, we favor a wiki that people and agents develop together. We hope shared wikis can do for knowledge work what relational databases have done for software development. A relational database is a natural starting point for organizing data in a wide range of applications, even though it’s far from the only choice.
+Our approach is to have people and agents develop a shared wiki. Instead of leaving the lesson buried in a discussion about document review, we can write about the general problem of comparing detection methods and link to it from both fields.
 
-How widely could we recommend a shared wiki as a starting point for open-ended knowledge work? We want to find out where other approaches work better and where they complement the wiki.
+There are many appealing arguments for simpler approaches. Why maintain a wiki when agents can [search the logs of past sessions](../../notes/are-searchable-raw-logs-enough-for-agent-memory.md)? Why invest in organizing knowledge when models will soon have much larger context windows?
+
+**Where do these arguments hold, and where do they break down?** Sometimes a simpler approach really is enough. Sometimes it turns out to need much of what it was supposed to make unnecessary. A proposal to replace organized knowledge with searchable logs, for example, may end up introducing an elaborate system of indexes.
+
+We want to subject our own proposal to the same scrutiny. We hope shared wikis can become as natural a starting point for organizing knowledge work as relational databases are for organizing application data. How widely could we recommend them? Where would other approaches work better, and where would they complement the wiki?
 
 ## Where should we invest in continual learning?
 
@@ -58,7 +66,7 @@ One advantage of a shared wiki is that **a document written to explain a method 
 
 We say the system *learns* when a change it retains alters what it does later. Revising the checklist can do that without changing the model’s weights. Whether the work improves is a separate question.
 
-**Our first conjecture.** For a substantial part of open-ended intellectual work, we expect greater returns from improving how systems acquire, criticize and reorganize explicit knowledge than from improving how they update their models’ weights.
+**Our first conjecture.** For much of open-ended knowledge work, investing in better methods of acquiring, criticizing and reorganizing explicit knowledge will yield greater returns than investing the same resources in better methods of updating model weights.
 
 We’d favor explicit knowledge when the lesson from one investigation becomes the subject of the next. Suppose we try our new checklist on the original argument. The agent still asks how many *documents* we reviewed. Now we can see the ambiguity in our own advice. Would it help to ask instead, “What fraction of all the errors did each procedure catch?”
 
@@ -86,15 +94,27 @@ Suppose we use ten such theorems to prove a new one. Our proof must establish th
 
 This is one sense in which **abstraction is a form of compression**. A few lines stating a theorem can stand in for hundreds of pages of reasoning. We can keep the proofs available for criticism without requiring every mathematician to study them.
 
-Even if computation becomes very cheap, a language model can consider only a limited amount of material at once. An abstraction can let an agent [build on more work than it could fit into a single context](../../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md).
+**What if context windows become large enough?** For some projects they may already be. If an agent can read the entire history of a project whenever it needs to, maintaining a separate account of what we know may be more trouble than it’s worth.
 
-How much of that saving can we achieve outside mathematics? Suppose an agent can search the logs of every investigation its predecessors conducted. It may find an answer in seconds. Working out whether it can rely on that answer may take much longer. Which assumptions did the investigators make? Who checked them? Did later findings overturn any of them?
+We don’t know how much larger context windows would have to become to accommodate the knowledge needed to solve the problems we already face. And as our capacity to use knowledge grows, [we expect the scale of the problems we attempt to grow with it](../../theory/scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md).
+
+Larger context windows and better abstractions may be complementary. One lets us consider more material at once. The other lets us [build on more knowledge than we can consider at once](../../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md). How much progress can we make with each, and how much more with both?
+
+How much of that saving can we achieve outside mathematics? Suppose an agent can search the logs of every investigation its predecessors conducted.
+
+First it has to know what to look for. An agent considering a design change may want to check whether an earlier decision rules it out. It knows it’s looking for a decision, but it may have no idea how that decision was phrased.
+
+We could make its job easier by keeping an index of decisions. But notice what we’ve done. We’ve started organizing knowledge around [what future investigators will know when they come looking for it](../../theory/agent-memory-needs-search-routes-that-match-what-the-agent-knows.md).
+
+**We can’t anticipate all the questions future investigators will ask. But we may be able to anticipate what they’ll know when they start looking for an answer.**
+
+Finding an answer is only part of the work. Even if the agent finds it in seconds, working out whether it can rely on it may take much longer. Which assumptions did the investigators make? Who checked them? Did later findings overturn any of them?
 
 We could leave each investigator to reconstruct from the logs which results still hold and why. Or we could maintain an account of those results and the conditions under which others can rely on them.
 
-**Our second conjecture.** In investigations where new discoveries build on earlier ones, we expect repeated reconstruction to become increasingly expensive relative to keeping that account up to date and using it.
+**Our second conjecture.** In investigations where new discoveries build on earlier ones, the cost of repeatedly reconstructing what we know will grow faster than the cost of maintaining and using an up-to-date account of it.
 
-Why expect the ratio to rise? Checking one result may send us back to several earlier investigations, each with its own dependencies. As in the proof, we’d like to establish once what follows under stated conditions, so the next investigator can check just those conditions. The history behind a result can then grow much faster than the work of applying it.
+Why should reconstruction become relatively more expensive? Checking one result may send us back to several earlier investigations, each with its own dependencies. As in the proof, we’d like to establish once what follows under stated conditions, so the next investigator can check just those conditions. The history behind a result can then grow much faster than the work of applying it.
 
 Of course, the library grows too. We have to find the right account and [check that it still holds](../../theory/checking-retained-results-trades-cost-against-reliance-risk.md). If a change to one assumption forces us to revisit dozens of later conclusions, upkeep alone could consume the savings.
 
@@ -128,7 +148,7 @@ When an explanation lets us replace a long list of facts with a short account, w
 
 Science is our primary model for organizing inquiry across generations. A scientist today can use an explanation proposed centuries ago and can still challenge it. With AI agents, a version of that problem arises every time a fresh session starts. How can the next investigator build on earlier work without taking its conclusions for granted?
 
-Philosophy of science helps us decide what to question. Consider the distinction between an observation that fits an explanation and one that [distinguishes it from a rival](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
+We study science for examples of how to organize inquiry. We turn to philosophy of science for help in formulating the problems we investigate. When several explanations fit the same observation, for example, we can ask [what further observation would distinguish them](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
 
 **Why did the agent miss the denominator?** Perhaps it treats equal document counts as sufficient for a fair comparison. Or perhaps it’s more likely to agree with us once we’ve answered its first objection. That could be an instance of *sycophancy*, a tendency to favor the user’s view. The same mistake fits both hypotheses. A reminder to check the denominator might help in either case.
 
@@ -148,7 +168,7 @@ Would an agent doing the editing preserve more of the writer’s requirements if
 
 In a [pilot on ten documents](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. We tried four arrangements twice per document. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
 
-The clearest difference concerned requirements editors couldn’t readily infer from the document and its surrounding material. Each completed edit gave us several such requirements to check.
+How much does a brief help when it tells the editor something the document itself doesn’t reveal? That’s where we found the clearest difference. For each completed edit, we checked several requirements that were difficult to infer from the document and its surrounding material.
 
 | What the editor received | Edits completed | Violations / checks of those requirements |
 |---|---:|---:|
@@ -157,13 +177,17 @@ The clearest difference concerned requirements editors couldn’t readily infer 
 | Full original brief | 20 of 20 | 5 / 80 |
 | Brief reconstructed by another agent from the document and pages linking to it | 19 of 20 | 6 / 78 |
 
-**Why keep a brief if we can reconstruct it?** Among completed edits, the full brief helped more than a one-sentence reminder. The surprise was how close the reconstructed brief came to the original. The comparison rests on a handful of violations in documents with unusually careful briefs. We didn’t measure how the costs compare over successive rewrites.
+**Why keep a brief if we can reconstruct it?** Among completed edits, the full brief helped more than a one-sentence reminder. The surprise was how close the reconstructed brief came to the original.
+
+Here was a case where we might be able to dispense with something we’d gone to considerable trouble to organize and maintain. Perhaps we could simply reconstruct the writer’s intentions whenever we needed them.
+
+The comparison rests on a handful of violations in documents with unusually careful briefs. And our second conjecture suggests two further questions. How would the costs compare over successive rewrites? And would reconstruction remain as reliable?
 
 The agent reconstructed each brief from a document that still met the writer’s requirements. What if an earlier editor had already dropped the condition from our conjecture? An agent reconstructing the brief might faithfully preserve the mistake.
 
 **A failed prediction.** We expected the one-sentence reminder to help editors preserve the central claim even if they lost some qualifications. But among completed edits, even editors without a brief almost always kept the claim. There was little room for the reminder to help.
 
-**What counts as failure?** Two editors asked for clarification. Our protocol allowed questions but counted incomplete edits as total failures. After seeing the results, Zbigniew Lukasiak, who directs Commonplace, chose to compare completed edits. Under the alternative scoring, the reminder looks better than no brief and the reconstructed brief looks worse than the original.
+**What counts as failure?** Two editors asked for clarification. Our protocol allowed questions but counted incomplete edits as total failures. After seeing the results, the human operator directing the experiment chose to compare completed edits. If we count incomplete edits as total failures, as the original protocol specified, the reminder looks better than no brief and the reconstructed brief looks worse than the original.
 
 We now [keep a brief alongside some documents](../../reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md), including this article. Software checks that the two files are paired, but the agent doing the editing has to judge how to apply the brief.
 
@@ -171,7 +195,9 @@ We now [keep a brief alongside some documents](../../reference/adr/092-write-bri
 
 A conjecture should change what we try. Sometimes a practical difficulty gives us a research direction before we have a conjecture. Our current priority began that way.
 
-Agents already suggest more ideas than we have time to pursue. Yet Lukasiak reports that most explanations developed in Commonplace started with his intuitions. Agents helped develop, criticize and apply them. How can agents originate more of the ideas that grow into useful explanations? We don’t yet know. We have a more specific conjecture about how to recognize promising beginnings.
+Agents already suggest more ideas than we have time to pursue. Yet the operator reports that most explanations developed in Commonplace started with his intuitions. Agents helped develop, criticize and apply them.
+
+How can agents originate more of the ideas that grow into useful explanations? One difficulty is that we may not recognize a promising idea when we first encounter it. Before concluding that agents rarely produce such ideas, we should ask how many we overlook.
 
 **An idea can be worth developing even when we already know what’s wrong with it.** Consider the proposal that an editor should preserve every requirement in a brief. We know immediately why that’s wrong: researchers change their minds.
 
