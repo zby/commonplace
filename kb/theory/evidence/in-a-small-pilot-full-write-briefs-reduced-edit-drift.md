@@ -5,7 +5,7 @@ traits: [title-as-claim, has-comparison]
 tags: [evaluation, document-system, llm-reliability, learning-theory, context-engineering]
 ---
 
-# Full write briefs cut edit drift; one-line briefs did not
+# In a small pilot, full write briefs reduced edit drift
 
 In a small pilot, agents editing a KB document broke fewer of its commissioned requirements when they were given the document's full write brief than when they were given none. That direction held under both ways of scoring the pilot, and no document went the other way. The size of the effect is not established.
 
