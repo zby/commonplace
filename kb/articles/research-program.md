@@ -4,7 +4,6 @@ description: "How agent memory leads Commonplace to study where to invest in con
 brief: research-program.brief.md
 status: draft
 source_notes:
-  - kb/reference/commonplace-declared-frame.md
   - kb/notes/are-searchable-raw-logs-enough-for-agent-memory.md
   - kb/theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md
   - kb/sources/sutton-the-bitter-lesson-original-essay.ingest.md
@@ -40,7 +39,9 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 **Commonplace is a research program about how people and AI agents can organize open-ended knowledge work.** Because we can’t anticipate all the problems worth solving, we can’t fully specify in advance the knowledge and methods we’ll need to solve them.
 
-Our [practical question](../reference/commonplace-declared-frame.md#what-commonplace-chooses-to-count) is this: **how can we produce more useful knowledge, with better reasons to trust it, for a given amount of human judgment?**
+Our practical question is this: **how can we produce more useful knowledge, with better reasons to trust it, for a given amount of human judgment?**
+
+Suppose we ask an agent to review a research paper. Checking its findings might take as much human judgment as reviewing the paper ourselves. What if we catch more serious errors but also need more human judgment? Our objective tells us what to weigh, but not whether the extra work is worth it.
 
 What makes AI agents particularly interesting for open-ended work is that we can ask them to do things we don’t know how to specify algorithmically. For example, we can ask an agent to find a weakness in the following argument:
 

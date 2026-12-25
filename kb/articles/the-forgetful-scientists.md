@@ -6,7 +6,7 @@ byline: Zbigniew Lukasiak
 source_notes:
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
   - kb/theory/dividing-prerequisites-across-specialists-is-not-reducing-them.md
-  - kb/reference/commonplace-declared-frame.md
+  - kb/articles/research-program.md
   - kb/theory/naurs-compiler-case-tests-one-documentation-and-consumption-system.md
   - kb/theory/definitions/codification.md
   - kb/reference/adr/superseded/090-one-completeness-mark-reaches-members-in-one-hop.md

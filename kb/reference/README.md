@@ -64,7 +64,7 @@ For exact implementation facts, inspect `src/commonplace/` (or locate the instal
 Commonplace develops its methodology by running on itself. The notes below record this repository's own declared frames, assessments, and local historical records — too coupled to Commonplace's choices to stand as general theory, and separate from the operational contracts above.
 
 - [Epistemic stance](./epistemic-stance.md) — Popperian commitments this KB's assertions assume
-- [Commonplace declared frame](./commonplace-declared-frame.md) — boundary under which self-improvement attributions hold
+- [The Commonplace system boundary](./commonplace-declared-frame.md) — which people and tools count when assessing self-improvement
 - [Source-adoption policy](./source-adoption-policy.md) — borrowing gates by source domain
 - [Design rationale management](./design-rationale-management.md) — how workshops, proposals, ADRs, contracts, and validators distribute rationale
 - [Agent memory coverage](./agent-memory-coverage.md) — how shipped surfaces map onto agent-memory requirements and current limits

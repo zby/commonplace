@@ -13,7 +13,7 @@ Commonplace definition: [Theory builder](../../theory/definitions/theory-builder
 
 ## Why the term left `AGENTS.md`
 
-Commonplace's own focus and machinery are stated through localized forms, the selection-based view, the proposal-selection loop, and reflection ([declared frame](../commonplace-declared-frame.md#research-focus)) without making "theory builder" the project-wide characterization. Keeping the [definition](../../theory/definitions/theory-builder.md) in `kb/theory/definitions/` preserves a precise target for theory notes that depend on all four conditions (such as [when new domains turn a theory builder into a software house](../../theory/new-domains-can-turn-theory-builders-into-software-houses.md)) and for ingest and system analyses.
+The [research program](../../articles/research-program.md) describes how people and AI agents organize open-ended knowledge work. It does not use “theory builder” as a project-wide characterization. Keeping the [definition](../../theory/definitions/theory-builder.md) in `kb/theory/definitions/` preserves a precise target for theory notes that depend on all four conditions (such as [when new domains turn a theory builder into a software house](../../theory/new-domains-can-turn-theory-builders-into-software-houses.md)) and for ingest and system analyses.
 
 ## Active uses
 

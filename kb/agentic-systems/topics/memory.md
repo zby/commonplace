@@ -9,7 +9,7 @@ may save it that work. A program may catch the next occurrence without a
 model call. But what if the next failure looks different, or the explanation
 turns out to be wrong?
 
-Commonplace’s [research program](../../reference/commonplace-declared-frame.md#research-focus)
+Commonplace’s [research program](../../articles/research-program.md)
 asks how agents can learn to represent knowledge for uses they cannot
 anticipate. We compare memory systems to find out what choices agents have:
 what to keep, how to bring it to the right decision and how to correct it.

@@ -8,7 +8,7 @@ tags: []
 
 Commonplace's immediate application is an agent-operated knowledge base. The KB is not the boundary of the program. It is the first worked case in which the design's theories — about retrieval, representation, review, validation, and self-modification — meet real operating constraints *together*, rather than being invented in the abstract and checked one at a time.
 
-The KB is where we test changes against [what Commonplace chooses to count as progress](../commonplace-declared-frame.md#what-commonplace-chooses-to-count). Automating a task is not, by itself, a gain.
+The KB is where we test changes against [what Commonplace chooses to count as progress](../../articles/research-program.md). Automating a task is not, by itself, a gain.
 
 Two things follow from treating the KB as an instrument rather than as the product.
 
@@ -58,7 +58,7 @@ Until evidence of these shapes exists, this page states what the KB application 
 
 Relevant Notes:
 
-- [The declared Commonplace frame](../commonplace-declared-frame.md) — see-also: declares the system boundary and actor partition this reading assumes, without fixing what counts as improvement
+- [The Commonplace system boundary](../commonplace-declared-frame.md) — see-also: declares the system boundary and actor partition this reading assumes, without fixing what counts as improvement
 - [Design rationale management in Commonplace](../design-rationale-management.md) — see-also: the full survey of rationale surfaces, their state-to-surface map, and the continuity the shipped contracts do not enforce
 - [Ablation baselines for the declared objective](../proposals/ablation-baselines-for-the-declared-objective.md) — see-also: unadopted proposal sketching comparative baselines for testing whether the framework repays its human-judgment cost
 - [Commonplace as a reflective self-improving system](../../theory/evidence/commonplace-as-a-reflective-system.md) — see-also: the sibling classification of the same repository, assessed for reflectivity and actor allocation rather than for what the application is for

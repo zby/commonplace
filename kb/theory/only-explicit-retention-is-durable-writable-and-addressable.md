@@ -54,7 +54,7 @@ surfaces. This follows from the declared update rules, not from a theorem that
 other substrates cannot learn. A cached state or external record also needs
 its own declared persistence and consumption path.
 
-[Commonplace's declared frame](../reference/commonplace-declared-frame.md)
+[Commonplace's system boundary](../reference/commonplace-declared-frame.md)
 places provider weights outside the revision boundary. Changing a model binding
 there edits a configuration request; it does not edit the provider's weights.
 That describes one system's available operations, not a general limit on

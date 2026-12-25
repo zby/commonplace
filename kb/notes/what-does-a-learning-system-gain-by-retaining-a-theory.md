@@ -59,7 +59,7 @@ These properties vary independently. A system can select self-edits by score in 
 
 - The build-failure sequence is hypothetical, and none of the three comparisons has been run.
 - Even an unbroken trace from stated theory through criticism to later use [does not by itself establish improved capacity](../theory/a-complete-theory-path-does-not-establish-improved-capacity.md); broad wrong premises cause equally broad negative transfer, and maintaining explanations that agents ignore pays upkeep twice.
-- Under [Commonplace's declared frame](../reference/commonplace-declared-frame.md), human maintainers currently share diagnosis, criticism, and selection with agents, so Commonplace's everyday operation does not yet isolate what fixed-weight computation can diagnose or criticize unaided.
+- In [Commonplace as a whole](../reference/commonplace-declared-frame.md), human maintainers currently share diagnosis, criticism, and selection with agents, so Commonplace's everyday operation does not yet isolate what fixed-weight computation can diagnose or criticize unaided.
 
 ---
 
@@ -69,4 +69,4 @@ Relevant Notes:
 - [Revising a retained theory should take fewer samples than reconstruction](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — see-also: the statistical conjecture and reconstruction baseline behind bet three.
 - [Program theory sustains search under delayed feedback](../theory/program-theory-sustains-search-under-delayed-feedback.md) — see-also: how stated design commitments constrain multi-step software changes before outcome checks run.
 - [What would count as a better improver?](./what-would-count-as-a-better-improver.md) — see-also: how to test whether a change to a team's own review machinery compounds on later repairs.
-- [The declared Commonplace frame](../reference/commonplace-declared-frame.md) — evidenced-by: the system boundary and objective under which Commonplace attributes human and computational decisions.
+- [The Commonplace system boundary](../reference/commonplace-declared-frame.md) — evidenced-by: which human and computational contributions count as Commonplace’s own.
