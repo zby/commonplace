@@ -55,6 +55,21 @@ The interview distinguishes context-state adaptation from weight change and argu
 > Well, first you need to do what we call step-size optimization. And it means every weight in your network has to have a separate step size.
 > --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:319-319` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Transcript, Rich Sutton explaining continual deep learning as per-weight step-size adaptation
 
+> **Rich Sutton:** Well, so think of all the structuring and generation of new concepts that went into creating the large language models.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:199-199` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Sutton on concept formation
+
+> **Khurram Javed:** So context can be in the state, too.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:217-217` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Javed on context
+
+> **Rich Sutton:** It happens just to the right places. And then secondly, you have to use some form of generate and test, which is in feature space.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:323-323` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Sutton on feature generation
+
+> So there is a specific thing I can say to make it at least concrete, which is to say we have this algorithm called continual backprop, which we published in *Nature* a couple years ago, and it is exactly like backprop, but you also plant new seeds of units that are newly initialized with random weights.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:325-325` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Sutton on continual backprop
+
+> And with continual backprop, you keep injecting a bit of randomness, a bit of generate and test, a bit of generate, and then the operation of backprop is the tester.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:325-325` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Sutton on how the proposed units are tested
+
 ## Connections Found
 
 For the premise behind Sutton’s argument for continual learning, see [Javed and Sutton’s Big World paper](./big-world-hypothesis.ingest.md). It explains why tracking can help when successive decisions call for similar knowledge. That is a reason to keep adapting, not a reason that the updates must be made in the weights.
