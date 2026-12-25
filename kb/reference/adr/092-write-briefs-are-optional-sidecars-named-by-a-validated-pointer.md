@@ -16,7 +16,7 @@ status: accepted
 Collection and type contracts say what may live in a collection and what shape an artifact takes. They do not record why one particular artifact exists. A writer editing a document later has only the document, the live request and its backlinks. The forces that would recur if this decision were reverted:
 
 - **Commissioned content is lost in rewrites.** Ten documents were traced from the version their commission produced to 2026-09-26. Of 350 realized commission items, 83 had been weakened or removed. Most of the losses came from broad rewrites whose records named the overall change but not the items it dropped.
-- **An explicit brief measurably reduces that loss.** A pre-registered pilot ran 95 edits on the same ten documents. Under pressure edits, writers holding the full brief broke about a third as many unguarded commission items as writers with none. A one-sentence brief did no better than none ([evidence](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md)).
+- **An explicit brief appears to reduce that kind of loss.** A small pilot made 80 edits to the same ten documents, with requests designed to put commission items at risk, and 15 more whose request overrode a named item. In the 80 edits, writers holding the full brief broke fewer items than writers with none, under both ways of scoring the pilot. The results for one-sentence and rebuilt briefs depend on a scoring choice made after unblinding, so this decision does not rest on them ([evidence](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md)).
 - **`cp-skill-write` already had a slot and no supplier.** Its Step 4 accepts retained intent that names its source, subject, scope and force. It forbids ad hoc history search, so without a declared mechanism nothing could fill the slot.
 - **A stored text binds nobody unless a runtime loads it** ([Commonplace doctrine](../definitions/commonplace-doctrine.md)). A brief needs a declared, checkable route into the writer's context.
 
@@ -55,19 +55,19 @@ Check link integrity and rewrite references in both files. Grouping evidence for
 
 ## Considered alternatives
 
-**Keep intent transient.** Keep reconstructing each document's purpose from the request and the document itself. This lost because the drift trace showed commissioned content being lost with no record, and the pilot showed an explicit brief preventing most of that loss.
+**Keep intent transient.** Keep reconstructing each document's purpose from the request and the document itself. This lost because the drift trace showed commissioned content being lost, 36 of the 83 losses with no record, and the pilot showed writers with a full brief breaking fewer items in edits designed to cause such losses. Whether briefs would have prevented the traced losses was not tested.
 
-**Put the intent in the document.** A frontmatter field such as `goal:`, or a body section. The operator rejected a frontmatter field. It would be edited in the same write as the document, so it cannot resist that write's drift, and it would compete with `description`. The pilot also showed that a one-sentence statement carries only the claim, which writers keep anyway. The must-keep and exclusion items do not fit in one sentence.
+**Put the intent in the document.** A frontmatter field such as `goal:`, or a body section. The operator rejected a frontmatter field. It would be edited in the same write as the document, so it cannot resist that write's drift, and it would compete with `description`. The must-keep and exclusion items also do not fit in one sentence. The pilot does not settle how much a one-sentence statement would help.
 
 **A dedicated brief collection instead of sidecars.** This keeps briefs out of every collection's scans, but separates the commission from its document. The operator chose sidecars for locality.
 
 **Exclude briefs from every artifact scanner.** Teaching the directory index, the site build, the review selector and link discovery to skip briefs would keep them out of listings. It lost because it would put a new special case in each command, and a brief found by a search or listing costs little. Counting files as independent dependents, however, can crowd another document out of a bounded role report. Grouping at that point keeps the evidence without changing every scanner.
 
-**Require a brief for every substantive document.** This would make every commission explicit and reviewable. It lost because most documents' commissions are already carried by their title and opening, and the pilot showed a statement of intent alone adds nothing. A mandatory brief would add a file and a maintenance duty to documents that gain nothing from it.
+**Require a brief for every substantive document.** This would make every commission explicit and reviewable. It lost on cost: a mandatory brief would add a file and a maintenance duty to every document, and we judged that many commissions are already carried by the title and opening. That judgment has not been tested.
 
 **Delivery through a context assembler.** A named role in a coded write-context assembler would keep brief lookup out of skill prose. It lost for now. A validated pointer read by writing procedures follows the direct-pointer design `type:` already uses (ADR 018). The [assembler proposal](../proposals/deterministic-write-context-assembly.md) remains open as a later route that would not change the brief or its association.
 
-**Require human acceptance before a brief binds.** Rejected. The pilot's briefs rebuilt from a document still faithful to its commission preserved it nearly as well as the originals, which suggests that agent-written briefs made at commissioning time are adequate. Current user direction always overrides a brief, which bounds the cost of a wrong one.
+**Require human acceptance before a brief binds.** Rejected. Current user direction always overrides a brief, which bounds the cost of a wrong one. The pilot was first read as showing that agent-written briefs are adequate, because rebuilt briefs did nearly as well as originals. That result reverses under the scoring rule fixed before unblinding, so the adequacy of agent-written briefs remains open.
 
 **Brief edits stale the target for review.** Rejected under YAGNI. No evidence yet shows briefs drifting from their targets unnoticed. The freshness store would need a new dependency kind for it.
 
@@ -87,4 +87,4 @@ Check link integrity and rewrite references in both files. Grouping evidence for
 
 - **Later edits only.** The evidence covers preservation through later edits of a document that still realized its commission. It does not cover new-note writing.
 - **Rebuilt briefs.** A brief rebuilt from a document that has already drifted would encode the drift, so rebuilding briefs for old documents is outside this decision.
-- **Small evidence base.** The pilot had ten documents and used one model family. Treat the effect size as indicative only.
+- **Small evidence base.** The pilot had ten documents, two runs per condition, one model family and requests designed to cause losses. It supports the direction of the effect, not its size, and does not show how often ordinary edits need a brief.

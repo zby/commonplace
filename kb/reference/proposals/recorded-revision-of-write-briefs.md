@@ -70,5 +70,5 @@ Adopting B or C would commit session agents to a stop for every brief change and
 
 Relevant Notes:
 
-- [Full write briefs cut edit drift; one-line briefs did not](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md) — rests-on: why the brief's keep and exclude entries carry its value, and so why changes to them matter
+- [Full write briefs cut edit drift; one-line briefs did not](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md) — see-also: a small pilot in which full briefs helped editors keep commissioned requirements; it did not isolate which entries helped
 - [Authority grades and learning from operator decisions](./authority-grades-and-learning-from-operator-decisions.md) — see-also: the proposal that owns what recorded operator decisions are used for
