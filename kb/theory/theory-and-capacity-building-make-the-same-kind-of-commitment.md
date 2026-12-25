@@ -15,7 +15,7 @@ An **explanatory commitment** selects an account of how or why something works: 
 
 A **constructive commitment** selects how future work will be done: an architecture, representation, tool, workflow, invariant, convention. What it changes is the learner's production machinery — learning surface, because [the deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md).
 
-Both count as experience-responsive retention when the change responds to evidence and is retained operatively; whether they amount to learning turns on whether they improved the learner.
+Both count as learning when the change responds to experience, is retained, and alters later behavior. Whether it improved the learner is a separate question.
 
 ## The parallel breaks at what the commitment does to its object
 
@@ -44,7 +44,7 @@ experience
   -> theory revision
 ```
 
-Its value is empirical: if direct use of retained experience produces comparable capacity at comparable cost, the path loses support. [Commonplace's research program](../articles/the-forgetful-scientists.md) asks whether this path improves capacity; meeting the four conditions does not settle that question. A theory that survives criticism stays on the path without a text revision, because the recorded result still shapes later reliance on it.
+Its value is empirical: if direct use of retained experience produces comparable capacity at comparable cost, the path loses support. [Commonplace's research program](../articles/research-program.md#what-makes-explanations-valuable) asks whether this path improves capacity; meeting the four conditions does not settle that question. A theory that survives criticism stays on the path without a text revision, because the recorded result still shapes later reliance on it.
 
 The reverse path runs regardless. A constructive commitment creates machinery, the machinery produces new experience, and that experience can support, narrow, or defeat the theory that guided the construction. The two kinds of commitment can co-evolve without collapsing into one kind of retained state.
 

@@ -1,8 +1,30 @@
 # How to improve the notes behind the research program
 
-Requested by the operator on 2026-12-24. Reviewed by Opus 5.6 against commit `19b9fe634`. Astra 6.3 commented on the first version, and this version includes the corrections (see [Astra's comment](#astras-comment)). Recommendations only: no note has been changed.
+Requested by the operator on 2026-12-24. Reviewed by Opus 5.6 against commit `19b9fe634`. Astra 6.3 commented on the first version, and this version includes the corrections (see [Astra's comment](#astras-comment)). The findings below describe the pages as reviewed; see [Status](#status-on-2026-12-25) for what has changed since.
 
 **Target.** The request named `kb/work/intellectual-generations/research-program.md`. That workshop closed, and the article moved to [kb/articles/research-program.md](../articles/research-program.md) in `12b069fc7`. This report covers the 27 entries in its `source_notes` and one further page it links from the body. I read each page in full, and read the passages in the library that link to them. I did not re-read the external sources behind the ingests.
+
+## Status on 2026-12-25
+
+**Done**
+
+- The automatic reviews ran on all 28 pages. Their three failures are fixed: the Niklaus ingest, the automated-synthesis note's claim about task completion, and the Bitter Lesson note's attribution to Sutton (`f485bf77a`).
+- The Niklaus ingest and audit no longer overstate what the run shows (`2092d68d5`).
+- The write-brief pilot states its scoring dependence at the start and explains its item counts. ADR 092 no longer rests on the one-line or rebuilt-brief verdicts (`3b09c8f1c`). The note was then renamed (`39d40ade1`).
+- The five misdirected links in section 3, the "learning" sentence and the gradient sentence are corrected.
+
+**Changed by other work, so recheck before acting**
+
+- The declared frame no longer lists hypotheses (`f3b85ad5f`). Section 2 and the frame comparison in section 1 describe the earlier version.
+- The article now separates greater returns today from persistent complementarity, and the second has [its own note](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md). Section 1's advice on that conjecture and the line numbers in section 4 predate this.
+- The Bitter Lesson note was revised separately (`1375c1d1b`).
+
+**Open**
+
+- The article's own repairs: the theory-and-capacity note in `source_notes`, the extra links, and failure records for the group without the explanation.
+- The theory-revision note's test counts cases where the theory fails completely, but its scope excludes them. Needs the operator's decision.
+- The accounting for the reconstruction conjecture, then whether it gets its own note.
+- The remaining revisions in sections 5 to 7, including automated synthesis, theory revision and the store-versus-recompute filename.
 
 ## Main findings
 
