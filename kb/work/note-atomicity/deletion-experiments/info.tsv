@@ -1,0 +1,13 @@
+trial	seconds	uncached_input	generated	result
+base1	106	38067	3710	readability-and-flow;plain-wording
+base2	110	37918	3557	readability-and-flow;plain-wording
+base3	100	38032	3675	readability-and-flow;plain-wording
+cue1	104	38012	3556	readability-and-flow;plain-wording
+cue2	104	38060	3612	readability-and-flow;plain-wording
+cue3	143	38092	3659	readability-and-flow;plain-wording
+gate1	48	14407	2174	1 info
+gate2	48	14291	2129	2 info
+gate3	48	14554	2332	2 info
+info1	107	38223	3613	readability-and-flow;plain-wording
+info2	105	38375	3684	readability-and-flow;plain-wording
+info3	112	38378	3684	readability-and-flow;plain-wording

@@ -4,11 +4,21 @@ Operator direction, 2026-12-19: test atomicity separately before considering
 integration into automated revision. Start with existing briefs. The check
 may question the commission but cannot change a note, brief or review status.
 
-**Open as of 2026-12-21.** Asking about deletions separately surfaced
+**Open as of 2026-12-25.** Asking about deletions separately surfaced
 possible cuts in notes that served one reader task. All four notes flagged
 for cuts have since been revised. Neither maintenance batch nor the historical comparison produced a split.
 We still lack a case where we independently expect a split. The check
 remains standalone.
+
+### Parked: which qualifications earn their place?
+
+On 2026-12-25 the operator parked a second line of inquiry here. Even in
+one paragraph serving one task, a logically redundant contrast can help a
+reader. See [defensive writing](./defensive-writing.md) for the judgment we
+want to calibrate and [deletion experiments](./deletion-experiments.md) for
+76 trials on one article. These tested review and revision prompts, not the
+standalone atomicity check. The [split comparison](#proposed-next-comparison)
+remains open independently.
 
 ## Pilot
 

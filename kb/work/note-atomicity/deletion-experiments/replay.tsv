@@ -1,0 +1,17 @@
+trial	model	changed inputs	local redundancy	target flagged
+astra1	gpt-6.3-astra:medium	none	warn	False
+astra2	gpt-6.3-astra:medium	none	warn	False
+astra3	gpt-6.3-astra:medium	none	warn	True
+astrа2x	gpt-6.1-terra:medium	none	pass	False
+terra1	gpt-6.1-terra:medium	none	pass	False
+terra2	gpt-6.1-terra:medium	none	pass	False
+terra3	gpt-6.1-terra:medium	none	pass	False
+terraaudit1	gpt-6.1-terra:medium	inputs/gate-local-redundancy.md	pass	False
+terraaudit2	gpt-6.1-terra:medium	inputs/gate-local-redundancy.md	pass	False
+terraaudit3	gpt-6.1-terra:medium	inputs/gate-local-redundancy.md	pass	False
+terralogic1	gpt-6.1-terra:medium	inputs/gate-local-redundancy.md	warn	True
+terralogic2	gpt-6.1-terra:medium	inputs/gate-local-redundancy.md	pass	False
+terralogic3	gpt-6.1-terra:medium	inputs/gate-local-redundancy.md	pass	False
+terrasolo1	gpt-6.1-terra:medium	prompt.txt	pass	False
+terrasolo2	gpt-6.1-terra:medium	prompt.txt	pass	False
+terrasolo3	gpt-6.1-terra:medium	prompt.txt	pass	False

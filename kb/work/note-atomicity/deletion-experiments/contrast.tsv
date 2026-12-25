@@ -1,0 +1,13 @@
+trial	model	note sha256	local redundancy	edit to control
+astraknown1	gpt-6.3-astra:medium	aea703237f1df9f58303332367b81c9e3a5e490bd437459909be42a0feb47401	warn	remove negative clause
+astraknown2	gpt-6.3-astra:medium	aea703237f1df9f58303332367b81c9e3a5e490bd437459909be42a0feb47401	warn	remove negative clause
+astraknown3	gpt-6.3-astra:medium	aea703237f1df9f58303332367b81c9e3a5e490bd437459909be42a0feb47401	warn	remove negative clause
+astranew1	gpt-6.3-astra:medium	1e6b2f9661cbbf4bbd66513f40eb477f12a0310dcb04226ee634026a0102cfa2	warn	fold
+astranew2	gpt-6.3-astra:medium	1e6b2f9661cbbf4bbd66513f40eb477f12a0310dcb04226ee634026a0102cfa2	warn	fold
+astranew3	gpt-6.3-astra:medium	1e6b2f9661cbbf4bbd66513f40eb477f12a0310dcb04226ee634026a0102cfa2	warn	fold
+terraknown1	gpt-6.1-terra:medium	aea703237f1df9f58303332367b81c9e3a5e490bd437459909be42a0feb47401	warn	remove negative clause
+terraknown2	gpt-6.1-terra:medium	aea703237f1df9f58303332367b81c9e3a5e490bd437459909be42a0feb47401	warn	remove first sentence
+terraknown3	gpt-6.1-terra:medium	aea703237f1df9f58303332367b81c9e3a5e490bd437459909be42a0feb47401	warn	remove negative clause
+terranew1	gpt-6.1-terra:medium	1e6b2f9661cbbf4bbd66513f40eb477f12a0310dcb04226ee634026a0102cfa2	pass	none
+terranew2	gpt-6.1-terra:medium	1e6b2f9661cbbf4bbd66513f40eb477f12a0310dcb04226ee634026a0102cfa2	pass	none
+terranew3	gpt-6.1-terra:medium	1e6b2f9661cbbf4bbd66513f40eb477f12a0310dcb04226ee634026a0102cfa2	pass	none

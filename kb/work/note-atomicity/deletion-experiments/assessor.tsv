@@ -1,0 +1,21 @@
+trial	pilot-plan	uncached_input	generated	seconds
+base1	no change	38422	3702	107
+base2	no change	38337	3648	104
+base3	no change	38570	3855	104
+base4	no change	38304	3596	98
+decide1	no change	38642	3902	111
+decide2	no change	38450	3733	111
+decide3	no change	38602	3882	108
+decide4	fold	38447	3730	109
+imagine1	no change	38706	3938	98
+imagine2	no change	38849	4083	113
+imagine3	no change	38510	3731	107
+imagine4	no change	38630	3850	111
+compare1	fold	38842	3801	103
+compare2	fold	39038	3975	109
+compare3	cut	38915	3860	109
+compare4	cut	39049	3970	108
+named1	cut	38718	3844	105
+named2	no change	38504	3663	100
+named3	cut	38573	3731	115
+named4	cut	38973	4123	114

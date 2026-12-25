@@ -1,0 +1,17 @@
+trial	outcome	cut_wisdom	kept_explicit_contrast	seconds	generated
+A1	changed	False	False	90	4544
+A2	unchanged	False	True	39	1596
+A3	unchanged	False	True	31	1516
+A4	unchanged	False	True	35	1504
+B1	unchanged	False	True	38	1554
+B2	unchanged	False	True	36	1596
+B3	unchanged	False	True	36	1697
+B4	unchanged	False	True	36	1542
+C1	changed	False	False	94	4828
+C2	unchanged	False	True	34	1524
+C3	changed	False	False	91	4689
+C4	unchanged	False	True	33	1512
+D1	changed	True	True	89	4564
+D2	changed	True	True	89	4595
+D3	unchanged	False	True	38	1625
+D4	unchanged	False	True	35	1561
