@@ -65,6 +65,14 @@ Give two selectors the same partially developed lines and the same number of con
 
 Hold the point of selection fixed for this comparison. Give the selected sets equal total budgets, including the cost of choosing. Ask a fresh investigator what each set of developed results lets them infer, test or repair on the original target. Record unresolved trade-offs rather than forcing an overall winner. Separately, a reserved sample of rejected lines could expose what each selector missed. The [earlier timing comparison](#what-the-first-comparison-could-distinguish) asks a different question: whether the same selector does better after more development.
 
+## Literature search vocabulary
+
+Keep [selection-based learning](../../theory/definitions/selection-based-learning.md) as the Commonplace term. Search beyond it. The operator suggested **learning by text optimisation**. Try both *optimisation* and *optimization*, with and without *learning by*, and search *textual optimization*, *prompt optimization*, *reflective prompt evolution*, *textual gradients*, *harness optimization* and *continual learning in token space*. Start with [Yoonho Lee’s essay](../../sources/we-should-take-text-optimization-more-seriously.ingest.md), [GEPA](../../sources/gepa-reflective-prompt-evolution.ingest.md) and [Meta-Harness](../../sources/meta-harness-end-to-end-optimization-of-model-harnesses.ingest.md).
+
+These are search leads, not synonyms. Text optimization names what changes. Selection-based learning asks how a proposed change earns retention for later work. When reading a paper, look for what the system can reject, what survives the run and whether later work benefits. For the separate question of how long to explore before choosing, also search *Monte Carlo rollouts*, *delayed evaluation* and *evolutionary search*.
+
+Generation leads include random combinations as tried in DayDreaming, moves mined from conversations and [existing Commonplace operations](moves.md#use-a-whole-operation-as-one-move). The conversation inquiry separately asks what judgments dialogue might elicit.
+
 ## Search boundary
 
 The third pass searched arXiv for preference-based and ordinal tree search, choice functions, incomparable alternatives and research idea selection. The five linked ingests retain the passages used above. The search for ways to credit earlier moves was incomplete after rate limiting.
