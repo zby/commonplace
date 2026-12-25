@@ -1956,10 +1956,12 @@ def _validate_parsed_note(parsed: ParsedNote, *, run: ValidationRun) -> CheckRes
         git_ignored=run.is_git_ignored(parsed.path),
     )
     links = parsed.document.links
-    if (parsed.document.frontmatter.get("type") == "types/snapshot.md"
+    if (parsed.path.parent.name == ".snapshots"
+            and parsed.document.frontmatter.get("type") == "types/snapshot.md"
             and parsed.document.frontmatter.get("capture") == "pdftotext"):
-        # PDF extraction can join a bracketed expression to its equation number: exp[x](94).
-        links = tuple(link for link in links if not link.isdecimal())
+        # pdftotext emits plain text. Equations and printed Markdown examples
+        # do not declare links relative to the local snapshot directory.
+        links = ()
     targets = _local_link_targets(parsed.path, links)
     validate_links_from_document(
         base,

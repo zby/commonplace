@@ -383,19 +383,31 @@ def test_local_only_references_warn_in_validation_and_fail_a_handoff(
         assert any(expected in warning for warning in warnings), expected
 
 
-def test_pdf_equation_numbers_are_not_links_in_a_new_snapshot(pair: tuple[Path, Path, str]) -> None:
+@pytest.mark.parametrize("target", ["94", "AddressOfLinkedFile.md"])
+def test_pdf_text_is_not_authored_markdown(pair: tuple[Path, Path, str], target: str) -> None:
     ingest, snapshot, _ = pair
     copy_repo_files(ingest.parents[2], "kb/types/snapshot.md", "kb/types/snapshot.schema.yaml")
     ingest.unlink()
     pdf = SNAPSHOT.replace("web-fetch", "pdftotext").replace("2026-11-01", '"2026-11-01"')
-    write(snapshot, pdf + "dx exp[−φ̄(x)/2](94)\n")
+    write(snapshot, pdf + "dx exp[−φ̄(x)/2](94)\nExample: [Link Name](AddressOfLinkedFile.md).\n")
     record = _prepare(ingest, created_snapshot=True)
     candidate = _ingest(record.snapshot_sha256).replace("web-fetch", "pdftotext")
     write(record.candidate, candidate)
     assert _failures(record) == []
 
-    write(record.candidate, candidate + "\nSee [missing](94).\n")
-    assert any("link health: missing target 94" in failure for failure in _failures(record))
+    write(record.candidate, candidate + f"\nSee [missing]({target}).\n")
+    assert any(f"link health: missing target {target}" in failure for failure in _failures(record))
+
+
+def test_markdown_snapshot_still_checks_local_links(pair: tuple[Path, Path, str]) -> None:
+    ingest, snapshot, _ = pair
+    copy_repo_files(ingest.parents[2], "kb/types/snapshot.md", "kb/types/snapshot.schema.yaml")
+    ingest.unlink()
+    snapshot_text = SNAPSHOT.replace("2026-11-01", '"2026-11-01"')
+    write(snapshot, snapshot_text + "[Link Name](AddressOfLinkedFile.md)\n")
+    record = _prepare(ingest, created_snapshot=True)
+    write(record.candidate, _ingest(record.snapshot_sha256))
+    assert any("link health: missing target AddressOfLinkedFile.md" in f for f in _failures(record))
 
 
 def test_candidate_links_resolve_from_the_ingest_path(pair: tuple[Path, Path, str]) -> None:
