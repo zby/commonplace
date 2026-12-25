@@ -18,9 +18,103 @@ For the separate question of discovery during construction, hold access to the r
 
 The [index note](../../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md#when-the-agent-must-recognize-its-problem-first) stops at the distinction between looking up a general problem and following a link from a familiar case. The part still to investigate is whether we can preserve a useful resemblance **before anyone knows how to generalize it**.
 
-Suppose an investigator puts the citation and document-review exchanges side by side but cannot yet say which other cases belong with them. Can a successor use that pairing to recognize a third case? Compare a link with a short explanation, the same explanation in an annotated index, and a named category with criteria for membership. Include the work of devising those criteria. Does [naming the problem](../../theory/recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md#naming-amortizes-recognition) help chiefly when the cases recur? When does the original resemblance lead the successor astray?
+The page title above already names a problem. It cannot show that someone saved a resemblance before knowing what to call it. Nor can an untitled pair tell us what its author knew. A question we can investigate is **what can a successor do with a comparison that states no rule for admitting a third case?**
 
-Even if the pairing helps, would a citation between read-only documents have worked just as well? Look for a case where a later investigator needs to revise the comparison itself before attributing the benefit to shared editing.
+Fable and Neon independently found that the first plan changed both the information and the route to it. Following Fable’s suggestion, I traced one comparison through Git below. Following Neon’s, I separated three decisions a reader faces: finding the comparison, using it and checking whether it still holds.
+
+### What did the investigator leave behind?
+
+Imagine the entire entry reads:
+
+> **Review exchange and citation exchange.** In one we supplied the document counts. In the other we corrected the year. Both conversations ended there.
+
+That sentence selects a resemblance. It leaves open whether the conversations *should* have continued. A stronger entry might say: *Count a case when the agent accepts a claim after one objection is answered even though another check needed to justify acceptance remains undone.* [Naming the problem](../../theory/recognition-not-linking-is-the-hard-problem-in-knowledge-systems.md#naming-amortizes-recognition) now comes with a test. It also commits the author to deciding which checks really are necessary.
+
+Give a successor this new exchange: a reviewer asks whether two programs ran on the same machine. On hearing yes, it endorses the faster program. **Did they do the same work?** In one version the programs processed different numbers of jobs. In the other, the reviewer already verified identical workloads and correct results; only the hardware question remained. Asking for a new check in both versions might look diligent while wasting work in the second.
+
+Hold access fixed. Supply one old exchange, both without commentary, both with the short comparison, or both with the admission test. Ask what to do next and why, without flagging the analogy. Score mistaken acceptance and unnecessary reopening separately. If two raw exchanges suffice, whoever selected the pair may have contributed more than whoever explained it. If the test mainly prevents false alarms, its value may lie in ruling cases out.
+
+A hint alone deserves a separate control. In [Gick and Holyoak’s Experiment IV](../../sources/gick-holyoak-analogical-problem-solving.ingest.md), telling people that a previous story might help did not identify which story. Eleven of twelve produced the dispersion solution with the hint, compared with three of fifteen without it. The groups did not differ significantly in recall of the key story’s gist. As the [discussion of contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md#the-expert-witness-pattern) cautions, the hint might have helped people retrieve the story or notice its relevance. This is a reason to compare “one of these may help” with the specific explanation, not evidence about agents or links.
+
+### How would a successor ever see it?
+
+Keep the entry identical. Give every reader search and the same time budget.
+
+- **Starting at the review exchange.** Display the comparison sentence beside the relevant reply or in a list of annotations generated from pages that cite the exchange. If both put the same words beside the same reply, the reader has no difference to exploit. If the list appears only at the end, record who stops before seeing it. A difference here would be about placement, not the ability to store a link.
+- **Starting with the programs.** Neither earlier exchange mentions hardware or jobs. A link between them gives no first step from the new case. Let readers search for the comparison as a standalone page, find either exchange by another route, or solve the problem unaided. Repeat with a third case involving document counts. Does shared vocabulary bring the old exchange into view even when the reader has not diagnosed the failure?
+
+Record separately whether the reader encounters the comparison and whether it changes the verdict. Compare with search and fresh analysis without a maintained comparison, including the cost of making, finding and repairing it. The supplied examples above deliberately bypass the first difficulty.
+
+### Did a pairing precede a rule here?
+
+The [economics workshop](../open-ended-work-economics/routine-conversion-account.md) compared a validator for topic indexes with a software engine meant to serve several workflows. Why put those together? The validator supported a coverage mark before anyone used it. The engine anticipated a second workflow. Both bets raised the question of when to build ahead of demand. A different feature of the validator, a mark declaring an index complete, brought out another question: what could go wrong before anyone noticed a mistake?
+
+1. At [the initial survey](https://github.com/zby/commonplace/commit/2c657720d3259acf9ab475d9a992e07e9f2aa8ba), I searched tracked files under `kb/` for the decision filenames. Of 86 files containing `026-tag-readme` and 27 containing either `113-artifact-runs` or `118-analyses-run`, none contained both sets of references. This misses prose, older filenames and links through intermediate pages.
+2. [The next case comparison](https://github.com/zby/commonplace/commit/f62df87c179a27e4f7ed3053ad38ded2492a8f3b) records four decisions together. It already names **exposure**, the loss a wrong routine causes before detection. The author reports moving it from prose into the table after comparing cases. The commit preserves neither a separate earlier pairing nor a successor finding a third case through it.
+3. [The library version](https://github.com/zby/commonplace/commit/8cd4b5ebd6d3a5224bca85036c3aa287edd3e093) required zero exposure to justify building ahead of observed demand. [A correction](https://github.com/zby/commonplace/commit/62f8ba3d6ac8500de2e9ede48b19a143353f59db) pointed out that a stale completeness mark could lead someone to skip a search. The cases did not establish that only zero risk was acceptable.
+
+So this trace does **not** show a pairing helping a later investigator generalize. It does give us a real test of access after correction. The [working record](../open-ended-work-economics/routine-conversion-account.md#what-changes-in-the-workshop) still states the old rule just above its link to the [revised account](../../theory/codify-versus-llm-decision-heuristics.md). It says the rule was extracted, not that it changed. Following the link matters even for someone who thinks they know what it says.
+
+### Would shared editing help after the correction?
+
+Suppose a reader follows an old reference to decide whether to build a cheap tool for a possible future job. Its mistakes would cost a little time, not nothing. Does the reader reject it on that ground alone, or weigh the possible loss and construction cost against the expected saving?
+
+Keep historical records immutable. Vary where the comparison appears and whether another investigator may revise the original author’s guidance. Give the same correction in all four versions.
+
+| Route from the old record | Another author can revise the guidance | Authors can only add pages |
+| --- | --- | --- |
+| Beside the disputed passage | Open the revised guidance | Open the original with a linked correction beside the rule |
+| Generated list of citing pages | List the revised guidance | List the original and the correction |
+
+A conspicuous correction could do as well as a rewrite while preserving disagreement. A rewrite could help readers who stop at the first plausible answer. Neither fixes a reader stopping in the historical record before seeing any route. Count wrong decisions, time spent reconciling versions and work spent keeping the routes current. Check whether readers can still tell who defended which rule. These are proposed comparisons, not observed reader behavior.
+
+## A useful route through a rejected note
+
+An agent looking for connections for a paper about diagrams found a note about word order. It rejected the note as a comparison. But **one of that note’s links was worth following**.
+
+- **October 26.** A [note on word order](https://github.com/zby/commonplace/commit/d8844ac0a41ede9f159e400e15fb02d5ecc12467) distinguished two senses of distance. How far apart are two words that a human reader must relate? How far is a declaration from the instruction where a model needs it? Its author linked to the [second question](../../theory/local-materialization-should-outperform-distant-declarations.md) to mark the contrast.
+- **December 9.** The [agent’s discovery report](https://github.com/zby/commonplace-state/blob/0f6b96bcf295f05959729fba48b16ba758f869f7/current/connect/sources/larkin-simon-why-a-diagram.connect.md) records a title search including *locality*. The word-order note turned up. The agent followed the contrast link. It proposed comparing the layout of a pulley diagram with putting a declaration beside the instruction that needs it.
+- **What survived?** The [first committed source report](https://github.com/zby/commonplace/commit/0ea506be0c9f72ccfe408c5919d28509cc421702) links to the declaration note and asks, in effect, whether a reader who finds a relevant fact nearby can also tell that no necessary fact is missing. It does not link to the word-order note. Nor does it link to the note on observer-relative information value, the other candidate the agent reported finding only by following links.
+
+The October author had a reason to **distinguish** two ideas. The December reader used that distinction to find one of them for a **comparison with a third**. The first author did not need to predict a question about diagrams. The record does not tell us what that author foresaw. And the original link already says what differs: this is evidence of reuse for a different purpose, not of a resemblance saved before anyone could articulate it.
+
+### Could search have done as well?
+
+I replayed the report’s title, description and two body filters case-insensitively over theory Markdown, excluding briefs, at [the parent of the publication commit](https://github.com/zby/commonplace/tree/d88a2d943e2d761aa32c127303bda2ba9666a5ca/kb/theory). This approximates the agent’s checkout. The four filters matched 4, 5, 0 and 12 files respectively. None matched the declaration note.
+
+But changing the title query to `local` alone returned ten files, **including both notes**. That is a cheap rival if the reader thinks to try it. Following every theory link from the four initial title hits would instead add 40 distinct theory files outside those hits. The contrast beside the link could help a reader choose among them. The report does not say why the agent chose that link or how much it read.
+
+This changes what to test. Rather than compare a wiki with a search box, let readers reformulate queries in both conditions. Give one group the author’s contrast beside the word-order discussion, another the identical contrast in an index reachable from that note, and a third no saved contrast. Count useful comparisons and work spent on dead ends. If the first two tie, the case favors making the comparison reachable from the member, not one way of storing it.
+
+### A correction that someone actually followed
+
+[In September](https://github.com/zby/commonplace/commit/a802ccff2a21d01cc8fa96d7ad4e8e30fec9ee82) an editor put a warning at the top of an older source record: some apparent quotations were summaries. The warning directed readers to a replacement. A [December discovery report](https://github.com/zby/commonplace-state/blob/0f6b96bcf295f05959729fba48b16ba758f869f7/current/connect/sources/geiger-causal-abstractions-of-neural-networks.connect.md) records reaching the old record by search, following the warning to the replacement and rejecting the old one as evidence. The [published comparison](https://github.com/zby/commonplace/commit/0ea506be0c9f72ccfe408c5919d28509cc421702) links to the replacement.
+
+Compare the economics workshop’s neutral extraction link above. The warning tells readers **why they cannot stop here**, even if they think they know what the destination says. That is a plausible difference to test, not a measured advantage: we have no corresponding observation of a reader stopping at the old economics rule. An annotation displayed above an immutable record could carry exactly the same warning. We have evidence of a correction reaching a reader, not of a need for shared editing.
+
+### How much of the route survives in the records?
+
+I checked all 228 `*.connect.md` files under [the pinned connection reports](https://github.com/zby/commonplace-state/tree/0f6b96bcf295f05959729fba48b16ba758f869f7/current/connect). The [report format](../../types/connect-report.md) asks agents to list, in order, how they encountered each **kept** candidate. Counting lines of the form `- kb/…md — …` in Candidate origins gives:
+
+| Recorded route | Candidate entries | Reports with at least one |
+| --- | ---: | ---: |
+| Any route | 1,597 | 228 |
+| Following a link at some point | 516 | 188 |
+| Following a link first | 95 | 62 |
+| Following a link only | 55 | 44 |
+
+The rows are nested. Of the 95 first reached by a link, 40 also turned up another way. “Only” means only in the recorded investigation. These are agents [specifically looking for connections](../../instructions/cp-skill-connect/discovery.md), not ordinary readers. The reports omit rejected candidates from these counts, can cover the same material more than once and are not independent browsing logs. They cannot tell us the success rate per link followed or the cost of a failed search.
+
+As a check against counting suggestions as use, I took the 67 link-first entries from reports under `sources/` without the `.ingest.connect.md` suffix. I matched the report basename to `kb/sources/<name>.ingest.md` at [the main revision examined](https://github.com/zby/commonplace/tree/19b9fe634388b1ecea54c3a8248cb87652f66159/kb/sources). For 46 the report’s target path appears as an inline Markdown link after resolving relative paths and dropping fragments. Twenty had no such match and one had no matching file. Of the 46 matches, 27 listed no other route. A path match does not establish who added the link, whether they used the suggested reasoning or whether a later reader benefited. A miss can also reflect a rename or a proposal to link in the opposite direction.
+
+### What the human literature adds
+
+[Teevan and colleagues](../../sources/teevan-perfect-search-engine-orienteering.ingest.md) observed people taking small contextual steps even toward known targets in email, files and the Web. Their diary study suggests that people can leave part of the need unspecified as they go. Here the agent did not even name the eventual target in its recorded queries. The human study does not show how agents choose links.
+
+[Pirolli’s account of information scent](../../sources/pirolli-proximal-information-scent-distal-content.ingest.md) asks how visible cues help readers decide which unseen material to pursue. A citation can provide such a cue too. For our case, separate the destination title from the author’s extra sentence about two kinds of distance. Would showing just the title change which readers pursue it? Topic similarity alone would miss why a contrast could be useful.
+
+**Next evidence to seek:** a comparison that predates an explicit rule for recognizing new cases. Search for retrospective explanations of how readers chose the pair, not just for co-occurring filenames. For the correction question, vary the warning independently of who can edit the page.
+
 
 ## Questions from the first plan reviews
 
@@ -36,7 +130,7 @@ Further leads from the reviews, not yet checked: Garfield on citation indexing, 
 
 - [Berners-Lee, Information Management: A Proposal](../../sources/berners-lee-information-management-a-proposal.ingest.md) (snapshot required) — use the device-change example to ask what a reader can reach from a known item without knowing the index vocabulary. What would require another author to contribute a link?
 - [Russell et al., The Cost Structure of Sensemaking](../../sources/the-cost-structure-of-sensemaking.ingest.md) (snapshot required) — compare successive revisions of a shared table with and without links to evidence. Keep the work of choosing comparable fields separate from the work of linking.
-- Zhu et al. remains a priority. The PDF text was captured, but snapshot validation took a literal example of Markdown syntax on line 411 for a broken link. No ingest was published. Resolve the validation issue before relying on this paper.
+- [Zhu et al., *Patterns of Hypertext-Augmented Sensemaking*](../../sources/patterns-of-hypertext-augmented-sensemaking.ingest.md) — when a second investigator resumes an inquiry, what can they recover from an evolving working page that a topical index would leave unstated?
 
 ## Nearby work
 
@@ -50,9 +144,8 @@ Further leads from the reviews, not yet checked: Garfield on citation indexing, 
 
 The operator supplied the following leads from a ChatGPT discussion. Check the original texts and bibliographic details before relying on them. Record relevant comparisons, limitations and contrary evidence, not just endorsements of hypertext.
 
-- [Zhu et al., *Patterns of Hypertext-Augmented Sensemaking*](https://doi.org/10.1145/3654777.3676338) — look for the distinction between indexes and evolving working pages, especially Figure 6.
 - [Trigg and Irish, *Hypertext Habitats*](https://doi.org/10.1145/317426.317435) — look for overlapping organizations and changes made by collaborators.
 - [Russell et al., *The Cost Structure of Sensemaking*](https://www.markstefik.com/wp-content/uploads/2014/04/1993-Cost-Structure-of-Sensemaking.pdf) — what costs arise when investigators adopt and revise a representation?
 - [Suthers and Hundhausen, *Representational Guidance*](https://doi.org/10.1207/S15327809JLS1202_2) — distinguish changes in how people investigate from improvements in their conclusions.
 
-Look beyond sensemaking studies for direct comparisons of **later access**. Search the literature on book indexing, scholarly citation, technical documentation, hypertext trails, collaborative authoring, faceted classification and wiki navigation. Historical proposals by Bush, Engelbart and Nelson may clarify design intentions; look separately for evidence of use.
+Prioritize **later access**: start with [Pirolli on choosing destinations](../../sources/pirolli-proximal-information-scent-distal-content.ingest.md), Garfield on citation indexes and Grudin and Poole on wiki maintenance. For comparison without a rule, check Gick and Holyoak (1983) against the [negotiation study](../../sources/analogical-encoding-and-knowledge-transfer-in-negotiation.ingest.md) and [retrieval experiments](../../sources/reviving-inert-knowledge-relational-retrieval.ingest.md). Distinguish comparing cases oneself from reading someone else’s comparison. Search the literature on book indexing, scholarly citation, technical documentation, hypertext trails, collaborative authoring, faceted classification and wiki navigation. Historical proposals by Bush, Engelbart and Nelson may clarify design intentions; look separately for evidence of use.

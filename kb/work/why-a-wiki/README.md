@@ -6,7 +6,7 @@ Posed by the operator on 2026-12-24 while reconsidering the case for a shared wi
 
 [Are searchable raw logs enough for agent memory?](../../notes/are-searchable-raw-logs-enough-for-agent-memory.md) asks what search alone leaves undone. [The index conjecture](../../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md) asks when a particular index should improve recall. Neither answer by itself tells a builder why to choose hypertext, much less a shared wiki.
 
-**Parked 2026-12-24 by the operator.** The research program records the practical commitment. Defer the hypertext and wiki notes. When returning, start with the [screening example](../../theory/what-an-agent-knows-should-predict-which-indexes-improve-recall.md#when-the-agent-must-recognize-its-problem-first): who must recognize the connection, and when? Compare naming a recurring problem with linking two particular cases before anyone knows how to generalize the resemblance.
+**Reopened 2026-12-24.** Start with [a useful route through a rejected note](./leads.md#a-useful-route-through-a-rejected-note). An agent followed a contrast about word order to find a comparison for a paper on diagrams. Another followed a warning to a corrected record. Neither case distinguishes a shared wiki from an annotated index that shows the same cues. The [recognition question](./leads.md#who-has-to-recognize-the-connection-and-when) remains open. Keep the investigation here; the theory notes remain deferred.
 
 ## What to investigate
 
