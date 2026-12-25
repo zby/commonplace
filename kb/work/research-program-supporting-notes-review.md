@@ -61,7 +61,7 @@ The logs reply, the frame and the article can then link to that note.
 
 ### Invest in explicit knowledge rather than training methods
 
-[The Bitter Lesson note](../theory/the-bitter-lesson-selects-production-methods-not-representational.md#the-conjecture-and-the-stake) conjectures that learning in more than one form **can remain on the efficient frontier**. The article claims **greater returns** from one investment for much of open-ended work. The article's claim is much stronger, and a reader following the link will not find it.
+[The Bitter Lesson note](https://github.com/zby/commonplace/blob/19b9fe634388b1ecea54c3a8248cb87652f66159/kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md#the-conjecture-and-the-stake) conjectures that learning in more than one form **can remain on the efficient frontier**. The article claims **greater returns** from one investment for much of open-ended work. The article's claim is much stronger, and a reader following the link will not find it.
 
 **Recommendation: let the article own this bet, and link to it from the frame.** The parts that transfer already have notes: shorter loops, recurring use costs and credit assignment. A theory note would mostly repeat them. In the article, make clear that the linked note supports only the distinction between how knowledge is found and how it is recorded.
 

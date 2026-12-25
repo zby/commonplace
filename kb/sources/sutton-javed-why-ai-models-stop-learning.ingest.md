@@ -70,6 +70,9 @@ The interview distinguishes context-state adaptation from weight change and argu
 > And with continual backprop, you keep injecting a bit of randomness, a bit of generate and test, a bit of generate, and then the operation of backprop is the tester.
 > --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:325-325` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Sutton on how the proposed units are tested
 
+> Rich Sutton, who helped pioneer reinforcement learning and wrote the seminal AI essay The Bitter Lesson, has now cofounded Oak Lab with his former student Khurram Javed. Their goal: to build agents that continuously learn from their own experience rather than from us.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:19-19` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Sequoia’s introduction to the joint interview
+
 ## Connections Found
 
 For the premise behind Sutton’s argument for continual learning, see [Javed and Sutton’s Big World paper](./big-world-hypothesis.ingest.md). It explains why tracking can help when successive decisions call for similar knowledge. That is a reason to keep adapting, not a reason that the updates must be made in the weights.

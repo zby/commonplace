@@ -53,7 +53,7 @@ Invest in durable external content—records, checks, conventions, and promoted 
 
 ## Scope
 
-- This reply separates *functions* that resist absorption from *carriers* that hold them today. Saying a function stays external does not prove that today's prose files, harness layout, or hand-authored rules are permanent; [carriers can change or migrate even while the underlying function persists](../theory/the-bitter-lesson-selects-production-methods-not-representational.md#why-the-form-axis-does-not-collapse-into-weights).
+- This reply separates *functions* that resist absorption from *carriers* that hold them today. Saying a function stays external does not prove that today's prose files, harness layout, or hand-authored rules are permanent; [carriers can change or migrate even while the underlying function persists](../theory/the-bitter-lesson-selects-production-methods-not-representational.md#what-happens-to-the-checklist-when-the-model-learns-the-rule).
 - Whether the generic runtime interface converges, how much external structure frontier deployments keep needing across model generations, and where the keep-versus-regenerate boundary settles all require longitudinal comparison across upgrades rather than fixed-benchmark snapshots.
 
 ---
