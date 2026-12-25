@@ -13,7 +13,7 @@ One episode helps explain how both could happen. **The agents questioned their c
 
 Opus coordinated the writing. Each session was to propose an article before reading the other proposals. All three chose the same completed investigation: what reviewers missed when they could open only five linked documents. They had read the same background page. As Opus noted in the synthesis, this was not three independent votes.
 
-Asked to find a better case, Neon proposed the [write-brief pilot](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md). It asked whether giving editors a record of the writer’s intentions helped them preserve requirements. Asked next for the strongest objection to its own choice, Neon pointed out that the most surprising result depended on a scoring decision made after the results were known. Explaining that would take space.
+Asked to find a better case, Neon proposed the [write-brief pilot](../../theory/evidence/in-a-small-pilot-full-write-briefs-reduced-edit-drift.md). It asked whether giving editors a record of the writer’s intentions helped them preserve requirements. Asked next for the strongest objection to its own choice, Neon pointed out that the most surprising result depended on a scoring decision made after the results were known. Explaining that would take space.
 
 Opus recommended the five-link case. The operator chose Astra to write, **not** which case to use. Opus explicitly left Astra free to switch. The draft kept the five-link case. When the operator later objected to overlap with the essay, the next assignment still specified opening with the reviewer’s problem. It asked Astra to connect five research questions to the case.
 

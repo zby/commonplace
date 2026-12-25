@@ -14,9 +14,10 @@ source_notes:
   - kb/sources/sutton-javed-why-ai-models-stop-learning.ingest.md
   - kb/theory/shorter-learning-loops-can-accelerate-discovery.md
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
+  - kb/theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md
   - kb/theory/competing-causal-theories-can-guide-distinguishing-experiments.md
   - kb/theory/questions/can-we-fix-an-llms-mistake-once-and-for-all.md
-  - kb/theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md
+  - kb/theory/evidence/in-a-small-pilot-full-write-briefs-reduced-edit-drift.md
   - kb/reference/adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md
   - kb/articles/the-forgetful-scientists.md
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
@@ -83,7 +84,9 @@ We say the system *learns* when a change it retains alters what it does later. R
 
 When each review gives us a reason to rethink our advice, we can inspect and revise the checklist before the next review. But every item on the checklist takes some of the reviewer’s attention. Would it be better to train the model to ask the question without being reminded?
 
-**Our first conjecture.** For much of open-ended knowledge work, investing in better methods of acquiring, criticizing and reorganizing explicit knowledge will yield greater returns than investing the same resources in better methods of updating model weights.
+We have two reasons to investigate how agents can improve written guidance. One concerns where to invest today. The other concerns what will still be worth doing as more computation becomes available.
+
+**1a. Greater returns today.** For much of open-ended knowledge work, we suspect that investing in better methods of acquiring, criticizing and reorganizing explicit knowledge will yield greater returns than investing the same resources in better methods of updating model weights.
 
 **Does this run counter to the Bitter Lesson?** In his essay [*The Bitter Lesson*](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), reinforcement learning researcher Richard Sutton singles out search and learning as methods that can keep taking advantage of more computation. If every improvement to a wiki depends on a person figuring out what to write, how much will more computation help?
 
@@ -107,15 +110,21 @@ There may also be limits to what agents can discover without further training. I
 
 **TODO:** What observation would distinguish forming a new concept from recognizing one the model already had?
 
-The two investments can complement each other. We might train agents to spot ambiguities in the instructions we write. A [stronger model might no longer need](../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) a reminder to check the denominator but still need our record of how we counted the errors.
+**1b. Persistent complementarity.** A [stronger model might no longer need](../theory/model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) a reminder to check the denominator. But suppose we’re still working out which findings count as serious errors. We might change that rule three times in a week. How often will we use each version before we replace it?
 
-**Where would you invest?** Suppose two teams start with the same system for reviewing research papers. Both can learn from each new round of reviews. One invests in improving how it trains the model on that experience. The other invests in turning mistakes into guidance that reviewers can test and revise.
+We suspect that [combining training with revisions to instructions or code will retain an advantage](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md). Training can pay for itself over thousands of uses. For a rule we expect to revise tomorrow, changing a sentence may still be cheaper. As some rules settle, new investigations give us others to reconsider.
+
+These predictions can come apart. Improving training might give us the greatest return today while the best systems still learn some lessons in writing. Or improving our checklists might give us the greatest return today even if training eventually replaces them.
+
+**How would we tell?** To test the first prediction, suppose two teams start with the same system for reviewing research papers. Both can learn from each new round of reviews. One invests in improving how it trains the model on that experience. The other invests in turning mistakes into guidance that reviewers can test and revise.
 
 We’d give the teams comparable development budgets. We’d follow them through many reviews, because an expensive investment in training may take time to pay off. When both teams start reviewing papers from an unfamiliar field, which catches a larger share of the serious errors? We’d count the computation and human judgment spent on reviews and on checking the findings. After each missed error, how much human judgment does each team need to diagnose the failure and decide what to change?
 
-We’d reconsider our conjecture if the team investing in training consistently caught a larger share of the serious errors without using more computation or human judgment. That would have to hold even in fields where reviewers often rethink earlier lessons.
+We’d reconsider the case for greater returns today if the team investing in training consistently caught a larger share of the serious errors without using more computation or human judgment. That would have to hold even in fields where reviewers often rethink earlier lessons.
 
-**TODO:** How should we compare the two investments if one team catches a larger share of the serious errors but also needs more human judgment?
+If one team catches more serious errors but needs more human judgment, neither wins outright. We could give both teams the same number of expert hours and the same computing budget, limit false alarms, and ask which team catches more serious errors. A different budget could give a different answer.
+
+To test persistent complementarity, we’d change what the systems can retain between reviews. One could update only weights, another only instructions or code, and a third could do both. We’d repeat the comparison at several larger computing budgets, keeping expert hours and the limit on false alarms fixed. We’d choose reviews that still call for both familiar checks and frequent revisions. If combining the two ways of learning failed to yield a meaningful gain over either alternative at any of those budgets, we’d reconsider the prediction of persistent complementarity.
 
 ## How much of the past must we reconstruct?
 
@@ -204,7 +213,7 @@ An editor can shorten a conjecture by cutting the condition that makes it defens
 
 Would an agent doing the editing preserve more of the writer’s requirements if given a **brief** stating what the document must keep or exclude?
 
-In a [pilot on ten documents](../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), we asked agents to make edits such as cutting a document to 60% of its length. We varied what the editor received and tried each arrangement twice per document. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
+In a [pilot on ten documents](../theory/evidence/in-a-small-pilot-full-write-briefs-reduced-edit-drift.md), we asked agents to make edits such as cutting a document to 60% of its length. We varied what the editor received and tried each arrangement twice per document. Other agents checked each requirement without knowing which instructions the editor had seen. All used models from the Claude Opus family.
 
 The table shows how often editors violated requirements that were difficult to infer from the document and its surrounding material. We counted violations only for completed edits.
 

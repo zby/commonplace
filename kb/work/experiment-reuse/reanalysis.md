@@ -1,6 +1,6 @@
 # What the archived comparisons can still tell us
 
-The [write-brief pilot](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md) found nearly equal losses with an original brief and a reconstructed one. **Did the two briefs fail on the same requirements?** The archived scores let us answer that question for these edits.
+The [write-brief pilot](../../theory/evidence/in-a-small-pilot-full-write-briefs-reduced-edit-drift.md) found nearly equal losses with an original brief and a reconstructed one. **Did the two briefs fail on the same requirements?** The archived scores let us answer that question for these edits.
 
 ## What the totals hide
 

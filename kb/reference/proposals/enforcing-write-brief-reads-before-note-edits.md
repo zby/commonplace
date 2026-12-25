@@ -12,7 +12,7 @@ Two failures need distinguishing. A new skill might omit the requirement. An age
 
 ## Current state (as of 2026-12-23)
 
-[ADR 092](../adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md) makes briefs optional and validates the pairing. A valid pair tells us nothing about which agent received the brief. The [editing study](../../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md) supports supplying the full brief rather than none. Its comparison with a one-sentence summary depends on a scoring choice. It did not compare enforcement methods.
+[ADR 092](../adr/092-write-briefs-are-optional-sidecars-named-by-a-validated-pointer.md) makes briefs optional and validates the pairing. A valid pair tells us nothing about which agent received the brief. The [editing study](../../theory/evidence/in-a-small-pilot-full-write-briefs-reduced-edit-drift.md) supports supplying the full brief rather than none. Its comparison with a one-sentence summary depends on a scoring choice. It did not compare enforcement methods.
 
 [Direct editing](../../instructions/cp-skill-edit/SKILL.md) and [draft development](../../instructions/cp-skill-develop/SKILL.md) instruct the session to read the brief. [Automatic revision](../../instructions/simplification-passes/revise-an-article-or-note.md#headless-write-briefs) captures it, supplies it to the assessor and editing workers, and checks for changes before publication. These are working examples, not a check that every new editing route has equivalent coverage.
 

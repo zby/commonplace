@@ -27,7 +27,7 @@ That calculation holds the reports fixed. If a new model replaces one reviewer, 
 
 Two briefs can protect the same number of requirements while protecting different ones. A tool that selects which requirements to show an editor depends on whether protection follows the selection.
 
-In the [write-brief pilot](../evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md), editors asked to change a document broke fewer requirements with a full brief than without one. The largest drop in violation rate was among requirements a careful editor could not recover from the document and its surrounding guidance. The pilot covered ten documents and one model family. Its primary analysis excluded two runs that stopped with questions, a choice made after unblinding.
+In the [write-brief pilot](../evidence/in-a-small-pilot-full-write-briefs-reduced-edit-drift.md), editors asked to change a document broke fewer requirements with a full brief than without one. The largest drop in violation rate was among requirements a careful editor could not recover from the document and its surrounding guidance. The pilot covered ten documents and one model family. Its primary analysis excluded two runs that stopped with questions, a choice made after unblinding.
 
 The pilot scored individual requirements, but [the experiment varied whole briefs](../an-experiment-identifies-only-the-contrast-it-actually-runs.md). Two explanations could account for the advantage of the full brief. Naming a requirement might help the editor preserve that particular requirement. Or a detailed brief might induce greater care across the document regardless of which requirements it names. Greater care could help most where the editor otherwise makes the most mistakes.
 

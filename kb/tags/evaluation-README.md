@@ -53,7 +53,7 @@ LLM reliability asks why outputs depart from requirements and how to correct the
 - [Independent source reconstruction](../theory/evidence/independent-pass-tightened-three-of-four-pirolli-verdicts.md) — three of four Pirolli verdicts tightened; cause not isolated.
 - [Bundled reviews](../reports/retained/single-artifact-review-bundles-still-cut-claude-costs-substantially.md) — Claude costs still fell after accounting for cache discounts.
 - [Three simplification passes](../theory/evidence/three-simplification-passes-exposed-different-tradeoffs.md) — clarity versus precision on one article.
-- [Write briefs](../theory/evidence/full-write-briefs-cut-edit-drift-one-line-briefs-did-not.md) — fewer broken requirements with full briefs than with none in a small pilot; other comparisons depend on the scoring rule.
+- [Write briefs](../theory/evidence/in-a-small-pilot-full-write-briefs-reduced-edit-drift.md) — fewer broken requirements with full briefs than with none in a small pilot; other comparisons depend on the scoring rule.
 
 ## Related Tags
 
