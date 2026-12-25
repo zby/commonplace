@@ -31,7 +31,11 @@ The problem matters: as tasks move past what cheap verifiers or human experts ca
 
 ## Quotes
 
-No source quotes have been retained yet.
+> We kept the base model as the task solver and swapped in a stronger external model (GPT-5.5) for the evaluator only, or for both the evaluator and the optimizer.
+> --- `kb/sources/.snapshots/sakana-mass-multi-agent-self-supervision.md` @ `sha256:7bb64c0be9502072c8f3b1d56fabf4d25264f6606c2d3769d46b54aa756e9ca6` — Role-swap ablation, setup.
+
+> Figure 7 shows that upgrading only the evaluator helps a little, but upgrading the optimizer as well helps a lot.
+> --- `kb/sources/.snapshots/sakana-mass-multi-agent-self-supervision.md` @ `sha256:7bb64c0be9502072c8f3b1d56fabf4d25264f6606c2d3769d46b54aa756e9ca6` — Role-swap ablation, prose description of Figure 7.
 
 ## Connections Found
 

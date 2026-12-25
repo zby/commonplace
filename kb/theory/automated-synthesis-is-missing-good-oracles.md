@@ -45,7 +45,7 @@ The [automating KB learning](./questions/what-gaps-remain-in-our-learning-loop.m
 ## Open questions
 
 - Could a tiered oracle work? Fast heuristic filters (graph distance, embedding similarity, contradiction detection) discard obvious noise, human reviews only the survivors. What false-negative rate is acceptable? Bystroński et al. report the first-tier gap concretely: their method has no explicit OOD/low-quality detector beyond heuristic realignment.
-- The tip consolidation oracle (task completion) works because it has a closed evaluation loop. Could scenario-based evaluation provide a similar loop for KB synthesis? Run the synthesis, then test whether a scenario agent performs better with the synthesized note loaded.
+- Could scenario-based evaluation supply an oracle for KB synthesis? Run the synthesis, then test whether a scenario agent performs better with the synthesized note loaded than without it. The tip consolidation case does not answer this, because its benchmark scores downstream tasks without isolating the effect of the merged tips.
 - Is there a "synthesis complexity spectrum" analogous to the oracle strength spectrum? Simple combinations (two notes that cite the same source but don't reference each other) vs deep combinations (two notes from different traditions that share unnamed structure).
 
 ---
@@ -60,4 +60,4 @@ Relevant Notes:
 - [oracle strength spectrum](./oracle-strength-spectrum.md) — extends: synthesis evaluation sits in the weak-oracle zone; the spectrum predicts that engineering effort should go to oracle construction, not generation improvement
 - [synthesis is not error correction](./synthesis-is-not-error-correction.md) — contrasts: both lack a reliable judgment of the result, with error amplification during answer synthesis and spurious connections during KB synthesis
 - [Geometry of Knowledge (Bystroński et al., 2025)](../sources/geometry-of-knowledge-extending-diversity-boundaries-llms.ingest.md) — evidenced-by: reports latent-conditioning diversity gains alongside the absence of explicit low-quality/OOD detection, leaving a concrete output-screening gap
-- [Ingest: Multi-Agent Self-Supervision (MASS)](../sources/sakana-mass-multi-agent-self-supervision.ingest.md) — evidenced-by: qualifies the generation-easy, evaluation-hard diagnosis — in a role-swap ablation a stronger optimizer improved self-judged workflow search far more than a stronger evaluator alone; scoped to one executor, 12 research tasks, a pairwise LLM judge and a figure-only result
+- [Ingest: Multi-Agent Self-Supervision (MASS)](../sources/sakana-mass-multi-agent-self-supervision.ingest.md) — evidenced-by: qualifies the generation-easy, evaluation-hard diagnosis — in one role-swap ablation, with the base model kept as task solver, a stronger evaluator alone helped a little, while a stronger evaluator and optimizer together helped a lot; the optimizer was not upgraded alone
