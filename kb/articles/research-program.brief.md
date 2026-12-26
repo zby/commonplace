@@ -12,6 +12,7 @@ Explain how people and agents might organize inquiry beyond individual capacitie
 ## Must keep
 
 - Distinguish inventing a concept from making it cheap enough to use in further discoveries. Count research software as accumulated knowledge.
+- Show that the ways accumulation can fail are many and often subtle, not individually interesting. Practical systems miss some, which is what makes the work hard to do well.
 - Before describing Sutton and Javed’s positions, read the [interview ingest](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md) carefully.
 
 ## Must exclude

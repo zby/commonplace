@@ -1,6 +1,6 @@
 ---
 type: articles/types/article.md
-description: "Commonplace’s fixed-model conjecture, the problems a research community must handle with one worked example each, and what would make additional computation worth the human judgment spent."
+description: "Commonplace’s fixed-model conjecture, the many subtle ways an agent research community can lose knowledge, and what would make additional computation worth the human judgment spent."
 brief: research-program.brief.md
 status: draft
 source_notes:
@@ -22,6 +22,7 @@ source_notes:
   - kb/theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md
   - kb/agentic-systems/comparisons/memory/agent-memory-landscape.md
   - kb/theory/even-complete-records-may-not-show-that-we-were-too-cautious.md
+  - kb/agentic-systems/comparisons/memory/correction-propagation.md
   - kb/theory/a-correction-can-hide-what-made-a-finding-significant.md
   - kb/theory/questions/what-gaps-remain-in-our-learning-loop.md
   - kb/sources/sutton-the-bitter-lesson-original-essay.ingest.md
@@ -49,7 +50,7 @@ Commonplace is a research program about how people and agents can organize open-
 
 We want more useful knowledge, with better reasons to trust it, for the human judgment we spend. Our bet is that with the models and the hours of human help fixed, agents can use more computation to improve what one generation of investigators passes on to the next.
 
-This article states the conjecture, then gathers the problems such a community would have to handle, each with the example that showed it to us. It ends with what we’ve built so far and what would change our minds.
+This article states the conjecture, then describes the many ways such a community can fail. It ends with what we’ve built so far and what would change our minds.
 
 ## Must a model keep training to keep forming concepts?
 
@@ -61,99 +62,46 @@ We read them as arguing that continued weight updates are essential for agents t
 
 While solving a problem, a model might invent a distinction, criticize it and work out what follows from it. The community could preserve the result in a definition, an explanation or a program. A fresh instance of the same model could then use the distinction to develop a further concept.
 
-Inventing a concept is only the first step. The community must also make the concept easy enough to use in further discoveries, combine what independent investigators find with it, and recognize which findings are worth pursuing. Each step raises problems of its own.
+We say a [system learns](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) when a change it retains alters what it does later. A definition, an explanation or a program makes knowledge [explicit](../theory/definitions/representational-form.md#applying-the-labels): we can point to the statement an investigator interprets or the rule a program executes, and revise it.
 
-## Problems a research community runs into
+Inventing a concept is only the first step. The community must also make the concept easy enough to use in further discoveries, combine what independent investigators find with it, and recognize which findings are worth pursuing. Each step can fail.
 
-We’ve met each of the problems below in our own work or in work we’ve studied. Two examples recur. One is a bakery whose software loses an order. The other is our comparison of how hundreds of agent memory systems decide what to remember. We haven’t solved these problems. Progress with fixed models depends on handling them without spending more human judgment.
+## What can go wrong
 
-### Who decides what counts as progress?
+A community that accumulates knowledge this way can fail in many ways. Few of the failures are interesting in themselves. Most look obvious once someone has seen them. The difficulty is that there are many, they are often subtle, and a system that handles most of them can still lose knowledge through the one it missed. We describe one failure from our own work in detail and then list others.
 
-Consider the cap set problem. In a particular finite space, choose as many points as possible without putting three on a line. To recognize a new record, we need only check that the points belong to the space, verify that no three lie on a line and count them. We don’t have to know the best possible answer.
+### One failure in detail: a table that hid what we knew
 
-In [FunSearch](../sources/mathematical-discoveries-program-search-large-language-models.ingest.md), a frozen language model proposed programs for deciding which point to try next. A separate algorithm added points in that order, skipping any that would break the rule. In eight dimensions the system found a set of 512 points, larger than any previously known for that problem.
+When we set out to [compare hundreds of agent memory systems](../agentic-systems/comparisons/memory/agent-memory-landscape.md#admission-human-decisions-model-proposals-and-software-gates-differ), we asked a question that sounds simple: who decides what an AI agent remembers?
 
-The example shows that a fixed model can help discover something new when we can recognize a solution without knowing how to find it. Suppose we have a checker that never accepts a wrong answer and will accept at least one solution in finite time. Even an exhaustive search through programs in order of length will eventually succeed if we share the checking time so no unfinished trial blocks the rest. The [generate-and-verify argument](../theory/generate-and-verify-reaches-any-finite-configuration.md) applies to any concept we can express as a finite program and check this way. The model’s job is to guide the search to a solution in the time available.
+Suppose a log tells us that a person clicked a button and the agent saved five lessons. Did the person approve those five lessons, or just start a program that chose them? The log could look the same either way. In one system we studied, a person can ask the agent to reflect on a task, and the same procedure can run automatically when a task ends. Either way, a model proposes entries and software writes them. In another, a person sees a batch of proposed additions to a permanent blocklist and decides whether to accept them.
 
-The harder problem is where the checker comes from. In FunSearch the researchers had already decided what counted as progress: a larger set. What if an agent proposed a new distinction that changed which sets were worth studying? [How would it recognize the value of its own invention?](../theory/questions/can-an-llm-recognize-a-useful-new-concept.md) We haven’t shown that agents can [invent and select useful concepts](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) unaided over successive generations.
+We called the decision about **which content to keep** *admission*. To find out who controls admission, investigators had to look beyond who started the process, who wrote the words and which program saved them.
 
-### When does a concept become easy to use?
+Now suppose we trace one automatic route all the way to storage but can’t tell who controls a second route. Does the system admit anything automatically? Yes. Does it admit everything automatically? We don’t know. What should we enter in a table with one box per system? “Automatic” could be mistaken for an answer to the second question. “Unknown” would [hide the answer to the first](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md).
 
-Two cafés each order a dozen croissants from a bakery. The driver delivers both boxes to the first café. The baker checks the morning’s totals: two dozen ordered, two dozen delivered. Everything adds up.
+This was the usual case. In our [November 2026 comparison](../agentic-systems/comparisons/memory/agent-memory-landscape.md#strong-existence-counts-by-axis), **221 of 225 analyses grounded in source code identified at least one automatic route. Only three gave a complete account of who controlled admission** within the scope examined.
 
-Suppose we ask an AI agent to find out what went wrong. It discovers that when the bakery’s software rearranged the delivery list to shorten the drive, it copied the first café’s order over the second’s.
+The remedy is simple once the problem is seen: record findings and gaps for each route, not one verdict per system. But a table with one box per system is the obvious design, and it gives no sign of what it loses.
 
-Only the order of the stops was supposed to change. The agent suggests checking that the new list is a *permutation* of the old one: each item must occur equally often in both lists. The agent already knew the definition. [What could the community still learn?](../theory/learning-to-use-a-concept-can-continue-after-its-definition-is-settled.md)
+### Other failures
 
-For a start, **a permutation of what?** If we compare only what’s in the boxes, the faulty list passes the test. Include the delivery address and the mistake is obvious. The agent writes a checker that compares the two lists, counting how many boxes of each kind go to each address.
+Each of these has a simple example and no single remedy.
 
-The example shows that work remains after a concept is known. The definition didn’t change. The community learned which things to compare when applying it here, and kept that knowledge in a checker.
+- **Nobody has said what counts as progress.** In [FunSearch](../sources/mathematical-discoveries-program-search-large-language-models.ingest.md), a frozen language model helped find a larger cap set than any previously known in eight dimensions. A cap set is a set of points in a particular finite space with no three on a line, so a new record is easy to check. With a reliable checker, [even an exhaustive search would eventually succeed](../theory/generate-and-verify-reaches-any-finite-configuration.md). But the researchers supplied the checker. An agent that proposes a new distinction [has to recognize its value](../theory/questions/can-an-llm-recognize-a-useful-new-concept.md) without one. We haven’t shown that agents can [invent and select useful concepts](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) unaided.
+- **A known concept is applied to the wrong things.** A bakery’s software reorders its delivery list and copies one café’s order over another’s. The totals still add up. Checking that the new list is a permutation of the old one catches the mistake only if we compare addresses as well as goods. [Learning to use a concept continues after its definition is settled](../theory/learning-to-use-a-concept-can-continue-after-its-definition-is-settled.md).
+- **Two results don’t connect.** A proof that swapping entries always yields a permutation says nothing about the bakery until someone checks that its route planner only swaps whole entries. [Results combine through a shared concept](../theory/new-results-about-a-concept-can-make-earlier-results-more-useful.md), and someone has to make the connection.
+- **Each investigator reconstructs the past.** Searchable records let a newcomer work out what still holds, at a cost paid every time. [Stating a result with its assumptions](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) removes that work, unless corrections keep reopening what was built on it. A discovery may also need more distinctions at once than an agent can reliably handle, the subject of [*The forgetful scientists*](./the-forgetful-scientists.md).
+- **A rule outlives the conditions it was written for.** The bakery adds lunchtime deliveries, and the check on goods and addresses now accepts a list that sends both of a café’s boxes at breakfast. An agent that inherited the explanation (two different orders looked identical) can ask whether that could happen again. An agent that inherited only the rule cannot. Revising an explanation may take [fewer new observations than reconstructing it](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md), and rival explanations can [suggest which experiment would separate them](../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
+- **A finding’s significance goes unnoticed.** A detail about how to undo a blocklist entry may settle another investigator’s question about human approval. The agent that finds the detail can see this only if it knows which questions others have left open.
+- **A correction erases what it overturned.** We once assumed that to learn whether a precaution prevented a problem, somebody would have to try doing without it. A van three metres tall and a bridge two and a half metres high show otherwise, so we [narrowed the claim](../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md). An agent that inherits only the corrected claim has [no reason to reopen the reports](../theory/a-correction-can-hide-what-made-a-finding-significant.md) written under the old one.
+- **A search returns the rule without its reason.** In the version of [SQLite Graph Memory we examined](../agentic-systems/comparisons/memory/correction-propagation.md#sqlite-graph-memory-refresh-dependent-snippets-beside-current-links), an up-to-date index can return the opening lines with a corrected rule and omit the next sentence explaining why it changed.
 
-### How can investigators combine their results?
-
-So far the bakery can check one list at a time. Could we tell in advance that a route planner will preserve the orders on *any* list?
-
-Imagine writing each delivery on a card and laying the cards out in a row. Try swapping two cards. If that shortens the drive, keep the change. Otherwise swap them back. However many times you do this, you’ll still have exactly the cards you started with.
-
-An agent studying sorting could prove that any sequence of swaps produces a permutation without knowing anything about bakeries. An agent at the bakery could use that result by checking that the route planner rearranges the list only by swapping whole entries, addresses included. **We can then rule out lost orders without working out which route the planner will choose.** We still don’t know whether the driver will arrive in time for breakfast.
-
-The example shows how [a shared concept lets investigators combine results](../theory/new-results-about-a-concept-can-make-earlier-results-more-useful.md). One finds a way to establish that a list is a permutation. Another works out what that guarantees for deliveries.
-
-We say a [system learns](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) when a change it retains alters what it does later. The bakery’s community can now retain an explanation of what went wrong, an executable check and a deduction. Each makes some knowledge [explicit](../theory/definitions/representational-form.md#applying-the-labels): we can point to the statement an investigator interprets or the rule a program executes, and revise it.
-
-### How much of the past must we reconstruct?
-
-Suppose we kept searchable records of every investigation. Each new investigator could go back through them to work out what still holds. [Stating a result with its assumptions can remove that work](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md). The agent at the bakery used the result about swaps without repeating the proof. The proof stays available for criticism.
-
-When a result sees frequent use and needs little revision, we expect the work of maintaining it to cost the community less than repeatedly reconstructing it. If every correction forces us to reopen most of the later work, the advantage could disappear.
-
-Even cheap results can be hard to combine. A discovery might require more distinctions at once than an agent can reliably handle, however well we divide the work. [*The forgetful scientists*](./the-forgetful-scientists.md) asks whether a community could keep accumulating knowledge indefinitely despite such limits.
-
-### What makes explanations valuable?
-
-The bakery starts offering lunchtime deliveries. A café orders one box of croissants for breakfast and another for lunch. The checker would accept a list that sent both boxes there at breakfast.
-
-An agent that inherited only the rule *check the goods and the address* might first hear of the mistake when the café complains. The explanation adds something: counting croissants failed because two different orders looked identical. An agent reading that explanation when the bakery announces the new service has a question to ask: *could two orders to the same address now look identical too?* We can add delivery times to the check before the first lunch order goes out.
-
-We expect explanations to pay especially well when conditions change repeatedly but some of the mechanism survives. Revising an explanation may take [fewer new observations than reconstructing it](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). When rival explanations fit everything we’ve observed, we can ask [what we could change to make their predictions differ](../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
-
-### Do investigators mean the same thing?
-
-The baker can tell us what counts as a missing order. When we set out to [compare hundreds of agent memory systems](../agentic-systems/comparisons/memory/agent-memory-landscape.md#admission-human-decisions-model-proposals-and-software-gates-differ), we had to work out for ourselves what to count. How could investigators studying different programs tell whether they’d found the same thing?
-
-Take a question that sounds simple: who decides what an AI agent remembers? Suppose a log tells us that a person clicked a button and the agent saved five lessons. Did the person approve those five lessons, or just start a program that chose them? The log could look the same either way.
-
-In one system we studied, a person can ask the agent to reflect on a task. The same procedure can run automatically when a task ends. Either way, a model proposes entries and software writes them. In another, a person sees a batch of proposed additions to a permanent blocklist and decides whether to accept them.
-
-We called the decision about **which content to keep** *admission*. To find out who controls admission, investigators had to look beyond who started the process, who wrote the words and which program saved them. The example shows that a comparison needs a distinction no single system supplies, and that someone has to invent it.
-
-### What does one verified finding establish?
-
-Suppose we trace one automatic route all the way to storage but can’t tell who controls a second route. Does the system admit anything automatically? Yes. Does it admit everything automatically? We don’t know. What should we enter in a table with one box per system? “Automatic” could be mistaken for an answer to the second question. “Unknown” would [hide the answer to the first](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md).
-
-The problem is common. In our [November 2026 comparison](../agentic-systems/comparisons/memory/agent-memory-landscape.md#strong-existence-counts-by-axis), **221 of 225 analyses grounded in source code identified at least one automatic route. Only three gave a complete account of who controlled admission** within the scope examined. A record that allows one verdict per system loses most of what those analyses established.
-
-### Which missing facts are worth going back for?
-
-Consider again the system where we traced one automatic route but couldn’t tell who controlled a second. Is it worth tracing the second route? Someone looking for examples of automatic admission already has one. Someone looking for systems that leave *every* decision to software could cross this system off the list as soon as we found a single route that required human approval.
-
-Suppose the second investigator leaves the question open in our wiki: *Does any route in this system require human approval?* Months later, an agent investigating how to undo a blocklist entry might discover that a person had to approve the entry in the first place. What looks like a detail of the user interface settles the other investigator’s question. **To recognize the significance of a finding, the agent may need to know which questions other investigators have left open.**
-
-### What did a correction overturn?
-
-Even a claim we’ve abandoned can help us see why a finding mattered. Take an assumption we made about precautions: to find out whether a precaution prevented a problem, somebody would have to try doing without it.
-
-Here’s a counterexample. The bakery’s driver takes a detour to avoid a low bridge. Could the van have passed under it? The van is three metres tall and the opening is only two and a half metres high. Nobody needs to try the shorter route to find out.
-
-So we [narrowed our claim](../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md). Taking a precaution can leave us unable to tell what would have happened without it, but sometimes we can work it out from what we already know.
-
-In isolation, the observation that we can compare two heights seems hardly worth recording. Put it beside the earlier claim and it’s a counterexample. Put it beside only the corrected claim and it looks redundant.
-
-Yet [what the finding overturned](../theory/a-correction-can-hide-what-made-a-finding-significant.md) may tell us where to look next. Suppose a team spent three months marking questions like this one “unknown” whenever nobody had tried the route. An agent that knows when the team used that rule has a reason to reopen those three months of reports. An agent that inherits only the correct rule can handle tomorrow’s reports just as well, but has no such lead.
+The list is incomplete, and we expect it to stay that way. The systems we’ve studied, and our own, have each missed some of these failures. That is the practical difficulty of the program: no item is hard, but handling all of them at once is.
 
 ## What we’ve built, and what it doesn’t show
 
-The memory comparison is our most developed response to these problems. When two investigators disagree, did one of them misread the code, or do they disagree about what counts as admission? To help tell these possibilities apart, we separate the work. Agents describe each system in its own terms. Only after others check those accounts does [a specialist apply the common categories](../reference/adr/103-classify-memory-profiles-after-record-verification.md). The specialist can flag a gap but can’t fill it with unchecked evidence.
+The memory comparison is our most developed response to these failures. When two investigators disagree, did one of them misread the code, or do they disagree about what counts as admission? To help tell these possibilities apart, we separate the work. Agents describe each system in its own terms. Only after others check those accounts does [a specialist apply the common categories](../reference/adr/103-classify-memory-profiles-after-record-verification.md). The specialist can flag a gap but can’t fill it with unchecked evidence.
 
 We [attached evidence to each classification](../reference/adr/093-memory-comparisons-keep-evidence-per-value.md) and then [recorded findings and gaps for each mechanism](../reference/adr/107-classify-memory-by-scoped-findings.md). The comparison program counts a system once if the evidence establishes an automatic route. If other routes remain unresolved, the program leaves that system out of comparisons that require complete coverage.
 
