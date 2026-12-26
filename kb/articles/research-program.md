@@ -68,7 +68,7 @@ Inventing a concept is only the first step. The community must also make the con
 
 ## What can go wrong
 
-A community that accumulates knowledge this way can fail in many ways. Few of the failures are interesting in themselves. Most look obvious once someone has seen them. The difficulty is that there are many, they are often subtle, and a system that handles most of them can still lose knowledge through the one it missed. We describe one failure from our own work in detail and then list others.
+A table can answer the question it was designed for and still hide a finding that would settle another investigator’s question.
 
 ### One failure in detail: a table that hid what we knew
 
@@ -86,8 +86,6 @@ The remedy is simple once the problem is seen: record findings and gaps for each
 
 ### Other failures
 
-Each of these has a simple example and no single remedy.
-
 - **Nobody has said what counts as progress.** In [FunSearch](../sources/mathematical-discoveries-program-search-large-language-models.ingest.md), a frozen language model helped find a larger cap set than any previously known in eight dimensions. A cap set is a set of points in a particular finite space with no three on a line, so a new record is easy to check. With a reliable checker, [even an exhaustive search would eventually succeed](../theory/generate-and-verify-reaches-any-finite-configuration.md). But the researchers supplied the checker. An agent that proposes a new distinction [has to recognize its value](../theory/questions/can-an-llm-recognize-a-useful-new-concept.md) without one. We haven’t shown that agents can [invent and select useful concepts](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) unaided.
 - **A known concept is applied to the wrong things.** A bakery’s software reorders its delivery list and copies one café’s order over another’s. The totals still add up. Checking that the new list is a permutation of the old one catches the mistake only if we compare addresses as well as goods. [Learning to use a concept continues after its definition is settled](../theory/learning-to-use-a-concept-can-continue-after-its-definition-is-settled.md).
 - **Two results don’t connect.** A proof that swapping entries always yields a permutation says nothing about the bakery until someone checks that its route planner only swaps whole entries. [Results combine through a shared concept](../theory/new-results-about-a-concept-can-make-earlier-results-more-useful.md), and someone has to make the connection.
@@ -97,7 +95,9 @@ Each of these has a simple example and no single remedy.
 - **A correction erases what it overturned.** We once assumed that to learn whether a precaution prevented a problem, somebody would have to try doing without it. A van three metres tall and a bridge two and a half metres high show otherwise, so we [narrowed the claim](../theory/even-complete-records-may-not-show-that-we-were-too-cautious.md). An agent that inherits only the corrected claim has [no reason to reopen the reports](../theory/a-correction-can-hide-what-made-a-finding-significant.md) written under the old one.
 - **A search returns the rule without its reason.** In the version of [SQLite Graph Memory we examined](../agentic-systems/comparisons/memory/correction-propagation.md#sqlite-graph-memory-refresh-dependent-snippets-beside-current-links), an up-to-date index can return the opening lines with a corrected rule and omit the next sentence explaining why it changed.
 
-The list is incomplete, and we expect it to stay that way. The systems we’ve studied, and our own, have each missed some of these failures. That is the practical difficulty of the program: no item is hard, but handling all of them at once is.
+Many of the failures we’ve seen in our own work and in other systems look obvious in hindsight. A community can guard against most of them and still lose knowledge through one it missed. Some challenges, such as recognizing the promise of a new idea, are research problems in their own right.
+
+As our investigations grow more ambitious, we expect to discover limitations we couldn’t have anticipated. **Can agents tell when their own methods are holding them back? Can they find better ways to organize their work?**
 
 ## What we’ve built, and what it doesn’t show
 
