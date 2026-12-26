@@ -19,6 +19,7 @@ source_notes:
   - kb/reference/adr/093-memory-comparisons-keep-evidence-per-value.md
   - kb/reference/adr/103-classify-memory-profiles-after-record-verification.md
   - kb/reference/adr/107-classify-memory-by-scoped-findings.md
+  - kb/theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md
   - kb/agentic-systems/comparisons/memory/agent-memory-landscape.md
   - kb/theory/even-complete-records-may-not-show-that-we-were-too-cautious.md
   - kb/theory/a-correction-can-hide-what-made-a-finding-significant.md
@@ -71,7 +72,13 @@ That leaves two difficulties. Can a model guide the search to a solution in the 
 
 In FunSearch the researchers had already decided what counted as progress: a larger set. What if an agent proposed a new distinction that changed which sets were worth studying? [How would it recognize the value of its own invention?](../theory/questions/can-an-llm-recognize-a-useful-new-concept.md) We haven’t shown that agents can [invent and select useful concepts](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) unaided over successive generations.
 
-Even with a promising idea in hand, a community still has to make it usable, organize investigations that build on it and decide which of the resulting leads to pursue. We’ll start with a concept the model already knows.
+Suppose an agent does invent a useful concept. Three questions remain:
+
+1. How can the community make the concept easy enough to use in further discoveries?
+2. How can investigators working independently use it to produce results they can combine?
+3. How will they recognize which findings are worth pursuing?
+
+We can see how much work the first question involves even with a concept the model already knows.
 
 ## Accumulating knowledge: when does a concept become easy to use?
 
@@ -119,11 +126,11 @@ In one system we studied, a person can ask the agent to reflect on a task. The s
 
 We called the decision about **which content to keep** *admission*. To find out who controls admission, investigators had to look beyond who started the process, who wrote the words and which program saved them.
 
-Now suppose we trace one automatic route all the way to storage but can’t tell who controls a second route. Does the system admit anything automatically? Yes. Does it admit everything automatically? We don’t know. A table with a single box for “automatic or manual” can’t express both answers.
+Now suppose we trace one automatic route all the way to storage but can’t tell who controls a second route. Does the system admit anything automatically? Yes. Does it admit everything automatically? We don’t know. What should we enter in a table with one box per system? “Automatic” could be mistaken for an answer to the second question. “Unknown” would [hide the answer to the first](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md).
 
 In our [November 2026 comparison](../agentic-systems/comparisons/memory/agent-memory-landscape.md#strong-existence-counts-by-axis), **221 of 225 analyses grounded in source code identified at least one automatic route. Only three gave a complete account of who controlled admission** within the scope examined.
 
-To compare systems without losing track of those gaps, we separated two jobs. Agents first describe each system in its own terms. After other agents reconcile and check their accounts, [a specialist applies the common categories](../reference/adr/103-classify-memory-profiles-after-record-verification.md) to the verified records. A separate reviewer checks the classification. The specialist can report a missing fact but can’t quietly add new evidence.
+When two investigators disagree, did one of them misread the code, or do they disagree about what counts as admission? To help tell these possibilities apart, we separate the work. Agents describe each system in its own terms. Only after others check those accounts does [a specialist apply the common categories](../reference/adr/103-classify-memory-profiles-after-record-verification.md). The specialist can flag a gap but can’t fill it with unchecked evidence.
 
 We [attached evidence to each classification](../reference/adr/093-memory-comparisons-keep-evidence-per-value.md) and then [recorded findings and gaps for each mechanism](../reference/adr/107-classify-memory-by-scoped-findings.md). The comparison program counts a system once if the evidence establishes an automatic route. If other routes remain unresolved, the program leaves that system out of comparisons that require complete coverage.
 
@@ -135,7 +142,7 @@ We’ve built and used this instrument. We haven’t shown that the division of 
 
 Consider the system where we traced one automatic route into memory but couldn’t tell who controlled a second. Is it worth tracing the second route? Someone looking for examples of automatic admission already has one. Someone looking for systems that leave *every* decision to software could cross this system off the list as soon as we found a single route that required human approval.
 
-That suggests another use for a wiki. **How we organize what we already know may determine whether we recognize the importance of something we’ve just found.**
+Suppose the second investigator leaves the question open in our wiki: *Does any route in this system require human approval?* Months later, an agent investigating how to undo a blocklist entry might discover that a person had to approve the entry in the first place. What looks like a detail of the user interface settles the other investigator’s question. **To recognize the significance of a finding, the agent may need to know which questions other investigators have left open.**
 
 Even a claim we’ve abandoned can help us see why a finding mattered. Take an assumption we made about precautions: to find out whether a precaution prevented a problem, somebody would have to try doing without it.
 
@@ -147,7 +154,7 @@ In isolation, the observation that we can compare two heights seems hardly worth
 
 Yet [what the finding overturned](../theory/a-correction-can-hide-what-made-a-finding-significant.md) may tell us where to look next. Suppose a team spent three months marking questions like this one “unknown” whenever nobody had tried the route. An agent that knows when the team used that rule has a reason to reopen those three months of reports. An agent that inherits only the correct rule can handle tomorrow’s reports just as well, but has no such lead.
 
-Even recording the reason for a correction doesn’t ensure that the next agent sees it. In the version of [SQLite Graph Memory we examined](../agentic-systems/comparisons/memory/correction-propagation.md#sqlite-graph-memory-refresh-dependent-snippets-beside-current-links), the instructions tell agents to keep reasons for corrections. But a search can find the right passage and return only its opening lines. If those lines give the corrected rule and the next sentence explains why it changed, the agent can miss the reason even when the index is up to date.
+Even a search that finds the right passage can miss the point. In the version of [SQLite Graph Memory we examined](../agentic-systems/comparisons/memory/correction-propagation.md#sqlite-graph-memory-refresh-dependent-snippets-beside-current-links), an up-to-date index can return the opening lines with the corrected rule and omit the very next sentence explaining why it changed.
 
 Could we organize more of our knowledge around questions, rival answers and what would make us change our minds? That might help an agent spot a doubtful assumption shared by several explanations. But if we favor ideas with obvious connections to existing work, what happens to ideas that open a new subject?
 
