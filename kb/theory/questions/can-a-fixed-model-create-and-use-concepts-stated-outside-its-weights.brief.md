@@ -1,20 +1,20 @@
 ---
 type: types/write-brief.md
-description: "Commission for the standing question on stated concepts: frame whether a fixed model can use and create concepts stated only in localized form, with a sub-conjecture that can fail."
+description: "Commission for comparing fixed-model concept use with individual human expertise and testing when depth or joint use makes further work unaffordable."
 ---
 
 # Brief: fixed model and concepts stated outside its weights
 
 ## Intent
 
-Hold the claim that Commonplace's accumulation conjecture depends on: a fixed model can create and competently use concepts stated only in localized form, including concepts defined in terms of each other. After reading, an agent or researcher should know why the conjecture fails without this claim, what result would count against it, which tests bear on it, and what the KB's current evidence does and does not show.
+Ask whether a community with fixed models can develop expertise in concepts stated in localized forms, then use them to create further concepts. Frame the comparison with an individual human under stated conditions. Keep indefinite accumulation as a stronger open question. Readers should know what would count against each claim and what evidence is missing.
 
 ## Must keep
 
 - "Concept" keeps its ordinary meaning, and a written definition counts as a concept in natural-language representational form. The operator chose this over defining a new kind of concept.
 - Use and creation stay separate claims, because the evidence for them differs: creation so far has human selection.
-- The sub-conjecture keeps a stated two-part failure condition: use that needs unfolding of lower definitions, and width (stated concepts one step must apply together) that grows without limit. Without it the question cannot be answered against.
-- The concession that a fixed model pays a recurring cost per use. The claim is that this cost stays bounded, not that it is absent.
+- Keep the two failure conditions. Unfolding lower definitions can exhaust the total budget. Even after affordable decomposition, a step may require more concepts together than one call can apply. Distinguish a limit of the attempted method from a limit of the system.
+- Keep the recurring cost of using a stated concept. Separate establishing that a case qualifies from reasoning with an established judgment. Explain how learning after definition could keep those costs manageable, including the cost of preparing and checking what later calls rely on.
 - The limit that a native concept is attributed from behaviour and never observed as a unit.
 
 ## Must exclude
