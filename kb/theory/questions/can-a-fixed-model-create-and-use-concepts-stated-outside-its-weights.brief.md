@@ -13,7 +13,8 @@ Hold the claim that Commonplace's accumulation conjecture depends on: a fixed mo
 
 - "Concept" keeps its ordinary meaning, and a written definition counts as a concept in natural-language representational form. The operator chose this over defining a new kind of concept.
 - Use and creation stay separate claims, because the evidence for them differs: creation so far has human selection.
-- The sub-conjecture keeps a stated failure condition about how context cost and saved joint work scale with depth. Without it the question cannot be answered against.
+- The sub-conjecture keeps a stated two-part failure condition: use that needs unfolding of lower definitions, and width (stated concepts one step must apply together) that grows without limit. Without it the question cannot be answered against.
+- The concession that a fixed model pays a recurring cost per use. The claim is that this cost stays bounded, not that it is absent.
 - The limit that a native concept is attributed from behaviour and never observed as a unit.
 
 ## Must exclude
