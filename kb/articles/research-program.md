@@ -8,6 +8,8 @@ source_notes:
   - kb/theory/definitions/representational-form.md
   - kb/theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md
   - kb/theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md
+  - kb/theory/generate-and-verify-reaches-any-finite-configuration.md
+  - kb/sources/mathematical-discoveries-program-search-large-language-models.ingest.md
   - kb/theory/learning-to-use-a-concept-can-continue-after-its-definition-is-settled.md
   - kb/theory/new-results-about-a-concept-can-make-earlier-results-more-useful.md
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
@@ -19,6 +21,8 @@ source_notes:
   - kb/reference/adr/107-classify-memory-by-scoped-findings.md
   - kb/agentic-systems/comparisons/memory/agent-memory-landscape.md
   - kb/theory/even-complete-records-may-not-show-that-we-were-too-cautious.md
+  - kb/theory/a-correction-can-hide-what-made-a-finding-significant.md
+  - kb/agentic-systems/comparisons/memory/correction-propagation.md
   - kb/theory/questions/what-gaps-remain-in-our-learning-loop.md
   - kb/sources/sutton-the-bitter-lesson-original-essay.ingest.md
   - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
@@ -35,7 +39,7 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 **Suppose we never trained another language model. How much intellectual progress could a community of AI agents still make?**
 
-We suspect that agents running on today’s models could keep developing new intellectual capabilities. They could invent concepts, build instruments of investigation and devise better research methods, including better ways of improving those methods. The weights of every model in the community could stay fixed throughout.
+We suspect that agents running on today’s models could keep developing new intellectual capabilities. They could invent concepts, build scientific instruments and devise better ways to conduct research. They might even improve their methods for deciding which ideas to pursue.
 
 Science suggests where to look for such progress. A discovery that took a mathematician years to make can become a single step in a colleague’s proof. A whole field of research in optics can go into an instrument that a biologist uses to make a discovery in an afternoon.
 
@@ -51,13 +55,23 @@ Our starting point is the [Big World Hypothesis](../sources/big-world-hypothesis
 
 In a [joint interview](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes), Sutton points to the new concepts language models formed during training. He wants that process to continue. Javed allows that new information in context can change what a model does, but insists that the agent must still be able to update its weights. They want agents to discover abstractions from experience, build models of the world and use them to plan.
 
-We read them as arguing that continued weight updates are essential for agents to keep forming the concepts they need. We agree that training gave language models new concepts. **Could a community keep developing concepts without changing the weights of any of its models?**
+We read them as arguing that continued weight updates are essential for agents to keep forming the concepts they need. We agree about what happened during training. **We suspect the community can continue the work even if the weights stay fixed.**
 
-We suspect that a model can invent a distinction, criticize it and work out what follows from it while solving a problem. The community could preserve the result in a definition, an explanation or a program. A fresh instance of the same model could then use the distinction to develop a further concept.
+While solving a problem, a model might invent a distinction, criticize it and work out what follows from it. The community could preserve the result in a definition, an explanation or a program. A fresh instance of the same model could then use the distinction to develop a further concept.
 
-There are two achievements here. One is to [invent a useful concept and recognize its value](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md). The other is to make it easy enough to use in further discoveries. Our examples illustrate the second. We haven’t shown that agents can do the first unaided, let alone repeat it over successive generations.
+### Can a fixed model help discover something genuinely new?
 
-We see three connected problems. How can one discovery put the next within reach? How can agents divide an investigation that none could carry out alone? And when that work turns up more leads than they can follow, how can they tell which ones matter?
+Consider the cap set problem. In a particular finite space, choose as many points as possible without putting three on a line. To recognize a new record, we need only check that the points belong to the space, verify that no three lie on a line and count them. We don’t have to know the best possible answer.
+
+In [FunSearch](../sources/mathematical-discoveries-program-search-large-language-models.ingest.md), a frozen language model proposed programs for deciding which point to try next. A separate algorithm added points in that order, skipping any that would break the rule. In eight dimensions the system found a set of 512 points, larger than any previously known for that problem.
+
+What matters here is that we can recognize a solution without knowing how to find it. Suppose we have a checker that never accepts a wrong answer and will accept at least one solution in finite time. Even an exhaustive search through programs in order of length will eventually succeed if we share the checking time so no unfinished trial blocks the rest. The [generate-and-verify argument](../theory/generate-and-verify-reaches-any-finite-configuration.md) applies to any concept we can express as a finite program and check this way.
+
+That leaves two difficulties. Can a model guide the search to a solution in the time available? And where do we get the checker?
+
+In FunSearch the researchers had already decided what counted as progress: a larger set. What if an agent proposed a new distinction that changed which sets were worth studying? [How would it recognize the value of its own invention?](../theory/questions/can-an-llm-recognize-a-useful-new-concept.md) We haven’t shown that agents can [invent and select useful concepts](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) unaided over successive generations.
+
+Even with a promising idea in hand, a community still has to make it usable, organize investigations that build on it and decide which of the resulting leads to pursue. We’ll start with a concept the model already knows.
 
 ## Accumulating knowledge: when does a concept become easy to use?
 
@@ -69,21 +83,19 @@ Only the order of the stops was supposed to change. The agent suggests checking 
 
 For a start, **a permutation of what?** If we compare only what’s in the boxes, the faulty list passes the test. Include the delivery address and the mistake is obvious. The agent writes a checker that compares the two lists, counting how many boxes of each kind go to each address.
 
-Later a café orders one box for breakfast and another for lunch. The checker would accept a list that sent both boxes there at breakfast. It needs to compare delivery times too.
-
 So far we can check one list at a time. Could we tell in advance that a route planner will preserve the orders on *any* list?
 
 Imagine writing each delivery on a card and laying the cards out in a row. Try swapping two cards. If that shortens the drive, keep the change. Otherwise swap them back. However many times you do this, you’ll still have exactly the cards you started with.
 
-Suppose an agent working on an unrelated problem has already proved that any sequence of swaps produces a permutation. To use that result at the bakery, we need to establish that the planner changes the list only by swapping whole entries, just as we swapped whole cards. **We can then rule out lost orders without working out which route the planner will choose.** We still don’t know whether the driver will arrive in time for breakfast.
+An agent studying sorting could prove that any sequence of swaps produces a permutation without knowing anything about bakeries. An agent at the bakery could use that result by checking that the route planner rearranges the list only by swapping whole entries, addresses included. **We can then rule out lost orders without working out which route the planner will choose.** We still don’t know whether the driver will arrive in time for breakfast.
 
-This is how [a shared concept lets investigators combine results](../theory/new-results-about-a-concept-can-make-earlier-results-more-useful.md). One knows how to establish that a list is a permutation. Another has worked out what that guarantees for deliveries. The agent who studied swaps never had to know anything about bakeries.
+That’s how [a shared concept lets investigators combine results](../theory/new-results-about-a-concept-can-make-earlier-results-more-useful.md). One finds a way to establish that a list is a permutation. Another works out what that guarantees for deliveries.
 
 We say a [system learns](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) when a change it retains alters what it does later. Here the community can retain an explanation of what went wrong, an executable check and a deduction. Each makes some knowledge [explicit](../theory/definitions/representational-form.md#applying-the-labels): we can point to the statement an investigator interprets or the rule a program executes, and revise it.
 
 ### How much of the past must we reconstruct?
 
-Suppose we kept searchable records of every investigation. Each new investigator could go back through them to work out what still holds. Dividing that work among specialists might help them finish sooner. [Stating a result with its assumptions can remove work altogether](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md). The agent investigating the bakery can check what the route planner swaps without reconstructing the proof about permutations. The proof remains available if there’s reason to doubt it.
+Suppose we kept searchable records of every investigation. Each new investigator could go back through them to work out what still holds. Dividing that work among specialists might help them finish sooner. [Stating a result with its assumptions can remove work altogether](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md). We can leave the proof available for criticism without requiring everyone who uses the result to reconstruct it.
 
 When a result sees frequent use and needs little revision, we expect the work of maintaining it to cost the community less than repeatedly reconstructing it. If every correction forces us to reopen most of the later work, the advantage could disappear.
 
@@ -91,7 +103,9 @@ Even cheap results can be hard to combine. A discovery might require more distin
 
 ### What makes explanations valuable?
 
-Go back to the day before the bakery introduces lunchtime deliveries. One agent has left a rule: check the goods and the address. Another has explained why counting croissants failed: orders for different customers looked identical. The explanation suggests a question before the first lunch order even goes out: *could two orders to the same address now look identical too?*
+The bakery starts offering lunchtime deliveries. A café orders one box of croissants for breakfast and another for lunch. The checker would accept a list that sent both boxes there at breakfast.
+
+An agent that inherited only the rule *check the goods and the address* might first hear of the mistake when the café complains. The explanation adds something: counting croissants failed because two different orders looked identical. An agent reading that explanation when the bakery announces the new service has a question to ask: *could two orders to the same address now look identical too?* We can add delivery times to the check before the first lunch order goes out.
 
 We expect explanations to pay especially well when conditions change repeatedly but some of the mechanism survives. Revising an explanation may take [fewer new observations than reconstructing it](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md). When rival explanations fit everything we’ve observed, we can ask [what we could change to make their predictions differ](../theory/competing-causal-theories-can-guide-distinguishing-experiments.md).
 
@@ -105,23 +119,21 @@ In one system we studied, a person can ask the agent to reflect on a task. The s
 
 We called the decision about **which content to keep** *admission*. To find out who controls admission, investigators had to look beyond who started the process, who wrote the words and which program saved them.
 
-It also raised a problem for the comparison. Suppose we trace one automatic route all the way to storage but can’t tell who controls a second route. Does the system admit anything automatically? Yes. Does it admit everything automatically? We don’t know. A table with one entry per system can easily lose one of those answers.
+Now suppose we trace one automatic route all the way to storage but can’t tell who controls a second route. Does the system admit anything automatically? Yes. Does it admit everything automatically? We don’t know. A table with a single box for “automatic or manual” can’t express both answers.
 
-In our [November 2026 comparison](../agentic-systems/comparisons/memory/agent-memory-landscape.md#strong-existence-counts-by-axis), **221 of 225 analyses grounded in source code identified at least one automatic route. Only three gave a complete account of who controlled admission** within the scope examined. The first count tells us how often we found some automatic admission. It cannot tell us how often admission was entirely automatic.
+In our [November 2026 comparison](../agentic-systems/comparisons/memory/agent-memory-landscape.md#strong-existence-counts-by-axis), **221 of 225 analyses grounded in source code identified at least one automatic route. Only three gave a complete account of who controlled admission** within the scope examined.
 
-To make those counts possible, we had to preserve what investigators knew about each route and what they’d left unresolved. We separated the work of describing each system from the work of comparing it with the others.
-
-Agents first describe each system in its own terms. After other agents reconcile and check their accounts, [a specialist applies the common categories](../reference/adr/103-classify-memory-profiles-after-record-verification.md) to the verified records. A separate reviewer checks the classification. The specialist can report a missing fact but can’t quietly add new evidence.
+To compare systems without losing track of those gaps, we separated two jobs. Agents first describe each system in its own terms. After other agents reconcile and check their accounts, [a specialist applies the common categories](../reference/adr/103-classify-memory-profiles-after-record-verification.md) to the verified records. A separate reviewer checks the classification. The specialist can report a missing fact but can’t quietly add new evidence.
 
 We [attached evidence to each classification](../reference/adr/093-memory-comparisons-keep-evidence-per-value.md) and then [recorded findings and gaps for each mechanism](../reference/adr/107-classify-memory-by-scoped-findings.md). The comparison program counts a system once if the evidence establishes an automatic route. If other routes remain unresolved, the program leaves that system out of comparisons that require complete coverage.
 
 **The software is part of the community’s accumulated knowledge.** The bakery’s checker records which differences between orders matter. Our comparison program records which conclusions a single verified route supports. The comparison also serves as an index: we can start with a question, find systems with a relevant mechanism and follow a disputed answer back to the evidence.
 
-We’ve built and used this instrument. We haven’t shown that the division of labor improves judgment or that agents unaided would have invented the distinctions it embodies. And now we have a new research problem. With so many incomplete accounts, which missing facts would be worth going back for?
+We’ve built and used this instrument. We haven’t shown that the division of labor improves judgment or that agents unaided would have invented the distinctions it embodies. What the instrument has given us is a new problem: with so many incomplete accounts, which missing facts are worth going back for?
 
 ## Directing inquiry: what makes a discovery significant?
 
-Return to the system with one automatic route into memory and a second route we couldn’t trace. Suppose we discover that the second route requires human approval. That changes nothing about the count of systems with an automatic route. But it rules out the possibility that admission in this system is entirely automatic. If we knew which investigations depended on that possibility, we’d know something about the value of tracing the second route.
+Consider the system where we traced one automatic route into memory but couldn’t tell who controlled a second. Is it worth tracing the second route? Someone looking for examples of automatic admission already has one. Someone looking for systems that leave *every* decision to software could cross this system off the list as soon as we found a single route that required human approval.
 
 That suggests another use for a wiki. **How we organize what we already know may determine whether we recognize the importance of something we’ve just found.**
 
@@ -133,7 +145,11 @@ So we [narrowed our claim](../theory/even-complete-records-may-not-show-that-we-
 
 In isolation, the observation that we can compare two heights seems hardly worth recording. Put it beside the earlier claim and it’s a counterexample. Put it beside only the corrected claim and it looks redundant.
 
-Could we organize more of our knowledge around questions, rival answers and what would make us change our minds? An agent might notice that a new finding reopens an old problem. It might originate an inquiry by spotting a doubtful assumption shared by several explanations. But if we favor ideas with obvious connections to existing work, what happens to ideas that open a new subject?
+Yet [what the finding overturned](../theory/a-correction-can-hide-what-made-a-finding-significant.md) may tell us where to look next. Suppose a team spent three months marking questions like this one “unknown” whenever nobody had tried the route. An agent that knows when the team used that rule has a reason to reopen those three months of reports. An agent that inherits only the correct rule can handle tomorrow’s reports just as well, but has no such lead.
+
+Even recording the reason for a correction doesn’t ensure that the next agent sees it. In the version of [SQLite Graph Memory we examined](../agentic-systems/comparisons/memory/correction-propagation.md#sqlite-graph-memory-refresh-dependent-snippets-beside-current-links), the instructions tell agents to keep reasons for corrections. But a search can find the right passage and return only its opening lines. If those lines give the corrected rule and the next sentence explains why it changed, the agent can miss the reason even when the index is up to date.
+
+Could we organize more of our knowledge around questions, rival answers and what would make us change our minds? That might help an agent spot a doubtful assumption shared by several explanations. But if we favor ideas with obvious connections to existing work, what happens to ideas that open a new subject?
 
 In Commonplace we still rely heavily on a person to decide [what would be worth understanding next](../theory/questions/what-gaps-remain-in-our-learning-loop.md). Zbigniew Lukasiak, who directs the project, reports that most of the explanations developed here began with his intuitions. Are agents missing fruitful ideas, or are we missing the significance of ideas they already propose?
 
@@ -157,9 +173,7 @@ Suppose agents can apply our distinction between starting a process and approvin
 
 A concept acquired in training may influence a decision without anyone first having to [recognize the occasion and supply the concept](../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md). Training also gives us a general way to calculate how changes in individual weights would affect a measure of error. We know of [no equivalent to backpropagation](../theory/credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) for tracing a mistaken comparison to a faulty definition, a poor division of labor or a defect in the index.
 
-Suppose further training proves essential for agents to recognize fruitful distinctions on their own. The problem changes. **What should a community teach its models, and what should it keep in a form its members can inspect and revise?**
-
-In science, one generation’s discoveries become part of the next generation’s education. Could a community of agents develop part of the curriculum for its own successors?
+If further training proves essential, the community has a new job: helping design the curriculum for its successors. **What should it teach its models, and what should it keep in a form its members can inspect and revise?**
 
 Investigators could collect the cases that taught them to distinguish starting a process from approving its output, including the ones that fooled them. Those cases might help train a model to notice the issue in unfamiliar software. The community would still have reasons to keep an explicit account of what counts as approval, the disputed cases and the means to recalculate its comparisons when the definition changes. A stronger model might spare us a standing instruction without sparing us the need to say what we measured.
 
