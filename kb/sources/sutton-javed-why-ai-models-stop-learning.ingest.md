@@ -8,6 +8,7 @@ genre: conversation-thread
 snapshot_sha256: f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e
 ingested: "2026-08-26"
 type: types/ingest-report.md
+learning_claims: true
 domains: [continual-learning, reinforcement-learning, representational-form, agent-architecture]
 tags: [continual-learning, learning-theory]
 ---
@@ -73,11 +74,27 @@ The interview distinguishes context-state adaptation from weight change and argu
 > Rich Sutton, who helped pioneer reinforcement learning and wrote the seminal AI essay The Bitter Lesson, has now cofounded Oak Lab with his former student Khurram Javed. Their goal: to build agents that continuously learn from their own experience rather than from us.
 > --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:19-19` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Sequoia’s introduction to the joint interview
 
+> **Sonya Huang:** They learn memories about me. They’re doing some in-context learning. **Rich Sutton:** Their weights never change.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:193-195` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Transcript, Huang on in-context learning and Sutton’s reply
+
+> **Khurram Javed:** We can do as much pre-training as we want. That’s okay. Post-training is fine. But then when I’m using the model, it stops learning. You can give it more context. You can change the state of the model by giving it more context.
+> --- `kb/sources/.snapshots/sutton-javed-why-ai-models-stop-learning.md:207-207` @ `sha256:f13f6462a3c7f93fe2092ac82783ab103f2dec7628b4b7ddab81a719ef00ec5e` — Transcript, Javed distinguishes post-deployment context changes from training
+
 ## Connections Found
 
 For the premise behind Sutton’s argument for continual learning, see [Javed and Sutton’s Big World paper](./big-world-hypothesis.ingest.md). It explains why tracking can help when successive decisions call for similar knowledge. That is a reason to keep adapting, not a reason that the updates must be made in the weights.
 
 The interview is a first-party public statement that clarifies and bounds existing KB theory. It **compares with** [The bitter lesson selects production methods, not representational forms](../theory/the-bitter-lesson-selects-production-methods-not-representational.md): the 2019 essay supports the note's production-method reading, while this later interview adds Sutton and Javed's separate, stronger claim that weight plasticity is necessary for new-concept capability. It is also a direct **counterpoint** to [The deployed system, not the model alone, is the unit of learning](../theory/the-deployed-system-not-the-model-is-the-unit-of-learning.md) and [Treat continual learning as representational-form coevolution](../theory/treat-continual-learning-as-representational-form-coevolution.md), which admit evidence-responsive updates to natural-language and symbolic artifacts into the learning surface and leave capability allocation among forms empirical. As an authorial **companion** to [The Alberta Plan for AI Research](./the-alberta-plan-for-ai-research.ingest.md), the interview explains the proposed dependency: continual deep learning enables continual world-model revision, which in turn supports the plan's later abstraction and planning steps.
+
+## Learning Claims (our opinion)
+
+We agree with Sutton that language models formed new concepts during training and that concept formation should continue. **Does continuing to form concepts require continuing to update the weights?**
+
+We read Sutton and Javed as arguing that it does. Sutton identifies weight learning as the process he wants to continue. Javed allows that context can be part of the agent’s state but insists that the agent must still be able to update its weights. The capability they want goes beyond responding to new information: the agent should discover abstractions from experience, build models of the world and use them to plan.
+
+Our [alternative conjecture](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) distinguishes **where the intellectual work happens from where its results persist**. During inference, an LLM could use capabilities acquired in training to invent a distinction, criticize it and work out what follows from it. The community could retain the results in definitions, explanations and programs. Fresh instances of the same model could [develop expertise in using the concept](../theory/learning-to-use-a-concept-can-continue-after-its-definition-is-settled.md) and draw on it to invent further concepts, all without another weight update.
+
+Showing that a stored instruction changes later behavior would establish learning in Commonplace’s sense but would not answer their challenge. Can the agents themselves originate a useful abstraction, recognize its value and use it to plan an investigation they could not manage before? The interview does not evaluate that route. Even if it works, continued training might still help.
 
 ## Extractable Value
 

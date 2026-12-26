@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [From concept to discovery](./concept-to-discovery/README.md) — When did making a concept easier to use enable a further discovery? Parked for later.
+
 - [Targeted rollouts](./targeted-rollouts/README.md) — Can we adapt Monte Carlo search to research in a wiki? Which assumptions can we meet or relax?
 
 - [Why a wiki?](./why-a-wiki/README.md) — what do hypertext and shared editing add to search and indexes when investigators cannot predict future needs?
