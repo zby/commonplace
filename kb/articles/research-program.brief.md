@@ -7,12 +7,13 @@ description: "Editorial guardrails for the Commonplace research program: keep th
 
 ## Intent
 
-Explain how people and agents might organize inquiry beyond individual capacities. Lead with how far we think communities using today’s fixed models could go, not the fact that agents can use memory.
+Explain how people and agents might organize inquiry beyond individual capacities. Lead with how far a system of agents using today’s fixed models might go, not the fact that agents can use memory. Even successive sessions of one model could qualify.
 
 ## Must keep
 
+- State the practical objective even if the conjecture fails: more useful knowledge, with better reasons to trust it, for the human judgment spent.
 - Distinguish inventing a concept from making it cheap enough to use in further discoveries. Count research software as accumulated knowledge.
-- Show that a community can lose knowledge in many subtle ways, even when it guards against most of them. Ask whether agents can discover and overcome limits in how they organize their own work.
+- Show how investigators can lose knowledge in subtle ways despite safeguards. Ask whether agents can discover and overcome limits in how they organize their own work.
 - Before describing Sutton and Javed’s positions, read the [interview ingest](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md) carefully.
 
 ## Must exclude
