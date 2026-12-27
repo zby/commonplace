@@ -9,7 +9,7 @@ This conjecture concerns the cost of the next advance. It leaves open how much t
 The argument rests on four premises:
 
 1. Every discovery is first recorded outside the weights (§3).
-2. A program, alone or with narrow model calls, can do the per-use work for a large share of frequently used methods (§2).
+2. A method that can be stated exactly is better held in a program than in weights, and a large share of frequently used methods can be stated that way, alone or with narrow model calls (§2).
 3. Checking a note or a program gets cheaper as models improve. Checking a weight update remains a check on the whole model (§2).
 4. Most versions of a method get few uses before they are revised (§4).
 
@@ -68,13 +68,23 @@ $$
 
 This is a sufficient condition for integer uses and an exact boundary for continuous expected uses. The argument works even if weight updates stay just as cheap as before. Better agents could lower the cost of making a trustworthy program. They might also lower the cost of finding and applying a note, postponing the point at which training can beat text.
 
-### When is a program cheaper per use than a trained model?
+### Why a program is the stronger route for an exact method
 
-The result depends on $c_P<c_W$. That is an assumption about the method. A use has two parts: recognizing that the method applies and applying it. A program removes the model from the second part. It removes the model from the first part only when the occasion is fixed in advance, as when a pipeline sorts the checks for every proposed change.
+The result depends on $c_P<c_W$ at equal quality. For a method that can be stated exactly, five considerations support it. Only the last two paragraphs of this section limit it.
 
-If a model must notice the occasion, that cost is paid on every route. A trained model may notice at almost no extra cost. A note helps only if the agent finds it and acts on it, and [stored knowledge is not reliably activated](../../theory/knowledge-storage-does-not-imply-contextual-activation.md). The assumption that every route meets the quality target is therefore hardest to satisfy for a note the agent must think to consult. The program route is strongest for methods that run at a fixed point in a procedure.
+**Errors.** A model applies a rule with some error rate. The agent in §1 that reverses the order on 20% of runs cannot meet a tighter target. A correct program has no such rate. Where exactness is required, the weights route is excluded unless its conformance is established, which §1 treats as a cost of its own.
 
-Many methods need judgment at each use. Deciding whether two events refer to the same rule is an example. No program alone meets the quality target there, and weights still win above $n_0$. A fourth route covers part of this range: a program fixes the steps and asks a model [narrow questions with supplied alternatives](../../theory/language-models-for-bounded-judgments-form-an-emerging-category.md). Its cost per use is the program’s plus those calls. The calls draw on general ability the model already has, so the method itself need not be trained in. How much intellectual work divides this way is open. It decides how far the result extends beyond exact algorithms like the one in §1.
+**Composition.** Suppose each of $k$ steps succeeds independently with probability $1-\epsilon$. The chain succeeds with probability $(1-\epsilon)^k$. At $\epsilon=0.01$ and $k=100$ that is about 37%. Programs that meet their specifications compose without this loss. A discovery held in a program can therefore become one step in a later method, and that method one step in another.
+
+**Checking.** A program can be checked once, by proof or by test. The result holds for every later use while the program and its assumptions stand. The behavior of weights on a method can only be sampled. Where an error matters, each use by a model needs its own check, and that check adds to $c_W$.
+
+**Recognition.** Someone must decide that a method applies. When one program calls another, its author made that decision once, when writing the call. A use that comes from another program costs no recognition at all. A model that must notice the occasion pays each time, on every route. For a program the cue is a short tool description. For a note the agent must find it and act on it, and [stored knowledge is not reliably activated](../../theory/knowledge-storage-does-not-imply-contextual-activation.md). The equal-quality assumption is therefore harder to satisfy for a note than for a program.
+
+**Precedent.** People learn continuously, with no wait for a training run. They still moved arithmetic, sorting, search and bookkeeping into machines once programs became cheap enough to write. The preference for programs does not depend on the training interval in §3.
+
+What stays open is coverage. Many methods need judgment at each use. Deciding whether two events refer to the same rule is an example. No program alone meets the quality target there, and weights still win above $n_0$. A fourth route covers part of this range: a program fixes the steps and asks a model [narrow questions with supplied alternatives](../../theory/language-models-for-bounded-judgments-form-an-emerging-category.md). Its cost per use is the program’s plus those calls. The calls draw on general ability the model already has, so the method itself need not be trained in.
+
+Stating a method exactly is the expensive part, and it is work a model can do. Coverage therefore grows as $F_P$ falls. How much intellectual work can be stated this way is the open quantity. It decides how far the result extends beyond algorithms like the one in §1.
 
 ### Why would better models help notes and programs more than training?
 
@@ -88,7 +98,7 @@ An agent might need a long investigation to discover the ordering rule in §1. O
 
 The update loop can also get shorter. If a team revises its probability estimates, it can replace the estimates and keep the verified sorter. If it discovers that checks are correlated, it has to reopen the optimality argument. Explicit control pays when the system can identify what depends on the revision and leave enough other results alone. Keeping a dependency record costs work too.
 
-**What could reverse the prediction?** One weight update could teach a general ability that transfers to many future methods. If a model is already running and can make the decision in the same pass, the incremental cost of using its skill could be close to zero. Then $c_W<c_P$ and the result above does not apply. Checking the specification might absorb nearly all the effort saved by generating code. Some distinctions may require expensive judgment every time. Each possibility changes a cost or removes a route.
+**What could reverse the prediction?** One weight update could teach a general ability that transfers to many future methods. If a model is already running and can make the decision in the same pass, the incremental cost of using its skill could be close to zero. Where occasional errors are acceptable, $c_W$ could then fall below $c_P$ and the result above would not apply. Checking the specification might absorb nearly all the effort saved by generating code. Some distinctions may require expensive judgment every time. Each possibility changes a cost or removes a route.
 
 ## 3. Which discoveries can reach the weights?
 
@@ -159,7 +169,7 @@ The first two steps price execution. Only the last begins to test whether outsid
 | Premise | Where it is weakest | What would test it |
 |---|---|---|
 | Discoveries start outside the weights | Training intervals could become short enough to update during an investigation | Elapsed time in step 3, with training included |
-| Programs can do the per-use work | Recognizing the occasion and judgment at each use | Step 2, where the systems build the records themselves |
+| Exact methods belong in programs, and many methods can be made exact | The preference is well supported. The share of valuable work that can be stated exactly is not known | Step 2, where the systems build the records themselves |
 | Checks on notes and programs get cheaper faster | Selective weight updates could confine what must be rechecked | Step 3, against a strong selective update method |
 | Most versions get few uses | A few general skills could account for most uses | The count of uses per version in step 4 |
 
