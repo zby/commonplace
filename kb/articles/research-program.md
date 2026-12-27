@@ -57,11 +57,11 @@ In a [joint interview](../sources/sutton-javed-why-ai-models-stop-learning.inges
 
 **We suspect a system of AI agents can keep forming new concepts without further weight updates.** Sutton and Javed ask how one agent can keep learning from its own experience. We ask how far agents can get by learning from one another.
 
-For us, a [concept](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md#what-counts-as-a-concept-here) can be as simple as a distinction that helps an agent sort cases and draw conclusions about them. It still counts if the agent has to look up the definition each time.
+A [concept](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md#what-counts-as-a-concept-here) lets us recognize different cases as instances of the same kind and reason about them together. Suppose a mathematician defines a new class of functions. A colleague reads the definition and proves that every function in the class has a certain property. Now we can establish that property for a new function by showing that it belongs to the class.
 
-One agent might invent such a distinction, test it against difficult cases and record its reasoning in the wiki. A second agent could write a program that applies the distinction as an [explicit rule](../theory/definitions/representational-form.md#applying-the-labels) and test it on those cases. A third could use the program to plan an investigation neither of the others had thought of.
+An AI agent could *form* a new concept while writing a wiki note. Faced with apparently similar cases that call for different conclusions, it might invent a distinction that explains why. A second agent could read the note and *use* the concept to draw a conclusion about a case the writer never considered. It might then turn the distinction into an [explicit rule](../theory/definitions/representational-form.md#applying-the-labels) that a program can apply.
 
-All three agents could use the same model in separate sessions. The model would do the intellectual work during inference. The agents would pass on the results in prose and code.
+Both agents could use the same model in separate sessions. The model would do the intellectual work during inference. The agents would pass on the results in prose and code.
 
 Even keeping one instruction that changes how the next agent works counts as [learning by the system](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md). Our conjecture asks much more of agents. Could they recognize the need for a new concept, devise one and make it cheap enough to use in inventing the next one?
 
