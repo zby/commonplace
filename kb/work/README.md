@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [The economics of learning outside the weights](./economics-of-learning-outside-weights/README.md) — When would agents learn faster or at lower cost by revising shared notes and programs than by updating model weights?
+
 - [From concept to discovery](./concept-to-discovery/README.md) — When did making a concept easier to use enable a further discovery? Parked for later.
 
 - [Targeted rollouts](./targeted-rollouts/README.md) — Can we adapt Monte Carlo search to research in a wiki? Which assumptions can we meet or relax?
