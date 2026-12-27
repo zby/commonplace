@@ -6,6 +6,15 @@
 
 This conjecture concerns the cost of the next advance. It leaves open how much training was needed to make the advance possible.
 
+The argument rests on four premises:
+
+1. Every discovery is first recorded outside the weights (§3).
+2. A program, alone or with narrow model calls, can do the per-use work for a large share of frequently used methods (§2).
+3. Checking a note or a program gets cheaper as models improve. Checking a weight update remains a check on the whole model (§2).
+4. Most versions of a method get few uses before they are revised (§4).
+
+If these hold, we should expect most **revisions** to stay outside the weights. That is a reasonable expectation, not a proof. Whether those revisions account for most research progress is a further question, which only the last test in §5 addresses.
+
 ## 1. When does exact execution buy something?
 
 Consider a research system that rejects a proposed change as soon as any required check fails. Suppose the checks have independent outcomes, known failure probabilities and fixed positive costs. Assume they run one at a time, and that finding the first failure is sufficient.
@@ -59,15 +68,43 @@ $$
 
 This is a sufficient condition for integer uses and an exact boundary for continuous expected uses. The argument works even if weight updates stay just as cheap as before. Better agents could lower the cost of making a trustworthy program. They might also lower the cost of finding and applying a note, postponing the point at which training can beat text.
 
+### When is a program cheaper per use than a trained model?
+
+The result depends on $c_P<c_W$. That is an assumption about the method. A use has two parts: recognizing that the method applies and applying it. A program removes the model from the second part. It removes the model from the first part only when the occasion is fixed in advance, as when a pipeline sorts the checks for every proposed change.
+
+If a model must notice the occasion, that cost is paid on every route. A trained model may notice at almost no extra cost. A note helps only if the agent finds it and acts on it, and [stored knowledge is not reliably activated](../../theory/knowledge-storage-does-not-imply-contextual-activation.md). The assumption that every route meets the quality target is therefore hardest to satisfy for a note the agent must think to consult. The program route is strongest for methods that run at a fixed point in a procedure.
+
+Many methods need judgment at each use. Deciding whether two events refer to the same rule is an example. No program alone meets the quality target there, and weights still win above $n_0$. A fourth route covers part of this range: a program fixes the steps and asks a model [narrow questions with supplied alternatives](../../theory/language-models-for-bounded-judgments-form-an-emerging-category.md). Its cost per use is the program’s plus those calls. The calls draw on general ability the model already has, so the method itself need not be trained in. How much intellectual work divides this way is open. It decides how far the result extends beyond exact algorithms like the one in §1.
+
+### Why would better models help notes and programs more than training?
+
+Writing and checking a note or a program is work a model can do. Its cost falls as models do more per unit of computation. The check can also be narrow: a program affects the tasks that call it. That holds only while [its dependents are few and recorded](../../theory/localized-retention-pays-where-change-is-sparse-in-a-matching.md).
+
+A weight update can change any behavior. Checking it means testing the model across the tasks it serves. Better models can write and run those tests, but they do not reduce the number of behaviors to test. We therefore expect $F_T$ and $F_P$ to fall faster than $F_W$. A selective update method that confines the change, such as the sparse memory updates in §5, would weaken this premise.
+
 ### Where could the savings come from?
 
 An agent might need a long investigation to discover the ordering rule in §1. Once it has done so, a program can order the checks on thousands of jobs without another model call. If all jobs supply validated probabilities and costs, the team can check the ordering argument once and reuse it while the implementation and assumptions hold. On each new job it still has to warrant the inputs. This is a way to reduce both execution and verification costs.
 
 The update loop can also get shorter. If a team revises its probability estimates, it can replace the estimates and keep the verified sorter. If it discovers that checks are correlated, it has to reopen the optimality argument. Explicit control pays when the system can identify what depends on the revision and leave enough other results alone. Keeping a dependency record costs work too.
 
-**What could reverse the prediction?** One weight update could teach a general ability that transfers to many future methods. If a model is already running and can make the decision in the same pass, the incremental cost of using its skill could be close to zero. Checking the specification might absorb nearly all the effort saved by generating code. Some distinctions may require expensive judgment every time. Each possibility changes a cost or removes a route.
+**What could reverse the prediction?** One weight update could teach a general ability that transfers to many future methods. If a model is already running and can make the decision in the same pass, the incremental cost of using its skill could be close to zero. Then $c_W<c_P$ and the result above does not apply. Checking the specification might absorb nearly all the effort saved by generating code. Some distinctions may require expensive judgment every time. Each possibility changes a cost or removes a route.
 
-## 3. Why scale might matter
+## 3. Which discoveries can reach the weights?
+
+§2 treats the three routes as available at the same moment. In current practice they are not. An agent can write a note or a program during an investigation. It cannot update its own weights. Assume weights change only at training runs separated by an interval $L$.
+
+A discovery made between runs is first written down. Until the next run, a note or a program serves every use. Training is therefore a **promotion**: at each run, which recorded versions are worth training in? Three conditions must hold.
+
+- The version is still current. A version revised more often than once per $L$ is out of date before the run that would have included it.
+- Its uses after the run repay the added cost of training and checking. The note already exists, so only the added cost counts.
+- No program does the same work at lower cost.
+
+This is the sense in which the loop outside the weights is tighter. Consider a chain of discoveries in which each uses the one before. Outside the weights, the chain advances as fast as agents can write and check each step. If each step had to be trained in before the next could use it, the chain would advance one step per run.
+
+Faster investigation shortens the time between revisions. Unless $L$ shrinks as fast, a growing share of versions fail the first condition. Shorter training intervals would reverse this, but each run still needs the broad check from §2.
+
+## 4. Why scale might matter
 
 ### More discoveries than opportunities to reuse them
 
@@ -79,6 +116,8 @@ $$
 
 This says something about the **number of revisions**. A few learned skills might account for most applications or most of the value. Faster research favors external learning through this mechanism only if the number of independent revisions grows faster than the demand for them, or the relative costs move in its favor. Counting files would let an editor manipulate the result by splitting notes.
 
+Why expect few uses per version? Javed and Sutton’s [Big World Hypothesis](../../sources/big-world-hypothesis.ingest.md) gives one reason. If the world is much larger than the agent, the agent can “learn aspects that are important for decision-making at the current time and discard them when they are no longer useful.” A research system in that position would hold many lessons about one codebase, one dataset or one stage of an investigation. Such lessons get few uses however large the system grows. Javed and Sutton propose tracking through continual learning. Our argument is that a lesson with few uses is cheapest to track in a note. This is a reason to expect many low-use versions. We have not measured the distribution.
+
 ### A smaller active model
 
 For dense transformers, [Sardana et al., equation 3](https://arxiv.org/html/2401.00448v2) approximate training and inference work as 6 and 2 times the parameter count per token, respectively. If a model of size $P$ uses $T$ tokens and a smaller model of size $p$ needs another $R$ tokens for external knowledge, the smaller model saves inference arithmetic when
@@ -89,9 +128,13 @@ $$
 
 where $H$ is the extra work of searching and running tools in the same units. At half the size and negligible extra work, the smaller model can spend almost twice as many total tokens. This estimate omits long-context attention, memory traffic, caching and latency. It assumes equal results. Training, storage and maintenance still enter the full system comparison.
 
+§2 also omits a cost. In a dense model every token passes through every weight. Knowledge held in the weights adds to the work on each token, whether or not the token uses it. In a model of fixed size it competes with what is already stored. Knowledge held outside is paid for when it is fetched. Pricing by use therefore understates the cost of training in a rarely used lesson.
+
+Rarely used knowledge is the first candidate to move out. The weights would keep what is used often, changes slowly and cannot be stated as a program. That is closer to general ability than to stored facts, and it is the route from these economics to a smaller active model. It fails where ability depends on stored knowledge that cannot be separated from it.
+
 The number of weights that must be used together matters more here than total storage. A large learned memory can have sparse access. Even if a small active core is economical, its memory could consist of learned parameters. Rising [frontier training costs](https://epoch.ai/trends) alone tell us little about the cost of adding one discovery to an existing model.
 
-## 4. What evidence would change the argument?
+## 5. What evidence would change the argument?
 
 | Evidence | What it tells us |
 |---|---|
@@ -110,6 +153,17 @@ The [memory study](https://github.com/zby/commonplace/blob/52e78f533c9bb7cc1e91b
 4. **Test the larger conjecture.** Let agents choose the method and representation on a new investigation, including hybrids. Give competing systems the same development resources. Compare new conclusions that survive independent review at matched budgets. Estimate the marginal contribution of each route by withholding it and letting the remaining system reallocate its resources. Interactions mean these contributions need not add up.
 
 The first two steps price execution. Only the last begins to test whether outside-the-weights learning accounts for most research progress. The crucial observation would be a growing range of methods for which agents can produce and maintain checked programs cheaply enough to bypass training, even against improving alternatives.
+
+### What the argument supports
+
+| Premise | Where it is weakest | What would test it |
+|---|---|---|
+| Discoveries start outside the weights | Training intervals could become short enough to update during an investigation | Elapsed time in step 3, with training included |
+| Programs can do the per-use work | Recognizing the occasion and judgment at each use | Step 2, where the systems build the records themselves |
+| Checks on notes and programs get cheaper faster | Selective weight updates could confine what must be rechecked | Step 3, against a strong selective update method |
+| Most versions get few uses | A few general skills could account for most uses | The count of uses per version in step 4 |
+
+If the premises hold, most revisions stay outside the weights and the versions worth training in are frequently used, stable and not expressible as programs. The argument does not show that revisions outside the weights account for most of the value. One trained skill could matter more than a thousand notes. Nor does it show that the weights worth keeping are few.
 
 ### Connections to Commonplace
 
