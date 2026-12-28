@@ -6,6 +6,10 @@ Posed by the operator on 2026-12-27 while reconsidering [The Commonplace researc
 
 Start with [Where should a discovery live?](./Where-Should-a-Discovery-Live.md). This discussion draft works through a case where cheaper programming eliminates the range of uses for which updating weights is the least expensive option. Its prices are illustrative. The open question is whether the assumptions hold for enough of the intellectual work we care about.
 
+[What does it cost to keep a lesson in the weights?](./what-does-a-lesson-in-the-weights-cost.md) estimates the costs of writing a lesson into weights and of carrying it there. Its figures from the literature are unverified until the sources are ingested.
+
+The break-even comparison has been extracted to [Cheap programs can leave no range of uses where training is cheapest](../../theory/cheap-programs-can-leave-no-range-of-uses-where-training-is-cheapest.md).
+
 ## What would give agents an advantage?
 
 One agent invents a distinction while writing a note. Another reads it, finds a counterexample and revises the definition. How soon can other agents safely rely on the correction? Compare the full cost of each revision and its [uses before the next revision](../../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md), including the work of finding and checking affected conclusions.

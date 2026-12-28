@@ -140,6 +140,8 @@ where $H$ is the extra work of searching and running tools in the same units. At
 
 §2 also omits a cost. In a dense model every token passes through every weight. Knowledge held in the weights adds to the work on each token, whether or not the token uses it. In a model of fixed size it competes with what is already stored. Knowledge held outside is paid for when it is fetched. Pricing by use therefore understates the cost of training in a rarely used lesson.
 
+How large is this charge? A [separate calculation](./what-does-a-lesson-in-the-weights-cost.md) finds it small for stored facts at reported storage rates and unknown for usable concepts. It also estimates the compute needed to train a lesson in, which is the larger cost.
+
 Rarely used knowledge is the first candidate to move out. The weights would keep what is used often, changes slowly and cannot be stated as a program. That is closer to general ability than to stored facts, and it is the route from these economics to a smaller active model. It fails where ability depends on stored knowledge that cannot be separated from it.
 
 The number of weights that must be used together matters more here than total storage. A large learned memory can have sparse access. Even if a small active core is economical, its memory could consist of learned parameters. Rising [frontier training costs](https://epoch.ai/trends) alone tell us little about the cost of adding one discovery to an existing model.
