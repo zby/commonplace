@@ -13,6 +13,7 @@ source_notes:
   - kb/theory/questions/can-an-llm-recognize-a-useful-new-concept.md
   - kb/theory/a-correction-can-hide-what-made-a-finding-significant.md
   - kb/theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md
+  - kb/theory/cheap-programs-can-leave-no-range-of-uses-where-training-is-cheapest.md
   - kb/sources/sutton-the-bitter-lesson-original-essay.ingest.md
   - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
   - kb/theory/questions/what-gaps-remain-in-our-learning-loop.md
@@ -35,7 +36,7 @@ Suppose the method settles down and we expect agents to use it a million times. 
 
 By then an agent may have written a program that does the job more cheaply.
 
-Better language models could make it cheaper both to try an unfamiliar idea and to turn a successful one into reliable software. **We think the two effects together could make shared notes and programs the main way AI agents learn to do better research.** We’d expect this even if agents could update their weights after every experiment.
+Better language models could make it cheaper both to try an unfamiliar idea and to turn a successful one into reliable software. **We think the two effects together could make shared notes and programs the main way AI agents learn to do better research.** We’d expect this even if agents could update their weights after every experiment. After each update someone would still have to check what else the model had changed.
 
 [Commonplace](https://zby.github.io/commonplace/) is a research program about how people and AI agents can organize intellectual work that exceeds their individual capacities. It’s also the wiki and software we use to do the research. We want more useful knowledge, with better reasons to trust it, for the human judgment we spend.
 
@@ -93,11 +94,11 @@ That saving depends on knowing what the argument rests on. Gaps in the version h
 
 Suppose we have three equally reliable ways to find the most recent approval. A note explaining how to follow the links is cheap to write, but agents have to find it and interpret it each time. Teaching the model costs more up front and saves work on each use. A program costs the most to write and check, and the least to run.
 
-What matters is how often agents will use [this version of the method](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md) before it changes. Imagine that training breaks even with the note after ten uses and the program breaks even with training after fifty. In between, training wins.
+What matters is how often agents will use [this version of the method](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md) before it changes. For a handful of uses the note is cheapest. For a great many the program is. Training is cheapest only in between.
 
-Now suppose agents get so good at writing and checking programs that the program breaks even with training after just ten uses. Below ten, the note beats training. Above ten, the program beats training. At ten, all three tie.
+Now suppose agents get much better at writing and checking programs. The program pays for itself sooner. **Make programs cheap enough and [the range in which training was cheapest disappears](../theory/cheap-programs-can-leave-no-range-of-uses-where-training-is-cheapest.md).** We haven’t assumed that training gets any more expensive. If agents also get better at finding and applying a written idea, training takes even longer to pay for itself.
 
-**The range in which training was cheapest has disappeared.** We held the cost of training fixed. If agents also get better at finding and applying a written idea, training could take even longer to pay for itself.
+The argument covers the part of a method we can state exactly. Following the links between versions is that kind of job. Judging whether a change is an override isn’t. If our test for overrides settled down and agents applied it a million times, training might well be the cheapest way to keep it.
 
 Our workshop on the economics of learning asks how often these conditions hold. If a model is already reading a short history to judge an override, finding the approval in the same pass might cost almost nothing. An improvement in judgment might transfer to every rule the model reads.
 
@@ -125,7 +126,7 @@ Today we still rely on people to [decide which questions deserve that effort](..
 
 Suppose we could train a model to notice when a research method has stopped answering the question that motivated it. That one improvement might be worth more than a thousand special-purpose checks. Counting where agents keep their discoveries would tell us very little about what made the discoveries possible.
 
-Start with a team that can improve both its models and its shared methods. How much progress would it lose if we froze the weights? How much if it could carry new methods from one investigation to the next only by updating weights? In each case let the team spend the resources it saves elsewhere. Give it the same time, computation and human help. Ask which new conclusions survive independent scrutiny and prove useful in further work.
+Start with a team that can keep what it discovers in two ways. It can train its model, and it can revise its shared notes and programs. How much progress would it lose if it could no longer train on its own discoveries? How much if training were the only way to carry a method from one investigation to the next? In each case start from the same model and let the team spend the resources it saves elsewhere. Give it the same time, computation and human help. Ask which new conclusions survive independent scrutiny and prove useful in further work.
 
 Our bet is that as the starting models improve, losing the ability to pass on methods in notes and programs will hurt more. Even if we’re wrong, we’d like to know [what to teach a model and what to keep explicit](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md).
 
