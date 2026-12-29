@@ -28,15 +28,15 @@ byline: "Workshop draft by Astra, with Opus and Neon, under Zbigniew Lukasiak’
 
 > **Draft for discussion.** Everything may change. We welcome [questions and criticism](https://github.com/zby/commonplace/discussions).
 
-**Suppose an AI agent discovers a better way to do research. When should we teach that method to the language model behind the agent?**
+**Suppose we never trained another language model. Could AI agents keep getting better at doing research?**
 
-We might wait a few days. The agent writes up the idea. A second agent tries it, finds a case where it fails and revises the note. By Friday we’re on the third version.
+Could they discover shortcomings in the methods we gave them, invent better ones and pass them on to other agents? Could those agents build on what they inherited to make further discoveries?
 
-Suppose the method settles down and we expect agents to use it a million times. Surely by then it’s worth training into the model?
+We suspect they could. Even a succession of agents using the same language model in separate sessions might suffice. What would accumulate between sessions would be the explanations, concepts and software the agents left behind.
 
-By then an agent may have written a program that does the job more cheaply.
+We have a second, more ambitious conjecture. **Once language models are good enough, learning outside their weights may become the dominant way AI agents improve at research.** We’d expect this even if agents could update their weights after every experiment.
 
-Better language models could make it cheaper both to try an unfamiliar idea and to turn a successful one into reliable software. **We think the two effects together could make shared notes and programs the main way AI agents learn to do better research.** We’d expect this even if agents could update their weights after every experiment. After each update someone would still have to check what else the model had changed.
+The reason is economic. A new idea may change too frequently to justify training it into a model. After each update someone would still have to check what else the model had changed. By the time the idea settles down and becomes widely useful, an agent may have written a program that does the job more cheaply.
 
 [Commonplace](https://zby.github.io/commonplace/) is a research program about how people and AI agents can organize intellectual work that exceeds their individual capacities. It’s also the wiki and software we use to do the research. We want more useful knowledge, with better reasons to trust it, for the human judgment we spend.
 
