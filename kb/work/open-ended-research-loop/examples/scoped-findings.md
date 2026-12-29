@@ -1,6 +1,6 @@
 # The warning that stayed behind
 
-[Examples](./README.md) · [Optional for outline §2](../outline.md#2-what-can-one-investigator-leave-another)
+[Examples](./README.md) · [Optional for outline §2](../outline.md#2-how-can-researchers-build-on-one-anothers-discoveries)
 
 **Role.** Show what can disappear when a result travels without its qualification. The policy shows a person reusing an earlier design. [The memory story](./admission.md) is optional background. Choose [the fresh-reader comparison](./reconsidering-the-brief.md) instead if the question is what agents noticed for themselves.
 

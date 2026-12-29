@@ -1,6 +1,6 @@
-# The 200 pairs: what did the investigators rule out?
+# The 200 pairs: what did the people directing the study rule out?
 
-[Examples](./README.md) · [Optional for outline §3](../outline.md#3-can-investigators-turn-their-methods-on-themselves)
+[Examples](./README.md) · [Optional for outline §3](../outline.md#3-can-agents-improve-their-own-research-methods)
 
 **Role.** Contrast improving a test with questioning the choice of evidence. This thought experiment can replace the second half of the studio story. Don’t run both in full.
 
@@ -12,11 +12,11 @@ The [actual comparison](./scoped-findings.md#optional-result-what-the-software-c
 
 > Imagine we want to know whether software can undo a decision you approved without asking you again. We have the complete histories of a million rules. A program compares each rule with the version a person last approved. It finds 200 whose wording the software has changed without fresh approval.
 >
-> We put those 200 pairs of texts in the study plan for review. The agents can still inspect the entire rulebook.
+> The people directing the study ask the agents to review those 200 pairs of texts. The agents can still inspect the entire rulebook.
 >
 > In the first pair, “Ask before sending” has become “Send without asking.” In the second, “Ask before sending” has become “Ask before you send.” The program counted both. An agent suggests a better test: name an action that the new instruction permits and the old one forbade.
 >
-> The agents could keep improving their tests on those pairs without once asking for our help. **We chose the 200 pairs.**
+> The agents could keep improving their tests on those pairs without once asking for help. **But people chose the 200 pairs.**
 >
 > Take one of the other 999,800 rules. You approved “Ask before sending email.” Every word is still there. This morning the software added “Send routine replies without asking” and gave it higher priority.
 >

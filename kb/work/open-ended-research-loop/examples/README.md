@@ -2,7 +2,7 @@
 
 [Workshop](../README.md) · [Argument without examples](../outline.md) · [Proposed combination](./README.md#combined-trial)
 
-These are editorial judgments from removing and reinserting material, not observations of readers. No example is mandatory. Keep the six files available even when a draft uses none of them.
+Follow [Who did what?](../README.md#who-did-what) when drafting examples. These are editorial judgments from removing and reinserting material, not observations of readers. No example is mandatory. Keep the six files available even when a draft uses none of them.
 
 ## Test 1: take all the examples out
 
@@ -33,7 +33,7 @@ With the studio alone, the most consequential move — questioning the purpose o
 
 Keep the surrounding argument fixed. Read the proposed passage without its editorial notes, then read the same section without it. What can the reader now explain, and what might they now mistakenly believe? If removing the passage breaks a later section, either move the missing premise into the argument or treat the dependent passages as one optional unit.
 
-- **Concept or program?** Compare the stool and the index in §2. Ask what the next investigator can now do without repeating earlier work.
+- **Concept or program?** Compare the stool and the index in §2. Ask what the next researcher can now do without repeating earlier work.
 - **Autonomy or criticism?** Try the rulebook in §3, then separately the two drafts in §4. Ask who noticed the need to reconsider the method and whether the record actually establishes that.
 - **Economic advantage or mere survival?** With the studio already introduced, add the vendor passage to §5. Ask why the team could act before a training update and why that alone does not establish which route contributes more.
 

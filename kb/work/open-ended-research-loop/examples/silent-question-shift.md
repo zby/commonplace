@@ -1,8 +1,8 @@
 # The missing stool: when does extra help change the answer?
 
-[Examples](./README.md) · [Outline §2](../outline.md#2-what-can-one-investigator-leave-another)
+[Examples](./README.md) · [Outline §2](../outline.md#2-how-can-researchers-build-on-one-anothers-discoveries)
 
-**Role.** Show how a distinction becomes a reusable test. The first passage can stand alone. Add the study result only to show what investigators did with the test. The choir’s decision and the model upgrade are separate extensions.
+**Role.** Show how a distinction becomes a reusable test. The first passage can stand alone. Add the study result only to show how the research team used the test. The choir’s decision and the model upgrade are separate extensions.
 
 ## Draft passage: the tracked study
 
@@ -16,19 +16,19 @@
 >
 ## Optional result: what the team did with the test
 
-> We designed twelve tasks like this, each with two things to check. Three models wrote a rule for each task. When we asked about just one thing, like bookings, 17 of the 36 rules gave every answer we intended. We added one sentence to the request: “Use the checks that are relevant to the assessment.” This time 29 did.
+> A person commissioned the investigation. Research agents prepared twelve tasks like this, each with two things to check. Three models wrote a rule for each task. When we asked about just one thing, like bookings, 17 of the 36 rules gave every answer we intended. We added one sentence to the request: “Use the checks that are relevant to the assessment.” This time 29 did.
 >
 > Had we simply taught the models to ignore the second thing? When we asked about both, like bookings and seating, 35 of 36 rules passed with the original wording and 35 with the extra sentence.
 >
-> We chose the intended decisions in advance. Model readers applied the rules to the cases. Our software checked which changes affected the answers and whether they should have. A successor could run those checks again. A score alone wouldn’t say which changes a rule had wrongly counted or ignored.
+> The agents specified the intended decisions in advance. Other models applied the rules to the cases. Our software checked which changes affected the answers and whether they should have. A successor could run those checks again. A score alone wouldn’t say which changes a rule had wrongly counted or ignored.
 
 ## What does the choir need?
 
 > Suppose everyone agrees that *available* means free to book. The checklist gets every booking right. Now the choir director wants to know whether to send everyone to the studio. Does the missing stool matter?
 >
-> We can turn our test around. Keep the booking fixed, take away one stool and ask the director whether that changes the plan. If it does, we still have a good booking check. What we don’t have is enough information to make the director’s decision.
+> Imagine an agent turning the test around. It keeps the booking fixed, takes away one stool and asks the director whether that changes the plan. If it does, we still have a good booking check. What we don’t have is enough information to make the director’s decision.
 
-This is a hypothetical use, not a reported mistake. The score tells us how often the rules agreed with us. It cannot tell us whether we asked the right question. Could agents notice that gap without someone assigning them the task?
+This is a hypothetical use, not a reported mistake. For attribution, distinguish the [human commission](../../silent-question-shift/provenance.md), the agents’ [task preparation](https://github.com/zby/commonplace/commit/3544cfeb9cede4af48e9ae7312353868d945a8fe) and [implementation](https://github.com/zby/commonplace/commit/a3b2538546ec685d5c1e877e71dcb2442255515f) from the undocumented origin of the test. The score tells us how often the rules agreed with us. It cannot tell us whether we asked the right question. Could agents notice that gap without someone assigning them the task?
 
 ## What the passage draws on
 
@@ -67,5 +67,5 @@ The more ambitious conjecture concerns a succession of problems. As people find 
 ## Return later
 
 - **§3:** The question about purpose works even if everyone interprets the words identically. Don’t present ambiguity as the cause of the measured failures.
-- **§5:** Introduce the one-sentence instruction before the vendor thought experiment, even if omitting the numbers. It goes into a known step: turning notes into a decision rule. Investigators could check the intervention without waiting for the imagined training fix. The study compared prompts, not costs or weight updates.
+- **§5:** Introduce the one-sentence instruction before the vendor thought experiment, even if omitting the numbers. It goes into a known step: turning notes into a decision rule. The research team could check the intervention without waiting for the imagined training fix. The study compared prompts, not costs or weight updates.
 - **Before publication:** agree what to report ahead of the [study’s own paper](../../silent-question-shift/paper-plan.md). The first passage needs neither the comparative figures nor the reviewer follow-up.

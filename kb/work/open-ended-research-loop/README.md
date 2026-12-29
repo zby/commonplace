@@ -2,7 +2,7 @@
 
 **Write the examples separately. Organize the article around the research questions.** Read [the outline without examples](./outline.md) first. Then use the [two editorial tests](./examples/README.md) to choose one passage to try. All six examples are optional. No reader experiment has been run.
 
-There is no active article draft in this workshop. The [existing article](../../articles/research-program.md) and [brief](../../articles/research-program.brief.md) remain in place. The operator opened this workshop on 2026-12-29 and rejected the first proposed rewrite.
+**Current proposal:** [The Commonplace research program](./proposed-article-revised.md), based on Fable’s version. Comparison drafts, edited for actor clarity: [Fable](./proposed-article-fable.md) · [Neon](./proposed-article-neon.md) · [Astra](./proposed-article-astra.md). The [existing article](../../articles/research-program.md) and [brief](../../articles/research-program.brief.md) remain in place. The operator opened this workshop on 2026-12-29 and rejected the first proposed rewrite.
 
 ## What the article needs to explain
 
@@ -11,11 +11,17 @@ There is no active article draft in this workshop. The [existing article](../../
 
 These bets are independent. The practical aim survives either failure: more useful knowledge, with better reasons to trust it, for the human judgment spent.
 
+## Who did what?
+
+In this workshop, a *researcher* can be a person or an AI agent. Explain that once in each standalone article. Use *researcher* for a capability either might exercise, and *research team* for work done together. Reserve *we* for the program’s aims, bets and collective work where the division of labor makes no difference.
+
+When a claim depends on who noticed, proposed, chose, checked or adopted something, name the actor. Distinguish an agent’s judgment from a program applying a fixed rule. If the record identifies only a role, say what that role did without guessing who filled it. In particular, keep the person who commissioned a study distinct from the agents asked to participate.
+
 ## Lessons from the rejected draft
 
 - **Choose the example for the inference.** Who chose what went into memory is a good question about autonomy. It did little to show how a concept develops. Rewriting the import example more clearly didn’t fix that mismatch.
 - **Let readers encounter the difficulty first.** Show two answers that notice the same missing stool but reach different verdicts. Name the distinction after the reader can see why it matters.
-- **Separate the discovery from its handoff.** A short note can free context for the next investigator. That explains neither how the first investigator found the distinction nor why anyone would think to use it again.
+- **Separate the discovery from its handoff.** A short note can free context for the next researcher. That explains neither how the first researcher found the distinction nor why anyone would think to use it again.
 - **Don’t let a story supply its own evidence.** The rulebook thought experiment can reveal a blind spot. The publication decision shows actual reuse by people. Neither shows agents independently redirecting an inquiry. State who made the consequential decision.
 - **A temporary fix can still be a research result.** Separate the lifetime of an instruction from the value of the test that tells us when to retire it. A stream of new problems is a conjecture, not a proof that a model can never handle them.
 

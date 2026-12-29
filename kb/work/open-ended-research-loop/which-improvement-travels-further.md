@@ -8,7 +8,7 @@ In the [studio study](./examples/silent-question-shift.md#optional-result-what-t
 
 ## When an explicit practice could help
 
-In the [rulebook alternative](./examples/rulebook.md), consider asking investigators to justify exclusions before discarding cases in bulk. This works if the team can identify the decision to discard cases before it happens. A tool that records exclusions could ask for the reason at that point. A note that waits to be retrieved after someone suspects a mistake loses much of the advantage. The prompt makes the question timely; it cannot guarantee a good answer.
+In the [rulebook alternative](./examples/rulebook.md), consider asking research teams to justify exclusions before discarding cases in bulk. This works if the team can identify the decision to discard cases before it happens. A tool that records exclusions could ask for the reason at that point. A note that waits to be retrieved after someone suspects a mistake loses much of the advantage. The prompt makes the question timely; it cannot guarantee a good answer.
 
 The bet is that enough consequential research decisions recur in recognizable places, while our best advice about them changes often. Then teams may put improvements to work and check revisions more cheaply by changing shared procedures than by retraining. Count the cost of interruptions, maintaining the procedures and checking downstream effects. A question asked everywhere can consume more effort than it saves.
 
@@ -16,7 +16,7 @@ The bet is that enough consequential research decisions recur in recognizable pl
 
 Even when every team records its review selection, training might improve the quality of the reasons teams give or the counterexamples they find. A trained model might also notice the same mistake when the team silently narrows the question before gathering any cases. No recorded exclusion would trigger our procedure. A broadly useful improvement in judgment could repay training across many investigations. Faster criticism can shorten the life of each particular test while increasing demand for the ability to criticize tests.
 
-The million histories count uses of the tracing algorithm. The 200 pairs are candidates for the override test. Neither number tells us how often investigators decide which evidence to exclude. Compare training and an explicit practice on that last decision.
+The million histories count uses of the tracing algorithm. The 200 pairs are candidates for the override test. Neither number tells us how often research teams decide which evidence to exclude. Compare training and an explicit practice on that last decision.
 
 ## What the library supports
 
@@ -27,6 +27,6 @@ The million histories count uses of the tracing algorithm. The 200 pairs are can
 
 ## What the program adds
 
-The [article’s loss comparison](../../articles/research-program.md#which-loss-would-hurt-more) asks which restriction hurts more. Give three teams the same starting model, library and tools. All can use scratch space. One can retain new methods in both weights and shared notes or programs. One can revise shared methods but not weights. The third can train but not revise the starting library or tools. Let each team redeploy savings under the same limits on computation, time and human help. Compare conclusions that survive independent scrutiny and help further work. The stronger prediction is that losing shared notes and programs will hurt more. Losing either could be devastating; the two losses need not add up to total progress.
+The [article’s loss comparison](../../articles/research-program.md#which-loss-would-hurt-more) asks which restriction hurts more. Give three teams the same starting model, library and tools. All can report findings and use scratch space, including temporary checks for a study or training run. The restriction concerns what survives for reuse as a method. One can retain new methods in both weights and shared notes or programs. One can revise shared methods but not weights. The third can train but not revise the starting library or tools. Let each team redeploy savings under the same limits on computation, time and human help. Compare conclusions that survive independent scrutiny and help further work. The stronger prediction is that losing shared notes and programs will hurt more. Losing either could be devastating; the two losses need not add up to total progress.
 
 The two bets are independent. An autonomous fixed-model team could fall far behind a team that also trains. A laboratory where people choose every question might still gain more from explicit methods. Leave the frequency and cost assumptions to the [economics workshop](../economics-of-learning-outside-weights/README.md). Do not turn the existing complementarity note into a prediction it does not make.

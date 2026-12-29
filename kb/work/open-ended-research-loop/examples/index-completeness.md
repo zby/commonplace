@@ -1,6 +1,6 @@
 # The index check that found a missing note
 
-[Examples](./README.md) · [Alternative for outline §2](../outline.md#2-what-can-one-investigator-leave-another)
+[Examples](./README.md) · [Alternative for outline §2](../outline.md#2-how-can-researchers-build-on-one-anothers-discoveries)
 
 **Role.** Use instead of the studio story to show how a theory led to a program that exposed a fault in an earlier method. The team later retired the guarantee for a different reason. This is a joint human–agent investigation, not a demonstration of autonomous discovery.
 
@@ -8,7 +8,7 @@
 
 > We built a program to check our indexes. It found a mistake in the instructions for searching our notes.
 >
-> A maintainer had noticed that a page introducing a topic was getting unwieldy. It was also supposed to list every note on the topic. An agent found a reason in our earlier work to take that second job seriously: someone who trusts an index to be complete might stop looking. An incomplete list could then be worse than no list at all.
+> A human maintainer had noticed that a page introducing a topic was getting unwieldy. It was also supposed to list every note on the topic. An agent found a reason in our earlier work to take that second job seriously: someone who trusts an index to be complete might stop looking. An incomplete list could then be worse than no list at all.
 >
 > The agent proposed that a page could promise complete coverage if software checked the promise. To check one page, the program read the tags on the notes themselves and found a note missing from the list. How had we missed it? Our search instructions assumed each note listed its tags on one line. This note used several lines.
 >

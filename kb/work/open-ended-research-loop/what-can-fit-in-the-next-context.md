@@ -1,6 +1,6 @@
 # What can fit in the next context?
 
-[Workshop](./README.md) · [Argument in §2](./outline.md#2-what-can-one-investigator-leave-another)
+[Workshop](./README.md) · [Argument in §2](./outline.md#2-how-can-researchers-build-on-one-anothers-discoveries)
 
 **Use:** explain why one investigation can continue across contexts. The argument does not establish that agents choose worthwhile problems or get better at solving them.
 
