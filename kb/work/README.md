@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [Can agents close the learning loop for open-ended research?](./open-ended-research-loop/README.md) — How should the research program distinguish carrying discoveries between contexts from taking over the direction of inquiry?
+
 - [The economics of learning outside the weights](./economics-of-learning-outside-weights/README.md) — When would agents learn faster or at lower cost by revising shared notes and programs than by updating model weights?
 
 - [From concept to discovery](./concept-to-discovery/README.md) — When did making a concept easier to use enable a further discovery? Parked for later.
