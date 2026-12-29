@@ -29,6 +29,10 @@ When a claim depends on who noticed, proposed, chose, checked or adopted somethi
 
 The studio-led outline lost its central argument when the story was removed. The [new outline](./outline.md) states the program without relying on a case. It marks four removable passages for the [combined trial](./examples/README.md#combined-trial): one running studio example and a short record of who reconsidered two drafts. The [example files](./examples/README.md) hold passages, sources, limits and alternatives. If the change of scene interrupts the argument, try §4 without the revision episode.
 
+Keep both conjectures, the reasons to take them seriously and what would count against them in the article. Link to the supporting notes for derivations and case records. Leave protocol choices in the [comparison design](./which-improvement-travels-further.md#what-the-program-adds).
+
+**Until the [study paper](../silent-question-shift/paper-plan.md) is written**, use the studio to illustrate the task, paired cases and scoring method only. Reserve the intervention, results and interpretation for that paper. The director’s decision, successful guidance and training upgrade are thought experiments. This boundary governs the current proposal, not the earlier comparison drafts.
+
 ## Before closing
 
 - Agree the emphasis and the number of examples with the operator. The brief currently leads with where discoveries should live and asks for one running example. Reconcile it with the article before replacing either.

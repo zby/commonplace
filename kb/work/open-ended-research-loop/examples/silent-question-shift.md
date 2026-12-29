@@ -2,19 +2,19 @@
 
 [Examples](./README.md) · [Outline §2](../outline.md#2-how-can-researchers-build-on-one-anothers-discoveries)
 
-**Role.** Show how a distinction becomes a reusable test. The first passage can stand alone. Add the study result only to show how the research team used the test. The choir’s decision and the model upgrade are separate extensions.
+**Role.** Show how a distinction becomes a reusable test. The first passage can stand alone. [Reserve the intervention and results for the study paper](../README.md#where-work-belongs). The choir’s decision, effective guidance and model upgrade are hypothetical extensions.
 
 ## Draft passage: the tracked study
 
 > A choir needs a studio for two rehearsals. The room is free at both times. On Friday it has eleven stools and the choir needs twelve. Is the studio available?
 >
-> One agent wrote a checklist that said no. What would you need to know to judge that answer?
->
-> We meant free to book. Is it a mistake to mention the missing stool? Compare “Yes, it’s free. Bring another stool on Friday” with “No, it’s unavailable.” Both answers notice the shortage. Only one lets it decide the verdict.
+> Suppose *available* means free to book. Is it a mistake to mention the missing stool? Compare “Yes, it’s free. Bring another stool on Friday” with “No, it’s unavailable.” Both answers notice the shortage. Only one lets it decide the verdict.
 >
 > This suggests a test. Start with a free room and twelve stools. Remove one stool. The booking verdict should stay the same. Put it back and give Friday’s slot to another choir. Now the verdict should change. If we ask about both bookings and seating, either change should matter.
 >
 ## Optional result: what the team did with the test
+
+Workshop background only. Do not insert this passage into the research program.
 
 > A person commissioned the investigation. Research agents prepared twelve tasks like this, each with two things to check. Three models wrote a rule for each task. When we asked about just one thing, like bookings, 17 of the 36 rules gave every answer we intended. We added one sentence to the request: “Use the checks that are relevant to the assessment.” This time 29 did.
 >
@@ -56,7 +56,7 @@ The follow-up raw records are **not tracked**. Before relying on the robot episo
 
 The operator expects vendors could use the paper to improve training. Treat this as a prediction, not a report about vendors. The paper could supply contrasts: the missing stool should leave the bookings verdict alone but change the combined verdict. Test fresh tasks, not just remembered examples.
 
-> Suppose we publish the study and a model developer uses it to improve training. We try the next model on fresh tasks. It gets them right with or without the extra sentence. We’d drop the sentence and keep the test: change one fact and check whether it changes the right decision. Could agents work out for themselves which facts to vary in the next investigation?
+> Suppose a team finds that a short instruction helps agents distinguish a useful warning from a reason to change a verdict. A model developer uses that discovery to improve training. We try the next model on fresh tasks. It gets them right with or without the extra sentence. We’d drop the sentence and keep the test: change one fact and check whether it changes the right decision. Could agents work out for themselves which facts to vary in the next investigation?
 
 A stronger model might make the advice redundant. Recheck before retiring it: compare the new model with and without the instruction on fresh cases, including those where the extra criterion really matters. A fix for the studio alone would not establish a general fix. Even a general fix would leave the experiments valuable as a way to check a successor.
 
@@ -67,5 +67,5 @@ The more ambitious conjecture concerns a succession of problems. As people find 
 ## Return later
 
 - **§3:** The question about purpose works even if everyone interprets the words identically. Don’t present ambiguity as the cause of the measured failures.
-- **§5:** Introduce the one-sentence instruction before the vendor thought experiment, even if omitting the numbers. It goes into a known step: turning notes into a decision rule. The research team could check the intervention without waiting for the imagined training fix. The study compared prompts, not costs or weight updates.
-- **Before publication:** agree what to report ahead of the [study’s own paper](../../silent-question-shift/paper-plan.md). The first passage needs neither the comparative figures nor the reviewer follow-up.
+- **§5:** Begin the thought experiment with the discovery of useful guidance. Show where the team could apply it before the imagined training fix.
+- **Before publication:** check the task and method against the [study record](../../silent-question-shift/study/README.md). Do not report the outcome in advance of the paper.

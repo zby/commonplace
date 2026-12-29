@@ -20,7 +20,7 @@ Research software can carry part of that knowledge. A program can apply an exact
 
 [Managing a bounded context](./what-can-fit-in-the-next-context.md) explains how work can continue. It leaves open whether agents can originate useful concepts and recognize when to apply them. Relate that question to [Javed and Sutton on continual learning](../../sources/big-world-hypothesis.ingest.md) and [their case for continuing weight updates](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes).
 
-**Illustration · [The missing stool](./examples/silent-question-shift.md#draft-passage-the-tracked-study).** Mentioning a shortage and letting it decide whether the room is free are different. Turn that distinction into a test: change the number of stools while keeping bookings fixed, then change the booking instead. Show how the [scoring program](../../../scripts/score_scope_cue_study.py) checked which changes affected the recorded answers. Saving only a pass count would lose that distinction. Leave the numerical comparison to the study paper for now.
+**Illustration · [The missing stool](./examples/silent-question-shift.md#draft-passage-the-tracked-study).** Mentioning a shortage and letting it decide whether the room is free are different. Turn that distinction into a test: change the number of stools while keeping bookings fixed, then change the booking instead. Show how the [scoring program](../../../scripts/score_scope_cue_study.py) checked which changes affected the recorded answers. Saving only a pass count would lose that distinction. [Reserve the intervention and results](./README.md#where-work-belongs) for the study paper.
 
 ## 3. Can agents improve their own research methods?
 
@@ -50,7 +50,7 @@ The economic reason to investigate explicit methods is timing. When a consequent
 
 Training might instead improve judgment across many unfamiliar problems, including recognizing occasions no procedure anticipates. Frequent turnover of particular tests can increase the value of a general ability to criticize them. Keep [cost arguments about exact computation](./which-improvement-travels-further.md) separate from the comparison of research judgment. Neither route’s dominance follows from the possibility of the other.
 
-**Illustration · [The model upgrade](./examples/silent-question-shift.md#what-if-the-next-model-fixes-it).** Return to the studio study. The coordinating agent compared requests with and without an instruction to select relevant checks when turning notes into a rule. No new model was needed. Now suppose a vendor uses the findings to improve training. If the advice no longer helps on fresh tasks, retire it. Keep the test that told us when to stop. The study could precede this training fix; it did not compare the two routes’ costs.
+**Illustration · [The model upgrade](./examples/silent-question-shift.md#what-if-the-next-model-fixes-it).** Imagine a team finds guidance that reliably helps agents separate a useful warning from a reason to change a verdict. Suppose a vendor uses that discovery to improve training. If the advice no longer helps on fresh tasks, retire it for those tasks and that model. Keep the test that told us when to stop. Both improvements are hypothetical.
 
 ## 6. What would change our minds?
 
