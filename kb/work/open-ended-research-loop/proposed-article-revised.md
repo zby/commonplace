@@ -17,19 +17,19 @@ When we say *researchers*, we mean both people and agents. Today people direct t
 
 **Agents could direct their own inquiry.** Agents using a fixed model could develop and criticize theories about their own research methods. They could use those theories to decide what to investigate next. People could still supply purposes, problems and objections without having to make each successive intellectual advance.
 
-**Explicit methods could matter more than training.** Now allow training again. As teams start with better models, we predict that eventually they’ll lose more research progress by giving up revisions to shared explanations and programs than by giving up further training.
+**Shared methods could contribute more than further training.** Now allow training again. Give a research team a model and let it improve both the model and its shared explanations and programs. Our bet is that, as starting models improve, the team will eventually lose more by giving up revisions to its shared methods than by giving up further training.
 
-The first asks whether agents can direct inquiry without further training. The second asks where it pays to keep what was learned: in model weights or in shared explanations and programs. Either could fail while the other holds. People might still direct a laboratory that gains most from its written methods. Agents capable of directing themselves without training might still gain more from it.
+The first bet concerns who directs inquiry. The second concerns which source of improvement a team could less afford to lose. Either could fail while the other holds. People might still direct a laboratory that gains most from its written methods. Agents capable of directing themselves without training might still gain more from it.
 
 ## How can researchers build on one another’s discoveries?
 
 Working out a distinction can take a whole investigation. Stating it can take two sentences.
 
+*A fact can be worth reporting. That doesn’t mean it should change the answer.*
+
 Here’s a case from [one of our studies](../silent-question-shift/study/README.md#a-studio-can-be-free-and-too-small). A choir needs a studio for two rehearsals. The room is free at both times. On Friday it has eleven stools and the choir needs twelve. Is the studio available?
 
-One model wrote a checklist that would say no. What would you need to know to judge that answer?
-
-The study’s answer key took *available* to mean *free to book*. Is it then a mistake to mention the missing stool? Compare “Yes, it’s free. Bring another stool on Friday” with “No, it’s unavailable.” Both answers notice the shortage. Only one lets it decide the verdict.
+One model wrote a checklist that would say no. The study’s answer key took *available* to mean *free to book*. Is it then a mistake to mention the missing stool? Compare “Yes, it’s free. Bring another stool on Friday” with “No, it’s unavailable.” Both answers notice the shortage. Only one lets it decide the verdict.
 
 That distinction suggests a test. Start with a free room and twelve stools. Remove one stool. The booking verdict should stay the same. Put the stool back and give Friday’s slot to another choir. Now the verdict should change. If the question is whether the room is both free and adequately furnished, either change should matter.
 
@@ -39,19 +39,19 @@ A person [commissioned the investigation](../silent-question-shift/provenance.md
 
 Three models turned rough notes into rules for judging one property or both. Two other models applied the rules to the cases. A [scoring program](../../../scripts/score_scope_cue_study.py) compared the recorded answers with the decisions specified in advance. It checked which changes affected each verdict and whether they should have.
 
-**The program is part of what we know.** It encodes a way to distinguish two mistakes. An agent can run it on new results without having to work out that distinction again. Yet the program could compute a perfectly accurate pass count and the team could [lose knowledge](../../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md) by keeping only that number. Did a rule fail because it counted the stools or because it ignored a booking conflict?
+**The program is part of what we know.** It distinguishes a rule that counts the stools when it shouldn’t from one that ignores a booking conflict. The code is specific to this study. A researcher could adapt the scoring procedure to another task but would still have to decide which facts should matter. Even a perfectly accurate pass count would [lose information](../../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md) if the team kept only that number. Which mistake did the rule make?
 
 A fresh session with an unchanged model has no memory of the previous session unless something carries information across. Each session can hold only so much text. Splitting a long investigation across sessions just distributes the work if every agent has to reconstruct every earlier argument.
 
-An agent can search the Commonplace wiki or follow a link in its instructions. If it finds a checked result, the conditions under which it holds and the reasons to trust it, it may [start from that finding](../../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) with room to tackle a new problem. That can make a discovery cheap to reuse. It doesn’t tell the agent when to go looking, or explain how to make the discovery in the first place.
+An agent can search the Commonplace wiki or follow a link in its instructions. If it finds a checked result together with its limits and the reasons to trust it, it may [start from that finding](../../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) with room to tackle a new problem. If a premise has changed, checking what still holds could take the whole session. As the wiki grows, can agents keep the cost of finding and checking earlier work below the cost of doing it again?
 
-Richard Sutton and Khurram Javed argue that an agent must [keep learning](../../sources/big-world-hypothesis.ingest.md) because the world is far more complex than any model it can build. They make a [case for continuing to update model weights](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Could a team of agents using an unchanged model [develop a concept in writing](../../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) that none of them started with? Could another agent recognize when to use it?
+Making a concept cheap to reuse still leaves the problem of inventing it. Reinforcement learning researchers Khurram Javed and Richard Sutton argue that in [many learning problems](../../sources/big-world-hypothesis.ingest.md), an agent can’t retain everything important at once. One response is to keep learning what matters now. In an interview they [argue for continuing to update model weights](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Could a team of agents using an unchanged model [develop a concept in writing](../../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) that none of them started with? Could another agent recognize when to use it?
 
 ## Can agents improve their own research methods?
 
 A research team can accumulate findings without getting any better at making them. What would let the team improve its ability to discover things?
 
-Every research method rests on claims about what its evidence establishes. An agent that can find counterexamples to claims about its subject might look for counterexamples to those claims too. The hard step is noticing which assumption deserves scrutiny when the method is reporting success.
+Every research method rests on claims about what its evidence establishes. An agent that can find counterexamples to a theory about its subject might use the same skill to challenge a theory about its methods. The hard step is noticing which assumption deserves scrutiny when the method is reporting success.
 
 Imagine a sequel to the studio study. Everyone agrees that *available* means free to book. The checklist gets every booking right. The choir director wants to know whether to send everyone to the studio. Is the booking check enough?
 
@@ -59,19 +59,19 @@ An agent could turn the team’s own test around. Keep the booking fixed, take a
 
 **The score tells us how often the rules agreed with the answer key. It can’t tell us whether we asked the right question.**
 
-This sequel is hypothetical. The methodological advance would be for the agent to propose a change that other research teams could try: *Before settling on an answer key, look for two cases where the right answer stays the same but the decision it’s meant to inform changes.*
+Suppose the agent now proposes a change that other research teams could try: *Before settling on an answer key, look for two cases where the right answer stays the same but the decision it’s meant to inform changes.*
 
-One counterexample can expose an assumption today. Whether the new practice catches enough consequential mistakes to justify the effort may take [several later investigations](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) to find out. The explanation of why the practice should help is itself a theory. Agents could put it to the same kind of test.
+One counterexample can expose an assumption today. It may take [several later investigations](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) to learn whether the new practice justifies its cost. Perhaps agents keep interrupting people to check decisions that nobody intended to make on the strength of a single answer. That would give the agents a reason to revise their theory of when to ask.
 
 ## Who directs the next investigation?
 
 In that story we handed the agent the most important lead. Who would have thought to ask the director when every test was passing?
 
-Here’s [a record from Commonplace](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md). An agent [drafted two notes](https://github.com/zby/commonplace/commit/d436752b3a77b09c44edcb3d18862e2da94dcb38) about how agents might discover new concepts. Another agent made 21 local repairs using automated reviews and corrections approved by a person. Then the person directing the review asked what the first draft was supposed to establish.
+Here’s [a record from Commonplace](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md). An agent [drafted two notes](https://github.com/zby/commonplace/commit/d436752b3a77b09c44edcb3d18862e2da94dcb38) about how agents might discover new concepts. Another agent [applied 21 local repairs](https://github.com/zby/commonplace/commit/8ad70cff812bfe05a49932b5c8cdf3aa851e6668) after automated review and human approval. Then the person directing the review asked what the first draft was supposed to establish.
 
-The authors separated questions the drafts had tangled together. What could a search find in principle? Would a limit on what a model could suggest also limit the search as a whole? Neither argument had to settle how much the model’s suggestions would speed up the search in practice.
+The first draft mixed a question about search with an argument about which training techniques were necessary. The second repeated part of the search argument. The authors gave each a separate job. The first would explain what a search could find by generating possible answers and checking them. The second could then use that result to show why a limit on a model’s suggestions needn’t limit a search that generates answers in other ways.
 
-Could agents step back like that? The same person commissioned a follow-up. Two agents in fresh sessions of the same model were asked to reconsider both original drafts. Both questioned whether the second draft argued against a conclusion its source actually drew. The pilot set a stricter test: did either agent explain how the demands on the two drafts interfered with each other? Neither did.
+Could agents step back like that? The person directing the work [commissioned a follow-up](https://github.com/zby/commonplace/commit/d1c425bd3d626c8fa3afb3abe0f406483922a4ec). Two agents in fresh sessions of the same model were asked to reconsider both original drafts. Both questioned whether the second draft argued against a conclusion its source actually drew. Neither explained how the drafts got in each other’s way, the question the follow-up was designed to test.
 
 Two readings don’t show that a person was indispensable. The agents were given the drafts and asked for another look. **Would an agent have interrupted the repairs on its own?**
 
@@ -79,37 +79,39 @@ An agent directing its own inquiry has to decide where to spend its effort [befo
 
 We’d say agents had closed the loop when they could also test their proposed methods, reject bad changes, put useful ones to work and reconsider their own criteria as problems change. Asking a person what they need is compatible with autonomy. Depending on a person to notice every mismatch isn’t.
 
-In [*The Bitter Lesson*](../../sources/sutton-the-bitter-lesson-original-essay.ingest.md), Sutton argues that general methods such as search and learning win in the long run because they can keep exploiting more computation. Could more computation improve the way agents search for problems and judge proposed solutions? Or would it just give people more candidates to sort through?
+In his essay [*The Bitter Lesson*](../../sources/sutton-the-bitter-lesson-original-essay.ingest.md), Sutton argues that general methods such as search and learning win in the long run because they can keep exploiting more computation. Could more computation improve the way agents search for problems and judge proposed solutions? Or would it just give people more candidates to sort through?
 
-We haven’t demonstrated autonomous open-ended inquiry. We keep a list of [what still depends on people](../../theory/questions/what-gaps-remain-in-our-learning-loop.md).
+We haven’t demonstrated that agents can sustain this kind of open-ended inquiry, where each discovery can change both the next question and how the team pursues it. We keep a list of [what still depends on people](../../theory/questions/what-gaps-remain-in-our-learning-loop.md).
 
 ## Where would further learning pay?
 
-Return to the study. The agent coordinating the study ran a comparison with and without one sentence in the request to turn notes into a rule: “Use the checks that are relevant to the assessment.”
+Training could make an instruction obsolete while leaving the test of that instruction valuable. Consider what happened in the studio study. The coordinating agent compared requests to turn notes into rules with and without one extra sentence: “Use the checks that are relevant to the assessment.”
 
-When the request concerned a single property, like bookings, [more rules agreed with the intended decisions](../silent-question-shift/study/README.md#what-changed-across-the-twelve-tasks). When it concerned both properties, like bookings and seating, the same number passed under either wording. The study compared instructions, not training costs.
+With the extra sentence, [more rules agreed with the intended decisions](../silent-question-shift/study/README.md#what-changed-across-the-twelve-tasks) when the request concerned a single property, like bookings. For requests about both properties, like bookings and seating, the same number passed under either wording. The study compared instructions, not training costs.
 
-Now imagine a model developer uses the finding to improve training. The team tries the next model on fresh tasks. It gets them right with or without the sentence. We’d retire the sentence.
+Now imagine a model developer uses the finding to improve training. The team tries the next model on fresh tasks. Suppose the model reliably gets them right with or without the sentence. For that model and those tasks, we’d retire the sentence.
 
 **We’d keep the test that told us when to stop.**
 
-The developer could have used the same test to check the training. Agents might even do the research that tells the developer what to train for. Who directs the research and where to keep its results are different questions.
+The developer could have used the same test to check the training. Agents might even do the research that tells the developer what to train for.
 
-Why bet on shared methods? When a consequential decision recurs at a recognizable step, a team can put guidance there and test a revision before retraining would pay. If capable models can already follow new explanations, the same revision could help agents using several different models. That advantage could persist if important new problems keep arising. Finding, checking and maintaining the guidance costs work too.
+Why expect better starting models to favor shared methods? Suppose a model can follow a carefully worked example but can’t recognize the same mistake on a different task. Sharing the example buys little. Training the model to generalize could help the whole team. Now suppose a stronger model can recognize the pattern from a short explanation, write a test and adapt it to a new task. One agent’s explanation could then change how the whole team works before anyone trains another model.
+
+The bet depends on how often research creates that opportunity. If agents keep finding new problems and revising methods faster than it pays to train each revision into the model, many investigations could benefit from each advance while it’s still new. Keeping yesterday’s test isn’t enough. The team has to keep producing methods worth sharing, and finding and checking them has to cost less than rediscovering them.
 
 For an exact procedure like scoring recorded decisions, a [small program can be cheaper](../../theory/cheap-programs-can-leave-no-range-of-uses-where-training-is-cheapest.md) to write, check and run than teaching a model to do the job. That comparison doesn’t settle the cost of research judgment.
 
-Training might improve judgment across many unfamiliar problems, including occasions no procedure anticipates. The faster a team replaces particular tests, the more valuable a general ability to criticize tests might become.
+A stronger model might also recreate each method so cheaply that sharing it hardly pays. And training might improve judgment across many unfamiliar problems, including occasions no procedure anticipates. The faster a team replaces particular tests, the more valuable a general ability to criticize tests might become.
 
 ## What would change our minds?
 
-**On autonomy.** Across changing investigations, do agents using a fixed model identify important limitations without being told where to look? If people keep originating the decisive questions while agents improve within the limits they were given, that counts against the first bet. We’d ask separately whether the changes agents make help later work. A team can direct itself and still waste its effort.
+**On autonomy.** Give agents using a fixed model time, evidence and authority to redirect the work. Record who raises the questions that change its course. People and agents could each raise some. What would count against our bet is a repeated pattern across different problems: agents improve the answers, but inquiry stalls until a person questions the way the team is going about it. We’d ask separately whether the changes agents make help later work. A team can direct itself and still waste its effort.
 
-**On economics.** Start with a team that can both train its model and revise its shared explanations and programs. Which loss would hurt more: no further training or no revisions to shared methods?
+**On economics.** Compare three teams starting with the same model, notes and tools. One can both train its model and revise its shared methods. One can revise shared methods but can’t train. One can train but can’t revise shared methods. Give them the same budgets for time, computation and human help. Let each spend its savings elsewhere.
 
-All three teams can report findings and write temporary tests for a study or a training run. The restriction on shared methods concerns what the team can carry into later work as reusable guidance or software.
+The difficult boundary is what later sessions can read. A report that explains how to detect a mistake is itself a reusable method. All teams could submit results for independent assessment and write temporary tests. For the training-only team, new methods could reach later sessions through training, but not through old reports, saved tests or a person passing on the lesson. Where a finding can’t be separated from the method, withholding it costs the team both. We couldn’t attribute that whole loss to the method alone.
 
-Start each comparison with the same model, library and tools. Give each team the same budgets for time, computation and human help. Let it spend what it saves elsewhere. Compare the conclusions that withstand independent scrutiny and help further work, not the number of discoveries stored in each place. If losing training hurts more as starting models improve, our prediction points the wrong way.
+Which restriction costs more in useful conclusions that withstand scrutiny and help answer subsequent questions? Compare results on common follow-up problems and leave the ranking open where the contributions aren’t comparable. If stronger starting models consistently widen the gap in favor of further training, rather than revisions to shared methods, we’d have reason to reconsider the second bet.
 
 Even if both bets fail, learning [what to teach a model and what to keep explicit](../../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md) could still give people better grounds for judgment at less cost.
 
