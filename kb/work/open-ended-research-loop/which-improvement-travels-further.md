@@ -1,12 +1,14 @@
 # Which improvement travels further?
 
-[Workshop](./README.md) · [Proposed passage in §6](./outline.md#6-would-further-training-matter-more)
+[Workshop](./README.md) · [Economic bet in §5](./outline.md#5-where-would-further-learning-pay)
 
 **Open question:** how often can a team recognize the right moment to intervene without already recognizing the mistake?
 
+In the [studio study](./examples/silent-question-shift.md#optional-result-what-the-team-did-with-the-test) the occasion was turning notes into a decision rule. The team could add an instruction there and measure agreement with the same test without retraining. In the [vendor thought experiment](./examples/silent-question-shift.md#what-if-the-next-model-fixes-it), the later training fix uses the earlier research. The research did not require that fix. This ordering does not establish a cost advantage. The study compared instructions, not training.
+
 ## When an explicit practice could help
 
-Consider asking investigators to justify exclusions before discarding cases in bulk. This works if the team can identify the decision to discard cases before it happens. A tool that records exclusions could ask for the reason at that point. A note that waits to be retrieved after someone suspects a mistake loses much of the advantage. The prompt makes the question timely; it cannot guarantee a good answer.
+In the [rulebook alternative](./examples/rulebook.md), consider asking investigators to justify exclusions before discarding cases in bulk. This works if the team can identify the decision to discard cases before it happens. A tool that records exclusions could ask for the reason at that point. A note that waits to be retrieved after someone suspects a mistake loses much of the advantage. The prompt makes the question timely; it cannot guarantee a good answer.
 
 The bet is that enough consequential research decisions recur in recognizable places, while our best advice about them changes often. Then teams may put improvements to work and check revisions more cheaply by changing shared procedures than by retraining. Count the cost of interruptions, maintaining the procedures and checking downstream effects. A question asked everywhere can consume more effort than it saves.
 
@@ -25,6 +27,6 @@ The million histories count uses of the tracing algorithm. The 200 pairs are can
 
 ## What the program adds
 
-Keep the [article’s loss comparison](../../articles/research-program.md#which-loss-would-hurt-more). Start with both ways to retain methods. Remove each in turn and let teams redeploy the savings under the same limits on computation, time and human help. Compare conclusions that survive independent scrutiny and help further work. The stronger prediction is that losing shared notes and programs will hurt more. Losing either could be devastating; the two losses need not add up to total progress.
+The [article’s loss comparison](../../articles/research-program.md#which-loss-would-hurt-more) asks which restriction hurts more. Give three teams the same starting model, library and tools. All can use scratch space. One can retain new methods in both weights and shared notes or programs. One can revise shared methods but not weights. The third can train but not revise the starting library or tools. Let each team redeploy savings under the same limits on computation, time and human help. Compare conclusions that survive independent scrutiny and help further work. The stronger prediction is that losing shared notes and programs will hurt more. Losing either could be devastating; the two losses need not add up to total progress.
 
 The two bets are independent. An autonomous fixed-model team could fall far behind a team that also trains. A laboratory where people choose every question might still gain more from explicit methods. Leave the frequency and cost assumptions to the [economics workshop](../economics-of-learning-outside-weights/README.md). Do not turn the existing complementarity note into a prediction it does not make.

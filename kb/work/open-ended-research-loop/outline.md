@@ -1,74 +1,64 @@
 # Outline: The Commonplace research program
 
-[Workshop and open decisions](./README.md) · [Current article](../../articles/research-program.md) · [Brief](../../articles/research-program.brief.md)
+[Workshop](./README.md) · [Example tests and alternatives](./examples/README.md) · [Current article](../../articles/research-program.md) · [Brief](../../articles/research-program.brief.md)
 
-**Proposed change:** lead with who directs research. Keep the economic bet separate. Follow one example from the real memory study (§2) into a thought experiment (§§3–4), then return to the historical record (§5). Blockquotes are possible article prose.
+**Proposed reading:** one running example, the studio, with a short record of Commonplace’s own practice in §4. Skip the four paragraphs marked **Illustration** or **Evidence** to read the program without examples. The [other candidates](./examples/README.md) remain available for experiments, not additional sections.
 
-## 1. Could we leave the research in their hands?
+## 1. Can agents keep getting better at research without further training?
 
-> Suppose we never trained another language model. Could AI agents keep getting better at doing research?
->
-> We could keep bringing them problems and objections. Suppose we left it to them to decide what to investigate next and how to improve their methods. A year later, what would we find? What would they be investigating? Could they show us what we missed in posing the original problem and teach us a better way to investigate it?
->
-> We suspect they could. We also suspect that once models are good enough, improving shared explanations and programs may contribute more to research progress than further training, even when agents can do both.
+Introduce Commonplace as a research program and as the wiki and software we use to conduct it. Our aim is more useful knowledge, with better reasons to trust it, for the human judgment we spend.
 
-Give a reason for the second bet up front. A shared procedure can put new advice at a recurring decision. It pays if revising it and interrupting investigators cost less than the mistakes it prevents. How often that happens, and whether training would do better, remain open.
+State two independent conjectures. **Autonomous inquiry:** agents using a fixed model could develop and criticize theories about their own research methods and use them to direct further investigations. **Economics:** as starting models improve, revising shared explanations and programs may contribute more to research progress than further training, even when both are available.
 
-Introduce Commonplace as both the research project and the wiki and software we use. Keep the practical aim even if both bets fail: more useful knowledge, with better reasons to trust it, for the human judgment spent.
+The first asks who can direct learning. The second asks where it pays to retain what was learned. People could still direct a laboratory that gains most from explicit methods. An autonomous team might gain more from training.
 
 ## 2. What can one investigator leave another?
 
-Keep the two clicks from the [memory study](../../agentic-systems/comparisons/memory/agent-memory-landscape.md#admission-human-decisions-model-proposals-and-software-gates-differ). Starting reflection need not mean choosing which lessons it saves. The distinction gives the next investigator a question to ask about file imports.
+Explain why retaining a theory could change what the next investigator can accomplish. Discovering a distinction can consume a whole investigation. A successor who inherits the distinction, a checked finding and the conditions under which it holds may use the result as a premise without repeating the search. If the successor has to reconstruct every earlier argument, the benefit disappears.
 
-Give [the context argument](./what-can-fit-in-the-next-context.md) one paragraph:
+Research software can carry part of that knowledge. A program can apply an exact consequence of a theory to new evidence. Yet keeping only its verdict can erase which assumptions mattered, making the result harder to challenge. The capacity to extend a result depends partly on what survives alongside it.
 
-> Suppose keeping the whole investigation in context leaves too little room to examine file imports. A successor can take a checked finding instead: the person started reflection, but the software saved the lessons without further approval. That distinction suggests a question about imports. Who chose the contents of the file? The same agent could write this down and start a fresh session. The hard question is how it would know which distinction was worth passing on.
+[Managing a bounded context](./what-can-fit-in-the-next-context.md) explains how work can continue. It leaves open whether agents can originate useful concepts and recognize when to apply them. Relate that question to [Javed and Sutton on continual learning](../../sources/big-world-hypothesis.ingest.md) and [their case for continuing weight updates](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes).
 
-Keep the two lists. Recording findings separately let us establish that a system supports both human and automatic admission even when we could not classify every route. The software that combines those findings is part of what we know. The lists cannot tell us whether software can undo a decision someone approved about *the same rule*.
+**Illustration · [The missing stool](./examples/silent-question-shift.md#draft-passage-the-tracked-study).** Mentioning a shortage and letting it decide whether the room is free are different. Turn that distinction into a test: change the number of stools while keeping bookings fixed, then change the booking instead. Show how the [scoring program](../../../scripts/score_scope_cue_study.py) checked which changes affected the recorded answers. Saving only a pass count would lose that distinction. Leave the numerical comparison to the study paper for now.
 
-## 3. What did we decide for the agents?
+## 3. Can investigators turn their methods on themselves?
 
-Imagine a million rule histories. Following revisions finds 200 wording changes without fresh approval. Two pairs expose the difference between changed wording and changed permission. [Why the restriction matters](./who-decides-what-to-investigate-next.md#why-the-200-pairs-matter).
+Distinguish accumulating findings from improving the capacity to make findings. An explanation of why a method worked or failed can itself be criticized. If it changes which evidence a later team seeks, how it tests a claim or when it abandons a method, the team has changed how it investigates.
 
-We write into the study plan that only those pairs go to review. The other histories remain available. Now let agents invent tests for overrides, find counterexamples among the pairs and retain better tests for later studies. They can do all that without asking us anything.
+Why think the same agents could do both jobs? A method rests on claims about what its evidence establishes. Agents capable of finding counterexamples to claims about their subject could also look for counterexamples to those methodological claims. The hard step is noticing which assumption deserves scrutiny when the current method reports success. A correct answer to the assigned question can still leave the motivating problem unresolved.
 
-**We chose the 200 pairs.** Every test could improve while the team missed every override that left the approved words intact.
+The analogy has a limit. One counterexample can expose an assumption today. Whether the replacement method helps investigators find better answers at an acceptable cost may become clear only in later work. Passing the test that prompted a revision is weak evidence about [what happens next](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md).
 
-## 4. Who would reopen the other 999,800 cases?
+**Illustration · [What does the choir need?](./examples/silent-question-shift.md#what-does-the-choir-need)** Grant that everyone understood the request and that the booking check is perfect. Now imagine the director is deciding whether to send the choir to the studio. Would removing a stool change that decision? The investigators can use their own test to discover what their score never measured. This is a hypothetical use, not a finding about the study participants.
 
-Keep the higher-priority email rule. The approved words remain, but sending a routine reply no longer requires permission. Return to the original concern about human control. Compare what the same action requires under two versions of the whole rulebook.
+## 4. Who directs the next investigation?
 
-End the thought experiment with the explanation of the research mistake: *We looked for a change in one record. What we cared about was a change in its effect. Other records help determine that effect.* A corrected count answers today’s question. What could the explanation do for the next investigation?
+Commonplace currently combines human direction with agent work. Contrast what agents can do when invited to criticize a method with what people still do: recognize an opportunity, decide it warrants investigation, or choose which change to put into use. Automating a bounded investigation can leave all those decisions with its designers.
 
-## 5. Who changes the way we investigate?
+**Evidence · [Twenty-one repairs](./examples/reconsidering-the-brief.md#evidence-and-limits).** In Commonplace, model reviewers helped us make 21 local repairs to two drafts before the human operator asked what the first draft needed to establish. Invited to reconsider the original drafts, two fresh sessions of the same model both questioned whether the second draft’s source actually made the claim it disputed. Neither identified the conflict between the drafts that the investigator was looking for. We chose the drafts and asked for another look. Would the agents have interrupted the repairs themselves?
 
-Leave §4’s question open. Return to the findings in §2 for a different, human-directed instance of reuse: [the publication decision in Commonplace](./who-decides-what-to-investigate-next.md#what-carried-over-in-commonplace). Should one unresolved issue prevent publication of an otherwise useful analysis? A warning in the overview would disappear when someone extracted a value for comparison. Our earlier design let uncertainty travel with the value. The operator chose the policy that required it. ADR 109 recorded no model run under the policy at the time. This shows a design dependency, not autonomous transfer or a measured outcome.
+Define [closing the loop](./who-decides-what-to-investigate-next.md) by the decisions that would transfer. People can supply purposes, problems and objections. Agents would have to originate worthwhile questions, invent and test alternatives, reject bad changes, retain useful ones and reconsider their own criteria as the problems change. Asking a person what they need is compatible with autonomy. Depending on a person to notice every mismatch is not.
 
-This is where to name the ambition. Agents could develop and criticize theories about how they investigate, just as they do about their subject. Those theories could change which questions they pursue, what evidence they seek and how they judge later methods. Could they take over those decisions as new problems arise, including when nothing has visibly failed? Link [what still depends on us](../../theory/questions/what-gaps-remain-in-our-learning-loop.md).
+Connect this to [*The Bitter Lesson*](../../sources/sutton-the-bitter-lesson-original-essay.ingest.md): could additional computation improve the way the team searches for problems and judges proposed solutions, or would it merely produce more candidates for people to sort through? We have not demonstrated autonomous open-ended inquiry.
 
-## 6. Would further training matter more?
+## 5. Where would further learning pay?
 
-Return to the 200 pairs. Give [the economic argument](./which-improvement-travels-further.md) a concrete occasion:
+Give training a genuine success. A model developer might use a team’s discovery to make its explicit advice redundant. The team could retire the advice but keep the test that established when it stopped helping. Both routes can contribute to one improvement.
 
-> We don’t have to recognize the next override to know when to ask a useful question. When the team records which cases go to review, ask: *Why would every event we care about have left the trace we searched for?* An edit to the wording must change the wording. A loss of control need not.
->
-> We could put that question into the procedure for narrowing a search. Tomorrow another team could show us where asking it wastes time, narrow the instruction and try the revision on the next study.
+The economic reason to investigate explicit methods is timing. When a consequential decision recurs at a recognizable step, a team can put new guidance there and test a revision before retraining pays. This advantage matters if new problems keep arising and the model can already apply the guidance well. Finding, checking and maintaining it also costs work.
 
-Limit the cost comparison to exact history tracing. Frequent revision may shorten the life of a particular test while increasing demand for good criticism. Training might improve answers even when the prompt fires, and catch silent narrowing before anyone records an exclusion.
+Training might instead improve judgment across many unfamiliar problems, including recognizing occasions no procedure anticipates. Frequent turnover of particular tests can increase the value of a general ability to criticize them. Keep [cost arguments about exact computation](./which-improvement-travels-further.md) separate from the comparison of research judgment. Neither route’s dominance follows from the possibility of the other.
 
-Keep the article’s comparison of which loss would hurt more. Distinguish the claim that both methods help from the bet that one contributes more. People might still direct a laboratory that benefits mainly from explicit methods. An autonomous team might gain more from training.
+**Illustration · [The model upgrade](./examples/silent-question-shift.md#what-if-the-next-model-fixes-it).** Return to the studio study. At the point where a model turned notes into a checklist, we could add an instruction to select relevant checks and assess the change with the same test. No new model was needed. Now suppose a vendor uses the findings to improve training. If the advice no longer helps on fresh tasks, retire it. Keep the test that told us when to stop. The study could precede this training fix; it did not compare the two routes’ costs.
 
-## 7. Where do we stop telling the story?
+## 6. What would change our minds?
 
-> Give an agent both versions of the whole rulebook, the histories, the program and our reason for building it. Stop the story at the 200 pairs. Would an agent think to ask what we might have missed in the other 999,800?
->
-> Now suppose it did. **Which investigation would it change next, without waiting for us to point out the resemblance?**
+- **Autonomy:** across changing investigations, do agents identify important limitations without being told where to look? If only people repeatedly originate the decisive questions while agents improve within existing limits, that counts against the first bet. Separately ask whether the resulting changes help later work. An autonomous team can waste effort.
+- **Economics:** starting with both routes, which loss hurts more: no further training on discoveries, or no revisions to shared methods? Compare conclusions that withstand independent scrutiny and help further work at matched budgets, not the number of items stored. If losing training hurts more as starting models improve, the economic prediction goes the wrong way. Leave the [comparison design](./which-improvement-travels-further.md#what-the-program-adds) in supporting material.
 
-The first question suggests a possible test, not a commitment. The second names what even a successful run would leave open.
+End with the ambition that survives either outcome: **When our present methods have answered every question we thought to ask, who will discover what we missed?**
 
-## Passage checklist
+## Editorial checks
 
-- Opening: propose changing the brief’s Intent to lead with who directs inquiry. Keep both bets and the human-judgment objective. Leave the brief unchanged until approval.
-- Concept and counting sections → §2: retain the Big World and Sutton–Javed framing, the difference between inventing and using a concept, joint human–agent authorship and software as accumulated knowledge.
-- Histories and the next discovery → §§3–5: retain the subtle loss despite correct computation, the reason for the search, and the Bitter Lesson question about scaling criticism. Check the [four callers of the old anchor](./README.md#before-closing).
-- Training and losses → §§6–7: restrict program economics to exact steps. Compare progress, not counts of retained discoveries. Leave protocols, calculations and indefinite progress claims out.
+The studio’s three appearances do different work: derive a test, challenge its purpose, then decide what to retain. The revision episode is evidence about who acted, not a second running story. If it distracts, try removing it first. Keep [the editorial comparisons](./examples/README.md) separate from the article. Resolve the brief and [publication checks](./README.md#before-closing) before replacing the article.

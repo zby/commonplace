@@ -1,33 +1,23 @@
 # Who decides what to investigate next?
 
-[Workshop](./README.md) · [Thought experiment in §3](./outline.md#3-what-did-we-decide-for-the-agents) · [Historical example in §5](./outline.md#5-who-changes-the-way-we-investigate)
+[Examples](./examples/README.md) · [Outline §4](./outline.md#4-who-directs-the-next-investigation)
 
-**Open question:** should [What gaps remain in our learning loop?](../../theory/questions/what-gaps-remain-in-our-learning-loop.md) state the following conjecture alongside its account of what still depends on people?
+**Conjecture.** Agents using a fixed model could sustain open-ended inquiry by developing and criticizing theories, including theories about their own research methods. People could supply purposes, problems and objections. Agents would choose the next investigation and decide which methods to revise and which revisions to adopt.
 
-> Agents using a fixed model could sustain open-ended inquiry by developing and criticizing theories, including theories about their own research methods. People could supply purposes, problems and objections. Agents would choose the next investigation and decide which methods to revise and which revisions to adopt.
+## Who chose the question?
 
-This is a proposed bet, not a result or a promise of indefinite progress.
+A team can [propose tests, reject poor ones and retain better ones](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) without ever reconsidering the intended answers in the [studio study](./examples/silent-question-shift.md) or the selection of cases in the [rulebook](./examples/rulebook.md).
 
-## Why the 200 pairs matter
+Distinguish two limits. A team denied the relevant evidence may be [unable to repair the omission](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md). A team with access must still [choose where to search](../../theory/open-ended-improvement-allocates-search-before-evaluation.md) before it has the evidence that would vindicate its choice. Telling it which assumption to challenge supplies the lead we want it to originate.
 
-A team can [propose tests, reject poor ones and retain better ones](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) without ever reconsidering our choice of cases. If it can inspect only the changed pairs, it cannot establish what actually happened elsewhere. [Learning inside a fixed decomposition](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) explains the limit. If the team has the whole rulebook, the question changes: will it think to look, and why spend time there?
+## What would more computation buy?
 
-[Choosing where to search](../../theory/open-ended-improvement-allocates-search-before-evaluation.md) comes before the evidence that would vindicate that choice. A team told to find a counterexample among unchanged rules has received the very lead we want to see it originate.
+The challenge from [*The Bitter Lesson*](../../sources/sutton-the-bitter-lesson-original-essay.ingest.md) is whether search and learning can exploit more computation here. Generating more checklists under a fixed key might buy closer agreement. Could agents instead search for cases where plausible readings of a request diverge, then use the results to decide which assumptions deserve another look? If a person must supply every suspect assumption, more trials can still leave the direction of inquiry dependent on the same human judgment.
 
-## What carried over in Commonplace?
+## Three questions about the evidence
 
-[ADR 107](../../reference/adr/107-classify-memory-by-scoped-findings.md) addressed a classification mistake. A list of system-wide labels could suggest complete coverage. Replacing it with *unknown* erased established findings. Recording each finding with its limits preserved both. The [memory comparison](../../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md#what-a-system-wide-label-leaves-out) could count systems with at least one automatic route while withholding an estimate of how many had only automatic routes.
-
-[ADR 109](../../reference/adr/109-publish-analyses-with-declared-limits.md) faced a publication decision after two runs stopped with unresolved findings. Could a report be published without letting a disputed value enter a comparison as settled? A caveat in the overview would not accompany an extracted value. The policy therefore requires the value itself to express the uncertainty or the issue blocks publication. The decision explicitly cites the earlier design as enabling that requirement.
-
-**What the record establishes:** a way of recording uncertainty developed for classification supported a later publication policy. The operator selected the policy. **What it does not establish:** that an agent recovered the earlier explanation, recognized an analogy and redirected a different investigation. At the time of ADR 109 no model run had exercised the policy. This is a design decision, not a measured outcome. It builds on the classification design, not the hypothetical rulebook diagnosis.
-
-For a direct example of who reframed a question, [the concept-formation case study](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md) records 21 local repairs before the operator asked what job a note should do. The [harness audit](../../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md) is a comparison outside Commonplace. Keep both in reserve rather than interrupt the memory example.
-
-## What the library lets us distinguish
-
-- **Who decided?** [Computational closure](../../theory/methodological-and-computational-closure-track-different-changes.md) concerns which decisions still require a person. It does not require the written method to settle every judgment. [The bootstrap account](../../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md) distinguishes external feedback from a person choosing an internal update.
+- **Who decided?** [Computational closure](../../theory/methodological-and-computational-closure-track-different-changes.md) concerns which decisions still require a person. [The bootstrap account](../../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md) distinguishes outside feedback from a person choosing an internal update. Compare [what fresh readers noticed](./examples/reconsidering-the-brief.md) with [who chose the publication policy](./examples/scoped-findings.md).
 - **What changed later work?** [Retaining a theory](../../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md#domain-theories-program-theories-and-self-theories) can change how a team investigates its own methods. Selecting successful edits by score alone does not establish that an explanation did the work.
-- **Was the change worthwhile?** [Revising methods does not guarantee compounding gains](../../theory/reflective-method-revision-does-not-compound-by-construction.md). A team may get better only at detecting errors its checks already expose. Look for [effects on later investigations](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) beyond the score that admitted the revision.
+- **Was the change worthwhile?** [Revising methods does not guarantee compounding gains](../../theory/reflective-method-revision-does-not-compound-by-construction.md). Look for [effects on later investigations](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) beyond the score that admitted the revision.
 
-A stronger historical example would need a trace from an earlier diagnosis to a later choice of question or evidence, including who made the connection. Similar outcomes alone would not suffice. A separate note would need to explain something that question and [the account of outgrowing the initial methods](../../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md) do not already cover.
+The [existing learning-loop question](../../theory/questions/what-gaps-remain-in-our-learning-loop.md) covers the gaps. The [harness audit](../../theory/evidence/niklauss-harness-loop-relied-on-an-outer-human-reflective-loop.md) offers an outside comparison. Neither establishes that agents can [outgrow their initial methods](../../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md).

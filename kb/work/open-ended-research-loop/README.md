@@ -1,23 +1,31 @@
 # Can agents close the learning loop for open-ended research?
 
-**Start with the [proposed article](./proposed-article.md).** The [outline](./outline.md) explains the editorial choices. This workshop prepares a revision of [The Commonplace research program](../../articles/research-program.md). The article and [its brief](../../articles/research-program.brief.md) have not adopted the outline. The brief still leads with where discoveries should live.
+**Write the examples separately. Organize the article around the research questions.** Read [the outline without examples](./outline.md) first. Then use the [two editorial tests](./examples/README.md) to choose one passage to try. All six examples are optional. No reader experiment has been run.
 
-**Operator direction, 2026-12-29.** Passing theories between contexts uses ordinary context management. The ambition is to close the learning loop for open-ended research. People may supply purposes, problems and objections. The bet is that fixed-model agents can themselves decide what to investigate next, diagnose shortcomings in their methods, and choose, test and adopt revisions without a person making those decisions for them.
+There is no active article draft in this workshop. The [existing article](../../articles/research-program.md) and [brief](../../articles/research-program.brief.md) remain in place. The operator opened this workshop on 2026-12-29 and rejected the first proposed rewrite.
 
-## Pick up one question
+## What the article needs to explain
 
-The three papers are working material for the article, not three planned library notes. Read only the one you need.
+1. **Autonomous inquiry.** Could agents using a fixed model develop and criticize theories about their own research methods? People may supply purposes, problems and objections. The question is whether agents can decide what to investigate next and which methods to change without people supplying the decisive ideas.
+2. **The economic bet.** If agents can also train, might improving shared explanations and programs contribute more to research progress than further training? Give training a real success: suppose a vendor fixes the very mistake we studied. What would still be worth keeping?
 
-| If you are working on… | Start here | Decision or limit |
-|---|---|---|
-| §2 · Accumulation | [Context argument](./what-can-fit-in-the-next-context.md) | The argument shows what fits. Keep the inequality out of the article. |
-| §§3–5 · Autonomous inquiry | [Who directs research?](./who-decides-what-to-investigate-next.md) | Decide whether the [existing learning-loop question](../../theory/questions/what-gaps-remain-in-our-learning-loop.md) can also state the positive conjecture. The historical example shows reuse, not autonomous transfer. |
-| §6 · Economics | [Which improvement travels further?](./which-improvement-travels-further.md) | Use the recorded decision to set cases aside as the occasion for intervention. How often do important judgments have such an occasion? The [economics workshop](../economics-of-learning-outside-weights/README.md) handles cost estimates. |
+These bets are independent. The practical aim survives either failure: more useful knowledge, with better reasons to trust it, for the human judgment spent.
 
-Edit prose in the proposed article. Use the outline for structural decisions. Keep evidence, objections and limits in the relevant paper. Update this page when a decision changes what the next contributor needs to do. The [older review](../research-program-supporting-notes-review.md) assessed a different draft.
+## Lessons from the rejected draft
+
+- **Choose the example for the inference.** Who chose what went into memory is a good question about autonomy. It did little to show how a concept develops. Rewriting the import example more clearly didn’t fix that mismatch.
+- **Let readers encounter the difficulty first.** Show two answers that notice the same missing stool but reach different verdicts. Name the distinction after the reader can see why it matters.
+- **Separate the discovery from its handoff.** A short note can free context for the next investigator. That explains neither how the first investigator found the distinction nor why anyone would think to use it again.
+- **Don’t let a story supply its own evidence.** The rulebook thought experiment can reveal a blind spot. The publication decision shows actual reuse by people. Neither shows agents independently redirecting an inquiry. State who made the consequential decision.
+- **A temporary fix can still be a research result.** Separate the lifetime of an instruction from the value of the test that tells us when to retire it. A stream of new problems is a conjecture, not a proof that a model can never handle them.
+
+## Where work belongs
+
+The studio-led outline lost its central argument when the story was removed. The [new outline](./outline.md) states the program without relying on a case. It marks four removable passages for the [combined trial](./examples/README.md#combined-trial): one running studio example and a short record of who reconsidered two drafts. The [example files](./examples/README.md) hold passages, sources, limits and alternatives. If the change of scene interrupts the argument, try §4 without the revision episode.
 
 ## Before closing
 
-- Once the new emphasis is approved, revise the brief’s Intent and the article together using the [passage checklist](./outline.md#passage-checklist). Reuse existing library notes unless a durable claim needs a new home.
-- Repair `#other-failures` during the restructure. Check what each caller needs: [capacity](../../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md), [reconstruction](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md), [explanations versus rules](../../tags/theory-builder-README.md), [continued returns](../../theory/questions/what-gaps-remain-in-our-learning-loop.md). Retarget callers before removing the anchor.
-- Validate the changed artifacts. Retire this workshop and its [index entry](../README.md#active-workshops) once the agreed synthesis and open questions are preserved. The research itself need not be finished.
+- Agree the emphasis and the number of examples with the operator. The brief currently leads with where discoveries should live and asks for one running example. Reconcile it with the article before replacing either.
+- Carry the agreed synthesis into the article. Ground claims in durable records, not temporary workshop links. Preserve unanswered research questions without treating them as editorial blockers.
+- Check the four callers of `#other-failures` for [capacity](../../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md), [reconstruction](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md), [explanations versus rules](../../tags/theory-builder-README.md) and [continued returns](../../theory/questions/what-gaps-remain-in-our-learning-loop.md). Retarget them before removing the anchor.
+- Validate changed artifacts. Retire this workshop and its [index entry](../README.md#active-workshops) once the article, brief and supporting notes preserve the result.
