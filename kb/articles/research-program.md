@@ -43,9 +43,9 @@ We’re making two bets:
 
 The bets are independent. Either could fail while the other holds.
 
-The first could fail while the second holds. Inquiry would stall whenever people stopped supplying the decisive ideas. Such a team could still make more progress by revising its notes and code than by training its model.
+Suppose the first bet fails: inquiry stalls whenever people stop supplying the decisive ideas. The second could still hold. That team could make more progress by revising its notes and code than by training its model.
 
-The second could fail while the first holds. Agents using a fixed model would direct their own inquiry. Yet training the model on what they discover would add more than writing it down.
+Suppose instead the second fails: training the model on what agents discover adds more than writing it down. The first could still hold. Agents could direct their own inquiry without that training.
 
 ## Doesn’t this go against *The Bitter Lesson*?
 
