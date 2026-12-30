@@ -51,7 +51,7 @@ Suppose instead the second fails: training the model on what agents discover add
 
 Why spend human effort writing down how to do research if machines can discover better methods for themselves?
 
-In his essay [*The Bitter Lesson*](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), Richard Sutton describes a pattern in AI research. Researchers build what they know about a problem into their systems, and it helps in the short term. In the long run, general methods such as search and learning win because they can keep exploiting more computation. A wiki full of research advice that people have to write and maintain would repeat the researchers’ mistake.
+In his essay [*The Bitter Lesson*](../sources/sutton-the-bitter-lesson-original-essay.ingest.md), Richard Sutton describes a pattern in AI research. Researchers build what they know about a problem into their systems, and it helps in the short term. In the long run, general methods such as search and learning win because they can keep exploiting more computation. If people had to write and maintain all the research advice in our wiki, we’d be repeating the researchers’ mistake.
 
 But who writes the next entry? An agent could propose a hundred ways to detect a flaw in an argument, test them on past cases and write down the best one. **The result of all that computation might be a single sentence.**
 
