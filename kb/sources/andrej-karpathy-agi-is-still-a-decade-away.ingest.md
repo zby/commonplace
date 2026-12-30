@@ -25,7 +25,8 @@ Karpathy expects gradual automation because a convincing demonstration can still
 
 ## Quotes
 
-No source quotes have been retained yet.
+> So that’s why when I talk about the [cognitive core](https://x.com/karpathy/status/1938626382248149433), I want to remove the memory, which is what we talked about. I’d love to have them have less memory so that they have to look things up, and they only maintain the algorithms for thought, and the idea of an experiment, and all this cognitive glue of acting.
+> --- `kb/sources/.snapshots/andrej-karpathy-agi-is-still-a-decade-away.md` @ `sha256:be408784eb1d566f127db33aff4c5f08c993588fc61db791a4a026eda2ace9dc` — Andrej Karpathy on memory and generalization, just before 00:56:36
 
 ## Connections Found
 

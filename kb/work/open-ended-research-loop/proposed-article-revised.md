@@ -93,11 +93,9 @@ We haven’t demonstrated that agents can sustain this kind of open-ended inquir
 
 ## When might revising text beat further training?
 
-Andrej Karpathy has proposed a [“cognitive core”](https://www.dwarkesh.com/p/andrej-karpathy): a model that retains strategies for thinking and looks up much of what it needs to know. We’re interested in how far that division of labor can go. **Could an agent look up better ways to think, too?**
+Andrej Karpathy has proposed a [“cognitive core”](../../sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md#quotes): a model that retains strategies for thinking and looks up much of what it needs to know. We’re interested in how far that division of labor can go. **Could an agent look up better ways to think, too?**
 
 Where one model needs training on many examples, a stronger model might read the note about the stool and devise a test for an entirely different problem. One agent’s explanation could then change how the whole team works before anyone trains another model.
-
-But stronger models might also get better at rediscovering methods. Could they work one out faster than they could find it in a growing library?
 
 Why not train the stronger model too? A method might help with tomorrow’s investigation and need correcting the day after. A few lines of text can put each correction to work even when [too few uses remain](../../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md) to justify training the model on that version.
 
@@ -105,7 +103,9 @@ Sometimes training will win. Imagine a team finds a short instruction that helps
 
 We’d retire the instruction for that model. **We’d keep the test that told us when to stop.**
 
-For text to win overall, we think much of the progress will have to come from methods that change too quickly to repay training. Yet the faster teams replace particular tests, the more valuable it might be to train the general ability to notice when a test answers the wrong question.
+For text to win overall, we think much of the progress will have to come from methods that change too quickly to repay training. But stronger models might rediscover those methods faster than they could find them in a growing library.
+
+And the faster teams replace particular tests, the more valuable it might be to train the general ability to notice when a test answers the wrong question.
 
 ## What would change our minds?
 
