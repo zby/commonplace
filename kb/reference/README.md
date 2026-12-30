@@ -50,6 +50,8 @@ For exact implementation facts, inspect `src/commonplace/` (or locate the instal
 
 ## Case studies
 
+- [From an investigation to two sentences](./case-studies/from-an-investigation-to-two-sentences.md) — how a dispute over a draft led to a test for when useful extra advice changes the answer.
+
 - [Three agents writing the Commonplace research program](./case-studies/three-agents-writing-the-commonplace-research-program.md) — how the group corrected individual claims while the operator still had to redirect the article.
 
 - [Commonplace as an instrument](./case-studies/commonplace-as-an-instrument.md) — what operating this KB demonstrates about its design and what still needs testing.
