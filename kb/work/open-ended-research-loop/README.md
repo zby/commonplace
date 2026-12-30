@@ -2,7 +2,7 @@
 
 **Write the examples separately. Organize the article around the research questions.** Read [the outline without examples](./outline.md) first. Then use the [two editorial tests](./examples/README.md) to choose one passage to try. All six examples are optional. No reader experiment has been run.
 
-**Current proposal:** [The Commonplace research program](./proposed-article-revised.md), based on Fable’s version. Comparison drafts, edited for actor clarity: [Fable](./proposed-article-fable.md) · [Neon](./proposed-article-neon.md) · [Astra](./proposed-article-astra.md). The [existing article](../../articles/research-program.md) and [brief](../../articles/research-program.brief.md) remain in place. The operator opened this workshop on 2026-12-29 and rejected the first proposed rewrite.
+**Current draft:** [The Commonplace research program](../../articles/research-program.md) and its [brief](../../articles/research-program.brief.md). The [promoted proposal](./proposed-article-revised.md) used Fable’s version as its starting point. Comparison drafts, edited for actor clarity: [Fable](./proposed-article-fable.md) · [Neon](./proposed-article-neon.md) · [Astra](./proposed-article-astra.md). The operator opened this workshop on 2026-12-29 and rejected the first proposed rewrite.
 
 ## What the article needs to explain
 
@@ -33,9 +33,6 @@ Keep both conjectures, the reasons to take them seriously and what would count a
 
 **Until the [study paper](../silent-question-shift/paper-plan.md) is written**, use the studio to illustrate the task, paired cases and scoring method only. Reserve the intervention, results and interpretation for that paper. The director’s decision, successful guidance and training upgrade are thought experiments. This boundary governs the current proposal, not the earlier comparison drafts.
 
-## Before closing
+## After promotion
 
-- Agree the emphasis and the number of examples with the operator. The brief currently leads with where discoveries should live and asks for one running example. Reconcile it with the article before replacing either.
-- Carry the agreed synthesis into the article. Ground claims in durable records, not temporary workshop links. Preserve unanswered research questions without treating them as editorial blockers.
-- Check the four callers of `#other-failures` for [capacity](../../theory/theory-and-capacity-building-make-the-same-kind-of-commitment.md), [reconstruction](../../theory/competing-causal-theories-can-guide-distinguishing-experiments.md), [explanations versus rules](../../tags/theory-builder-README.md) and [continued returns](../../theory/questions/what-gaps-remain-in-our-learning-loop.md). Retarget them before removing the anchor.
-- Validate changed artifacts. Retire this workshop and its [index entry](../README.md#active-workshops) once the article, brief and supporting notes preserve the result.
+Keep the workshop and comparison drafts as a record of the editorial choices. Make further revisions to the article and its paired brief, not the workshop copy.
