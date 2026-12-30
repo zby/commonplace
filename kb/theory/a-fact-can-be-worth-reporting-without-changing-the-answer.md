@@ -3,7 +3,8 @@ description: "The missing stool: how to test whether an agent has turned a usefu
 type: types/note.md
 brief: a-fact-can-be-worth-reporting-without-changing-the-answer.brief.md
 traits: [title-as-claim]
-tags: [goal-prioritization, evaluation]
+tags: [goal-prioritization, evaluation, llm-reliability, learning-theory]
+connected: "2026-12-30"
 ---
 
 # A fact can be worth reporting without changing the answer
@@ -34,3 +35,10 @@ Return to the free studio with twelve stools. This time ask, “Can we rehearse 
 These checks can expose a mistake in a particular reply. Passing them doesn’t guarantee the agent will handle a different shortage correctly.
 
 If the director asks only “Is the studio available?”, a “no” might be right. Did the director mean *free to book* or *ready for rehearsal*? Varying the number of stools can’t settle what the director meant.
+
+---
+
+Relevant Notes:
+
+- [A check can pass without testing what the user needs](./exact-implementation-does-not-validate-a-requirement.md) — contrasts: a test of booking accuracy alone would accept a bare “yes” even if the director needed the warning.
+- [From an investigation to two sentences](../reference/case-studies/from-an-investigation-to-two-sentences.md) — see-also: how a disagreement over a draft led Commonplace to devise the missing-stool test.
