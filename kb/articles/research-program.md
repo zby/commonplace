@@ -59,6 +59,10 @@ The challenge for Commonplace is to build a system that can [outgrow the methods
 
 One agent can pick up where another left off [without reconstructing the investigation](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) or waiting for the next round of training.
 
+Three things make that possible. A written claim can be short enough to hand over. A program can hold distinctions that a score would erase. And both stay open to inspection and challenge.
+
+The rest of this section shows all three in one case: a choir, a studio and a missing stool. It asks for a few minutes of attention. In return you see what a discovery looks like once it’s written down. Later sections return to the stool. If you skip ahead, read the two replies and the sentence in bold below them.
+
 Consider a problem we studied at Commonplace. How can we tell when an agent’s attempt to be helpful leads it to give a wrong answer?
 
 Imagine a choir director asks an agent, “Is the studio free to book on Friday?” It is. The choir needs twelve stools and the studio has eleven. Compare two possible replies:
@@ -77,9 +81,9 @@ Here’s the test. Add a twelfth stool to the studio. The answer to “Can we re
 
 In an unpublished study, we asked models to write checklists for making these decisions. Other models applied them. A checklist that always says yes or always ignores the stools can’t get every case right. Research agents [specified the expected answers and wrote a scoring program](../reference/case-studies/from-an-investigation-to-two-sentences.md#how-the-team-made-the-difference-testable).
 
-**The program is part of what we know.** It checks separately for rejecting a free room because it lacks a stool and accepting a room that’s already booked. Saving only the pass count would [erase that distinction](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md), even if the count were exact.
+**That program is part of what we know.** It checks separately for rejecting a free room because it lacks a stool and accepting a room that’s already booked. Saving only the pass count would [erase that distinction](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md), even if the count were exact.
 
-**We also gain explainability.** We can [inspect the scoring rules in the code](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) and [challenge the reasons for them](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) even when we can’t explain why a model gave a particular answer.
+**Both the sentence and the program stay open to challenge.** We can [inspect the scoring rules in the code](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) and [challenge the reasons for them](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) even when we can’t explain why a model gave a particular answer. That is the explainability we gain.
 
 ## Can agents improve their own research methods?
 
