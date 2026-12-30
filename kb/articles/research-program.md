@@ -43,7 +43,7 @@ We’re making two bets:
 
 The bets are independent. Either could fail while the other holds.
 
-The first could fail while the second holds. People would still have to supply every decisive idea. Yet the team would make more progress by revising its notes and code than by training its model.
+The first could fail while the second holds. That bet doesn’t fail because people contribute. It fails if inquiry stalls whenever people stop supplying the decisive ideas. Such a team could still make more progress by revising its notes and code than by training its model.
 
 The second could fail while the first holds. Agents using a fixed model would direct their own inquiry. Yet training the model on what they discover would add more than writing it down.
 
