@@ -35,11 +35,11 @@ A team could keep adding to its findings without getting any better at making th
 
 Commonplace is both a research program and the wiki and software we use to carry it out. We study how people and agents can organize intellectual work that none of them could do alone.
 
-We’re making two bets.
+We’re making two bets:
 
-**Agents could direct their own inquiry.** Today people direct the research at Commonplace. We think agents using a fixed model could develop and criticize theories about their own research methods and use them to decide what to investigate next. People could still supply purposes, problems and objections without having to make each successive intellectual advance.
+1. **Agents could direct their own inquiry.** Today people direct the research at Commonplace. We think agents using a fixed model could develop and criticize theories about their own research methods and use them to decide what to investigate next. People could still supply purposes, problems and objections without having to make each successive intellectual advance.
 
-**Learning outside the model’s weights could eventually matter more than further training.** Suppose a team discovers a better way to test a theory. It could train its model to use the test. It could also express the discovery in text: an explanation in the wiki and the source code of a program that runs the test. As teams start with more capable models, we think they’ll eventually make more research progress by improving this shared body of text than by training those models further.
+2. **Learning outside the model’s weights could eventually matter more than further training.** Suppose a team discovers a better way to test a theory. It could train its model to use the test. It could also express the discovery in text: an explanation in the wiki and the source code of a program that runs the test. As teams start with more capable models, we think they’ll eventually make more research progress by improving this shared body of text than by training those models further.
 
 Either bet could fail while the other holds. A team that depends on people for every decisive idea might still gain most from revising its notes and code. Agents capable of directing themselves without further training might still gain more from training.
 
