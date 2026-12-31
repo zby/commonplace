@@ -1,6 +1,6 @@
 ---
 type: types/write-brief.md
-description: "Keep the Commonplace research program’s two bets independent and explain what the work is worth even if both fail."
+description: "Explain how the Commonplace research program’s two bets could reinforce each other, how either could fail on its own and what the work is worth even if both fail."
 ---
 
 # Brief: The Commonplace research program
@@ -11,7 +11,7 @@ Lead with the question of whether agents could keep getting better at research i
 
 ## Must keep
 
-- Make two independent bets. Agents using fixed models could direct open-ended inquiry. As starting models improve, learning outside the weights could contribute more to research progress than further training. Explain why each might hold, how each might fail and what would change our minds.
+- Show how the two bets could reinforce each other while leaving room for either to fail on its own. Agents using fixed models could direct open-ended inquiry. As starting models improve, learning outside the weights could contribute more to research progress than further training. Explain why each might hold, how each might fail and what would change our minds.
 - People may supply purposes, problems and objections. Ask whether agents can close the loop without people supplying successive decisive ideas, from choosing what to investigate through testing and using better methods to reconsidering their own criteria.
 - Address *The Bitter Lesson* early. Distinguish how a system discovers a method from how it retains it. Keep our reading separate from the views we attribute to others.
 - Distinguish inventing a concept from making it affordable to reuse. Show what a later agent does differently and why that change might or might not improve research.

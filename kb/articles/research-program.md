@@ -48,11 +48,9 @@ We’re making two bets:
 
 2. **Learning outside the model’s weights could eventually matter more than further training.** Suppose a team discovers a better way to test a theory. It could train its model to use the test. It could also express the discovery in text: an explanation in the wiki and the source code of a program that runs the test. As teams start with more capable models, we think they’ll eventually make more research progress by improving this shared body of text than by training those models further.
 
-The bets are independent. Either could fail while the other holds.
+**The two bets could reinforce each other.** If the agents can use the written test to spot a flaw in an earlier investigation, they have a reason to reopen it without waiting for a person to notice. And if agents can pursue such leads on their own, they may improve the test so often that each version gets only a few uses before they replace it. A change to the code could help immediately, while training on each version might never repay the effort.
 
-Suppose the first bet fails: inquiry stalls whenever people stop supplying the decisive ideas. The second could still hold. That team could make more progress by revising its notes and code than by training its model.
-
-Suppose instead the second fails: training the model on what agents discover adds more than writing it down. The first could still hold. Agents could direct their own inquiry without that training.
+Either bet could still fail while the other holds. A team that relies on people for the decisive ideas might gain more from revising its notes and code than from further training. Conversely, agents could direct their own inquiry with a fixed model even if training on their discoveries would contribute more to progress than recording them in text.
 
 ## Doesn’t this go against *The Bitter Lesson*?
 
