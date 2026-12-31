@@ -27,6 +27,8 @@ learners might eventually encounter a step neither can manage.
 
 Speaking of the concepts formed in training, Richard Sutton says "All that is the weight learning. And you want to be able to continue doing that." ([Sutton and Javed](../../sources/sutton-javed-why-ai-models-stop-learning.ingest.md), verbatim) His case for continued weight updates leaves open how far a community can get by improving its written explanations, instructions and programs.
 
+Sergey Levine points to a different challenge: "You might learn something that allows you to see something from the past in a new way." ([Levine](../../sources/sergey-levine-general-purpose-robotics-2027.ingest.md), verbatim) He expects weight updates to connect new experience with earlier knowledge. That raises a question for us: could agents using a fixed model discover which earlier judgments a newly written distinction gives them reason to reconsider?
+
 ## What counts as a concept here
 
 We use “concept” in the ordinary sense of a representation that stands for a kind and helps us sort cases and draw inferences.
@@ -180,6 +182,12 @@ identify what else it needs to know to distinguish [single-loop from double-loop
 The deciding fact is whether the sequencer can revise the criterion
 that governs the choice of procedure.
 
+### Can the agent find earlier judgments worth revisiting?
+
+Give an agent an archive of past reviews and a new written distinction that names none of them. For example, [a warning can arrive before rehearsal but too late to bring a missing stool](../recombining-familiar-concepts-can-yield-a-new-distinction.md#what-could-keep-a-distinction-out-of-reach). Which reviews concluded that the director could act on the warning merely because it was sent? Which established only that it was sent? Include the original messages and departure times so the agent can check.
+
+Identify the affected judgments and the ones that should stand before the trial. Compare runs with and without the distinction. Score which reviews the agent selects separately from how well it explains and corrects each overstatement. In a separate run, name the affected reviews. Success only when given that list would point to a difficulty finding relevant cases. Neither result tests whether the agent could invent the distinction.
+
 ### How much of a definition chain must travel together?
 
 Suppose a project publishes a note if two independent reviews approve
@@ -257,6 +265,8 @@ We infer native competence from behavior. An agent might reconstruct a distincti
 Supplying a definition bypasses [the problem of noticing when it matters](../knowledge-storage-does-not-imply-contextual-activation.md). For a test of the whole system, give the next investigator an ordinary task without naming the concept. Record whether the procedure brings it into use and whether that changes a decision. A system advantage could come from software or the division of labor even if no individual model call can match a person.
 
 ## Unsettled
+
+Which benefits of changing a model’s internal representations could a team reproduce by reorganizing its written knowledge, and at what cost? Finding the right cases during a deliberate review leaves open whether an agent would see an old case differently when it next encounters it without a prompt to reconsider.
 
 - **What is the per-invocation limit on joint use?** "Integration capacity" has been used for this limit in discussion. The term is not registered, and it collides with the Integration phase of the [discovery lifecycle](../definitions/discovery-lifecycle.md). The limit may be the soft-degradation boundary under another name, or a distinct quantity.
 - **Does the width of a step grow as the record grows?** The KB has no measurement of how many registered terms its own tasks apply together, or of whether that number has risen. Can agents find a better [decomposition](./when-do-we-need-decomposability.md) when a step becomes too wide?
