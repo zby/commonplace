@@ -8,6 +8,9 @@ source_notes:
   - kb/sources/sutton-the-bitter-lesson-original-essay.ingest.md
   - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
   - kb/theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md
+  - kb/reference/definitions/unresolved-frontier.md
+  - kb/reference/review-architecture.md
+  - kb/theory/increasing-computational-autonomy-relocates-human-effort.md
   - kb/theory/abstraction-can-remove-prerequisites-for-the-next-advance.md
   - kb/theory/a-fact-can-be-worth-reporting-without-changing-the-answer.md
   - kb/reference/case-studies/from-an-investigation-to-two-sentences.md
@@ -15,7 +18,11 @@ source_notes:
   - kb/theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md
   - kb/notes/what-does-a-learning-system-gain-by-retaining-a-theory.md
   - kb/sources/sutton-javed-why-ai-models-stop-learning.ingest.md
+  - kb/sources/sergey-levine-general-purpose-robotics-2027.ingest.md
   - kb/theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md
+  - kb/theory/recombining-familiar-concepts-can-yield-a-new-distinction.md
+  - kb/theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md
+  - kb/theory/generate-and-verify-reaches-any-finite-configuration.md
   - kb/theory/knowledge-storage-does-not-imply-contextual-activation.md
   - kb/theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md
   - kb/reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md
@@ -57,7 +64,11 @@ But who writes the next entry? An agent could propose a hundred ways to detect a
 
 On [our reading](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), Sutton’s argument concerns how the system discovers a method. It leaves open whether the system should retain what it learns in text or in model weights.
 
-The challenge for Commonplace is to build a system that can [outgrow the methods people gave it](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md). If a hundred agents produce a hundred reviews and a person still has to spot the important objection, more computation may just give us more to read.
+What would we do with more computation today? Commonplace is one person working with AI agents. We already have more investigations worth trying than we can afford to run. We call the work someone can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md).
+
+For instance, a new finding can give us reason to review an old argument even if nobody has changed a word of it. An agent can [report an objection without changing the note](../reference/review-architecture.md). Other agents could try to refute the objection, trace which conclusions depend on the disputed claim, or devise a test that would catch the same mistake elsewhere.
+
+If a hundred agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read. **Can we use more computation to get [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md)?** We want agents to improve how we decide which objections deserve investigation. That’s one way they could [outgrow the methods people gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md).
 
 ## What do we gain by expressing discoveries in text?
 
@@ -93,7 +104,15 @@ In an unpublished study, we asked models to write checklists for making these de
 
 Our records don’t tell us who first thought of the test. Could an agent invent the next one?
 
-AI researchers Khurram Javed and Richard Sutton [argue for continuing to update model weights](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. We want to know how far agents using a fixed model can get by [developing concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md). Could an agent take a distinction it learned from us and turn it into a new way to evaluate our work?
+AI researchers Khurram Javed and Richard Sutton [argue for continuing to update model weights](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Sergey Levine gives [another reason to update the weights](../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#quotes): what we learn today can change how we understand an earlier experience.
+
+How far can agents using a fixed model get by [developing concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md)? Could they also recognize which of their earlier conclusions to reconsider?
+
+Suppose a fixed model can only recombine familiar ideas. [A team can still discover a distinction it could already express](../theory/recombining-familiar-concepts-can-yield-a-new-distinction.md). Everyone might understand deadlines without anyone thinking to ask whether the warning reached the choir director before the last chance to bring the stool.
+
+Even if the model never thinks to ask, it [needn’t propose every idea the agent considers](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). A separate program could [generate possible rules for the agent to test](../theory/generate-and-verify-reaches-any-finite-configuration.md). How quickly could the team find a useful rule, and how would it recognize one?
+
+Let’s start with a smaller question. Could an agent take a distinction it learned from us and turn it into a new way to evaluate our work?
 
 Imagine a new agent joins the research team and reads the note about the missing stool. [Reading it isn’t enough](../theory/knowledge-storage-does-not-imply-contextual-activation.md) to show that the team has learned. What does the agent do differently?
 
@@ -116,6 +135,8 @@ In [one review at Commonplace](../reference/case-studies/who-reconsidered-the-tw
 At that person’s request, two agents independently reconsidered the original drafts. Both questioned whether one draft fairly represented a source. Neither explained how the two arguments got in each other’s way. The invitation leaves the harder question open: would an agent have interrupted the repairs on its own?
 
 We want agents to decide [which problems deserve investigation](../theory/open-ended-improvement-allocates-search-before-evaluation.md) before they know what they’ll find. We’d say they had **closed the loop** if they could pursue those problems, invent and test new methods, reject bad changes and put useful ones to work, then reconsider their own criteria in light of what they discover.
+
+Suppose we could afford to pursue every worthwhile investigation we see today. How many new ones would the agents uncover along the way? Could they get better at finding research problems by studying how they found or missed earlier ones?
 
 We haven’t demonstrated that agents can sustain this kind of open-ended inquiry. We keep a list of [what still depends on people](../theory/questions/what-gaps-remain-in-our-learning-loop.md).
 
@@ -144,5 +165,7 @@ And the faster teams replace particular tests, the more valuable it might be to 
 Compare each restricted team with the first. How many useful conclusions survive independent scrutiny and help later work? With sufficiently capable starting models, we expect the team limited to text to produce more such conclusions than the team limited to weight updates. If the reverse holds across successive generations of stronger models, we’d reconsider.
 
 Even if both bets fail, our practical aim stands: more useful knowledge, with better reasons to trust it, for the human judgment we spend. A team that can show us how it reached a conclusion, what it tested and where it might be wrong would already be worth building.
+
+**Join the investigation.** Our [code and wiki are open on GitHub](https://github.com/zby/commonplace). Pick a claim you doubt and show us a case it gets wrong. Try one of our methods on a problem we haven’t considered. Tell us [what you found](https://github.com/zby/commonplace/discussions) or open a pull request with a better explanation, a test or a change to the code.
 
 **When our present methods have answered every question we thought to ask, who will discover what we missed?**
