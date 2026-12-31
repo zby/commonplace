@@ -1047,6 +1047,7 @@ plugins:
         'theory/brainstorming-how-to-enrich-web-search.md': 'work/brainstorming-how-to-enrich-web-search.md'
         'theory/brainstorming-how-to-test-whether-pairwise-comparison-can-harden.md': 'theory/questions/can-pairwise-comparison-harden-soft-oracles.md'
         'theory/brainstorming-maintainability-oracles-for-agentic-development.md': 'theory/questions/how-could-we-build-maintainability-oracles-for-agentic-development.md'
+        'theory/cheap-programs-can-leave-no-range-of-uses-where-training-is-cheapest.md': 'theory/training-is-cheapest-only-for-use-counts-between-its-break-even.md'
         'theory/claim-notes-should-use-toulmin-derived-sections-for-structured.md': 'theory/an-assumption-worth-disputing-is-worth-stating.md'
         'theory/claw-learning-loops-must-improve-action-capacity-not-just-retrieval.md': 'theory/agent-memory-needs-discoverable-composable-trusted-knowledge-under.md'
         'theory/commonplace-builds-a-theory-builder-and-tests-whether-it-learns.md': 'articles/the-forgetful-scientists.md'

@@ -8,7 +8,7 @@ Start with [Where should a discovery live?](./Where-Should-a-Discovery-Live.md).
 
 [What does it cost to keep a lesson in the weights?](./what-does-a-lesson-in-the-weights-cost.md) estimates the costs of writing a lesson into weights and of carrying it there. Its figures from the literature are unverified until the sources are ingested.
 
-The break-even comparison has been extracted to [Cheap programs can leave no range of uses where training is cheapest](../../theory/cheap-programs-can-leave-no-range-of-uses-where-training-is-cheapest.md).
+The break-even comparison has been extracted to [Training is cheapest only for use counts between its break-even points with notes and programs](../../theory/training-is-cheapest-only-for-use-counts-between-its-break-even.md).
 
 ## What would give agents an advantage?
 
