@@ -69,8 +69,6 @@ For instance, a new finding can give us reason to review an old argument even if
 
 If a hundred agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read. **Can we use more computation to get [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md)?** We want agents to improve how we decide which objections deserve investigation. That’s one way they could [outgrow the methods people gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md).
 
-We [compare our approach with three other research programs](./research-programs-comparison.md) that ask how agents can improve their own work.
-
 ## What do we gain by expressing discoveries in text?
 
 One agent can pick up where another left off [without reconstructing the investigation](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) or waiting for the next round of training.
@@ -189,3 +187,5 @@ Even if both bets fail, our practical aim stands: more useful knowledge, with be
 **When our present methods have answered every question we thought to ask, who will discover what we missed?**
 
 **Join the investigation.** Our [code and wiki are open on GitHub](https://github.com/zby/commonplace). Pick a claim you doubt and show us a case it gets wrong. Try one of our methods on a problem we haven’t considered. Tell us [what you found](https://github.com/zby/commonplace/discussions) or open a pull request with a better explanation, a test or a change to the code.
+
+**Related work.** [Research programs comparison](./research-programs-comparison.md) places Commonplace alongside the Mismanaged Geniuses Hypothesis, Exo and HyperAgents.
