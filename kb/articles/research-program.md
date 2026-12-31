@@ -69,6 +69,8 @@ For instance, a new finding can give us reason to review an old argument even if
 
 If a hundred agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read. **Can we use more computation to get [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md)?** We want agents to improve how we decide which objections deserve investigation. That’s one way they could [outgrow the methods people gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md).
 
+We [compare our approach with three other research programs](./research-programs-comparison.md) that ask how agents can improve their own work.
+
 ## What do we gain by expressing discoveries in text?
 
 One agent can pick up where another left off [without reconstructing the investigation](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) or waiting for the next round of training.
