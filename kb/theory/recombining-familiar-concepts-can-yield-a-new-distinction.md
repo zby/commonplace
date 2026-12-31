@@ -1,41 +1,55 @@
 ---
-description: "If language models only recombine familiar concepts, what would that prevent agents from discovering? Why a team that understands deadlines might still miss the last chance to act."
+description: "If language models only recombine familiar concepts, what would that prevent a research system built around them from discovering? Why a team that understands deadlines might still miss the last chance to act."
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
 tags: [learning-theory, discovery, evaluation, improvement-loop, self-improving-systems]
 connected: "2026-12-31"
 ---
 
-# A team can discover a distinction it could already express
+# A distinction can be new to an investigation even when its parts are familiar
 
-Suppose a language model can only recombine familiar concepts. Could agents using it still invent a better way to evaluate their work?
+Suppose a language model can only recombine familiar ideas. Could a research system built around that model still devise a better way to evaluate its own work?
 
-A distinction can be new to an investigation even when everyone on the team knows the ideas that go into it. **The hard part may be thinking to draw the distinction in the first place.** If the agents can put it to use once a person suggests it, we still have to ask how often they would find it on their own.
+Imagine a team of agents investigating how well their assistant warns people about problems. The assistant sends this message to a [choir director](./a-fact-can-be-worth-reporting-without-changing-the-answer.md).
 
-## What did the participants contribute?
+> The studio is one stool short. Bring an extra one.
 
-In [James Hampton’s imaginary object experiment](../sources/emergent-attributes-in-combined-concepts.ingest.md#quotes), participants were asked to imagine a piece of furniture that was also a fruit. Some proposed leaving the fruit attached to its vine.
+The message arrives an hour before rehearsal. The choir is already on the road.
 
-The experimenter supplied the pair. The participants brought in what they knew about how fruit grows. By *recombination* we mean putting familiar ideas together this way, including ideas drawn from background knowledge.
+The team’s scoring program gives the assistant full marks. A warning was needed and the assistant gave one. Yet the choir turns up one stool short.
 
-We can turn their design into a question about other furniture. Does the furniture depend on a continuing connection to a living plant? Compare two seats made from giant gourds. One was picked yesterday. The other is still growing. Before moving the second seat, you’d want to know whether you’d have to cut the vine. The same question about dependence arises for a bench woven from living branches.
+One agent checks the message log and records when the warning arrived. Another asks the director when the choir left. Reading both findings in the team’s shared notes, a third asks, **“Could the director still have packed the stool when the warning arrived?”**
 
-Hampton’s example shows people contributing a design beyond what the prompt specified. Whether they had seen it before, or would themselves have applied the distinction to the bench, remains open.
+Everyone on the team understands deadlines. What’s new to this investigation is **which deadline matters**. A warning can arrive well before rehearsal and still come too late to act.
+
+The team adds a question to its shared checklist. *Did the warning arrive while the person could still act?* Other agents use it to judge new cases. The system has changed how it evaluates warnings while the model’s weights have stayed fixed.
+
+## Who supplied the idea?
+
+We gave the agents the idea of comparing the two times when we wrote the story. Who supplies the ideas in a real experiment? Consider [James Hampton’s imaginary object experiment](../sources/emergent-attributes-in-combined-concepts.ingest.md#quotes).
+
+Hampton asked participants to imagine a piece of furniture that was also a fruit. Some proposed leaving the fruit attached to its vine. Hampton supplied the pair. The participants added what they knew about how fruit grows.
+
+We can turn that design into a question about other furniture. Does moving it risk cutting it off from its roots? We could ask that about a seat made from a growing gourd or a bench woven from living branches.
+
+The participants supplied a design, possibly one they’d seen before. We supplied the reusable question. Could the agents in the choir story take both steps themselves, explaining one failure and turning that explanation into a test for other cases?
 
 ## What could keep a distinction out of reach?
 
-Imagine a team reviewing replies to a [choir director who needs to bring an extra stool](./a-fact-can-be-worth-reporting-without-changing-the-answer.md). The team records two facts. Was a warning needed? Was it given?
+Start with the team’s scoring program. It records only whether a warning was needed and whether it was given. Compare a warning that arrives in time to pack the stool with one that arrives before rehearsal but too late to turn back. Both records say *yes, yes*. No rule over those two answers can tell the cases apart, even if we [try every possible rule](./generate-and-verify-reaches-any-finite-configuration.md).
 
-Now compare two warnings. One reached the director at home. The other arrived after the choir left for the studio, too late to bring the stool. Both records say *yes, yes*. No rule over those two answers can tell the cases apart, even if we [try every possible rule](./generate-and-verify-reaches-any-finite-configuration.md).
+But those scores are only part of [the research system](./the-deployed-system-not-the-model-is-the-unit-of-learning.md). The message log and the director can supply the two times. The agents can combine that evidence with what they already know about deadlines.
 
-The limit holds for the records. Does it hold for [the agent doing the investigation](./the-deployed-system-not-the-model-is-the-unit-of-learning.md)? An agent whose model weights stay fixed might still inspect messages or ask the director when the choir left.
+**Would they think to ask?** A team might [spend its entire budget comparing the wording of warnings](./open-ended-improvement-allocates-search-before-evaluation.md). Even if a fixed model can express a useful distinction, it might [rarely guide the team to it in time](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md).
 
-**Suppose the agent could get that information. Would it think to ask?** A team investigating failed rehearsals might [spend its entire budget comparing the wording of warnings](./open-ended-improvement-allocates-search-before-evaluation.md). Everyone on the team understands deadlines. The discovery is which deadline matters. A warning can arrive well before rehearsal and still come after the last chance to act.
+## How could we tell?
 
-That gives a skeptic a stronger objection. A fixed model might steer inquiry toward familiar explanations so consistently that agents [rarely find a better distinction in time](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md).
+Give several teams the same review records and a fixed budget. Include cases where the assistant earned full marks but the choir still lacked a stool, alongside cases where the director brought one. Let the teams consult the original messages and interview the directors. Leave it to them to decide what to ask.
 
-Give several teams the same failed cases and a fixed budget. How many investigate timing without a hint? Of those, how many keep a test for whether the warning arrived while someone could still act? On fresh cases, [compare the tests they kept with those they rejected](./questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md#can-the-system-create-a-useful-distinction). That separates missing the idea from missing its value.
+How many teams investigate timing? How many adopt a test for whether the director could still act? On fresh cases, [compare the tests they kept with those they rejected](./questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md#can-the-system-create-a-useful-distinction). If a team discards the timing test and it consistently catches failures their chosen test misses, the team proposed a useful idea and passed it over.
 
 ## Scope
 
-The teams get no hint about timing, but [we chose the target in advance](./known-target-discovery-benchmarks-show-reachability-not-discovery.md). That test leaves open whether agents can originate concepts unfamiliar to the model. Even if every human concept arose by recombination, people and agents might start with different concepts, combine them in different ways or have access to different evidence.
+Recombining familiar ideas is enough to state the improved test. Whether a team will find it and put it to use within budget is an empirical question.
+
+We [chose the target in advance](./known-target-discovery-benchmarks-show-reachability-not-discovery.md). Success would show that the system could recover a useful distinction from these cases without a hint about timing. It would leave open whether every human concept can arise by recombination or whether agents can originate concepts unfamiliar to their model.
