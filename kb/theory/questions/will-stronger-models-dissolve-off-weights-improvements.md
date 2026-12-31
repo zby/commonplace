@@ -1,58 +1,78 @@
 ---
 type: types/note.md
-description: "Standing query on whether model scaling absorbs off-weights machinery, gathering the KB's answers on externality, frontier demand, persistent amplification, and loop speed."
-tags: [learning-theory, continual-learning, context-engineering, architecture]
-connected: "2026-12-21"
+description: "A model upgrade can make a checklist redundant. How would we tell whether passing new methods on in notes and code contributes more to research than further training?"
+traits: [has-comparison]
+tags: [learning-theory, continual-learning]
 ---
 
 # Will stronger models dissolve off-weights improvements?
 
 ## Stakes
 
-Every model generation makes yesterday's prompts, checklists, and workarounds look unnecessary. That recurring observation motivates a simple engineering stance: keep the harness thin, avoid investing in external methodology or knowledge structures, and wait for the next model to absorb the work.
+**A stronger model may need fewer of yesterday’s instructions and make better use of tomorrow’s.** When a provider releases a better model, a research team can test which of its old notes and programs still help. But even if it retires every one, will it keep discovering methods worth writing down?
 
-If stronger models eventually dissolve all off-weights gains, building Commonplace—its knowledge base, [codification](../definitions/codification.md) machinery, review gates, and orchestration—is temporary patching. If some off-weights improvements persist or compound across upgrades, we need to separate durable mechanisms from disposable workarounds and direct investment toward the durable ones.
+At Commonplace, a research project on how people and agents organize inquiry, we suspect it will. We also suspect that with sufficiently capable starting models, passing on new methods through notes and programs will contribute more to research progress than training those models on the team’s discoveries. The first question asks whether writing still helps. The second asks how much the team would lose if it had to rely on training instead.
 
-This question stays open as long as cross-generation evidence on frontier deployments remains sparse and the boundary between in-weights and off-weights competence continues to move.
+## What survives an upgrade?
 
-## Current answers in the KB
+Suppose two reviewers agree because both relied on the same faulty source. The team adds a reminder to its checklist. *Before treating agreement as independent confirmation, check where each reviewer got the claim.*
 
-Commonplace does not treat off-weights structure as one uniform layer. Its current answers split the question by why a mechanism is external, how its value scales with capability, and how fast it can adapt:
+The reminder, the record of what each reviewer read and a program for comparing citations all sit outside the model’s weights. An upgrade can affect [each of these functions differently](../why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md).
 
-- **Externality by function, not uniform absorption.** [Why a harness function is external predicts its fate across upgrades](../why-a-harness-function-is-external-predicts-its-fate-across-upgrades.md) sorts external functions into four classes. Model upgrades remove only **capability compensation** (Class 1) at fixed task difficulty; they do not remove **world interface** (Class 2), **independence and authority** (Class 3), or **deployment-specific knowledge** (Class 4). [Model upgrades obsolete notes by function rather than uniformly](../model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md) applies the same split to retained prose: upgrades erode pure activation cues, weight-resident general exposition, and fixed-horizon step scaffolding, while sparing local commitments, unrecoverable history, shared vocabulary, methodology selection, and preserved search work ([discriminating examples may outlast principles across upgrades](../discriminating-examples-may-outlast-principles-across-upgrades.md)).
-- **Limits of internalizing symbolic execution and authority.** [Code complements the weight–prompt pair with independently executed symbolic operations](../code-complements-weight-prompt-with-symbolic-operations.md) and [scheduler-LLM separation exploits an error-correction asymmetry](../scheduler-llm-separation-exploits-an-error-correction-asymmetry.md) establish that deterministic execution, bookkeeping, and state transitions sit outside model interpretation by construction. On the governance side, [parametric reproduction alone cannot replace an authoritative record](../parametric-reproduction-cannot-replace-an-authoritative-record.md), and [error correction works with above-chance oracles and decorrelated checks](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md): a check loses value when it shares the generator's failure modes.
-- **Recurring demand at a moving frontier.** [Scaling absorbs scaffolding at fixed task difficulty, not at the deployment frontier](../scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md) separates fixed-task absorption from frontier-seeking deployments: stronger models close yesterday's reliability gap while deployments assign longer horizons, larger systems, and greater autonomy. [Increasing computational autonomy relocates human effort to the frontier instead of reducing it](../increasing-computational-autonomy-relocates-human-effort.md) grounds this in an elastic workload—the same shift Gustafson's law made against Amdahl's law in parallel computing by holding execution budget fixed and scaling problem size rather than holding problem size fixed. In a knowledge base, an additional coupling reinforces elasticity: higher knowledge-production capacity creates demand for higher knowledge-management capacity. A model that can hold an entire current KB also enables checking every note against its sources, tracing definition changes across the corpus, retaining discarded hypotheses, and generating far more material to organize.
-- **Persistent amplification versus recurring demand.** Recurring demand defends a *system function* even as yesterday's artifacts disappear. A stronger case is **persistent amplification**, where the same external mechanism continues to extend successive model generations. The difference turns on scaling shape. An additive, fixed-offset trick (saving a fixed number of tokens or patching one model quirk) shrinks toward zero as a share of capacity as models scale. A multiplicative or complexity-changing method—such as decomposition, abstraction, indexing, or compression that multiplies usable [context engineering](../definitions/context-engineering.md) capacity or reduces how resource requirements grow with problem size—can retain or increase its *absolute* contribution as the underlying model improves, provided the base model does not natively internalize the same mechanism and the abstraction's lossiness or maintenance cost does not become the bottleneck.
-- **A faster off-weights loop with a small validation radius.** [Deployed systems can learn from feedback with fixed model weights](../deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) and [the readable-artifact loop is the tractable unit for continual learning](../readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) argue that readable [localized forms](../definitions/representational-form.md#applying-the-labels) (natural language and inspectable symbolic code or validators) cycle faster than model retraining today and—more structurally—maintain a bounded **validation radius**. Explicit dependencies let a change be diffed, reviewed, and regression-checked locally, whereas a parametric update defaults to whole-behavior validation. The strategic bet is that an off-weights framework can grow faster than in-weights training can safely internalize it, while each base-model upgrade improves the executor of that framework rather than competing with it.
-- **Bitter Lesson and use-time cost constraints.** None of these arguments defends *today's hand-crafted* competence as permanent. [The Bitter Lesson defense portfolio has one load-bearing member for the form-only rebuttal](../the-bitter-lesson-defense-portfolio-has-one-load-bearing-member.md) and [the Bitter Lesson selects production methods, not representational forms](../the-bitter-lesson-selects-production-methods-not-representational.md) establish conceptual room for learned explicit artifacts, subject to [a hand-crafted bootstrap fitting the Bitter Lesson only if learning can outgrow it](../a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md). In parallel, [one case for continued weight updates rests on the recurring cost of using retained experience](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) states the opposing pressure: off-weights retention pays recurring lookup, prompt-token, or multi-call taxes that clean internalization in weights can avoid.
+**The reminder may become redundant.** Give each model fresh reviews of comparable difficulty, with and without the reminder. If the older model needs the cue and its successor catches the shared sources just as reliably either way, the team can try [retiring the reminder](../model-upgrades-obsolete-notes-by-function-rather-than-uniformly.md). Keeping the test cases lets it check the next upgrade too.
+
+**The record still matters.** A model that asks about sources unprompted still needs evidence of what the reviewers read. Even reproducing a record from memory [doesn’t give the answer the authority of the record](../parametric-reproduction-cannot-replace-an-authoritative-record.md).
+
+**The program may keep helping.** Suppose it groups reviews by shared citations, saving investigators the work of comparing every pair. Give successive models the same collection of reviews, with and without the program. Count independently confirmed errors they find under the same time and computing limits, including the cost of checking and maintaining the program. If each model finds more errors with it, the same method keeps helping. Does that gain grow or shrink across upgrades?
+
+What if that advantage disappears? A team can still [keep finding harder problems](../scaling-absorbs-scaffolding-at-fixed-difficulty-not-at-the-frontier.md) even as each old tool loses its advantage. Suppose the new model catches identical citations unaided. Two reports with different citations might still trace back to one interview. To group those reports, the team might need to find out how a particular archive assigns identifiers to interviews.
+
+## How should the team pass on its next discovery?
+
+Suppose the archive assigns a fresh identifier to each translation of an interview. The team discovers how to trace them all back to the original. Which way of passing on that method would leave the next investigator best equipped to make further discoveries?
+
+Our hunch is that as models acquire general skills, more of what remains to teach them will be specific to the investigation. A model that can already trace citations may need only a sentence about this archive. As the team explores other archives, it may keep revising the instructions after only a few uses. If it can [check each edit locally](../localized-retention-pays-where-change-is-sparse-in-a-matching.md), it could use the correction long before it finished checking a model update across many tasks.
+
+How often will the team use each version of the method? Suppose a note costs least to prepare but most to apply, a [program for an exact check](../code-complements-weight-prompt-with-symbolic-operations.md) costs most to prepare but least to run, and training falls between them on both costs. At equal reliability, [training can be cheapest only for an intermediate number of uses](../with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
+
+If recognizing a shared source requires judgment the team cannot specify in code, training might [save a lookup](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) across thousands of investigations. A single update could teach several methods. It might even help agents detect a connection when nothing prompts them to consult a note.
+
+So the number of short-lived instructions tells us little on its own. Would the extra investigations the team could afford by writing those instructions yield more useful findings than training on a single widely applicable skill?
+
+## Which loss would hurt more?
+
+The [research program](../../articles/research-program.md#what-would-change-our-minds) proposes comparing three teams. Give them the same starting model, notes, code and budgets for time, computation and human help. All keep observations and scores, including records of what reviewers read. Only the ways they can pass on new methods differ.
+
+Add a fourth team to check whether passing on methods still helps at all. Here are two hypothetical counts of useful conclusions that withstand independent scrutiny and help later work.
+
+| Ways to pass on new methods | Result A | Result B |
+| --- | ---: | ---: |
+| Notes, programs and training | 100 | 100 |
+| Notes and programs alone | 90 | 60 |
+| Training alone | 60 | 90 |
+| Neither route | 50 | 50 |
+
+**Do notes and programs still help with a fixed model?** Compare the second and fourth rows. They add 40 conclusions in A and 10 in B. Repeat with stronger starting models to see whether this gain grows, holds or disappears.
+
+**Which route contributes more when both are available?** In A, losing notes and programs costs 40 conclusions and losing training costs 10. In B, the losses reverse. Both examples show [an advantage from combining the two](../learning-in-several-forms-may-stay-competitive-as-compute-grows.md). Only A favors notes and programs. We expect a meaningful lead like A among stronger models. A persistent pattern like B would count against that expectation.
+
+## Scope
+
+The comparison concerns what a team can do **after** an upgrade, given enough resources to try either route. If the first three teams tie, either route might suffice. Only the fourth team can tell us whether they could do as well without passing on new methods at all.
 
 ## Unsettled
 
-- **Which organization methods actually achieve persistent amplification?** Which methods of organizing intellectual work (decomposition, abstraction, compression, explicit indexing, typed interfaces) have a marginal contribution that stays substantial—or grows—as the capabilities of the underlying workers increase?
-- **When does a multiplier hold versus collapse?** A capacity multiplier persists only if the base model or runtime does not natively internalize the same mechanism and if interface lossiness and maintenance overhead stay below the gain. Where that boundary sits for real KB and agent workflows is untested.
-- **Does the off-weights loop stay ahead of in-weights internalization?** Faster parametric updates (adapters, memory layers, online RL) may narrow the tempo gap, while growing artifact volume and interaction complexity can slow off-weights maintenance. Whether an off-weights framework can sustain a net lead once total maintenance and validation costs are counted remains an open bet.
-- **What longitudinal evidence would settle the question?** Fixed-benchmark harness comparisons test only Class 1 absorption at fixed difficulty. Testing recurring demand and persistent amplification requires matched frontier deployments across model generations that track whether externalized structure's marginal contribution grows, holds steady, or shrinks.
-- **Where does the retain-versus-regenerate boundary settle?** As stronger models rediscover more from scratch ([rediscovery costs on recurring tasks can justify gated code reuse](../rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md); [LLM recompute cost shifts the store-vs-recompute balance](../llm-recompute-cost-inverts-the-store-vs-recompute-default.md)), which non-authoritative off-weights artifacts remain worth maintaining?
+- Which range of model capabilities would give the prediction a fair test?
+- How much detail can a shared observation include before it gives away the method?
+- How much of the loss from withholding notes and programs comes from losing executable programs? Keeping programs available while withholding new explanations would help separate their contributions.
+- Can agents [develop concepts in writing](./can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) and [discover better ways to group reports](../the-bitter-lesson-may-favor-automating-knowledge-organization.md) without a person supplying the decisive idea? [Who directs the investigation](./what-gaps-remain-in-our-learning-loop.md) is a separate question.
 
 ---
 
 Relevant Notes:
 
-- [How do we value notes?](./how-do-we-value-notes.md) — contrasts: applies model-upgrade durability alongside reader update and maintenance cost to individual note retention rather than off-weights machinery as a whole
-- [When do we need decomposability?](./when-do-we-need-decomposability.md) — extends: examines when block-and-interface decomposition—one candidate for persistent amplification—beats dense or monolithic handling under binding budgets
-- [What gaps remain in our learning loop?](./what-gaps-remain-in-our-learning-loop.md) — extends: maps the concrete open gaps in Commonplace's fixed-weight learning loop
-- [The deployed system, not the model alone, is the unit of learning](../the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: frames off-weights artifacts and model weights as co-operating parts of one learning system
-- [Codification and relaxing navigate the bitter lesson boundary](../codification-and-relaxing-navigate-the-bitter-lesson-boundary.md) — mechanism: separates exact-spec codifications from proxy-theory decompositions and identifies relaxing as the operation that reopens choices when scaling makes a general method competitive
-- [Treat continual learning as representational-form coevolution](../treat-continual-learning-as-representational-form-coevolution.md) — extends: frames off-weights readable loops and in-weights updates as coevolving representational forms rather than a one-way absorption race
-- [Localized retention pays when sparse changes have bounded impact in a matching decomposition](../localized-retention-pays-where-change-is-sparse-in-a-matching.md) — grounds: states the three conditions required for the off-weights loop's bounded validation radius to hold and shows why it fails under dense drift
-- [The bitter lesson selects against unearned reach, not against structure](../bitter-lesson-selects-against-unearned-reach-not-against-structure.md) — contrasts: argues scaling selects against asserted rather than earned reach, separating claim durability from off-weights carrier survival
-- [The Bitter Lesson applies compute to design rather than intellectual execution](../the-bitter-lesson-applies-compute-to-design-not-execution.md) — extends: reframes the Bitter Lesson around moving compute from intellectual execution to design
-- [Measurable, widespread model failures are candidates for upstream fixes](../measurable-widespread-model-failures-and-upstream-fixes.md) — mechanism: identifies three conditions predicting which Class 1 capability-compensation workarounds upstream model upgrades absorb fastest
-- [Operational signals that a component is a relaxing candidate](../operational-signals-that-a-component-is-a-relaxing-candidate.md) — enables: supplies operational signals for spotting off-weights components that scaling has made candidates to relax
-- [A linked note's durable payload is what its consumption path cannot reliably supply](../linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) — extends: operationalizes the unsettled retain-versus-regenerate boundary with a behavioral ablation test
-- [Which distinctions can a learner drop?](./which-distinctions-can-a-learner-drop.md) — contrasts: asks whether weight training can drop irrelevant dependencies from few examples without off-target regressions, which would narrow the off-weights advantage
-- [How do we fight bloat in agent-produced systems?](./how-do-we-fight-bloat-in-agent-produced-systems.md) — extends: addresses the retirement and maintenance side of keeping an off-weights framework ahead of growing artifact volume
-- [How should we design experiments to accumulate explanatory knowledge?](./how-can-we-design-experiments-to-accumulate-explanatory-knowledge.md) — extends: addresses which experimental designs and recorded details survive a model upgrade
-- [An optimal long-run learning strategy invests in its own machinery](../an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md) — grounds: states the long-horizon allocation argument for investing in reusable learning machinery bounded by persistence and maintenance cost
-- [Machinery persists by warrant, not position, in a reflective loop](../machinery-persists-by-warrant-not-position-in-a-reflective-loop.md) — extends: distinguishes Bitter-Lesson pressure on task-specific competence from fixed general production machinery whose persistence turns on earned warrant
-- [Ablation baselines for the declared objective](../../reference/proposals/ablation-baselines-for-the-declared-objective.md) — see-also: proposes a comparative ablation including a bare stronger-model arm testing the absorption objection
+- [How do we value notes?](./how-do-we-value-notes.md) — contrasts: weighs the value of keeping an individual note against the cost of maintaining it
+- [Discriminating examples may outlast principles across upgrades](../discriminating-examples-may-outlast-principles-across-upgrades.md) — extends: asks when a hard-to-find example still helps a later model apply a familiar principle
+- [A linked note's durable payload is what its consumption path cannot reliably supply](../linked-note-durable-payload-is-what-consumption-path-cannot-supply.md) — extends: tests whether an agent can reconstruct what a note supplies within budget
+- [Which distinctions can a learner drop?](./which-distinctions-can-a-learner-drop.md) — contrasts: asks when training can change one behavior without disrupting others
+- [Ablation baselines for the declared objective](../../reference/proposals/ablation-baselines-for-the-declared-objective.md) — see-also: proposes testing whether a stronger model can do the same work without the existing knowledge base
