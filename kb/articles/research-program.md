@@ -30,6 +30,7 @@ source_notes:
   - kb/theory/questions/what-gaps-remain-in-our-learning-loop.md
   - kb/sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md
   - kb/theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md
+  - kb/theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md
 ---
 
 # The Commonplace research program
@@ -46,9 +47,9 @@ We’re making two bets:
 
 1. **Agents could direct their own inquiry.** Today people direct the research at Commonplace. We think agents using a fixed model could develop and criticize theories about their own research methods and use them to decide what to investigate next. People could still supply purposes, problems and objections without having to make each successive intellectual advance.
 
-2. **Learning outside the model’s weights could eventually matter more than further training.** Suppose a team discovers a better way to test a theory. It could train its model to use the test. It could also express the discovery in text: an explanation in the wiki and the source code of a program that runs the test. As teams start with more capable models, we think they’ll eventually make more research progress by improving this shared body of text than by training those models further.
+2. **Even if training continues, learning outside the model’s weights could eventually matter more.** Suppose a team discovers a better way to test a theory. It could train its model to use the test or pass it on in text: an explanation in the wiki and the source code of a program that runs it. With sufficiently capable starting models, we think teams will make more research progress by improving that shared body of text than by training those models further.
 
-**The two bets could reinforce each other.** If the agents can use the written test to spot a flaw in an earlier investigation, they have a reason to reopen it without waiting for a person to notice. And if agents can pursue such leads on their own, they may improve the test so often that each version gets only a few uses before they replace it. A change to the code could help immediately, while training on each version might never repay the effort.
+**The two bets could reinforce each other.** A written test might expose a flaw in an earlier investigation. An agent could then reopen it without waiting for a person to notice. Each case it reopens might suggest a correction to the test. If the team gets only a few uses out of each version, a short note could put the correction to work long before training would repay the effort.
 
 Either bet could still fail while the other holds. A team that relies on people for the decisive ideas might gain more from revising its notes and code than from further training. Conversely, agents could direct their own inquiry with a fixed model even if training on their discoveries would contribute more to progress than recording them in text.
 
@@ -60,9 +61,9 @@ In his essay [*The Bitter Lesson*](../sources/sutton-the-bitter-lesson-original-
 
 But who writes the next entry? An agent could propose a hundred ways to detect a flaw in an argument, test them on past cases and write down the best one. **The result of all that computation might be a single sentence.**
 
-On [our reading](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), Sutton’s argument concerns how the system discovers a method. It leaves open whether the system should retain what it learns in text or in model weights.
+On [our reading](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), Sutton’s argument concerns how the system discovers a method. It leaves open whether the system should retain what it learns in text or in model weights. Whether agents can still find the right advice as the wiki grows is another matter.
 
-What would we do with more computation today? Commonplace is one person working with AI agents. We already have more investigations worth trying than we can afford to run. We call the work someone can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md).
+Could our own research team put more computation to good use? Commonplace is one person working with AI agents. We already have more investigations worth trying than we can afford to run. We call the work someone can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md).
 
 For instance, a new finding can give us reason to review an old argument even if nobody has changed a word of it. An agent can [report an objection without changing the note](../reference/review-architecture.md). Other agents could try to refute the objection, trace which conclusions depend on the disputed claim, or devise a test that would catch the same mistake elsewhere.
 
@@ -72,9 +73,7 @@ If a hundred agents produce a hundred reviews and one person still has to spot t
 
 One agent can pick up where another left off [without reconstructing the investigation](../theory/abstraction-can-remove-prerequisites-for-the-next-advance.md) or waiting for the next round of training.
 
-Three things make that possible. A written claim can be short enough to hand over. A program can hold distinctions that a score would erase. And both stay open to inspection and challenge.
-
-The rest of this section shows all three in one case: a choir, a studio and a missing stool. It asks for a few minutes of attention. In return you see what a discovery looks like once it’s written down. Later sections return to the stool. If you skip ahead, read the two replies and the sentence in bold below them.
+A written claim can be short enough to hand over. A program can preserve distinctions that a score would erase. Both stay open to inspection and challenge.
 
 Consider a problem we studied at Commonplace. How can we tell when an agent’s attempt to be helpful leads it to give a wrong answer?
 
@@ -100,29 +99,27 @@ In an unpublished study, we asked models to write checklists for making these de
 
 ## Can agents improve their own research methods?
 
-Our records don’t tell us who first thought of the test. Could an agent invent the next one?
+Our records don’t tell us who first thought of the test. Could an agent invent the next one? It might **discover a distinction** nobody supplied, or **find a new use** for a distinction we gave it.
 
 AI researchers Khurram Javed and Richard Sutton [argue for continuing to update model weights](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Sergey Levine gives [another reason to update the weights](../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#quotes): what we learn today can change how we understand an earlier experience.
 
-How far can agents using a fixed model get by [developing concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md)? Could they also recognize which of their earlier conclusions to reconsider?
+Could agents using a fixed model [develop concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) and recognize which earlier conclusions to reconsider?
 
 Suppose a fixed model can only recombine familiar ideas. [A team can still discover a distinction it could already express](../theory/recombining-familiar-concepts-can-yield-a-new-distinction.md). Everyone might understand deadlines without anyone thinking to ask whether the warning reached the choir director before the last chance to bring the stool.
 
-Even if the model never thinks to ask, it [needn’t propose every idea the agent considers](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). A separate program could [generate possible rules for the agent to test](../theory/generate-and-verify-reaches-any-finite-configuration.md). How quickly could the team find a useful rule, and how would it recognize one?
+The model also [needn’t propose every idea the agent considers](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). A separate program could [generate possible rules for the agent to test](../theory/generate-and-verify-reaches-any-finite-configuration.md). But imagine scoring those rules by whether they issue a warning. A warning that comes too late would earn full marks.
 
-Let’s start with a smaller question. Could an agent take a distinction it learned from us and turn it into a new way to evaluate our work?
-
-Imagine a new agent joins the research team and reads the note about the missing stool. [Reading it isn’t enough](../theory/knowledge-storage-does-not-imply-contextual-activation.md) to show that the team has learned. What does the agent do differently?
+That brings us to the second possibility: **a new use for a familiar distinction**. Imagine an agent joins the team and reads our note about the stool. [Reading it isn’t enough](../theory/knowledge-storage-does-not-imply-contextual-activation.md). What does the agent do differently?
 
 Suppose the team takes a perfect booking score as evidence that its assistant gives the director all the information needed to plan rehearsals. The new agent notices that “Yes” and “Yes. Bring one extra stool” both pass the booking test. It asks the director what difference the warning would make. “Without it, we’d turn up one stool short.”
 
-The team designed the test to catch an assistant that lets a warning change the answer. The agent used the same distinction to show that the test could miss an assistant that never warns anyone.
+The original test was designed to catch one kind of error: letting a warning change the booking answer. In our story the agent used the same distinction to expose a blind spot: an assistant could pass without ever warning anyone.
 
 A claim about what a test establishes is itself a theory. An agent that can find counterexamples to other theories might turn that skill on its own research methods.
 
 The agent could turn the distinction between a correct answer and useful advice into a new test: *Find two cases where the right answer stays the same but the person asking should do something different. Would an assistant that gives the necessary warning score better than one that just gets the answer right?*
 
-One counterexample can expose an assumption shared by many tests. If the team keeps the explanation of what went wrong, could it revise those tests with [fewer new observations](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) than if it kept only the cases and scores? That would be a gain in **sample efficiency**. It might still take several investigations to find out whether the new test catches enough mistakes to justify the effort.
+One counterexample can expose an assumption shared by many tests. If the team keeps the explanation of what went wrong, could it revise those tests with [fewer new observations](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) than if it kept only the cases and scores? That would be a gain in **sample efficiency**.
 
 ## Who directs the next investigation?
 
@@ -142,28 +139,32 @@ We haven’t demonstrated that agents can sustain this kind of open-ended inquir
 
 Andrej Karpathy has proposed a [“cognitive core”](../sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md#quotes): a model that retains strategies for thinking and looks up much of what it needs to know. We’re interested in how far that division of labor can go. **Could an agent look up better ways to think, too?**
 
-Where one model needs training on many examples, a stronger model might read the note about the stool and devise a test for an entirely different problem. One agent’s explanation could then change how the whole team works before anyone trains another model.
+Where one model needs training on many examples, a stronger model might read the note about the stool and devise a test for an entirely different problem. Why not train the stronger model too?
 
-Why not train the stronger model too? A method might help with tomorrow’s investigation and need correcting the day after. A few lines of text can put each correction to work even when [too few uses remain](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md) to justify training the model on that version.
+What matters is [how often the team uses a method before revising it](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md). For a handful of uses, a few sentences may cost less than training. But a test that lasts only a day might run a million times. Wouldn’t training pay then?
+
+For a check we can specify exactly, we have a third option: write a program. Suppose all three approaches work equally well. A note costs least to prepare but most per use. A program costs most to prepare but least per use. If training falls between them on both costs, [it can be cheapest only for an intermediate number of uses](../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
+
+A stronger model might need less explanation to apply the note and fewer attempts to write a reliable program. That could narrow training’s advantage from both ends, especially if we can check a change to the booking test locally but must check a model update for mistakes across many other tasks.
+
+Our bet depends on what the team does with the savings. Could it now afford to check a dozen earlier investigations for the same blind spot and follow up on what it finds?
 
 Sometimes training will win. Imagine a team finds a short instruction that helps agents distinguish a useful warning from a reason to change a verdict. A model developer uses the discovery to improve training. On fresh tasks the new model reliably gets the distinction right with or without the instruction.
 
 We’d retire the instruction for that model. **We’d keep the test that told us when to stop.**
 
-For text to win overall, we think much of the progress will have to come from methods that change too quickly to repay training. But stronger models might rediscover those methods faster than they could find them in a growing library.
-
-And the faster teams replace particular tests, the more valuable it might be to train the general ability to notice when a test answers the wrong question.
+Training a general skill could pay off across many versions of a test. Even a cheap program needs someone to notice when to run it. A model that spots a misleading score on its own might beat one that has to find the right advice in a growing library.
 
 ## What would change our minds?
 
-**On autonomy.** Give agents using a fixed model time, evidence and authority to redirect the work. If they keep improving answers but inquiry repeatedly stalls until a person questions the way the team is going about it, that counts against our first bet.
+**On autonomy.** Asking agents to examine our tests gives them a job. Pointing out that a perfect booking score can conceal a missing warning supplies the crucial insight. If inquiry repeatedly stalls until a person supplies such insights, despite agents having the time, evidence and authority to redirect the work, that counts against our first bet.
 
-**On learning outside the weights.** Start three teams with the same model, notes, code and budgets for time, computation and human help. All can write notes and programs during an investigation. Vary how they can carry discoveries into later investigations: through text and model weights, through text alone or through weights alone.
+**On learning outside the weights.** Start three teams with the same model, notes, code and budgets for time, computation and human help. All can keep their observations and scores, and write notes and programs as they work. Vary how they can pass **new research methods** on to later investigators: through text and model weights, through text alone or through weights alone.
 
-Compare each restricted team with the first. How many useful conclusions survive independent scrutiny and help later work? With sufficiently capable starting models, we expect the team limited to text to produce more such conclusions than the team limited to weight updates. If the reverse holds across successive generations of stronger models, we’d reconsider.
+How many useful conclusions survive independent scrutiny and help later work? Compare each restricted team with the one that can use both routes. With stronger starting models, we expect the team that can’t pass on new explanations and programs to fall further behind than the team that can’t update weights. If losing weight updates hurts more across successive generations of stronger models, we’d reconsider.
 
 Even if both bets fail, our practical aim stands: more useful knowledge, with better reasons to trust it, for the human judgment we spend. A team that can show us how it reached a conclusion, what it tested and where it might be wrong would already be worth building.
 
-**Join the investigation.** Our [code and wiki are open on GitHub](https://github.com/zby/commonplace). Pick a claim you doubt and show us a case it gets wrong. Try one of our methods on a problem we haven’t considered. Tell us [what you found](https://github.com/zby/commonplace/discussions) or open a pull request with a better explanation, a test or a change to the code.
-
 **When our present methods have answered every question we thought to ask, who will discover what we missed?**
+
+**Join the investigation.** Our [code and wiki are open on GitHub](https://github.com/zby/commonplace). Pick a claim you doubt and show us a case it gets wrong. Try one of our methods on a problem we haven’t considered. Tell us [what you found](https://github.com/zby/commonplace/discussions) or open a pull request with a better explanation, a test or a change to the code.
