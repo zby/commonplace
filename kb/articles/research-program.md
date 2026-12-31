@@ -59,13 +59,13 @@ Why spend human effort writing down how to do research if machines can discover 
 
 But who writes the next entry? An agent could propose a hundred ways to detect a flaw in an argument, test them on past cases and write down the best one. The result of all that computation might be a single sentence. On [our reading](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), Sutton’s argument concerns how the system discovers a method. It leaves open whether the system should retain what it learns in text or in model weights. Whether agents can still find the right advice as the wiki grows is another matter.
 
-Could our own research team put more computation to good use? Commonplace is one person working with AI agents. We already have more investigations worth trying than we can afford to run. We call the work someone can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md).
+Could our own research team put more computation to good use? Commonplace is one person working with AI agents. We already have more investigations worth trying than we can afford to run. Our [unresolved frontier](../reference/definitions/unresolved-frontier.md) is the work our team can take up now, whether a person or an AI agent takes the next step.
 
-For instance, a new finding can give us reason to review an old argument even if nobody has changed a word of it. An agent can [report an objection without changing the note](../reference/review-architecture.md). Other agents could try to refute the objection, trace which conclusions depend on the disputed claim, or devise a test that would catch the same mistake elsewhere.
+Suppose a new finding calls into question an assumption we’ve relied on in dozens of notes. We could ask agents to review all those arguments in parallel. Each agent can [report an objection without changing the note](../reference/review-architecture.md). Who will decide which objections deserve investigation?
 
 <span class="pull-quote">If a hundred AI agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read.</span>
 
-Can we use more computation to get [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md)? We want agents to improve how we decide which objections deserve investigation. That’s one way they could [outgrow the methods people gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md).
+To help us decide where to look first, agents could try to refute one another’s objections. For those that survive, they could trace which conclusions depend on the disputed claim. If agents could then study which objections we overlooked and why, they might [improve on the review methods we gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md). That’s how we hope to turn more computation into [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md).
 
 ## What do we gain by expressing discoveries in text?
 
@@ -146,7 +146,7 @@ Sometimes training will win. Imagine a team finds a short instruction that helps
 
 <span class="pull-quote">If a new model no longer needs a written instruction to avoid a mistake, we can retire the instruction. We should keep the test that told us when to stop.</span>
 
-Training a general skill could pay off across many versions of a test. Even a cheap program needs someone to notice when to run it. A model that spots a misleading score on its own might beat one that has to find the right advice in a growing library.
+Training a general skill could pay off across many versions of a test. Even a cheap program helps only if the team recognizes when to run it. A model that spots a misleading score on its own might beat one that has to find the right advice in a growing library.
 
 ## What would change our minds?
 
