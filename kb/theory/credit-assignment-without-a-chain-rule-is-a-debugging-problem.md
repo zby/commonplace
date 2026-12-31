@@ -1,13 +1,17 @@
 ---
 description: "Without backpropagation's chain rule, attributing failures in a growing, interdependent store is a debugging problem—tractable like large codebases where debuggable, harder where prose instructions weaken traces and reproduction"
 type: types/note.md
-traits: [title-as-claim]
+traits: [title-as-claim, has-external-sources]
 tags: [self-improving-systems, improvement-loop, continual-learning, learning-theory]
 ---
 
 # Credit assignment without a chain rule is a debugging problem over an interdependent store
 
 In gradient training, backpropagation applies the chain rule to compute how sensitive a loss is to small changes in each parameter, scaling across billions of tightly coupled weights in a single backward pass. [A proposal-selection loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) over a store of instructions, hypotheses, checks, and scripts has no chain rule, so its credit assignment is far less scalable than gradient learning. Software debugging offers another way to locate a fault: reproduce the failure, use traces and recent changes to narrow the suspects, then test a suspected cause. The question is how well those steps work when the store contains prose instructions as well as executable code.
+
+Consider [Jürgen Schmidhuber’s parking experiment](../sources/schmidhuber-learning-to-control-fast-weight-memories.ingest.md#quotes). One network answers “Where is my car?” A second network, the controller, writes the current parking position into the first network’s temporary connections, called *fast weights*. When the car moves, the controller can change the stored answer using the same writing rule. **Training the controller changes how it writes future answers.** The chain rule connects the two: it tells us how sensitive a later recall error is to the controller’s parameters through their effect on earlier writes.
+
+Suppose a wiki gives the wrong parking position. Correcting the entry fixes today’s answer. To prevent a recurrence, we need to know whether the agent recorded the wrong position, skipped an update or read an obsolete entry. The wrong answer alone doesn’t tell us which step to change.
 
 In a flat lookup table of independent entries, feedback on one entry tells the debugger where to look, not what went wrong inside that entry. The problem changes when artifacts depend on one another: a routing instruction points to a skill; the skill relies on a retained convention; a validator enforces part of that convention while leaving the rest to model judgment; a shared hypothesis justifies several rules at once. Locating which upstream edit (or combination of edits) caused an observed failure is the backward inverse of the **validation radius** in [the readable-artifact loop](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md), which asks what downstream work a proposed edit might break.
 
