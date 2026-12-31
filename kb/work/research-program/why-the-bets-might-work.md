@@ -29,7 +29,7 @@ Two harder questions survive the earlier editorial memo:
 
 ## Why might stronger models favor written methods?
 
-The article already asks how many uses a rapidly changing method gets before revision. Add the other side of the [three-way cost comparison](../../theory/training-is-cheapest-only-for-use-counts-between-its-break-even.md). Better models might need less help interpreting a note and less work to produce and check a program. For methods all three routes can implement equally well, could notes cover the infrequent uses and programs the frequent ones, leaving no range where training is cheapest?
+The article already asks how many uses a rapidly changing method gets before revision. Add the other side of the [three-way cost comparison](../../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md). Better models might need less help interpreting a note and less work to produce and check a program. For methods all three routes can implement equally well, could notes cover the infrequent uses and programs the frequent ones, leaving no range where training is cheapest?
 
 The [economics workshop](../economics-of-learning-outside-weights/README.md) owns the missing step: which methods account for research progress, not just how many are cheap to retain? Measure finding, checking, revising and applying them, including scarce human attention. Training might improve judgment across many domains at once. If it proves essential to recognizing relevance, what could investigators contribute to training and what should remain explicit? Distinguish how to pass on one discovery, where to spend effort today and whether further training pays overall.
 

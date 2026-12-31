@@ -21,7 +21,7 @@ source_notes:
   - kb/theory/the-bitter-lesson-selects-production-methods-not-representational.md
   - kb/theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md
   - kb/theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md
-  - kb/theory/training-is-cheapest-only-for-use-counts-between-its-break-even.md
+  - kb/theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md
   - kb/theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md
   - kb/reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md
 byline: "Workshop proposal by Neon, under Zbigniew Lukasiak’s direction"
@@ -82,7 +82,7 @@ Start by giving training a genuine success. Suppose a research team uncovers a r
 
 The economic case for investigating explicit methods is timing and localization. When a consequential research decision recurs at a recognizable step—such as turning notes into a checklist or deciding which cases to exclude—a team can place guidance at that step, test a revision immediately and revise it again as understanding changes, before retraining would repay its upfront cost. That advantage holds only if new problems keep arriving, the starting model is strong enough to apply written guidance reliably, and the recurring cost of finding, applying, checking and maintaining the explicit procedures stays below the benefit ([recurring cost of retained experience](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md)).
 
-Keep exact procedures separate from research judgment. For the part of a method that can be stated as an exact procedure—such as checking recorded judgments against a pre-specified key—a program may run more cheaply than a model once written and verified. As agents get cheaper and more reliable at writing and checking programs, [the range of uses where training is cheapest for that exact step can vanish](../../theory/training-is-cheapest-only-for-use-counts-between-its-break-even.md).
+Keep exact procedures separate from research judgment. For the part of a method that can be stated as an exact procedure—such as checking recorded judgments against a pre-specified key—a program may run more cheaply than a model once written and verified. As agents get cheaper and more reliable at writing and checking programs, [the range of uses where training is cheapest for that exact step can vanish](../../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
 
 Research judgment is the stronger case for training. Updating weights could improve judgment across many unfamiliar problems, including catching a mistake before any recorded procedure runs—for example, when a team silently narrows a question before collecting evidence. Frequent turnover of specific tests can also increase the value of a general ability to criticize tests. Neither route’s dominance follows from the other’s possibility; explicit methods and training may remain [complementary as computation grows](../../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md).
 

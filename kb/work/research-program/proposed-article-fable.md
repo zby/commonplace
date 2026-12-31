@@ -102,7 +102,7 @@ The developer could have used the same test to check the training. Both routes w
 
 Our economic reason to investigate explicit methods is timing. When a consequential decision recurs at a recognizable step, a team can put new guidance there and test a revision before retraining would pay. The advantage matters if new problems keep arising and the model can already apply guidance well once someone explains it. Finding, checking and maintaining the guidance costs work too.
 
-Training has a strong case of its own. It might improve judgment across many unfamiliar problems, including on occasions no procedure anticipates. If particular tests turn over quickly, a general ability to criticize tests becomes more valuable. Arguments about [the cost of exact computation](../../theory/training-is-cheapest-only-for-use-counts-between-its-break-even.md) don’t settle a comparison of research judgment.
+Training has a strong case of its own. It might improve judgment across many unfamiliar problems, including on occasions no procedure anticipates. If particular tests turn over quickly, a general ability to criticize tests becomes more valuable. Arguments about [the cost of exact computation](../../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md) don’t settle a comparison of research judgment.
 
 Our study compared two wordings of a request. It didn’t compare the costs of the two routes.
 

@@ -22,7 +22,7 @@ The million histories count uses of the tracing algorithm. The 200 pairs are can
 
 - [The recurring cost of using retained experience](../../theory/one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) separates recognizing an occasion from applying a concept. The proposed practice moves some recognition work to a known step.
 - [Investing in the machinery of learning](../../theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md) explains why improving a method used across later investigations can pay. It does not choose between training and a written practice.
-- [The break-even comparison](../../theory/training-is-cheapest-only-for-use-counts-between-its-break-even.md) gives conditions under which training is never cheapest for a method of comparable reliability. Apply it to tracing histories, not to the quality of research judgment.
+- [The break-even comparison](../../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md) gives conditions under which training is never cheapest for a method of comparable reliability. Apply it to tracing histories, not to the quality of research judgment.
 - [Persistent complementarity](../../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md) predicts that a mixed team beats either restricted team. It does not predict which restriction hurts more.
 
 ## What the program adds
