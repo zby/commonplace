@@ -59,7 +59,7 @@ Why spend human effort writing down how to do research if machines can discover 
 
 But who writes the next entry? An agent could propose a hundred ways to detect a flaw in an argument, test them on past cases and write down the best one. The result of all that computation might be a single sentence. On [our reading](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), Sutton’s argument concerns how the system discovers a method. It leaves open whether the system should retain what it learns in text or in model weights.
 
-The same reasoning applies to [organizing the wiki](../theory/the-bitter-lesson-may-favor-automating-knowledge-organization.md). Why should people have to anticipate which findings belong together? Agents could study which comparisons exposed mistakes and use what they discover to regroup years of reports. A new arrangement might reveal problems nobody thought to investigate when the reports were written.
+The same reasoning applies to [organizing the wiki](../theory/the-bitter-lesson-may-favor-automating-knowledge-organization.md). As the wiki grows, investigators have more knowledge to draw on, but finding what matters can get harder. How do you find a result you don’t yet know you need? A link from an argument you’re reading might bring it to your attention. But why should people have to anticipate which findings belong together? Agents could study which comparisons exposed mistakes and use what they discover to regroup years of reports. A new arrangement might reveal problems nobody thought to investigate when the reports were written.
 
 At Commonplace, one person works with AI agents. We already have more investigations worth trying than we can afford to run. We call the work we can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md), whether a person or an agent takes the next step.
 
@@ -102,7 +102,7 @@ Suppose a fixed model can only recombine familiar ideas. [A team can still disco
 
 Imagine a separate investigation into how promptly the assistant warns the choir. An agent suspects that once the director leaves home, it’s too late. It creates a wiki page grouping rehearsal reports by whether the warning arrived before or after departure.
 
-Another agent follows a link to the page and spots an exception. On two occasions the director had already left. The first time, nobody else received the warning. The second time, a singer still at home also received it and brought a stool. The agent regroups the reports: *Could anyone who received the warning still act?*
+Another agent investigating why the choir arrived one stool short follows a link from the rehearsal report to the comparison page. There it spots an exception. On two occasions the director had already left. The first time, nobody else received the warning. The second time, a singer still at home also received it and brought a stool. The agent regroups the reports: *Could anyone who received the warning still act?*
 
 The first grouping brought the two cases together. The second showed why they differed. Suppose the team scores each warning for timeliness. A reviewer with time to check two scores but not to search a season’s reports can now ask: did the assistant earn higher marks for the warning that helped? [Reorganizing the evidence made another investigation feasible](../theory/a-knowledge-base-can-organize-proposals-for-its-own-reorganization.md).
 
