@@ -1,5 +1,5 @@
 ---
-description: "When more agent runs succeed, did fewer handoffs go wrong, or did agents get better at noticing and repairing bad inputs?"
+description: "Score citations before and after review to locate a workflow gain. Give two reviewers the same mistakes to find out which one to reuse."
 type: types/note.md
 tags: [evaluation, llm-reliability]
 ---
@@ -8,16 +8,25 @@ tags: [evaluation, llm-reliability]
 
 ## Stakes
 
-Suppose a KB workflow now delivers more claims with correct citations. Does the first agent choose better passages, or does the reviewer catch and replace more bad citations? The difference matters if we want to reuse the reviewer with a less reliable upstream agent.
+A team replaces both the agent that selects evidence and the agent that reviews it. More claims now reach readers with correct citations. Did the first agent make fewer mistakes, did the reviewer repair more of them, or did both improve?
 
-## Current answer
+That question is about the work the team has already done. If we want to pair the new reviewer with a less reliable first agent, we also need to know how it handles mistakes it may rarely have seen.
 
-One possibility is to compare how both versions of the reviewer handle the same mistake. The [Levine interview ingest](../../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#recommended-next-action) suggests a case: give the reviewer the same claim and source in separate runs, once with a link to the supporting passage and once with a working link to an unrelated passage.
+## Where did the gain occur?
 
-[Checking that the link opens leaves the reader’s question unanswered](../exact-implementation-does-not-validate-a-requirement.md): does the passage support the claim? Did the reviewer notice the mismatch, find the right passage and leave the reader a usable citation? A reviewer might also find the right passage by ignoring every supplied link. What evidence would distinguish that strategy from [a workaround triggered by a detected problem](../a-goal-holding-interpreter-fails-soft-workarounds-tax-a-bounded-budget.md)?
+Run the old and new workflows on the same claims and sources. In each, check the citation twice: when the first agent hands it over and when the reviewer finishes. Use the same standard both times: [does the passage support the claim?](../exact-implementation-does-not-validate-a-requirement.md)
+
+**Start with the errors at handoff. Subtract the ones the reviewer fixed and add any it introduced.** Compare those counts across workflows. If the new first agent supplies perfect citations, the final result can improve without the new reviewer ever making a repair.
+
+## Which reviewer would we reuse?
+
+Even when both reviewers make repairs, their success rates can mislead. Suppose the new first agent prevents the easiest mistakes. Its reviewer now faces a harder set and might fix a smaller share even if it is more capable.
+
+Give both reviewers the same mix of correct and incorrect citations drawn from the work we want them to do.
+
+To isolate one kind of error, [vary just the link](../../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#recommended-next-action). Give each reviewer the same claim twice in separate runs. One link opens the supporting passage. The other opens an unrelated passage in the same source. Across claims and repeated runs, compare how often each reviewer fixes a bad citation and how often it spoils a good one.
 
 ## Unsettled
 
-- Which mistakes introduced for a test resemble the ones agents actually pass downstream, including the clues available to detect them?
-- If a change prevents the easiest mistakes, how should we compare recovery on the harder cases that remain?
-- When does a successful repair cost enough time or context to jeopardize the rest of the task?
+- Which clues give away a planted mistake that would be hard to spot in ordinary work?
+- Does the reviewer search again only [when it detects a mismatch](../a-goal-holding-interpreter-fails-soft-workarounds-tax-a-bounded-budget.md), or does it discard every supplied link and start over? Both can produce the right citation. What does each strategy cost when the first agent was right?
