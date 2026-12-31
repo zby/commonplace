@@ -14,6 +14,17 @@ div[role="main"] table {
   }
 }
 
+/* Pull quotes stay in reading order and read as ordinary prose on phones. */
+@media screen and (min-width: 768px) {
+  div[role="main"] .pull-quote {
+    display: block;
+    max-width: 52ch;
+    margin: 1.6em auto;
+    font: 1.3rem/1.45 Georgia, serif;
+    color: var(--bs-emphasis-color, inherit);
+  }
+}
+
 /* Give quoted passages enough separation to read as distinct content. */
 div[role="main"] blockquote {
   margin: 1.5rem 0;
