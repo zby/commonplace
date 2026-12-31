@@ -179,7 +179,7 @@ Even the archive test directs attention to a new distinction. To test [whether t
 
 ## Unsettled
 
-Which benefits of changing a model’s internal representations could a team reproduce by reorganizing its written knowledge, and at what cost? In particular, would a team that can revisit earlier judgments on request also recognize the need to do so in ordinary work?
+Which benefits of changing a model’s internal representations could a team reproduce by [reorganizing its written knowledge](../the-bitter-lesson-may-favor-automating-knowledge-organization.md), and at what cost? In particular, would a team that can revisit earlier judgments on request also recognize the need to do so in ordinary work?
 
 - **How many concepts can one call apply together?** Can agents find a better [division of the work](./when-do-we-need-decomposability.md) when a step becomes too wide?
 - **Where does the mathematical comparison break down?** An investigator may revise a definition after finding a counterexample. Which earlier consequences and classifications survive? The retained quotes in the [Lakatos Part I ingest](../../sources/lakatos-proofs-and-refutations-i.ingest.md) do not cover the revision of a definition.

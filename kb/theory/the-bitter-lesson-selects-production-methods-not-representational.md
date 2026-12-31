@@ -53,7 +53,7 @@ We read these remarks as expressing a shared research judgment: continued weight
 
 Sutton gives an example of generating and testing candidates within a neural network. In his account of continual backpropagation, the algorithm introduces new units with randomly initialized weights. Backpropagation serves as the test. The candidates here are neural features, not written explanations.
 
-We agree that agents need to keep forming new concepts. The open question is what that requires. We conjecture that today’s language models, aided by software, can generate useful new concepts and assess their value without further weight updates. Software could assemble examples and counterexamples into prompts to [guide the search for candidate concepts](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md) and help models [judge which concepts will help on new tasks](./questions/can-an-llm-recognize-a-useful-new-concept.md). Remembering a correction does not establish either capability.
+We conjecture that today’s language models, aided by software, can generate useful new concepts and assess their value without further weight updates. One possibility is to [let agents revise how they choose examples and counterexamples](./the-bitter-lesson-may-favor-automating-knowledge-organization.md). Remembering a correction does not establish either capability.
 
 ## Scope
 
