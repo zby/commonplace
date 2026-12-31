@@ -1,6 +1,8 @@
 # The Commonplace research program
 
-**Current text:** [article](../../articles/research-program.md) · [editorial brief](../../articles/research-program.brief.md). The article is already in circulation. The operator opened this workshop on 2026-12-29. Work on the next revision is parked.
+**Current text:** [article](../../articles/research-program.md) · [editorial brief](../../articles/research-program.brief.md). The article is already in circulation. The operator opened this workshop on 2026-12-29. The comparison is a short note, not a companion article.
+
+**[Research programs comparison](./research-programs-comparison.md)** — a short comparison with links to the original proposals and papers.
 
 **Start here: [Why might the two bets work?](./why-the-bets-might-work.md)** The reader comments and remaining editorial questions point to a choice: which ongoing investigations best explain why we expect progress? A research program can explain why a question is promising before the investigation settles it.
 

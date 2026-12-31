@@ -30,7 +30,11 @@ Long tasks make it expensive to finish a trial before revising how the agent wor
 
 ## Quotes
 
-No source quotes have been retained yet.
+> The agent can revise any policy code above the protected boundary, including its tools, model calls, compaction, and the procedures governing when and how it attempts further improvements.
+> --- `kb/sources/.snapshots/krentsel-exo-self-improving-systems-at-runtime.md` @ `sha256:3bfb42b438b95f027b13b29fa240493241458bca65fc5df0d9cfb352f94b8c0f` — Section 4.1
+
+> The agent can thus inspect and edit its own implementation during task execution, then request activation of the revised policy (Fig. 3(b)).
+> --- `kb/sources/.snapshots/krentsel-exo-self-improving-systems-at-runtime.md` @ `sha256:3bfb42b438b95f027b13b29fa240493241458bca65fc5df0d9cfb352f94b8c0f` — Section 4.2
 
 ## Connections Found
 
