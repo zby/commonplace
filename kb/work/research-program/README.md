@@ -1,8 +1,8 @@
-# Can agents close the learning loop for open-ended research?
+# The Commonplace research program
 
-**Write the examples separately. Organize the article around the research questions.** Read [the outline without examples](./outline.md) first. Then use the [two editorial tests](./examples/README.md) to choose one passage to try. All six examples are optional. No reader experiment has been run.
+**Current text:** [article](../../articles/research-program.md) · [editorial brief](../../articles/research-program.brief.md). The article is already in circulation. The operator opened this workshop on 2026-12-29. Work on the next revision is parked.
 
-**Current draft:** [The Commonplace research program](../../articles/research-program.md) and its [brief](../../articles/research-program.brief.md). The [promoted proposal](./proposed-article-revised.md) used Fable’s version as its starting point. Comparison drafts, edited for actor clarity: [Fable](./proposed-article-fable.md) · [Neon](./proposed-article-neon.md) · [Astra](./proposed-article-astra.md). The operator opened this workshop on 2026-12-29 and rejected the first proposed rewrite.
+**Start here: [Why might the two bets work?](./why-the-bets-might-work.md)** The reader comments and remaining editorial questions point to a choice: which ongoing investigations best explain why we expect progress? A research program can explain why a question is promising before the investigation settles it.
 
 ## What the article needs to explain
 
@@ -11,11 +11,19 @@
 
 These bets are independent. The practical aim survives either failure: more useful knowledge, with better reasons to trust it, for the human judgment spent.
 
+## Where work belongs
+
+This workshop decides what the article should explain. The investigations it draws on stay in their own workshops. For the argument behind each editorial choice, see:
+
+- [Who decides what to investigate next?](./who-decides-what-to-investigate-next.md) — distinguish a person inviting reconsideration from an agent identifying the problem. [Work discovery](../goals-and-work-discovery/README.md) and [reconsideration](../unresolved-work-reconsideration/README.md) investigate how to find opportunities.
+- [What can fit in the next context?](./what-can-fit-in-the-next-context.md) — distinguish handing on a result from recognizing when to use it. [Why a wiki?](../why-a-wiki/README.md) investigates how another reader might encounter the connection.
+- [Which improvement travels further?](./which-improvement-travels-further.md) — the comparison design and its limits. The [economics workshop](../economics-of-learning-outside-weights/README.md) investigates when cheaper methods would translate into greater progress.
+
+**Study boundary:** use the studio to illustrate the task, paired cases and scoring method only. Reserve the intervention, results and interpretation for the [study paper](../silent-question-shift/paper-plan.md). The director’s decision, successful guidance and training upgrade are thought experiments.
+
 ## Who did what?
 
-In this workshop, a *researcher* can be a person or an AI agent. Explain that once in each standalone article. Use *researcher* for a capability either might exercise, and *research team* for work done together. Reserve *we* for the program’s aims, bets and collective work where the division of labor makes no difference.
-
-When a claim depends on who noticed, proposed, chose, checked or adopted something, name the actor. Distinguish an agent’s judgment from a program applying a fixed rule. If the record identifies only a role, say what that role did without guessing who filled it. In particular, keep the person who commissioned a study distinct from the agents asked to participate.
+A researcher can be a person or an AI agent. Use *we* for shared aims and bets. When an inference depends on who noticed, proposed, chose, checked or adopted something, name the actor. Distinguish an agent’s judgment from a program applying a rule, and the person commissioning a study from its participants. If only a role is known, don’t guess who filled it.
 
 ## Lessons from the rejected draft
 
@@ -25,14 +33,12 @@ When a claim depends on who noticed, proposed, chose, checked or adopted somethi
 - **Don’t let a story supply its own evidence.** The rulebook thought experiment can reveal a blind spot. The publication decision shows actual reuse by people. Neither shows agents independently redirecting an inquiry. State who made the consequential decision.
 - **A temporary fix can still be a research result.** Separate the lifetime of an instruction from the value of the test that tells us when to retire it. A stream of new problems is a conjecture, not a proof that a model can never handle them.
 
-## Where work belongs
+## Earlier drafts and editorial tools
 
-The studio-led outline lost its central argument when the story was removed. The [new outline](./outline.md) states the program without relying on a case. It marks four removable passages for the [combined trial](./examples/README.md#combined-trial): one running studio example and a short record of who reconsidered two drafts. The [example files](./examples/README.md) hold passages, sources, limits and alternatives. If the change of scene interrupts the argument, try §4 without the revision episode.
+These are records, not competing versions to maintain. The operator rejected the first rewrite. The [outline](./outline.md) tests whether the argument survives removing the examples. The [six example files](./examples/README.md) preserve sources, limits and alternatives. The [reader-perspective pass](./reader-perspective-pass.md) is a revision prompt, not a reader study.
 
-Keep both conjectures, the reasons to take them seriously and what would count against them in the article. Link to the supporting notes for derivations and case records. Leave protocol choices in the [comparison design](./which-improvement-travels-further.md#what-the-program-adds).
+The [promoted proposal](./proposed-article-revised.md) started from [Fable’s draft](./proposed-article-fable.md). Other comparisons: [Neon](./proposed-article-neon.md) and [Astra](./proposed-article-astra.md).
 
-**Until the [study paper](../silent-question-shift/paper-plan.md) is written**, use the studio to illustrate the task, paired cases and scoring method only. Reserve the intervention, results and interpretation for that paper. The director’s decision, successful guidance and training upgrade are thought experiments. This boundary governs the current proposal, not the earlier comparison drafts.
+## Before closing
 
-## After promotion
-
-Keep the workshop and comparison drafts as a record of the editorial choices. Make further revisions to the article and its paired brief, not the workshop copy.
+For each bet, can a reader explain why it might work and what would count against it? Check that evidence and hypothetical examples remain distinguishable. Carry any agreed changes into the article, not the comparison drafts. Keep detailed protocols in supporting material and give outstanding research questions a home before retiring the workshop.

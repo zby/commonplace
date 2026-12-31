@@ -6,7 +6,7 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
-- [Can agents close the learning loop for open-ended research?](./research-program/README.md) — Write the [examples](./research-program/examples/README.md) first, then build the research program article around the ones that work.
+- [The Commonplace research program](./research-program/README.md) — [Why might the two bets work?](./research-program/why-the-bets-might-work.md) Which ongoing investigations should the article explain?
 
 - [The economics of learning outside the weights](./economics-of-learning-outside-weights/README.md) — When would agents learn faster or at lower cost by revising shared notes and programs than by updating model weights?
 
