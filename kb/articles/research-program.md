@@ -45,7 +45,7 @@ source_notes:
 
 We’re making two bets:
 
-1. **A research system built around a fixed model could direct its own inquiry.** Today people direct the research at Commonplace. Even without further training, agents could change how they divide the work, reorganize findings in the wiki and revise the software they use to test ideas. We think they could develop and criticize theories about how this whole system works and use them to decide what to investigate next. People could still supply purposes, problems and objections without having to make each successive intellectual advance.
+1. **A research system built around a fixed model could direct its own inquiry.** Today people direct the research at Commonplace. The model is only one part of the system. Agents could divide the work differently, reorganize findings in the wiki and revise the software they use to test ideas. We think they could develop and criticize theories about how the system works and use them to decide what to investigate next. People could still supply purposes, problems and objections without having to make each successive intellectual advance.
 
 2. **Even if training continues, learning outside the model’s weights could eventually matter more.** Suppose a team discovers a better way to test a theory. It could train its model to use the test or pass it on in text: an explanation in the wiki and the source code of a program that runs it. With sufficiently capable starting models, we think teams will make more research progress by improving that shared body of text than by training those models further.
 
@@ -59,15 +59,15 @@ Why spend human effort writing down how to do research if machines can discover 
 
 But who writes the next entry? An agent could propose a hundred ways to detect a flaw in an argument, test them on past cases and write down the best one. The result of all that computation might be a single sentence. On [our reading](../theory/the-bitter-lesson-selects-production-methods-not-representational.md), Sutton’s argument concerns how the system discovers a method. It leaves open whether the system should retain what it learns in text or in model weights.
 
-What if we used more computation to [automate the work of organizing the wiki](../theory/the-bitter-lesson-may-favor-automating-knowledge-organization.md)? Agents could study which comparisons exposed mistakes and use what they find to regroup years of earlier reports. But as the wiki grows, finding the right comparison might become harder than making it afresh.
+The same reasoning applies to [organizing the wiki](../theory/the-bitter-lesson-may-favor-automating-knowledge-organization.md). Why should people have to anticipate which findings belong together? Agents could study which comparisons exposed mistakes and use what they discover to regroup years of reports. A new arrangement might reveal problems nobody thought to investigate when the reports were written.
 
-Could our own research team put more computation to good use? Commonplace is one person working with AI agents. We already have more investigations worth trying than we can afford to run. Our [unresolved frontier](../reference/definitions/unresolved-frontier.md) is the work our team can take up now, whether a person or an AI agent takes the next step.
+At Commonplace, one person works with AI agents. We already have more investigations worth trying than we can afford to run. We call the work we can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md), whether a person or an agent takes the next step.
 
 Suppose a new finding calls into question an assumption we’ve relied on in dozens of notes. We could ask agents to review all those arguments in parallel. Each agent can [report an objection without changing the note](../reference/review-architecture.md). Who will decide which objections deserve investigation?
 
 <span class="pull-quote">If a hundred AI agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read.</span>
 
-Agents could try to refute one another’s objections and show us which of our decisions we’d have to reconsider if an objection held up. They might still share a blind spot. By studying the objections we later wish we’d pursued, could they [improve on the review methods we gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md)? That’s how we hope to turn more computation into [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md).
+Agents could try to refute one another’s objections and show us which decisions we’d have to reconsider if an objection held up. They might still share a blind spot. When a mistake comes to light, could they trace why they missed it and [improve on the review methods we gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md)? The measure of progress here is [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md).
 
 ## What do we gain by expressing discoveries in text?
 
@@ -96,7 +96,7 @@ Our records don’t tell us who first thought of the booking test. Could an agen
 
 AI researchers Khurram Javed and Richard Sutton [argue for continuing to update model weights](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Sergey Levine gives [another reason to update the weights](../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#quotes): what we learn today can change how we understand an earlier experience. Could agents using a fixed model [develop concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) and recognize which earlier conclusions to reconsider?
 
-### Discovering a distinction nobody supplied
+### Discovering a new distinction
 
 Suppose a fixed model can only recombine familiar ideas. [A team can still discover a distinction it could already express](../theory/recombining-familiar-concepts-can-yield-a-new-distinction.md). Everyone understands deadlines. Which deadline matters for the warning about the stool?
 
@@ -120,7 +120,7 @@ That suggests a new test: *Find two cases where the right answer stays the same 
 
 ## Who directs the next investigation?
 
-We supplied two decisive ideas in these stories: grouping reports by departure time and questioning a perfect score. Who would think to ask the director when every test was passing?
+In telling these stories, we supplied two decisive ideas. Would the agents have thought to group the reports by departure time? Who would have thought to ask the director when every test was passing?
 
 In [one review at Commonplace](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), an agent made 21 local repairs to two drafts about how new concepts arise. Then the person directing the review asked what the first draft was supposed to establish. The team separated two questions: what can a model do on its own, and what can a search guided by that model do? Some claims the team had been carefully qualifying could now be dropped.
 
@@ -128,11 +128,15 @@ At that person’s request, two agents independently reconsidered the original d
 
 We want agents to decide [which problems deserve investigation](../theory/open-ended-improvement-allocates-search-before-evaluation.md) before they know what they’ll find. We’d say they had closed the loop if they could pursue those problems, invent and test new methods, reject bad changes and put useful ones to work, then reconsider their own criteria in light of what they discover.
 
-Suppose we could afford to pursue every worthwhile investigation we see today. How many new ones would the agents uncover along the way? Could they get better at finding research problems by studying how they found or missed earlier ones? We haven’t demonstrated that agents can sustain this kind of open-ended inquiry. We keep a list of [what still depends on people](../theory/questions/what-gaps-remain-in-our-learning-loop.md).
+Suppose we could afford to pursue every worthwhile investigation we see today. How many new ones would the agents uncover along the way? Could they get better at finding problems by studying the ones they missed? We haven’t demonstrated that agents can sustain this kind of open-ended inquiry. We keep a list of [what still depends on people](../theory/questions/what-gaps-remain-in-our-learning-loop.md).
 
 ## When might revising text beat further training?
 
-Andrej Karpathy has proposed a [“cognitive core”](../sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md#quotes): a model that retains strategies for thinking and looks up much of what it needs to know. We’re interested in how far that division of labor can go. Could an agent look up better ways to think, too? Where one model needs training on many examples, a stronger model might read the note about the stool and devise a test for an entirely different problem.
+Suppose the team discovers a better way to test its own conclusions. How should the next investigator acquire it? By reading the wiki, by using a model trained on the discovery, or both?
+
+Andrej Karpathy has proposed a [“cognitive core”](../sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md#quotes): a model that retains strategies for thinking and looks up much of what it needs to know. Could an agent look up better ways to think, too?
+
+Our hunch is that as models acquire more general skills, much of what remains to be learned will be specific to the team’s work. The ability to find counterexamples might serve a team for years, while the tests it devises change weekly. Where one model needs training on many examples, a stronger model might read the note about the stool and recognize the same blind spot in a different test.
 
 Why not train the stronger model too? One consideration is [how often the team uses a method before revising it](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md). For a handful of uses, a few sentences may cost less than training. But a test that lasts only a day might run a million times. Wouldn’t training pay then?
 
@@ -146,7 +150,7 @@ For a check we can specify exactly, we have a third option: write a program. Sup
 
 Under these assumptions, [training can be cheapest only for an intermediate number of uses](../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md). A stronger model might need less explanation to apply the note and fewer attempts to write a reliable program. Training may get cheaper too. But if we can check a change to the booking test locally while a model update still requires checks across many tasks, the range where training wins could shrink.
 
-The table compares costs for one method. Our bet concerns what a team with a research budget can discover. If a short explanation suffices, the team could use the computation it would have spent on training to check earlier investigations for the same blind spot. We’re betting that enough of those leads will pay off to outweigh the gains from further training.
+The table compares costs for one method. Our bet concerns what the team discovers with the resources it saves. Instead of training on each revision, it could check earlier investigations for the same blind spot. Will enough of those leads pay off to outweigh the gains from further training?
 
 Sometimes training will win. Imagine a team finds a short instruction that helps agents distinguish a useful warning from a reason to change a verdict. A model developer uses the discovery to improve training. The team can now try the new model on fresh cases, with and without the instruction.
 
@@ -162,7 +166,7 @@ Agents directing their own research might revise particular tests too often to j
 
 How many useful conclusions survive independent scrutiny and help later work? Compare each restricted team with the one that can use both routes. With stronger starting models, we expect the team that can’t pass on new explanations and programs to fall further behind than the team that can’t update weights. If losing weight updates hurts more across successive generations of stronger models, we’d reconsider.
 
-Even if both bets fail, our practical aim stands: more useful knowledge, with better reasons to trust it, for the human judgment we spend. A team that can show us how it reached a conclusion, what it tested and where it might be wrong would already be worth building.
+Even if both bets fail, our practical aim stands: more useful knowledge, with better reasons to trust it, for the human judgment we spend. We’d be glad to have a system that helps us build on earlier investigations, spot what we overlooked and check the reasons for our conclusions.
 
 **When our present methods have answered every question we thought to ask, who will discover what we missed?**
 
