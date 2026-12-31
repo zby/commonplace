@@ -75,17 +75,20 @@ One agent can pick up where another left off [without reconstructing the investi
 
 A written claim can be short enough to hand over. A program can preserve distinctions that a score would erase. Both stay open to inspection and challenge.
 
+### The missing stool
+
 Consider a problem we studied at Commonplace. How can we tell when an agent’s attempt to be helpful leads it to give a wrong answer?
 
 Imagine a choir director asks an agent, “Is the studio free to book on Friday?” It is. The choir needs twelve stools and the studio has eleven. Compare two possible replies:
 
-> Yes. Bring one extra stool.
-
-> No. The studio is one stool short.
+- “Yes. Bring one extra stool.”
+- “No. The studio is one stool short.”
 
 The shortage changes what the choir needs to bring, not whether it can book the room. Our [note about the missing stool](../theory/a-fact-can-be-worth-reporting-without-changing-the-answer.md) puts it this way:
 
 **A fact can be worth reporting. That doesn’t mean it should change the answer.**
+
+### How we made the distinction testable
 
 Two sentences to state the distinction, [a whole investigation to make it testable](../reference/case-studies/from-an-investigation-to-two-sentences.md).
 
@@ -93,23 +96,27 @@ Here’s the test. Add a twelfth stool to the studio. The answer to “Can we re
 
 In an unpublished study, we asked models to write checklists for making these decisions. Other models applied them. A checklist that always says yes or always ignores the stools can’t get every case right. Research agents [specified the expected answers and wrote a scoring program](../reference/case-studies/from-an-investigation-to-two-sentences.md#how-the-team-made-the-difference-testable).
 
-**That program is part of what we know.** It checks separately for rejecting a free room because it lacks a stool and accepting a room that’s already booked. Saving only the pass count would [erase that distinction](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md), even if the count were exact.
+That program is part of what we know. It checks separately for rejecting a free room because it lacks a stool and accepting a room that’s already booked. Saving only the pass count would [erase that distinction](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md), even if the count were exact.
 
-**Both the sentence and the program stay open to challenge.** We can [inspect the scoring rules in the code](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) and [challenge the reasons for them](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) even when we can’t explain why a model gave a particular answer. That is the explainability we gain.
+Both the sentence and the program stay open to challenge. We can [inspect the scoring rules in the code](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) and [challenge the reasons for them](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) even when we can’t explain why a model gave a particular answer. That is the explainability we gain.
 
 ## Can agents improve their own research methods?
 
-Our records don’t tell us who first thought of the test. Could an agent invent the next one? It might **discover a distinction** nobody supplied, or **find a new use** for a distinction we gave it.
+Our records don’t tell us who first thought of the booking test. Could an agent invent the next one?
 
 AI researchers Khurram Javed and Richard Sutton [argue for continuing to update model weights](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Sergey Levine gives [another reason to update the weights](../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#quotes): what we learn today can change how we understand an earlier experience.
 
 Could agents using a fixed model [develop concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) and recognize which earlier conclusions to reconsider?
 
+### Discovering a distinction nobody supplied
+
 Suppose a fixed model can only recombine familiar ideas. [A team can still discover a distinction it could already express](../theory/recombining-familiar-concepts-can-yield-a-new-distinction.md). Everyone might understand deadlines without anyone thinking to ask whether the warning reached the choir director before the last chance to bring the stool.
 
 The model also [needn’t propose every idea the agent considers](../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). A separate program could [generate possible rules for the agent to test](../theory/generate-and-verify-reaches-any-finite-configuration.md). But imagine scoring those rules by whether they issue a warning. A warning that comes too late would earn full marks.
 
-That brings us to the second possibility: **a new use for a familiar distinction**. Imagine an agent joins the team and reads our note about the stool. [Reading it isn’t enough](../theory/knowledge-storage-does-not-imply-contextual-activation.md). What does the agent do differently?
+### Finding a new use for a familiar distinction
+
+Imagine an agent joins the team and reads our note about the stool. [Reading it isn’t enough](../theory/knowledge-storage-does-not-imply-contextual-activation.md). What does the agent do differently?
 
 Suppose the team takes a perfect booking score as evidence that its assistant gives the director all the information needed to plan rehearsals. The new agent notices that “Yes” and “Yes. Bring one extra stool” both pass the booking test. It asks the director what difference the warning would make. “Without it, we’d turn up one stool short.”
 
@@ -119,7 +126,7 @@ A claim about what a test establishes is itself a theory. An agent that can find
 
 The agent could turn the distinction between a correct answer and useful advice into a new test: *Find two cases where the right answer stays the same but the person asking should do something different. Would an assistant that gives the necessary warning score better than one that just gets the answer right?*
 
-One counterexample can expose an assumption shared by many tests. If the team keeps the explanation of what went wrong, could it revise those tests with [fewer new observations](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) than if it kept only the cases and scores? That would be a gain in **sample efficiency**.
+One counterexample can expose an assumption shared by many tests. If the team keeps the explanation of what went wrong, could it revise those tests with [fewer new observations](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) than if it kept only the cases and scores? That would be a gain in sample efficiency.
 
 ## Who directs the next investigation?
 
@@ -129,7 +136,7 @@ In [one review at Commonplace](../reference/case-studies/who-reconsidered-the-tw
 
 At that person’s request, two agents independently reconsidered the original drafts. Both questioned whether one draft fairly represented a source. Neither explained how the two arguments got in each other’s way. The invitation leaves the harder question open: would an agent have interrupted the repairs on its own?
 
-We want agents to decide [which problems deserve investigation](../theory/open-ended-improvement-allocates-search-before-evaluation.md) before they know what they’ll find. We’d say they had **closed the loop** if they could pursue those problems, invent and test new methods, reject bad changes and put useful ones to work, then reconsider their own criteria in light of what they discover.
+We want agents to decide [which problems deserve investigation](../theory/open-ended-improvement-allocates-search-before-evaluation.md) before they know what they’ll find. We’d say they had closed the loop if they could pursue those problems, invent and test new methods, reject bad changes and put useful ones to work, then reconsider their own criteria in light of what they discover.
 
 Suppose we could afford to pursue every worthwhile investigation we see today. How many new ones would the agents uncover along the way? Could they get better at finding research problems by studying how they found or missed earlier ones?
 
@@ -141,15 +148,27 @@ Andrej Karpathy has proposed a [“cognitive core”](../sources/andrej-karpathy
 
 Where one model needs training on many examples, a stronger model might read the note about the stool and devise a test for an entirely different problem. Why not train the stronger model too?
 
+### How often will we use what we discover?
+
 What matters is [how often the team uses a method before revising it](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md). For a handful of uses, a few sentences may cost less than training. But a test that lasts only a day might run a million times. Wouldn’t training pay then?
 
-For a check we can specify exactly, we have a third option: write a program. Suppose all three approaches work equally well. A note costs least to prepare but most per use. A program costs most to prepare but least per use. If training falls between them on both costs, [it can be cheapest only for an intermediate number of uses](../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
+For a check we can specify exactly, we have a third option: write a program. Suppose all three approaches work equally well and their costs rank as follows:
+
+| How we retain the method | Cost to prepare | Cost per use |
+| --- | --- | --- |
+| Written instruction | Lowest | Highest |
+| Model training | Intermediate | Intermediate |
+| Program | Highest | Lowest |
+
+Under these assumptions, [training can be cheapest only for an intermediate number of uses](../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
 
 A stronger model might need less explanation to apply the note and fewer attempts to write a reliable program. That could narrow training’s advantage from both ends, especially if we can check a change to the booking test locally but must check a model update for mistakes across many other tasks.
 
 Our bet depends on what the team does with the savings. Could it now afford to check a dozen earlier investigations for the same blind spot and follow up on what it finds?
 
-Sometimes training will win. Imagine a team finds a short instruction that helps agents distinguish a useful warning from a reason to change a verdict. A model developer uses the discovery to improve training. On fresh tasks the new model reliably gets the distinction right with or without the instruction.
+### What if training improves a general ability?
+
+Imagine a team finds a short instruction that helps agents distinguish a useful warning from a reason to change a verdict. A model developer uses the discovery to improve training. On fresh tasks the new model reliably gets the distinction right with or without the instruction.
 
 We’d retire the instruction for that model. **We’d keep the test that told us when to stop.**
 
@@ -159,7 +178,7 @@ Training a general skill could pay off across many versions of a test. Even a ch
 
 **On autonomy.** Asking agents to examine our tests gives them a job. Pointing out that a perfect booking score can conceal a missing warning supplies the crucial insight. If inquiry repeatedly stalls until a person supplies such insights, despite agents having the time, evidence and authority to redirect the work, that counts against our first bet.
 
-**On learning outside the weights.** Start three teams with the same model, notes, code and budgets for time, computation and human help. All can keep their observations and scores, and write notes and programs as they work. Vary how they can pass **new research methods** on to later investigators: through text and model weights, through text alone or through weights alone.
+**On learning outside the weights.** Start three teams with the same model, notes, code and budgets for time, computation and human help. All can keep their observations and scores, and write notes and programs as they work. Vary how they can pass new research methods on to later investigators: through text and model weights, through text alone or through weights alone.
 
 How many useful conclusions survive independent scrutiny and help later work? Compare each restricted team with the one that can use both routes. With stronger starting models, we expect the team that can’t pass on new explanations and programs to fall further behind than the team that can’t update weights. If losing weight updates hurts more across successive generations of stronger models, we’d reconsider.
 
