@@ -1,21 +1,21 @@
 ---
-description: "Break-even comparison of keeping a method in a note, in model weights or in a program. Gives the program cost below which training is never the cheapest route and bounds the share of versions worth training in."
+description: "Compare the costs of keeping a method in a note, in weights or in code. Derives when training is never uniquely cheapest and bounds the share of versions that repay training."
 type: types/note.md
 traits: [title-as-claim, has-comparison]
 tags: [learning-theory, continual-learning]
 ---
 
-# Cheap programs can leave no range of uses where training is cheapest
+# Training is cheapest only for use counts between its break-even points with notes and programs
 
-A team finds a better method and wants later agents to use it. It can explain the method in a note, train it into the model or write a program that applies it. These are the three [representational forms](./definitions/representational-form.md) in which a system can retain a change.
+A team finds a better way to spot duplicate invoices. It could write a note for agents to consult, train the model to spot duplicates or write a program to flag them. Which costs least depends on how many invoices the team will check before it revises the rule.
 
-A note is cheap to write and costly to use. A program is costly to write and cheap to run. Training usually sits between them. **If programs become cheap enough to write and check, training is the cheapest route for no number of uses.** The cost of training does not have to rise for this to happen.
+With the illustrative costs below, the note is cheapest for 5 invoices, training for 20 and the program for 100. Training costs more to set up than the note but saves enough per invoice to break even at 10 invoices. The program costs more to set up than training but costs less per invoice. It breaks even with training at 50.
 
-This note states the comparison, the condition and what each premise contributes. It reports no measured costs.
+Cheaper notes raise the lower threshold. Cheaper programs lower the upper one. **When the thresholds meet or cross, no number of uses makes training uniquely cheapest.** Training itself need not get any more expensive.
 
 ## The comparison
 
-Price the *additional* resources each route consumes over the same base system. Let $F_j$ be the one-time cost of preparing, integrating and checking a version of the method by route $j$. Let $c_j$ be the mean cost per use, including finding the method, model calls, execution, checks and repairs. Let $n$ count uses of this version before it is revised or retired, across all users. With constant costs, the total is
+To compare these [representational forms](./definitions/representational-form.md), price only the resources each route adds to the same base system. Let $F_j$ be the one-time cost of preparing, integrating and checking a version of the method by route $j$. Let $c_j$ be the mean cost per use, including finding the method, model calls, execution, checks and repairs. Let $n$ count uses of this version before it is revised or retired, across all users. With constant costs, the total is
 
 $$
 C_j(n)=F_j+n c_j.
@@ -30,55 +30,61 @@ What matters is the number of uses [between revisions](./learning-in-several-for
 | Write and check a program | 81 | 1 | 101 | 181 |
 | The same program, cheaper to produce | 41 | 1 | 61 | 141 |
 
-The units are illustrative. With the first three rows, the note is cheapest below 10 uses, training between 10 and 50 and the program above 50. Replace the third row with the fourth. At 10 uses all three routes cost 51. Below 10 the note is cheapest, and above 10 the program is. Training is no longer cheapest anywhere.
+The last row changes only the cost of producing the checked program. Now all three routes cost 51 at 10 uses. Below 10 the note wins. Above 10 the program wins.
 
-## The condition
+## Where the thresholds meet
 
-Write T for the note, W for weights and P for the program. Suppose $F_T<F_W$ and $c_T>c_W>c_P$. Training beats the note only after
+Write T for the note, W for weights and P for the program. Suppose the note costs least to prepare and the program costs least to use:
 
 $$
-n_0=\frac{F_W-F_T}{c_T-c_W}
+F_T<F_W<F_P,\qquad c_T>c_W>c_P.
 $$
 
-uses. If the program costs no more than training at $n_0$, it stays cheaper for every larger $n$, because it costs less per use. So training is never uniquely cheapest when
+Divide the extra preparation cost by the saving per use to get each break-even point. Training beats both alternatives exactly when
+
+$$
+\underbrace{\frac{F_W-F_T}{c_T-c_W}}_{\text{break-even with the note}}
+< n <
+\underbrace{\frac{F_P-F_W}{c_W-c_P}}_{\text{break-even with the program}}.
+$$
+
+Call the lower threshold $n_0$. The upper threshold falls to $n_0$ or below when
 
 $$
 F_P \le F_W+(c_W-c_P)\,n_0 .
 $$
 
-For continuous expected uses this is the exact boundary. For whole numbers of uses it is sufficient. In the table, $n_0=10$ and the bound is $31+1\times 10=41$.
+In the example, the program need only fall to $31+1\times 10=41$, not all the way to the training cost of 31. If $F_P\le F_W$, the program already beats training at every positive use count. For whole numbers of uses, even distinct thresholds leave no winning count if no integer lies strictly between them.
 
-Two changes move a system toward the condition without touching the cost of training. A lower $F_P$ satisfies the inequality directly. A lower $c_T$ or $F_T$ raises $n_0$, which raises the bound. A system whose agents get better at writing and checking programs, or at finding and applying notes, moves in both directions.
+Holding other costs fixed, lowering either the setup or the per-use cost of the note raises $n_0$. Lowering either cost of the program reduces the upper threshold. Improvements to both narrow the range from both ends.
 
-## How many versions can repay training?
+## Where the comparison changes
 
-The condition concerns one version. A second argument concerns a whole investigation. Suppose it produces $V$ independent versions of methods, which get $U$ uses in total. Suppose training in any version costs at least $a>0$ more than the cheapest other way to keep it and saves at most $b>0$ per use. A version worth training in then needs at least $a/b$ uses. There are only $U$ uses to share, so
+**Who notices when to use the method?** The invoice checker runs on every invoice. Contrast a support agent noticing that a complaint points to a product defect. A program might investigate the defect once called, yet need a model to recognize the occasion. The model already reading the complaint might make that judgment in the same pass. If this costs less than calling the program, $c_W<c_P$ and frequent use favors training rather than code.
+
+**Which routes meet the quality target?** A retrieved note [need not change what the agent does](./knowledge-storage-does-not-imply-contextual-activation.md). A program might need to ask a model [narrow questions with supplied alternatives](./language-models-for-bounded-judgments-form-an-emerging-category.md). Count those calls. If no available program meets the target, only the comparison with the note remains.
+
+**What does one investment buy?** One training run may teach many methods or an ability that transfers to later versions. Charging the full run to each version overstates training costs. Conversely, replacing the base model may require training again while the same notes and programs still work. Compare the same set of tasks over the same period, including the cost of [rechecking dependent parts](./localized-retention-pays-where-change-is-sparse-in-a-matching.md) after changes.
+
+## How many versions repay training?
+
+For independently priced versions, count how many fall inside their own winning intervals. A version used too rarely loses to the note. One used too often loses to the program. When the thresholds cross, both can beat training at the same use count.
+
+Even without the distribution of uses, the comparison with notes alone gives an upper bound. Suppose $V$ versions get $U$ uses in total. For each version, training costs at least $a>0$ more to set up than a note and saves at most $b>0$ per use. Each version that repays training needs at least $a/b$ uses. Together they cannot consume more than $U$, so
 
 $$
-\text{share of versions worth training in}\le \min\left(1,\frac{bU}{aV}\right).
+\text{share of versions that repay training}\le \min\left(1,\frac{bU}{aV}\right).
 $$
 
-The bound falls when versions multiply faster than uses. It concerns the **number** of versions. One trained skill could still account for most uses or most of the value.
+This rules out training every version only when the mean $U/V$ is below $a/b$. It bounds the share of **versions**, not of uses or value. One trained skill could account for most of either.
 
-## What each premise contributes
+## Conjecture: better models narrow the training range
 
-**A program costs less per use than a trained model.** This holds when the program replaces the model call. A use has two parts: recognizing that the method applies and applying it. When one program calls another, the author decided once that the method applies. If a model must notice the occasion on each use, that cost appears on every route, and a model that is already running may apply a trained method in the same pass at almost no added cost. Then $c_W$ can fall below $c_P$ and the condition does not apply.
+Better models might apply shorter notes reliably and produce checked programs with less work. They might also make weight updates cheaper. I expect the first two savings to outweigh the third for most recurring procedures that admit all three routes and initially favor training at some use counts.
 
-**All three routes meet the quality target.** For a method that can be stated exactly, this premise favors the program. A model applies a rule with some error rate. Establishing that a trained model still applies it after a later update is a cost that belongs in $c_W$ or $F_W$. For a note, the premise is hardest to meet, because [stored knowledge is not reliably activated](./knowledge-storage-does-not-imply-contextual-activation.md).
+To test this, select such procedures before upgrading the model. Hold the tasks and quality targets fixed, reprice all three routes and count the whole numbers of uses at which training is uniquely cheapest. If that count stays the same or grows for at least half the procedures, the prediction fails for that set. One reason might be that checking the specification, not writing the code, accounts for most of the program cost.
 
-**A program exists.** Many methods need judgment on each use. No program alone meets the quality target for them, and training stays cheapest above $n_0$. A program that fixes the steps and asks a model [narrow questions with supplied alternatives](./language-models-for-bounded-judgments-form-an-emerging-category.md) extends the program route to some of these methods. Its cost per use includes those calls.
-
-**Costs are constant and separable.** The model prices each version alone. It omits three things. One weight update can teach an ability that transfers to many later methods. A note competes with other notes for limited context, so $c_T$ can rise as a library grows. And a change to a note or program is cheap to check only when [few other units depend on it](./localized-retention-pays-where-change-is-sparse-in-a-matching.md).
-
-## What would count against it
-
-The condition is arithmetic. What can fail is its use as a prediction that training loses its range as models improve. Three observations would count against that prediction:
-
-- The cost of producing a checked program stops falling, or most of it turns out to be the cost of checking the specification.
-- Selective weight updates become cheap to make and to check, so that $F_W$ falls as fast as $F_P$.
-- Most frequently used methods turn out to need judgment that no program with narrow model calls can supply.
-
-The comparison also says nothing about [where the next research investment pays](./learning-in-several-forms-may-stay-competitive-as-compute-grows.md#scope). Training could be the least expensive route for few versions and still deserve most of the effort.
+This test does not decide [where the next research investment pays](./learning-in-several-forms-may-stay-competitive-as-compute-grows.md#scope). Training could be cheapest for few versions and still deserve most of the effort.
 
 ---
 
