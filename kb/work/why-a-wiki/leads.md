@@ -1,5 +1,7 @@
 # Cases and literature leads for [Why a wiki?](./README.md)
 
+**December 31: [Checks on later access](./checks-on-later-access.md).** Start with the missing stool. Full-text search by the example finds the later insight about deadlines. What could prompt someone who wasn't going to search? The record also tests whether search can reuse a guide writer’s words and counts possible return paths without shared editing. The [watch list](./checks-on-later-access.md#what-to-check-on-a-return-visit) is a proposal, not a scheduled job.
+
 These are starting points from the operator’s discussion, not a required sequence or a review of the literature.
 
 ## One exchange, two ways back to it
@@ -116,6 +118,41 @@ As a check against counting suggestions as use, I took the 67 link-first entries
 **Next evidence to seek:** a comparison that predates an explicit rule for recognizing new cases. Search for retrospective explanations of how readers chose the pair, not just for co-occurring filenames. For the correction question, vary the warning independently of who can edit the page.
 
 
+## Two different third cases
+
+A [workshop on revising claims](https://github.com/zby/commonplace/blob/18bc06b0e32fdaae01bba37b643ebc49fc00061d/kb/work/popperian-maintenance-episode/README.md#L13) asked whether review repeatedly turns claims about how things work into advice about how to investigate them. It called this change *genre drift* and reported two revisions. The question gave readers a direction to look in. It did not say how to count a revision that changed the kind of claim but also made it more demanding.
+
+- [One record](https://github.com/zby/commonplace/blob/15501249dfb964e98a51d6cdc6bafcaeab22eb5c/kb/work/popperian-maintenance-episode/third-episode-criterion-note-reframed.md#L18) called itself the third case. A note that had dismissed certain exceptions now told readers what to check before dismissing them. Its author stressed that the revision required **more** checks.
+- [A later record](https://github.com/zby/commonplace/blob/8b1b6ee9632921f2e6088103a90e3542db8f2f91/kb/work/popperian-maintenance-episode/adr-066-test-runs.md#L38) also claimed third place. A description of what an agent runtime consists of had become advice about what an analyst should distinguish.
+- The [later tally](../popperian-maintenance-episode/genre-drift-cohort-result.md) explicitly compared both records and noticed the conflicting counts. It went back to a defined series of 23 runs. Of 16 title changes, it classified five as drift, including two borderline judgments. The two early reports of a third case are not two additional votes to add to that tally.
+
+**Could the second writer have found the first report?** At the [parent of the later commit](https://github.com/zby/commonplace/tree/25895a9f7977a5516bd0d4c59efdd4c9cf3f8f56/kb/work/popperian-maintenance-episode), I ran `git grep -ilF` over tracked `kb/*.md` files, including subdirectories. Searching for `genre-drift` returned just the two workshop indexes and the earlier third case. Searching for `genre drift` returned only the first episode record. The local index linked to the earlier third case but described it as a revision of the rule about exceptions. Its entry for the drift question still said **two**. A reader who found the right question and trusted its count had no reason there to look for a third case.
+
+This is evidence of later comparison, not of recognition before naming. Both writers already had a name. We don't know what either read, whether they counted the same first two cases, or whether the earlier report was in the later writer’s checkout. Git establishes publication order, not a missed lookup.
+
+**What should a reader see beside an open question?** Try the decision the second writer faced: add the runtime example and report how many distinct revisions are now known, or explain why the count is uncertain. Give everyone search and the old index. Compare a corrected count alone with a list of the cases behind it. Include a second account of the same revision under a different title. Can readers distinguish another report from another case? Then show the same list by hand or by gathering references to the question automatically. If readers see identical lists, compare the work of keeping them complete, including what happens when someone mentions the question without linking to it. Neither method supplies the missing comparison with revisions that went the other way.
+
+### Who could find the answer after the count was corrected?
+
+The investigator who reconciled the counts did two things: published a separate tally and replaced the open question with a linked verdict. What did the second edit add? We can leave the tally intact and check which readers could have found it through backlinks alone.
+
+I compared the Markdown files directly inside the workshop directory [before](https://github.com/zby/commonplace/tree/faff75ab9380698ecf905f4fcb396084bd85bb59/kb/work/popperian-maintenance-episode) and [after](https://github.com/zby/commonplace/tree/b3ffb3242ba35f0d912aa58c8f6f80ed57d3d894/kb/work/popperian-maintenance-episode) the tally appeared. For each page I collected inline Markdown links, resolved relative paths and ignored fragments. Suppose each page displays the titles of pages that link to it. The tally’s title announces that the hypothesis was refuted. **Where would that title appear?**
+
+| Reader starts at | Tally appears in backlinks? | Why? |
+| --- | --- | --- |
+| First episode | Yes | The tally links to the proposed explanation. |
+| Run log, which contains one claim to third place | Yes | The tally links to the series it counted. |
+| Other claim to third place | No | The tally gives the filename in backticks. |
+| Workshop index, where the question was posed | No | The tally quotes the question but does not link to the index. |
+
+The [index edit](https://github.com/zby/commonplace/blob/b3ffb3242ba35f0d912aa58c8f6f80ed57d3d894/kb/work/popperian-maintenance-episode/README.md#L13-L15) put the verdict where readers had seen the question. It could also help someone starting at the third case the tally mentioned only by filename, **without adding a single backlink to that case**. The index already linked to it. A reader who opened that referring page could now see the verdict two lines below the link. A reader who saw only the referring line would see exactly the old text. These are possible routes, not observations of readers taking them.
+
+One level up, the [list of workshops](https://github.com/zby/commonplace/blob/b3ffb3242ba35f0d912aa58c8f6f80ed57d3d894/kb/work/README.md#L14) still called the question open. A [separate edit the next day](https://github.com/zby/commonplace/blob/303e20b0891ef6ef11e26198b022fbda0daa5166/kb/work/README.md#L16) corrected it. Someone choosing an open question to work on could have stopped at either summary. Updating one did not update the other.
+
+**A fairer alternative to rewriting the index:** let the tally’s author attach the verdict to the original question. Show it there and wherever the list of workshops displays that question’s status. Now a single contribution could reach both places without permission to rewrite either page. The author still has to identify the question, and someone must decide which verdict to display if another investigator disputes the tally. Search for `genre-drift` would also find the tally inside this workshop, provided the reader thought to check.
+
+For the next comparison, give the reader a job: choose an unresolved question, then justify the choice. Start some readers at the workshop list and some at an old case. Hold the verdict and its placement fixed when comparing a shared edit with an attached answer. On the author’s side, count how many places need attention when the verdict changes. On the reader’s side, check whether anyone starts work on a settled question or overlooks a live disagreement. If both do equally well, compare them with a verdict available only by search before crediting its placement.
+
 ## Questions from the first plan reviews
 
 Fable and Neon independently challenged the distinction between anticipated indexes and unforeseen links. Someone can invent a tag after seeing the exchange, too. Compare what each investigator can add, where a later reader can see it and who can revise it.
@@ -124,7 +161,7 @@ Fable and Neon independently challenged the distinction between anticipated inde
 - **Must anyone edit the original?** Keep the exchange immutable. Let a second investigator attach an annotation or publish a competing comparison with automatic backlinks. Now allow shared editing of the comparison page. What gets easier when a counterexample arrives? Test permission to change the original separately.
 - **When should nobody maintain a route?** Let a fresh investigator search repeatedly and synthesize an answer on demand. Count the cost of adding and repairing a route, how often it helps and how often a misleading route stops a search too soon. Allow a conclusion that no direct comparison for agents was found.
 
-Further leads from the reviews, not yet checked: Garfield on citation indexing, Shipman and Marshall on premature formalization, Conklin and Halasz on hypertext costs, Chen and Rada on hypertext experiments, Grudin and Poole on workplace wikis, and Kittur and Kraut on coordination costs.
+Further leads from the reviews: Garfield on citation indexing, Conklin and Halasz on hypertext costs, Chen and Rada on hypertext experiments. For grouping before naming, check [Shipman and Marshall](../../sources/shipman-marshall-formality-considered-harmful.ingest.md) and follow their reference to Marshall and Rogers on Aquanet. Look for a different reader interpreting the grouping, not just its author making it.
 
 ## First reading records
 
@@ -148,4 +185,12 @@ The operator supplied the following leads from a ChatGPT discussion. Check the o
 - [Russell et al., *The Cost Structure of Sensemaking*](https://www.markstefik.com/wp-content/uploads/2014/04/1993-Cost-Structure-of-Sensemaking.pdf) — what costs arise when investigators adopt and revise a representation?
 - [Suthers and Hundhausen, *Representational Guidance*](https://doi.org/10.1207/S15327809JLS1202_2) — distinguish changes in how people investigate from improvements in their conclusions.
 
-Prioritize **later access**: start with [Pirolli on choosing destinations](../../sources/pirolli-proximal-information-scent-distal-content.ingest.md), Garfield on citation indexes and Grudin and Poole on wiki maintenance. For comparison without a rule, check Gick and Holyoak (1983) against the [negotiation study](../../sources/analogical-encoding-and-knowledge-transfer-in-negotiation.ingest.md) and [retrieval experiments](../../sources/reviving-inert-knowledge-relational-retrieval.ingest.md). Distinguish comparing cases oneself from reading someone else’s comparison. Search the literature on book indexing, scholarly citation, technical documentation, hypertext trails, collaborative authoring, faceted classification and wiki navigation. Historical proposals by Bush, Engelbart and Nelson may clarify design intentions; look separately for evidence of use.
+### Questions parked after a first look at the papers
+
+These are reading leads, not support for a library claim. The three PDFs below still need separate source records before we rely on them in the KB.
+
+- [Gick and Holyoak, *Schema Induction and Analogical Transfer* (1983)](https://sites.lifesci.ucla.edu/psych-reasoninglab/wp-content/uploads/sites/273/2021/04/Gick_Holyoak1983_SchemaInduction.pdf), pp. 22–27, experiments 4 and 5. Separate **getting two relevant examples**, **being asked to compare** and **being given a principle**. Which comparison tells us whether reading another person’s observation helps? Check against the [negotiation study](../../sources/analogical-encoding-and-knowledge-transfer-in-negotiation.ingest.md) and [retrieval experiments](../../sources/reviving-inert-knowledge-relational-retrieval.ingest.md). Keep a single example as a control: asking readers to compare it with an irrelevant one might hurt them.
+- [Grudin and Poole, *Wikis at Work* (2010)](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/WikiSymSustainability.pdf), Orbit case and §§4.2, 4.3.2. Who keeps routes usable after the person doing the maintenance moves on? When a correction is missing, distinguish inability to edit from uncertainty about whether an edit would be welcome. Ask separately what contributors and later readers needed.
+- [Kittur and Kraut, *Beyond Wikipedia* (2010)](https://kraut.hciresearch.info/wp-content/uploads/kittur10-BeyondWikipedia.pdf), “Conflict” and “Discussion”. Would counting reversals of edits capture the cost of settling which explanation to keep? Look for corrections made without reversals and disagreements that never produced an edit. Don't equate agreement among editors with a reader finding a sound answer.
+
+For **later access**, compare [Pirolli on choosing destinations](../../sources/pirolli-proximal-information-scent-distal-content.ingest.md) with Garfield on citation indexes. Search the literature on book indexing, scholarly citation, technical documentation, hypertext trails, collaborative authoring, faceted classification and wiki navigation. Historical proposals by Bush, Engelbart and Nelson may clarify design intentions; look separately for evidence of use.
