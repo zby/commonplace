@@ -6,6 +6,21 @@ div[role="main"] table {
   overflow-x: auto;
 }
 
+/* Draw cell borders so a table reads as a grid against the page background. */
+div[role="main"] table {
+  border-collapse: collapse;
+}
+
+div[role="main"] table th,
+div[role="main"] table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+div[role="main"] table th {
+  background: rgba(var(--bs-primary-rgb), 0.08);
+}
+
 @media (max-width: 767.98px) {
   div[role="main"] table th,
   div[role="main"] table td {
@@ -18,9 +33,16 @@ div[role="main"] table {
 @media screen and (min-width: 768px) {
   div[role="main"] .pull-quote {
     display: block;
-    max-width: 52ch;
-    margin: 1.6em auto;
-    font: 1.3rem/1.45 Georgia, serif;
+    max-width: 34rem;
+    margin: 2rem auto;
+    padding: 1.1rem 0.5rem;
+    border-top: 1px solid rgba(var(--bs-primary-rgb), 0.45);
+    border-bottom: 1px solid rgba(var(--bs-primary-rgb), 0.45);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
     color: var(--bs-emphasis-color, inherit);
   }
 }
