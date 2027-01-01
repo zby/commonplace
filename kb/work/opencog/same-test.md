@@ -1,0 +1,7 @@
+# What does keeping the same test mean when the input format changes?
+
+A manager of a knowledge base for agents replaces the way it stores a relation. What should the maintainer do with examples and expected results that no longer pass? Leaving both untouched risks asking a different question. Updating both until the tests pass risks accepting a different answer. How can we tell which changes preserve a check that can still expose a broken handoff?
+
+[MeTTa-MOSES change 495](../../sources/feat-store-input-tables-in-column-major-forma-495.ingest.md) reports passing tests after changing the table layout. [The follow-up](../../sources/fix-complete-the-column-major-itable-migratio-498.ingest.md) reports that some readers still interpreted the table the old way. Its author reports restoring earlier expected scores. Do not treat either report as an independently reproduced result or infer the speed of a corrected system.
+
+Try a two-by-two example: a list of the reviewers assigned to each article becomes a list of the articles assigned to each reviewer. Preserve an asymmetric assignment so reversal can be observed even if everything has the right shape. A different encoding of the answer itself could require different literal output. What if the old expected result was wrong? Relate to the advice to keep the same tests in [the verifiability note](../../theory/verifiability-gradient.md). Preserve only what helps a reader tell which part of the test should move and why.
