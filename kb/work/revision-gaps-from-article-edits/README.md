@@ -3,8 +3,11 @@
 Posed by the operator on 2026-12-31.
 
 **Status:** the session of 2026-12-31 ran six experiments and five coordination
-rounds. The current state is in [gaps.md](./gaps.md). The workshop stays open
-pending the operator's decisions listed there.
+rounds on the 21 later commits. On 2027-01-01 the operator extended the analysis
+to the 27 commits before them. The window is now 48 commits, 2026-12-24 to
+2026-12-31. No experiment was run on the earlier texts. The current state is in
+[gaps.md](./gaps.md), draft 5. The workshop stays open pending the operator's
+decisions listed there.
 
 ## Goal
 
@@ -14,9 +17,11 @@ them to locate gaps in the
 [automatic revision skill](../../instructions/cp-skill-automated-revision/SKILL.md)
 and in the other writing, review and editing procedures.
 
-The changes in scope are the 21 commits from `0eea6adfe` (2026-12-30) to
+The changes in scope are the 48 commits from `12b069fc7` (2026-12-24) to
 `9bd7a5f55` (2026-12-31) on `kb/articles/research-program.md`, plus the
-comparison article that was split out of it. Earlier history is background.
+comparison article that was split out of it. The original scope was the last 21,
+from `0eea6adfe` (2026-12-30). History before the article moved to
+`kb/articles/` is background.
 
 The working question for each change: who noticed the need (the operator, an
 agent, a review gate), and could an existing procedure have found or made the
@@ -59,13 +64,17 @@ deleted.
 
 ## Layout
 
-- `gaps.md`: the gap list, now draft 4, with proposed dispositions and the
+- `gaps.md`: the gap list, now draft 5, with proposed dispositions and the
   decisions left to the operator.
 - `COORDINATION.md`: the log of the coordinated exchange between persistent
   sessions. Round files: `fable-1.md` to `fable-6.md`, `astra-1.md`,
   `astra-3.md`, `astra-5.md`, and `neon-1.md` to `neon-5.md`.
 - `evidence/`: mined records (change ledger, operator requests from traces,
-  review and revise run records, procedure coverage map).
+  review and revise run records, procedure coverage map). The first three cover
+  the later 21 commits. Three companions cover the earlier 27:
+  `change-ledger-earlier.md`, `operator-requests-from-traces-earlier.md` and
+  `review-and-revise-runs-earlier.md`. `gaps.md` lists corrections to these
+  files.
 - `feedback/`: independent Workjig answers from Astra and Neon, with their
   briefs.
 - `proposals/`: five candidate texts by Neon, revised after experiments 1 to 3.
