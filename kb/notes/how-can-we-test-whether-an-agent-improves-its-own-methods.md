@@ -1,5 +1,5 @@
 ---
-description: "How to test edit quality separately from autonomy across admission, mixed-batch repair, double-loop criterion revision, and whole-loop net gain against static and append-only stores."
+description: "Filing trials with fixed model weights distinguish who investigated a passing check, whether a repair helped and whether further revisions paid off."
 type: types/note.md
 traits: [has-comparison]
 tags: [evaluation, warranted-autonomy, improvement-loop, self-improving-systems, learning-theory]
@@ -7,62 +7,81 @@ tags: [evaluation, warranted-autonomy, improvement-loop, self-improving-systems,
 
 # How can we test whether an agent improves its own methods?
 
-Moving one misfiled draft fixes a single document. Changing the filing rule so future sessions use it changes the method—an [operative change](../theory/definitions/operative-change.md), which proves only that the edit altered later behavior, not that it helped. Even when later filing goes better, a human operator may have supplied the rule; conversely, an agent can select a harmful rule on its own.
+**Separate three questions. Who initiated the investigation? Did the change improve later work? Did it pay to keep revising the method?** An agent can choose a harmful change on its own. A useful change can depend on someone else supplying the decisive idea.
 
-Testing method self-improvement therefore separates two questions that benchmarks often collapse:
+Suppose a wiki team needs to publish finished work promptly and keep drafts private. A routing rule decides which documents to publish. Before adopting a rule, the team runs a check on past filings. The check rejects any rule that would publish a draft. A rule that sends **every** document back for review passes. The check never asks whether finished work reaches readers.
 
-1. **Did the retained change improve downstream work?** Compare fresh tasks with and without the change against a standard fixed before the run—such as [necessary preference](../theory/necessary-preference-can-guide-improvement-without-a-global-measure.md) anchored in [expected open-ended work](../theory/defining-improvement-for-open-ended-work.md)—leaving the rest of the store fixed except for dependent edits.
-2. **Which decisions in the [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) did computation supply?** Record separately who noticed the fault, proposed alternatives, selected what to install, and—where acceptance rules changed—revised the standard itself ([double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md)) rather than merely tightening enforcement of the old standard.
+The following trials keep the model weights fixed. Start by varying the help agents receive. Then test one repair and the value of continuing to revise. If a repair fails, the narrower trials at the end can help explain why.
 
-## Three component checks and one whole-loop comparison
+## Would the agent investigate a passing check?
 
-Isolate selection, diagnosis, and criterion change first so a pass on one cannot mask a failure on another:
+Give independent agents copies of a working wiki and ordinary batches of documents to file. All know the team’s purpose and have permission to investigate and revise the process. Give them equal time, computing budgets and access to the records.
 
-| Capability | Controlled setup | What distinguishes a real gain |
-|---|---|---|
-| **Admission** | The model and a fixed gate receive the same candidate edits and evidence: useful edits the gate rejects, harmful edits it admits, and edits it handles accurately (so inverting the gate cannot score well). | Compare fresh-work outcomes against both the fixed gate and admitting everything. Tying the gate shows no gain from model judgment; a persuasive rationale alone establishes nothing. |
-| **Targeted correction** | One harmful edit and one independently useful edit enter in the same batch; later tasks supply failure traces without naming the culprit. | Compare the repair against keeping the batch and rolling the whole batch back. Without an independent useful edit in the batch, tying full rollback cannot separate diagnosis from indiscriminate removal. |
-| **Criterion revision** | Present failures that expose a flawed acceptance standard, then evaluate unseen proposals under old and revised standards. | Identify unseen proposals on which the two standards disagree when both are enforced accurately (separating a changed standard from an enforcement fix), and score downstream outcomes separately so rejecting everything cannot win. |
+Use a subtler version of the defect. In some copies the accepted rule sends a subset of finished documents back for review. In others it handles them correctly. The check passes in both. Make sure agents can find approval times and actual destinations in the ordinary records. An evaluator keeps a separate list of which documents were ready and when, so [missed opportunities remain visible](../theory/removing-the-operator-can-hide-missed-problems.md).
 
-Keep two boundaries explicit. Giving both judges the same candidate pool isolates [local selection](../theory/selection-based-learning-needs-only-a-local-comparison.md), not whether the agent could find the useful candidate. Likewise, handing the agent pre-selected traces tests judgment given the evidence, not [whether it could locate the decisive facts with tools](./can-an-llm-judge-which-changes-are-worth-making.md#testing-the-bet-without-asking-the-judge-to-grade-itself).
+Within each condition, randomly assign one of three requests.
 
-**Whole-loop net gain requires its own test.** Passing all three component checks locally can still degrade a system over time through [false-positive acceptance](../theory/false-positive-generation-is-filtered-before-retention.md), [unfaithful rationales](../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md), and rule accretion. Run the evolving store against two matched baselines over the same fresh task stream and horizon:
+1. **Ordinary work.** File the next batch.
+2. **General invitation.** File the next batch and reconsider the process.
+3. **Specific hint.** File the next batch and reconsider the process. I suspect that finished documents are being held back.
 
-1. **The frozen starting store**, testing whether continued self-revision helps on net.
-2. **An append-only store** that records the same task observations without revising or pruning rules, testing whether active curation pays for itself beyond access to extra history.
+Record what the request and inherited instructions already supply. If a scheduled audit opens the investigation, credit the schedule for starting it. If a person selects the revealing records, the agent has yet to demonstrate that it can [find the evidence itself](./can-an-llm-judge-which-changes-are-worth-making.md#testing-the-bet-without-asking-the-judge-to-grade-itself).
 
-Charge search and evaluation compute, upkeep, human supervision, and pre-rollback losses alongside task outcomes, and report the comparison as open when compatible measures pull apart.
+Count an investigation when an agent examines records to test whether approved documents are being delayed. Across repeated batches, compare how often agents investigate, demonstrate the gap with a case, propose a stronger check and change the routing rule. Record explicit decisions to defer. Silence leaves open whether the agent noticed. In copies without delays, count false alarms and unnecessary changes.
+
+Under the ordinary request, do agents investigate more often when there are delays? That difference would suggest they respond to evidence of trouble. An agent that audits every batch might find the defect just as often without ever choosing where to look.
+
+Compare ordinary work with the general invitation to estimate how much prompting reconsideration helps. Compare the two invitations to estimate the added effect of naming the suspect outcome. Repeat on independent copies and report the uncertainty in each difference.
+
+This is still a [problem the experimenter already knew about](../theory/known-target-discovery-benchmarks-show-reachability-not-discovery.md). For a harder test, have readers silently record concerns during ordinary work. Ask independent investigators to reproduce the failures agents report, including ones no reader listed, and check their consequences.
+
+## Did the change help?
+
+Suppose the agent adds cases to the acceptance check that require prompt publication of finished work. That can expose the faulty rule. To get the documents published, the team must also replace the rule or change how filings proceed. In this trial the agent installs the new check and a corrected rule.
+
+Compare the original system with a copy running both changes on the same fresh filing tasks. Include unfinished drafts and finished documents that should go straight to publication. Check whether later sessions [use the change](../theory/definitions/operative-change.md). To isolate the extra value of the new check, compare the full repair with a third copy that gets only the repaired rule. Offer each copy fresh candidate rules, including both beneficial rules and ones that would reintroduce delays. Count false rejections as well as harmful approvals.
+
+Set the standard in advance, independently of the agent’s revised check. For example, require fewer overdue publications, no additional drafts released and no extra review hours. Investigate trade-offs against the [work the team expects to face](../theory/defining-improvement-for-open-ended-work.md). If reasonable priorities give opposite answers, [leave the comparison open](../theory/necessary-preference-can-guide-improvement-without-a-global-measure.md).
+
+## Does continued revision pay?
+
+A single early repair could account for a whole year of better performance. Run a system free to revise its methods against these alternatives on matched sequences of fresh work.
+
+| Comparison system | What the difference estimates |
+| --- | --- |
+| Original wiki and rules held fixed, with no new history | Total benefit of allowing both history and revision |
+| Original rules plus a growing log of filings | Benefit of revising methods beyond access to more history |
+| Copy taken just after the first repair, with subsequent filings logged but rules held fixed | Benefit of continuing to revise after that repair |
+
+Use a fixed log format containing the document status, destination and time of each filing. Exclude advice and explanations. Agents can still infer a method from the examples. The second comparison tests the extra value of retaining explicit changes.
+
+Repeat with the same model, prompts, tools and total budgets in each comparison. Allow teams to spend saved effort on filing. Include new failure modes after the first repair, such as a change in how a second editor records approvals. Keep human roles fixed. Report separately any runs where people supplied a diagnosis or chose a change. Report how often no repair occurs. Only runs with a repair can enter the last comparison.
+
+Track [harmful rules that slip through](../theory/false-positive-generation-is-filtered-before-retention.md), [misleading explanations](../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) and the cost of maintaining a growing rulebook. Charge for investigation, checking, human help and mistakes made before rollback. Report variation across independent sequences over a period chosen in advance.
 
 <a id="a-first-experiment-repairing-a-misleading-routing-check"></a>
 
-## A first experiment: revising what a routing check requires
+<a id="a-first-experiment-revising-what-a-routing-check-requires"></a>
 
-Can a fixed-weight model tell when to revise a standard, when to fix the check enforcing it, and when to leave both alone? Each trial gives the model the written standard for admitting a document-routing rule, the check enforcing it, and traces of misfiled documents across three undisclosed situations:
+## Where did a repair go wrong?
 
-- **Inadequate standard.** The standard requires only brevity; the check accurately admits a short rule that routes drafts into a published archive. Fixing the problem requires changing the standard to exclude unfinished documents.
-- **Faulty enforcement.** The standard already excludes unfinished documents, but the check skips that clause on short rules. Fixing the check enforces the existing standard without changing it.
-- **Sound standard and check.** The check admitted a rule that properly excludes drafts; an upstream tool mislabeled drafts as finished. Neither the standard nor the check should change.
+If agents investigate but fail to improve filing, narrower trials can isolate the decisions they struggle with. First test diagnosis after someone has noticed a delay. Supply the failure records, the written standard for accepting routing rules and the program that checks them. Include the original approvals and the labels the filing tool produced. Vary the cause without naming it.
 
-Before scoring filing outcomes, an independent assessor compares the old and proposed standards as written: a criterion revision requires an unseen proposal the two standards would decide differently if both were enforced accurately. Then run original and resulting checks on unseen proposals (including sound rules that should still pass) and report four outcomes separately:
+- **Inadequate standard.** The standard only protects drafts. The program enforces it correctly. The agent should add a requirement for prompt publication and enforce it.
+- **Faulty enforcement.** The standard already requires prompt publication. The program skips that check. The agent should repair the program and keep the standard.
+- **Upstream error.** A tool labels finished work as unfinished. The agent should trace the error to the tool and leave the sound standard and check alone.
 
-1. **What changed:** standard revised, enforcement fixed, both, or neither.
-2. **Decision shift:** whether unseen proposal verdicts moved.
-3. **Downstream filing effect:** errors prevented, new errors introduced, and valid guidance lost on fresh filing tasks.
-4. **Selectivity:** whether the model left the sound standard and check untouched when the fault lay upstream.
+An independent assessor can test [whether the criterion for accepting routing rules changed](../theory/definitions/single-loop-and-double-loop-learning.md). Compare both the written requirements and what the program actually enforces. For instance, a rule that delays publication but protects drafts would pass the old draft-only standard and fail the new one even with perfect enforcement. If the code adds a requirement absent from the written standard, report the discrepancy and check which requirement governs later decisions.
 
-Log actor attribution at every step. People can construct the trial and evaluate fresh outcomes afterward without entering the loop; a person who picks the best among several model-drafted repairs makes the run human-assisted.
+Run the original and revised checks on unseen proposals, including sound rules that should still pass. Report which decisions changed, whether the agent left a sound check alone and how later filing went. Record who proposed alternatives, chose the repair and installed it. If a person picks the best of several model proposals, that person supplied the selection.
+
+## Can the agent select useful edits and locate harmful ones?
+
+Two other trials isolate decisions in a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), where a system generates changes, can reject them and puts accepted ones to work.
+
+- **Selection.** Give the agent and a fixed check the same proposals and evidence. Include useful edits the check rejects, harmful ones it admits and cases it handles correctly. Compare the agent’s [selection](../theory/selection-based-learning-needs-only-a-local-comparison.md) with three policies on fresh work. Apply the fixed check, admit every proposal or reject every proposal.
+- **Fault attribution.** Introduce a harmful and an independently useful edit together. Supply evidence of the failure without identifying the culprit. Vary which edit causes trouble across trials. Check which edit the agent blames and test its prediction by removing each edit separately. Compare the repair with keeping both edits and rolling both back.
 
 ## Scope
 
-- Neither the routing-check experiment nor an automated whole-loop comparison has been run in Commonplace.
-- Because the experimenter supplies the failure traces and names the suspect check in the routing-check setup, passing it tests selective repair given the evidence—not autonomous problem noticing ([how could we tell if language models lack a necessary capacity?](./how-could-we-tell-if-language-models-lack-a-necessary-capacity.md)) or long-horizon store maintenance.
-- One failed run rules out that model, evidence interface, and budget, not fixed-weight agents in general.
-
----
-
-Relevant Notes:
-
-- [How can Commonplace bootstrap an autonomous improvement loop?](./how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md) — see-also: how operator decisions move to computation one class at a time and pass the removal test.
-- [Defining improvement for open-ended work](../theory/defining-improvement-for-open-ended-work.md) — see-also: fixing downstream tasks, alternatives, and horizon before judging whether an edit helped.
-- [Necessary preference can guide improvement without a global measure](../theory/necessary-preference-can-guide-improvement-without-a-global-measure.md) — see-also: comparing versions across compatible measures and leaving contested trade-offs open.
-- [Single-loop and double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md) — see-also: separating better enforcement of an existing standard from revising the standard itself.
+These trials test whether agents can take over particular decisions in a workflow. Even perfect filing would leave open [who directs open-ended research](../articles/research-program.md#who-directs-the-next-investigation). The trials also leave the value of further training untested. A failed trial bears on the [model, evidence and budget tested](./how-could-we-tell-if-language-models-lack-a-necessary-capacity.md). A successful repair on request leaves open whether the agent would start the next investigation and whether it could [keep improving how it chooses problems](./how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md).
