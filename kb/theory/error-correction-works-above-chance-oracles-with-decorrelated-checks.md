@@ -21,7 +21,9 @@ Consider an oracle that checks an LLM output and says "accept" or "reject." Defi
 
 The oracle has discriminative power when **TPR > FPR** — it is more likely to accept correct outputs than incorrect ones. This is the condition for amplification to work, regardless of the base rate of correct outputs.
 
-Why not aggregate accuracy? Suppose 90% of LLM outputs are correct. An oracle that always says "accept" has 90% aggregate accuracy — well above 50% — but TPR = 1.0 and FPR = 1.0. It says the same thing regardless of correctness. Majority voting over N copies still always says "accept"; no amplification occurs. The Condorcet theorem's "p > 1/2" condition sidesteps this by assuming equiprobable classes, where aggregate accuracy > 50% *is* equivalent to TPR > FPR. The [boosting formulation](https://en.wikipedia.org/wiki/Boosting_(machine_learning)) handles imbalanced classes directly: a weak learner must achieve > 50% accuracy on *any reweighted distribution* over instances. An always-accept oracle fails this because on a distribution that upweights incorrect outputs, it drops below 50%.
+The condition concerns the oracle. The voting rule must also fit it. Over N independent votes, the fraction of "accept" votes concentrates near TPR for a correct output and near FPR for an incorrect one, so the rule "accept when the fraction exceeds c" separates the two cases only when the cutoff c lies between FPR and TPR. Simple majority fixes c = 1/2 and therefore works exactly when TPR > 1/2 > FPR. A lenient oracle with TPR = 0.8 and FPR = 0.6 has discriminative power, yet a majority of 101 of its votes accepts an incorrect output with probability about 0.98, and more votes push that towards 1. Such an oracle needs a cutoff between 0.6 and 0.8, and choosing one requires an estimate of both rates, for example from labelled cases.
+
+Why not aggregate accuracy? Suppose 90% of LLM outputs are correct. An oracle that always says "accept" has 90% aggregate accuracy — well above 50% — but TPR = 1.0 and FPR = 1.0. It says the same thing regardless of correctness. Majority voting over N copies still always says "accept"; no amplification occurs. The Condorcet theorem's "p > 1/2" condition avoids this because it applies to each state separately: a voter must be right with probability above 1/2 whichever answer is true. In the terms above that is TPR > 1/2 and FPR < 1/2, a per-state condition that aggregate accuracy does not establish. It is stronger than TPR > FPR and is the case in which simple majority is a valid cutoff. The [boosting formulation](https://en.wikipedia.org/wiki/Boosting_(machine_learning)) handles imbalanced classes directly: a weak learner must achieve > 50% accuracy on *any reweighted distribution* over instances. An always-accept oracle fails this because on a distribution that upweights incorrect outputs, it drops below 50%.
 
 ### How discriminative power determines cost
 
@@ -32,16 +34,21 @@ Why not aggregate accuracy? Suppose 90% of LLM outputs are correct. An oracle th
 | Always "accept" | 1.0 | 1.0 | 0 | ~10 | ~10 |
 | Biased but flat | 0.7 | 0.7 | 0 | ~7 | ~7 |
 
-The strong oracle separates with 10 repetitions. The weak oracle needs ~100 repetitions to reliably separate (the binomial distributions overlap heavily at 10). The last two never separate regardless of repetitions.
+With independent votes, the strong oracle separates with 10 repetitions: a majority of 10 rejects a correct output about 3% of the time and accepts an incorrect one about 5% of the time. The weak oracle does not: its binomial distributions overlap heavily at 10, and a majority of 101 still errs about 16% of the time in each direction. The last two never separate regardless of repetitions.
 
-The scaling law: the number of repetitions needed grows as **1/(TPR - FPR)²**. We are separating two binomial distributions whose means differ by (TPR - FPR), and each distribution's standard deviation scales as 1/sqrt(N). To get the means separated by several standard deviations, N must grow quadratically as the gap shrinks:
+The scaling law: the number of repetitions needed grows as **1/(TPR - FPR)²**. We are separating two binomial distributions whose means differ by (TPR - FPR), and each distribution's standard deviation scales as 1/sqrt(N). To keep both means a fixed number of standard deviations from the cutoff, N must grow quadratically as the gap shrinks.
 
-- Gap of 0.5 → ~4 repetitions
-- Gap of 0.1 → ~100 repetitions
-- Gap of 0.01 → ~10,000 repetitions
-- Gap of 0 → no number of repetitions helps
+1/(TPR - FPR)² is the scale, not a sufficient count. At that N, with rates near 1/2 and the cutoff midway, each mean lies only about one standard deviation from the cutoff, which leaves about 16% error in each direction. Holding the error in each direction to a target takes about z²/(TPR - FPR)² independent votes, where z is the standard normal quantile for that target: 1.64 for 5%, 2.33 for 1%. Rates further from 1/2 have smaller variance and need somewhat fewer.
 
-This makes the practical question not "how strong is your oracle?" but "how cheaply can you get TPR > FPR?" — because amplification handles the rest, given decorrelation.
+| Gap | Scale 1/gap² | Votes for 5% error each way | Votes for 1% error each way |
+|-----|--------------|-----------------------------|-----------------------------|
+| 0.1 | 100 | ~270 | ~540 |
+| 0.01 | 10,000 | ~27,000 | ~54,000 |
+| 0 | — | no number helps | no number helps |
+
+These counts assume independent votes and a cutoff placed between the two rates.
+
+This makes the practical question not "how strong is your oracle?" but "how cheaply can you get TPR > FPR?" — because amplification handles the rest, given decorrelation and a cutoff between the two rates.
 
 ## Decorrelation: the binding constraint for LLM checks
 
