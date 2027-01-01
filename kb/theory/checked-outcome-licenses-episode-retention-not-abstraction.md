@@ -25,6 +25,8 @@ Abstracting the episode's explanation makes two stronger claims. A rule such as 
 
 This is a ceiling on the evidence from one episode, not on every reusable rule. Repeated, varied, or exhaustive outcome tests can warrant an extensional rule over a declared domain without identifying its mechanism. That evidence supports “this mapping holds across the tested domain,” not an explanation abstracted from one success.
 
+For example, [AmpUp reports](../sources/search-is-not-learning.ingest.md) that Claude Haiku 5.5 solved 97.8% of 134 unseen ALFWorld games with a note derived from 60 practice runs, versus 82.8% with BM25 search over the same runs. That comparison favors using the note as a whole for similar games. It cannot tell us why a particular practice run failed. A useful instruction could improve play even if the writer misdiagnosed the mistake that prompted it.
+
 ## Process evidence must be faithful
 
 Checking a submitted sequence for locally valid steps does not show that those steps produced the answer. A system can use a shortcut and then emit a coherent post-hoc rationale. Controlled interventions in [language models' chain-of-thought](../sources/language-models-dont-always-say-what-they-think.ingest.md) show that reported reasoning can omit a feature that caused the answer.
