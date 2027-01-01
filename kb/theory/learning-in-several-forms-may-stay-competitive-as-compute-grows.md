@@ -1,50 +1,62 @@
 ---
-description: "A stable lesson can repay training over many uses. A rule revised after every trial may not. How to test whether a mixture keeps an advantage as computing budgets grow."
+description: "Would combining training with written instructions and code still help as computing budgets grow? A review experiment separates that prediction from which route matters more."
 type: types/note.md
 traits: [title-as-claim, has-comparison]
 tags: [learning-theory, continual-learning]
 ---
 
-# Learning in several forms may retain an advantage as compute grows
+# Combining training with written methods may keep an advantage as compute grows
 
-Suppose a review team’s model repeatedly misses a flaw in medical screening studies. It notices that a test found more cases but fails to ask whether it found a larger fraction of all cases. The team wants reviewers to ask how many people had the disease in total across thousands of papers. Meanwhile, every few papers the team revises its rule for deciding which follow-up tests count as confirmation of disease. Each revision changes how reviewers should count cases in later papers.
+**We expect teams that can both train their model and revise instructions or code to outperform teams restricted to either route.** Consider long investigations that require recurring judgments and frequently revised rules. Start with the same model and hold expert hours fixed. Our conjecture is that the advantage persists as computing budgets grow over a range where useful checks still compete for computation and expert attention.
 
-It might pay to train the model to ask the question and give it a written rule for answering it. Why would that division of labor survive if the team had much more computation for training?
+## A test case for the conjecture
 
-**Our conjecture is persistent complementarity.** Consider long-running investigations where some lessons get thousands of uses and others change after only a few. We expect systems that update weights **and** revise instructions or code to retain an advantage over systems restricted to either kind of update as computing budgets grow. In the review example, we predict a meaningful gain in serious errors caught at the same limits on computation, expert time and false alarms.
+Suppose a team reviews thousands of screening studies. One study reports that a new test detected 90 cases where the old test detected 80. But what fraction of all cases did each detect? If the new test found 90 out of 120 and the old one found 80 out of 100, the new test detected a smaller fraction.
+
+Suppose the starting model often misses this error. The division is easy to automate. Recognizing which counts in a paper belong in the denominator can take judgment. The team also keeps discovering how different archives label the follow-up tests that confirm a case. Every few papers it revises its instructions for locating those results. The standard for confirmation stays fixed.
+
+The team could train the model to recognize a missing denominator, write down where to find the test results and let a program do the arithmetic. Would it catch more serious errors this way?
 
 ## How many uses before the next revision?
 
-Training can save the [recurring work of finding and interpreting an instruction](./one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md). Suppose a weight update costs more to make and check than an edit to the instruction, but saves computation each time the model applies the lesson just as reliably. Training repays the difference when the savings over successive uses exceed the extra initial cost. What matters then is the number of uses **between revisions**, not the lifetime of the project.
+Why wouldn’t a larger computing budget let the team train on every correction? Experts still have the same number of hours to check what else an update changed. If a correction fits one instruction and the team knows the few places it affects, checking a written rule [can stay local](./localized-retention-pays-where-change-is-sparse-in-a-matching.md). By the time experts finished checking a model update across many tasks, the rule might have changed again. Getting it right sooner could prevent an error on the very next paper.
 
-A larger computing budget lets a team train more often. It does not give experts more time to check what else an update changed. An expert may still need to examine cases where the old behavior was right. If a written rule applies only to a short list of studies, the expert may be able to check it more narrowly. Our prediction depends on enough rules remaining cheaper to check in writing that training cannot repay the difference in just a few uses.
+Why train at all if the team can afford longer instructions? Suppose reviewers must recognize the same mistake across thousands of papers that describe the results in different ways. Training might save the [work of finding and interpreting the right instruction](./one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) on every review. Training might also help the model spot a misleading comparison when nothing prompts it to look up the instruction. A short reminder that works just as well would weaken the case for training.
 
-That expectation can fail in either direction. A targeted weight edit may be easier to verify than a sentence that [affects a whole collection of dependent instructions](./localized-retention-pays-where-change-is-sparse-in-a-matching.md). Conversely, a [reusable check in code](./rediscovery-costs-on-recurring-tasks-can-justify-gated-code-reuse.md) may cost so little to run that training never pays, even for a stable rule.
+At equal reliability, training repays its extra computation over a written instruction when the savings across uses exceed the extra computation for preparing and checking the update. Count uses until the rule changes or retires. If one update teaches several rules, count the savings across all of them. For steps the team can specify exactly, [a program may undercut both alternatives](./with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
 
-We expect new questions to keep introducing short-lived rules as others settle. A particular rule need not stay in writing. If the team saves computation or expert time this way, it can spend the savings on extra checks for missed errors. We are betting that those checks find enough errors to justify the work of choosing what to train, reconciling conflicting versions and checking their interactions. If neither resource limits useful checks, the savings alone give no reason to expect better reviews.
+Combining the routes could save expert hours by avoiding repeated training on local corrections and save computation by avoiding repeated explanation of stable judgments. Experts could investigate disputed cases and the model could check more papers against their appendices. We conjecture that these extra checks will catch enough errors to justify the work of choosing what to train, reconciling versions and checking interactions.
 
 ## What would count as an advantage?
 
-If one system catches more serious errors but needs more expert time, neither system wins outright. Both can be on the **efficient frontier**: no other system catches at least as many errors while using no more computation or expert time and doing strictly better on at least one measure. A redundant checklist could also qualify by tying a simpler system. To test whether both ways of learning contribute, we ask for a gain at matched limits.
+The test asks how much each way of passing on new methods adds when a team can already use the other.
 
 ### What can cross from one review to the next?
 
-Start three systems with the same model and tools. One can retain lessons only by updating weights. Another can revise both instructions and code but must keep the weights fixed. The third can do both kinds of update. The comparison groups two [representational forms](./definitions/representational-form.md) together as explicit guidance: an agent interprets an instruction and software executes a rule. The alternative is to change the weights the model combines to produce its answer.
+Three systems start with the same model and tools. One can retain new lessons only by updating weights. Another can revise instructions and code while keeping the weights fixed. The third can do both. The comparison groups two [representational forms](./definitions/representational-form.md) together because both let the team pass on a method outside the weights. An agent interprets an instruction and software executes a rule. The test cannot isolate their individual contributions.
 
-Each system can use scratch notes while reviewing a paper. After the review, give each the same expert assessment of the paper and let it update. Then clear the working context. Keep audit logs for the investigators, but don’t feed them or the experts’ evolving rules back to the systems. Otherwise even the system restricted to weight updates could carry a written lesson into the next review.
+All three receive the same study criteria and can use scratch notes while reviewing a paper. After reviewing a paper, all three receive the same expert assessment and an opportunity to update. Investigators then clear the working contexts and withhold their audit logs and the reference reviewers’ search instructions. Each system keeps only the updates its route allows. Otherwise the system restricted to training could look up a written lesson on the next paper.
 
 ### What would change our minds?
 
-Choose independent sequences of papers before comparing systems. Specify what counts as frequent and infrequent reuse and the minimum share of each. Use the review team’s dated rule changes and the papers each rule applies to, not the systems’ scores, to select qualifying sequences.
+Before testing, specify the smallest worthwhile gain in the share of serious errors caught and how to estimate uncertainty across sequences. We predict that the mixed system beats **each** alternative by at least that margin at **every** budget above the reference budget. Even a positive lead counts against the prediction if it falls reliably below the margin in one of those comparisons. An estimate too uncertain to distinguish those outcomes is inconclusive.
 
-Give each approach equal resources for development and tuning. For the test, fix a ceiling on false alarms, a limit on expert hours and several increasing computation budgets. Include budgets large enough for frequent weight updates but small enough that teams still have to choose which checks to run. This tests access to more computation, not a fall in the cost of a particular training method.
+Choose independent sequences of papers before comparing systems. Specify what counts as frequent and infrequent reuse and the minimum share of each. Include recurring judgments that the starting model struggles with and for which the team has no reliable program. Use the review team’s dated changes to search instructions and the papers each rule applies to when selecting qualifying sequences.
 
-At each budget select the best version of each approach on separate practice sequences. Count training, revising instructions and code, retrieval, inference, checking and repair during the sequence. Let each system spend resources it saves by forgoing an update method. Compare the average share of serious errors caught on fresh sequences.
+Hold the starting model, expert hours and allowable false alarm rate fixed. Use a low reference budget where frequent training is unaffordable. Choose several larger budgets that permit frequent training but still force choices among useful checks. Fix these budgets before testing. For example, on practice sequences identify extra checks that uncovered serious errors and set the upper budget below the cost of running them all with the starting system.
 
-Before testing, specify the smallest gain worth pursuing and how to estimate uncertainty across sequences. We predict that the mixed system beats **each** alternative by at least that margin at **each** budget above the starting one. A shrinking lead still qualifies while it clears the margin. A well-established shortfall against either alternative at even one of those budgets counts against the prediction. An estimate too uncertain to distinguish those outcomes is inconclusive.
+Give each approach equal resources for development and tuning. At each budget select its best version on separate practice sequences.
+
+On fresh sequences, count computation for training, editing, retrieval, inference, checking and repair. Charge expert time spent checking proposed updates against the same limit for all three systems. Each system can spend its entire budget on the activities available to it. Compare the average share of serious errors caught.
+
+## Which route matters more?
+
+A lead over both alternatives leaves open which restriction hurts more. Suppose the mixed system catches 90% of serious errors, the system using instructions and code alone catches 85% and the system using training alone catches 70%. Losing training costs five percentage points. Losing instructions and code costs twenty. Swap the two restricted systems’ results and the larger loss switches sides. The mixed system still leads its closest competitor by five points.
+
+Commonplace is a project on how people and agents organize research. Its [research program](../articles/research-program.md#what-would-change-our-minds) asks which loss is larger as **starting models get stronger**. All teams there can keep observations and scores. The outcome is how many useful conclusions survive independent scrutiny and help later work. [That comparison](./questions/will-stronger-models-dissolve-off-weights-improvements.md#which-loss-would-hurt-more) could favor training even if combining the routes keeps paying here.
 
 ## Scope
 
-A win across the tested budgets would not establish a permanent advantage. If all the rules stabilize, the workload no longer tests the proposed mechanism. If both kinds of rule persist but improvements in either training or explicit guidance erase the advantage of combining them, that counts against the conjecture.
+A win across these budgets would not establish a permanent advantage or tell us where the next research investment will yield the greatest return.
 
-This is a different question from where the next research investment will yield the greater return. Training could benefit most from the next year of research while tools for revising instructions remain worth maintaining. Conversely, better tools for revising instructions could pay off now even if cheaper training eventually replaces them.
+If the workload lacks recurring judgments or frequently revised rules, it falls outside the test. Once the sequences and budgets qualify, keep them in the comparison. If extra computation automates enough verification to make frequent training cheap, or the team discovers how to program a check it previously had to train, a lost lead still counts against the prediction.
