@@ -5,13 +5,13 @@ traits: [has-comparison]
 tags: [learning-theory, continual-learning]
 ---
 
-# Will stronger models dissolve off-weights improvements?
+# How much will notes and programs still help as models get stronger?
 
 ## Stakes
 
 **A stronger model may need fewer of yesterday’s instructions and make better use of tomorrow’s.** When a provider releases a better model, a research team can test which of its old notes and programs still help. But even if it retires every one, will it keep discovering methods worth writing down?
 
-At Commonplace, a research project on how people and agents organize inquiry, we suspect it will. We also suspect that with sufficiently capable starting models, passing on new methods through notes and programs will contribute more to research progress than training those models on the team’s discoveries. The first question asks whether writing still helps. The second asks how much the team would lose if it had to rely on training instead.
+At Commonplace, where we study how people and agents organize research, we suspect it will. We also have a stronger hunch. Given a sufficiently capable starting model, a team that can both write down new methods and train on them would lose more discoveries by giving up new notes and programs than by giving up further training.
 
 ## What survives an upgrade?
 
@@ -33,7 +33,7 @@ Suppose the archive assigns a fresh identifier to each translation of an intervi
 
 Our hunch is that as models acquire general skills, more of what remains to teach them will be specific to the investigation. A model that can already trace citations may need only a sentence about this archive. As the team explores other archives, it may keep revising the instructions after only a few uses. If it can [check each edit locally](../localized-retention-pays-where-change-is-sparse-in-a-matching.md), it could use the correction long before it finished checking a model update across many tasks.
 
-How often will the team use each version of the method? Suppose a note costs least to prepare but most to apply, a [program for an exact check](../code-complements-weight-prompt-with-symbolic-operations.md) costs most to prepare but least to run, and training falls between them on both costs. At equal reliability, [training can be cheapest only for an intermediate number of uses](../with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
+For an equally reliable note, program or training update, cost depends on how often the team uses the method before revising it. Suppose a note costs least to prepare but most to apply, a [program for an exact check](../code-complements-weight-prompt-with-symbolic-operations.md) costs most to prepare but least to run, and training falls between them on both costs. A note can be cheapest for a few uses. A program wins after enough uses. Under those assumptions, [training can be cheapest only for an intermediate number of uses](../with-intermediate-setup-and-per-use-costs-training-wins-only-at.md).
 
 If recognizing a shared source requires judgment the team cannot specify in code, training might [save a lookup](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) across thousands of investigations. A single update could teach several methods. It might even help agents detect a connection when nothing prompts them to consult a note.
 
@@ -41,9 +41,9 @@ So the number of short-lived instructions tells us little on its own. Would the 
 
 ## Which loss would hurt more?
 
-The [research program](../../articles/research-program.md#what-would-change-our-minds) proposes comparing three teams. Give them the same starting model, notes, code and budgets for time, computation and human help. All keep observations and scores, including records of what reviewers read. Only the ways they can pass on new methods differ.
+The [research program](../../articles/research-program.md#what-would-change-our-minds) proposes comparing three teams. Give them the same starting model, notes, code and budgets for time, computation and human help. All keep observations and scores, including records of what reviewers read. A record can identify the interviews two reports cite. Instructions for tracing translations back to those interviews count as a method. The teams differ only in how they can pass on new methods.
 
-Add a fourth team to check whether passing on methods still helps at all. Here are two hypothetical counts of useful conclusions that withstand independent scrutiny and help later work.
+A fourth team can keep observations and scores but cannot pass on new methods by either route. Count useful conclusions that withstand independent scrutiny and help later work. In both hypothetical results below, combining the routes wins. What changes is which route costs more to lose.
 
 | Ways to pass on new methods | Result A | Result B |
 | --- | ---: | ---: |
@@ -52,9 +52,11 @@ Add a fourth team to check whether passing on methods still helps at all. Here a
 | Training alone | 60 | 90 |
 | Neither route | 50 | 50 |
 
-**Do notes and programs still help with a fixed model?** Compare the second and fourth rows. They add 40 conclusions in A and 10 in B. Repeat with stronger starting models to see whether this gain grows, holds or disappears.
+**Do notes and programs still help with a fixed model?** Compare the second and fourth rows. Notes and programs add 40 conclusions in A and 10 in B. Repeat with stronger starting models to see whether this gain grows, holds or disappears.
 
-**Which route contributes more when both are available?** In A, losing notes and programs costs 40 conclusions and losing training costs 10. In B, the losses reverse. Both examples show [an advantage from combining the two](../learning-in-several-forms-may-stay-competitive-as-compute-grows.md). Only A favors notes and programs. We expect a meaningful lead like A among stronger models. A persistent pattern like B would count against that expectation.
+**Which route contributes more when both are available?** In A, losing notes and programs costs 40 conclusions and losing training costs 10. In B, the losses reverse. Both examples show [an advantage from combining the two](../learning-in-several-forms-may-stay-competitive-as-compute-grows.md). Only A favors notes and programs.
+
+We predict that losing notes and programs will hurt more across successive generations of sufficiently capable models. The gap need not grow. A persistent tie would undermine the prediction. A reversal like B across generations would favor training.
 
 ## Scope
 

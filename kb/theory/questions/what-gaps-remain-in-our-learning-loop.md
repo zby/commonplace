@@ -5,29 +5,31 @@ traits: [has-external-sources, has-comparison]
 tags: [improvement-loop, continual-learning, self-improving-systems, learning-theory]
 ---
 
-# What gaps remain in our learning loop?
+# Which decisions in our learning loop still need a person?
 
 ## Stakes
 
-**Can agents using a fixed model direct their own inquiry?** At Commonplace, people and agents maintain a shared wiki and the software they use to do research. Our learning loop runs from one investigation to the next when a discovery changes how we do the work. People have redirected reviews, helped devise changes and decided which ones to adopt. We have yet to show that agents can sustain the whole process on their own.
+**Can agents using a fixed model direct their own inquiry?** At Commonplace, people and agents maintain a shared wiki and the software they use to do research. When one investigation changes how we conduct the next, we call that a learning loop. We know where people have stepped in. We have yet to show where agents could have carried on without them.
 
 [Our research program](../../articles/research-program.md#who-directs-the-next-investigation) asks whether agents could decide when to reopen work, which leads to pursue, which methods to invent and adopt, and when to revise the tests used to judge them. People could still supply purposes, problems and objections. How often would they also have to supply the decisive idea?
 
 ## Who decides to look again?
 
-In [one review of two notes about concept formation](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the team made 21 local repairs. Then the person directing the review asked what the first note was supposed to establish. Once the authors separated what a model could do unaided from what a search guided by that model could do, they could drop some claims they had been carefully qualifying.
+In [one review of two notes about concept formation](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the team made 21 local repairs. Then the person directing the review asked what the first note was supposed to establish.
 
-An investigator then [asked two agents to reconsider the original drafts independently](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md#what-two-fresh-readers-noticed). Both questioned how one draft represented a source. Neither explained how the two arguments got in each other’s way.
+The first draft asked what a search could find if it could try every candidate and recognize a solution. The second asked what limits on a model working alone imply for a search that uses the model. The first draft had taken on part of that debate by promising that the search avoided gradient descent. Reviewers then had to ask whether running a candidate might itself involve gradient descent. Dropping the promise left the argument about what the search could find intact.
+
+Could agents spot that conflict? An investigator [asked two agents to reconsider the original drafts independently](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md#what-two-fresh-readers-noticed). Both questioned how the second draft represented a source. Neither explained how the demands on the two drafts interfered with each other.
 
 The invitation supplied the decision to look again and left the diagnosis open. Two attempts tell us little about how often agents could reach that diagnosis. Neither attempt tested whether agents would interrupt ordinary repairs on their own. The team did not test which version served readers better.
 
 ## Which leads deserve investigation?
 
-Software already [flags some problems people miss](../../reference/case-studies/where-change-candidates-come-from-in-commonplace.md#noticing-is-not-purely-human-either). A validator found a note missing from a list of all notes on a topic. The prescribed search had missed one way of writing a tag. The harder case is deciding to investigate when every check passes. In the review above, the sheer number of qualifications might have prompted an agent to ask which promises the draft actually needed to make.
+Software already [flags some problems people miss](../../reference/case-studies/where-change-candidates-come-from-in-commonplace.md#noticing-is-not-purely-human-either). A validator caught an omission from a topic list that the prescribed search had missed. The harder case is deciding to investigate when every check passes. In the review above, the sheer number of qualifications might have prompted an agent to ask which promises the draft actually needed to make.
 
 Even when nothing looks wrong, [a repeated inference can suggest a question](../unexpected-simplicity-as-a-heuristic-for-compression-progress.md). Suppose three procedures work reliably. Each has a different explanation, yet all three arguments make the same difficult step. Could a common principle explain that step and predict when a fourth procedure would work?
 
-In [a paper on machine curiosity](../../sources/driven-by-compression-progress.ingest.md), Jürgen Schmidhuber proposes seeking observations that improve a system’s ability to describe its history more compactly when it has no external reward or knows no way to increase it. In our example the repeated step suggests where a shorter explanation might be possible. We would have to compare the length of the common principle plus the remaining differences with that of the three separate accounts.
+What might make this lead promising? In [a paper on machine curiosity](../../sources/driven-by-compression-progress.ingest.md), Jürgen Schmidhuber considers a system that receives no external reward or knows no way to increase it. Under those conditions, he proposes that the system seek observations it expects will help it describe its history more compactly. In our example the repeated step suggests where a shorter explanation might be possible. We would have to compare the length of the common principle plus the remaining differences with that of the three separate accounts.
 
 That gives us a lead. It leaves open [how much time to spend pursuing it](../open-ended-improvement-allocates-search-before-evaluation.md) while other questions compete for attention. What if a fourth procedure once seemed to contradict the principle? [Grouping the four investigations](../a-knowledge-base-can-organize-proposals-for-its-own-reorganization.md) by the step they share could bring the exception to a reviewer’s attention. Would reviewers reopen the question more often with that grouping than without it?
 
@@ -51,7 +53,7 @@ We lack an equally straightforward check for many changes to the wiki. Agents ca
 
 Suppose the team adopts a review procedure whenever it resolves more objections in the same time. A procedure that deletes every claim a reviewer challenges could win even when it removes the reason to read the note. What should change?
 
-- **The criterion.** Suppose the team adds a new requirement to preserve the conclusions readers need and the evidence for them. If the new requirement leads the team to reject a review procedure it would previously have adopted, this is [double-loop learning](../definitions/single-loop-and-double-loop-learning.md).
+- **The criterion.** Suppose the team adds a new requirement to preserve the conclusions readers need and the evidence for them. If the team keeps that requirement and uses it to decide which review procedures to adopt from then on, this is [double-loop learning](../definitions/single-loop-and-double-loop-learning.md).
 - **Enforcement.** If the requirement already applied but the scoring program ignored it, correcting the program would enforce the existing standard.
 - **Neither.** If the requirement and the program were sound but the team scored the wrong draft, the error lies in running the review.
 
@@ -63,13 +65,13 @@ A [proposed experiment with rules for filing documents](../../notes/how-can-we-t
 
 One test would [withhold the human prompt for a particular decision](../../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md) while leaving agents time, evidence and authority to act. Check whether inherited instructions or earlier notes already supply the answer. Trace who or what prompted each inquiry, developed alternatives, designed or revised the test, rejected or adopted a change and brought it into later use. Some contributions may be joint or impossible to attribute.
 
-An independent reader could record concerns without alerting the agents. Comparing the two accounts later can reveal [opportunities the agents passed over](../removing-the-operator-can-hide-missed-problems.md). Both could still miss the same problem.
+An independent reader could record concerns without alerting the agents. Comparing the two accounts later can reveal [opportunities the agents passed over](../removing-the-operator-can-hide-missed-problems.md). The reader and the agents could still miss the same problem.
 
 What happens when inquiry stalls? Compare similar cases where agents receive a specific suggestion, a general invitation to continue or the same extra time without a prompt. Repeated progress only after someone supplies the crucial idea would count against autonomy.
 
 ## Did the changes help?
 
-To test the benefit of revising methods with the model fixed, [compare teams on fresh work](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md). One keeps the original wiki and methods fixed. Another can add observations. A third can also revise or retire methods. Comparing the last two teams tests how much revising methods adds beyond accumulating observations.
+An agent could decide on its own to interrupt every review and make most drafts worse. To test the benefit of revising methods with the model fixed, [compare teams on fresh work](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md). One keeps the original wiki and methods fixed. Another can record what reviewers did and what happened, without adding advice or changing rules. A third can also add, revise or retire methods. Comparing the last two teams tests how much revising methods adds beyond accumulating observations.
 
 Have independent readers judge which useful conclusions survive scrutiny and trace how later investigations use them. Count the cost of unsuccessful investigations, upkeep, human help and mistakes made before a change was reversed.
 

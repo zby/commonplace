@@ -11,7 +11,7 @@ tags: [learning-theory, continual-learning]
 
 ## A test case for the conjecture
 
-Suppose a team reviews thousands of screening studies. One study reports that a new test detected 90 cases where the old test detected 80. But what fraction of all cases did each detect? If the new test found 90 out of 120 and the old one found 80 out of 100, the new test detected a smaller fraction.
+Suppose a team reviews thousands of screening studies. Reviewers need to catch a misleading comparison. A test can detect more cases while detecting a smaller fraction of the cases present. One study reports that a new test detected 90 cases where the old test detected 80. If the new test found 90 out of 120 and the old one found 80 out of 100, the detection rate fell from 80% to 75%.
 
 Suppose the starting model often misses this error. The division is easy to automate. Recognizing which counts in a paper belong in the denominator can take judgment. The team also keeps discovering how different archives label the follow-up tests that confirm a case. Every few papers it revises its instructions for locating those results. The standard for confirmation stays fixed.
 
@@ -33,21 +33,27 @@ The test asks how much each way of passing on new methods adds when a team can a
 
 ### What can cross from one review to the next?
 
-Three systems start with the same model and tools. One can retain new lessons only by updating weights. Another can revise instructions and code while keeping the weights fixed. The third can do both. The comparison groups two [representational forms](./definitions/representational-form.md) together because both let the team pass on a method outside the weights. An agent interprets an instruction and software executes a rule. The test cannot isolate their individual contributions.
+Three systems start with the same model and tools. One can retain new lessons only by updating weights. Another can revise instructions and code while keeping the weights fixed. The third can do both.
 
-All three receive the same study criteria and can use scratch notes while reviewing a paper. After reviewing a paper, all three receive the same expert assessment and an opportunity to update. Investigators then clear the working contexts and withhold their audit logs and the reference reviewers’ search instructions. Each system keeps only the updates its route allows. Otherwise the system restricted to training could look up a written lesson on the next paper.
+An agent interprets an instruction and software executes a rule. The two [representational forms](./definitions/representational-form.md) differ in how the system uses what the team wrote. We group them together to measure the value of passing on methods outside the model’s weights. This test cannot isolate their individual contributions.
 
-### What would change our minds?
+All three systems receive the same study criteria and can use scratch notes while reviewing a paper. After each paper, experts give all three the same assessment and a chance to update. Investigators then clear the working contexts. They keep review logs and the original review team’s search instructions out of reach. Each system keeps only the updates its route allows. Otherwise the system restricted to training could look up a written lesson on the next paper.
 
-Before testing, specify the smallest worthwhile gain in the share of serious errors caught and how to estimate uncertainty across sequences. We predict that the mixed system beats **each** alternative by at least that margin at **every** budget above the reference budget. Even a positive lead counts against the prediction if it falls reliably below the margin in one of those comparisons. An estimate too uncertain to distinguish those outcomes is inconclusive.
+### Which comparisons count?
 
-Choose independent sequences of papers before comparing systems. Specify what counts as frequent and infrequent reuse and the minimum share of each. Include recurring judgments that the starting model struggles with and for which the team has no reliable program. Use the review team’s dated changes to search instructions and the papers each rule applies to when selecting qualifying sequences.
+Choose independent sequences of papers before comparing systems. Specify what counts as frequent and infrequent reuse and the minimum share of each. Include recurring judgments that the starting model struggles with and for which the team has no reliable program. To estimate how often each rule was used before it changed, match the original team’s dated instructions to the papers they applied to.
 
 Hold the starting model, expert hours and allowable false alarm rate fixed. Use a low reference budget where frequent training is unaffordable. Choose several larger budgets that permit frequent training but still force choices among useful checks. Fix these budgets before testing. For example, on practice sequences identify extra checks that uncovered serious errors and set the upper budget below the cost of running them all with the starting system.
 
 Give each approach equal resources for development and tuning. At each budget select its best version on separate practice sequences.
 
-On fresh sequences, count computation for training, editing, retrieval, inference, checking and repair. Charge expert time spent checking proposed updates against the same limit for all three systems. Each system can spend its entire budget on the activities available to it. Compare the average share of serious errors caught.
+### What would change our minds?
+
+Count an error as serious if it would change a study’s conclusion. Have independent reviewers identify such errors on fresh sequences, including kinds the team never trained on. Measure what share of those errors each system catches.
+
+Count computation for training, editing, retrieval, inference, checking and repair. Charge expert time spent checking proposed updates against the same limit for all three systems. Each system can spend its entire budget on the activities available to it.
+
+Before testing, specify the smallest worthwhile gain in the average share of serious errors caught and how to estimate uncertainty across sequences. We predict that the mixed system beats **each** alternative by at least that margin at **every** selected budget above the reference budget. Even a positive lead counts against the prediction if it falls reliably below the margin in one comparison. An estimate too uncertain to distinguish those outcomes is inconclusive.
 
 ## Which route matters more?
 
@@ -59,4 +65,4 @@ Commonplace is a project on how people and agents organize research. Its [resear
 
 A win across these budgets would not establish a permanent advantage or tell us where the next research investment will yield the greatest return.
 
-If the workload lacks recurring judgments or frequently revised rules, it falls outside the test. Once the sequences and budgets qualify, keep them in the comparison. If extra computation automates enough verification to make frequent training cheap, or the team discovers how to program a check it previously had to train, a lost lead still counts against the prediction.
+A workload qualifies only if it includes both recurring judgments and frequently revised rules. Once the sequences and budgets qualify, keep them in the comparison. If extra computation automates enough verification to make frequent training cheap, or the team discovers how to program a check it previously had to train, a lost lead still counts against the prediction.

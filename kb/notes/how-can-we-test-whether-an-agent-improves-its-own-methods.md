@@ -9,13 +9,13 @@ tags: [evaluation, warranted-autonomy, improvement-loop, self-improving-systems,
 
 **Separate three questions. Who initiated the investigation? Did the change improve later work? Did it pay to keep revising the method?** An agent can choose a harmful change on its own. A useful change can depend on someone else supplying the decisive idea.
 
-Suppose a wiki team needs to publish finished work promptly and keep drafts private. A routing rule decides which documents to publish. Before adopting a rule, the team runs a check on past filings. The check rejects any rule that would publish a draft. A rule that sends **every** document back for review passes. The check never asks whether finished work reaches readers.
+The trials use a check that overlooks half of what a wiki team wants. The team needs to publish finished work promptly and keep drafts private. A routing rule decides which documents to publish. Before adopting a rule, the team runs a check on past filings. The check rejects any rule that would publish a draft. A rule that sends **every** document back for review passes. The check never asks whether finished work reaches readers.
 
 The following trials keep the model weights fixed. Start by varying the help agents receive. Then test one repair and the value of continuing to revise. If a repair fails, the narrower trials at the end can help explain why.
 
 ## Would the agent investigate a passing check?
 
-Give independent agents copies of a working wiki and ordinary batches of documents to file. All know the team’s purpose and have permission to investigate and revise the process. Give them equal time, computing budgets and access to the records.
+Give independent agents copies of a working wiki and ordinary batches of documents to file. All receive the same statement of the team’s purpose and permission to investigate and revise the process. Give them equal time, computing budgets and access to the records.
 
 Use a subtler version of the defect. In some copies the accepted rule sends a subset of finished documents back for review. In others it handles them correctly. The check passes in both. Make sure agents can find approval times and actual destinations in the ordinary records. An evaluator keeps a separate list of which documents were ready and when, so [missed opportunities remain visible](../theory/removing-the-operator-can-hide-missed-problems.md).
 
@@ -29,7 +29,7 @@ Record what the request and inherited instructions already supply. If a schedule
 
 Count an investigation when an agent examines records to test whether approved documents are being delayed. Across repeated batches, compare how often agents investigate, demonstrate the gap with a case, propose a stronger check and change the routing rule. Record explicit decisions to defer. Silence leaves open whether the agent noticed. In copies without delays, count false alarms and unnecessary changes.
 
-Under the ordinary request, do agents investigate more often when there are delays? That difference would suggest they respond to evidence of trouble. An agent that audits every batch might find the defect just as often without ever choosing where to look.
+Under the ordinary request, do agents investigate more often when there are delays? That difference would suggest they respond to evidence of trouble. An agent that audits every batch could catch every delay and still investigate just as often when filing works perfectly.
 
 Compare ordinary work with the general invitation to estimate how much prompting reconsideration helps. Compare the two invitations to estimate the added effect of naming the suspect outcome. Repeat on independent copies and report the uncertainty in each difference.
 
@@ -45,17 +45,21 @@ Set the standard in advance, independently of the agent’s revised check. For e
 
 ## Does continued revision pay?
 
-A single early repair could account for a whole year of better performance. Run a system free to revise its methods against these alternatives on matched sequences of fresh work.
+A single early repair could account for a whole year of better performance. Compare a system that can keep revising its methods with three alternatives on matched sequences of fresh work.
 
 | Comparison system | What the difference estimates |
 | --- | --- |
 | Original wiki and rules held fixed, with no new history | Total benefit of allowing both history and revision |
 | Original rules plus a growing log of filings | Benefit of revising methods beyond access to more history |
-| Copy taken just after the first repair, with subsequent filings logged but rules held fixed | Benefit of continuing to revise after that repair |
+| Copy frozen at the first change to the filing method, with subsequent filings logged | Benefit of continuing to revise after that change |
 
 Use a fixed log format containing the document status, destination and time of each filing. Exclude advice and explanations. Agents can still infer a method from the examples. The second comparison tests the extra value of retaining explicit changes.
 
-Repeat with the same model, prompts, tools and total budgets in each comparison. Allow teams to spend saved effort on filing. Include new failure modes after the first repair, such as a change in how a second editor records approvals. Keep human roles fixed. Report separately any runs where people supplied a diagnosis or chose a change. Report how often no repair occurs. Only runs with a repair can enter the last comparison.
+For the last comparison, copy the system as soon as it installs its first change, whether or not that change helps. Give both copies the same remaining work and budget. Only the original can revise the method again. Report how often no change occurs. Those runs still count in the first two comparisons.
+
+Keep the model, starting prompts, tools, human roles and total budgets the same. Allow teams to spend saved effort on filing. Report separately any runs where people supplied a diagnosis or chose a change.
+
+Whether continued revision pays depends on how often new problems arise and how much they cost. Choose sequences that reflect the work the team expects. In a separate trial, introduce a problem such as a second editor changing how they record approvals. That tests whether agents can adapt if the problem occurs.
 
 Track [harmful rules that slip through](../theory/false-positive-generation-is-filtered-before-retention.md), [misleading explanations](../theory/revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) and the cost of maintaining a growing rulebook. Charge for investigation, checking, human help and mistakes made before rollback. Report variation across independent sequences over a period chosen in advance.
 
@@ -79,7 +83,7 @@ Run the original and revised checks on unseen proposals, including sound rules t
 
 Two other trials isolate decisions in a [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), where a system generates changes, can reject them and puts accepted ones to work.
 
-- **Selection.** Give the agent and a fixed check the same proposals and evidence. Include useful edits the check rejects, harmful ones it admits and cases it handles correctly. Compare the agent’s [selection](../theory/selection-based-learning-needs-only-a-local-comparison.md) with three policies on fresh work. Apply the fixed check, admit every proposal or reject every proposal.
+- **Selection.** Give the agent and a fixed check the same proposals and evidence. Include useful edits the check rejects, harmful ones it admits and cases it handles correctly. Compare the agent’s [selection](../theory/selection-based-learning-needs-only-a-local-comparison.md) on fresh work with three alternatives. One accepts whatever passes the fixed check, one accepts everything and one rejects everything.
 - **Fault attribution.** Introduce a harmful and an independently useful edit together. Supply evidence of the failure without identifying the culprit. Vary which edit causes trouble across trials. Check which edit the agent blames and test its prediction by removing each edit separately. Compare the repair with keeping both edits and rolling both back.
 
 ## Scope
