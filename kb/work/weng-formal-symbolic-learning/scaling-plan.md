@@ -1,0 +1,27 @@
+# How can learning continue without continually reopening what already works?
+
+Operator commission, 2027-01-01. One hour of coordinated analytical work (13:36–14:36 UTC). Use the existing KB. Follow the strongest line at each choice, not every branch of the [brainstorm](./scaling-brainstorm.md). The [integration plan](./plan.md) still governs publication and review; this plan replaces its choice of targets. The question is meant to outlive the workshop.
+
+## What the account must explain
+
+A learner adds a capability. Which earlier commitments should still hold, and how can the learner tell that they do without reconsidering the entire system? Investigate whether learning through program construction can supply a [decomposition](../../theory/definitions/system-decomposition.md) useful for that reasoning, even as the program grows beyond what an investigator can survey. Preserving an invariant is a question for [decomposition-based answerability](../../theory/definitions/decomposition-based-answerability.md), not a new kind of answerability. Keeping behaviour, justifying a claim about it and deciding that the claim is still wanted are separate jobs.
+
+The first Weng pass established [a local exclusion](../../theory/an-executable-rule-can-exclude-a-repair-before-a-trial.md). Do not let an easy exclusion substitute for the problem of continued learning. The important case changes what the system can do **and** affects a situation in which an old commitment still matters.
+
+## Decisions and owners
+
+1. **Find the live disagreement (first 12 minutes).** Independent readers use the KB to find (a) the closest incumbent and the semantic hinge in [program refinement](../../theory/definitions/program-refinement.md), (b) the strongest rival in which behaviour survives without affordable inspection and (c) a worked case where a learning system changes its own organization. Ask Fable and Neon independently through Workjig for alternative explanations. Coordinator keeps an argument if it changes what the investigator should infer, retain or reopen. Keep a second case only if it breaks an inference that survived the first. Park new literature and benchmark work.
+2. **Develop one argument before dividing it (by minute 23).** Coordinator records a short theory map, comparisons, rejected directions and a continuous draft in the workshop. Give a fresh reader the job of finding the weakest transition, not polishing the draft. Decide whether the result extends [When do we need decomposability?](../../theory/questions/when-do-we-need-decomposability.md) or asks a different recurring question. Distinguish the need for a decomposition from the cost of renewing its warrant after change. Do not silently displace an incumbent.
+3. **Write the smallest useful set (aim to start review by minute 30).** Commission the standing question through `cp-skill-write`, with stakes, competing answers and unsettled implications. Commission one separate answer only for a reusable inference that the question should be able to cite rather than repeat. Use a single agreed account, explicit ownership and fresh orientation. Run connect, check proposed targets, validate. Do not infer the superiority of a form from one program or a measured scaling result from a constructed case.
+4. **Review and integrate (reserve the second half).** Apply steps 4–6 of the [integration plan](./plan.md) to each new note. Ask a reader to reconstruct the argument across the resulting collection without our outline. Writers decide which criticism changes the argument and how to repair it. Coordinator checks the question still opens the harder inquiry after revision. If time or tools run short, preserve exact incomplete steps and do not call the draft fully reviewed.
+
+## Known ways to lose the question
+
+- [Twenty-one repairs](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md) defended promises the notes did not need. Before accepting a qualification ask whether its parent claim belongs. [Purpose trials](../develop-skill/purpose-assessment-experiments.md) found agreement on a useful result without agreement about what else to keep. Give the writer authority to cut.
+- The [article revision investigation](../revision-gaps-from-article-edits/gaps.md) distinguishes repairing a cue from supplying the reader’s missing reason. Require the step explaining *why* some dependencies need no new investigation. A heading or an example is not that step.
+- [Wider vocabulary can hide lost precision](../../theory/generality-bought-to-avoid-counterexamples-is-paid-for-in.md). Do not save an argument about preserving capabilities by quietly changing the subject to preserving a convenient guard. State which promise can fail, and when its loss is progress.
+- [Locating a repair does not verify it](../../theory/locating-an-intervention-point-does-not-establish-safe-repair.md). Nor does a sound explanation prove the system used it or that inquiry became cheaper. Keep semantics, conditional implications and historical evidence distinct. No invented measurements, decorative formalism or experiment catalogue.
+
+## Stop and return
+
+Leave the operator the standing question or the exact reason it could not be published, the best partial answer, the best remaining objection and one next decision. Record actual artifacts and review dispositions in the [ledger](./ledger.md). The [earlier replay and backlink tasks](./threads.md) stay secondary. No production changes, unrequested commits or edits to other workshops.
