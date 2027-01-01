@@ -1,0 +1,5 @@
+1. **Minor: "That team" has no referent.** Passage: "Suppose the first bet fails: inquiry stalls whenever people stop supplying the decisive ideas. The second could still hold. **That team** could make more progress by revising its notes and code than by training its model."
+
+   The supposition mentions "inquiry" and "people", but no team. "That team" tells the reader that a particular team has already been identified. Looking back, the nearest one is the team in bet 2 that "discovers a better way to test a theory". This is the wrong case: the sentence means a team whose inquiry stalls without people's decisive ideas. The previous wording, "Such a team", at least signalled a kind of team described by the preceding condition. The reader can recover the meaning, but must infer that the team is the one in the supposed failure. This can be repaired within the requested scope and needs no new premise or author choice.
+
+No other findings. Both failure scenarios now read as suppositions, and the changed claims agree with the bets and the failure conditions stated later.

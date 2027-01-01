@@ -1,0 +1,62 @@
+{
+  "02": {
+    "q1": "uncapped",
+    "q2": "conversation",
+    "q3": "intent",
+    "q4": "page"
+  },
+  "03": {
+    "q1": "intent",
+    "q2": "uncapped",
+    "q3": "conversation",
+    "q4": "page"
+  },
+  "04": {
+    "q1": "conversation",
+    "q2": "uncapped",
+    "q3": "page",
+    "q4": "intent"
+  },
+  "06": {
+    "q1": "page",
+    "q2": "uncapped",
+    "q3": "conversation",
+    "q4": "intent"
+  },
+  "08": {
+    "q1": "uncapped",
+    "q2": "intent",
+    "q3": "conversation",
+    "q4": "page"
+  },
+  "09": {
+    "q1": "conversation",
+    "q2": "intent",
+    "q3": "uncapped",
+    "q4": "page"
+  },
+  "10": {
+    "q1": "uncapped",
+    "q2": "conversation",
+    "q3": "page",
+    "q4": "intent"
+  },
+  "12": {
+    "q1": "intent",
+    "q2": "uncapped",
+    "q3": "conversation",
+    "q4": "page"
+  },
+  "13": {
+    "q1": "conversation",
+    "q2": "page",
+    "q3": "uncapped",
+    "q4": "intent"
+  },
+  "15": {
+    "q1": "conversation",
+    "q2": "uncapped",
+    "q3": "page",
+    "q4": "intent"
+  }
+}

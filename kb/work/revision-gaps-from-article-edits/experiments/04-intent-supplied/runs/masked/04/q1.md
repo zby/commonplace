@@ -1,0 +1,11 @@
+1. **Fix: the clarifying sentence can be read two ways.** "That bet doesn’t fail because people contribute."
+
+   The intended meaning is that people’s contributions are not, in themselves, a reason to call the bet failed. The sentence can also mean that people’s contributions are what keep the bet from failing. That is nearly the opposite of the clarification requested, because it makes human help the bet’s support. "That bet" adds to the difficulty. The bet named last is the second ("while the second holds"), so a reader must work out from the content that the first is meant. The next sentence helps recover the intended sense, but only after a possible misreading.
+
+2. **Flag for the author: the new failure condition does not clearly match the ones elsewhere.** "It fails if inquiry stalls whenever people stop supplying the decisive ideas."
+
+   This now reads as the criterion for the first bet. The closing section uses a different trigger: inquiry "repeatedly stalls until a person questions the way the team is going about it", which "counts against" the bet. Questioning an approach need not supply a decisive idea, and the bet itself says people could still supply "problems and objections". A reader therefore can’t tell how to judge a team that needs a person’s challenge but then finds the answer itself. The new sentence suggests that the bet survives, while the closing section suggests that the case counts against it. "Whenever" and "fails" are also stronger than "repeatedly" and "counts against". Settling which human contributions agents must be able to do without is the author’s choice, not a wording repair.
+
+3. **Fix: "Such a team" has nothing to refer to.** "Such a team could still make more progress by revising its notes and code than by training its model."
+
+   The paragraph has mentioned people, a bet and inquiry, but no team. "Such" tells the reader that a kind of team has just been described. The reader must infer that it means a team whose inquiry stalls without people’s decisive ideas. The sentence also leaves unsaid that people are still supplying those ideas, which the previous version made explicit. Read straight after "stalls", it can seem to say that a stalled team keeps progressing. That obscures why the second bet can hold when the first fails.

@@ -1,0 +1,15 @@
+1. **The savings are assumed, and the bet has become a question.** Passage: “Our bet concerns what the team discovers with the resources it saves. Instead of training on each revision, it could check earlier investigations…”
+
+   The reader cannot tell what produced the savings. The preceding table and paragraph say that training is sometimes the cheapest option, and that a program costs most to prepare. The previous version made the saving conditional: “If a short explanation suffices.” Without that condition, a reader may conclude that avoiding training always frees resources, which the cost argument does not support.
+
+   The paragraph then ends by asking “Will enough of those leads pay off…?” It announces “our bet” but never says which outcome the authors are betting on. The opening does take a position (“we think teams will make more research progress…”), so the authors seem to retreat from it here. The missing condition can be restored from the earlier text. If the softer stance is deliberate, that is the author's choice and should be flagged.
+
+2. **The new “hunch” does not answer the question before it, and its example supports a different point.** Passage: “Could an agent look up better ways to think, too? Our hunch is that as models acquire more general skills, much of what remains to be learned will be specific to the team’s work.”
+
+   The question asks whether general ways of thinking can be kept outside the model. The hunch puts general skills in the model and leaves team-specific material to be learned. A reader could take that as “no, only local details belong in text.” That would narrow the second bet, whose own example is “a better way to test a theory.”
+
+   The paragraph then shifts twice without explanation. It moves from specific knowledge to tests that “change weekly,” though specific does not mean short-lived. It then moves to a stronger model applying the stool note to “a different test,” which shows a written lesson transferring broadly, not staying local. The reader cannot tell whether text wins because the knowledge is local, because it changes quickly, or because stronger models generalize better from it. Choosing the main reason, and whether the bet covers general methods, needs the author's decision.
+
+3. **The fallback aim now overlaps with what failure of the first bet would rule out (less serious).** Passage: “Even if both bets fail, our practical aim stands… We’d be glad to have a system that helps us build on earlier investigations, spot what we overlooked…”
+
+   Just above, the first bet is said to be in trouble if inquiry repeatedly stalls until a person supplies insights such as noticing that a perfect score conceals a missing warning. That is a case of spotting what the team overlooked. A reader may therefore ask how this benefit survives the failure of that bet. “Helps us” hints at a weaker, assisted role, but the text does not draw that distinction. The previous version avoided the problem by naming benefits independent of autonomy: showing how a conclusion was reached, what was tested and where it might be wrong.

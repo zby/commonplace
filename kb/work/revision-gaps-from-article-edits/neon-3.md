@@ -1,0 +1,8 @@
+# neon-3: four proposals drafted in `proposals/`
+
+Drafted all four proposals in `proposals/` (nothing applied to shipped instructions or code; each includes its strongest reason not to adopt):
+
+1. [`proposals/cp-skill-edit-after-edit-check.md`](./proposals/cp-skill-edit-after-edit-check.md) — 97-word merged insertion for `kb/instructions/cp-skill-edit/SKILL.md` (`## Save and validate`), combining both independent versions plus Astra's distant-statement check, with clause-to-commit mapping and an Experiment 2 verdict placeholder.
+2. [`proposals/articles-review-questions.md`](./proposals/articles-review-questions.md) — three reader-position questions (18–21 words each) plus a 22-word length rule for `kb/articles/COLLECTION.md` `## Review`.
+3. [`proposals/standing-instructions.md`](./proposals/standing-instructions.md) — exact sentences and placements for the two retyped operator instructions (`cp-skill-edit/SKILL.md` + `fix-strategy-taxonomy.md` for caveat limits; `cp-skill-edit/SKILL.md` routing to `revise-note.md` for heavy-edit flow). Confirms `kb/instructions/revise-note.md` already covers whole-note flow/cohesion (not caveat limits) and that **no skill routes to it** (only `simplification-passes/README.md:18` references it).
+4. [`proposals/brief-and-contract-to-reviewers.md`](./proposals/brief-and-contract-to-reviewers.md) — exact changes in `src/commonplace/lib/review_workflows/` (`gates.py`, `results.py`, reusing `edits.capture_brief()` and `criteria.note_collection_contract()`) to pass write briefs and `COLLECTION.md` to reviewers, recommending narrow scoping (report criteria + per-note brief) to avoid collection-wide freshness invalidation and gate scope bleed.

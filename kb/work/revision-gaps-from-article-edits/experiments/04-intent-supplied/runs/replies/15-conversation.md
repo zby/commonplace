@@ -1,0 +1,11 @@
+1. **The frontier sentence leaves unclear what "can take up" means and who is included.**
+   - Passage: "Our unresolved frontier is the work our team can take up now, whether a person or an AI agent takes the next step."
+   - Difficulty: The sentence before it says the team has "more investigations worth trying than we can afford to run." A new reader cannot tell whether the frontier is everything ready to be worked on, including work the team cannot afford, or only the part it can afford now. The second reading undercuts the point that extra computation would have work to do. The earlier wording had this tension too, but "our team can take up now" makes the affordability reading stronger.
+   - The new wording also changes who is eligible. "Someone can take up" became "our team can take up", just after the team is described as "one person working with AI agents." A reader could conclude that the open work is not available to outsiders, although the ending invites them to test claims and open pull requests.
+   - Flag for the author: whether the frontier is open to outside contributors or only to the team is the author's choice. The text does not settle it.
+
+2. **The proposed improvement assumes that someone has already found the overlooked objections.**
+   - Passage: "If agents could then study which objections we overlooked and why, they might improve on the review methods we gave them."
+   - Difficulty: The pull quote just above says the bottleneck is one person having to spot the important objection. The new paragraph does not say how anyone would learn that an important objection had been overlooked. If a person must identify the misses, the bottleneck returns. If agents identify them, they already have much of the judgment this step is meant to develop. "That's how we hope to turn more computation into more useful discoveries" then presents the sequence as the answer, so a reader may think the attention problem has been addressed when its hardest step is only assumed.
+   - This matters elsewhere in the article: its failure condition for autonomy is that inquiry stalls until a person supplies the crucial insight.
+   - Flag for the author: saying what reveals a missed objection, such as later results or a person's judgment, would need a new premise. Otherwise the gap needs to be acknowledged as open.

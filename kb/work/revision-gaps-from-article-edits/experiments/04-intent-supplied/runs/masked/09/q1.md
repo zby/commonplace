@@ -1,0 +1,5 @@
+1. **The moved link no longer says why the comparison is relevant.** Passage: “places Commonplace alongside the Mismanaged Geniuses Hypothesis, Exo and HyperAgents.”
+
+   The previous sentence told the reader that these were “three other research programs that ask how agents can improve their own work.” The new entry replaces that explanation with three names that appear nowhere else in the article. The link title suggests that they are research programs, but nothing says what they study or what they share with Commonplace. “Places … alongside” does not supply the connection. A reader new to the field therefore cannot tell what question the comparison addresses or whether to follow the link. The request was to move the link, so losing the shared question looks like an unintended change in content. I would fix this before saving; the previous article already contains the missing premise, so no new claim or author decision is needed.
+
+No other findings. Removing the sentence from the *Bitter Lesson* section leaves no unresolved reference, and the section now ends on its own argument. The position after the closing invitation fits the request.

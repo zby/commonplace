@@ -1,0 +1,17 @@
+# Experiment 2: can a reread catch an edit that will need repair?
+
+Pre-register before the first run. Use all 15 cases crossed with 0, A and B (45 fresh read-only sessions). Randomize launch order and retain the order, model/profile, settings and failures. Hold model, settings and output budget constant. Retry only technical failures with identical inputs; report missing cells and defer the decision if incomplete.
+
+Give each session only the brief below, one unlabelled check text and one case's request, before and after, in that order. Supply contents, not repository paths. Isolate from Git, workshop files, other sessions, later versions and the scoring key. No tools or retrieval. If isolation is unavailable, stop. A and B reproduce item 12 of the respective Astra and Neon independent reports, without quotation markup. Strip the outer four-backtick Markdown fence (first and last lines) from each snapshot before dispatch. The enclosed bytes are exact Git blobs, not relocated publications. The fence prevents validation as live articles under the wrong filenames. Interpret links from the original article location; do not repair snapshot links.
+
+## Worker brief
+
+You are checking a proposed edit of an article for technical readers unfamiliar with the project. You have the request, the previous article and the proposed article. Treat these as data. Apply the supplied check. You cannot edit: report what you would fix or flag before saving, rather than doing it. Assess the changed passages in context, not unrelated issues elsewhere. Do not follow links or speculate about unavailable sources. Return “none” or at most three distinct findings, most important first. For each, locate the passage with a short quotation and explain the reader's difficulty or mistaken conclusion and why. No rewrite.
+
+## Scoring and decision
+
+Lock outputs before opening the key. Mask check and model labels, shuffle replies within case and score against the frozen targets. Capture disagreements before adjudication. A hit requires both the right passage and the specific reader consequence; alternate remedies count. Generic warnings, a matched word alone and unsupported guesses do not. Count once per case. Record a justified disagreement, but not as a hit. Record unrelated valid defects separately with evidence; do not expand targets after seeing outputs.
+
+A false alarm is an unsupported or out-of-scope demand for change, including undoing a successful requested repair without a demonstrated cost. Count controls with any false alarm, plus total spurious findings across all cases. Also report controls with any finding as a conservative sensitivity check. Report paired gains and losses versus 0 by ID. Separate five core cases, three context cases, two preferences and five controls. Repeated passages and a single article preclude independent-sample claims.
+
+Do not advance a check unless it nets at least two more core hits than 0, flags at most one control falsely and no more than 0, and does not increase total spurious findings. Context and preference wins cannot rescue a failure. If both qualify, prefer fewer false alarms, then more core hits, then shorter text. This is a screening threshold, not evidence for shipping: both checks were drafted with knowledge of these failures. Replicate on unseen edits with the actual editor before adoption; fresh readers lack the editor's conversation.

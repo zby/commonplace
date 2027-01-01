@@ -1,0 +1,5 @@
+1. **The moved link lost its explanation of why the comparison is relevant.** Passage: “places Commonplace alongside the Mismanaged Geniuses Hypothesis, Exo and HyperAgents.”
+
+   The previous sentence said that these were three other research programs “that ask how agents can improve their own work.” The new line drops that shared question and gives three names that appear nowhere else in the article. A reader new to the project cannot tell what the three are or what they have in common with Commonplace. “Places … alongside” does not say on what basis they are compared. The link title suggests that they are research programs, but one is called a “Hypothesis” and the other two names explain nothing. The reader therefore has less reason to follow the link than before. The request was only to move the link, so this loss of meaning looks unintended. I would fix it before saving. The previous article already supplies the missing reason, so no new premise is needed.
+
+No other findings. Removing the sentence from the end of the *Bitter Lesson* section leaves no dangling reference, and the next section still follows.

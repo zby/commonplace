@@ -1,0 +1,1 @@
+The author wants readers to understand the return on the effort required by the stool example and to be able to skip it knowingly. The author then asked that the two bets be presented together with the declaration introducing them.
