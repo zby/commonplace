@@ -7,6 +7,8 @@ a library claim or system definition.
 
 Current retained sets:
 
+- [Mathematical investigations in Commonplace: inventory and guidance, 2027-01-01](./mathematical-investigations-inventory-2027-01-01.md) — 51 cases with commits, reviewed by Fable and Neon; the mathematics that was used was small, exact and tied to an existing claim, while unitless symbols and imported formalisms were stripped or stayed idle.
+
 - [Grounding recommendations in ten synthetic notes, 2026-12-15](./recommendation-grounding-20261215/README.md) — Opus flagged five planted gaps and passed five controls. One control drew an informational finding.
 
 - [Collection triage with open maintenance leads, 2026-12-07](./collection-triage-open-leads-20261207/README.md) — the revised procedure found and read both previously missed notes.
