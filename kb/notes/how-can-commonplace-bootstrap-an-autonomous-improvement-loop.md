@@ -1,5 +1,5 @@
 ---
-description: "How a human-assisted reflective system can move update decisions to computation one kind at a time, distinguish codification from delegation, and measure progress by an operator-removal test."
+description: "How the team behind Commonplace can tell whether agents could question a successful check on their own, using the history of its topic guides and a proposed trial."
 type: types/note.md
 traits: [has-comparison]
 tags: [warranted-autonomy, reflection, improvement-loop, self-improving-systems, learning-theory]
@@ -7,58 +7,70 @@ tags: [warranted-autonomy, reflection, improvement-loop, self-improving-systems,
 
 # How can Commonplace bootstrap an autonomous improvement loop?
 
-In Commonplace today, a human operator still initiates key reframings, diagnoses recurring failures, and decides which procedure or tool changes to keep. [Commonplace's system boundary](../reference/commonplace-declared-frame.md) includes the operator alongside the repository, tools, and agents, so the combined system runs a human-assisted [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) over its own [reflective](../theory/definitions/reflective-system.md) rules and checks. An installation can serve purely as a reference knowledge base without doing any of this self-revision.
+**Give agents the means to question a procedure as well as permission to run it.** Keep the reason for the procedure, evidence of what happens when readers use it and a way to try a replacement. Those records can expose a gap between the intended benefit and the actual result. Will an agent notice the gap and act on it without a person pointing it out?
 
-Starting from hand-written instructions and human judgment fits Richard Sutton's Bitter Lesson [only if automated learning eventually outgrows that starting state](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md). The bootstrap strategy uses ordinary work—where [day-to-day use tests retained claims](../theory/system-use-selects-theory-fit-without-a-fixed-oracle.md) and records which instructions ran and why checks passed—to move internal update decisions from the operator to computation one decision class at a time.
+One way to find out is to name a decision people currently make, withhold their answer and see who takes the next step. Then test whether the change helps later investigations. Agents using a fixed model can [change how they work](../theory/a-fixed-model-house-must-retain-missing-procedures-for-theory-use.md) by revising the wiki and software they use.
 
-Keep the autonomy boundary clear. Users outside the loop still supply tasks, bug reports, and objections, and judge delivered work against what they asked for. Depending on outside feedback does not make a [self-improving system](../theory/definitions/self-improving-system.md) human-assisted; a person making an internal update decision—noticing a recurring flaw in the system's methods, diagnosing it, proposing repairs, selecting what to install, or revising the acceptance standard—does.
+At Commonplace, people and agents use a shared wiki to study how to organize research. Our [research program](../articles/research-program.md#who-directs-the-next-investigation) asks whether agents could direct that inquiry. A person can ask them to check every topic guide in the wiki for omissions. Who will ask whether the guides need to be complete?
 
-## Three levels of change
+## A check that worked
 
-One recurring failure can trigger changes at three distinct levels:
+A Commonplace topic guide recommends where to start reading. Readers can be people or agents. A guide could once promise that its links reached every note on the topic. That promise was supposed to save readers a separate search for all the notes. [A validator caught an omission](../theory/evidence/tag-readme-trace-observed-causal-connection.md) that the prescribed search had missed. Yet the person maintaining the wiki observed agents searching for all the notes anyway. The team [retired the promise](../reference/adr/140-tag-heads-are-selective.md). Readers who need every member can get a generated list.
 
-1. **Domain correction.** A failed build reveals that a packaging tool reads `README.md`. Updating the note about that tool changes retained domain knowledge while leaving review procedures fixed.
-2. **Method or representation change.** Revising the review procedure to inspect configured packaging inputs—or changing how discoveries are organized for later sessions, as when Commonplace retired exhaustive topic-page completeness marks in favor of generated member lists and selective reading guides ([ADR 140](../reference/adr/140-tag-heads-are-selective.md))—changes how future work records and uses knowledge. Tightening enforcement of an unchanged acceptance rule stays single-loop.
-3. **Criterion revision ([double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md)).** Suppose a new check catches the original failure on replay, yet slows unrelated projects—or rewards maintaining completeness links that agents bypass anyway ([ADR 140](../reference/adr/140-tag-heads-are-selective.md)). Adding a requirement that rejects procedures imposing net downstream waste changes *what counts as an acceptable method update*, so the same evidence can now flip a verdict.
+The episode illustrates three levels of change.
 
-Because improvements to search, review, and selection run across many later updates, [an optimal long-run learning strategy invests in its own machinery](../theory/an-optimal-long-run-learning-strategy-invests-in-its-own-machinery.md). Reflection makes the method editable, not automatically better: showing that a method change compounds [requires an independently measured later improvement episode connected by a causal trace](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md), not merely passing the check that admitted it.
+1. **Correct one guide.** Under the old policy an editor could add a missing link.
+2. **Change the method.** Commonplace separated the generated list from the editorial choice of where readers should start. The maintainer’s observation helped justify that decision.
+3. **Change how the team judges methods.** Imagine requiring evidence that a navigation procedure saves enough reader effort to justify upkeep. If the team added that requirement and it governed later choices among procedures, that would be [double-loop learning](../theory/definitions/single-loop-and-double-loop-learning.md). This last step is hypothetical. The decision record gives no measurement of reader time saved.
 
-## Two routes from operator judgment to computation
+## Which decisions can agents take over?
 
-An update episode decomposes into separable decision classes. Suppose an agent repeatedly files unfinished drafts into a directory reserved for finished proposals: noticing the misfiling, tracing it to the routing instructions, generating candidate rule or tool changes, and choosing which candidate to keep can each move at different times. Because [procedures acquired at fixed model weights must persist outside the weights](../theory/a-fixed-model-house-must-retain-missing-procedures-for-theory-use.md), candidate changes include building validators, schedulers, and test harnesses as well as editing text.
+The operator is the person directing the work. [What a rule settles and who applies it](../theory/methodological-and-computational-closure-track-different-changes.md) can change independently.
 
-Once a recurring decision's scope stabilizes, it can transfer by one of two routes ([methodological and computational closure track different changes](../theory/methodological-and-computational-closure-track-different-changes.md)):
+“Report any note tagged with this topic that is missing from the list” specifies what counts as an omission. A person can follow that instruction or delegate it to an agent. [Codification](../theory/definitions/codification.md) goes further by expressing the rule in a program that compares the two sets of notes.
 
-- **[Codification](../theory/definitions/codification.md) into deterministic checks or code.** A validator that rejects draft frontmatter in the proposals directory holds consumers to a fixed reference, exploiting [the error-correction asymmetry between schedulers and LLMs](../theory/scheduler-llm-separation-exploits-an-error-correction-asymmetry.md). This settles the decision in the method.
-- **Delegation to an LLM under a retained natural-language procedure.** An LLM that compares candidate routing rules against replayed filings under a written rubric automates the step while the method leaves judgment open.
+An agent can also choose which of two guides better prepares a newcomer to investigate a problem. The operator can delegate that choice even when the instructions leave room for disagreement.
 
-Handing a step to an unattended model is easy; [warranted autonomy is bounded by the oracle domain](../theory/warranted-autonomy-is-bounded-by-oracle-domain.md) where checks reliably defeat bad choices. Transfer is reversible: a decision moves back to the operator when its check proves to be a misleading proxy.
+**What would expose a bad choice?** A membership check cannot tell whether a newcomer found the right evidence. If a person can [detect consequential mistakes](../theory/warranted-autonomy-is-bounded-by-oracle-domain.md) that automated checks miss, the team can leave adoption with that person while agents try alternatives. The mistakes the person catches give agents cases to test when proposing a better check.
 
-Recording each transfer, return, and remaining human contribution is informative because [warranted transfer leaves people the hardest-to-warrant decisions](../theory/warranted-transfer-leaves-people-the-hardest-to-warrant-decisions.md). In [a 2026-08-30 search episode](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md), the model searched reformulations from retained notes while the operator selected which formulation fit. In a later [two-note revision episode](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), automated review passes accumulated 21 local repairs across two drafts until the operator stepped back and reframed what job each note should do.
+In Commonplace, people have supplied decisive judgments. In [one revision](../theory/evidence/commonplace-revision-used-theory-guided-computational-search.md), a model proposed formulations and a person judged which fit the project. In [a review of two drafts](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), the team made 21 local repairs before the person directing the review questioned what one draft needed to establish. That episode leaves open whether an agent would have interrupted the repairs on its own.
 
-## The bootstrap
+## Give agents room to find the next question
 
-Progress toward an autonomous loop is judged by an **operator-removal test** ([computationally directed self-improvement is a reallocation](../theory/computationally-directed-self-improvement-is-a-reallocation.md)):
+A handoff can preserve the very assumption we want agents to question. A report that says “all guides passed” gives no reason to investigate whether the check saved anyone a search. A record of the intended benefit alongside readers’ requests, searches and results lets an investigator compare what was expected with what happened. The team can collect that evidence while a person still makes the decisions.
 
-1. Pick one **decision class**—distinguished by the decision withheld (such as selecting among candidate routing rules), not by the file edited.
-2. Withhold the operator's decisions over a stated scope and observation window that contains eligible opportunities.
-3. Check whether an eligible failure leads to a selected, installed update that passes its checks without operator intervention.
+Consider how a new way to group records could expose a problem that a passing check hides. This example is hypothetical. The agents have time and authority to investigate ways to help readers find reliable answers at reasonable cost. We supply the following ideas to illustrate the work. In a trial of initiative the team would leave those ideas out of the assignment.
 
-The bootstrap advances when a decision class that previously failed the removal test now passes and previously passing classes continue to hold (or, if one regresses, when the trade-off is judged favorable on balance under [defining improvement for open-ended work](../theory/defining-improvement-for-open-ended-work.md)). Passing the removal test shows only that a decision class *moved*; whether computation's selections improve fresh downstream work is a separate test.
+An agent groups searches by topic. On one topic, readers often search again after opening a guide. Perhaps the guide failed. Or perhaps readers needed a complete list and the guide helped them find it. The agent regroups the records by what readers asked for. Did readers who wanted one useful starting point also have to search again?
 
-Count human decisions **only within one decision class** before and after a transfer—for example, operator decisions per routing-rule repair. Total operator hours across the repository cannot measure bootstrap progress: updates vary in size, and [increasing computational autonomy relocates human effort](../theory/increasing-computational-autonomy-relocates-human-effort.md) from routine checks to harder open-ended problems that demand more judgment each. Nor does the bootstrap cover replacing Commonplace's top-level objective itself, since [revising an improvement objective is licensed only from outside it](../theory/revising-an-improvement-objective-is-licensed-from-outside-it.md).
+Another agent [uses that comparison](../theory/a-knowledge-base-can-organize-proposals-for-its-own-reorganization.md) to investigate where readers got stuck. The agents try organizing a guide around the questions newcomers ask. If more newcomers find the evidence they need on fresh tasks, the team has a reason to keep the guide. It could also question a rule that rewards guides for reducing repeat searches. A second search can be exactly what a reader needs.
+
+The agents could also keep the method that led them to the question. For example, when a reader repeats a search, compare requests with different purposes before treating repetition as evidence of failure. A later agent could apply that method elsewhere, find an exception and change it again. Whether the method improves the next investigation needs a separate test.
+
+## How would we know a decision had transferred?
+
+[Commonplace includes its maintainers](../reference/commonplace-declared-frame.md), so a successful investigation can still depend on human direction. To test whether agents could take over, **name the decision and withhold the operator’s answer**. For example, can agents choose which navigation practice to investigate? The team has chosen the area. It leaves the particular question open.
+
+1. **Identify opportunities.** Set an observation period, budget and objective in advance. Look for cases where agents had evidence, time and authority to act. A period with no such opportunity tells us little about progress.
+2. **Check what people supplied.** A person asking for a starting point supplies a purpose. A person asking why everyone searches again supplies a lead. Check the starting instructions and records too. An agent reading this very example would already have the idea.
+3. **Follow the work.** Trace who raised the question, selected it, proposed alternatives, tested them and decided what to adopt or reject. For an accepted change, check that later investigators use it. Have independent reviewers assess the result on fresh work.
+
+Have an observer record possible missed opportunities [without alerting the agents](../theory/removing-the-operator-can-hide-missed-problems.md). The observer and the agents could still miss the same problem.
+
+A completed change without the operator shows [what the agents could do on that occasion](../theory/computationally-directed-self-improvement-is-a-reallocation.md). Evidence of progress is stronger if earlier attempts stalled when the operator withheld the same kind of decision under comparable conditions. Repeat on new opportunities and check whether previously transferred decisions still work. Repeated stalls despite adequate time, evidence and authority would count against autonomy if progress resumed only when a person supplied the decisive idea.
+
+A falling count of human decisions can show a lighter workload for one step, yet a single indispensable decision still leaves the operator in charge of that step. [Total human hours](../theory/increasing-computational-autonomy-relocates-human-effort.md) can stay high. If the team automates the decisions it can check most reliably first, the ones left to people may be [harder to assess](../theory/warranted-transfer-leaves-people-the-hardest-to-warrant-decisions.md).
+
+## Did the method for comparing searches improve later inquiry?
+
+A guide can help readers without teaching the team anything about how to improve other guides. Look for a [later investigation that builds on the method](../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md). Suppose comparing searches by reader purpose helps an agent discover and repair a flaw in the wiki’s search ranking. Trace how the agent used the comparison. Have independent reviewers check the repair on new queries.
+
+To test what the method contributed, start before anyone points out the flaw. Across fresh collections of searches, compare teams with and without the method under the same budgets. How often do they find and fix a consequential ranking problem? Count cases where nobody investigates. Giving both teams the diagnosis would hide any advantage in finding the problem.
+
+We can also [separate the benefit of reusing groups of records from that of revising how agents form them](../theory/the-bitter-lesson-may-favor-automating-knowledge-organization.md#what-would-count-against-the-conjecture). If teams that can revise the grouping method do no better than teams that can only reuse the groups, this comparison gives us little reason to invest in revising it.
 
 ## Scope
 
-- Commonplace has not yet demonstrated autonomous transfer on the hardest decision classes—noticing unflagged flaws, reframing tangled purposes, or revising misleading selection criteria—and has not yet fixed the observation-window length for a formal removal trial. Where withholding the operator live is impractical, evidence weakens to an audit of recorded decision attribution across episodes.
-- Under [the Bitter Lesson bootstrap condition](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md), the conjecture fails if the set of decision classes passing the removal test stops growing across windows with eligible opportunities while transfer work continues, or if transfers remain permanently confined to already-stabilized routine checks.
+This is a strategy for [outgrowing the initial instructions](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md). Commonplace has yet to demonstrate sustained autonomous inquiry or settle how long to observe it.
 
----
-
-Relevant Notes:
-
-- [Computationally directed self-improvement is a fixed-boundary reallocation ending in contraction](../theory/computationally-directed-self-improvement-is-a-reallocation.md) — see-also: the removal test and boundary-contraction measure of autonomy progress.
-- [Methodological and computational closure track different changes](../theory/methodological-and-computational-closure-track-different-changes.md) — see-also: why codifying a rule into a check differs from delegating open judgment to a model.
-- [A bootstrap fits the Bitter Lesson only if learning outgrows it](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md) — see-also: the scaling condition and refuters for starting from a hand-built harness.
-- [What would count as a better improver?](./what-would-count-as-a-better-improver.md) — see-also: how to test whether an improvement to review machinery compounds on later repairs.
-- [Who reconsidered the two concept-formation notes?](../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md) — evidenced-by: a Commonplace episode where automated local repairs accumulated until the operator reframed each note's purpose.
+These comparisons keep model weights fixed and leave the value of further training open. The team can reconsider working criteria while pursuing a human purpose. [Replacing that purpose](../theory/revising-an-improvement-objective-is-licensed-from-outside-it.md) would require a separate justification.
