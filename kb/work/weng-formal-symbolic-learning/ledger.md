@@ -156,3 +156,18 @@ All times below are UTC on 2027-01-01. Read each group as catalog / supplemental
 The workshop comparison has no frontmatter by design. Its description gate therefore fails even though the file validates. The semantic bundle (also 192623 on retry) reported that its worker could not compute the three file hashes. My separate checks of the pinned bytes do not replace its judgment. The other five criteria ran separately (192719): four passes and an underspecification warning. Grounding alone remains blocked. Keep the distinction between an unassessed review and an adverse finding. The earlier joint Neon requirement remains open.
 
 **Follow-up selection.** Two further papers qualify for separate ingestion. A survey reaching developers who wanted but could not undertake a refactoring bears on missing proposals. A Maven study comparing breaking library changes with the clients exposed to them tests whether counting potential users tells us who is affected. Neither is counted in the comparison above. Other leads remain search candidates, not an instruction to ingest an entire bibliography.
+
+### Two follow-up ingests
+
+The survey reached people who had *wanted* to reorganize software. Their reasons for not doing it and the consequences they reported are not paired by decision. The Maven study distinguished the users of a library from those relying on a changed declaration. It simulated the next upgrade, not the process of successfully migrating. Both sharpen what to count in the next investigation. Neither establishes that the cost of checking caused the choices made.
+
+| Source | Fable (failed) / Neon | Review runs, same order as above |
+|---|---|---|
+| [industry-experiences-with-large-scale-refactoring](../../sources/industry-experiences-with-large-scale-refactoring.ingest.md) | `eb0c825d3bb34c459beb4f970e8ea2a6` / `739cd088d64c49bcbc5ff05c056dedbe` | 192756-2 / 192756 / 192914 / 192953 → 193223-2 / 193223 / 193406 / 193443 |
+| [breaking-bad-semantic-versioning-maven-central](../../sources/breaking-bad-semantic-versioning-maven-central.ingest.md) | `65c36c2447364d96963d861110c57caf` / `b27329714d5c44be80f544278bf20804` | 192756-4 / 192756-3 / 192919 / 192956 → 193233 / 193233-2 / 193406-2 / 193443-2 |
+
+Both Fable invocations ended in `launch-failed` without an answer. Claude Code reported it could not use the subscription. No retry or substitution. Both Neon invocations returned comments with checkout alerts: HEAD and the files in b21651c07 and 38689310c, parallel grounding of the Maven ingest during the survey call, and separate work on the column-major change, behavioral diversity and MeTTa-MOSES ingests. Neither enclosed target changed.
+
+The survey writer separated the populations, counted investigation and checking, and allowed small cleanups on both paths. The Maven writer separated use from predicted breakage, kept the trend as a primary result, and included the cost of deciding which workflows to replay. The earlier compilation-error rate would compare different outcomes. Both writers integrated Neon and Commonplace reviews after targeted quote additions. Kept qualifications on effort, reliability and detector accuracy over further cuts. Final checks: 72 fresh catalog results and 14 fresh supplemental results, 12 warnings and no failures. Role and compression synthesis returned for both. Both validate cleanly. All thirteen fourth-pass connection reports match the final note hashes. No links applied.
+
+**Still open:** obtain the two missing Fable comments if access and a new authorization become available. This is separate from the earlier joint Neon call and from the comparison's blocked grounding review.
