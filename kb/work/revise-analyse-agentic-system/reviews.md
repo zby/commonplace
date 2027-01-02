@@ -127,3 +127,72 @@ Run dir: `kb/workflow-state/data/current/sub-worker/a005846e72e343369ab2d6e78c56
 | 6 | Theory-builder condition status lines had no stated field form (avoiding `_STATUS_FIELD` / duplicate-label collisions in `records.py`). | **Adopted** — added example form `- condition 3 conclusion status: observed`. |
 
 **Round 2 conclusion:** Both reviewers confirmed zero validator collisions, zero retired names, and zero disagreements. All 8 small Round 2 fixes integrated; ready to commit Step 2 and proceed to Step 3.
+
+---
+
+## Step 3 — Round 1 reviews of job missions and member types (2027-01-02)
+
+### Astra (`gpt-6.3-astra`) — 5 findings
+
+Run dir: `kb/workflow-state/data/current/sub-worker/839e4e5a86694fea8a97f6107b1b1eb1`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | `plan.md` still said epistemic cites memory records; memory-only routes lacked a verdict owner; memory Annotations whitelist omitted new fields; requiring both runtime and `EPI-` citations failed when only one supplies evidence. | **Adopted** — made `epistemic` single verdict owner (inspecting memory updates independently, declaring `EPI-` records for reconciliation, citing supplied runtime or locally declared `EPI-` records as available); gave `memory` conditional source facts for memory revisions in Write side without verdicts; aligned `plan.md`; `synthesis` carries a Limitations row rather than inventing a verdict if a memory-declared route has no connected epistemic verdict. |
+| 2 | `trace-epistemic.md` nested theory assessment under change-admission routes (missing fixed theories) and repeated the single-loop absence rule. | **Adopted** — gave formulated theories (including fixed theories) an independent sentence and deferred the `ABS-*` rule to the contract. |
+| 3 | `agentic-system-synthesis.md` omitted `unresolved` update architecture, paraphrased the search-miss value, and used one common gate that could trigger self-improvement boilerplate or suppress independently material properties. | **Adopted** — deferred to contract controlled values and gated each property on its own contract trigger / accepted member finding. |
+| 4 | `trace-workflow.md` restricted the within-run retention question to failure/rejection paths, missing normal multi-round revisions. | **Adopted** — applied to any revision across rounds in the traced workflow, citing the runtime route where declared and leaving classification to epistemic. |
+| 5 | `trace-runtime.md` restated grouping without requiring one admission mechanism. | **Adopted** — deferred to the record contract's conditional fields and grouping rule. |
+
+### Fable (`claude-fable-5-2`) — 11 findings
+
+Run dir: `kb/workflow-state/data/current/sub-worker/5d6aea19fe29435b90ad81545fb21fcc`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | Memory-only change-admission routes lacked an `update architecture:` verdict owner; "degenerate write" in `analyse-memory.md` sounded like memory classifies. | **Adopted** (same as Astra #1; reworded to "a write no test can reject" and explicitly forbade verdict lines in `memory`). |
+| 2 | Synthesis gate made 6 property statements mandatory for almost every memory-bearing system. | **Adopted** (same as Astra #3). |
+| 3 | Self-improvement, reflection, autonomy, and `improved capacity` lacked an analyst owner when material. | **Adopted** — assigned to `epistemic` when a system claim or supported path makes the property material (no untriggered obligation). |
+| 4 | Synthesis gate cited "records" while verdicts live in `epistemic` Bounded conclusion. | **Adopted** — gated on accepted member verdicts, carried unchanged with citations to the route records the verdict cites. |
+| 5 | Dual ownership of theory-builder conditions (`agentic-system-runtime-report.md` L55/L61 vs. `trace-epistemic.md`) and no stated home in `epistemic` block 5. | **Adopted** — removed theory fields from runtime type L55/L61 (delegated to epistemic) and added `theory-builder conditions 1–4` lines to epistemic block 5. |
+| 6 | Epistemic ledger mapping covered only direct updates, read as sufficient, and omitted governed decision column. | **Adopted** — replaced with non-sufficiency note, governed decision in `transition or check target`, `retention` for unconditional write, `behavior/policy adaptation` for direct update, and linked rows. |
+| 7 | Within-run product under revision overlapped runtime, memory, and workflow. | **Adopted** — scoped memory to material inside memory scope (compaction summaries, within-episode plans/constraints); workflow cites runtime route record where declared. |
+| 8 | Memory mission asked for annotations not permitted by `agentic-system-memory-report.md` Annotations list. | **Adopted** — moved runtime-route memory facts to Write side citing those records. |
+| 9 | Missions partially restated contract rules (`trace-runtime.md` fields, `trace-epistemic.md` `ABS-*` and decider overlap, per-route vs. per-class). | **Adopted** — deferred fields/rules to contract; epistemic takes decision roles from runtime where declared and adds boundary placement, per class of changes. |
+| 10 | Epistemic block 5 lacked a bounded statement when no class of changes is assessed. | **Adopted** — added bounded-scope fallback sentence to epistemic block 5. |
+| 11 | Minor wording: `change-admission route` in `trace-runtime.md`, `unresolved` and controlled values in `synthesis.md`, `write_agency` in `memory-profile.md` neutrality sentence. | **Adopted** across all three files. |
+
+**Round 2 trigger:** Required changes were substantial (all 5 Astra + 11 Fable findings integrated, zero disagreements). Running Round 2 consultation on Step 3 before committing.
+
+---
+
+## Step 3 — Round 2 reviews of job missions and member types (2027-01-02)
+
+### Astra (`gpt-6.3-astra`) — 3 findings
+
+Run dir: `kb/workflow-state/data/current/sub-worker/1887a2b689e041289454d3a7e7cde2af`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | `trace-epistemic.md` told epistemic to declare an `EPI-` record for every independently found memory revision, risking duplicating a supplied runtime route. | **Adopted** — cite supplied runtime route when it identifies the same operation; declare `EPI-` only for newly identified routes or distinct material parts. |
+| 2 | `agentic-system-epistemic-report.md` Terms defined material routes more narrowly than the mission, risking excluding non-truth-apt degenerate routes (e.g., timer-installed random setting). | **Adopted** — added change-admission routes (preserving the routine bookkeeping exemption) to the material-route definition. |
+| 3 | `trace-epistemic.md` and `agentic-system-epistemic-report.md` paired both verdicts for every assessed class, clashing with the contract's exemption for cited criteria-class routes. | **Adopted** — require `update architecture:` for each applicable class and `loop classification:` where the record contract requires it. |
+
+### Fable (`claude-fable-5-2`) — 8 findings (3 pre-commit, 5 polish; zero Step 4 blockers)
+
+Run dir: `kb/workflow-state/data/current/sub-worker/6d8958fbd683462596cb30e0bab7872a`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | `agentic-system-synthesis.md` fallback covered only memory-declared routes without an epistemic verdict, omitting workflow-declared routes. | **Adopted** — widened fallback to "memory- or workflow-declared change-admission route". |
+| 2 | `trace-epistemic.md` formulated-theory trigger risked four status lines per static instruction route on simple systems. | **Adopted** — allowed grouping routes sharing evidence/status and one bounded statement for fixed theories with no criticism or change route. |
+| 3 | `agentic-system-memory-report.md` Write side made product-vs-organization a per-mechanism obligation on ordinary fact stores. | **Adopted** — gated on cases where the distinction is open (retained work products, compaction summaries, within-episode plans/constraints, or where self-improvement depends on it). |
+| 4 | `analyse-memory.md` appeared to move permitted Annotation fields into Write side. | **Adopted** — annotate fields Annotations permits; put remaining change-admission facts in Write side citing the runtime record. |
+| 5 | `agentic-system-epistemic-report.md` Block 5 needed to clarify that `theory-builder conditions 1–4` lines use the record contract's conclusion-status values (not architectural statuses). | **Adopted** in Block 5. |
+| 6 | Ledger mapping did not distinguish winner-choosing candidate-change comparison (`disposition/acceptance`) from material selection for use (`operational admission/selection/consumption`). | **Adopted** in `agentic-system-epistemic-report.md` ledger mapping. |
+| 7 | `analyse-memory.md` restated `agentic-system-memory-report.md` Write side list. | **Adopted** — kept full list in the type; slimmed mission to mission-specific scope/caution/annotation-split rules. |
+| 8 | `"Provisional"` in `analyse-memory.md` L10, `trace-epistemic.md` L10, `trace-workflow.md` L11 predates Step 3. | **Deferred** (pre-existing wording outside Step 3 scope, per Fable's recommendation). |
+
+**Step 6 walkthrough note (from Fable):** In walkthrough Case (b) (automatic entry with tested withdrawal), verify that `synthesis`'s "connected by reconciliation" holds for a `MEM-`/`EPI-` supersession in either direction.
+
+**Round 2 conclusion:** Both reviewers confirmed zero validator collisions, zero impossible cross-member citations, zero retired names, and zero disagreements. All 10 applicable polish fixes integrated; ready to commit Step 3 and proceed to Step 4.

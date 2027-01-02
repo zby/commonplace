@@ -202,13 +202,15 @@ owner so `runtime`, `memory`, `epistemic`, and `workflow` do not collide:
   with one added sentence: when the traced workflow has a rejection/revision
   path over a product under revision (e.g., a draft revised across rounds),
   record what is kept and reused within the run versus delivered-only output.
-- **Composite per-class classification:** `epistemic` states the per-class
-  generate-and-test / degenerate and single/double-loop classification in its
-  `Bounded conclusion` for routes it assesses (citing runtime/memory records),
-  `memory` states retention/organization for memory-only routes, and
-  `synthesis` integrates the accepted reconciled findings across all four
-  members without strengthening any record (replacing "Where the runtime report
-  supports it" with "Where accepted reconciled records support it").
+- **Composite per-class classification:** `epistemic` is the single owner of
+  `update architecture:` and `loop classification:` verdicts in its `Bounded
+  conclusion` (citing supplied `runtime` or locally declared `EPI-` records as
+  available, including memory-revision routes found by epistemic's own
+  inspection so reconciliation states identity), `memory` records the
+  memory-revision source facts without issuing verdicts, and `synthesis`
+  carries accepted member verdicts unchanged (and carries a Limitations row
+  without composing a verdict if a memory-declared route has no connected
+  epistemic verdict).
 
 ### File-by-file ownership table
 

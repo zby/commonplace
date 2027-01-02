@@ -23,7 +23,16 @@ routes and state inclusions and exclusions.
 Check frozen
 CLI dispatch, hooks, registered tools and exposed library or service
 operations against its routes. Trace evaluation, cleanup, rejection and
-withdrawal through retained results to later consumers. Challenge strong
+withdrawal through retained results to later consumers. Follow the memory
+report type's Write side rules for memory-revision routes (never equating
+`automatic` write agency with a write no test can reject). Within the stated
+memory scope (such as compaction summaries and within-episode plans or
+constraints delivered to later invocations), distinguish products under
+revision from behavior-determining organization where open; within-run work
+products outside that scope belong to the runtime route. On runtime-declared
+routes, annotate the fields the type's Annotations permits and put remaining
+change-admission facts (retention horizon, unconditional or checked entry and
+withdrawal) in Write side citing the runtime record. Challenge strong
 source claims, misleading labels and partial ontology mappings. A thin
 memory boundary warrants short sections with explicit limits. Do not compare
 systems or recommend Commonplace adoption.

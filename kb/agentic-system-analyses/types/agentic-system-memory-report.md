@@ -77,8 +77,16 @@ are no annotations.
 Trace acquisition, authoring, automatic transformation, maintenance,
 rejection and withdrawal. Give each mechanism its admission control, kept apart
 from authorship and physical I/O as the record contract's coverage table
-requires. Retain unknown initialization control without suppressing known
-subsequent transformations. For trace-fed transformations, including
+requires, and record the change-admission source facts (including applicable
+search roles and fixed constraints), retention, later consumers, horizon, and
+whether entry or withdrawal is unconditional or checked. Where the distinction
+is open (retained work products, compaction summaries, within-episode plans or
+constraints, or where a self-improvement finding depends on it), state whether
+retained material is a product under revision or enters behavior-determining
+organization. Write no `update architecture:` or `loop classification:`
+verdict; cite runtime-declared routes where relevant rather than re-judging
+epistemic tests. Retain unknown
+initialization control without suppressing known subsequent transformations. For trace-fed transformations, including
 compaction, show the raw-to-derived-to-later-consumer chain, including
 alternative checkpoint forms. State whether derived behavior-shaping material retains its reasons
 and whether a later route reads them. Link to the records rather than
@@ -86,13 +94,13 @@ repeating their full artifact classifications.
 
 ### Read-back
 
-Identify the later consumer, selection operation and delivery channel for
+Identify the later consumer, selection operation and channel for
 each route, keeping the record contract's read-back, selection and evidence
 distinctions. A storage method or an API with an unspecified
 hypothetical caller establishes only a storage capability, not a consumer
 route; a documented external consumer role may establish an afforded route
 without deployed wiring. A push route names its automatic selector's
-trigger, inputs, selected parts, budget and consumption channel. Record
+trigger, inputs, selected parts, budget and channel. Record
 targeting inputs, budgets and authority where they affect a conclusion.
 
 ### Integration issues

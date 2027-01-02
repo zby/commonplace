@@ -12,7 +12,8 @@ The runtime baseline gives source-grounded invocations, alternate/forcing
 routes and `RT-` records. It precedes the specialists, who read it; a
 correction round can revise it.
 The [record contract](../instructions/agentic-analysis-records.md) governs
-identity, fields, statuses, evidence interpretation and theory assessments.
+identity, fields, statuses, evidence interpretation and learning/update-architecture
+assessments.
 
 ## Frontmatter
 
@@ -37,9 +38,9 @@ guarantee also names its owner, enforcement point, guarantee strength,
 covered and alternate paths, required external contract, and separate
 conclusion-status fields.
 
-The account links to the route records for decision roles, answer oracles,
-operating modes and admission mechanisms, and to component records for
-model mutability. Those fields follow the shared record contract.
+The account links to the route records for search direction, decision roles,
+answer oracles, operating modes and change-admission routes, and to component
+records for model mutability. Those fields follow the shared record contract.
 
 The account distinguishes inspected implementation from supplied execution
 evidence. Without supplied traces or experimental results, operation,
@@ -51,14 +52,15 @@ not establish absent behavior.
 `## Shared records` contains this member's declarations under all six kind
 headings in the template. An empty kind says `none declared in this member`.
 Every record follows the shared record contract, including its conditional
-admission and theory fields.
+change-admission fields; the theory account for a runtime-declared route is
+assessed in the epistemic member.
 
 ### Annotations
 
 `## Annotations` holds only runtime-specific fields on records declared
-elsewhere, as `#### On [MEM-RTE-memory-read](memory.md#mem-rte-memory-read)`: admission and theory
-fields, decision roles, operating mode, answer oracle and links to
-runtime-declared records. It repeats no generic identity, evidence passage
+elsewhere, as `#### On [MEM-RTE-memory-read](memory.md#mem-rte-memory-read)`: change-admission
+fields, search direction, decision roles, operating mode, answer oracle and
+links to runtime-declared records. It repeats no generic identity, evidence passage
 or memory finding. Ordinarily this section says `none`: the runtime is
 written before the other analysts declare records. A correction round can
 add later-needed runtime fields and correct this member's findings.

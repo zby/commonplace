@@ -218,8 +218,11 @@ route's negative. A generated continuation summary qualifies when traces
 feed its automatic production, it is retained, and a later consumer
 receives it as context or guidance; calling the transformation reshaping
 does not exclude it. Neither new knowledge nor observed improvement is
-required for a wired classification. Assess every qualifying scoped route's
-trace source before aggregating.
+required for a wired classification, and neither `write_agency`,
+`trace_learning` nor `behavioral_authority: learning` settles whether a write
+faces a reject-capable test, whether learning was exercised, or whether
+capacity improved. Assess every qualifying scoped route's trace source before
+aggregating.
 
 `trace_source` classifies the original input to that qualifying write:
 

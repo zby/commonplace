@@ -37,7 +37,9 @@ a named scope. A route is **material**, and inside the epistemic analyst's scope
 it produces or changes truth-apt content; checks or disposes a candidate;
 grants, withholds, or changes epistemic or operational authority; retains
 or integrates a candidate for later reliance; directly adapts behavior or
-policy from evaluation; or is necessary to assess a consequential
+policy from evaluation; is a change-admission route under the record contract
+(excluding routine logs, counters, and unchanged checkpoints unless they
+change later decisions or recovery); or is necessary to assess a consequential
 knowledge or warrant claim the system makes. Transport, storage,
 retrieval, formatting, freshness, and recovery plumbing is material only
 when it changes lineage or warrant, carries consequential force, or
@@ -93,8 +95,9 @@ broader knowledge-production claims still require comparison with the
 routes. The assessment imposes no natural-language claim format, proposal
 loop, Commonplace storage model or universal ontology. Heterogeneous routes
 retain separate evaluators, statuses and authorities. Coverage, uncertainty
-and the independence of learning, reflection, autonomy, self-improvement and
-theory-builder conclusions follow the record contract's coverage rules.
+and the independence of generate-and-test learning, improved capacity,
+reflection, autonomy, self-improvement and theory-builder conclusions follow
+the record contract's coverage rules.
 
 ## Required blocks
 
@@ -134,7 +137,20 @@ production`, `disposition/acceptance`, `retention`, `lifecycle
 integration`, `operational admission/selection/consumption`,
 `behavior/policy adaptation`, `lineage/freshness/recovery`, or `other —
 describe`. Checking is never merged with disposition, nor retention with
-lifecycle integration.
+lifecycle integration. Record update-architecture facts in existing columns,
+adding no column or value. A test that meets the record contract's conditions
+appears as a `disposition/acceptance` row whose possible result includes
+rejection and whose implemented force is not `advisory`; the row shape alone
+does not establish the test. Put the governed decision (entry or continued use)
+in the transition or check target. A comparison that selects which candidate
+change is installed is the `disposition/acceptance` row for that class;
+`operational admission/selection/consumption` remains for selecting material
+for use without installing a retained change. A warning that cannot block is
+`advisory`.
+A change installed with no such row keeps the function of what it does:
+`behavior/policy adaptation` for a direct update from evaluation, `retention`
+for an unconditional write. One act that both judges and declines uses linked
+rows.
 
 Table rows stay contiguous with their header and Markdown separator. Put
 supporting quotations after the table, or repeat the header and separator
@@ -187,12 +203,20 @@ analysis question, grouping homogeneous records whose warrant and force are
 the same: what the system retains, retrieves, reshapes, or uses; what it
 acquires and whether source warrant is preserved, degraded, or unknown;
 what it derives, from which warranted premises, and within what domain;
-what it conjectures, tests, accepts, and integrates; each material
-acceptance criterion, intended use, scope, operational authority, and
-behavioral-authority path; any direct behavior or policy adaptation
-without a truth-apt route; and which claims remain unsupported because
-implementation, run, or causal evidence is missing. It gives the system no
-single epistemic score, oracle, status, or unqualified verdict.
+what it conjectures, tests, accepts, and integrates; each material acceptance criterion, intended use, scope, operational authority,
+and behavioral-authority path; any direct behavior or policy adaptation
+without a truth-apt route; the `update architecture:` verdict and (where the record contract requires
+it) `loop classification:` verdict for each assessed class of changes (citing
+supplied runtime or locally declared `EPI-` records as available, under the
+record contract's rules), or one statement that no class of changes was
+assessed with the searched scope; the `theory-builder conditions 1–4` lines
+for each assessed formulated-theory route (using the record contract's
+conclusion-status values, one value per line, with the reason outside the
+value); any material self-improvement, reflection, computational autonomy or
+`improved capacity` findings; and which claims remain unsupported because
+implementation, run, or causal evidence is missing. It
+gives the system no single epistemic score, oracle, status, or unqualified
+verdict.
 
 ## Shared records
 

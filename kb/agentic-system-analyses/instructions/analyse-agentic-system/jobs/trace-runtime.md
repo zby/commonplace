@@ -14,8 +14,14 @@ would make it false. Correct or qualify the claim if you find one.
 
 Establish the consequential claimed work, shipped entry paths, one ordinary invocation
 end to end, material routes, load-bearing guarantees and their enforcement
-points, distributed-parametric components, and mechanisms admitting changes
-to the product, retained knowledge, capabilities or production machinery.
+points, distributed-parametric components, and non-memory change-admission
+routes (for example to product, prompts/instructions, skills/tools,
+criteria/validators, weights or production machinery — the list is illustrative).
+For found change-admission routes, record the record contract's decision-role
+and change-admission fields, grouping only under the contract's rule, with
+fixed constraints the route depends on recorded as limits. If no non-memory
+change-admission route is found, give one bounded statement naming the
+searched scope rather than per-class negatives.
 
 A guarantee covers only paths its enforcement point covers. Enumerate
 materially equivalent alternate paths before judging it: direct model calls,
