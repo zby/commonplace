@@ -86,5 +86,5 @@ Relevant Notes:
 - [Operative change](./operative-change.md) — defined-in: persistence over a declared horizon plus a consumption path, without requiring permanence
 - [Evidence bearing on an improvement objective](./evidence-bearing-on-an-improvement-objective.md) — defined-in: what counts as the evidence, and why no evaluator component is required
 - [Behavioral authority](./behavioral-authority.md) — defined-in: the consumer, channel, and force that operative change requires
-- [The definition classifies its boundary cases without ad hoc exceptions](../the-self-improving-system-definition-classifies-its-boundary-cases.md) — extends: applies the membership clauses to ten cases
+- [The definition classifies its boundary cases without ad hoc exceptions](../the-self-improving-system-definition-classifies-its-boundary-cases.md) — extends: applies the membership clauses to eleven cases
 - [Self-improvement is relative to a declared objective](../self-improvement-is-relative-to-a-declared-objective.md) — extends: the objective as a third declared parameter beside boundary and horizon, and the two conditions it carries

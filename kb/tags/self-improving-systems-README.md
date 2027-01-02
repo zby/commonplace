@@ -21,7 +21,7 @@ Work that meets any of these five child areas' inclusion rules also qualifies, i
 
 ## What changed besides the answer?
 
-- [Ten boundary cases](../theory/the-self-improving-system-definition-classifies-its-boundary-cases.md) — does the answer change if you count the trainer or operator as part of the system? Specify the boundary, time horizon and objective before judging.
+- [Eleven boundary cases](../theory/the-self-improving-system-definition-classifies-its-boundary-cases.md) — does the answer change if you count the trainer or operator as part of the system? Specify the boundary, time horizon and objective before judging.
 - [Operative change](../theory/definitions/operative-change.md) — saving a fix isn't enough. What later decision depends on it? [Feedback with frozen model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md) can change a prompt, rule or tool instead.
 - [Compound Engineering](../agentic-systems/reviews/compound-engineering-plugin.md) — separate a better product, more project knowledge and changes to the agent's own instructions.
 - [Commonplace's declared boundary](../reference/commonplace-declared-frame.md) — which people and tools count? Trace [where proposed changes come from](../reference/case-studies/where-change-candidates-come-from-in-commonplace.md) and [how a tag guide influenced its own revision](../theory/evidence/tag-readme-trace-observed-causal-connection.md).
