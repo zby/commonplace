@@ -152,7 +152,7 @@ For a check we can specify exactly, we have a third option: write a program. Sup
 
 Under these assumptions, [training can be cheapest only for an intermediate number of uses](../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md). A stronger model might need less explanation to apply the note and fewer attempts to write a reliable program. Training may get cheaper too. But if we can check a change to the booking test locally while a model update still requires checks across many tasks, the range where training wins could shrink.
 
-The table compares costs for one method. Our bet concerns what the team discovers with the resources it saves. Instead of training on each revision, it could check earlier investigations for the same blind spot. Will enough of those leads pay off to outweigh the gains from further training?
+The table compares costs for one method. Our bet concerns what the team discovers with the resources it saves. Instead of training on each revision, it could check earlier investigations for the same blind spot. Will enough of those leads pay off to outweigh the gains from further training? Or could a cheaper booking test make a hundred variations worth trying, so the team learns more about booking while missing something more important, like whether the warning arrived in time?
 
 Sometimes training will win. Imagine a team finds a short instruction that helps agents distinguish a useful warning from a reason to change a verdict. A model developer uses the discovery to improve training. The team can now try the new model on fresh cases, with and without the instruction.
 
@@ -166,7 +166,7 @@ Agents directing their own research might revise particular tests too often to j
 
 **On learning outside the weights.** Start three teams with the same model, notes, code and budgets for time, computation and human help. All can keep observations and scores. One team can pass new methods on through both text and weight updates. A second can keep new notes and programs but can’t update weights. A third can train, but later investigators can’t read the team’s new explanations or reuse its new code.
 
-How many useful conclusions survive independent scrutiny and help later work? Compare each restricted team with the one that can use both routes. With stronger starting models, we expect the team that can’t pass on new explanations and programs to fall further behind than the team that can’t update weights. If losing weight updates hurts more across successive generations of stronger models, we’d reconsider.
+How many useful conclusions survive independent scrutiny and help later work? Compare each restricted team with the one that can use both routes. With stronger starting models, we expect the team that can’t pass on new explanations and programs to lose more than the team that can’t update weights. If losing weight updates hurts more across successive generations of stronger models, we’d reconsider.
 
 Even if both bets fail, our practical aim stands: more useful knowledge, with better reasons to trust it, for the human judgment we spend. We’d be glad to have a system that helps us build on earlier investigations, spot what we overlooked and check the reasons for our conclusions.
 
