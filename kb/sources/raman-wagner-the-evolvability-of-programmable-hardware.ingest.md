@@ -41,7 +41,7 @@ A designer who must keep a circuit working might still want to prepare it for a 
 
 ## Connections Found
 
-A [generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md#open-questions) generates candidates, evaluates them and retains a choice for later use. The study suggests a way to investigate the first step: compare the sets of behaviors that a single edit can produce. Even with [fixed rules for what can change](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), moving to a different implementation can change the set.
+A [generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md#open-questions) generates candidates, evaluates them and retains a choice for later use. The study suggests a way to investigate the first step: compare the sets of behaviors that a single edit can produce. Even with [fixed rules for what can change](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), moving to a different implementation can change the set.
 
 ## Learning Claims (our opinion)
 
@@ -64,4 +64,4 @@ The authors vary array size, not the rules that define one edit. Preserving a Bo
 
 ## Recommended Next Action
 
-Propose the two-version comparison above for the [open question about measuring search range](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md#open-questions).
+Propose the two-version comparison above for the [open question about measuring search range](../theory/anatomy-of-the-generate-and-test-learning-loop.md#open-questions).

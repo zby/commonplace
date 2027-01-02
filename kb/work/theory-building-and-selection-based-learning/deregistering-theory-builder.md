@@ -28,7 +28,7 @@ The dependents use the term for four different jobs.
 | Condition | Schema label | Relation to other terms |
 |---|---|---|
 | 1 | Localized content | Localized form, and the minimum grade of [addressable theory](../../theory/definitions/addressable-theory.md) |
-| 2 | Consumption | A decision depends on what the stated theory says. A [proposal-selection loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) requires that an accepted change is made operative, and the change need not be a stated theory. |
+| 2 | Consumption | A decision depends on what the stated theory says. A [proposal-selection loop](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) requires that an accepted change is made operative, and the change need not be a stated theory. |
 | 3 | Content-directed criticism | An objection identifies what it challenges and why. A score can reject a variant without doing this. The [parallel inquiry](../decomposition-and-search/criticism.md) considers what deserves a separate definition. |
 | 4 | Iteration | The result of criticism shapes a subsequent round. The horizon tells us how long something persists, not whether the next round uses what the criticism established. |
 

@@ -7,7 +7,7 @@ tags: [theory-builder, self-improving-systems, improvement-loop, learning-theory
 
 # What does a learning system gain by retaining a theory?
 
-A deployed agent system with fixed model weights can use [generate-and-test learning](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): propose changes to its rules or code, test them, and keep the ones that win. Why pay the extra cost to act as a [theory builder](../theory/definitions/theory-builder.md)—retaining an explanation of *why* a winning patch works, acting on what that explanation says, and criticizing its premises when later work fails?
+A deployed agent system with fixed model weights can use [generate-and-test learning](../theory/anatomy-of-the-generate-and-test-learning-loop.md): propose changes to its rules or code, test them, and keep the ones that win. Why pay the extra cost to act as a [theory builder](../theory/definitions/theory-builder.md)—retaining an explanation of *why* a winning patch works, acting on what that explanation says, and criticizing its premises when later work fails?
 
 Keeping an explanation beside a working fix makes three distinct bets: a diagnosis can steer the next search attempt, criticism can isolate and repair one faulty premise without discarding the rest, and carrying the tested account to a new job can save observations or reconstruction effort. Each bet can come out negative or mixed.
 

@@ -7,7 +7,7 @@ tags: [self-improving-systems, improvement-loop, reflection, learning-theory]
 
 # The tag-readme trace read as a self-improving loop
 
-The [observed trace](./tag-readme-trace-observed-causal-connection.md) discharges causal connection. Read against [self-improving system](../definitions/self-improving-system.md), the same change also discharges that definition, which asks for two things the reflective obligations do not: a change to the system's own organization, and a response to evidence about an objective it could have failed. Commonplace improves through a [generate-and-test learning loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — draft a candidate, review it with a real chance of rejection, merge selectively — so that loop is the grid to lay over the trace. This note does the full mapping; the [classification](./commonplace-as-a-reflective-system.md) draws the human, joint, and computational allocation profile from it.
+The [observed trace](./tag-readme-trace-observed-causal-connection.md) discharges causal connection. Read against [self-improving system](../definitions/self-improving-system.md), the same change also discharges that definition, which asks for two things the reflective obligations do not: a change to the system's own organization, and a response to evidence about an objective it could have failed. Commonplace improves through a [generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — draft a candidate, review it with a real chance of rejection, merge selectively — so that loop is the grid to lay over the trace. This note does the full mapping; the [classification](./commonplace-as-a-reflective-system.md) draws the human, joint, and computational allocation profile from it.
 
 | Requirement | In the trace | Runs in |
 |---|---|---|
@@ -37,6 +37,6 @@ Relevant Notes:
 
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — grounds: why actor allocation is reported separately from the pathway's reflectivity
 - [Self-improving system](../definitions/self-improving-system.md) — defined-in: the definition this trace is read against
-- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: the search/evaluation/retention grid used here
+- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the search/evaluation/retention grid used here
 - [warranted autonomy is bounded by oracle domain](../warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: why the human gates sit where the oracle runs out
 - [Indexes lower recall when they suppress retrieval that would find more](../indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — grounds: the improvement objective the loop aims at

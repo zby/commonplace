@@ -30,7 +30,7 @@ The artist adds a detail: each print should show a different pattern of insect d
 
 The artist wants a rosette preview as soon as each new motif works on its own. The program tries both methods, starting each preview series afresh at the first growth stage. With six calls, the print number still fixes the number of leaflets. It does nothing to keep the notch from moving. With the stamp, the program copies the notch along with the rest of the frond.
 
-Suppose the program compares the previews before making any more edits. It [keeps the method that gets the preview right](./generate-and-test-learning-requires-search-evaluation-and-retention.md), provided the same method still reproduces the earlier pictures. It now uses stamps for future previews. **Among methods that get the pictures right, the pictures alone cannot favour the one that is easiest to inspect.**
+Suppose the program compares the previews before making any more edits. It [keeps the method that gets the preview right](./anatomy-of-the-generate-and-test-learning-loop.md), provided the same method still reproduces the earlier pictures. It now uses stamps for future previews. **Among methods that get the pictures right, the pictures alone cannot favour the one that is easiest to inspect.**
 
 ## What the next routine need not do
 

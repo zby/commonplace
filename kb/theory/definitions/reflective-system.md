@@ -51,7 +51,7 @@ Reflection and **adaptation** are orthogonal. Reflection is a structural relatio
 
 *Adaptation without reflection.* Ashby's Homeostat changes its parameters when essential variables leave viable limits and retains a configuration that restores them ([Ashby 1960, chapters 7–8](../../sources/ashby-design-for-a-brain-ultrastability.md)). It adapts without representing its own organization: it retains a setting rather than a map. [What it lacks is addressability](../reflection-buys-addressability.md).
 
-Reflection therefore supplies a possible path for self-directed operation, not an improvement process. [Self-improving-system membership](./self-improving-system.md) is defined separately; generate-and-test learning paths additionally require [search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md). This note classifies reflective paths, not whether they improve the system.
+Reflection therefore supplies a possible path for self-directed operation, not an improvement process. [Self-improving-system membership](./self-improving-system.md) is defined separately; generate-and-test learning paths additionally require [search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md). This note classifies reflective paths, not whether they improve the system.
 
 ## Misuse Cases
 
@@ -79,7 +79,7 @@ Relevant Notes:
 - [A retrieval miss is a local reflective-path failure](../a-retrieval-miss-is-a-local-reflective-path-failure.md) — extends: develops the path-relative failure mode of a retrieval-mediated causal connection
 - [Assessing explanatory-reach requires form-matched tests of mechanism](../assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — contrasts: a mechanism-judgment capability not entailed by reflection's structural requirements
 - [Reflective coverage is graded across representational forms](../reflective-coverage-is-graded-across-representational-forms.md) — extends: when behavior spans heterogeneous forms, coverage must be claimed per form and operation profile
-- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — extends: reflection supplies one causal path into a generate-and-test learning loop, but not the search, evaluation, or operative retention that subtype needs
+- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — extends: reflection supplies one causal path into a generate-and-test learning loop, but not the search, evaluation, or operative retention that subtype needs
 - [A methodology governs its own extension only as far as it settles the meta-decisions it raises](../a-methodology-governs-its-own-extension-only-as-far-as-it-settles.md) — contrasts: closure under recommendations is a stronger self-extension property than reflection
 - [Smith, Reflection and Semantics in Lisp](../../sources/smith-reflection-and-semantics-in-lisp-1984.ingest.md) — derived-from: supplies the earlier embedded-self-theory and bidirectional-causality lineage
 - [Maes, Computational Reflection](../../sources/maes-computational-reflection-1988.ingest.md) — derived-from: supplies causal connection, self-representation, and theory-relativity

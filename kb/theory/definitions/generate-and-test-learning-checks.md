@@ -1,6 +1,6 @@
 # Checks for generate-and-test learning
 
-These checks test whether a [generate-and-test learning](./generate-and-test-learning.md) loop governs the specified changes. The [loop note](../generate-and-test-learning-requires-search-evaluation-and-retention.md) states what that mechanism requires. The results say whether a test that can reject governs a retained class of changes, not whether those changes can be described as a choice among alternatives.
+These checks test whether a [generate-and-test learning](./generate-and-test-learning.md) loop governs the specified changes. The [loop note](../anatomy-of-the-generate-and-test-learning-loop.md) states what that mechanism requires. The results say whether a test that can reject governs a retained class of changes, not whether those changes can be described as a choice among alternatives.
 
 Apply the checks when revising the mechanism or its boundary. Report affected cases before revising their expected
 placements. Keep case numbers stable and make changes to assumptions

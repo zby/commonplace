@@ -19,7 +19,7 @@ Every selection step does imply a binary gate on the proposed change—adopt or 
 
 - A syntax check can decide whether to admit a candidate for later use. Passing it shows that the candidate meets the admission criterion, not that admitting it improved the system. Choosing between working versions instead calls for a local comparison.
 - A local comparison does not by itself prevent cycles across successive selections: an evaluator that accepts a change and later accepts its reversal on the same evidence will not converge. Consistency across decisions (no cycles, and transitivity where the comparison decides) is a separate requirement on the evaluator.
-- Costly search narrows both what evaluation must compare and what learning can find: [evaluation cannot select a candidate that search never reaches](./generate-and-test-learning-requires-search-evaluation-and-retention.md).
+- Costly search narrows both what evaluation must compare and what learning can find: [evaluation cannot select a candidate that search never reaches](./anatomy-of-the-generate-and-test-learning-loop.md).
 - This claim fixes what the loop requires of evaluation. It does not establish that any particular evaluator—such as a fixed-weight language model—can perform reliable local comparisons without a single score.
 
 ---
@@ -27,7 +27,7 @@ Every selection step does imply a binary gate on the proposed change—adopt or 
 Relevant Notes:
 
 - [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: the definition that leaves the extent of the comparison open
-- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
+- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — exemplifies: how an LLM makes and tests local comparisons in open-ended work
 - [Necessary preference can guide improvement without a global measure](./necessary-preference-can-guide-improvement-without-a-global-measure.md) — mechanism: one formal comparison across compatible measures without collapsing trade-offs into one score
 - [Reversibility can favor a change by limiting future loss](./reversibility-can-favor-a-change-by-limiting-future-loss.md) — extends: how bounded trials handle candidates whose local comparison stays open

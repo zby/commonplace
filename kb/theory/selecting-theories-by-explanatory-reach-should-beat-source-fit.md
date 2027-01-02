@@ -10,7 +10,7 @@ connected: "2026-12-08"
 
 The conjecture is statistical and splits into a base claim and a stronger claim.
 Across a prespecified set of task families subject to structured shifts, when a
-[generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md)
+[generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md)
 must choose among candidate theories within a prespecified final-source-fit
 tolerance:
 
@@ -135,7 +135,7 @@ comparison:
   observes that "both MDL and Bayesian inference may sometimes do a bad job in finding the ‘best’ approximation within this class of not-so-good hypotheses"
   ([Grünwald](../sources/grunwald-mdl-tutorial.ingest.md), verbatim).
   Evaluation cannot select a mechanism that search never proposed,
-  [since search and evaluation are distinct bottlenecks](./generate-and-test-learning-requires-search-evaluation-and-retention.md).
+  [since search and evaluation are distinct bottlenecks](./anatomy-of-the-generate-and-test-learning-loop.md).
 - **Prior-relative simplicity proxies:** in a finite declarative language under
   a uniform task prior, Bennett argues that "compression is neither necessary nor sufficient to maximise performance (measured in terms of the probability of a hypothesis generalising)"
   ([Bennett](../sources/optimal-choice-of-hypothesis-is-the-weakest-not-the-shortest.ingest.md), verbatim),
@@ -239,7 +239,7 @@ Relevant Notes:
 - [Under structured shifts, revising a theory should take fewer observations than reconstructing it](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — extends: the companion reuse-and-revision conjecture that this note's selection step is separated from
 - [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: defines explanatory-reach and the four-part negative test for prose explanations
 - [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: maps how symbolic, parametric, and natural-language forms test mechanism, and leaves the prose-judgment mechanism open
-- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: separates candidate search from the evaluation step isolated here
+- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates candidate search from the evaluation step isolated here
 - [Causal layer and claim modality jointly determine which tests bear](./causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md) — grounds: explains why passive observational fit alone cannot separate observationally equivalent interventional rivals
 - [Competing causal theories can guide distinguishing experiments](./competing-causal-theories-can-guide-distinguishing-experiments.md) — grounds: shows why observationally equivalent causal rivals tie on passive likelihood and data-encoding cost
 - [Weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) — grounds: requires selectors to change retained choices and downstream outcomes, not merely rank differently

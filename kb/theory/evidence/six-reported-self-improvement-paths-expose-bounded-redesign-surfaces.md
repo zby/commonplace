@@ -49,7 +49,7 @@ The [Commonplace audit](../../reports/retained/six-commonplace-paths-establish-b
 Relevant Notes:
 
 - [Self-improving system](../definitions/self-improving-system.md) — grounds: supplies the architecture-neutral causal test behind closed and unestablished paths
-- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: supplies the named update architecture used by five rows and sharpens the direct-update contrast
+- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: supplies the named update architecture used by five rows and sharpens the direct-update contrast
 - [Learning inside a fixed decomposition inherits its mistakes](../learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — extends: explains why a supplied boundary limits what improvement inside it can test
 - [An omitted improvement-loop function and a frozen one need different repairs](../an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md) — extends: interprets the same cohort by update architecture, frozen evaluation, and lifecycle placement
 - [A repeatable operative path keeps a redesign class open to revision](../a-repeatable-operative-path-keeps-a-redesign-class-open-to-revision.md) — extends: adds the continuity requirement that these bounded transitions do not by themselves establish

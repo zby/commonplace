@@ -30,7 +30,7 @@ This ontology distinguishes uncertainty about **what to do** from failure while 
 - **`SOAR-3` — compile the dependency, not the whole trace.** Promotion should capture the minimal conditions that made the resolution valid. Copying every intermediate step creates brittle and overspecific fast paths.
 - **`SOAR-4` — require a verified result before chunking.** A completed subproblem can still be wrong. The proposed production, skill, or rule should pass the appropriate deterministic or semantic check before becoming operative.
 - **`SOAR-5` — keep fallback and explainability after compilation.** A fast path needs scope conditions and a route back to general reasoning when conditions fail, reinforcing the existing [two-layer execution-system](../../theory/theory-and-methodology-form-a-two-layer-execution-system.md).
-- **`SOAR-6` — separate operator proposal, evaluation, and application.** This maps cleanly onto the [proposal-selection improvement loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) and prevents generation from grading itself implicitly.
+- **`SOAR-6` — separate operator proposal, evaluation, and application.** This maps cleanly onto the [proposal-selection improvement loop](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) and prevents generation from grading itself implicitly.
 
 ## Method worth borrowing
 

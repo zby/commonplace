@@ -7,7 +7,7 @@ tags: [self-improving-systems, improvement-loop, evaluation, learning-theory]
 
 # False-positive generation is filtered; false-positive acceptance becomes operative
 
-In a [generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md), search and evaluation fail in ways that are not symmetric, and the asymmetry is structural rather than incidental.
+In a [generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md), search and evaluation fail in ways that are not symmetric, and the asymmetry is structural rather than incidental.
 
 Search sits *upstream of a filter*. A bad candidate — useless, harmful, off-target — reaches evaluation and is rejected. It cost effort and nothing else; it never became operative.
 
@@ -19,7 +19,7 @@ Evaluation *is* the filter. A bad acceptance is not caught by anything downstrea
 
 The asymmetry is between the two kinds of *false positive*. Search produces something that should not have been produced, and the filter catches it. Evaluation passes something that should not have passed, and nothing catches it.
 
-Search's other failures are not filtered, because there is nothing to filter. Search also fails by **omission** — never generating the candidate worth having, choosing the wrong target, stopping too early — and those errors are invisible and permanent. No evaluator recovers them: [evaluation cannot select a candidate that search never reaches](./generate-and-test-learning-requires-search-evaluation-and-retention.md). They are not *retained* either, since nothing enters the system; they are simply forgone, and the system cannot tell that they were.
+Search's other failures are not filtered, because there is nothing to filter. Search also fails by **omission** — never generating the candidate worth having, choosing the wrong target, stopping too early — and those errors are invisible and permanent. No evaluator recovers them: [evaluation cannot select a candidate that search never reaches](./anatomy-of-the-generate-and-test-learning-loop.md). They are not *retained* either, since nothing enters the system; they are simply forgone, and the system cannot tell that they were.
 
 Evaluation has a hidden error of its own: rejecting a candidate that was worth having. If rejection ends the work on it, [even a complete record of the choices may not reveal the mistake](./even-complete-records-may-not-show-that-we-were-too-cautious.md).
 
@@ -66,7 +66,7 @@ False-positive generation is caught by machinery already running in the loop, at
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: the loop whose functions this claim distinguishes, and the search-range-versus-oracle-strength point it extends
+- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loop whose functions this claim distinguishes, and the search-range-versus-oracle-strength point it extends
 - [Self-improving system](./definitions/self-improving-system.md) — extends: tells the autonomy gradient which function to climb first, and why the other must be bought
 - [The boundary of automation is the boundary of verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) — mechanism: why evaluation is the bounded function and its errors are the permanent ones
 - [Maintenance capacity must match harmful-artifact inflow](./maintenance-capacity-must-match-harmful-artifact-inflow.md) — evidenced-by: the capacity failure that automated search produces when evaluation cannot neutralize the harmful candidates it admits

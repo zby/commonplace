@@ -91,7 +91,7 @@ method to settle one while leaving another to judgment.
 
 ## Search is another question
 
-In a [generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md),
+In a [generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md),
 something must find candidates before they can be evaluated and retained.
 A method may govern the form, checking, and authority of a recommendation it
 already has without specifying how that recommendation was found. A claim that

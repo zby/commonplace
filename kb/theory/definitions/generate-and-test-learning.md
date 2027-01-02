@@ -36,7 +36,7 @@ Passing the test does not establish that the change helped. Learning names the p
 
 Name the decision that the test governs. Entry and continued use can be governed differently: a change that enters automatically may still face a test that can remove it.
 
-The mechanism that connects the three functions requires [search, reject-capable evaluation and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md). Establishing that it operates requires evidence about how those functions connect. "Loop" is ordinary shorthand for this mechanism and adds no condition: one change that passed a test able to reject it, and that later work uses, is enough.
+The mechanism that connects the three functions requires [search, reject-capable evaluation and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md). Establishing that it operates requires evidence about how those functions connect. "Loop" is ordinary shorthand for this mechanism and adds no condition: one change that passed a test able to reject it, and that later work uses, is enough.
 
 Plain [generate and test](../generate-and-test-reaches-any-finite-configuration.md) names search and test together and makes no claim about retention. A search that keeps its best candidate and builds on it within one run is generate-and-test learning over that run. If nothing is kept for later tasks, it is not learning across tasks.
 
@@ -91,7 +91,7 @@ Candidates may come from outside the boundary; the test is the step that must si
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: the anatomy of the loop and its boundary cases
+- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the anatomy of the loop and its boundary cases
 - [Generate-and-test learning needs only a local comparison](../generate-and-test-learning-needs-only-a-local-comparison.md) — extends: why evaluation needs only a local comparison among reached candidates, with or without a global value function
 - [Defining improvement for open-ended work](../defining-improvement-for-open-ended-work.md) — grounds: what a claim of improvement requires when no single score settles the choice
 - [Necessary preference can guide improvement without a global measure](../necessary-preference-can-guide-improvement-without-a-global-measure.md) — mechanism: one formal comparison across compatible measures

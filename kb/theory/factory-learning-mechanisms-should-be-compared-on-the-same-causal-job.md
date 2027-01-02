@@ -71,7 +71,7 @@ Likewise, symbolic software can be handcrafted, generated from a supplied schema
 
 ## Generate-and-test learning is one architecture, not the universal definition
 
-When a system exposes rejectable candidates, a complete generate-and-test learning path needs search, evaluation, and operative retention. The [generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md) states that requirement.
+When a system exposes rejectable candidates, a complete generate-and-test learning path needs search, evaluation, and operative retention. The [generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) states that requirement.
 
 But some mechanisms update state directly or retrieve previously retained machinery without presenting explicit alternatives. They should be judged by causal controls appropriate to their architecture rather than forced into candidate terminology. The common requirement is that production experience determine a retained factory change used later, as defined by [experience-responsive retention](./factory-learning-is-experience-responsive-retention-that-improves.md).
 

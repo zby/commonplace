@@ -46,7 +46,7 @@ rg -ni '^#{1,6}[[:space:]]+.*open questions' kb/theory --glob '*.md' | sort
 - [theory/an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md](../../theory/an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md) — line 81: `## Open Questions`
 - [theory/a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md](../../theory/a-note-is-an-atomic-step-relative-to-the-check-that-reads-it.md) — line 219: `## Open Questions`
 - [theory/any-symbolic-program-with-llm-calls-is-a-select-call-program.md](../../theory/any-symbolic-program-with-llm-calls-is-a-select-call-program.md) — line 93: `## Open questions`
-- [theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — line 83: `## Open Questions`
+- [theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) — line 83: `## Open Questions`
 - [theory/a-proximate-target-is-checked-for-achievement-not-for-warrant.md](../../theory/a-proximate-target-is-checked-for-achievement-not-for-warrant.md) — line 57: `## Open Questions`
 - [theory/areas-exist-because-useful-operations-require-reading-notes-together.md](../../theory/areas-exist-because-useful-operations-require-reading-notes-together.md) — line 128: `## Open Questions`
 - [theory/artifacts-must-preserve-named-choice-scope.md](../../theory/artifacts-must-preserve-named-choice-scope.md) — line 205: `## Open Questions`

@@ -18,7 +18,7 @@ Bainbridge's monitoring irony ("the human monitor has been given an impossible t
 
 This note is, however, the cluster's one genuine *structural* reduction candidate — just not via these five sources. Its bulk is in-body exposition of external sources (Tam, Amodei, Rabanser, MAKER, in-toto) that are cited by external URL rather than held as snapshot+ingest pairs. Applying the same discipline there — snapshot, ingest, compress each in-note exposition to claim-plus-citation — would shed a substantial fraction of the note's length and is the pattern this offload exercise validates. Flagged as a candidate follow-up, out of scope for this pass.
 
-### 1.3 [A proposal-selection loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — origin citation only
+### 1.3 [A proposal-selection loop requires search, evaluation, and operative retention](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) — origin citation only
 
 The delegation assessment's fact-check ("little to trim; the note contains no engineering decomposition to delegate") is confirmed by the Kephart & Chess ingest: the paper supplies no membership test, argues by analogy, and is valuable precisely as the *origin* of the reference-model tradition the note already cites through Weyns and Petrovska. The edit is one added line — cite the origin beside the derivatives in the "What the decomposition claims" section. The boundary-case analysis (Homeostat, Zinkevich, Gödel machine) is the distinctive kernel and stays.
 

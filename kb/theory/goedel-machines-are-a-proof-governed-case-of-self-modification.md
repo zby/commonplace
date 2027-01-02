@@ -22,7 +22,7 @@ space is nor how well the machine operates within a practical budget.
 ## The change loop
 
 The construction can be read as a [generate-and-test learning
-loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md):
+loop](./anatomy-of-the-generate-and-test-learning-loop.md):
 
 | Function | Gödel-machine realization |
 |---|---|
@@ -203,7 +203,7 @@ the incumbent.
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: separates the functions instantiated by the proof route
+- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates the functions instantiated by the proof route
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: keeps admission evidence relative to what its premises and checks cover
 - [Reflective system](./definitions/reflective-system.md) — contrasts: reflection does not require proof-gated admission
 - [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: the kind of learning the machine uses

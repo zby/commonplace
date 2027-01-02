@@ -52,7 +52,7 @@ Relevant Notes:
 
 - [Learning is not only about generality](./learning-is-not-only-about-generality.md) — grounds: supplies Herbert Simon's capacity-change criterion
 - [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: identifies the behavior-producing system as the learning boundary
-- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — mechanism: distinguishes selected learning from arbitrary persistent maintenance
+- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — mechanism: distinguishes selected learning from arbitrary persistent maintenance
 - [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: the kind of learning in which evaluation can reject a candidate change
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — extends: storing a rule explicitly lets a maintainer identify and revise that rule without implying that its effects are local
 - [OpenClaw-RL ingest](../sources/openclaw-rl-train-any-agent-simply-by-talking.ingest.md) — evidenced-by: reports live-interaction policy training through decoupled serving and training loops, but does not establish checkpoint installation, persistence, acceptance validation, or rollback

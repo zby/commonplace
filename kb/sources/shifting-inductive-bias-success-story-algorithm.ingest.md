@@ -30,7 +30,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-SSA is a concrete technical basis for [the generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): a learning action generates and actualizes a change, SSA can separately reject it by restoring saved components, and surviving policy probabilities govern future execution. It particularly clarifies evaluation *after* a change becomes operative. The maze comparison supports adding this rejection mechanism to ALS under the supplied program representation and task sequence; it does not test the general adequacy of that representation.
+SSA is a concrete technical basis for [the generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md): a learning action generates and actualizes a change, SSA can separately reject it by restoring saved components, and surviving policy probabilities govern future execution. It particularly clarifies evaluation *after* a change becomes operative. The maze comparison supports adding this rejection mechanism to ALS under the supplied program representation and task sequence; it does not test the general adequacy of that representation.
 
 The paper also supports [objective-relative self-improvement](../theory/self-improvement-is-relative-to-a-declared-objective.md). Reward rate is specified before modifications occur, and elapsed learning time counts against it. The enforced property concerns surviving historical intervals measured at an evaluation time. It should not be read as an ordering of all possible policies or a guarantee of future improvement.
 
@@ -62,12 +62,12 @@ No implementation was inspected or executed for this ingest. The PDF text extrac
 
 ## Recommended Next Action
 
-Add SSA as an example of evaluation after actualization to [Generate-and-test learning requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), explicitly separating rollback's historical acceptance criterion from causal proof of improvement.
+Add SSA as an example of evaluation after actualization to [Generate-and-test learning requires search, evaluation, and operative retention](../theory/anatomy-of-the-generate-and-test-learning-loop.md), explicitly separating rollback's historical acceptance criterion from causal proof of improvement.
 
 ---
 
 Relevant Notes:
 
 - [Original paper](https://link.springer.com/content/pdf/10.1023/A:1007383707642.pdf) — derived-from: primary algorithm and experimental account
-- [Generate-and-test learning requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — is-evidence-for: separately rejectable modifications followed by operative retention
+- [Generate-and-test learning requires search, evaluation, and operative retention](../theory/anatomy-of-the-generate-and-test-learning-loop.md) — is-evidence-for: separately rejectable modifications followed by operative retention
 - [Self-improvement is relative to a declared objective](../theory/self-improvement-is-relative-to-a-declared-objective.md) — is-evidence-for: antecedent lifetime reward-rate objective with a bounded retrospective guarantee

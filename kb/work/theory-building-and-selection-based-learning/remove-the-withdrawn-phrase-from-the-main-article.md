@@ -8,7 +8,7 @@ The operator withdrew the phrase "reflective self-improvement by selection" on 2
 
 The [main article](https://github.com/zby/commonplace/blob/33257abac00ca0fcec2e9d7fe180d13b00492633/kb/articles/continual-learning-with-fixed-model-weights-llm-selected-updates.md) still names its process with that phrase. Change the article so that it describes the process by its mechanisms and gives it no short name.
 
-This is a local edit, not a rewrite. The article already separates the view from the [proposal-selection loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) and does not use "theory builder".
+This is a local edit, not a rewrite. The article already separates the view from the [proposal-selection loop](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) and does not use "theory builder".
 
 ## What to change
 

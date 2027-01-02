@@ -107,7 +107,7 @@ The source is therefore evidence for that sentence. It does not corroborate the
 definition as a whole. The AlphaGo Zero half of the example cites a different
 paper, which this ingest does not cover. The same change is a documented
 boundary case for
-[generate-and-test learning requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md).
+[generate-and-test learning requires search, evaluation, and operative retention](../theory/anatomy-of-the-generate-and-test-learning-loop.md).
 At the network level, a reject-capable evaluation was removed and a direct
 update replaced it. Move choice is still made by search, and the game outcome
 is still the only training signal.

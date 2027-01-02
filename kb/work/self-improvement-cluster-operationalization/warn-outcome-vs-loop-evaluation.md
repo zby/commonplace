@@ -6,7 +6,7 @@ Ledger item from the [workshop framing](./README.md), analyzed 2026-07-21 and **
 
 ## The collision
 
-The [proposal-selection loop note](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) sets a strict criterion for evaluation: the verdict must control an operation *distinct from producing the next candidate* — select, discard, block, roll back — and it explicitly excludes the near-miss: "a conditional trigger whose only effect is to launch the next variation is not [an evaluator] either." Rejection and merely-changing-again must be different events in the mechanism. (This clause is what keeps the Homeostat outside the subtype.)
+The [proposal-selection loop note](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) sets a strict criterion for evaluation: the verdict must control an operation *distinct from producing the next candidate* — select, discard, block, roll back — and it explicitly excludes the near-miss: "a conditional trigger whose only effect is to launch the next variation is not [an evaluator] either." Rejection and merely-changing-again must be different events in the mechanism. (This clause is what keeps the Homeostat outside the subtype.)
 
 The [review system](../../reference/README-REVIEW-SYSTEM.md) produces `pass`/`warn`/`fail` verdict outcomes, but:
 
@@ -51,7 +51,7 @@ Decision rule for that future calibration: a nontrivial rejected-as-spurious rat
 
 Links:
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — tests: the evaluation criterion the `warn` consumer appears to violate
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) — tests: the evaluation criterion the `warn` consumer appears to violate
 - [False-positive generation is filtered; false-positive acceptance becomes operative](../../theory/false-positive-generation-is-filtered-before-retention.md) — grounds: why the search-vs-evaluation classification flips the automation guidance
 - [README-REVIEW-SYSTEM](../../reference/README-REVIEW-SYSTEM.md) — depends-on: outcome and baseline semantics under analysis
 - [FIX-SYSTEM](../../instructions/FIX-SYSTEM.md) — depends-on: the warn consumer, and the diff-review sentence reading A leans on

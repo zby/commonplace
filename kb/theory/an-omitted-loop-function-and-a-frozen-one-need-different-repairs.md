@@ -7,7 +7,7 @@ tags: [self-improving-systems, improvement-loop, learning-theory]
 
 # An omitted improvement-loop function and a frozen one need different repairs
 
-When a [generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md) underdelivers, the useful first question is which of search, evaluation, and operative retention is doing no work — and then which of two things is wrong with it.
+When a [generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) underdelivers, the useful first question is which of search, evaluation, and operative retention is doing no work — and then which of two things is wrong with it.
 
 The architecture-neutral causal obligations belong to the [self-improving-system definition](./definitions/self-improving-system.md). Failure there is a missing or unestablished causal link. **Omitted** is narrower: a function is omitted only relative to an architecture that requires it. In a generate-and-test learning pathway, an accepted patch that is never installed omits operative retention. A direct update exposes no separate candidate–adoption decision, so adding a reject-capable gate would introduce generate-and-test learning rather than fill an omitted universal function.
 
@@ -87,7 +87,7 @@ Three readings follow from the table.
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: supplies the three functions these readings diagnose, and the criterion that makes an unconditional trigger not an evaluator
+- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: supplies the three functions these readings diagnose, and the criterion that makes an unconditional trigger not an evaluator
 - [Self-improving system](./definitions/self-improving-system.md) — grounds: supplies the architecture-neutral causal anatomy and establishes why a direct update does not require a reject-capable gate
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: the effective-update-space notion that "frozen" names, and why improvement inside a boundary does not test the boundary
 - [Revising an improvement objective is licensed from outside it or is not improvement](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: the level argument behind "fixed one level up" — the criterion governing an unfreeze cannot come from inside the function being unfrozen

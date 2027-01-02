@@ -29,7 +29,7 @@ evaluation problem available.
 ## Search precedes its strongest evidence
 
 In a
-[generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md),
+[generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md),
 search brings a possible change into consideration and evaluation determines
 whether it may be accepted. The functions are distinct because an evaluator
 cannot accept or reject a candidate that search never reaches.
@@ -110,7 +110,7 @@ search problem.
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: separates candidate production from reject-capable acceptance and states that evaluation cannot select an unreached candidate
+- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates candidate production from reject-capable acceptance and states that evaluation cannot select an unreached candidate
 - [Candidacy evidence licenses escalation to assessment, not acceptance](./candidacy-evidence-licenses-escalation-not-acceptance.md) — grounds: explains why evidence too weak for adoption can still warrant spending further assessment effort on a branch
 - [Lightweight search control allocates further search without licensing adoption](./lightweight-search-control-does-not-license-adoption.md) — extends: names the limited-authority control role that allocates further work without turning an early branch choice into acceptance
 - [A search controller is tested by what it brings to stronger evaluation](./a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) — extends: evaluates allocation through downstream candidates, evidence, failures, and recovery without assuming exhaustive counterfactual search

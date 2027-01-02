@@ -7,7 +7,7 @@ tags: [self-improving-systems, learning-theory, improvement-loop]
 # Single-loop and double-loop learning
 
 A system that uses a
-[generate-and-test learning loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md)
+[generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md)
 decides each proposed change by a criterion: a single measure, a gate, a
 check, a formula, or a comparison across several measures. For a named class of
 changes, the learner is **single-loop** when it decides those changes under
@@ -86,6 +86,6 @@ question, what considers it, and what change to the criterion can follow.
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: the loops these two kinds divide
+- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loops these two kinds divide
 - [Generate-and-test learning](./generate-and-test-learning.md) — defined-in: the kind of learning these two cases divide
 - [Revising an improvement objective is licensed from outside it or is not improvement](../revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: why double-loop revision stops at the working criterion

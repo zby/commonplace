@@ -13,7 +13,7 @@ LLM reliability asks why outputs depart from requirements and how to correct the
 
 - **Pass:** [The checks passed but the task failed](../theory/exact-implementation-does-not-validate-a-requirement.md) — distinguish a faulty implementation, a broken handoff and a requirement that misses the user's need. Passing need not rank alternatives.
 - **Score:** Test accuracy doesn't rate the whole system. [Better search, same answers?](../theory/knowledge-access-architecture-must-be-evaluated-end-to-end.md) Trace what the agent loaded, transformed and used, and the cost of upkeep.
-- **Choice:** In [a generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), changes to what a system keeps can be rejected. [Compare the alternatives at hand](../theory/generate-and-test-learning-needs-only-a-local-comparison.md); a global score is optional.
+- **Choice:** In [a generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md), changes to what a system keeps can be rejected. [Compare the alternatives at hand](../theory/generate-and-test-learning-needs-only-a-local-comparison.md); a global score is optional.
 - **Trade-offs:** [Robust comparison](./robust-comparison-README.md) favors a revision if no measure compatible with the purpose favors the original and at least one favors the revision. Opposing verdicts leave the choice open. [Asking an LLM](../theory/on-balance-judgment-with-an-llm.md)? Check for a remedy that avoids the loss first.
 
 ## When can we trust a judge?

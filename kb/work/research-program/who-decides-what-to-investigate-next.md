@@ -6,7 +6,7 @@
 
 ## Who chose the question?
 
-A team can [propose tests, reject poor ones and retain better ones](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) without ever reconsidering the intended answers in the [studio study](./examples/silent-question-shift.md) or the selection of cases in the [rulebook](./examples/rulebook.md).
+A team can [propose tests, reject poor ones and retain better ones](../../theory/anatomy-of-the-generate-and-test-learning-loop.md) without ever reconsidering the intended answers in the [studio study](./examples/silent-question-shift.md) or the selection of cases in the [rulebook](./examples/rulebook.md).
 
 Distinguish two limits. A team denied the relevant evidence may be [unable to repair the omission](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md). A team with access must still [choose where to search](../../theory/open-ended-improvement-allocates-search-before-evaluation.md) before it has the evidence that would vindicate its choice. Telling it which assumption to challenge supplies the lead we want it to originate.
 

@@ -94,7 +94,7 @@ Weng’s classifier illustrates [two distinct questions](../theory/the-bitter-le
 
 ## Learning Claims (our opinion)
 
-The clearest [generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) includes Weng, the coding sessions and the evaluator. Starting with an earlier version of 6.3 Astra’s ImageNet code, Weng ran two rounds of selection. In each round four fresh sessions revised the same starting program. Weng ranked submissions by top-1 accuracy on 16,000 development images. Round one’s winner became the starting program for round two. Inside a candidate, the program solves equations directly for the ridge coefficients. That fit does not select among program versions.
+The clearest [generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md) includes Weng, the coding sessions and the evaluator. Starting with an earlier version of 6.3 Astra’s ImageNet code, Weng ran two rounds of selection. In each round four fresh sessions revised the same starting program. Weng ranked submissions by top-1 accuracy on 16,000 development images. Round one’s winner became the starting program for round two. Inside a candidate, the program solves equations directly for the ridge coefficients. That fit does not select among program versions.
 
 Reusing the winner changed what later sessions worked on. That is evidence of learning in the combined system, not of a change to the coding model. Did the sessions also criticize and revise a specific rule? Applying the [theory builder conditions](../theory/definitions/theory-builder.md) to the ImageNet search gives a partial answer:
 

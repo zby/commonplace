@@ -1,6 +1,6 @@
 # What the library already says: reading of 2026-12-15
 
-An agent (Claude Fable 5.2) read the files listed under "Read" below to check the workshop's hypotheses against the library. Revised 2026-12-16: [selection-based learning](../../theory/definitions/generate-and-test-learning.md) now names a view, and the mechanism is the [proposal-selection loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md). Passages that compared two kinds of system are restated as a question about that mechanism. Quotations from the library are as read on 2026-12-15, and some of those passages have since been reworded. Statements marked *reading* are the agent's interpretation and have no ruling behind them.
+An agent (Claude Fable 5.2) read the files listed under "Read" below to check the workshop's hypotheses against the library. Revised 2026-12-16: [selection-based learning](../../theory/definitions/generate-and-test-learning.md) now names a view, and the mechanism is the [proposal-selection loop](../../theory/anatomy-of-the-generate-and-test-learning-loop.md). Passages that compared two kinds of system are restated as a question about that mechanism. Quotations from the library are as read on 2026-12-15, and some of those passages have since been reworded. Statements marked *reading* are the agent's interpretation and have no ruling behind them.
 
 ## Summary
 
@@ -23,7 +23,7 @@ An agent (Claude Fable 5.2) read the files listed under "Read" below to check th
 
 ## Do theory builders use a proposal-selection loop?
 
-This section first compared two kinds of system, the selection-based learner and the theory builder. The first kind no longer exists in the vocabulary. The comparison that remains is between a mechanism and the four conditions: does a system that meets the conditions run a [proposal-selection loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), in which a proposed change can be rejected and an accepted one is made operative? The [unification record](../../reference/vocabulary-unifications/selection-based-learning-and-theory-builder.md) holds the same question.
+This section first compared two kinds of system, the selection-based learner and the theory builder. The first kind no longer exists in the vocabulary. The comparison that remains is between a mechanism and the four conditions: does a system that meets the conditions run a [proposal-selection loop](../../theory/anatomy-of-the-generate-and-test-learning-loop.md), in which a proposed change can be rejected and an accepted one is made operative? The [unification record](../../reference/vocabulary-unifications/selection-based-learning-and-theory-builder.md) holds the same question.
 
 **A loop without theory building.** Recorded in the library. Case 6 in the loop checks: a team keeps an unexplained prompt variant and never formulates a claim about why it works. The loop runs, and the case is outside the theory-builder definition, which requires criticism of what a stated theory says. Theory-builder check case 5 says the same from the other side: variants "selected by score, with no formulated reason" are "Outside: trial and error". A patch validator, checkpoint selection and black-box prompt optimization are all on this side.
 
