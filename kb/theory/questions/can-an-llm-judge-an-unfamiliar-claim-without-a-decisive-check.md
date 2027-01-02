@@ -8,7 +8,7 @@ tags: [learning-theory, discovery, evaluation, llm-reliability]
 
 A model rejects an explanation that runs against everything it has seen before. Is it spotting a mistake or repeating a familiar one? **What evidence would change its verdict, and would it change the right part of that verdict?**
 
-The [generate-and-test argument](../generate-and-test-reaches-any-finite-configuration.md) assumes a verifier that never accepts an invalid solution and accepts at least one valid solution per problem in finite time, without an answer key. When no such check is available, how far can we trust a model to weigh incomplete evidence?
+The [generate-and-test reachability argument](../generate-and-test-reaches-any-finite-configuration.md) assumes a verifier that never accepts an invalid solution and accepts at least one valid solution per problem in finite time, without an answer key. When no such check is available, how far can we trust a model to weigh incomplete evidence?
 
 ## What did the test rule out?
 
