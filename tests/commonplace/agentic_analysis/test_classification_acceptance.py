@@ -350,7 +350,7 @@ def test_public_contribution_and_independent_uncertainties(tmp_path, tmp_library
         "## Limitations\n\n"
         "| limitation | affected record | inspected boundary | conclusion prevented | resolving evidence |\n"
         "| --- | --- | --- | --- | --- |\n"
-        f"| Capacity comparison unavailable | {STORE} | synthetic fixture | Learning is not established as improved capacity | Controlled future-action comparison |\n"
+        f"| Capacity comparison unavailable | {STORE} | synthetic fixture | Improved capacity is not established | Controlled future-action comparison |\n"
         "| Causal self-representation unavailable | EPI-OBJ-store | synthetic fixture | Reflection is not established | Both causal directions |\n"
         "| Internal role ownership unresolved | RT-RTE-model-call | synthetic fixture | Autonomy is not established | Role-by-role execution evidence |\n"
         "| Evidence-responsive organizational change and exercised downstream dependence not inspected | RT-OBJ-store | synthetic fixture boundary and horizon | Self-improvement is not established | Declared objective, evidence-shaped organizational update, live consumer/channel/force and subsequent causal dependence |\n"
@@ -372,7 +372,7 @@ def test_public_contribution_and_independent_uncertainties(tmp_path, tmp_library
     assert validation.validate_note(directory, repo_root=tmp_path).fails == []
     # Explicit uncertainty remains publishable text, with four separate scopes,
     # not an aggregate negative. Structural validation is not semantic review.
-    for property_ in ("Learning", "Reflection", "Autonomy", "Self-improvement"):
+    for property_ in ("Improved capacity", "Reflection", "Autonomy", "Self-improvement"):
         assert f"{property_} is not established" in public_synthesis.read_text()
 
 

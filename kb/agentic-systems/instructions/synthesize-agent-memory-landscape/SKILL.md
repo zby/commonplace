@@ -129,12 +129,12 @@ must remain auditable without ignored local run state.
    must name the semantic differences and withhold equivalence where unproved.
    For `representational_form`, the same `comparison_version` and labels can
    span different method rules. Check the original rule at each included run's
-   method commit and keep the retained labels unchanged. Pool findings or
-   claim a change across rules only where the cited records establish the
-   relevant part, consumer and use, and the rule difference does not affect
-   that comparison. Otherwise report the findings separately or withhold the
-   affected conclusion; do not infer equivalence or incompatibility from the
-   labels alone.
+   method commit (`overview.md` frontmatter `inputs-commit`) and keep the
+   retained labels unchanged. Pool findings or claim a change across rules only
+   where the cited records establish the relevant part, consumer and use, and
+   the rule difference does not affect that comparison. Otherwise report the
+   findings separately or withhold the affected conclusion; do not infer
+   equivalence or incompatibility from the labels alone.
    Count each system once per query even when its value set contains several
    stores or routes. An assessed-subset proportion must name that subset;
    a whole-population prevalence claim requires complete applicable assessment.
@@ -147,6 +147,13 @@ must remain auditable without ignored local run state.
    member path, the manifest (`ARTIFACT.yaml`) hash, run ID, canonical IDs, and supporting
    section. Open-ended observations
    support named examples and contrasts, never prevalence from omitted mentions.
+   Interpret each run's prose assessments under the method identified by
+   `inputs-commit` in its `overview.md` frontmatter: read a pre-revision
+   `learning` assessment as the outcome judgment now labelled `improved
+   capacity` (not as a claim about the learning process, checking its cited
+   evidence where the usage is unclear), and treat an omitted `update
+   architecture:` or `loop classification:` verdict as not assessed, never as
+   absence.
    Keep static wiring, observed use, contextual activation, and causal effect
    distinct. Withhold claims stronger than their records support.
    Budget the aggregate output of batched reads as well as each command. Check

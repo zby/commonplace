@@ -196,3 +196,32 @@ Run dir: `kb/workflow-state/data/current/sub-worker/6d8958fbd683462596cb30e0bab7
 **Step 6 walkthrough note (from Fable):** In walkthrough Case (b) (automatic entry with tested withdrawal), verify that `synthesis`'s "connected by reconciliation" holds for a `MEM-`/`EPI-` supersession in either direction.
 
 **Round 2 conclusion:** Both reviewers confirmed zero validator collisions, zero impossible cross-member citations, zero retired names, and zero disagreements. All 10 applicable polish fixes integrated; ready to commit Step 3 and proceed to Step 4.
+
+---
+
+## Step 4 — Reviews of maintainer, collection, consumer, collision, and test files (2027-01-02)
+
+### Astra (`gpt-6.3-astra`) — 1 finding
+
+Run dir: `kb/workflow-state/data/current/sub-worker/da877aeaad284ca3b868e552ef6d620d`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | `synthesize-agent-memory-landscape/SKILL.md` scoped the prose caution to "across method commits", missing single-commit older selections. | **Adopted** — phrased as "Interpret each run's prose assessments under the method identified by `inputs-commit` in its `overview.md` frontmatter". |
+
+### Fable (`claude-fable-5-2`) — 8 findings (0 blockers; 4 pre-commit fixes, 4 polish)
+
+Run dir: `kb/workflow-state/data/current/sub-worker/a5d1accbce594e179e714560c4fb5c8b`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | Historical-`learning` caution pointed at the wrong misreading across `learning.md` and both skills; real risk is reading pre-revision `learning` outcome judgments as process claims. | **Adopted** across `learning.md`, `synthesize-agent-memory-landscape/SKILL.md`, and `scan-agentic-system-transfer/SKILL.md`. |
+| 2 | Landscape skill's prose caution sat in step 4 (matrix queries) instead of step 5 (prose reading). | **Adopted** — moved to step 5 with per-set `overview.md` `inputs-commit` qualifier. |
+| 3 | Transfer skill's step 0 note attached by semicolon to the checkout requirement, making it look like an unconditional checkout gate. | **Adopted** — separated after "Do not infer substantive findings from the overview" and noted no checkout is needed for this reading. |
+| 4 | `maintain-analysis-method.md` Vocabulary dependencies lead-in said "registered definition" and "supplied record contract", omitting theory notes, collision records, and member types. | **Adopted** — updated lead-in and named contract BAP fields + memory report channel wording in Behavioral authority entry. |
+| 5 | Four recheck clauses in `maintain-analysis-method.md` (generate-and-test, single/double-loop, operative change, reflective system) blurred checkable points. | **Adopted** across all four entries. |
+| 6 | `learning.md` L18 lacked link to `agentic-analysis-records.md`, said "field name" instead of "assessment label", and had no schema-revision trigger for v2 identifiers. | **Adopted** in `learning.md` L18 and L28. |
+| 7 | `kb/agentic-systems/COLLECTION.md` pointed to Learning and update architecture without naming `Conditional route fields`. | **Adopted** in `COLLECTION.md` L62–65. |
+| 8 | `maintain-analysis-method.md` Vocabulary dependencies had no entry for `learning.md` (`improved capacity` label). | **Adopted** — added `Learning collision record` entry. |
+
+**Step 4 conclusion:** Zero blockers, zero disagreements, no Round 2 needed. All 9 findings integrated cleanly; ready to commit Step 4 and run the Step 6 three-case dry walkthrough.

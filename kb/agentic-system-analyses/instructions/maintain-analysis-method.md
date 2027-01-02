@@ -88,10 +88,21 @@ never rewrite the opening method commit of an existing run.
 
 ## Vocabulary dependencies
 
-When a registered definition changes, recheck that the supplied record contract
-still gives workers what they need without following background links:
+When a registered definition, collision record, or theory note linked below
+changes, recheck that the record contract and the member types still give
+workers what they need without following background links:
 
-- [Theory builder](../../theory/definitions/theory-builder.md): localized content, consumption, criticism and iteration remain independently evidenced.
+- [Generate-and-test learning](../../theory/definitions/generate-and-test-learning.md): reject-capable test criteria, governed decision (entry vs. continued use), degenerate cases (direct updates, untested writes, switching without separate rejection), outside cases, external-test boundary handling, default vs. declared horizon, and profile-field neutrality remain self-contained.
+- [Single-loop and double-loop learning](../../theory/definitions/single-loop-and-double-loop-learning.md): system-internal selector eligibility, `ABS-*` requirement for `single-loop`, `double-loop` revision criteria and exclusions, the search-miss outcome recorded as a limit, and `inapplicable`/`unresolved` handling remain explicit.
+- [Self-improving system](../../theory/definitions/self-improving-system.md): boundary, horizon, independently specifiable objective, four causal links, dispositional vs. exercised attribution, and independence from reflection, autonomy and gates remain intact.
+- [Behavior-determining organization](../../theory/definitions/behavior-determining-organization.md): work-product inclusion only via later consumption, product-under-revision exclusion, and within-episode plan/constraint counter-case remain distinct.
+- [Evidence bearing on an improvement objective](../../theory/definitions/evidence-bearing-on-an-improvement-objective.md): trigger-vs-signal separation, idle-evidence and wrong-objective exclusions, and counterfactual evidence-status mapping (`wired`/`observed`/`causally supported`) remain clear.
+- [Operative change](../../theory/definitions/operative-change.md): a change counts only with a stated horizon and a later consumer; temporary or later-withdrawn changes still count, and a stored change never used stays outside learning.
+- [Behavioral authority](../../theory/definitions/behavioral-authority.md): consumer, channel and force per step remain distinct from the whole consumption path in the record contract's behavioral-authority path fields and the memory report's channel wording.
+- [Reflective system](../../theory/definitions/reflective-system.md): represented aspects, granularity, internal consumer and two-way causal architectural capacity (holding even without an exercised update, with direct machinery modification unnecessary) remain explicit.
+- [Theory builder](../../theory/definitions/theory-builder.md): localized content, consumption, content-directed criticism (including survival and unused critiques) and iteration (refutation vs. survival uptake, freeze boundary) remain independently evidenced.
 - [Addressable theory](../../theory/definitions/addressable-theory.md): individual inspection and revision are graded and boundary-relative.
 - [Representational form](../../theory/definitions/representational-form.md): classify the operative part by how its consumer uses it on the named path, not by notation, storage substrate or prompt supply. A change in the standard for conformance alone does not change form.
 - [Explanatory-reach](../../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md): explained transfer remains accountable to fit and premise variation.
+- [Learning inside a fixed decomposition inherits its mistakes](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md): fixed criteria, representations and task decompositions on found update routes remain recorded as route limits rather than open-ended absences.
+- [Learning collision record](../../reference/vocabulary-collisions/learning.md): `learning` for the process and `improved capacity` for the outcome remain the labels used by the record contract, member types and the acceptance-test fixture.

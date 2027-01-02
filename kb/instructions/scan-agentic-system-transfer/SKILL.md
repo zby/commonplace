@@ -57,6 +57,13 @@ Use Commonplace ontology to name mechanisms when the external analysis supports 
    in `reconciliation.md`, the comparison profile in `memory-profile.md`, the
    cross-lens findings and limitations in `synthesis.md`, and the three
    verification judgments. Do not infer substantive findings from the overview.
+   When the set's `overview.md` `inputs-commit` precedes the current method,
+   read its prose assessments under the method at that commit; no checkout is
+   needed for this reading. Read a pre-revision `learning` assessment as the
+   outcome judgment now labelled `improved capacity` (not as a claim about the
+   learning process, checking its cited evidence where the usage is unclear),
+   and treat an omitted `update architecture:` or `loop classification:`
+   verdict as not assessed, never as absence.
    Any validation, identity, or completion failure stops the scan without
    findings; report the failure to the caller for correction
    through the main review workflow.
