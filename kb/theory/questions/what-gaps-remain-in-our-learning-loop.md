@@ -57,13 +57,15 @@ Suppose the team adopts a review procedure whenever it resolves more objections 
 - **Enforcement.** If the requirement already applied but the scoring program ignored it, correcting the program would enforce the existing standard.
 - **Neither.** If the requirement and the program were sound but the team scored the wrong draft, the error lies in running the review.
 
-A [proposed experiment with rules for filing documents](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md#a-first-experiment-revising-what-a-routing-check-requires) asks whether an agent can distinguish these cases. The experimenter supplies evidence of failures. Could the agent question a passing score without that invitation?
+A [proposed experiment with rules for filing documents](../../notes/how-can-we-test-whether-an-agent-improves-its-own-methods.md#a-first-experiment-revising-what-a-routing-check-requires) asks whether an agent can distinguish these cases. The experimenter supplies evidence of failures. Could the agent question a passing score without that invitation? And when an agent can edit both the method and the tests that check it, [a passing score no longer shows that earlier checks still hold](../heuristic-learning-is-generate-and-test-learning-with-a-new-generator.md#open-implication-a-better-generator-does-not-by-that-fact-make-checking-cheaper) unless something outside the edited test checks the tests.
 
 ## What would show that agents directed the inquiry?
 
 [Commonplace includes its maintainers](../../reference/commonplace-declared-frame.md). To assess what the agents could do without their help, distinguish what a person asked for from the decisions the request already settled. “Review these drafts” gives agents a task. “Do these arguments get in each other’s way?” supplies the idea to investigate. Even an objection can supply that idea. A standing instruction to pause after ten repairs supplies the occasion even if nobody intervenes during the review.
 
 One test would [withhold the human prompt for a particular decision](../../notes/how-can-commonplace-bootstrap-an-autonomous-improvement-loop.md) while leaving agents time, evidence and authority to act. Check whether inherited instructions or earlier notes already supply the answer. Trace who or what prompted each inquiry, developed alternatives, designed or revised the test, rejected or adopted a change and brought it into later use. Some contributions may be joint or impossible to attribute.
+
+State the **system boundary**, the **class of changes** and the **horizon** (within one task versus across tasks), and separate direct or triggered writes—such as adding a rule after a fixed count of reports—from changes governed by a test that can reject ([generate-and-test learning](../definitions/generate-and-test-learning.md#system-boundary-class-of-changes-and-horizon)). When a person runs the rejecting test outside the agent boundary, the agent learns without self-improving by generate-and-test learning; putting a reject-capable test inside the boundary reaches self-improvement for that class of changes; putting revision of the test itself inside the boundary reaches double-loop learning.
 
 An independent reader could record concerns without alerting the agents. Comparing the two accounts later can reveal [opportunities the agents passed over](../removing-the-operator-can-hide-missed-problems.md). The reader and the agents could still miss the same problem.
 
@@ -87,6 +89,7 @@ Even a successful sequence of investigations leaves open how long improvement co
 - When does [repeating a check](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md) improve judgment enough to repay the effort? How could agents tell that the check favors useful changes over plausible ones?
 - When a change makes later work worse, can agents [trace the damage](../credit-assignment-without-a-chain-rule-is-a-debugging-problem.md) to a particular instruction, a program or their interaction?
 - Can agents [keep the wiki useful as it grows](./how-do-we-fight-bloat-in-agent-produced-systems.md) by merging or retiring guidance and turning recurring checks into tools?
+- As agents add skills and rules that interact in untested combinations, can they [keep the cost of checking which old skills still work affordable](./how-can-a-learner-afford-to-check-which-skills-still-work.md), or does checking overtake the savings from proposing changes more cheaply?
 - Can they improve on [the methods people gave them](../a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md) for maintaining the wiki?
 
 ---

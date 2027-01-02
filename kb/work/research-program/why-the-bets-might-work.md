@@ -29,7 +29,7 @@ Two harder questions survive the earlier editorial memo:
 
 ## Why might stronger models favor written methods?
 
-The article already asks how many uses a rapidly changing method gets before revision. Add the other side of the [three-way cost comparison](../../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md). Better models might need less help interpreting a note and less work to produce and check a program. For methods all three routes can implement equally well, could notes cover the infrequent uses and programs the frequent ones, leaving no range where training is cheapest?
+The article already asks how many uses a rapidly changing method gets before revision. Add the other side of the [three-way cost comparison](../../theory/with-intermediate-setup-and-per-use-costs-training-wins-only-at.md). Better models might need less help interpreting a note and less work to produce and check a program. For methods all three routes can implement equally well, could notes cover the infrequent uses and programs the frequent ones, leaving no range where training is cheapest? An explicit executable rule can also [exclude whole families of repairs before running a trial](../../theory/an-executable-rule-can-exclude-a-repair-before-a-trial.md) when unchanged parts block the fix, provided checking the dependencies that justify the exclusion costs less than running the trial.
 
 The [economics workshop](../economics-of-learning-outside-weights/README.md) owns the missing step: which methods account for research progress, not just how many are cheap to retain? Measure finding, checking, revising and applying them, including scarce human attention. Training might improve judgment across many domains at once. If it proves essential to recognizing relevance, what could investigators contribute to training and what should remain explicit? Distinguish how to pass on one discovery, where to spend effort today and whether further training pays overall.
 
@@ -37,7 +37,7 @@ Keep the [three-team comparison](./which-improvement-travels-further.md#what-the
 
 ## Could the bets reinforce each other?
 
-They can fail independently. Yet faster inquiry might shorten the useful life of methods and favor cheap revision. Easier access to earlier failures and explanations might in turn help agents originate new investigations. The same churn might instead favor training a general ability to recognize bad tests. Look for [improvements in later investigations](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md), not just a better score on the task that selected a change.
+They can fail independently. Yet faster inquiry might shorten the useful life of methods and favor cheap revision. Easier access to earlier failures and explanations might in turn help agents originate new investigations, and working out why a check passes or holds can itself [suggest a stronger design or shorter repair before any rejection](../../theory/anatomy-of-the-generate-and-test-learning-loop.md#search-determines-what-enters-consideration). The same churn might instead favor training a general ability to recognize bad tests. Look for [improvements in later investigations](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md), not just a better score on the task that selected a change.
 
 ## Which evidence would help a reader judge the mechanism?
 
