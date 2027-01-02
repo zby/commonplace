@@ -9,7 +9,7 @@ After a failure, did the agent reconsider an assumption or just try another opti
 
 Use this tag for substantive work on these systems, their theories, how they criticize them and what it means to understand a program. This is a child of [self-improving systems](./self-improving-systems-README.md). Keep both tags.
 
-Whether criticism of stated theories always operates through a [generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md) remains open. For the research program on how systems search for proposals, evaluate them and retain changes, start with [improvement loop](./improvement-loop-README.md).
+Whether criticism of stated theories always operates through a [generate-and-test learning loop](../theory/definitions/generate-and-test-learning.md) remains open. For the research program on how systems search for proposals, evaluate them and retain changes, start with [improvement loop](./improvement-loop-README.md).
 
 ## What can a critic point to?
 

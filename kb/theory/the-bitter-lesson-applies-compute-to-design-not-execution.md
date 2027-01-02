@@ -35,7 +35,7 @@ As [the Bitter Lesson selects production methods, not representational forms](./
 
 Separating design from intellectual execution gives that form-orthogonality point an operational angle. Most human engineering, scientific, and institutional design—specifications, architectures, procedures, hypotheses, review checks, and executable tools—is retained in **the localized forms** (natural-language and symbolic artifacts under their governing consumption paths, per [representational form](./definitions/representational-form.md)). Even after deep learning automated feature and representation design inside model weights, humans remained the designers of the surrounding procedures, tools, checks, and knowledge stores.
 
-Autonomous [generate-and-test learning loops](./anatomy-of-the-generate-and-test-learning-loop.md) over localized artifacts therefore target that remaining human design work—not by retreating to hand-crafted scaffolding, provided that compute-driven search and selection actually [outgrow the hand-crafted bootstrap](./a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md) rather than tweaking parameters inside fixed human-supplied failure diagnoses.
+Autonomous [generate-and-test learning loops](./definitions/generate-and-test-learning.md) over localized artifacts therefore target that remaining human design work—not by retreating to hand-crafted scaffolding, provided that compute-driven search and selection actually [outgrow the hand-crafted bootstrap](./a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md) rather than tweaking parameters inside fixed human-supplied failure diagnoses.
 
 ## Scope
 
@@ -70,4 +70,4 @@ Relevant Notes:
 - [Single-loop and double-loop learning](./definitions/single-loop-and-double-loop-learning.md) — defined-in: defines working-criterion revision for a named class of changes inside open-ended design
 - [Revising an improvement objective is licensed from outside it or is not improvement](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: separates internal revision of working checks from externally licensed terminal-objective change
 - [Representational form](./definitions/representational-form.md) — defined-in: defines distributed-parametric versus localized (natural-language and symbolic) forms under their consumption paths
-- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: names the reject-capable update process that applies compute to localized design
+- [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: names the reject-capable update process that applies compute to localized design

@@ -13,7 +13,7 @@ one pathway even when reflective coverage is uneven and decisive design
 judgment remains human. Under the declared frame below, its human and
 computational processes inspect and change operative representations of its own
 organization. The observed ADR 026 pathway uses
-[generate-and-test learning](../anatomy-of-the-generate-and-test-learning-loop.md);
+[generate-and-test learning](../definitions/generate-and-test-learning.md);
 this note reports its reflective coverage, improvement dynamics, governance,
 and actor allocation. The case establishes feasibility and one bounded
 combination, not system-wide coverage, computational closure, or improvement

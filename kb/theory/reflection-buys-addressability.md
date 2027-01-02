@@ -53,7 +53,7 @@ Explicit retention makes a change nameable, citable, and selectively revisable. 
 - **Credit assignment.** A failure does not say which of many artifacts, or which interaction among them, should change. Gradient descent has the chain rule inside a fixed differentiable graph; an artifact corpus has no default, [since the Bitter Lesson selects production methods, not representational form](./the-bitter-lesson-selects-production-methods-not-representational.md), and [learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md).
 - **Coherence.** Two explicit artifacts that contradict each other are not detected by being explicit; detection is a separate check whose cost grows with the pairs that could conflict.
 - **Retrieval.** [A miss is a local path failure](./a-retrieval-miss-is-a-local-reflective-path-failure.md) that explicitness does not prevent, and [raw accumulation does not create usable memory](./raw-accumulation-does-not-create-usable-memory.md).
-- **Admission.** Whether a proposed change enters the store is decided by a gate, not by the change being writable, as in [a generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md).
+- **Admission.** Whether a proposed change enters the store is decided by a gate, not by the change being writable, as in [a generate-and-test learning loop](./definitions/generate-and-test-learning.md).
 
 Reading "explicit" as "coherent and correct" is the common error. A governed artifact layer is at most a candidate learning substrate until each of the four is shown separately.
 

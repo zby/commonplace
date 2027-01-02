@@ -31,7 +31,7 @@ Neither test substitutes for the other. A generally reliable generator can still
 - Persistence preserves a result; it does not choose among candidates.
 - Selection chooses the result for a consumption path; it does not remove ambiguity inside that result.
 - Behavioral authority makes the choice affect later behavior.
-- Selection counts as learning only when evidence bearing on an improvement objective drives the choice and operative retention carries it into later behavior, as in a [generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md).
+- Selection counts as learning only when evidence bearing on an improvement objective drives the choice and operative retention carries it into later behavior, as in a [generate-and-test learning loop](./definitions/generate-and-test-learning.md).
 
 ---
 

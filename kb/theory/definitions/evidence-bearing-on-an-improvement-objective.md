@@ -21,7 +21,7 @@ The evidence can be any signal diagnostic of the criterion:
 
 A counterfactual test makes the causal clause operational: hold the incumbent and other relevant updater inputs fixed, then remove or replace the evidence. What the updater computes or installs must change — or, for a stochastic updater, its distribution must change. Retrieval, parsing, or logging alone does not establish responsiveness if the resulting update is unchanged.
 
-The evidence does **not** need to appear in a separate evaluator component. In direct-determination pathways the update rule consumes it wholesale — the gradient step *is* the response. Only the [generate-and-test learning subtype](../anatomy-of-the-generate-and-test-learning-loop.md) implements the criterion as a gate that consumes evidence to accept or reject.
+The evidence does **not** need to appear in a separate evaluator component. In direct-determination pathways the update rule consumes it wholesale — the gradient step *is* the response. Only the [generate-and-test learning subtype](./generate-and-test-learning.md) implements the criterion as a gate that consumes evidence to accept or reject.
 
 ## Exclusions
 
@@ -41,6 +41,6 @@ The evidence does **not** need to appear in a separate evaluator component. In d
 Relevant Notes:
 
 - [Self-improving system](./self-improving-system.md) — defined-in: the definition whose evidence-responsiveness clause this term sharpens
-- [Anatomy of the generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — extends: the subtype where the evidence is consumed by an explicit evaluator
+- [Generate-and-test learning](./generate-and-test-learning.md) — defined-in: the subtype where a test consumes the evidence to accept or reject a change
 - [Oracle strength spectrum](../oracle-strength-spectrum.md) — extends: grades what different evidence suppliers can establish, where an evaluator exists to consume them
 - [Self-improvement is relative to a declared objective](../self-improvement-is-relative-to-a-declared-objective.md) — extends: why causal shaping needs independent specifiability beside it, and what the objective's declared standing adds to the attribution

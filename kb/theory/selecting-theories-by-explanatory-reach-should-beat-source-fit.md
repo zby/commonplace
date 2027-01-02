@@ -10,7 +10,7 @@ connected: "2026-12-08"
 
 The conjecture is statistical and splits into a base claim and a stronger claim.
 Across a prespecified set of task families subject to structured shifts, when a
-[generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md)
+[generate-and-test learning loop](./definitions/generate-and-test-learning.md)
 must choose among candidate theories within a prespecified final-source-fit
 tolerance:
 

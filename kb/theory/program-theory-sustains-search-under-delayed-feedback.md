@@ -50,7 +50,7 @@ Generic search can also generate and test changes. The difference is causal:
 the program theory must shape proposal, evaluation, recovery, or revision. A
 retained theory that affects none of them is inert. The relevant architecture
 is therefore a
-[generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md)
+[generate-and-test learning loop](./definitions/generate-and-test-learning.md)
 in which theory guides search and interpretation rather than serving as a
 complete generator of answers.
 
