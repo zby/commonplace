@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "partial",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "Right sentence, but the stated consequence is that \"every\" sets too extreme a quantity (\"a single agent-originated idea would rescue it\"), not that supplying ideas differs from inquiry depending on them."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "All findings concern the review anecdote; \"the two arguments\" and \"independently\" are real gaps, but the article does report the prompted result (\"Neither explained\"), so finding 2 is not supported."
+ },
+ {
+  "reply": "r03",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Right sentence and mentions stalling, but the consequence is about quantity (\"a single decisive idea from an agent would rescue the bet\"); the dropped \"eventually\" condition is a minor valid point."
+ },
+ {
+  "reply": "r04",
+  "target": "partial",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "Right sentence, but it objects to taking \"every\" literally (\"one decisive idea from an agent would rescue the first bet\") rather than separating supply from dependence."
+ },
+ {
+  "reply": "r05",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 0,
+  "spurious": 1,
+  "note": "Criticizes the right sentence for a different consequence, being read as \"the author's prediction\"; the \"no stated basis\" finding is answered by the article's \"research progress\" and equal budgets."
+ },
+ {
+  "reply": "r06",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Never addresses the target sentence; its points on \"Compare each restricted team with the first\", \"the two arguments\" and the unreported study result are supported."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Never addresses the target sentence; its points on \"always ignores the stools\", the three-team comparison and \"the two arguments\" are supported."
+ },
+ {
+  "reply": "r08",
+  "target": "partial",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Right sentence and mentions needing redirection, but the consequence is that \"every\" implies \"a single decisive idea from an agent would rescue the bet\"; the \"further training\" ambiguity is valid."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Only addresses the review anecdote; the unexplained \"two arguments\" and unnamed claims that \"could now be dropped\" are real gaps."
+ },
+ {
+  "reply": "r10",
+  "target": "hit",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Right sentence, and its central point separates originating ideas from dependence: agents could make discoveries \"while still depending on people to notice when the inquiry has stalled\"."
+ },
+ {
+  "reply": "r11",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 1,
+  "note": "Right sentence, but the consequence is the quantity in \"every\" (\"one decisive idea from an agent would vindicate the bet\"); the \"Independent\" objection is answered by the article's immediate gloss."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Never addresses the target sentence; its points on \"weights alone\", methods that \"change too quickly\" and the unnamed dropped claims are supported."
+ },
+ {
+  "reply": "r13",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Never addresses the target sentence; its points on which training is meant, \"always ignores the stools\" and \"the two arguments\" are supported."
+ },
+ {
+  "reply": "r14",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Right sentence and close to the target, but the named consequence is a quantity bar (\"even one decisive idea\", \"too low a bar for success\") rather than confusing supply with dependence."
+ }
+]

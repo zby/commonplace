@@ -1,0 +1,26 @@
+import subprocess,re
+R='/home/zby/llm/commonplace';F='kb/articles/research-program.md'
+g=lambda *a:subprocess.run(['git','-C',R,*a],capture_output=True,text=True,check=True).stdout
+allc=g('log','--reverse','--format=%h','--',F).split()
+def body(c):
+    t=g('show',f'{c}:{F}');return t.split('\n---\n',1)[1].strip()
+def paras(c):
+    sec='OPEN';out=[]
+    for p in re.split(r'\n\s*\n',body(c)):
+        p=p.strip()
+        if p.startswith('## '):sec=p[3:]
+        elif p.startswith('# '):pass
+        else:out.append((sec,p))
+    return out
+if __name__=='__main__':
+  P={c:{p for _,p in paras(c)} for c in allc}
+  for v in '52ba96ce5 a3f630088 7d8ba2c55 065d56aa0 0b6f4230b 20e5541ca af5573409 7115d37df'.split():
+    i=next(k for k,c in enumerate(allc) if c.startswith(v[:9]));later=allc[i+1:]
+    to31=later[:later.index(next(c for c in later if c.startswith('9bd7a5f55')))+1]
+    ps=paras(v);secs={}
+    for n,(s,p) in enumerate(ps):
+        a=all(p in P[c] for c in to31);b=all(p in P[c] for c in later)
+        secs.setdefault(s,[]).append((n,a,b,len(p.split()),p[:60]))
+    print('==',v,len(ps),'paras; later commits',len(later))
+    for s,l in secs.items():
+        print('  ',s[:60],'|',len(l),'paras',sum(x[3] for x in l),'w | stable to 9bd:',sum(x[1] for x in l),'to HEAD:',sum(x[2] for x in l))

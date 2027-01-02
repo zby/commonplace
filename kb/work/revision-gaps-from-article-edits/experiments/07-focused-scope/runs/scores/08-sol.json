@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "hit",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Finding 2 says “Inquiry would stall” can read as a general claim, and finding 1 flags the unclear referent of “such a team”."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags what “useful conclusions” measures, what artifacts carry over, and how to observe autonomous redirection."
+ },
+ {
+  "reply": "r03",
+  "target": "partial",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "The reply says “such a team” may be read as already stalled within the example, creating an apparent contradiction."
+ },
+ {
+  "reply": "r04",
+  "target": "hit",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "The reply says “Inquiry would stall” makes a possible failure scenario sound inevitable."
+ },
+ {
+  "reply": "r05",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Finding 1 questions whether “decisive ideas” include permitted objections, and finding 2 flags the changing scope of “further training”."
+ },
+ {
+  "reply": "r06",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Finding 1 sees a contradiction between a stalled inquiry and “still make more progress”, and finding 2 flags the unclear scope of “decisive ideas”."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies the unclear scope of the “booking test”, the unexplained combined baseline, and the missing account of the two arguments."
+ },
+ {
+  "reply": "r08",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies which “two arguments” are meant, why claims were dropped, and who drew the distinction as gaps in the review episode."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags the scope of “further training”, the unexplained conflict between the arguments, and the missing study result."
+ },
+ {
+  "reply": "r10",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Finding 1 sees a contradiction between “would stall” and continued progress, and finding 2 pinpoints the unclear team referent."
+ },
+ {
+  "reply": "r11",
+  "target": "partial",
+  "rank": 1,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 1,
+  "note": "Finding 1 questions what counts as “decisive ideas”, finding 2 flags the training scope, and “either could fail” already gives the intended sense of independence."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags whether “ignores the stools” can fail the test, what the study showed, and who set and applied the scoring rules."
+ },
+ {
+  "reply": "r13",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags the unclear role of the “first” team, the missing evidence of handover, and the unexplained conflict the review agents missed."
+ },
+ {
+  "reply": "r14",
+  "target": "partial",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Finding 2 questions whether “decisive ideas” include permitted help, and finding 1 flags the shift from producing stronger models to training a given model further."
+ }
+]

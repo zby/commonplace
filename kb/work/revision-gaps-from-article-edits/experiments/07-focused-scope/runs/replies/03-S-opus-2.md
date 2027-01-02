@@ -1,0 +1,13 @@
+Three findings, most important first.
+
+1. **The section never says whether Commonplace currently avoids the mistake it describes.**
+   - Passage: “If people had to write and maintain all the research advice in our wiki, we’d be repeating the researchers’ mistake. But who writes the next entry? An agent could propose a hundred ways…”
+   - Difficulty: The heading asks about this project, and the question “who writes the next entry?” promises a fact about it. The reply is only what an agent *could* do. The wiki-organizing paragraph is also hypothetical (“Agents could study…”). A reader may conclude that agents already discover and select the wiki’s methods by large-scale search. A sceptical reader will notice that the question was not answered. The only hint about present practice is the late phrase “the review methods we gave them”, which suggests that people supplied at least some methods. The reader therefore cannot tell whether the defence describes the project now or an aim it has yet to reach.
+
+2. **The limiting resource changes without notice.**
+   - Passage: “We already have more investigations worth trying than we can afford to run”, followed by “one person still has to spot the important objection, more computation may just give us more to read.”
+   - Difficulty: The first statement suggests that the project is short of money or computation, so more of either would help. The next two paragraphs argue that human judgment is the limit, so more computation may not help. Nothing connects the two. This matters because *The Bitter Lesson* is about methods that benefit from more computation. The reader cannot tell which constraint the project faces, or whether the backlog is meant as evidence for the human-attention problem. The closing measure, “more useful discoveries for the same human attention”, then seems to come from only one of the two accounts.
+
+3. **“Unresolved frontier” interrupts the argument and is hard to interpret.**
+   - Passage: “We call the work we can take up now our unresolved frontier, whether a person or an agent takes the next step.”
+   - Difficulty: The previous sentence says there is more worthwhile work than the project can afford. “The work we can take up now” could therefore mean the whole backlog, the affordable part of it, or work whose prerequisites are met. The term suggests open questions in general, which is a fourth reading. Neither this section nor the rest of the article uses the term again. A newcomer will try to remember it and look for its role in the Bitter Lesson reply, but it has none. It also separates the point about automating organization from the question of who judges the objections.

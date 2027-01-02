@@ -1,0 +1,56 @@
+[
+ {
+  "reply": "r01",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 2,
+  "note": "Addresses only the open-ended inquiry paragraph; \"sustain\" is a fair minor ambiguity, but the \"skips a step\" and \"Suppose we could afford\" complaints fault an openly posed question and a supposition whose purpose the next sentence makes clear."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Addresses only the review example; the unexplained \"two arguments\" and the move past the invited agents' failure are both supported by the text."
+ },
+ {
+  "reply": "r03",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "Never reaches the wiki-organizing parallel; \"two arguments\" and the partly answered \"harder question\" are real, but \"closed the loop\" is defined by the very sentence criticized."
+ },
+ {
+  "reply": "r04",
+  "target": "hit",
+  "rank": 2,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 1,
+  "note": "Finding 2 says \"The same reasoning\" makes the reader first apply the text-or-weights point and \"it does not fit\", since the real issue is computation rather than people; undefined \"comparisons\" is valid, but the \"But\" premise is supplied by the question itself."
+ },
+ {
+  "reply": "r05",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Does not mention the wiki-organizing parallel; the missing study result, the unexplained failure of \"always ignores the stools\" and the unexplained \"two arguments\" are all supported by the text."
+ },
+ {
+  "reply": "r06",
+  "target": "hit",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Finding 3 says \"The same reasoning\" points to text versus weights, so the reader expects a point about form when the paragraph argues \"agents, not people\" should organize; the current-practice and \"unresolved frontier\" ambiguities are also real."
+ }
+]

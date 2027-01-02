@@ -1,0 +1,29 @@
+[
+ {
+  "reply": "r01",
+  "target": "hit",
+  "rank": 2,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 1,
+  "note": "Finding 2 says \"no two totals have been introduced\" and the reader must recover which approaches are compared; finding 1 on new work in the totals is valid, but finding 3 is spurious because the conjecture already says reconstruction cost \"will grow faster\" and the next paragraph states the predicted rise."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Never addresses \"both totals\"; its points on requirements \"difficult to infer\", unexplained \"tool crashes\" and the untreated tie between teams are each supported by the text."
+ },
+ {
+  "reply": "r03",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Discusses the same section but not \"both totals\"; its points on maintenance missing from the argument and the ambiguous \"twice as much at every stage\" are supported, the latter minor."
+ }
+]

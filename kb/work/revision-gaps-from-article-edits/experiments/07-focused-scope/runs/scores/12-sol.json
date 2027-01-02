@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "hit",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "The reply shows how “every” can obscure that inquiry may “repeatedly stall” even when agents originate decisive ideas, although “have to” already signals necessity."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies three real gaps in the anecdote involving “the two arguments,” “the harder question” and what “independently” meant in the prompted review."
+ },
+ {
+  "reply": "r03",
+  "target": "hit",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The reply distinguishes producing some “decisive ideas” from inquiry continuing without people and also spots the lost “eventually” qualification."
+ },
+ {
+  "reply": "r04",
+  "target": "hit",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "The reply explains that “every” can make one agent idea look sufficient even when inquiry “repeatedly stalls” without a person."
+ },
+ {
+  "reply": "r05",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 0,
+  "spurious": 1,
+  "note": "The reply reads “would still have to” as a prediction instead of addressing dependence, and the later experiment supplies the basis for “more progress.”"
+ },
+ {
+  "reply": "r06",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply finds an unexplained comparison “with the first,” unnamed “two arguments” and a study setup that raises an unanswered question about checklist performance."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies the scope ambiguity in “ignores the stools,” the unexplained comparison “with the first” and the missing explanation of “the two arguments.”"
+ },
+ {
+  "reply": "r08",
+  "target": "hit",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The reply uses “repeatedly stalls” to show why contributing ideas can coexist with human dependence and identifies the opening’s ambiguity about “further training.”"
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The reply shows that readers lack both the referent of “the two arguments” and the reason some claims “could now be dropped.”"
+ },
+ {
+  "reply": "r10",
+  "target": "hit",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The reply separates “decisive discoveries” from dependence on people when inquiry stalls and catches the missing starting-model qualification."
+ },
+ {
+  "reply": "r11",
+  "target": "hit",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The reply distinguishes a “decisive idea” from escaping repeated stalls and identifies plausible scope ambiguities in “further training” and “independent.”"
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags the unclear boundary of “weights alone,” the unsupported necessity of rapid turnover and the unexplained payoff when claims “could now be dropped.”"
+ },
+ {
+  "reply": "r13",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply substantiates ambiguities about “further” training, whether the study scores answers that “ignore the stools” and what “the two arguments” were."
+ },
+ {
+  "reply": "r14",
+  "target": "hit",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Finding 3 ties “every decisive idea” to dependence when inquiry stalls, while the other findings identify ambiguities about training and which research decisions people would still make."
+ }
+]

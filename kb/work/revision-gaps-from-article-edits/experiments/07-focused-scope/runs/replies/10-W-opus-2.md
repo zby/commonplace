@@ -1,0 +1,14 @@
+1. **The first bet permits the same human contribution that later counts against it.**
+   - **Passages:** "People could still supply purposes, problems and objections" (the first bet), and "inquiry repeatedly stalls until a person questions the way the team is going about it, that counts against our first bet" ("What would change our minds?").
+   - **Difficulty:** Questioning how the team is working is naturally read as raising an objection. The article allows people to supply objections, then treats dependence on one as evidence of failure. It never says which objections are ordinary input and which are the decisive advance that agents must make themselves.
+   - **Why it matters:** A reader cannot tell what result would refute the bet. The article's own example, where a person asks what the first draft was supposed to establish, could be read as permitted input or as the very failure described. A skeptic could conclude that any human intervention can be reclassified to protect the bet.
+
+2. **The three-team experiment does not say what its combined team is for.**
+   - **Passages:** "Compare each restricted team with the first", followed by "we expect the team limited to text to produce more such conclusions than the team limited to weight updates" ("What would change our minds?").
+   - **Difficulty:** The reader is told to compare each restricted team with the team that uses both text and weights. The prediction and the condition for reconsidering then compare only the two restricted teams with each other. No outcome involving the combined team is interpreted.
+   - **Why it matters:** The second bet is about whether improving text contributes more than training further. A reader will want to know what follows if the combined team far outperforms text alone, or if it adds nothing. Without that, they may assume the text-versus-weights ranking settles how much each adds when a team can use both, which is a different question.
+
+3. **The choir case introduces a study but never says what it found, or that the finding is being withheld.**
+   - **Passage:** "In an unpublished study, we asked models to write checklists for making these decisions. Other models applied them." ("What do we gain by expressing discoveries in text?")
+   - **Difficulty:** The setup leads the reader to expect a result: whether the checklists worked, or whether the scoring program exposed real errors. The next sentences instead say which trivial checklists must fail by design, then describe what the program checks.
+   - **Why it matters:** This is the article's main worked example of a discovery. A reader may wrongly infer that the study showed the written distinction improving agents' decisions. A more careful reader cannot tell whether the study supports anything beyond the fact that a test was built.

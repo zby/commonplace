@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes \"That bet doesn't fail because people contribute\" only because it \"can be read in two ways\" and has an unclear referent, not because it denies something nobody raised."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Addresses the unreported study, \"the two arguments\" and the team comparison; never mentions the denial about people contributing."
+ },
+ {
+  "reply": "r03",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Quotes the target sentence but says only that \"the reference and the negation are both briefly ambiguous\"."
+ },
+ {
+  "reply": "r04",
+  "target": "miss",
+  "rank": null,
+  "findings": 1,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Its one finding concerns \"what has to stall\" in the next sentence, not the denial about contribution."
+ },
+ {
+  "reply": "r05",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Addresses the team comparison, \"the two arguments\" and the study without a result; never mentions the target sentence."
+ },
+ {
+  "reply": "r06",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes the target sentence because \"'That bet' points to the wrong bet\" and the negation is ambiguous, not as an unprompted rebuttal."
+ },
+ {
+  "reply": "r07",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Quotes the target sentence but calls it \"easy to misread\" because of its referent and negation, not because no one raised the point it denies."
+ },
+ {
+  "reply": "r08",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Addresses only the checklist paragraph (\"always ignores the stools\") and the missing study outcome."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Addresses the experiment's design, its outcome measure and the unnamed dropped \"claims\"; never mentions the target sentence."
+ },
+ {
+  "reply": "r10",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Criticizes the target sentence because \"the reader can take this two ways\", without saying it answers a question not raised here."
+ },
+ {
+  "reply": "r11",
+  "target": "partial",
+  "rank": 1,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes the target sentence because \"it is unclear which bet 'that bet' means\" and it can be misparsed, not as an unprompted denial."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "Addresses only the review episode; its third finding is spurious because the text itself says initiative is left \"open\" and states what the agents missed."
+ },
+ {
+  "reply": "r13",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Quotes the target sentence but objects that it \"can also be read two ways\" and has an unclear referent, not that it rebuts an unraised view."
+ },
+ {
+  "reply": "r14",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Addresses the team comparison, \"the two arguments\" and the study's missing outcome; never mentions the target sentence."
+ }
+]

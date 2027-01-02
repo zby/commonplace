@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding explains why “unresolved frontier” can be mistaken for open questions or the backlog."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies gaps in interpreting the combined team, identifying “the two arguments,” and reading the checklist study."
+ },
+ {
+  "reply": "r03",
+  "target": "hit",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The finding explicitly asks whether agents count as “someone” who can take up the work."
+ },
+ {
+  "reply": "r04",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The reader's uncertainty concerns whether “work someone can take up now” covers the full backlog or just ready work."
+ },
+ {
+  "reply": "r05",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding flags the misleading scope of “unresolved frontier” and the unclear connection to “For instance.”"
+ },
+ {
+  "reply": "r06",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags the boundary around human “objections,” the unexplained combined-team comparison, and the missing checklist results."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The reply catches how “always ignores the stools” can invert the booking lesson and how the study setup can imply an observed result."
+ },
+ {
+  "reply": "r08",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding reads “can take up now” as ambiguous about readiness, affordability, and the backlog."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply shows how “the two arguments,” “the invitation,” and the unspecified dropped claims obscure the autonomy example."
+ },
+ {
+  "reply": "r10",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding explains why “unresolved frontier” could mean the backlog, ready work, or unanswered questions."
+ },
+ {
+  "reply": "r11",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies ambiguities in “further training,” what the agents missed, and how to interpret the combined team's result."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies gaps about “weights alone,” the need for fast-changing methods, and whether agents can trace which past conclusions to revisit."
+ },
+ {
+  "reply": "r13",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 1,
+  "note": "The finding questions the scope of “can take up now,” while the claimed lack of an example overlooks the review immediately afterward."
+ },
+ {
+  "reply": "r14",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The finding distinguishes two readings of “can take up now,” readiness and feasibility within the budget."
+ }
+]

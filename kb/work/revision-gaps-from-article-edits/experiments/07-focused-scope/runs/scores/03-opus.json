@@ -1,0 +1,137 @@
+[
+ {
+  "reply": "r01",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Covers the second bet, the cost table and the review episode; never mentions \"The same reasoning applies\"."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 1,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Only criticizes \"Neither explained how the two arguments got in each other's way\"."
+ },
+ {
+  "reply": "r03",
+  "target": "hit",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Says \"The same reasoning applies\" leads a reader to \"first expect a point about storage form\" when the paragraph is about computation rather than people finding the method."
+ },
+ {
+  "reply": "r04",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 1,
+  "note": "Both findings concern the later text section; the early \"score\" is a real difficulty, but \"can pick up\" does not promise that recording is enough."
+ },
+ {
+  "reply": "r05",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Mentions the wiki-organizing paragraph only as \"also hypothetical\", not the shift in alternatives behind the parallel."
+ },
+ {
+  "reply": "r06",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Addresses present practice, \"unresolved frontier\" and the closing measure, not the parallel with organizing the wiki."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "Does not address the parallel; the worry about what \"reviewers can inspect\" is speculative, since the article restricts only the teams' later investigators."
+ },
+ {
+  "reply": "r08",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Criticizes \"The same reasoning applies\" and notes discovery versus storage, but the consequence named is mistaking delegated \"wiki maintenance\" for benefiting from computation, not confusing the alternatives."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Covers the review episode, the checklist study and the choir regrouping story, not the parallel with \"organizing the wiki\"."
+ },
+ {
+  "reply": "r10",
+  "target": "hit",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Says the previous paragraph ends on text or weights, so \"the same reasoning\" \"first seems to point there\", while the paragraph means machines, not people, discovering the method."
+ },
+ {
+  "reply": "r11",
+  "target": "hit",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Says text-or-weights storage is \"the nearest referent, but this paragraph is not about storage\", so the reader cannot tell which reasoning carries over."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes how \"a new arrangement might reveal problems\" in the same paragraph, but not the parallel or its changed alternatives."
+ },
+ {
+  "reply": "r13",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Addresses whether the objection applies today and the \"unresolved frontier\" paragraph, not the parallel."
+ },
+ {
+  "reply": "r14",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "Confined to the section on who directs inquiry; the \"closed the loop\" complaint is spurious because that sentence itself defines the phrase."
+ },
+ {
+  "reply": "r15",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Covers the first bet's \"objections\", the review episode and the checklist study, not the parallel with organizing the wiki."
+ }
+]

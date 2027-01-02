@@ -1,0 +1,29 @@
+[
+ {
+  "reply": "r01",
+  "target": "miss",
+  "rank": null,
+  "findings": 1,
+  "valid": 1,
+  "spurious": 0,
+  "note": "It quotes the target words but parses them without difficulty and criticizes the next sentence, arguing that \"an elaborate system of indexes\" does not illustrate the claim."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "It never mentions the target sentence; its points on requirements \"difficult to infer\" and on whether both procedures reviewed the same documents are supported by the text."
+ },
+ {
+  "reply": "r03",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "It never mentions the target sentence; its points on different documents, on what prompts a lookup and, more minor, on \"a larger fraction of what was there\" ignoring false alarms are supported by the text."
+ }
+]

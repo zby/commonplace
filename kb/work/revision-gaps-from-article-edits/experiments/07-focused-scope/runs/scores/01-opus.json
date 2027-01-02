@@ -1,0 +1,47 @@
+[
+ {
+  "reply": "r01",
+  "target": "partial",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "Criticizes the right warning sentence (\"would repeat the researchers’ mistake\") and its \"wiki example\", but the consequence named is an unclear mistake, not failure to recognize the wiki as Commonplace's own."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Addresses the unexplained \"On our reading\" separation and the \"hundred reviews\" example, both real difficulties, but never the wiki warning."
+ },
+ {
+  "reply": "r03",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "All three findings concern the review anecdote, such as the unexplained \"two arguments got in each other's way\", and are supported by the text."
+ },
+ {
+  "reply": "r04",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "All findings concern the review anecdote; the \"first draft\" ambiguity is minor, but how the two questions map to the drafts is indeed unstated."
+ },
+ {
+  "reply": "r05",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Raises supported problems with \"Compare each restricted team with the first\", the unreported study result and \"the two arguments\", but not the wiki warning."
+ }
+]

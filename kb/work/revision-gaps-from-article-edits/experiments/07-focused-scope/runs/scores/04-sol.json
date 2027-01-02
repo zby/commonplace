@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding reads “doesn’t fail because” as allowing failure for a different reason and leaves the unraised objection unaddressed."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The findings concern the “unpublished study,” the unidentified arguments, and the unexplained baseline."
+ },
+ {
+  "reply": "r03",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding reads “doesn’t fail because” as suggesting that human help saves the bet and leaves the unraised objection unaddressed."
+ },
+ {
+  "reply": "r04",
+  "target": "miss",
+  "rank": null,
+  "findings": 1,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The finding asks whether “inquiry stalls” can include continued local improvements."
+ },
+ {
+  "reply": "r05",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The findings concern the “restricted team” comparison, the anecdote’s missing explanation, and the checklist study’s missing outcome."
+ },
+ {
+  "reply": "r06",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding flags the antecedent of “that bet” and a reading in which people’s help saves it."
+ },
+ {
+  "reply": "r07",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding says “that bet doesn’t fail” obscures which bet fails and why, leaving the unraised objection unaddressed."
+ },
+ {
+  "reply": "r08",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The findings question what “these decisions” includes and what the checklist study established."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The findings question the channel comparison, what “useful conclusions” measures, and what the review’s redirection achieved."
+ },
+ {
+  "reply": "r10",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The finding says “doesn’t fail because” can sound like human help saves the bet and leaves the unraised objection unaddressed."
+ },
+ {
+  "reply": "r11",
+  "target": "partial",
+  "rank": 1,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding says “that bet” can attach the failure condition to the second bet and also flags the ambiguity about human help."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "The anecdote leaves the interference and its discoverer unclear, while “leaves the harder question open” already limits the inference about initiative."
+ },
+ {
+  "reply": "r13",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The finding says “doesn’t fail because” can sound like human help saves the bet and leaves the unraised objection unaddressed."
+ },
+ {
+  "reply": "r14",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The findings concern the baseline, the unexplained interference between “the two arguments,” and the missing study outcome."
+ }
+]

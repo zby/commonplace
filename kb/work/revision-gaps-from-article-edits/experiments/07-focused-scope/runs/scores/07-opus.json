@@ -1,0 +1,47 @@
+[
+ {
+  "reply": "r01",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "All findings concern the two-drafts review; \"the two arguments\" and what the agents were asked are really unclear, but the \"fairly represented a source\" complaint shows little reader cost."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "It covers the triage paragraph's wording and its \"For instance\" link but never the later bottleneck; the claim that notes were not yet mentioned is false, since \"a short note\" appears earlier."
+ },
+ {
+  "reply": "r03",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Both findings concern the review episode (\"got in each other's way\", \"harder question open\"), not the order of triage and bottleneck."
+ },
+ {
+  "reply": "r04",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "It raises supported difficulties about \"sufficiently capable starting models\", the checklist claim and \"possible rules\", none about the bottleneck following the triage proposal."
+ },
+ {
+  "reply": "r05",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Finding 3 faults the pull quote as a \"reversal\" that \"comes without a signpost\", but the consequence is confusion over which limit matters, not doubling back after the agents' triage solution."
+ }
+]

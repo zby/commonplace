@@ -1,0 +1,11 @@
+1. **The second bet does not say whose training it is betting against.**
+   Passage: “As teams start with more capable models, we think they’ll eventually make more research progress by improving this shared body of text than by training those models further.”
+   The opening question asks the reader to imagine that no language model is ever trained again. This bet instead relies on models becoming more capable, which a reader will assume comes from training. The intended comparison seems to be between what one team gains by revising text and what it gains by further training the model it starts with. The opening never separates that from the training that produces better starting models. A reader can therefore conclude that the bet says model training in general will stop mattering, or that it contradicts itself by depending on the thing it discounts. The bold heading, “could eventually matter more than further training”, encourages the broader reading.
+
+2. **The first bet leaves unclear what agents must do to “direct” inquiry.**
+   Passage: “use them to decide what to investigate next. People could still supply purposes, problems and objections”
+   Deciding what to investigate next sounds like choosing the problems, yet the next sentence lets people supply the problems, and objections too. The limits offered are “each successive intellectual advance” and, later, “the decisive ideas”. Neither tells the reader when a human problem or objection counts as ordinary input and when it counts as directing the work. Since “Today people direct the research”, a newcomer cannot tell what would have to change, and may suspect that the bet can absorb any amount of human help.
+
+3. **The explanation of how the first bet fails is easy to misread.**
+   Passage: “The first could fail while the second holds. That bet doesn’t fail because people contribute.”
+   “That bet” follows a mention of both bets, and the second is the nearer one, so the reader must work out from later sentences that the first is meant. The next clause can also be read two ways: human contribution does not count as failure (intended), or the bet survives because people contribute. The second reading reverses the point, in the paragraph meant to define failure. The reader has to reach “It fails if inquiry stalls” and then reread to recover the meaning.

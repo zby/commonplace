@@ -1,0 +1,5 @@
+1. **The example does not clearly show what the previous sentence claims.** Passage: "may end up introducing an elaborate system of indexes."
+
+   The paragraph says a simpler approach can "need much of what it was supposed to make unnecessary." In the example, the thing made unnecessary is "organized knowledge," and the thing that returns is an index system. The paragraph never says why an index over raw logs amounts to much of organized knowledge. So far, the reader has met organized knowledge as a shared wiki whose pages state general lessons and link fields together. An index can locate a log entry without stating any such lesson.
+
+   A skeptical technical reader can therefore conclude that logs plus indexes are simply a workable alternative: search systems normally have indexes, and building one does not bring back the work of writing and maintaining a wiki. That reader takes the example as support for the simpler approach, or as an unfair point against it, when it is meant to show where the argument breaks down.

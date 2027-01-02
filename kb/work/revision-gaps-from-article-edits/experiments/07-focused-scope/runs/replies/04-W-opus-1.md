@@ -1,0 +1,13 @@
+Three findings, most important first.
+
+1. **The stool study has no reported outcome.**
+   - Passage: "In an unpublished study, we asked models to write checklists for making these decisions. Other models applied them." (section "What do we gain by expressing discoveries in text?")
+   - Difficulty: The article describes the setup and scoring, then moves on to the value of the scoring program. It never says how the checklists performed, or that the result is being withheld or was inconclusive. This is the article's main worked example, introduced as showing "what a discovery looks like once it's written down". A technical reader will therefore look for the result. They may wrongly infer that the study showed that written guidance improves agents' decisions. What the passage supports is narrower: the distinction was made testable, and the program records two kinds of error separately. Because the study is unpublished, the reader has no stated result to correct that inference.
+
+2. **The review anecdote depends on a problem the reader was never told about.**
+   - Passage: "Neither explained how the two arguments got in each other's way." (section "Who directs the next investigation?")
+   - Difficulty: "The two arguments" has no clear antecedent. The preceding paragraph mentions two drafts and two separated questions, but it does not identify two arguments or say that they interfered. The reader cannot tell whether the phrase means the drafts, the questions or two lines of reasoning inside one draft. This sentence states what the agents missed, so it carries the evidence about agents' limits. Without knowing the interference, the reader cannot judge whether the omission was serious, or how it differs from the problem the agents did find, the doubtful representation of a source.
+
+3. **The proposed experiment names one comparison but draws its verdict from another.**
+   - Passage: "Compare each restricted team with the first." (section "What would change our minds?")
+   - Difficulty: The first team uses both text and weights. The prediction that follows, and the condition for reconsidering, instead compare the text-only team with the weights-only team. The article never says what a gap between either restricted team and the combined team would mean for the second bet. A reader trying to work out what would count against the bet cannot tell what the combined team is for. They also cannot tell how to read a case where text-only beats weights-only but the combined team far outperforms both. This is the passage meant to state the bet's failure condition, so the mismatch makes that condition look less settled than intended.

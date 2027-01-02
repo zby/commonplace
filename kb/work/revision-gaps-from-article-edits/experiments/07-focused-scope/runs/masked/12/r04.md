@@ -1,0 +1,3 @@
+1. **"People would still have to supply every decisive idea."** This presents the extreme case as what failure of the first bet means. That bet says people need not make "each successive intellectual advance". It would also fail if agents supplied some decisive ideas but still depended on people for others. The article's later test is weaker in the same way: it counts against the bet if inquiry "repeatedly stalls until a person questions the way the team is going about it". A reader who takes "every" literally could conclude that one decisive idea from an agent would rescue the first bet, and so misjudge what evidence counts against it.
+
+No other findings.

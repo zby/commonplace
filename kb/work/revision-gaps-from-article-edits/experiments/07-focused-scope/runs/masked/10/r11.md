@@ -1,0 +1,14 @@
+1. **The second bet does not say whose training it is compared with.**
+   - Passage: the second bet, "As teams start with more capable models, we think they’ll eventually make more research progress by improving this shared body of text than by training those models further." Compare the opening, "Suppose we never trained another language model."
+   - Difficulty: the opening and the bold heading ("could eventually matter more than further training") suggest a claim about model training in general. The bet itself depends on a supply of more capable models, which a reader will assume come from training. The narrower reading is that a team, given a strong model, gains more from text than from updating that model itself. The article never states this limit. The later example blurs it again, because there "a model developer", not the team, does the training that wins.
+   - Consequence: a reader may conclude that the program bets against continued model training, or that the bet undercuts itself by relying on what it calls less important. They also cannot tell whether progress from a newly released model counts for or against the bet.
+
+2. **The main real example for the first bet omits what the agents missed.**
+   - Passage: "Neither explained how the two arguments got in each other’s way."
+   - Difficulty: this is the first mention of two arguments interfering. The preceding paragraph mentions two drafts, two questions and some claims that could be dropped. It does not say which two arguments are meant, whether they map onto the drafts or the questions, or how they conflicted. The reader has to work out that this interference was the decisive insight the agents failed to reach.
+   - Consequence: the reader cannot judge whether the agents missed something important or merely described the problem differently. They may even take the agents' finding, that a draft might misrepresent a source, as a success. The example therefore does not clearly show the limit on agent self-direction that it was chosen to show.
+
+3. **The proposed experiment sets up one comparison and decides by another.**
+   - Passage: "Compare each restricted team with the first." The prediction that follows is that "the team limited to text" will produce more useful conclusions "than the team limited to weight updates."
+   - Difficulty: the reader is told to measure both restricted teams against the team that has text and weights. The prediction and the condition for reconsidering then use only text alone against weights alone. The article does not say what the combined team’s result would show, or how it could affect the verdict.
+   - Consequence: suppose text alone beats weights alone, but the combined team far outperforms both. A reader cannot tell whether the bet is confirmed or whether training has proved essential alongside text. In a section about what would change the authors’ minds, this leaves a plausible outcome without an interpretation.

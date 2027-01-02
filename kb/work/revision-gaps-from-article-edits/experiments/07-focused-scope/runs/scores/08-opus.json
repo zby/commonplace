@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "hit",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Finding 2 says \"Inquiry would stall\" can be read \"as a prediction\" or \"a general claim by the author, and not as a description of the hypothetical case\", which is the target consequence."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 2,
+  "note": "All findings concern the closing tests; the pooled measure is a real gap, but the article already limits carry-over to \"weights alone\" and already counts stalls \"until a person questions\" the approach as failure."
+ },
+ {
+  "reply": "r03",
+  "target": "partial",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "Criticizes the \"Inquiry would stall\" passage, but the consequence is that the scenario \"looks self-contradictory\", not that it is taken as asserted."
+ },
+ {
+  "reply": "r04",
+  "target": "partial",
+  "rank": 1,
+  "findings": 1,
+  "valid": 0,
+  "spurious": 0,
+  "note": "Says the right sentence makes failure \"sound inevitable\", but the named consequence is misreading what the bet requires of agents, not taking a supposed scenario as asserted."
+ },
+ {
+  "reply": "r05",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Quotes \"Inquiry would stall\" only as a contrast to show that the first bet's boundary on \"human contribution\" is unclear; the scenario's hypothetical status is not questioned."
+ },
+ {
+  "reply": "r06",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Criticizes the right passage, but the consequence is that \"a stalled team progresses by revising its notes\", which \"seems contradictory\"."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Supported findings on the stool test, the three-team comparison and \"the two arguments\"; none addresses the failure scenario."
+ },
+ {
+  "reply": "r08",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "All findings concern the review episode, such as \"the two arguments\" and \"The team separated two questions\", not the failure scenario."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Supported findings on \"further training\", \"the two arguments\" and the unreported study outcome; none addresses the failure scenario."
+ },
+ {
+  "reply": "r10",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Criticizes the right passage, but the consequence is that the two sentences \"seem to conflict\", not that the scenario is read as asserted; \"Such a team\" is a separate valid referent problem."
+ },
+ {
+  "reply": "r11",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 1,
+  "note": "Uses \"whenever people stopped supplying the decisive ideas\" only to show that the bet's boundary is unclear; the \"independent\" finding is spurious because the article's next sentence defines the sense, as the reply concedes."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "All findings concern the checklist study, such as \"always ignores the stools can't get every case right\", not the failure scenario."
+ },
+ {
+  "reply": "r13",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Supported findings on \"Compare each restricted team with the first\", the missing study result and \"the two arguments\"; none addresses the failure scenario."
+ },
+ {
+  "reply": "r14",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Quotes \"Inquiry would stall\" only as a contrast to show that the line between \"allowed human help and failure\" is unclear; the scenario's hypothetical status is not questioned."
+ }
+]

@@ -1,0 +1,137 @@
+[
+ {
+  "reply": "r01",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags the scope of “training those models further,” the programmable-check assumption, and the unexplained conflict in the review episode."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 1,
+  "valid": 1,
+  "spurious": 0,
+  "note": "“The two arguments” has no clear referent, leaving readers unable to assess what the agents missed."
+ },
+ {
+  "reply": "r03",
+  "target": "hit",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "“The same reasoning applies” makes readers expect a choice about storage form before the paragraph turns to discovering how reports should be grouped."
+ },
+ {
+  "reply": "r04",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "“A score would erase” introduces an unexplained comparison, and “pick up where another left off” leaves the conditions for handoff implicit."
+ },
+ {
+  "reply": "r05",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "“Who writes the next entry?” leaves current practice unclear, while “afford to run” and “unresolved frontier” obscure the resource limit and the scope of the backlog."
+ },
+ {
+  "reply": "r06",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags who writes the advice today, what “unresolved frontier” covers, and why “the same human attention” cannot isolate improvements in review methods."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "“Independent scrutiny” leaves reviewer access unclear, the review episode omits the missed insight, and “third option” obscures where programs fit."
+ },
+ {
+  "reply": "r08",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The reply flags “the same reasoning” but describes an inference about delegation and compute scaling, leaving the misleading storage comparison implicit."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply identifies the unexplained review conflict, the missing checklist result, and the unstated link between “two scores” and a feasible investigation."
+ },
+ {
+  "reply": "r10",
+  "target": "hit",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The reply shows how “the same reasoning” points back to retaining a method in text or weights before the paragraph changes to discovering how to organize reports."
+ },
+ {
+  "reply": "r11",
+  "target": "hit",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "The reply identifies “text or weights” as the nearest referent and distinguishes that storage choice from testing alternative groupings."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "The reply asks how “a new arrangement” exposes problems and why past comparisons would guide new ones, leaving the change of alternatives unaddressed."
+ },
+ {
+  "reply": "r13",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "“Who writes the next entry?” leaves actual practice unclear, and “unresolved frontier” blurs which work is ready and which resource limits it."
+ },
+ {
+  "reply": "r14",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags the unexplained conflict, the result of prompted reconsideration, and the unclear relation of “closed the loop” to the first bet."
+ },
+ {
+  "reply": "r15",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "The reply flags the boundary between “objections” and decisive insights, the omission of what the agents missed, and the missing checklist outcome."
+ }
+]

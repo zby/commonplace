@@ -1,0 +1,14 @@
+1. **The one empirical study is introduced without a result.**
+   - **Passage:** "What do we gain by expressing discoveries in text?": "In an unpublished study, we asked models to write checklists for making these decisions. Other models applied them."
+   - **Difficulty:** The next sentence says which checklists would fail by design. The article then moves to the scoring program. It never says how the written checklists performed, or that the result is being withheld or is inconclusive.
+   - **Why it matters:** This is the only experiment the article reports on passing a method between models in text, which is central to the second bet. A reader may assume it succeeded. The later "Suppose the team takes a perfect booking score…" makes that easier, because it reuses the same test in an imagined story. A careful reader instead cannot tell whether the study supports the bet, counts against it, or only illustrates how a test is built.
+
+2. **The description of the test does not show why ignoring the stools fails.**
+   - **Passage:** Same section: "A checklist that always says yes or always ignores the stools can't get every case right." Compare the scorer, which "checks separately for rejecting a free room because it lacks a stool and accepting a room that's already booked."
+   - **Difficulty:** The article has just taught that stools do not affect the booking answer. On booking questions, ignoring the stools is therefore the correct policy, and it commits neither of the two errors the scorer is said to check. It fails only if the scored cases also include the question "Can we rehearse without bringing any stools?" That question appears one paragraph earlier, but the article never says it is scored.
+   - **Why it matters:** The reader may think the claim contradicts the lesson, or may misunderstand what the test measures. The later argument that a "perfect booking score" can hide a missing warning depends on knowing what the test covers.
+
+3. **The evidence from the real review depends on a conflict the article never explains.**
+   - **Passage:** "Who directs the next investigation?": "Neither explained how the two arguments got in each other's way."
+   - **Difficulty:** The reader has been told about two drafts and two separated questions, but not about two arguments or any interference between them. It is unclear whether "the two arguments" belong to the two drafts, to the two questions, or to one draft. The preceding paragraph says only that the person asked what the first draft was supposed to establish and that the team then separated two questions.
+   - **Why it matters:** This is the article's main real example of agents missing something a person's question brought out. Without knowing what the agents missed, the reader cannot judge whether it was a decisive insight or a minor omission, or how strongly the case bears on the first bet.

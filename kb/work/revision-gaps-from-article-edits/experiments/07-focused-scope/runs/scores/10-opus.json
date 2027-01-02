@@ -1,0 +1,128 @@
+[
+ {
+  "reply": "r01",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes the right sentence as \"a label that the reader cannot use\" and unclear in coverage, but never raises human versus agent."
+ },
+ {
+  "reply": "r02",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Does not address the sentence; its findings on the three-team comparison, \"the two arguments\" and the missing study outcome are supported."
+ },
+ {
+  "reply": "r03",
+  "target": "hit",
+  "rank": 2,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Quotes the right sentence and says \"'Someone' also leaves unclear whether agents count\"."
+ },
+ {
+  "reply": "r04",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes the right sentence for its relation to \"the whole unaffordable backlog\", not for who \"someone\" is; its question about agents concerns \"we\" and \"team\" in another sentence."
+ },
+ {
+  "reply": "r05",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Quotes the right sentence but objects to the unclear \"For instance\" and the term that \"sounds like a set of open research questions\", not to who takes up the work."
+ },
+ {
+  "reply": "r06",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Does not address the sentence; its findings on permitted \"objections\", the combined team and the unreported study result are supported."
+ },
+ {
+  "reply": "r07",
+  "target": "miss",
+  "rank": null,
+  "findings": 2,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Addresses only the checklist study, \"always ignores the stools\" and the missing result; both difficulties are supported."
+ },
+ {
+  "reply": "r08",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes the right sentence because the \"relation to the backlog is unclear\"; its question about agents concerns \"we\" and \"team\", not \"someone\"."
+ },
+ {
+  "reply": "r09",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Addresses only the two-draft review episode, such as \"the two arguments\" and the unnamed \"claims\"; the difficulties are supported, some of them minor."
+ },
+ {
+  "reply": "r10",
+  "target": "partial",
+  "rank": 3,
+  "findings": 3,
+  "valid": 2,
+  "spurious": 0,
+  "note": "Criticizes the right sentence because it \"blurs what it covers\", without asking whether a human or an agent takes up the work."
+ },
+ {
+  "reply": "r11",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 3,
+  "spurious": 0,
+  "note": "Does not address the sentence; its findings on \"whose training\", the two arguments and the experiment's comparison are supported."
+ },
+ {
+  "reply": "r12",
+  "target": "miss",
+  "rank": null,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 2,
+  "note": "Does not address the sentence; the weights-only confound is real, but the article does give a basis for \"change too quickly\" and frames the booking example as only \"a smaller question\"."
+ },
+ {
+  "reply": "r13",
+  "target": "partial",
+  "rank": 2,
+  "findings": 3,
+  "valid": 1,
+  "spurious": 1,
+  "note": "Questions \"can take up\" in the right sentence as ready, affordable or \"someone is free to do it\", not human versus agent; finding 3 complains of missing context that the article supplies."
+ },
+ {
+  "reply": "r14",
+  "target": "partial",
+  "rank": 1,
+  "findings": 2,
+  "valid": 1,
+  "spurious": 0,
+  "note": "Quotes the right words but finds ambiguity between \"ready to start\" and \"feasible within the current budget\", not in who \"someone\" is."
+ }
+]
