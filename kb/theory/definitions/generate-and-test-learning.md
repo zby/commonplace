@@ -29,7 +29,9 @@ Here, a test is an evaluation of a candidate change that judges whether it makes
 - **Rejection is its own event.** Refusing a candidate blocks, discards or reverts it. Moving straight to a new candidate, with no separate refusal, does not count.
 - **It judges the candidate.** A comparison with the incumbent's score counts, and so does a ranking from which one winner is taken. Recording scores while installing every candidate does not.
 - **A first filter counts.** A check on a necessary condition, such as syntax, viability or feasibility, answers part of the question: it refuses candidates that cannot make later work better. It does not show that the candidates it passes do.
-- **It need not establish correctness**, and it need not be a separate stage or actor. A proof check, a unit test, a match and a reviewer's verdict all count. The test asks whether the change makes later work better; passing it does not establish that the change did.
+- **It need not establish correctness**, and it need not be a separate stage or actor. A proof check, a unit test, a match and a reviewer's verdict all count.
+
+Passing the test does not establish that the change helped. Learning names the process, not a successful outcome, and whether a change improved the system is a [separate question](../defining-improvement-for-open-ended-work.md).
 
 Name the decision that the test governs. Entry and continued use can be governed differently: a change that enters automatically may still face a test that can remove it.
 
@@ -49,15 +51,11 @@ Describing an update as a choice among alternatives, or in terms of variation, s
 
 One case is outside altogether. **Output that is only delivered** is not learning: a candidate that is tested, handed over and not kept changes nothing the system retains.
 
-[AlphaGo Zero](https://www.nature.com/articles/nature24270) had a test that could reject. For replacing the best network, each newly trained network played the current best one and replaced it only if it won by a set margin. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent without requiring a match to authorize the update, which is the degenerate case.
-
-Both examples concern [learning in Simon's sense](../learning-is-not-only-about-generality.md)—changes that alter what a system can do on later occasions, rather than output that is only delivered. The contrast is whether a match result governs replacement. A single system can use both direct updates and generate-and-test learning for different classes of changes.
-
-Learning names the process, not a successful outcome. Whether a change improved the system is a [separate question](../defining-improvement-for-open-ended-work.md).
+[AlphaGo Zero](https://www.nature.com/articles/nature24270) had a test that could reject. For replacing the best network, each newly trained network played the current best one and replaced it only if it won by a set margin. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent without requiring a match to authorize the update, which is the degenerate case. The contrast is whether a match result governs replacement. A single system can use both direct updates and generate-and-test learning for different classes of changes.
 
 ## Relation to neighbouring terms
 
-Generate-and-test learning overlaps [self-improving system](./self-improving-system.md). A deployed model whose checkpoint others pick by validation score is generate-and-test learning without self-improvement. A system that improves only through direct updates is self-improving with only the degenerate case. A system that runs the test on its own changes is both.
+Generate-and-test learning overlaps [self-improving system](./self-improving-system.md). A learner whose test others run has the first without the second, and a system that improves only through direct updates has the second with only the degenerate case. A system that runs the test on its own changes is both; the ladder below gives an example.
 
 Its relation to [theory builder](./theory-builder.md) is partly open. A search that keeps the best-scoring prompt and never states or criticizes why it works is generate-and-test learning without theory building. Whether every theory builder uses generate-and-test learning is [undecided](../../reference/vocabulary-unifications/generate-and-test-learning-and-theory-builder.md).
 
@@ -67,7 +65,7 @@ Name the **system** that changes and the **class of changes** the account covers
 
 The default horizon is the system's whole future, or the time until the system removes the change on purpose, for example to save cost. Most claims need no more. State the horizon, as for an [operative change](./operative-change.md), when readings conflict: the change was lost without being rejected, or it is kept only for part of the system's work, such as the rest of one run. Someone who learned a procedure last year and has since forgotten it learned it over a month and did not over a year. The question whether they learned it has an answer only once the horizon is named.
 
-The boundary decides whether a product of the system's work can be a retained change. A product that is only delivered to a user is outside the system, and producing it changes nothing the system retains. A product that the system stores and its later work consumes is retained for the horizon over which it is consumed, so a change to it can be generate-and-test learning over that horizon. Whether the product is also the system's [behavior-determining organization](./behavior-determining-organization.md), which self-improvement requires, is decided by that definition and not here. A draft that later rounds revise is retained for the run without being organization. A schedule handed to a customer is not learned. A schedule the scheduler keeps and builds on can be.
+The boundary decides whether a product of the system's work can be a retained change. A product that the system stores and its later work consumes is retained for the horizon over which it is consumed, so a change to it can be generate-and-test learning over that horizon. Whether the product is also the system's [behavior-determining organization](./behavior-determining-organization.md), which self-improvement requires, is decided by that definition and not here. A draft that later rounds revise is retained for the run without being organization. A schedule handed to a customer is not learned. A schedule the scheduler keeps and builds on can be.
 
 When a decision does govern retention, the boundary determines whose decision it is. Take a deployed model whose checkpoint is picked by a validation score:
 
