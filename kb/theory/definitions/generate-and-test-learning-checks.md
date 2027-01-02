@@ -57,7 +57,11 @@ first filter for whether a change makes later work better. Condition S
 that condition failed now read "degenerate", and placements that failed
 retention now read "not learning". All 26 cases were rerun against the
 revised definition and none moved. Cases 27–32 were added for lines the
-definition draws that no earlier case covered.
+definition draws that no earlier case covered. Also that day the operator
+decoupled retention from behavior-determining organization: a product the
+system stores and later consumes is retained for that horizon, and whether
+it is organization is left to that term's definition. No case moves,
+because condition R never required organization.
 
 ## Tests for changes to the loop account
 

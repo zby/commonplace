@@ -51,7 +51,7 @@ Classify the remaining questions elsewhere:
 
 - **Not self-modification alone.** Blind or accidental rewrites lack evidence-responsiveness.
 - **Not regulation alone.** A thermostat changes its environment, not its own behavior-determining organization; a learning thermostat that revises its controller does.
-- **Not work-product improvement.** Improving an answer or external code does not change the improving system's own organization.
+- **Not work-product improvement.** Improving an answer or external code does not change the improving system's own organization. This holds even when later rounds build on a kept draft: that is [generate-and-test learning](./generate-and-test-learning.md) over the run if a revision can be refused, and it is still not self-improvement.
 - **Not reflection, a gate, or autonomy.** Each may describe a member, but none is a membership condition.
 - **Not guaranteed success.** The term names an improvement-directed mechanism, not a favorable outcome.
 

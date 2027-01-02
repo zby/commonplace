@@ -53,6 +53,14 @@ not establish that causal role.
   intermediate results that cease to affect operation when the episode ends
   do not support a cross-episode claim. State that governs later decisions
   within an episode can belong to a system assessed over that shorter horizon.
+- **The product under revision.** A draft that later rounds of the same task
+  revise is the material those rounds work on. It does not shape how the
+  system operates on later inputs, so improving it does not change the
+  producer. It is still retained over the run, which is enough for
+  [generate-and-test learning](./generate-and-test-learning.md) at that
+  horizon: that term requires retention and later use, not a change to
+  organization. A plan or constraint kept within an episode differs, because
+  it governs later decisions.
 - **External effects alone.** A thermostat changing room temperature changes
   its environment. That effect is not a change to the thermostat's retained
   control organization, even though later readings may differ.
