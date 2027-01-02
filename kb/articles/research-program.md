@@ -39,9 +39,9 @@ source_notes:
 
 **Suppose we never trained another language model. Could AI agents keep getting better at doing research?**
 
-[Commonplace](https://zby.github.io/commonplace/) is both a research program and the wiki and software we use to carry it out. We study how people and agents can organize intellectual work that none of them could do alone.
+[Commonplace](https://zby.github.io/commonplace/) is both a research program and the wiki and software we use to carry it out. We study how people and agents can organize research that none of them could do alone. The methods we study are the methods we use, so what we discover should make our own research better. Commonplace is meant to work the same way for a team studying another subject: part of the team’s effort goes to improving how it investigates, not only to the subject itself.
 
-<span class="pull-quote">A research team can keep adding to its findings without getting any better at making them. We want each investigation to improve the team’s ability to make the next discovery.</span>
+<span class="pull-quote">A research team can keep adding findings and still run its hundredth investigation no better than its first. We want each investigation to improve how the next one is run.</span>
 
 We’re making two bets:
 
@@ -138,7 +138,7 @@ Suppose the team discovers a better way to test its own conclusions. How should 
 
 Andrej Karpathy has proposed a [“cognitive core”](../sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md#quotes): a model that retains strategies for thinking and looks up much of what it needs to know. Could an agent look up better ways to think, too?
 
-Our hunch is that as models acquire more general skills, much of what remains to be learned will be specific to the team’s work. The ability to find counterexamples might serve a team for years, while the tests it devises change weekly. Where one model needs training on many examples, a stronger model might read the note about the stool and recognize the same blind spot in a different test.
+Our hunch is that as models acquire more general skills, much of what remains to be learned will be specific to the team’s work. The ability to find counterexamples might serve a team for years, while the tests it devises change weekly. Where one model needs training on many examples, a stronger model might read the note about the stool and recognize the same blind spot in a different test. That is also why a team using Commonplace for another subject would need to keep revising its own methods, not just import ours.
 
 Why not train the stronger model too? One consideration is [how often the team uses a method before revising it](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md). For a handful of uses, a few sentences may cost less than training. But a test that lasts only a day might run a million times. Wouldn’t training pay then?
 
