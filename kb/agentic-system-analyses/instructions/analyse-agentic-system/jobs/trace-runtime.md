@@ -19,7 +19,9 @@ routes (for example to product, prompts/instructions, skills/tools,
 criteria/validators, weights or production machinery — the list is illustrative).
 For found change-admission routes, record the record contract's decision-role
 and change-admission fields, grouping only under the contract's rule, with
-fixed constraints the route depends on recorded as limits. If no non-memory
+fixed constraints the route depends on recorded as limits; write no `update
+architecture:` or `loop classification:` verdict (leave those verdicts to
+epistemic). If no non-memory
 change-admission route is found, give one bounded statement naming the
 searched scope rather than per-class negatives.
 
