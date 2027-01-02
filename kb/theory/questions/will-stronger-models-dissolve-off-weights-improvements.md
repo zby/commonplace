@@ -11,7 +11,7 @@ tags: [learning-theory, continual-learning]
 
 **A stronger model may need fewer of yesterday’s instructions and make better use of tomorrow’s.** When a provider releases a better model, a research team can test which of its old notes and programs still help. But even if it retires every one, will it keep discovering methods worth writing down?
 
-At Commonplace, where we study how people and agents organize research, we suspect it will. We also have a stronger hunch. Given a sufficiently capable starting model, a team that can both write down new methods and train on them would lose more discoveries by giving up new notes and programs than by giving up further training.
+At Commonplace, an agent-operated knowledge base where we study how people and agents organize research, we suspect it will. We further suspect that, given a sufficiently capable starting model, a team that can both write down new methods and train on them would lose more discoveries by giving up new notes and programs than by giving up further training.
 
 ## What survives an upgrade?
 
@@ -37,13 +37,15 @@ For an equally reliable note, program or training update, cost depends on how of
 
 If recognizing a shared source requires judgment the team cannot specify in code, training might [save a lookup](../one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) across thousands of investigations. A single update could teach several methods. It might even help agents detect a connection when nothing prompts them to consult a note.
 
-So the number of short-lived instructions tells us little on its own. Would the extra investigations the team could afford by writing those instructions yield more useful findings than training on a single widely applicable skill?
+The choice of how to retain a method can also change demand for that very method. Suppose a program makes tracing translations cheap in this archive. Does the team investigate more reports there without losing coverage elsewhere, or does it neglect archives it has no program for? The number of uses is then partly an outcome of the choice, not just an input to it. Two things follow: we cannot credit the program with hand searches the team would never have run, and we have to ask what the team stopped examining. Comparing the program with hand searches judges the program; whether the extra searches were worth running is a separate comparison against not running them, just as [a tool's savings over manual upkeep](../a-promise-can-create-demand-for-the-tools-that-maintain-it.md) can overstate its value.
+
+So the number of short-lived instructions tells us little on its own. If writing them lets the team afford extra investigations, would those investigations yield a greater number of useful findings than training on a single widely applicable skill?
 
 ## Which loss would hurt more?
 
-The [research program](../../articles/research-program.md#what-would-change-our-minds) proposes comparing three teams. Give them the same starting model, notes, code and budgets for time, computation and human help. All keep observations and scores, including records of what reviewers read. A record can identify the interviews two reports cite. Instructions for tracing translations back to those interviews count as a method. The teams differ only in how they can pass on new methods.
+The [research program](../../articles/research-program.md#what-would-change-our-minds) proposes comparing three teams. Give them the same starting model, notes, code, budgets for time, computation and human help, and the same pool of opportunities. All keep observations and scores, including records of what reviewers read. A record can identify the interviews two reports cite. Instructions for tracing translations back to those interviews count as a method. The teams differ only in how they can pass on new methods.
 
-A fourth team can keep observations and scores but cannot pass on new methods by either route. Count useful conclusions that withstand independent scrutiny and help later work. In both hypothetical results below, combining the routes wins. What changes is which route costs more to lose.
+A fourth team can keep observations and scores but cannot pass on new methods by either route. For the main comparison below, let all four teams choose what to investigate from that shared pool, so valuable reallocations count in a strategy's favor. Count useful conclusions that withstand independent scrutiny and help later work, and have independent assessors report important unexamined problems from the shared pool beside the count. In both hypothetical results below, combining the routes wins. What changes is which route costs more to lose.
 
 | Ways to pass on new methods | Result A | Result B |
 | --- | ---: | ---: |
@@ -58,9 +60,11 @@ A fourth team can keep observations and scores but cannot pass on new methods by
 
 We predict that losing notes and programs will hurt more across successive generations of sufficiently capable models. The gap need not grow. A persistent tie would undermine the prediction. A reversal like B across generations would favor training.
 
+Because teams that choose different work face problems of different difficulty, we would pair this main comparison with a separate diagnostic: compare the teams on a common sequence of investigations fixed before restrictions are assigned, keeping unfinished attempts in the denominator rather than dropping them. Do not replace the free-choice comparison with assigned work. Supplying every investigation removes the team's choice of what to investigate, which is part of the capability at issue — a limit similar to the one [paired replay faces for changes to noticing](../compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md#paired-replay-cannot-test-changes-to-noticing).
+
 ## Scope
 
-The comparison concerns what a team can do **after** an upgrade, given enough resources to try either route. If the first three teams tie, either route might suffice. Only the fourth team can tell us whether they could do as well without passing on new methods at all.
+Both comparisons concern what a team can do **after** an upgrade, given enough resources to try either route. Within either comparison, if the first three teams tie, either route might suffice; only the fourth team can tell us whether they could do as well without passing on new methods at all.
 
 ## Unsettled
 

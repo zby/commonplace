@@ -63,7 +63,9 @@ With two reviews already on record, the agent’s judgment about the letter woul
 
 Adding appeals gave the agent a reason to adopt a rule that can make later checks cheaper. Adding correspondence can make it harder to justify staying silent.
 
-As both learners add the same searches, does constructing programs keep the cost of checking the proposal rule lower than fitting weights does? Or could the number of questions we can answer cheaply keep growing while fewer and fewer of them are the ones we need answered before we act?
+As both learners add the same searches, does constructing programs keep the cost of checking the proposal rule lower than fitting weights does? For either learner, could the number of questions we can answer cheaply keep growing while fewer and fewer of them are the ones we need answered before we act?
+
+Both questions hold the sequence of searches fixed. Letting a learner choose which searches to add raises a further question: if it favors sources it can check cheaply, would it still take on the correspondence search when it could keep adding sources whose accounts already carry review identifiers? If it would not, the proposal rule stays cheap to check while the letter that could supply the second miss goes unread — and whether program construction and weight fitting differ in that bias remains open.
 
 ---
 
