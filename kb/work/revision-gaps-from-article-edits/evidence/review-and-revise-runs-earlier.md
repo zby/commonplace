@@ -1,5 +1,7 @@
 # Review and revise runs on the research program article, 24 to 29 December
 
+> **Pointer added 2027-01-02:** one rewrite called unreviewed here was reviewed; see "Corrections to earlier evidence", item 5 in [gaps.md](../gaps.md).
+
 Companion to [the 30 to 31 December record](./review-and-revise-runs.md). This file covers the 27 commits from `12b069fc7` (2026-12-24 14:34) to `b540c8edc` (2026-12-29 09:41), and the workshop drafts up to 2026-12-30 09:50.
 
 Source: `kb/workflow-state/data/` (read 2027-01-01), the captured inputs and answers inside each run, git, and GitHub pull requests 203 to 209. No worker was launched. Session traces were not read, so this file does not say who asked for a run or why an editor kept or dropped a finding.

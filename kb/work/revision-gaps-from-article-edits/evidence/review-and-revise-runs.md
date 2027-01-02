@@ -1,5 +1,7 @@
 # Review and revise runs on the research program article
 
+> **Pointer added 2027-01-02:** this record omits runs and misdates the stored sweep; see "Corrections to earlier evidence", items 3 and 4 in [gaps.md](../gaps.md).
+
 Source: `kb/workflow-state/data/` (read 2026-12-31 about 18:10 +0100), the captured inputs and logs inside each run, and git. No worker was launched. Runs from `20261231T171130Z` on are this workshop's own experiments and are excluded. Coordinator-side session traces were not read, so this file does not say who asked for a run or why an editor kept or dropped a finding.
 
 Abbreviations:

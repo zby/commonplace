@@ -1,5 +1,7 @@
 # Proposal: after-edit reader check in `cp-skill-edit` (revised after Experiment 2)
 
+> **Pointer added 2027-01-02:** not supported, and experiment 4 is now complete; see gap 3 in [gaps.md](../gaps.md).
+
 **Status:** **Weakened by Experiment 2 — full 97-word checklist withdrawn; hold single-clause option pending Experiment 4.**  
 **Target file:** `kb/instructions/cp-skill-edit/SKILL.md` (`## Save and validate`)  
 **Experiment 2 verdict:** **Do not advance** for both A (Astra) and B (Neon). Each scored 1/5 core hits (case 04 only) against 0/5 for baseline check 0—a net gain of +1, below the pre-registered threshold of +2.

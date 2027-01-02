@@ -1,5 +1,7 @@
 # Proposal: `unmotivated-passage` as an article review question
 
+> **Pointer added 2027-01-02:** withdrawn after experiment 6; the status below is out of date; see gap 5 in [gaps.md](../gaps.md).
+
 **Status:** **Supported by Experiment 1 addendum (narrowly: one known case, 2/3 models); ready for `kb/articles/COLLECTION.md` `## Review` trial, not yet ready as a standing catalog gate.**  
 **Target file:** `kb/articles/COLLECTION.md` (`## Review`, lines 42–52)
 

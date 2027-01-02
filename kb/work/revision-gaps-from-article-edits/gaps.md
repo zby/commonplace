@@ -1,6 +1,6 @@
-# Gap list (draft 5, 2027-01-01)
+# Gap list (draft 6, 2027-01-02)
 
-Every disposition is a proposal. Nothing is adopted. Draft 5 adds the 27 commits before the original 21. "Later" means those 21 (12-30 to 12-31) and "earlier" means the 27 (12-24 to 12-29).
+Every disposition is a proposal. Nothing is adopted. Draft 6 adds experiment 7, on narrowing a review to one section or paragraph. "Later" means the last 21 of the 48 commits studied (12-30 to 12-31) and "earlier" means the first 27 (12-24 to 12-29).
 
 ## Outcome
 
@@ -10,21 +10,11 @@ The workshop asked which procedures could have found or made the article's chang
 - **Reviewers also found needs when the operator asked for a review.** Earlier consultations led to one commit (`68c770e16`) and contributed to others. Nothing shows that they would have found what the operator later raised.
 - **No criterion or check tested here passed a controlled test.** The one draft 3 favoured failed its controls.
 - **The automatic revision skill never ran on the article itself.** This workshop ran it once, on a copy. Of 12 later needs that applied, it fixed one in part, left two with the operator and missed nine.
+- **Narrowing the review did not pass either.** A reviewer given one paragraph criticized the operator's sentence in all 15 core runs, but usually for another reason. It also found as much to say about paragraphs nobody later changed.
 
-The wider window adds one gap (8) and one experiment (5). It changes no verdict: no tested remedy is ready to adopt.
+No tested remedy is ready to adopt.
 
-### What draft 5 changes
-
-| Item | Change | Why |
-|---|---|---|
-| Gap 2 | Narrowed | Three earlier commits did record the operator's direction in the brief. The rule to amend it already exists |
-| Gap 6 | Still on hold; new test proposed | Earlier consultations had the brief and were mostly acted on, but so was a sweep without it |
-| Gap 8 | New | No procedure found here offers a review after a rewrite |
-| Gap 5 | Verdict unchanged; timing added | Early orientation edits seldom outlasted the next rewrite |
-| Gaps 1, 3, 4, 7 | Unchanged | The earlier evidence does not test them |
-| Decisions | 3 and 8 updated; 10 and 11 added | New experiment, new gap and brief drift |
-
-### Six experiments
+### Seven experiments
 
 | # | Tested | Rule | Verdict |
 |---|---|---|---|
@@ -34,6 +24,19 @@ The wider window adds one gap (8) and one experiment (5). It changes no verdict:
 | [4](./experiments/04-intent-supplied/runs/results.md) | Intent packet, conversation packet, longer reply | Two net core hits; none means rejection | Both packets rejected (−1 each). Longer reply inconclusive (+1) |
 | [5](./experiments/05-revise-trial/results.md) | One `commonplace-revise --full` run | None; four questions asked | Descriptive: see [the skill section](#the-automatic-revision-skill) |
 | [6](./experiments/06-motivation-controls/runs/results.md) | `unmotivated-passage`, full and short | Withdrawn if both raise three false alarms in 12 cells | Withdrawn: six and three |
+| [7](./experiments/07-focused-scope/results.md) | Review of one section (S) or one paragraph (P) against the whole article (W) | Two more core cases than W, at most 2.0 findings per control section or 1.0 per control paragraph, and at most 0.25 spurious per control | Focus does not help: cases found W 0, S 0, P 1 of 5; controls drew 2.25 (S) and 2.6 (P) findings |
+
+### What draft 6 changes
+
+| Item | Change | Why |
+|---|---|---|
+| Gap 3 | Still not supported; now also tested with a narrow scope | Experiment 7 |
+| Gaps 1, 2 and 4 to 8 | Unchanged | Experiment 7 does not test them |
+| Interpretation | Competition for attention now has direct evidence | Experiment 7 |
+| Next experiments | 6 added | The retest experiment 7 proposes |
+| Decisions | 3 updated, 12 added | The same |
+
+Draft 5, in commit `999af81bb`, added the 27 earlier commits, gap 8, next experiment 5 and decisions 10 and 11.
 
 ### Findings that survived
 
@@ -43,6 +46,8 @@ The wider window adds one gap (8) and one experiment (5). It changes no verdict:
 | Fresh readers find many valid problems, but rarely the operator's | Experiment 2: 73 other valid findings and two core hits in 45 replies | One model, one article |
 | A full revise run can notice a missing cue, assign it and add one | Experiment 5 | One run |
 | A full revise run can leave new reading problems that its rechecks do not report | Experiment 5: five such problems | One reader's judgment |
+| A paragraph review looks at sentences that a whole-article review passes over | Experiment 7: operator's sentence criticized in 15 of 15 runs against 0 of 15; operator's reason given in 4 | The right paragraph was chosen for the reviewer, and each has only three or four sentences |
+| Repeating a whole-article review mostly repeats its findings | Experiment 7: one finding recurs in 14 of 15 runs | One model; versions of one article |
 
 ### Tried and failed
 
@@ -54,6 +59,8 @@ The wider window adds one gap (8) and one experiment (5). It changes no verdict:
 | `unanswered-first-objection`, `unsupplied-step` | Warned on nearly every text |
 | `unstated-claim-relation` | Never warned |
 | `unmotivated-passage`, full and short | Too many false alarms against the registered labels |
+| Section scope | No core case found; nine of 15 runs reached the sentence for another reason |
+| Paragraph scope | One more core case than the whole article. A sweep would return about 123 to 144 findings per article version, for about $10 |
 
 ## The earlier 27 commits
 
@@ -97,7 +104,7 @@ I computed the later figures for removed words with a script that first reproduc
 
 ### Corrections to earlier evidence
 
-The older files are not edited.
+The older files keep their text; some now start with a pointer to this list.
 
 1. **Two conjectures already existed.** The later ledger's entry 1 says "One main conjecture became two separate bets". The replaced text (`b540c8edc`) already opened with the fixed-model conjecture and "a second, more ambitious conjecture". `0eea6adfe` changed the first from getting better with a fixed model to agents directing their own inquiry, and said that either could fail alone.
 2. **`39d40ade1` does change prose.** Its message says "No prose changes" and its trailer names Opus. Its diff splits the first conjecture into 1a and 1b and adds tests for both. Commit `c8b20e855`, from Astra 11 seconds later, says those edits "were included in concurrent commit 39d40ade1". Do not attribute them to Opus.
@@ -107,12 +114,13 @@ The older files are not edited.
 
 ## What the failures have in common
 
-**This section is interpretation.** No experiment tested why the detectors failed.
+**This section is interpretation.** Only experiment 7 tested a cause directly, and only in part.
 
 - **Broad questions nearly always find something.** Their warnings do not separate texts.
 - **The operator's corrections are a small part of what is wrong.** Readers found many other valid problems, so a low score does not mean a useless reader.
 - **Supplying intent did not help.** This covers summaries given to fresh readers, not the editing agent's own memory.
-- **The labels were disputed too.** The scorers doubted one control label in experiment 3 and two in experiment 6. In case 12, every reader found the sentence but named a different harm. Judgments of these needs may not be stable across readers.
+- **Findings compete for attention, but that is only part of it.** With less text to review, the same model reached sentences it otherwise never mentioned. In 11 of 15 paragraph runs it still gave another reason than the operator's.
+- **The labels were disputed too.** The scorers doubted one control label in experiment 3 and two in experiment 6. In case 12, the edit checkers and the focused reviewers found the sentence but mostly named a different harm. In experiment 7 the second scorer counted six of those replies as hits, and by its scores P would meet the detection condition. Judgments of these needs may not be stable across readers.
 
 If the last point holds, a detector cannot be tested against one person's labels alone. So measure agreement first.
 
@@ -162,7 +170,9 @@ Examples are a reply to an earlier draft, an unclear "someone" and a false paral
 
 **Tested and not supported.** Smallest change: none. The [proposal](./proposals/cp-skill-edit-after-edit-check.md) offers a one-sentence stopgap; its evidence is one case, so I would not ship it.
 
-Under the strict key, fresh readers never hit cases 08, 10 or 12. The outcomes differ: silence in 08, the right words without the actor ambiguity once in 10, another harm in 12.
+Under the strict key, the readers in experiments 2 and 4 never hit cases 08, 10 or 12. The outcomes differ: silence in 08, the right words without the actor ambiguity once in 10, another harm in 12.
+
+**A narrow scope does not close the gap.** In experiment 7, three paragraph runs on each of these cases gave one hit, in 10. I recommend against adding a section or paragraph pass to `commonplace-revise` or `cp-skill-edit`. A paragraph review is still useful when someone already doubts a passage: it costs about $0.20 and needs no change to the software. Treat its reason as a lead. What is missing for a sweep is a tested way to pick the few findings that matter (next experiment 6).
 
 ### 4. The revise skill can repair a cue without giving the reader a reason
 
@@ -233,6 +243,10 @@ Sizes are rough.
 4. **Fair retest of the motivation question,** as described in gap 5. About 12 texts, two models and three runs each: 72 reviews per wording. Decides whether to reopen gap 5.
 5. **Replay of the consultation form** (new). Use the article at `0eea6adfe` and `bcb3d43f3`, each with its brief from that commit. Compare three prompts: the whole-article consultation E8 with its passage hints removed; the same prompt without reader and brief; and the friction criterion. Two models and three runs each: 36 reviews, about $30 if each costs what the earlier Fable consultations did. Score blind, counting the operator's later needs separately from other valid findings. Fix the rule before the runs; I suggest that the reader and brief must add at least two of the operator's needs in both models. Decides gap 6 and which review gap 8 should offer. It cannot show whether editors act on the findings.
 
+6. **Sweep, then select** (new). Review every paragraph of two or three unseen article versions before anyone knows what the operator will correct. A separate worker, blind to the corrections, picks the ten findings most worth an author's time. Compare how many operator corrections survive with ten findings from a whole-article review. About 50 launches and $10 for one version. Two people or agents should agree the labels first. Decides whether a paragraph sweep is ever worth offering.
+
+Experiments 1, 3, 4 and 6 need new material. The [runbook](./RUNBOOK.md) says how to prepare it and which scripts to run.
+
 ## Method notes for the next workshop of this kind
 
 - **Rules fixed before the runs worked.** They overturned the top remedies of drafts 2 and 3.
@@ -246,13 +260,13 @@ Sizes are rough.
 
 ## Limits
 
-One article, one operator and eight days, with no trace for 14 of 48 commits. The experiments used no earlier version of the article. The history shows accepted commits, not needs nobody raised. Each result had one scorer.
+One article, one operator and eight days, with no trace for 14 of 48 commits. Only two one-run cells per arm, in experiment 7, used earlier versions of the article. The history shows accepted commits, not needs nobody raised. Each result had one scorer.
 
 ## Decisions for the operator
 
 1. May the caveat and flow sentences go into `cp-skill-edit` now, untested? (both / one / neither)
 2. The article says "an agent made 21 local repairs" and "At that person’s request". Its linked case study says neither: it names no author for the repairs and says "an investigator" ran the later test. Git records suggest both may be true. Which should change? (article / case study / neither)
-3. Which of the five next experiments should run? I would add experiment 5 before reopening gap 6. (numbers / none)
+3. Which of the six next experiments should run? I would run next experiment 5 before reopening gap 6, and 6 before offering any paragraph sweep. (numbers / none)
 4. Should agents ask about amending the brief when you state a lasting reader need? (now / after the constraint-survival experiment / no)
 5. Do you accept withdrawing the motivation question unless a fair retest passes? (yes / no)
 6. Should `revise-note.md` be routed from `cp-skill-edit`, or retired? (route / retire)
@@ -261,7 +275,8 @@ One article, one operator and eight days, with no trace for 14 of 48 commits. Th
 9. Should the article explain "how the two arguments got in each other’s way"? All three models flagged it in experiment 1, and it is still there. (yes / no)
 10. After an edit that replaces most of an article, should agents offer one consultation naming the reader and the brief? This differs from decision 8, which is about the gate sweep. (when you say it has settled / after every rewrite / no)
 11. When an edit changes the lead or main claim, should `cp-skill-edit` require comparing the brief with it before saving? The type spec already asks for the update. (yes / no)
+12. Do you accept adding no section or paragraph pass to `commonplace-revise` or `cp-skill-edit`, unless next experiment 6 supports one? (yes / no)
 
 ## Inputs
 
-Drafts 3 and 4; the [evidence files](./evidence/); the results linked above; [astra-3](./astra-3.md), [astra-5](./astra-5.md), [neon-4](./neon-4.md) and [neon-5](./neon-5.md); the five [proposals](./proposals/). For decision 2: the [article](../../articles/research-program.md), its [case study](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), and commits `8ad70cff8` (agent model trailer) and `d1c425bd3` (protocol says the operator commissioned the test).
+Drafts 3 to 5; the [evidence files](./evidence/); the results linked above; [astra-3](./astra-3.md), [astra-5](./astra-5.md), [neon-4](./neon-4.md) and [neon-5](./neon-5.md); the five [proposals](./proposals/). For decision 2: the [article](../../articles/research-program.md), its [case study](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), and commits `8ad70cff8` (agent model trailer) and `d1c425bd3` (protocol says the operator commissioned the test).

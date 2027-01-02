@@ -1,5 +1,7 @@
 # Experiment 1 results: two draft criteria on the article before the 2026-12-31 edits
 
+> **Pointer added 2027-01-02:** both verdicts below were later reversed. See the [addendum](./results-addendum.md), [experiment 6](../06-motivation-controls/runs/results.md) and [gaps.md](../../gaps.md).
+
 **Outcome.** The unsupplied-step criterion is worth a second test. It produced 18 findings from three models, and 12 name a problem that a later commit addressed. The unmotivated-passage criterion failed: one finding, no hits, and two models passed the article. Neither criterion replaces the operator. Only two of the nine distinct problems hit were ones the operator had raised by hand, and one of those is a partial match.
 
 ## What ran

@@ -1,5 +1,7 @@
 # Change ledger: research program article, `0eea6adfe` to `9bd7a5f55`
 
+> **Pointer added 2027-01-02:** entry 1 has a known error; see "Corrections to earlier evidence", item 1 in [gaps.md](../gaps.md).
+
 Source: git history only (diffs, commit bodies, trailers). No session traces or workflow state were read, so this file does not say who noticed each need.
 
 How to read it:

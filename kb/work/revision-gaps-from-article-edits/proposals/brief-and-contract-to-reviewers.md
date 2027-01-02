@@ -1,5 +1,7 @@
 # Proposal: supply write brief and collection contract to reviewers (revised after Experiments 1–3)
 
+> **Pointer added 2027-01-02:** on hold: experiment 4 found no gain from intent; see gap 6 in [gaps.md](../gaps.md).
+
 **Status:** **Untested by Experiments 1–3; hold code change until a cheap one-note trial and Experiment 4 (`intent` arm) report.**  
 Inspected `src/commonplace/lib/review_workflows/` (`gates.py`, `criteria.py`, `results.py`, `edits.py`, `observations.py`). Nothing edited.
 

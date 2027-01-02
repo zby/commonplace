@@ -1,5 +1,7 @@
 # Proposal: placement for the two retyped standing instructions (revised after Experiments 1–3)
 
+> **Pointer added 2027-01-02:** untested and awaiting decision 1; see gap 1 in [gaps.md](../gaps.md).
+
 **Status:** **Untested by Experiments 1–3.** Corrected against `kb/theory/COLLECTION.md:93-95`.
 
 On 2026-12-31 the operator retyped two instructions across multiple sessions:

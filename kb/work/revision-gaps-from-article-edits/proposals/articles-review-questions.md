@@ -1,5 +1,7 @@
 # Proposal: reader-position review questions for `kb/articles/COLLECTION.md` (revised after Experiments 1 & 3)
 
+> **Pointer added 2027-01-02:** mostly withdrawn; see gap 7 in [gaps.md](../gaps.md).
+
 **Status:** **Weakened by Experiments 1 (addendum) and 3 — withdraw the objection and claim-relation questions; replace with the single narrow question in [`unmotivated-passage-as-article-review-question.md`](./unmotivated-passage-as-article-review-question.md) (plus an optional untested transition check).**  
 **Target file:** `kb/articles/COLLECTION.md` (`## Review`)
 
