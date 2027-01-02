@@ -63,6 +63,10 @@ another collection's local type, so a draft can be validated against the
 contract of the collection it is headed for. Only `kb/work/` allows this; the
 type still belongs to its own collection.
 
+## Starting mathematical work
+
+Before a workshop commits to building a formal model, deriving a result, or importing a mathematical theory, read [Start mathematical work](../instructions/start-mathematical-work.md). It gives five framing questions and what to do when an answer is weak. The questions are advice, not a closure condition, and they do not fix the workshop's method. Their evidence is the [inventory of mathematical investigations](../reports/retained/mathematical-investigations-inventory-2027-01-01.md): review removed idle notation only after the effort was spent, and some stalled workshops stayed listed as active with no recorded decision.
+
 ## Title conventions
 
 No constraint. Title fits whatever the workshop produces — claim, topic, plan, question.

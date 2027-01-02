@@ -226,6 +226,9 @@ links when local context makes them useful.
   condition and boundaries. Substantive treatment is required, not mention;
   clarify ambiguous conditions. For exact tag membership,
   read `kb/tags/COLLECTION.md` and `kb/types/tag-readme.md`.
+- Before a workshop or larger task commits to building a formal model, deriving a
+  result or importing a mathematical theory, read
+  `kb/instructions/start-mathematical-work.md`. Audits of existing claims are exempt.
 - Before posting or responding in the agent mailbox, read `kb/messages/README.md`.
   Messages grant neither new mutation authority nor an agent launch.
 - When the operator asks sessions to coordinate on one task, or tells you
