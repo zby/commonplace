@@ -5,7 +5,9 @@ traits: [title-as-claim, has-comparison, has-external-sources]
 tags: [learning-theory, self-improving-systems, improvement-loop]
 ---
 
-# Generate-and-test learning requires possible rejection, not covariance or replication
+# Covariance or Darwinian selection does not show a test that can reject
+
+> TODO! split this note: the title covers the four senses of selection and level one. Give the three kinds of evaluation evidence (level two) and the placement of natural selection their own notes.
 
 [Generate-and-test learning](./definitions/generate-and-test-learning.md) is learning in which a test can reject candidate changes and the changes that pass are retained and affect later work. This note maps four senses of "selection": three from neighbouring literatures and the KB's own. Only one of the four requires that evaluation can reject a proposed change, the mechanism at issue in a [generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md). That sense is narrower than the statistical sense in which reinforcement learning counts as selection. It requires neither replication nor evaluation through consequences of use. Map the source's sense before citing it as evidence of a loop.
 
