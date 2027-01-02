@@ -35,6 +35,16 @@ DreamCoder jointly learns two forms of domain expertise across repeated program-
 > Across domains, our model always solves the most held-out tasks
 > --- `kb/sources/.snapshots/dreamcoder-wake-sleep-full-paper.md` @ `sha256:1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d409` — evaluation
 
+> The Abstraction phase of sleep (left) updates the library while holding the programs fixed by refactoring programs found during waking and abstracting out common components (highlighted in orange). Program components that best increase a Bayesian objective (intuitively, that best compress programs found during waking) are incorporated into the library, until no further increase in probability is possible.
+> --- `kb/sources/.snapshots/dreamcoder-wake-sleep-full-paper.md` @ `sha256:1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d409` — Fig. 2 caption, abstraction phase
+
+> Gradient step in parameters of Q
+> to maximize log Q(ρ|x)
+> --- `kb/sources/.snapshots/dreamcoder-wake-sleep-full-paper.md` @ `sha256:1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d409` — Fig. 2 diagram label, dreaming phase
+
+> A second sleep phase, Dreaming (right) trains the recognition model to predict an approximate posterior over programs conditioned on a task. The recognition network is trained on ‘Fantasies’ (programs sampled from library) and ‘Replays’ (programs found during waking).
+> --- `kb/sources/.snapshots/dreamcoder-wake-sleep-full-paper.md` @ `sha256:1ff779368f902d9de18fc9e36cdad507b20772814ad764221e3e3ee2dcc2d409` — Fig. 2 caption, dreaming phase
+
 ## Connections Found
 
 The full paper is a technical basis for [representational-form coevolution](../theory/treat-continual-learning-as-representational-form-coevolution.md): an executable symbolic library and a distributed-parametric recognition model change different dimensions of later search and bootstrap one another. It also sharpens the [generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), because candidate library routines are searched, scored by a Bayesian description-length criterion, and installed into the prior, whereas recognition guidance is updated directly by gradient training. As bounded evidence for [the sample-efficiency conjecture](../theory/revising-retained-theory-should-take-fewer-samples-than-reconstruction.md), the retained routines mediate later induction, but the experiments do not test the note's structured distribution shifts. Read through the [fixed-decomposition boundary](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), the gains support learning within supplied task interfaces, representation languages, objectives, and phase structure rather than those fixed choices themselves.
