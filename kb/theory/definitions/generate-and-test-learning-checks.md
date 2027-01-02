@@ -1,14 +1,15 @@
-# Checks for learning through a proposal-selection loop
+# Checks for generate-and-test learning
 
-The [selection-based view](./generate-and-test-learning.md) asks what favors some alternatives over others. These checks test a stronger claim: a [proposal-selection loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) governs the specified changes. “Inside” and “outside” concern that mechanism, not the applicability of the view or membership in a class of learners.
+These checks test whether a [generate-and-test learning](./generate-and-test-learning.md) loop governs the specified changes. The [loop note](../generate-and-test-learning-requires-search-evaluation-and-retention.md) states what that mechanism requires. “Inside” and “outside” say whether the loop governs the named class of changes, not whether those changes can be described as a choice among alternatives.
 
 Apply the checks when revising the mechanism or its boundary. Report affected cases before revising their expected
 placements. Keep case numbers stable and make changes to assumptions
 explicit.
 
-Check the view separately. An analyst can compare possible weight changes
+Describing an update as a choice among alternatives does not place it
+inside. An analyst can compare possible weight changes
 in case 5 even when the trainer computes a step directly. The trainer need
-not represent those alternatives. Conversely, in case 25 the validation
+not represent those alternatives. By contrast, in case 25 the validation
 score actually governs checkpoint choice. An account that calls both
 comparisons implemented tests has lost the distinction.
 
@@ -41,6 +42,9 @@ The change from a learner classification to a view preserves the numbered
 verdicts as mechanism judgments on their stated readings. In particular,
 case 21 treats the count as a trigger. The count alone would not settle
 whether a different implementation evaluates a proposed block.
+
+On 2027-01-02 the mechanism was renamed generate-and-test learning and the
+name of the view, "selection-based learning", was retired.
 
 ## Tests for changes to the loop account
 
@@ -135,7 +139,7 @@ change is only ever displaced by a higher scorer.
 | 25 | A search trains several candidate checkpoints and deploys the one with the highest score on a fixed validation set. The system's later work runs on the deployed checkpoint. | Inside on R and S for checkpoint choices, single-loop. The unconditional gradient steps inside each training run are outside. With the model alone inside the boundary, others select its checkpoint. The model with the selection script is self-improving, and adding engineers who can change the score makes it double-loop. |
 | 26 | A system receives a proposed patch describing an edit to its instructions and saves the patch file in a queue before reviewing whether to apply it. | Depends on the level. Storing the patch file is a separate change to durable state from applying the edit it describes: saving every incoming patch automatically is outside on S, while saving only patches that pass an intake check is inside for queue storage. Applying the edit the patch describes is checked separately on R and S for the instruction store. **Added 2026-11-22:** moved from the definition body when trimming inline edge-case clauses. |
 
-Case 6 shows a proposal-selection loop without theory building. These cases
+Case 6 shows a generate-and-test learning loop without theory building. These cases
 do not decide whether every theory builder uses such a loop.
 
 ## Case 12: keeping a current decision
@@ -211,7 +215,7 @@ change that settles it moves it to the table above.
 
 One wording point is open:
 
-- **What improvement means.** The [view definition](./generate-and-test-learning.md)
+- **What improvement means.** The [definition](./generate-and-test-learning.md)
   asks whether a change improved the system by comparing it with and without the change.
   That comparison does not say what "the system" means while changes keep
   arriving, how a change that was already reverted is assessed, or what

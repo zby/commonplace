@@ -20,4 +20,4 @@ For a worked example, the [interval-weight ingest](../sources/mustajoki-interval
 ## Related Tags
 
 - [evaluation](./evaluation-README.md) — the parent area: how claims, changes and outputs are judged
-- [improvement-loop](./improvement-loop-README.md) — the proposal-selection loop whose evaluation step a robust comparison can fill
+- [improvement-loop](./improvement-loop-README.md) — the generate-and-test learning loop whose evaluation step a robust comparison can fill

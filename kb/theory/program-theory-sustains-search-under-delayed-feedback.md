@@ -50,7 +50,7 @@ Generic search can also generate and test changes. The difference is causal:
 the program theory must shape proposal, evaluation, recovery, or revision. A
 retained theory that affects none of them is inert. The relevant architecture
 is therefore a
-[proposal-selection loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md)
+[generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md)
 in which theory guides search and interpretation rather than serving as a
 complete generator of answers.
 
@@ -185,7 +185,7 @@ Relevant Notes:
 
 - [Naur binds program theory to humans by equating machine execution with formulated criteria](./naur-equates-machine-execution-with-formulated-criteria.md) — grounds: supplies Naur's bearer tests and leaves their satisfaction by a composite empirical
 - [Warranted transfer out of the human cut leaves people the hardest-to-warrant decisions](./warranted-transfer-leaves-people-the-hardest-to-warrant-decisions.md) — grounds: supplies the selection effect and least-warrantable residual identified with coherent modification here
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — mechanism: supplies the functions through which a tentative theory guides modification
+- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — mechanism: supplies the functions through which a tentative theory guides modification
 - [A complete theory path does not establish improved capacity](./a-complete-theory-path-does-not-establish-improved-capacity.md) — extends: states the narrower longitudinal evidence claim: theory use, a response to criticism, and its result must affect later operation on one connected path; the theory text need not be revised
 - [Citing retained theory at the decision point is a mediation trace](./citing-retained-theory-at-the-decision-point-is-a-mediation-trace.md) — enables: records which theory was consumed while leaving load-bearing use open
 - [Design rationale must preserve decision premises its interpreter cannot regenerate](./design-rationale-must-preserve-unregenerable-decision-premises.md) — grounds: identifies program-specific premises generic search cannot reliably reconstruct

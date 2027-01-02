@@ -10,7 +10,7 @@ connected: "2026-12-08"
 
 The conjecture is statistical and splits into a base claim and a stronger claim.
 Across a prespecified set of task families subject to structured shifts, when a
-[proposal-selection improvement loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md)
+[generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md)
 must choose among candidate theories within a prespecified final-source-fit
 tolerance:
 
@@ -23,7 +23,7 @@ tolerance:
   candidate with the shortest source prequential code length.
 
 This conjecture isolates the evaluation step of a
-proposal-selection loop (and of criticism under the
+generate-and-test learning loop (and of criticism under the
 [four-condition framework](./definitions/theory-builder.md)): holding the candidate pool,
 source evidence, selection budget, and downstream use fixed, does preferring
 explanatory-reach pick theories that generalize better after a shift? That
@@ -239,7 +239,7 @@ Relevant Notes:
 - [Under structured shifts, revising a theory should take fewer observations than reconstructing it](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — extends: the companion reuse-and-revision conjecture that this note's selection step is separated from
 - [First-principles reasoning selects for explanatory-reach over adaptive fit](./first-principles-reasoning-selects-for-explanatory-reach-over.md) — grounds: defines explanatory-reach and the four-part negative test for prose explanations
 - [Assessing explanatory-reach requires form-matched tests of mechanism](./assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) — grounds: maps how symbolic, parametric, and natural-language forms test mechanism, and leaves the prose-judgment mechanism open
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: separates candidate search from the evaluation step isolated here
+- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: separates candidate search from the evaluation step isolated here
 - [Causal layer and claim modality jointly determine which tests bear](./causal-layer-and-claim-modality-jointly-determine-which-tests-bear.md) — grounds: explains why passive observational fit alone cannot separate observationally equivalent interventional rivals
 - [Competing causal theories can guide distinguishing experiments](./competing-causal-theories-can-guide-distinguishing-experiments.md) — grounds: shows why observationally equivalent causal rivals tie on passive likelihood and data-encoding cost
 - [Weakly discriminated qualities tend to be underselected](./weakly-discriminated-qualities-tend-to-be-underselected.md) — grounds: requires selectors to change retained choices and downstream outcomes, not merely rank differently
@@ -255,7 +255,7 @@ Relevant Notes:
 - [Known-target discovery benchmarks show reachability, not discovery closure](./known-target-discovery-benchmarks-show-reachability-not-discovery.md) — extends: identifies prospective candidate selection as what known-target reachability benchmarks leave untested
 - [Systematic prompt variation serves verification and diagnosis, not explanatory-reach testing](./systematic-prompt-variation-serves-verification-and-diagnosis-not.md) — contrasts: separates surface variation probing interpreter brittleness from premise or mechanism variation probing explanatory-reach
 - [Compounding is tested in later improvement, not by the accepting metric](./compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) — grounds: states the general rule that the accepting metric cannot evidence downstream benefit, matching scoring selectors on held-out shift transfer rather than source fit
-- [A proposal-selection loop needs only a local comparison](./generate-and-test-learning-needs-only-a-local-comparison.md) — grounds: justifies framing each selector as a local comparison among fixed candidates rather than a global value function
+- [Generate-and-test learning needs only a local comparison](./generate-and-test-learning-needs-only-a-local-comparison.md) — grounds: justifies framing each selector as a local comparison among fixed candidates rather than a global value function
 - [A borrowed pattern transfers only as far as source and target share a mechanism](./borrowed-patterns-transfer-only-over-shared-mechanism.md) — grounds: explains why transfer warrant extends only across the shared-mechanism layer preserved by a structured shift
 - [DiscoverPhysics](../sources/discoverphysics-benchmarking-llms-out-of-the-box-scientific.ingest.md) — evidenced-by: bounds the selection claim — abstract-level report that predictive accuracy alone does not guarantee conceptual explanation quality
 - [FalsifyBench](../sources/falsifybench-rule-discovery-games-full-text.ingest.md) — evidenced-by: qualifies negative-testing claims — informative test direction depends on whether the hypothesis is narrower or broader than the rule, without testing cross-shift selection

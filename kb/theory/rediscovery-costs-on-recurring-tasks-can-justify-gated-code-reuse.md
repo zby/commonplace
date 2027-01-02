@@ -53,7 +53,7 @@ The bet loses under any of three empirical outcomes:
 
 Relevant Notes:
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — exemplifies: ordinary task execution supplies candidates, a reject-capable gate evaluates them, and later calls put accepted fragments to use.
+- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — exemplifies: ordinary task execution supplies candidates, a reject-capable gate evaluates them, and later calls put accepted fragments to use.
 - [LLM recompute cost shifts the store-vs-recompute balance](./llm-recompute-cost-inverts-the-store-vs-recompute-default.md) — extends: applies model-side recomputation economics from cached derived values to reusable generated procedures.
 - [Orchestration strategies and run-state have opposite persistence economics](./orchestration-strategies-and-run-state-have-opposite-persistence.md) — extends: isolates which part of a host scheduler (`select` vs. run-state `K`) recurs across tasks.
 - [Regenerable software splits continuity across durable carriers](./regenerable-software-splits-continuity-across-durable-carriers.md) — contrasts: asks which commitments must survive when old code is replaced rather than reused.

@@ -32,12 +32,12 @@ The review searches 1,493 papers, selects 314 relevant papers, and finds only ni
 
 ## Connections Found
 
-This source is direct evidence for [a proposal-selection loop requires search, evaluation, and retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), which already uses this review to caution that loop architecture does not settle category membership. It also reinforces [the curated self-improving-systems head](../tags/self-improving-systems-README.md): the review's missing dimensions (uncertainty, domain versus adaptation goals, context, system state) are precisely reasons to report a multidimensional pathway profile. The review is a limitation/negative-result anchor rather than a replacement definition.
+This source is direct evidence for [generate-and-test learning requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), which already uses this review to caution that loop architecture does not settle category membership. It also reinforces [the curated self-improving-systems head](../tags/self-improving-systems-README.md): the review's missing dimensions (uncertainty, domain versus adaptation goals, context, system state) are precisely reasons to report a multidimensional pathway profile. The review is a limitation/negative-result anchor rather than a replacement definition.
 
 ## Extractable Value
 
 1. **Quantified definition gap (9/1,493 primary definition studies)** -- turns the intuition that the field lacks a settled definition into a citable systematic-review result. [quick-win]
-2. **MAPE-K is not a semantic membership test** -- supports keeping proposal-selection architecture separate from self-improving-system category membership. [quick-win]
+2. **MAPE-K is not a semantic membership test** -- supports keeping generate-and-test learning architecture separate from self-improving-system category membership. [quick-win]
 3. **Uncertainty is absent from all nine formal studies** -- a sharp warning for any Commonplace profile that claims adaptation without stating its uncertainty model or boundary. [quick-win]
 4. **Domain goals versus adaptation goals** -- provides vocabulary for distinguishing what the managed artifact is for from what the updater is trying to optimise. [declined as a second objective level -- see Recommended Next Action]
 5. **Context and system state are indispensable dimensions** -- suggests that future self-ontology work must represent both the environment and the object being adapted. [deep-dive]

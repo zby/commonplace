@@ -39,7 +39,7 @@ In [the change to how Commonplace checked topic guides](../evidence/commonplace-
 
 Return to the two drafts. Suppose an agent suspects that a succession of local repairs can hide a disagreement about what the draft needs to establish. What review method would catch that? The agent might propose pausing after every series of repairs or only when several qualifications concern the same claim. [Accepting one rewrite](../an-accepted-edit-verifies-the-change-not-the-rule.md) tells us little about either rule.
 
-A [proposal-selection loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) needs alternatives, a way to reject them and a way to make accepted changes affect later work. The team can [compare the alternatives at hand](../generate-and-test-learning-needs-only-a-local-comparison.md) without scoring every possible state of the wiki. Here the team could try each rule against current practice on comparable drafts.
+A [generate-and-test learning loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) needs alternatives, a way to reject them and a way to make accepted changes affect later work. The team can [compare the alternatives at hand](../generate-and-test-learning-needs-only-a-local-comparison.md) without scoring every possible state of the wiki. Here the team could try each rule against current practice on comparable drafts.
 
 Who will [seek evidence that could reverse the decision](../../notes/can-an-llm-judge-which-changes-are-worth-making.md)? An agent might look for times when reconsideration led to a worse draft. If the records preserve only accepted changes, finding no rejected rewrites offers little reassurance.
 
@@ -93,6 +93,6 @@ Even a successful sequence of investigations leaves open how long improvement co
 
 Relevant Notes:
 
-- [What a fixed-weight selection loop still needs from its base model](../base-llm-competences-for-autonomous-generate-and-test-learning.md) — extends: separates what software can enforce from the interpretation, diagnosis and judgment a model may need to supply
+- [What a fixed-weight generate-and-test learning loop still needs from its base model](../base-llm-competences-for-autonomous-generate-and-test-learning.md) — extends: separates what software can enforce from the interpretation, diagnosis and judgment a model may need to supply
 - [Defining improvement for open-ended work](../defining-improvement-for-open-ended-work.md) — grounds: compares changes by their consequences for the work a team expects to face
 - [How do we value notes?](./how-do-we-value-notes.md) — contrasts: isolates the decision to keep an individual note

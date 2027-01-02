@@ -7,7 +7,7 @@ tags: [evaluation, robust-comparison, improvement-loop, self-improving-systems, 
 
 # Can an LLM judge which changes are worth making?
 
-In open-ended maintenance—a codebase, a knowledge base, or an operational policy—no single formula scores every proposed change. Maintainers still make sound choices because [a proposal-selection loop needs only a local comparison](../theory/generate-and-test-learning-needs-only-a-local-comparison.md) among reached alternatives against [consequences for the expected work](../theory/defining-improvement-for-open-ended-work.md).
+In open-ended maintenance—a codebase, a knowledge base, or an operational policy—no single formula scores every proposed change. Maintainers still make sound choices because [generate-and-test learning needs only a local comparison](../theory/generate-and-test-learning-needs-only-a-local-comparison.md) among reached alternatives against [consequences for the expected work](../theory/defining-improvement-for-open-ended-work.md).
 
 As [on-balance judgment with an LLM](../theory/on-balance-judgment-with-an-llm.md) outlines, the empirical bet is that an LLM given a stated purpose, real alternatives, and access to decisive records can beat a project's simpler admission check once inquiry cost, maintainer escalations, and pre-rollback mistakes are counted. Evaluating that bet requires separating **weighing facts already in view** from **finding missing facts with tools under incomplete records**.
 

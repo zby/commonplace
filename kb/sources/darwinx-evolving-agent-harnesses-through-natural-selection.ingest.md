@@ -37,7 +37,7 @@ DarwinX illustrates why [a search controller should be judged by what reaches st
 
 ## Learning Claims (our opinion)
 
-DarwinX diagnoses failed trajectories, draws on a teacher’s successful run when Monet never succeeds, and contrasts Monet’s own successes and failures when both exist. The proposer turns these diagnoses into harness edits. The selector requires positive net change in per-task success rates and separately caps the sum of decreases. A proposed merge faces a different test: cover the union of the parents’ solved tasks. The archive keeps even rejected variants; their lessons can inform later proposals without making their instructions operative. This distinction between reusing evidence and inheriting behavior sharpens the [proposal-selection loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) account.
+DarwinX diagnoses failed trajectories, draws on a teacher’s successful run when Monet never succeeds, and contrasts Monet’s own successes and failures when both exist. The proposer turns these diagnoses into harness edits. The selector requires positive net change in per-task success rates and separately caps the sum of decreases. A proposed merge faces a different test: cover the union of the parents’ solved tasks. The archive keeps even rejected variants; their lessons can inform later proposals without making their instructions operative. This distinction between reusing evidence and inheriting behavior sharpens the [generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) account.
 
 For DarwinX and Monet together, the [theory builder](../theory/definitions/theory-builder.md) conditions have uneven support:
 

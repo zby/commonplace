@@ -69,9 +69,9 @@ The same representational form can be produced by different learning mechanisms.
 
 Likewise, symbolic software can be handcrafted, generated from a supplied schema, selected through search, learned from trajectories, or revised through theory. Parametric state can encode either general machinery or target-specific family knowledge. The [Bitter Lesson production-method distinction](./the-bitter-lesson-selects-production-methods-not-representational.md) therefore applies directly: the carrier does not determine whether useful structure was found by a scalable computational method.
 
-## Proposal selection is one architecture, not the universal definition
+## Generate-and-test learning is one architecture, not the universal definition
 
-When a system exposes rejectable candidates, a complete proposal-selection path needs search, evaluation, and operative retention. The [proposal-selection loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md) states that requirement.
+When a system exposes rejectable candidates, a complete generate-and-test learning path needs search, evaluation, and operative retention. The [generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md) states that requirement.
 
 But some mechanisms update state directly or retrieve previously retained machinery without presenting explicit alternatives. They should be judged by causal controls appropriate to their architecture rather than forced into candidate terminology. The common requirement is that production experience determine a retained factory change used later, as defined by [experience-responsive retention](./factory-learning-is-experience-responsive-retention-that-improves.md).
 

@@ -81,7 +81,7 @@ Run the original and revised checks on unseen proposals, including sound rules t
 
 ## Can the agent select useful edits and locate harmful ones?
 
-Two other trials isolate decisions in a [proposal-selection loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), where a system generates changes, can reject them and puts accepted ones to work.
+Two other trials isolate decisions in a [generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), where a system generates changes, can reject them and puts accepted ones to work.
 
 - **Selection.** Give the agent and a fixed check the same proposals and evidence. Include useful edits the check rejects, harmful ones it admits and cases it handles correctly. Compare the agent’s [selection](../theory/generate-and-test-learning-needs-only-a-local-comparison.md) on fresh work with three alternatives. One accepts whatever passes the fixed check, one accepts everything and one rejects everything.
 - **Fault attribution.** Introduce a harmful and an independently useful edit together. Supply evidence of the failure without identifying the culprit. Vary which edit causes trouble across trials. Check which edit the agent blames and test its prediction by removing each edit separately. Compare the repair with keeping both edits and rolling both back.

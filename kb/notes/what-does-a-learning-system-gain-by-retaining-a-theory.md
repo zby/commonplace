@@ -1,5 +1,5 @@
 ---
-description: "When a proposal-selection loop can already keep winning fixes, what does stating and criticizing an explanation add? A build-failure example, three counterfactual tests, and why software gives a sharper check than a wiki."
+description: "When a generate-and-test learning loop can already keep winning fixes, what does stating and criticizing an explanation add? A build-failure example, three counterfactual tests, and why software gives a sharper check than a wiki."
 type: types/note.md
 traits: [has-comparison]
 tags: [theory-builder, self-improving-systems, improvement-loop, learning-theory, evaluation]
@@ -7,7 +7,7 @@ tags: [theory-builder, self-improving-systems, improvement-loop, learning-theory
 
 # What does a learning system gain by retaining a theory?
 
-A deployed agent system with fixed model weights can learn through a [proposal-selection loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): propose changes to its rules or code, test them, and keep the ones that win. Why pay the extra cost to act as a [theory builder](../theory/definitions/theory-builder.md)—retaining an explanation of *why* a winning patch works, acting on what that explanation says, and criticizing its premises when later work fails?
+A deployed agent system with fixed model weights can use [generate-and-test learning](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): propose changes to its rules or code, test them, and keep the ones that win. Why pay the extra cost to act as a [theory builder](../theory/definitions/theory-builder.md)—retaining an explanation of *why* a winning patch works, acting on what that explanation says, and criticizing its premises when later work fails?
 
 Keeping an explanation beside a working fix makes three distinct bets: a diagnosis can steer the next search attempt, criticism can isolate and repair one faulty premise without discarding the rest, and carrying the tested account to a new job can save observations or reconstruction effort. Each bet can come out negative or mixed.
 
@@ -53,7 +53,7 @@ Stating and criticizing theories can target three different objects:
 - **A codebase's program theory**, where explicit architectural commitments—such as separating user identity from tenant membership—[sustain coherent search across multi-step software changes while feedback is delayed](../theory/program-theory-sustains-search-under-delayed-feedback.md), without assuming every aspect of programmer understanding can be reduced to advance rules ([Naur equates machine execution with formulated criteria](../theory/naur-equates-machine-execution-with-formulated-criteria.md)). A [software house](../theory/definitions/software-house.md) evolving software for external users gives these bets a faster, sharper falsifier than a standalone knowledge base: broken builds, failing test suites, and rejected releases arrive from outside the builder and supply [external assessment](../theory/a-claim-without-external-assessment-carries-three-obligations.md) directly, whereas a knowledge base needs a separate consuming project's tasks to expose bad advice. An outside failure signal still shows only that *something* broke; blaming a specific commitment requires a separate probe.
 - **A method or self-theory**, where a [reflective system](../theory/definitions/reflective-system.md) states and criticizes assumptions about its own search, routing, or review procedures.
 
-These properties vary independently. A system can select self-edits by score in a proposal-selection loop without ever stating a theory, and a theory builder can criticize domain or program theories under fixed methods without reflecting on itself.
+These properties vary independently. A system can select self-edits by score in a generate-and-test learning loop without ever stating a theory, and a theory builder can criticize domain or program theories under fixed methods without reflecting on itself.
 
 ## Scope
 

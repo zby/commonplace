@@ -1,22 +1,21 @@
 ---
-description: "Definition — for a named class of changes, a system that learns by a proposal-selection loop is single-loop when it cannot revise the criterion that decides them and double-loop when it can; narrower than Argyris's sense"
+description: "Definition — for a named class of changes, a system that uses generate-and-test learning is single-loop when it cannot revise the criterion that decides them and double-loop when it can; narrower than Argyris's sense"
 type: types/definition.md
 tags: [self-improving-systems, learning-theory, improvement-loop]
 ---
 
 # Single-loop and double-loop learning
 
-A system that learns by a
-[proposal-selection improvement loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md)
+A system that uses a
+[generate-and-test learning loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md)
 decides each proposed change by a criterion: a single measure, a gate, a
 check, a formula, or a comparison across several measures. For a named class of
 changes, the learner is **single-loop** when it decides those changes under
 a criterion it cannot revise, and **double-loop** when it can revise that
 criterion so that a different criterion governs later decisions of that
 class. In both cases the system makes the selection itself. The distinction
-applies whether its criterion is one measure or several. A
-[selection-based description](./generate-and-test-learning.md) alone does not
-establish who decides.
+applies whether its criterion is one measure or several. [Describing an update as a choice among alternatives](./generate-and-test-learning.md)
+does not establish who decides.
 
 The distinction matters because a single-loop learner cannot recover from a
 misleading criterion. It keeps applying the criterion however often changes
@@ -87,6 +86,6 @@ question, what considers it, and what change to the criterion can follow.
 
 Relevant Notes:
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: the loops these two kinds divide
-- [Selection-based learning](./generate-and-test-learning.md) — defined-in: the view, distinguished from the decision these two cases require
+- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: the loops these two kinds divide
+- [Generate-and-test learning](./generate-and-test-learning.md) — defined-in: the kind of learning these two cases divide
 - [Revising an improvement objective is licensed from outside it or is not improvement](../revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: why double-loop revision stops at the working criterion

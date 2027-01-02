@@ -7,7 +7,7 @@ tags: [reflection, improvement-loop, self-improving-systems, learning-theory]
 
 # Reflective method revision does not compound by construction
 
-A tempting argument for open-ended self-improvement runs in two steps: make a system [reflective](./definitions/reflective-system.md) about its own learning methods so changes to those methods causally govern later learning, and let a working [proposal-selection improvement loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md) operate on them. If the subject of learning is learning itself, then working learning should compound.
+A tempting argument for open-ended self-improvement runs in two steps: make a system [reflective](./definitions/reflective-system.md) about its own learning methods so changes to those methods causally govern later learning, and let a working [generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md) operate on them. If the subject of learning is learning itself, then working learning should compound.
 
 It does not follow by construction. [Reflection makes components addressable](./reflection-buys-addressability.md) and supplies one explicit causal path for compounding, while [compounding itself is architecture-neutral](./improvements-can-accumulate-without-compounding.md) and can also occur through opaque parameter updates without reflection. Even when an improvement loop actively revises its own methods and keeps the reflective path open ([an improvement can also close the path](./an-improvement-can-close-the-path-to-further-improvement.md)), three mechanisms can leave its gains accumulating locally without making later improvement more productive.
 
@@ -34,7 +34,7 @@ Turning a learning loop onto its own methods is an architectural design choice, 
 
 ## Scope
 
-- This claim is about reflective method revision inside a proposal-selection loop where the reflective path remains intact; it does not claim that compounding is impossible, only that reflective application does not entail it.
+- This claim is about reflective method revision inside a generate-and-test learning loop where the reflective path remains intact; it does not claim that compounding is impossible, only that reflective application does not entail it.
 - It treats frozen selection rules as a scope boundary on what the loop can revise, not as an automatic defect.
 - It does not address opaque parametric meta-learning, where compounding can occur without explicit self-representation.
 

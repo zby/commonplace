@@ -23,7 +23,7 @@ The MOP, monkey-patch, and Erlang cases explicitly mark a path from ordinary exe
 
 Agent systems make the update relation concrete. A session may edit a skill, append to a memory store, rewrite a routing rule, or add a validator. Any of these writes can change the [behavior-determining organization](./definitions/behavior-determining-organization.md) that shapes later runs.
 
-Cross-session learning therefore requires an evidence-responsive retained update that changes later capacity. It does not always require a reject-capable selection gate: gradient-, error-, reward-, or viability-driven learning can determine an update directly. Readable artifact changes often follow the narrower [proposal-selection improvement loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md). In that architecture, a session write is only a candidate until evaluation can reject it, and only an accepted change becomes operative for later runs.
+Cross-session learning therefore requires an evidence-responsive retained update that changes later capacity. It does not always require a reject-capable selection gate: gradient-, error-, reward-, or viability-driven learning can determine an update directly. Readable artifact changes often follow the narrower [generate-and-test learning loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md). In that architecture, a session write is only a candidate until evaluation can reject it, and only an accepted change becomes operative for later runs.
 
 ## Content placement is a revisable policy
 
@@ -39,7 +39,7 @@ In an LLM-based agent, material loaded during a session can still direct current
 
 The startup relation maps a durable definition to a session. The update relation maps the current definition plus session evidence to a later definition. That second relation may change retained content, its behavioral authority, or its placement among retrieval, startup loading, and local derivation.
 
-Class-based systems already give us vocabulary for this distinction. Definition change happens through a meta level or a deployment path rather than through ordinary instance execution. Agent harnesses often lack an equally enforced crossing, because a session can edit a skill file using the same tools it uses for ordinary work. In those systems, permissions, review authority, and versioned retention have to establish the process boundary. A proposal-selection loop can then search, evaluate, and retain candidate changes within that boundary; it does not replace the surrounding governance.
+Class-based systems already give us vocabulary for this distinction. Definition change happens through a meta level or a deployment path rather than through ordinary instance execution. Agent harnesses often lack an equally enforced crossing, because a session can edit a skill file using the same tools it uses for ordinary work. In those systems, permissions, review authority, and versioned retention have to establish the process boundary. A generate-and-test learning loop can then search, evaluate, and retain candidate changes within that boundary; it does not replace the surrounding governance.
 
 The Machine Studying practitioner report provides one bounded example. In preliminary Qwen3.5-9B Studying-DSPy runs, its study pass changes an agent by writing a reusable repository map before later inference. The report finds that "the gains from the cheatsheet are concentrated at the low inference budgets" ([*Machine Studying*, section 7](../sources/machine-studying.ingest.md), verbatim), and the unmodified agent catches up under forced 20-iteration search. This supports the distinction between starting a fresh session from an unchanged definition and preparing a changed definition for later sessions. The source reports no corresponding OpenClaw effect, so it does not establish a general performance law.
 
@@ -51,7 +51,7 @@ If the startup analogy is treated as the complete model of learning, three quest
 
 ## Scope
 
-- The general claim requires an evidence-responsive retained update, not always proposal and rejection. The proposal-selection analysis applies to candidate-based readable artifact changes.
+- The general claim requires an evidence-responsive retained update, not always proposal and rejection. The generate-and-test learning analysis applies to candidate-based readable artifact changes.
 - The placement argument applies when a deployment exposes placement as a writable policy. A fixed-store learner can still change across sessions without moving content among loading paths.
 - Episode-scoped behavioral influence is argued here for LLM-style, context-mediated runtimes. It transfers only where session-provided material can alter behavior rather than merely parameterize a closed repertoire.
 - The user's current question, working files, and run-specific intermediates can remain correctly session-local. The claim concerns reusable material whose placement is a genuine design choice.

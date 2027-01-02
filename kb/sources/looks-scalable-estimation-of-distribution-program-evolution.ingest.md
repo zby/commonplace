@@ -44,7 +44,7 @@ Many distinct program trees can compute the same function. Where the prototype-t
 
 ## Connections Found
 
-MOSES illustrates how retention can shape search in a [proposal-selection loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): a selected program can become the exemplar for a new deme. That changes which edits the new population can combine. The language and the rules for building neighborhoods stay fixed. A change in local choices need not make any previously unreachable behavior possible over a whole run.
+MOSES illustrates how retention can shape search in a [generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): a selected program can become the exemplar for a new deme. That changes which edits the new population can combine. The language and the rules for building neighborhoods stay fixed. A change in local choices need not make any previously unreachable behavior possible over a whole run.
 
 ## Learning Claims (our opinion)
 

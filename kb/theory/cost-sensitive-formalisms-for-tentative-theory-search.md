@@ -216,7 +216,7 @@ The following combination appears worth testing without yet selecting it:
 6. Evaluate the resulting controller by reached quality, total cost, recovery,
    and human contribution over a declared demand stream.
 
-This composition would specialize the [proposal-selection improvement loop's
+This composition would specialize the [generate-and-test learning loop's
 search, evaluation, and operative-retention
 functions](./generate-and-test-learning-requires-search-evaluation-and-retention.md)
 with distinct resource measures. It would also preserve the requirement that
@@ -258,7 +258,7 @@ connected path](./a-complete-theory-path-does-not-establish-improved-capacity.md
 Relevant Notes:
 
 - [Holding a program theory means sustaining coherent search under delayed feedback](./program-theory-sustains-search-under-delayed-feedback.md) — grounds: supplies the partial-theory, search, backtracking, delayed-evidence, and revision target being formalized
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: supplies the distinct functions to which resource budgets may attach
+- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: supplies the distinct functions to which resource budgets may attach
 - [A complete theory path does not establish improved capacity](./a-complete-theory-path-does-not-establish-improved-capacity.md) — grounds: supplies the connected causal path a cost model must preserve
 - [Under structured shifts, revising a theory should take fewer observations than reconstructing it](./revising-retained-theory-should-take-fewer-samples-than-reconstruction.md) — extends: supplies the possible gain and broad-wrong-theory cost that a budgeted model could measure
 - [Gödel machines are a proof-governed case of reflective self-modification](./goedel-machines-are-a-proof-governed-case-of-self-modification.md) — contrasts: supplies the proof-gated case whose acceptance and failure costs differ from fallible empirical search

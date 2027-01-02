@@ -1,22 +1,22 @@
 ---
-description: "A proposal-selection improvement loop — candidates generated, evaluated with possible non-adoption, and accepted changes made operative — requires search, reject-capable evaluation, and operative retention"
+description: "Generate-and-test learning — candidates generated, evaluated with possible non-adoption, and accepted changes made operative — requires search, reject-capable evaluation, and operative retention"
 type: types/note.md
 traits: [title-as-claim, has-external-sources]
 tags: [self-improving-systems, improvement-loop, learning-theory]
 ---
 
-# A proposal-selection improvement loop requires search, evaluation, and operative retention
+# Generate-and-test learning requires search, evaluation, and operative retention
 
 <!-- Maintenance: apply the [loop checks](./definitions/generate-and-test-learning-checks.md)
 when revising the mechanism or its boundary. -->
 
-A **proposal-selection improvement loop** generates candidate changes, evaluates them with a possibility of rejection and makes accepted changes operative. A [selection-based view of learning](./definitions/generate-and-test-learning.md) can describe an update in terms of alternatives without establishing that this loop runs. In a **direct update**, evidence determines the change without a proposal facing rejection. A [self-improving system](./definitions/self-improving-system.md) needs changes responsive to evidence bearing on an improvement objective, not necessarily a proposal-selection loop.
+A **generate-and-test learning loop** generates candidate changes, evaluates them with a possibility of rejection and makes accepted changes operative. It is the mechanism of [generate-and-test learning](./definitions/generate-and-test-learning.md). Describing an update as a choice among alternatives does not establish that this loop runs. In a **direct update**, evidence determines the change without a proposal facing rejection. A [self-improving system](./definitions/self-improving-system.md) needs changes responsive to evidence bearing on an improvement objective, not necessarily a generate-and-test learning loop.
 
-A proposal-selection loop requires three functions: **search** brings a candidate change into consideration, **evaluation** supplies grounds for accepting or rejecting it, and **operative retention** preserves an accepted change with behavioral authority. Remove any one and the loop does not close — a change nobody proposed, nobody could reject, or nobody will ever act on.
+A generate-and-test learning loop requires three functions: **search** brings a candidate change into consideration, **evaluation** supplies grounds for accepting or rejecting it, and **operative retention** preserves an accepted change with behavioral authority. Remove any one and the loop does not close — a change nobody proposed, nobody could reject, or nobody will ever act on.
 
-The loop is therefore narrower than self-modification. A blind, accidental, or unconditional rewrite may change later behavior without applying any criterion; a transient rewrite may fail to preserve the result. Both can count as self-modification, but neither closes a proposal-selection loop. Conversely, the three functions can close the loop in a system that is not reflective at all.
+The loop is therefore narrower than self-modification. A blind, accidental, or unconditional rewrite may change later behavior without applying any criterion; a transient rewrite may fail to preserve the result. Both can count as self-modification, but neither closes a generate-and-test learning loop. Conversely, the three functions can close the loop in a system that is not reflective at all.
 
-A terminology note: the concept descends from Ashby's **adaptation** — his ultrastable system, examined below, is the conceptual ancestor even though it classifies outside the subtype — but it is named for what the loop aims at rather than by his word for it. Everyday adaptation is transient compensation, an eye adjusting to the dark, and retains nothing; retention is one of the three requirements. Where this note says *adaptation* or *adaptive*, it means Ashby's phenomenon. The architecture described here is named **proposal-selection** throughout.
+A terminology note: the concept descends from Ashby's **adaptation** — his ultrastable system, examined below, is the conceptual ancestor even though it classifies outside the subtype — but it is named for what the loop does rather than by his word for it. Everyday adaptation is transient compensation, an eye adjusting to the dark, and retains nothing; retention is one of the three requirements. Where this note says *adaptation* or *adaptive*, it means Ashby's phenomenon. The architecture described here is named **generate-and-test learning** throughout.
 
 A [reflective system](./definitions/reflective-system.md) supplies one possible causal path into this loop. Through **intercession** — an operation that changes the system through its causally connected self-representation — it can modify a represented aspect of itself. Making that path available does not itself provide search, evaluation, or retention.
 
@@ -61,15 +61,15 @@ Acceptance alone does not make a change consequential. Operative retention combi
 - An approved patch that is never merged has no channel.
 - A generated validator that no command invokes has no force.
 
-In each case, search ran and evaluation passed, but the proposal-selection loop remained open: the artifact exists without becoming behaviorally consequential.
+In each case, search ran and evaluation passed, but the generate-and-test learning loop remained open: the artifact exists without becoming behaviorally consequential.
 
 Artifact labels do not decide whether retention is operative. A knowledge artifact consumed as evidence or advice can affect later behavior, while a nominal system-definition artifact with no consumer cannot. Trace the [consumption path](./definitions/behavioral-authority.md#scope) that can affect the objective within the declared horizon. Identify the consumer, channel and force at each step.
 
-For self-improvement, the accepted change must reach the system's own [behavior-determining organization](./definitions/behavior-determining-organization.md). Promotion into instruction, enforcement, or configuration is one way to strengthen that path, and may itself run as another proposal-selection instance — [the two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) develops that promotion architecture, with recurrence as the trigger, pre-promotion verification as the gate, and methodology growth plus a coverage-test update as retention — but it is not universally required for reflective or operative change.
+For self-improvement, the accepted change must reach the system's own [behavior-determining organization](./definitions/behavior-determining-organization.md). Promotion into instruction, enforcement, or configuration is one way to strengthen that path, and may itself run as another instance of generate-and-test learning — [the two-layer execution system](./theory-and-methodology-form-a-two-layer-execution-system.md) develops that promotion architecture, with recurrence as the trigger, pre-promotion verification as the gate, and methodology growth plus a coverage-test update as retention — but it is not universally required for reflective or operative change.
 
 ## Repetition does not establish cumulativity
 
-A proposal-selection loop can repeat on a timer or fresh request without using anything retained by an earlier iteration. Whether later improvement consumes or preserves earlier improvement-relevant information is **cumulativity**, whose criterion and counterexamples belong to [the informational-dependence test on the retained result](./accumulation-counts-dependence-through-the-retained-result.md). Retained rationale can provide that dependence when later search or evaluation actually consumes it. [Design rationale management in Commonplace](../reference/design-rationale-management.md) documents the retention surfaces from which such a path could draw, not a demonstrated consumption path.
+A generate-and-test learning loop can repeat on a timer or fresh request without using anything retained by an earlier iteration. Whether later improvement consumes or preserves earlier improvement-relevant information is **cumulativity**, whose criterion and counterexamples belong to [the informational-dependence test on the retained result](./accumulation-counts-dependence-through-the-retained-result.md). Retained rationale can provide that dependence when later search or evaluation actually consumes it. [Design rationale management in Commonplace](../reference/design-rationale-management.md) documents the retention surfaces from which such a path could draw, not a demonstrated consumption path.
 
 ## Boundary cases clarify the claim
 
@@ -87,7 +87,7 @@ The three functions are analytically separable, not architecturally separate. On
 
 The neighboring self-adaptive-systems literature supplies a comparison, not this vocabulary. Kephart and Chess describe an autonomic manager coupled to a managed element, monitoring it and its environment and analyzing, planning, and executing in response: "an autonomic element will typically consist of one or more managed elements coupled with a single autonomic manager" ([The Vision of Autonomic Computing, IEEE Computer p. 44](../sources/the-vision-of-autonomic-computing.ingest.md), verbatim). Weyns calls MAPE-K a reference model for a managing system: "MAPE-K's power is its intuitive structure of the different functions that are involved in realising the feedback control loop in a self-adaptive system" ([Software Engineering of Self-Adaptive Systems, Section 3.1](../sources/weyns-software-engineering-self-adaptive-systems-tour.ingest.md), verbatim). A later systematic review reports that MAPE-K's component semantics remain underspecified — "a more specific semantics of these two components is still missing" ([Defining Self-adaptive Systems, Section IV-A](../sources/defining-self-adaptive-systems-systematic-literature-review.ingest.md), verbatim) — and that the field still lacks unified definitions. These sources establish an engineering feedback-loop tradition, but they do not establish the search–evaluation–operative-retention decomposition or its reject-capable boundary.
 
-The proposal-selection decomposition is therefore Commonplace's conceptual model of one architecture, with the [category membership question](./definitions/self-improving-system.md) settled elsewhere. It does not claim to define every form of adaptation or self-improvement, and its three functions are not presented as established field vocabulary.
+The decomposition of generate-and-test learning is therefore Commonplace's conceptual model of one architecture, with the [category membership question](./definitions/self-improving-system.md) settled elsewhere. It does not claim to define every form of adaptation or self-improvement, and its three functions are not presented as established field vocabulary.
 
 ## Open Questions
 

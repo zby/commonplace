@@ -79,4 +79,4 @@ There is no learner in the Koishi case, so the fixed-decomposition lens applies 
 
 ## Recommended Next Action
 
-Write a new theoretical note under `kb/notes/` titled **Self-modifying harnesses need a recovery and dependency-coordination substrate, not only an optimizer**. Use Cordis to define the change-application layer and Autogenesis plus the proposal-selection loop to distinguish it from search, evaluation, and operative retention; preserve the system-boundary and fixed-decomposition limits above.
+Write a new theoretical note under `kb/notes/` titled **Self-modifying harnesses need a recovery and dependency-coordination substrate, not only an optimizer**. Use Cordis to define the change-application layer and Autogenesis plus the generate-and-test learning loop to distinguish it from search, evaluation, and operative retention; preserve the system-boundary and fixed-decomposition limits above.

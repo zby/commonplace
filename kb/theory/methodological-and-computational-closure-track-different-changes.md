@@ -43,7 +43,7 @@ develops the transition toward removing internal human roles.
 Per-function reporting has a precedent in [Parasuraman, Sheridan, and
 Wickens](https://www.cs.uml.edu/~holly/91.550/papers/sheridan-autonomy.pdf).
 Here the functions are those of the improvement pathway, such as search,
-evaluation, and retention in a proposal-selection loop. This use does not
+evaluation, and retention in a generate-and-test learning loop. This use does not
 inherit their within-function level scale. Cross-system comparison still needs
 a basis for matching responsibilities: [autonomy measurement](./measuring-autonomy-well-enough-to-see-it-improve-is-an-open-problem.md)
 cannot be reduced to the fraction of generated text or code.
@@ -175,7 +175,7 @@ identify explicitness with automation.
 
 Relevant Notes:
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: supplies functions over which closure can be assessed
+- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: supplies functions over which closure can be assessed
 - [A methodology governs its own extension only as far as it settles the meta-decisions it raises](./a-methodology-governs-its-own-extension-only-as-far-as-it-settles.md) — grounds: defines what the retained method must settle
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — mechanism: explains the inspection advantage without making explicit criteria necessary for automation
 - [Computationally directed self-improvement is a fixed-boundary reallocation ending in contraction](./computationally-directed-self-improvement-is-a-reallocation.md) — extends: describes removal of required human production roles

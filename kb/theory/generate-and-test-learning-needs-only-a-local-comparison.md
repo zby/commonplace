@@ -1,15 +1,15 @@
 ---
-description: "Costly search reaches only a few candidate changes, so a proposal-selection loop needs only a comparison among the alternatives at hand; a value function is one convenient way to supply it, not a requirement"
+description: "Costly search reaches only a few candidate changes, so generate-and-test learning needs only a comparison among the alternatives at hand; a value function is one convenient way to supply it, not a requirement"
 type: types/note.md
 traits: [title-as-claim]
 tags: [self-improving-systems, learning-theory, improvement-loop, evaluation, robust-comparison]
 ---
 
-# A proposal-selection loop needs only a local comparison
+# Generate-and-test learning needs only a local comparison
 
-People often picture selection as choosing the best state from all possible states, guided by a global value function that assigns every state a number and orders every pair. A [selection-based account](./definitions/generate-and-test-learning.md) need not assume such a ranking. In a proposal-selection loop with costly search, only a few candidate changes may be reached at a time. Evaluation therefore never has to rank the whole space of possible systems; it needs only to compare the alternatives at hand—typically one proposed change against leaving the system as it is, or a small batch of candidates against each other and the current state.
+People often picture selection as choosing the best state from all possible states, guided by a global value function that assigns every state a number and orders every pair. [Generate-and-test learning](./definitions/generate-and-test-learning.md) need not assume such a ranking. In a generate-and-test learning loop with costly search, only a few candidate changes may be reached at a time. Evaluation therefore never has to rank the whole space of possible systems; it needs only to compare the alternatives at hand—typically one proposed change against leaving the system as it is, or a small batch of candidates against each other and the current state.
 
-A global value function—a scalar loss, reward, or scoring formula—is a convenient way to supply that comparison whenever one formula captures the work. Giving every candidate a number turns any local comparison into checking which number is higher, which is often the cheapest and cleanest route when an adequate formula exists. A proposal-selection loop works directly with such a function, but it does not require one.
+A global value function—a scalar loss, reward, or scoring formula—is a convenient way to supply that comparison whenever one formula captures the work. Giving every candidate a number turns any local comparison into checking which number is higher, which is often the cheapest and cleanest route when an adequate formula exists. A generate-and-test learning loop works directly with such a function, but it does not require one.
 
 When gains and losses fall on different tasks and no single scalar weighting is fixed, a local comparison can still decide among the candidates reached—for example, through [on-balance judgment](./on-balance-judgment-with-an-llm.md), formalized in one way by [necessary preference](./necessary-preference-can-guide-improvement-without-a-global-measure.md), which accepts a change when every weighting compatible with the purpose scores it at least as high and at least one strictly favors it, and leaves contested trade-offs open; where a comparison stays open, [reversibility can favor a bounded trial](./reversibility-can-favor-a-change-by-limiting-future-loss.md) by limiting future loss until later evidence arrives. Direct updates such as gradient steps look different because they compute each update directly from an explicit numerical error or reward signal, which makes a scalar objective seem necessary for learning in general even though selection among the candidates at hand does not require one.
 
@@ -26,8 +26,8 @@ Every selection step does imply a binary gate on the proposed change—adopt or 
 
 Relevant Notes:
 
-- [Selection-based learning](./definitions/generate-and-test-learning.md) — defined-in: the view that leaves the extent of the comparison open
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
+- [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: the definition that leaves the extent of the comparison open
+- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — exemplifies: how an LLM makes and tests local comparisons in open-ended work
 - [Necessary preference can guide improvement without a global measure](./necessary-preference-can-guide-improvement-without-a-global-measure.md) — mechanism: one formal comparison across compatible measures without collapsing trade-offs into one score
 - [Reversibility can favor a change by limiting future loss](./reversibility-can-favor-a-change-by-limiting-future-loss.md) — extends: how bounded trials handle candidates whose local comparison stays open

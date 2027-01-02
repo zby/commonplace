@@ -6,7 +6,7 @@ tags: [computational-model, self-improving-systems, learning-theory]
 
 # Where change candidates come from in Commonplace
 
-[A proposal-selection improvement loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) needs search — noticing a problem, generating a candidate — before evaluation or retention can act on anything. [Commonplace as a reflective self-improving system](../../theory/evidence/commonplace-as-a-reflective-system.md) traces one instance of that — a maintainer noticing the `index` type doing two jobs, an agent formulating the fix as ADR 026 — and reads Search as jointly performed across the human and computational components. That single trace understates how much of this Commonplace channels through its own mechanisms rather than a maintainer's unaided judgment; this note surveys the wider set.
+[A generate-and-test learning loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) needs search — noticing a problem, generating a candidate — before evaluation or retention can act on anything. [Commonplace as a reflective self-improving system](../../theory/evidence/commonplace-as-a-reflective-system.md) traces one instance of that — a maintainer noticing the `index` type doing two jobs, an agent formulating the fix as ADR 026 — and reads Search as jointly performed across the human and computational components. That single trace understates how much of this Commonplace channels through its own mechanisms rather than a maintainer's unaided judgment; this note surveys the wider set.
 
 ## Candidate formulation is channeled through self-representation
 
@@ -33,6 +33,6 @@ Relevant Notes:
 - [Commonplace as a reflective self-improving system](../../theory/evidence/commonplace-as-a-reflective-system.md) — evidenced-by: the ADR 026 allocation trace this note generalizes beyond
 - [The tag-readme change as an observed causal-connection trace](../../theory/evidence/tag-readme-trace-observed-causal-connection.md) — evidenced-by: the full walkthrough of the agent-assisted drafting this note's opening trace summarizes
 - [The tag-readme trace read as a self-improving loop](../../theory/evidence/tag-readme-trace-as-self-improving-loop.md) — evidenced-by: reads the same agent-assisted drafting as the computational part of jointly performed Search
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — rests-on: defines the search function this note catalogs mechanisms for
+- [Generate-and-test learning requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — rests-on: defines the search function this note catalogs mechanisms for
 - [Review architecture](../review-architecture.md) — evidenced-by: the systematic staleness-noticing mechanism, limited to review pairs
 - [Context isolation for focus conflicts with global prioritization](../../theory/context-isolation-for-focus-conflicts-with-global-prioritization.md) — see-also: explains why local noticing channels require a separate wide-shallow triage pass instead of prioritizing fixes inside the task that noticed them

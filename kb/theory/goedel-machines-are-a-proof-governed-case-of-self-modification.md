@@ -21,7 +21,7 @@ space is nor how well the machine operates within a practical budget.
 
 ## The change loop
 
-The construction can be read as a [proposal-selection improvement
+The construction can be read as a [generate-and-test learning
 loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md):
 
 | Function | Gödel-machine realization |
@@ -65,10 +65,9 @@ formalization and few under another. No general size estimate follows from
 proof-gated admission alone. Likewise, being allowed to emit arbitrary code
 does not make a useful empirical successor likely.
 
-## The machine’s proposal-selection loop
+## The machine’s generate-and-test learning loop
 
-A [selection-based account](./definitions/generate-and-test-learning.md)
-can identify an actual proposal-selection loop here. Its later
+The machine uses [generate-and-test learning](./definitions/generate-and-test-learning.md). Its later
 operation runs its own code, and that code can be read and pointed at. A
 rewrite is proposed by the proof searcher and judged by a separate
 check, which rejects every rewrite that lacks a proof of the target theorem.
@@ -204,10 +203,10 @@ the incumbent.
 
 Relevant Notes:
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: separates the functions instantiated by the proof route
+- [Generate-and-test learning requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: separates the functions instantiated by the proof route
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: keeps admission evidence relative to what its premises and checks cover
 - [Reflective system](./definitions/reflective-system.md) — contrasts: reflection does not require proof-gated admission
-- [Selection-based learning](./definitions/generate-and-test-learning.md) — defined-in: the view used to examine the machine
+- [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: the kind of learning the machine uses
 - [Single-loop and double-loop learning](./definitions/single-loop-and-double-loop-learning.md) — defined-in: the double-loop kind the machine is capable of
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — contrasts: the judgment Commonplace puts in the place of the proof
 - [Revising an improvement objective is licensed from outside it or is not improvement](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: why a proved change of utility function replaces a stand-in and leaves the objective fixed

@@ -45,5 +45,5 @@ The chapter's central lineage is thematic, not demonstrated: VLAE compression, r
 
 ## Recommended Next Action
 
-Schedule a focused brainstorm on whether “a living doubt changes the rejection surface” adds a distinct mechanism to the existing oracle and proposal-selection notes before promoting it as a new claim.
+Schedule a focused brainstorm on whether “a living doubt changes the rejection surface” adds a distinct mechanism to the existing oracle and generate-and-test learning notes before promoting it as a new claim.
 

@@ -49,4 +49,4 @@ Adopt as a skill or instruction — rather than repeating the workshop shape ad 
 Relevant Notes:
 
 - [Where change candidates come from in Commonplace](../case-studies/where-change-candidates-come-from-in-commonplace.md) — see-also: names the exact unautomated triage-step gap this proposal answers
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — rests-on: this proposal is a concrete Search-stage mechanism for the loop that note defines
+- [Generate-and-test learning requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — rests-on: this proposal is a concrete Search-stage mechanism for the loop that note defines

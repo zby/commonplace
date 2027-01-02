@@ -8,7 +8,7 @@ For current-state documentation about the live Commonplace system rather than tr
 
 - [Self-improving systems](./self-improving-systems-README.md) — evidence-responsive operative change to a system's own organization; reflective versus non-reflective self-improvement is the central distinction, and the stake is a conjectured sample-efficiency payoff: reflection may cut target data under structured shifts
   - [Software factory](./software-factory-README.md) — factories and houses: family-specific production machinery and factory learning
-  - [Improvement loop](./improvement-loop-README.md) — the proposal-selection architecture: search control, evaluation, retention
+  - [Improvement loop](./improvement-loop-README.md) — the generate-and-test learning architecture: search control, evaluation, retention
   - [Reflection](./reflection-README.md) — reflective systems: addressability, second-order lessons, graded coverage
   - [Warranted autonomy](./warranted-autonomy-README.md) — which decisions a computational actor is warranted to take over, and how far
 
@@ -48,7 +48,7 @@ Recurring theoretical questions in [kb/theory/questions/](../theory/questions/RE
 
 - [How do we value notes?](../theory/questions/how-do-we-value-notes.md) — judging which KB notes earn retention as autonomous production grows and models upgrade
 - [How do we fight bloat in agent-produced systems?](../theory/questions/how-do-we-fight-bloat-in-agent-produced-systems.md) — controlling code, prose, and structural bloat in mixed natural-language and code systems
-- [What gaps remain in our learning loop?](../theory/questions/what-gaps-remain-in-our-learning-loop.md) — open gaps between Commonplace's human-assisted selection-based learning loop and an autonomous fixed-weight loop
+- [What gaps remain in our learning loop?](../theory/questions/what-gaps-remain-in-our-learning-loop.md) — open gaps between Commonplace's human-assisted generate-and-test learning loop and an autonomous fixed-weight loop
 
 ## Gaps
 

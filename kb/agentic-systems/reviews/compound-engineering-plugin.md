@@ -11,7 +11,7 @@ tags: [self-improving-systems, computational-model, learning-theory, agent-memor
 
 Compound Engineering is a portable prompt-and-agent suite for software work. Its advertised loop is brainstorm -> plan -> work -> review -> compound: code and project knowledge are retained so later work can start with more context ([README](https://github.com/EveryInc/compound-engineering-plugin/blob/63b6b260c345ba70ce9d9a393eeedefb64e4e0a0/README.md)). That is a real compounding *mechanism*, but its object matters. Ordinarily the system changes a user's product and retains knowledge about that product. It does not thereby improve the installed plugin's own operative harness.
 
-At the boundary assessed here, Compound Engineering is a human-inclusive, artifact-mediated software factory with several genuine proposal-selection loops and a narrow reflective surface over project operating instructions. It is not, by default, a self-improving harness. The source repository separately shows maintainers evolving and dogfooding the plugin; that historical development must not be attributed to an installed copy's runtime behavior.
+At the boundary assessed here, Compound Engineering is a human-inclusive, artifact-mediated software factory with several genuine generate-and-test learning loops and a narrow reflective surface over project operating instructions. It is not, by default, a self-improving harness. The source repository separately shows maintainers evolving and dogfooding the plugin; that historical development must not be attributed to an installed copy's runtime behavior.
 
 ## Boundary, horizon, and self-representations
 
@@ -83,7 +83,7 @@ The plugin's natural-language skills, plans, and solutions are representational 
 Relevant Notes:
 
 - [Reflective system](../../theory/definitions/reflective-system.md) - rests-on: supplies the declared-boundary and causally connected self-representation test used to separate project knowledge from harness self-description.
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) - rests-on: supplies the functional decomposition applied to ideation, review, compounding, refresh, and optimization.
+- [Generate-and-test learning requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) - rests-on: supplies the functional decomposition applied to ideation, review, compounding, refresh, and optimization.
 - [An omitted loop function and a frozen one need different repairs](../../theory/an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md) - rests-on: distinguishes absent semantic and outcome-feedback functions from evaluator, permission, and deployment machinery held outside the update space.
 - [Compounding is tested in later improvement, not by the accepting metric](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) - rests-on: explains why same-episode tests and a growing solution corpus do not establish compounding.
 - [The bitter lesson selects production methods, not representational forms](../../theory/the-bitter-lesson-selects-production-methods-not-representational.md) - rests-on: separates the plugin's Markdown artifacts from the search or hand-design processes that produce them.

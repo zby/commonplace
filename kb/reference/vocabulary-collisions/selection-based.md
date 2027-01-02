@@ -19,7 +19,7 @@ The variation, selection and retention description is kept as a remark in the de
 
 ## Relation to generate-and-test search in the literature
 
-Commonplace's term is narrower than the search classes in Fernando and co-authors in one respect and adds a requirement in another. It requires a test that can reject a candidate, and it requires that accepted changes are retained and affect later work. Their classification sorts search processes by whether candidates compete for evaluations and exchange information, and it includes processes that Commonplace places outside, such as Ashby's Homeostat. The two classifications use different criteria, so a shared name does not mean a shared class.
+Commonplace's term is narrower than the search classes in Fernando and co-authors in one respect and adds a requirement in another. It requires a test that can reject a candidate, and it requires that accepted changes are retained and affect later work. Their classification sorts search processes by whether candidates compete for evaluations and exchange information, and it includes processes that Commonplace places outside, such as reinforcement learning, whose weight updates are direct. The two classifications use different criteria, so a shared name does not mean a shared class.
 
 ## When to reconsider
 

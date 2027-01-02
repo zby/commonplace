@@ -1,5 +1,5 @@
 ---
-description: "AlphaZero preprint: one self-play RL recipe given only game rules beats Stockfish and Elmo; documents dropping AlphaGo Zero's 55% gate, bounding selection-based learning and bitter-lesson cases"
+description: "AlphaZero preprint: one self-play RL recipe given only game rules beats Stockfish and Elmo; documents dropping AlphaGo Zero's 55% gate, bounding generate-and-test learning and bitter-lesson cases"
 source: https://arxiv.org/abs/1712.01815
 captured: "2026-11-22"
 capture: pdftotext
@@ -96,7 +96,7 @@ features or human games.
 
 The source's main role in this KB is as a **primary source for an example
 the KB already uses**. The
-[selection-based learning](../theory/definitions/generate-and-test-learning.md)
+[generate-and-test learning](../theory/definitions/generate-and-test-learning.md)
 definition, and the lead article that repeats it, say that AlphaZero "dropped
 that step and updated a single network continually, so it no longer selected
 among networks". They support that sentence with a bare arXiv URL. This paper
@@ -107,7 +107,7 @@ The source is therefore evidence for that sentence. It does not corroborate the
 definition as a whole. The AlphaGo Zero half of the example cites a different
 paper, which this ingest does not cover. The same change is a documented
 boundary case for
-[a proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md).
+[generate-and-test learning requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md).
 At the network level, a reject-capable evaluation was removed and a direct
 update replaced it. Move choice is still made by search, and the game outcome
 is still the only training signal.
@@ -170,7 +170,7 @@ reinforcement learning. In the paper's usage, "tabula rasa" means random
 initial weights. It does not mean that nothing is supplied: the rules, the
 encodings and the architecture are supplied.
 
-**Mapping onto selection-based learning.** The level has to be named, as the
+**Mapping onto generate-and-test learning.** The level has to be named, as the
 definition's scope list requires. At the network level, AlphaZero is a direct
 update. The loss gradient determines each change, no candidate network is
 evaluated, and none can be rejected. The paper says so when it describes
@@ -213,7 +213,7 @@ the algorithm "worked robustly for many reasonable choices", and a flat move
 distribution gave "almost identical" results. No numbers support either check.
 
 **What this adds to or questions in the current account.** It supports the
-KB's distinction between a gated selection loop and a direct update with a
+KB's distinction between a generate-and-test learning loop and a direct update with a
 documented case where a well-known system moved from one to the other. It does
 not settle whether the gate helped or hurt. It strengthens the reading in
 reflection buys addressability that cumulative improvement needs no
@@ -225,14 +225,14 @@ gate weakens. That refinement is our interpretation, not the paper's claim.
 
 1. **Primary support for the definition's AlphaZero sentence** -- the
    continual-update and "omitting the evaluation step and the selection of best
-   player" passages are the source for a claim the selection-based learning
+   player" passages are the source for a claim the generate-and-test learning
    definition and the lead article currently support only with a URL. Retaining
    them lets that claim link the tracked ingest. The source bounds the example.
    It does not corroborate the definition. [quick-win]
 2. **A named-level boundary case between selection and direct update** --
    network level: direct update after the gate was removed; move level: search
    choice that reaches the weights only as a gradient target. This is a
-   concrete, well-known case for the proposal-selection loop note's rule that
+   concrete, well-known case for the generate-and-test learning loop note's rule that
    the level must be named. No ablation shows what the gate contributed.
    [quick-win]
 3. **Exact spec kept, proxy theories relaxed, in one system** -- the rules are
@@ -267,7 +267,7 @@ No ablations are reported. The four changes from AlphaGo Zero (expected
 outcome, no augmentation, shared hyperparameters, no gate) are introduced
 together. The only within-family comparison is a 100-game Go match against a
 3-day AlphaGo Zero, which differs in more than one respect. So the paper cannot
-attribute any outcome to dropping the gate, and the selection-based learning
+attribute any outcome to dropping the gate, and the generate-and-test learning
 definition should cite it only for what AlphaZero did, not for whether that
 helped.
 
@@ -304,7 +304,7 @@ garbled. Claims that depend on the curves' shapes need the original PDF.
 ## Recommended Next Action
 
 Run cp-skill-ground on the AlphaZero sentence in
-[selection-based learning](../theory/definitions/generate-and-test-learning.md)
+[generate-and-test learning](../theory/definitions/generate-and-test-learning.md)
 against this ingest, retaining the continual-update passage, so the sentence
 links this ingest instead of the bare arXiv URL with a context phrase saying
 the source documents the gate's removal but does not test its effect.

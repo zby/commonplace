@@ -30,7 +30,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-SSA is a concrete technical basis for [the proposal-selection loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): a learning action generates and actualizes a change, SSA can separately reject it by restoring saved components, and surviving policy probabilities govern future execution. It particularly clarifies evaluation *after* a change becomes operative. The maze comparison supports adding this rejection mechanism to ALS under the supplied program representation and task sequence; it does not test the general adequacy of that representation.
+SSA is a concrete technical basis for [the generate-and-test learning loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): a learning action generates and actualizes a change, SSA can separately reject it by restoring saved components, and surviving policy probabilities govern future execution. It particularly clarifies evaluation *after* a change becomes operative. The maze comparison supports adding this rejection mechanism to ALS under the supplied program representation and task sequence; it does not test the general adequacy of that representation.
 
 The paper also supports [objective-relative self-improvement](../theory/self-improvement-is-relative-to-a-declared-objective.md). Reward rate is specified before modifications occur, and elapsed learning time counts against it. The enforced property concerns surviving historical intervals measured at an evaluation time. It should not be read as an ordering of all possible policies or a guarantee of future improvement.
 
@@ -46,7 +46,7 @@ The substantive addition to our account is temporal: an early change may earn co
 
 ## Extractable Value
 
-- **Reject-capable evaluation after actualization** `[quick-win]`: SSA gives the proposal-selection note a precise example where rejection restores saved state rather than merely generating a successor. Retention remains provisional throughout the learner's life.
+- **Reject-capable evaluation after actualization** `[quick-win]`: SSA gives the generate-and-test learning note a precise example where rejection restores saved state rather than merely generating a successor. Retention remains provisional throughout the learner's life.
 - **Evaluate learning costs and downstream effects together** `[deep-dive]`: reward-rate accounting includes later learning and its cost, allowing an earlier change to be assessed beyond its immediate task. A KB analogue would need an independently defensible outcome measure and horizon; the paper does not supply them.
 - **Rollback can counter harmful transfer within a fixed search space** `[just-a-reference]`: the maze comparison reports better search costs and robustness for SSA+ALS than ALS within the same supplied instruction and probability framework. Its explanation of over-biasing toward an earlier solution is useful evidence for reversible retention, not a demonstrated general policy for KB edits.
 
@@ -62,12 +62,12 @@ No implementation was inspected or executed for this ingest. The PDF text extrac
 
 ## Recommended Next Action
 
-Add SSA as an example of evaluation after actualization to [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), explicitly separating rollback's historical acceptance criterion from causal proof of improvement.
+Add SSA as an example of evaluation after actualization to [Generate-and-test learning requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), explicitly separating rollback's historical acceptance criterion from causal proof of improvement.
 
 ---
 
 Relevant Notes:
 
 - [Original paper](https://link.springer.com/content/pdf/10.1023/A:1007383707642.pdf) — derived-from: primary algorithm and experimental account
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — is-evidence-for: separately rejectable modifications followed by operative retention
+- [Generate-and-test learning requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — is-evidence-for: separately rejectable modifications followed by operative retention
 - [Self-improvement is relative to a declared objective](../theory/self-improvement-is-relative-to-a-declared-objective.md) — is-evidence-for: antecedent lifetime reward-rate objective with a bounded retrospective guarantee
