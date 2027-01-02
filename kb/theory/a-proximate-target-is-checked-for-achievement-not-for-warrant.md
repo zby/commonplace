@@ -37,11 +37,13 @@ So a strengthened achievement check delivers exactly the signature of a verified
 
 If a target is achieved but the objective does not improve, investigate the connection between them. First check that the achieved result reached its intended consumer and was used under the expected conditions. A failed handoff can look like a poor choice of target. As with [locally correct components](./exact-implementation-does-not-validate-a-requirement.md), the failure raises a question; it does not identify the cause.
 
-Reading that signal requires two things the pathway does not supply by default.
+Reading and acting on that signal requires three things the pathway does not supply by default.
 
 **The linking claim has to be stated, and stated faithfully.** An unrecorded justification cannot be found false; the target simply persists as a settled commitment whose reason nobody holds. This is a design-rationale problem before it is an evaluation problem, and the rationale surfaces where the reason would live [do not enforce continuity from a shipped commitment back to what justified it](../reference/design-rationale-management.md). Recording one is not sufficient either, [since a legible but unfaithful rationale makes the repair confidently wrong rather than merely uninformed](./revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) — a plausible reason attached to a target that is not the reason it was adopted leaves the composition-failure signal unreadable in the same way as no reason at all.
 
 **The objective needs a reading independent of the target.** Where the only available measure of artifact quality is that artifacts carry rationale, the linking claim is unfalsifiable by construction — the proxy has been substituted for the thing, and the substitution is invisible because both are called the objective.
+
+**The independent reading has to be unoverridable by the target-pursuing loop.** Independence of measurement does not by itself constrain an inner optimizer that can mute, bypass, or switch off the outer signal whenever stopping is inconvenient. An advisory warning that the loop can silence or route around fails to backstop the proximate target even when the warning accurately tracks the objective.
 
 ## Why the levels collapse
 
@@ -79,3 +81,4 @@ Relevant Notes:
 - [Measuring autonomy well enough to see it improve is an open problem](./measuring-autonomy-well-enough-to-see-it-improve-is-an-open-problem.md) — extends: where ranking architectures is actually attempted, including a scope-weighted proxy under consideration with its linking claim unstated
 - [Design rationale management in Commonplace](../reference/design-rationale-management.md) — evidenced-by: distributed rationale surfaces that retain justifications without enforcing continuity from a commitment back to them
 - [The tag-readme trace read as a self-improving loop](./evidence/tag-readme-trace-as-self-improving-loop.md) — evidenced-by: the split observed in a shipped case — the validator passing means the marks are consistent, not that the type split made the KB better
+- [Ingest: Evolution as Backstop for Reinforcement Learning](../sources/gwern-evolution-backstop-rl.ingest.md) — see-also: parallel conceptual analysis of fast inner surrogates diverging from a slow outer loss and why an overridable outer signal fails to constrain the inner optimizer
