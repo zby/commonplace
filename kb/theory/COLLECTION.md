@@ -32,16 +32,16 @@ outbound-links:
     destinations: [theory/definitions, reference/definitions]
     reader-need: reader may not know the term
   - label: evidenced-by
-    destinations: [theory, types, reference, reports/retained, agent-memory-systems, agentic-systems, sources, external]
+    destinations: [theory, types, reference, reports/retained, agent-memory-systems, agentic-systems, agentic-system-analyses/retained, sources, external]
     reader-need: the target observation, case, or source corroborates, qualifies, or bounds this assertion
   - label: derived-from
-    destinations: [reference, agent-memory-systems, agentic-systems, sources]
+    destinations: [reference, agent-memory-systems, agentic-systems, agentic-system-analyses/retained, sources]
     reader-need: claim is worked out from this source, adding nothing beyond it
   - label: abstracted-from
-    destinations: [theory/evidence, reference, reports/retained, agent-memory-systems, agentic-systems, sources]
+    destinations: [theory/evidence, reference, reports/retained, agent-memory-systems, agentic-systems, agentic-system-analyses/retained, sources]
     reader-need: claim generalizes beyond this source; the source is evidence, authority is earned by testing
   - label: see-also
-    destinations: [reference, agent-memory-systems, agentic-systems, sources, instructions]
+    destinations: [reference, agent-memory-systems, agentic-systems, agentic-system-analyses/retained, sources, instructions]
     reader-need: adjacent companion
 ---
 
@@ -143,7 +143,7 @@ Other exceptions to claim titles: multi-claim specs, definitions, indexes, stand
 
 Author each outbound link from the reader need at its source. A reciprocal link is allowed when the reverse direction independently helps readers; never add one merely to mirror an existing edge. Relationship symmetry describes semantics, not an authoring obligation: `contradicts` and `contrasts` are self-dual, while the other labels are directional. Find inbound links on demand with repository search; no backlink view is currently generated. Inline for strongest commitment, with a connective word that fits the argument (e.g. `since [title](path)`, `because [title](path)`, `but [title](path)`, `as in [title](path)`). Footer for labelled — `- [title](path) — label: context phrase`.
 
-Scan `kb/theory/`, `kb/types/`, `kb/reference/`, `kb/agent-memory-systems/`, `kb/agentic-systems/`, `kb/sources/`, `kb/instructions/`, and `kb/tags/` for link targets. Do not link into `kb/work/` (workshop layer — value is consumed, not imported). Most links land within `kb/theory/` — the densest path. Outbound edges to `kb/instructions/` are rare — the usual direction is inverse (`instruction → note` via `rests-on`) — except `operationalized-from`, recorded as an `Operationalized into:` footer at this collection's methodology note when a procedure in `kb/instructions/` adds ordering, defaults, or stopping conditions the methodology doesn't itself fix; see the lineage semantics in `kb/reference/link-vocabulary.md`. Edges to `kb/sources/` point to the tracked ingest of the source the claim was abstracted from or that corroborates it, never to its local snapshot.
+Scan `kb/theory/`, `kb/types/`, `kb/reference/`, `kb/agent-memory-systems/`, `kb/agentic-systems/`, `kb/sources/`, `kb/instructions/`, and `kb/tags/` for link targets. Retained workflow analyses under `kb/agentic-system-analyses/retained/` are permitted link destinations (`evidenced-by`, `derived-from`, `abstracted-from`, `see-also`) when cited directly, but stay out of routine connection scans to avoid scanning large analysis sets on every pass. Do not link into `kb/work/` (workshop layer — value is consumed, not imported). Most links land within `kb/theory/` — the densest path. Outbound edges to `kb/instructions/` are rare — the usual direction is inverse (`instruction → note` via `rests-on`) — except `operationalized-from`, recorded as an `Operationalized into:` footer at this collection's methodology note when a procedure in `kb/instructions/` adds ordering, defaults, or stopping conditions the methodology doesn't itself fix; see the lineage semantics in `kb/reference/link-vocabulary.md`. Edges to `kb/sources/` point to the tracked ingest of the source the claim was abstracted from or that corroborates it, never to its local snapshot.
 
 Prefer the KB's own treatments when the reader needs an explanation, a distinction or a design implication. Search sources selectively for evidence, counterexamples, provenance or comparisons those treatments do not supply. An ingest that already discusses this note can be a useful starting point.
 
