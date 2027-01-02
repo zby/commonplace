@@ -4,7 +4,7 @@ description: "Review KB notes without editing: check status and warnings, run ga
 type: types/instruction.md
 user-invocable: true
 allowed-tools: Read, Grep, Glob, Bash
-argument-hint: "[status | notes/dirs...] [--criteria ...] [--grouping pair|bundle]"
+argument-hint: "[status | notes/dirs...] [--criteria ... | --editorial --feedback-agents PROFILE ...] [--grouping pair|bundle]"
 ---
 
 # cp-skill-review
@@ -46,7 +46,15 @@ Goal: inspect review status or produce fresh review results for selected notes w
 - **Worker-launching commands** (`commonplace-review NOTES...`, `--criterion-file`, `--fixture`, `--resume`) spawn the configured headless worker CLI, which needs outbound model-API network access and writable harness state outside the workspace. If your runtime runs shell commands in a sandbox that blocks network access or writes outside the workspace, run these commands outside that sandbox (requesting sandbox bypass or escalated execution up front) rather than probing inside the sandbox first.
 - **Local-only commands** (`status`, `show`, `fixture create`, `retry`, `acknowledge`) launch no workers and need only workspace access; keep them in the default sandbox.
 
-## Procedure
+## Collect editorial feedback without editing
+
+For an explicit request to collect editorial feedback, use this branch instead of the ordinary sweep procedure. For a revision, use `cp-skill-automated-revision` with the same flags.
+
+1. Require one public-safe document and an explicit list of distinct feedback profiles. Apply the execution environment above. Announce the scope before launch. The command consults each named profile independently on the enclosed note, then runs the applicable catalog, type, collection, critique, friction, premises and compression checks. Fresh checks are reused. The role report and applicable compression synthesis run anew. Do not send session history.
+2. Run `commonplace-review NOTE --editorial --feedback-agents PROFILE [PROFILE ...]` once. The default grouping is bundle. `--profile` selects the review worker, not the independent readers. Do not combine with other selectors, `--input` or `--resume`.
+3. Read the JSON packet from stdout or the path in `packet`. Report feedback and missing results. The packet describes the captured draft (`target-sha256`). If the target changed, flag findings that may no longer apply. Unrelated changes stay in `guard.changed` and need no action. Exit 0 means complete, not that every criterion passed. Exit 1 means incomplete; 2 means command error. Never automatically repeat a consultation or substitute a profile. Do not edit the document.
+
+## Procedure for ordinary sweeps
 
 Resolve relative links below from this skill's real location in the library.
 

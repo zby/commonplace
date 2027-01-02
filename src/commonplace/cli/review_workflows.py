@@ -243,6 +243,7 @@ from pathlib import Path
 import yaml
 from workjig import RecordError
 
+from commonplace.cli import editorial
 from commonplace.headless.harness import HARNESSES, Profile
 from commonplace.headless.jobs import RunLocked, acknowledge_stopped, dismiss, run_lock
 from commonplace.headless.profiles import (
@@ -292,8 +293,12 @@ def _review_parser() -> argparse.ArgumentParser:
                         "instructions (default: every bundle plus `type` and `collection`)")
     chosen.add_argument("--criterion-file", help="explicit repository-local draft gate; evidence only")
     chosen.add_argument("--fixture", help="retained single-atom fixture; every non-resume invocation is a new trial")
-    sweep.add_argument("--grouping", choices=gates.GROUPINGS, default="pair",
-                       help="one call per pair, or per note and bundle of catalog gates (default: pair)")
+    chosen.add_argument("--editorial", action="store_true", help="collect reviews and independent feedback on one "
+                        "public-safe note; writes a JSON packet, never the note")
+    sweep.add_argument("--feedback-agents", nargs="+", action="extend", metavar="PROFILE",
+                       help="required for --editorial: named sub-worker profiles, one consultation each")
+    sweep.add_argument("--grouping", choices=gates.GROUPINGS,
+                       help="one call per pair, or per note and bundle of catalog gates (default: pair, editorial: bundle)")
     sweep.add_argument("--profile", help=f"worker profile from the library's {gates.PROFILES_REL} "
                        "(default: its `default`)")
     sweep.add_argument("--max-workers", type=int, help="workers running at once (ordinary default: 4)")
@@ -574,6 +579,15 @@ def _trial(root: Path, fixture: str, harnesses, family: str) -> dict:
 
 
 def _gates(root: Path, arguments: argparse.Namespace, harnesses) -> int:
+    if arguments.editorial:
+        if len(arguments.notes) != 1:
+            raise ValueError("--editorial needs exactly one note")
+        packet = editorial.collect(root, _note(root, arguments.notes[0]), arguments, harnesses)
+        print(json.dumps(packet, indent=2, ensure_ascii=False))
+        return 0 if packet["complete"] else 1
+    if arguments.feedback_agents:
+        raise ValueError("--feedback-agents requires --editorial")
+    arguments.grouping = arguments.grouping or "pair"
     if arguments.fixture:
         if (arguments.notes or arguments.profile or arguments.grouping != "pair" or arguments.force
                 or arguments.timeout is not None or arguments.max_workers is not None or arguments.input):

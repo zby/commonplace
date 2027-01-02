@@ -234,7 +234,7 @@ class PairReport:
     state: str                        # fresh, reviewed, problem, out-of-attempts or not-run
     outcome: str | None = None
     problem: str | None = None
-    result: results.Result | None = field(default=None, repr=False)   # the accepted review, not yet written
+    result: results.Result | None = field(default=None, repr=False)   # accepted or reused at sweep time
 
 
 @dataclass
@@ -770,7 +770,7 @@ def sweep(root: Path, wanted: list[Pair], profile: Profile, run_dir: Path, *, ma
                         "contracts": {name: value.decode("utf-8") for name, value in contracts.items()},
                         "kb-commit": observations.git_head(root)}
             observations.atomic_json(snapshot_path, snapshot)
-        fresh = set()
+        fresh = {}
         read_context = None
         if not force:
             for pair in wanted:
@@ -783,13 +783,14 @@ def sweep(root: Path, wanted: list[Pair], profile: Profile, run_dir: Path, *, ma
                             and stored.criterion_sha256 == results.criterion_sha256(criterion_texts[pair.criterion],
                                                                                     decided.get(pair.job))
                             and stored.contract_sha256 == read_context.fingerprint):
-                        fresh.add(pair)
+                        fresh[pair] = stored
         asked, stopped = ask(run, root, [pair for pair in wanted if pair not in fresh], texts, grouping=grouping,
                              max_workers=max_workers,
                              publish=(lambda result: results.write_result(root, result)) if publish_results else None,
                              captured_criteria=criterion_texts, contracts=contracts, operational_inputs=operational_inputs,
                              decided=decided, bundles=bundles)
     found = {(report.note, report.criterion): report for report in asked}
-    reports = [found.get((pair.note, pair.criterion)) or PairReport(pair.note, pair.criterion, pair.job, "fresh")
+    reports = [found.get((pair.note, pair.criterion))
+               or PairReport(pair.note, pair.criterion, pair.job, "fresh", result=fresh[pair])
                for pair in wanted]
     return SweepReport(run_id, reports, stopped, changed_paths(before, checkout_state(root)))

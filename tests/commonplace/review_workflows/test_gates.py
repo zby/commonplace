@@ -438,6 +438,105 @@ def test_friction_and_premises_run_alone_as_fresh_reports(layout, request, capsy
                    for row in json.loads(capsys.readouterr().out)["pairs"])
 
 
+@pytest.fixture
+def editorial_repo(repo):
+    root, _, log = repo
+    write(root, "kb/workflow-state/.gitignore", "data/\n")
+    for rel in (*REPORT_FILES.values(), "instructions/role-in-the-kb-gate.md"):
+        (root / "kb" / rel).parent.mkdir(parents=True, exist_ok=True)
+        write(root, f"kb/{rel}", "# Method\n\nReport.\n")
+    write(root, "kb/instructions/compression-bundle/detail-overhang.md", compression("detail-overhang"))
+    write(root, "kb/instructions/worker-profiles.yaml", """workflows:
+  review: {default: fake, harnesses: {fake: {}}}
+  sub-worker: {harnesses: {fake: {}}}
+profiles:
+  fake: {harness: fake, launch-model: m, effort: low}
+  second: {harness: fake, launch-model: n, effort: low}
+""")
+    script = log.parent / "fake.py"
+    script.write_text(FAKE.replace('note = Path(listed("note.md")).read_text()', r'''
+if "- brief.md:" in frame:
+    brief = Path(listed("brief.md")).read_text()
+    if "BLOCK" in brief:
+        problem = frame.split("problem file:\n")[1].splitlines()[0]
+        Path(problem).write_text(json.dumps({"kind": "unable", "message": "blocked"}))
+        sys.exit(0)
+    if "MUTATE" in brief:
+        Path("kb/notes/alpha.md" if "TARGET" in brief else "other.md").write_text("concurrent change")
+    Path(listed("answer.md")).write_text("Independent answer: " + brief.splitlines()[-1])
+    sys.exit(0)
+note = Path(listed("note.md")).read_text()
+'''))
+    return repo
+
+
+@pytest.mark.slow
+def test_editorial_collects_independent_answers_and_fresh_findings_without_editing(editorial_repo, capsys):
+    root, _, _ = editorial_repo
+    target = "kb/notes/beta.md"
+    original = (root / target).read_bytes()
+    args = (target, "--editorial", "--feedback-agents", "fake", "second")
+    for cached in (False, True):
+        code, packet, launches = review(editorial_repo, capsys, *args)
+        assert code == 0 and packet["complete"] and packet["guard"]["clean"], packet
+        assert packet == json.loads((root / packet["packet"]).read_bytes())
+        assert (root / target).read_bytes() == original
+        assert packet["target-sha256"] == observations.sha(original)
+        assert [a["profile"] for a in packet["feedback"]] == ["fake", "second"]
+        assert len({a["run_dir"] for a in packet["feedback"]}) == 2
+        assert all("Beta body FAILME." in a["answer"] for a in packet["feedback"])
+        ordinary, synthesis, role = packet["reviews"]
+        assert len(ordinary["pairs"]) == 8  # two gates, type, collection, three reports, compression
+        assert all(p["state"] == ("fresh" if cached else "reviewed") for p in ordinary["pairs"])
+        assert any(p["outcome"] == "fail" and p["findings"] for p in ordinary["pairs"])
+        assert all(p["model"] == "fake-model-1" for p in ordinary["pairs"])
+        assert "# Simplification synthesis" in synthesis["pairs"][0]["body"]
+        assert "# Role in the KB" in role["pairs"][0]["body"]
+        if cached:
+            assert len(launches) == 2  # only the supplied reports use the review worker
+
+
+@pytest.mark.parametrize("args", [
+    ["--editorial"], ["--feedback-agents", "fake"], ["--editorial", "--feedback-agents", "fake", "fake"],
+    ["--editorial", "--feedback-agents", "fake", "unknown"],
+    ["kb/notes/beta.md", "--editorial", "--feedback-agents", "fake"],
+    ["--editorial", "--feedback-agents", "fake", "--input", "sample=file"],
+])
+def test_editorial_validates_before_launch(editorial_repo, args):
+    root, harnesses, log = editorial_repo
+    assert main(["kb/notes/alpha.md", *args], harnesses=harnesses) == 2
+    assert not log.read_text() and not (root / "kb/workflow-state/data").exists()
+
+
+def test_editorial_retains_blocked_feedback_without_substitution(editorial_repo, capsys):
+    root, _, _ = editorial_repo
+    target = "kb/notes/alpha.md"
+    write(root, target, note("Alpha", "BLOCK"))
+    code, packet, launches = review(editorial_repo, capsys, target, "--editorial", "--feedback-agents", "fake")
+    assert code == 1 and not packet["complete"] and packet["guard"]["clean"]
+    assert [a["status"] for a in packet["feedback"]] == ["problem"]
+    assert not launches and not packet["reviews"]
+    assert packet == json.loads((root / packet["packet"]).read_bytes())
+
+
+@pytest.mark.parametrize("changed", ["kb/notes/alpha.md", "other.md"])
+def test_editorial_reviews_captured_text_despite_concurrent_changes(editorial_repo, capsys, changed):
+    root, _, _ = editorial_repo
+    target = "kb/notes/alpha.md"
+    draft = note("Alpha", "MUTATE TARGET" if changed == target else "MUTATE OTHER")
+    write(root, target, draft)
+    code, packet, launches = review(editorial_repo, capsys, target, "--editorial", "--feedback-agents", "fake")
+    assert code == 0 and packet["complete"] and changed in packet["guard"]["changed"]
+    assert packet["target-sha256"] == observations.sha(draft.encode())
+    assert launches and len(packet["reviews"]) == 3
+    for report in packet["reviews"]:
+        request = json.loads((root / report["run-dir"] / "review-request.json").read_bytes())
+        assert request["targets"][target] == draft
+    assert packet["reviews"][0]["pairs"]
+    assert result_path(root, target, "prose/body-gate").exists() == (changed != target)
+    assert (root / changed).read_text() == "concurrent change"
+
+
 def test_synthesis_runs_alone_on_supplied_findings_and_publishes_nothing(repo, capsys):
     root, harnesses, _ = repo
     for rel in REPORT_FILES.values():
