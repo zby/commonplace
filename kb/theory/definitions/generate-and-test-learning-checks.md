@@ -16,7 +16,8 @@ comparisons implemented tests has lost the distinction.
 Each case gets one of three results at a named level. *Inside* means a test
 that can reject governs the named class of changes. *Degenerate* means the
 change is retained and used but nothing could have refused it, as in a
-direct update. *Not learning* means nothing is retained at that level.
+direct update. *Not learning* means nothing is retained and used at that
+level, or no process of the system produced the change.
 
 These cases check selected boundaries. Unchanged answers do not prove that
 the entire scope is unchanged. Report any additional scope difference the
@@ -59,7 +60,8 @@ retention now read "not learning". All 26 cases were rerun against the
 revised definition and none moved. Cases 27–33 were added for lines the
 definition draws that no earlier case covered. Also that day the operator
 decoupled retention from behavior-determining organization: a product the
-system stores and later consumes is retained for that horizon, and whether
+system stores and later consumes is retained for the horizon over which it
+is consumed, and whether
 it is organization is left to that term's definition. No case moves,
 because condition R never required organization.
 
@@ -106,14 +108,16 @@ place the case on the ladder.
   A direct update, in which the evidence determines the change, fails T. So
   does a change written automatically or on a trigger, and so does recording
   scores while installing every candidate.
-  Test rejection over the proposals the decision is specified to handle.
+  Judge whether rejection is possible over the proposals the decision is
+  specified to handle.
   For example, a compiler that blocks installation on syntax errors passes
   T for source text even if the generator guarantees valid syntax. If the
   input type itself rules out syntax errors, that test alone fails T.
   Check separately whether this generator can trigger a rejection (case 23).
 - **Result.** *Inside* when R and T hold. *Degenerate* when R holds and T
-  fails. *Not learning* at the named level when R fails, or when nothing
-  brought the change under consideration (case 33).
+  fails. *Not learning* at the named level when R fails, or when no
+  process of the system produced the change (case 33). This second ground
+  takes precedence over *degenerate*.
 - **Level.** The class of changes. One system can be degenerate for one class
   and inside for another.
 - **Horizon.** The period over which the change is retained and consumed.
@@ -157,7 +161,7 @@ change is only ever displaced by a higher scorer.
 | 18 | A nightly job keeps a readable table that ranks help articles for a search box. It raises an article's rank when users click it and lowers it when clicks fall off. Nothing in the job can change the rule. | Degenerate. The rule updates the table directly from its input. Nothing is proposed and nothing can be rejected. This is a direct update. |
 | 19 | A code-review bot keeps a readable list of rules and applies them in later reviews. It adds a rule when the same class of bug has been reported five times. It never changes a rule, and when two rules conflict the older one wins. | Degenerate as described: a count trigger. Five reports say when to write a rule. Nothing evaluates the rule that is written. Inside and single-loop only if a check evaluates the drafted rule and can reject it. |
 | 20 | A wiki receives every page from an external feed automatically. Editors read it while working and delete pages that prove wrong. | Depends on the level. The imports are automatic and degenerate. The deletions are tested and inside. |
-| 21 | A script adds a sender to a blocklist after ten reports about that sender. A moderator removes wrong entries. Compare PRODIGY, as described in [single-loop and double-loop](./single-loop-and-double-loop-learning.md), which admits a learned rule on a positive utility estimate and later drops it when the estimate from use turns negative. | Blocklist additions: degenerate on the trigger reading. The reports both nominate the entry and decide it, so the evidence determines the change and nothing is proposed apart from it. The count is a trigger. Removals: inside. PRODIGY's rules: inside for admission and for dropping, single-loop. Explanation-based learning proposes a rule, and a separate utility measurement decides whether it enters or stays. Dropping it is a rejection distinct from producing the next rule. This matches case 10 and the PRODIGY entry in the single-loop and double-loop definition. **Settled 2026-11-22:** the case was open between the trigger entry and the fixed-measure entry. |
+| 21 | A script adds a sender to a blocklist after ten reports about that sender. A moderator removes wrong entries. Compare PRODIGY, an explanation-based learner placed in [single-loop and double-loop](./single-loop-and-double-loop-learning.md). As the source cited there reports, it admits a learned rule on a positive utility estimate and later drops it when the utility measured in use turns negative. | Blocklist additions: degenerate on the trigger reading. The reports both nominate the entry and decide it, so the evidence determines the change and nothing is proposed apart from it. The count is a trigger. Removals: inside. PRODIGY's rules: inside for admission and for dropping, single-loop. Explanation-based learning proposes a rule, and a separate utility measurement decides whether it enters or stays. Dropping it is a rejection distinct from producing the next rule. This matches case 10 and the PRODIGY entry in the single-loop and double-loop definition. **Settled 2026-11-22:** the case was open between the trigger entry and the fixed-measure entry. |
 | 22 | An agent decides, in one act, that an observation is worth recording and records it. | Inside, if the act could have ended in not recording. Evaluation need not be a separate stage. Whether this agent ever does decline is a question of evidence, as in case 23. **Settled 2026-11-22:** the definition replaced "a separate step" with the causal wording. |
 | 23 | A coding agent's checking prompt can reject a proposed lesson and has never done so. | Inside on T. The loop requires that a change can be rejected, not that one has been. The case stipulates that the prompt can block retention. It does not settle whether the proposer can supply a lesson that fails. **Settled 2026-11-22:** the case was open. |
 | 24 | A team discusses a proposal to change how it hands work over, agrees, and works that way from then on. Nothing is written down. | Inside on R and T. The agreed practice is retained in the members' habits and their later work follows it. Kind undetermined. Showing an episode is harder without a record, which is a matter of evidence, not an additional requirement. |
@@ -181,8 +185,8 @@ question for the loop test is what changes as a result.
   stores the schedule and its later sequencing consumes it, so the schedule
   is inside the system for the horizon of the sequencing session. R and T
   hold at that horizon. Across sessions nothing is retained, so the sequencer is not learning at that horizon. **Flipped
-  2026-12-15:** the case was outside at this level, on the reading that
-  learning is "a more or less permanent change in capacity"; the horizon is
+  2026-12-15:** the case was outside at this level, on Herbert Simon's reading that
+  learning is a more or less permanent change in capacity; the horizon is
   now declared.
 - **Level: the scheduling procedures.** The reported feasibility check
   decides whether to keep this schedule, not whether to retain or reject a
@@ -227,8 +231,7 @@ performance.
 
 ## Cases 27–33: lines drawn on 2027-01-02
 
-Each row is stipulated. Cases 31 and 32 are modelled on reported systems but
-place the stipulated description, not the source.
+Each row is stipulated.
 
 | # | System, store and decision | Expected result and discriminator |
 |---|---|---|
@@ -236,9 +239,9 @@ place the stipulated description, not the source.
 | 28 | Two controllers hold a setting that governs their later operation. **28a** installs a new setting on trial and, when a limit is exceeded, restores the previous setting; drawing another candidate is a separate act. **28b** moves to a new random setting whenever a limit is exceeded, as Ashby's Homeostat does. | 28a: inside on R and T. Restoring the previous setting is a rejection of its own, as popping the stack is in case 16. 28b: degenerate. The setting is retained and used, but exceeding the limit discards it and produces the next one in a single step, so nothing is refused apart from being replaced. |
 | 29 | An agent writes tools, runs a fixed compiler on each, installs only those that compile, and invokes installed tools in later tasks. Nothing else evaluates them. | Inside on R and T, single-loop. The compile check is a first filter: it refuses tools that cannot make later work better and shows nothing about the ones it passes. Correction (additional description): none. The placement does not say the installed tools help. If every input the tool format allows compiles, the check fails T and the case is degenerate. A generator that happens never to fail does not have that effect (case 23). |
 | 30 | An agent patches one program for fifty rounds against a score and keeps a patch only when the score improves. Each round starts from the best program kept so far. It delivers the final program and keeps nothing for later tasks. | Depends on the horizon. Over the run: inside, because each kept patch is what the later rounds build on. Across tasks: not learning, since nothing is retained; from that horizon the run is plain generate and test. Inside at the default horizon if the agent keeps the program as its own tool for later tasks. Contrast sampling several answers once and delivering the best: not learning at any horizon, because nothing builds on a kept candidate. Compare case 12. |
-| 31 | Two ways of training a code-repair model, modelled on a reported study of minimal code edits. **31a** samples sixteen repairs per program, scores them, and applies a policy-gradient update computed from all the scores; no step can be refused, and the repairs are discarded after scoring. **31b** generates eight repairs per example, drops the failing ones, keeps the smallest edits as training examples, and then fine-tunes on them with unconditional gradient steps. | 31a: weight updates degenerate, a direct update. The sampled repairs are scored and not retained, so a reward that scores outputs is not a test of the retained change. 31b: for the training pipeline, training examples inside on R and T over the training run, because a repair can be refused and the kept ones are what the fine-tuning consumes. Its weight updates are degenerate, as in 31a. |
+| 31 | Two ways of training a code-repair model. **31a** samples sixteen repairs per program, scores them, and applies a policy-gradient update computed from all the scores; no step can be refused, and the repairs are discarded after scoring. **31b** generates eight repairs per example, drops the failing ones, keeps the smallest edits as training examples, and then fine-tunes on them with unconditional gradient steps. | 31a: weight updates degenerate, a direct update. The sampled repairs are scored and not retained, so a reward that scores outputs is not a test of the retained change. 31b: for the training pipeline, training examples inside on R and T over the training run, because a repair can be refused and the kept ones are what the fine-tuning consumes. Its weight updates are degenerate, as in 31a. |
 | 32 | Two evolution strategies over a parameter vector under a fixed fitness score, each returning the vector that later work runs on. **32a** keeps only the best-scoring candidates of each generation as parents of the next. **32b** scores every perturbation and always applies one update weighted by all the scores. | 32a: inside on R and T, single-loop. A candidate that scores too low leaves no descendants, which is a rejection. 32b: degenerate. The strategy always installs the computed update without testing it, as with the weights in case 14. A family name such as "evolution strategy" does not settle the placement. |
-| 33 | A disk fault flips one value in an agent's stored configuration. The agent keeps running on the altered configuration, and its later work differs. | Not learning. The altered value is retained and used, and no test could refuse it, but nothing generated it as a candidate and it responds to no evidence. Contrast case 18, where the input determines each rank change: degenerate. If the agent later notices the fault and restores the value after a check, that restoration is a separate change, placed on its own. |
+| 33 | A disk fault flips one value in an agent's stored configuration. The agent keeps running on the altered configuration, and its later work differs. | Not learning. The altered value is retained and used, and no test could refuse it, but no process of the agent produced it. Contrast case 18, where the job computes each rank change from its input: degenerate. A random change the agent applies to itself on a schedule and always keeps is also degenerate, because the agent produces it. If the agent later notices the fault and restores the value after a check, that restoration is a separate change, placed on its own. |
 
 ## Paired checks for double-loop
 
