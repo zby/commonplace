@@ -63,9 +63,7 @@ Suppose the agent adds that sentence to the wiki. How will the next investigator
 
 What if agents could also [discover better ways to organize the wiki](../theory/the-bitter-lesson-may-favor-automating-knowledge-organization.md)? They could study which comparisons exposed mistakes and use what they discover to regroup years of reports. A new arrangement might reveal problems nobody thought to investigate when the reports were written.
 
-At Commonplace, one person works with AI agents. We already have more investigations worth trying than we can afford to run. We call the work we can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md), whether a person or an agent takes the next step.
-
-Suppose a new finding calls into question an assumption we’ve relied on in dozens of notes. We could ask agents to review all those arguments in parallel. Each agent can [report an objection without changing the note](../reference/review-architecture.md). Who will decide which objections deserve investigation?
+At Commonplace, one person works with AI agents, and we already have more investigations worth trying than we can afford to run. We call the work we can take up now our [unresolved frontier](../reference/definitions/unresolved-frontier.md), whether a person or an agent takes the next step. Suppose a new finding calls into question an assumption we’ve relied on in dozens of notes. We could ask agents to review all those arguments in parallel, each [reporting an objection without changing the note](../reference/review-architecture.md). Who will decide which objections deserve investigation?
 
 <p class="pull-quote">If a hundred AI agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read.</p>
 
@@ -88,19 +86,15 @@ It took two sentences to state the distinction and [a whole investigation to mak
 
 In an unpublished study, we asked models to write checklists for making these decisions. Other models applied them. A checklist that always says yes or always ignores the stools can’t get every case right. Research agents [specified the expected answers and wrote a scoring program](../reference/case-studies/from-an-investigation-to-two-sentences.md#how-the-team-made-the-difference-testable).
 
-That program is part of what we know. It checks separately for rejecting a free room because it lacks a stool and accepting a room that’s already booked. Saving only the pass count would [erase that distinction](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md), even if the count were exact.
-
-We can [inspect the scoring rules in the code](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) and [challenge the reasons for them](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) even when we can’t explain why a model gave a particular answer.
+That program is part of what we know. It checks separately for rejecting a free room because it lacks a stool and accepting a room that’s already booked. Saving only the pass count would [erase that distinction](../theory/keeping-only-a-correct-verdict-can-erase-settled-findings.md), even if the count were exact. We can [inspect the scoring rules in the code](../theory/inspectable-artifact-not-supervision-defeats-the-blackbox-problem.md) and [challenge the reasons for them](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md) even when we can’t explain why a model gave a particular answer.
 
 ## Can agents improve their own research methods?
 
-Our records don’t tell us who first thought of the booking test. Could an agent invent the next one?
-
-AI researchers Khurram Javed and Richard Sutton [argue for continuing to update model weights](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Sergey Levine gives [another reason to update the weights](../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#quotes): what we learn today can change how we understand an earlier experience. Could agents using a fixed model [develop concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) and recognize which earlier conclusions to reconsider?
+Our records don’t tell us who first thought of the booking test. Could an agent invent the next one? AI researchers Khurram Javed and Richard Sutton [argue for continuing to update model weights](../sources/sutton-javed-why-ai-models-stop-learning.ingest.md#quotes) to form new concepts. Sergey Levine gives [another reason to update the weights](../sources/sergey-levine-general-purpose-robotics-2027.ingest.md#quotes): what we learn today can change how we understand an earlier experience. Could agents using a fixed model [develop concepts in writing](../theory/questions/can-a-fixed-model-create-and-use-concepts-stated-outside-its-weights.md) and recognize which earlier conclusions to reconsider?
 
 ### Discovering a new distinction
 
-Suppose a fixed model can only recombine familiar ideas. [A team can still discover a distinction it could already express](../theory/recombining-familiar-concepts-can-yield-a-new-distinction.md). Everyone understands deadlines. Which deadline matters for the warning about the stool?
+Suppose a fixed model can only recombine familiar ideas. [A system built around it can still discover a distinction the model could already express](../theory/recombining-familiar-concepts-can-yield-a-new-distinction.md). Everyone understands deadlines. Which deadline matters for the warning about the stool?
 
 Imagine a separate investigation into how promptly the assistant warns the choir. An agent suspects that once the director leaves home, it’s too late. It creates a wiki page grouping rehearsal reports by whether the warning arrived before or after departure.
 
@@ -110,9 +104,7 @@ The first grouping brought the two cases together. The second showed why they di
 
 ### Finding a new use for a familiar distinction
 
-Now return to the booking test. Imagine a new agent reads our note about the stool. [Reading it isn’t enough](../theory/knowledge-storage-does-not-imply-contextual-activation.md). What does the agent do differently?
-
-Suppose the team takes a perfect booking score as evidence that the director has all the information needed to plan rehearsals. The agent notices that “Yes” and “Yes. Bring one extra stool” both pass. It asks the director what difference the warning would make. “Without it, we’d turn up one stool short.”
+Now return to the booking test. Imagine a new agent reads our note about the stool. [Reading it isn’t enough](../theory/knowledge-storage-does-not-imply-contextual-activation.md). What does the agent do differently? Suppose the team takes a perfect booking score as evidence that the director has all the information needed to plan rehearsals. The agent notices that “Yes” and “Yes. Bring one extra stool” both pass. It asks the director what difference the warning would make. “Without it, we’d turn up one stool short.”
 
 <p class="pull-quote">An AI agent that achieves a perfect score on every test may still have something important to discover: what the tests fail to measure.</p>
 
@@ -136,9 +128,7 @@ Suppose we could afford to pursue every worthwhile investigation we see today. H
 
 Suppose the team discovers a better way to test its own conclusions. How should the next investigator acquire it? By reading the wiki, by using a model trained on the discovery, or both?
 
-Andrej Karpathy has proposed a [“cognitive core”](../sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md#quotes): a model that retains strategies for thinking and looks up much of what it needs to know. Could an agent look up better ways to think, too?
-
-Our hunch is that as models acquire more general skills, much of what remains to be learned will be specific to the team’s work. The ability to find counterexamples might serve a team for years, while the tests it devises change weekly. Where one model needs training on many examples, a stronger model might read the note about the stool and recognize the same blind spot in a different test. That is also why a team using Commonplace for another subject would need to keep revising its own methods, not just import ours.
+Andrej Karpathy has proposed a [“cognitive core”](../sources/andrej-karpathy-agi-is-still-a-decade-away.ingest.md#quotes): a model that retains strategies for thinking and looks up much of what it needs to know. Could an agent look up better ways to think, too? Our hunch is that as models acquire more general skills, much of what remains to be learned will be specific to the team’s work. The ability to find counterexamples might serve a team for years, while the tests it devises change weekly. Where one model needs training on many examples, a stronger model might read the note about the stool and recognize the same blind spot in a different test. That is also why a team using Commonplace for another subject would need to keep revising its own methods, not just import ours.
 
 Why not train the stronger model too? One consideration is [how often the team uses a method before revising it](../theory/learning-in-several-forms-may-stay-competitive-as-compute-grows.md). For a handful of uses, a few sentences may cost less than training. But a test that lasts only a day might run a million times. Wouldn’t training pay then?
 
@@ -164,7 +154,7 @@ Agents directing their own research might revise particular tests too often to j
 
 **On autonomy.** Asking agents to examine our tests gives them a job. Pointing out that a perfect booking score can conceal a missing warning supplies the crucial insight. If inquiry repeatedly stalls until a person supplies such insights, despite agents having the time, evidence and authority to redirect the work, that counts against our first bet.
 
-**On learning outside the weights.** Start three teams with the same model, notes, code and budgets for time, computation and human help. All can keep observations and scores. One team can pass new methods on through both text and weight updates. A second can keep new notes and programs but can’t update weights. A third can train, but later investigators can’t read the team’s new explanations or reuse its new code.
+**On learning outside the weights.** Start three teams with the same model, notes, code, opportunities and budgets for time, computation and human help. All can keep observations and scores. One team can pass new methods on through both text and weight updates. A second can keep new notes and programs but can’t update weights. A third can train, but later investigators can’t read the team’s new explanations or reuse its new code.
 
 How many useful conclusions survive independent scrutiny and help later work? Compare each restricted team with the one that can use both routes. With stronger starting models, we expect the team that can’t pass on new explanations and programs to lose more than the team that can’t update weights. If losing weight updates hurts more across successive generations of stronger models, we’d reconsider.
 
