@@ -1,0 +1,16 @@
+/* Match properdocs-assets/stylesheets/content.css pull-quote styling in Obsidian. */
+.markdown-rendered .pull-quote,
+.markdown-source-view .pull-quote {
+  display: block;
+  max-width: 34rem;
+  margin: 2rem auto;
+  padding: 1.1rem 0.5rem;
+  border-top: 1px solid var(--interactive-accent);
+  border-bottom: 1px solid var(--interactive-accent);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-normal);
+}
