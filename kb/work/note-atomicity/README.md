@@ -33,7 +33,7 @@ mistakes an explicitly commissioned example and its limits for another job.
 For one approved target, from the repository root in Bash:
 
 ```bash
-note=kb/theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md
+note=kb/theory/manifold-arguments-bound-llms-as-generators-not-generate-and-test.md
 gate=kb/work/note-atomicity/atomicity.md
 input=$(mktemp .atomicity-XXXXXXXX) || exit 1
 trap 'rm -f "$input"' EXIT

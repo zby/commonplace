@@ -68,7 +68,7 @@ A theory that never risks revision is not made stronger by surviving only the ev
 
 ## Theory guides search; it does not replace it
 
-The theory can shape a generate-and-verify process by controlling:
+The theory can shape a generate-and-test process by controlling:
 
 - which failure explanations are plausible;
 - which machinery is worth inspecting;

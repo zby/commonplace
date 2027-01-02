@@ -59,7 +59,7 @@ Being active on every call is not unique to weights: always-loaded instructions,
 
 Relevant Notes:
 
-- [Generate and verify with a good oracle reaches any finite configuration](./generate-and-test-reaches-any-finite-configuration.md) — contrasts: shows that reaching a valid configuration, which this note sets aside, needs only classical generate and verify given a good oracle
+- [Generate and test with a good oracle reaches any finite configuration](./generate-and-test-reaches-any-finite-configuration.md) — contrasts: shows that reaching a valid configuration, which this note sets aside, needs only classical generate and test given a good oracle
 - [Does LLM guidance speed up the search for new concepts?](./questions/does-llm-guidance-speed-up-the-search-for-new-concepts.md) — contrasts: asks how long it takes to find a useful distinction before the recurring costs of using it arise
 - [Explicit retention provides direct targets for selective revision](./only-explicit-retention-is-durable-writable-and-addressable.md) — contrasts: sets explicit artifacts' selective editability against the recurring delivery and context costs of bringing them to bear
 - [Representational form](./definitions/representational-form.md) — defined-in: explains why a change of consumer can change the form of the same stored rule
