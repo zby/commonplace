@@ -6,17 +6,21 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [What can Commonplace use from OpenCog?](./opencog/README.md) — Distinguish useful individual tools from evidence that projects build on one another across generations.
+
 - [Learning by revising executable rules](./weng-formal-symbolic-learning/README.md) — Can agents learn increasingly complex programs while keeping consequential questions about their behaviour affordable to answer?
 
-- [The Commonplace research program](./research-program/README.md) — [Why might the two bets work?](./research-program/why-the-bets-might-work.md) Which ongoing investigations should the article explain?
+- [Revision gaps shown by the research program article edits](./revision-gaps-from-article-edits/README.md) — which of the article's changes needed the operator to ask, and what would the automatic revision skill and other procedures need to find them unprompted? Seven experiments so far; none of the tested checks passed. Resume from its runbook.
+
+- [The Commonplace research program](./research-program/README.md) — [Research programs comparison](../articles/research-programs-comparison.md)
+
+- [Why a wiki?](./why-a-wiki/README.md) — What helps investigators use accumulated knowledge now and discover better ways to organize it?
 
 - [The economics of learning outside the weights](./economics-of-learning-outside-weights/README.md) — When would agents learn faster or at lower cost by revising shared notes and programs than by updating model weights?
 
 - [From concept to discovery](./concept-to-discovery/README.md) — When did making a concept easier to use enable a further discovery? Parked for later.
 
 - [Targeted rollouts](./targeted-rollouts/README.md) — Can we adapt Monte Carlo search to research in a wiki? Which assumptions can we meet or relax?
-
-- [Why a wiki?](./why-a-wiki/README.md) — what do hypertext and shared editing add to search and indexes when investigators cannot predict future needs?
 
 - [Develop a draft](./develop-skill/README.md) — the purpose comparison is complete. What can an author recommend when a better arrangement requires changing a citing note?
 
