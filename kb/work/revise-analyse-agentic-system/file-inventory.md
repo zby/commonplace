@@ -1,0 +1,58 @@
+# File inventory: `analyse-agentic-system` revision
+
+Evidence inventory of files checked against the proposed revision in
+[plan.md](./plan.md), following the consumer-and-loading-channel check required
+by [maintain-analysis-method.md](../../agentic-system-analyses/instructions/maintain-analysis-method.md).
+Updated after Fable and Astra review (see [reviews.md](./reviews.md)).
+
+## 1. Files to edit
+
+| File | Owner / role | Loading channel / consumers | Planned change |
+|---|---|---|---|
+| `kb/agentic-system-analyses/instructions/agentic-analysis-records.md` | Shared record contract | Loaded via `plan.yaml` `criteria.contracts` by every role except `boundary` (enforced by `test_instruction_composition.py`). | Extend `## Conditional route fields` (L297–L299); replace `## Theory account` with `## Learning and update architecture` (conditional subsections with explicit triggers: update architecture & loop classification, scoped `### Theory account`, self-improvement attribution, independent properties); add compact test counts/does-not-count table, single/double-loop three-outcome rule, decoupled retention + within-episode counter-case, trigger-vs-signal & counterfactual-status mapping, `trace_learning`/`write_agency` neutrality note; rename outcome `learning` → `improved capacity` (L242, L338, L346, L373 + frontmatter `description`). Target net budget: ~+40 lines. |
+| `kb/agentic-system-analyses/instructions/analyse-agentic-system/jobs/trace-runtime.md` | `runtime` mission | Prompt instruction for `runtime` worker. | Keep L36 ("Leave memory revisions to the memory analyst"); trace non-memory change-admission routes by illustrative source-native classes (one bounded statement if none found), who directs search/problem selection, and bounded fixed constraints that found update routes depend on. |
+| `kb/agentic-system-analyses/types/agentic-system-runtime-report.md` | `runtime` member type | Rendered into `runtime` and downstream reader prompts. | Update references to the renamed contract section at L15 ("theory assessments"), L54, and L59–60 ("admission and theory fields"). |
+| `kb/agentic-system-analyses/instructions/analyse-agentic-system/jobs/analyse-memory.md` | `memory` mission | Prompt instruction for `memory` worker. | Distinguish retained products under revision from behavior-determining organization (including within-episode plans/constraints); record retention, later consumer, horizon, and whether a write faces a reject-capable test or has no test that can reject (never equating `automatic` with degenerate). |
+| `kb/agentic-system-analyses/types/agentic-system-memory-report.md` | `memory` member type | Rendered into `memory` and downstream reader prompts. | Align L89 (`delivery channel` → `channel`) and L95 (`consumption channel` → `channel`); align Write side wording with retention/horizon/organization without duplicating record-contract rules. |
+| `kb/agentic-system-analyses/instructions/analyse-agentic-system/jobs/trace-epistemic.md` | `epistemic` mission | Prompt instruction for `epistemic` worker. | Trace whether each check/evaluator can reject as its own event governing entry or continued use, who selects relative to the boundary, single-loop vs. double-loop criterion revision (with bounded-absence rule), non-truth-apt adaptation, and scoped theory-builder conditions vs. score-only generate-and-test. |
+| `kb/agentic-system-analyses/types/agentic-system-epistemic-report.md` | `epistemic` member type | Rendered into `epistemic` and downstream reader prompts. | Update independence wording (L96: `generate-and-test learning`, `improved capacity`, ...); state ledger mapping onto existing columns (`disposition/acceptance` non-`advisory` for reject-capable test, `advisory` for warning, `behavior/policy adaptation` for direct update, linked rows for single-act judge-and-decline) with no new column; align Bounded conclusion with per-class update/loop conclusions. |
+| `kb/agentic-system-analyses/instructions/analyse-agentic-system/jobs/trace-workflow.md` | `workflow` mission | Prompt instruction for `workflow` worker. | Add one sentence: when a traced rejection/revision path keeps a product under revision across rounds, state what is retained and reused within the run versus delivered-only output. |
+| `kb/agentic-system-analyses/types/agentic-system-synthesis.md` | `synthesis` member type | Rendered into `synthesis` and `synthesis-verification` prompts. | Replace "Where the runtime report supports it" with "Where accepted reconciled records support it"; keep the gate for systems with no update route; state separately per applicable route/class: generate-and-test learning vs. degenerate update architecture, single/double-loop where applicable, self-improvement at the declared boundary, reflection, autonomy, scoped theory-builder conditions 1–4, and improved capacity (preserving specific attribution to theory criticism where claimed); allow homogeneous unestablished properties to share one Limitations row; fix L43 `learning` wording. |
+| `kb/agentic-system-analyses/types/agentic-system-memory-profile.md` | `memory-profile` member type | Rendered into `memory-profile` and `profile-verification` prompts. | Add one clarifying sentence (no axis, value, or schema change) that neither `trace_learning` nor `behavioral_authority: learning` settles rejectability, exercised learning, or improved capacity. |
+| `kb/agentic-system-analyses/instructions/maintain-analysis-method.md` | Method-maintenance contract | Loaded by method authors before edits (not loaded by analysts). | Expand `## Vocabulary dependencies` with recheck clauses for `generate-and-test-learning`, `single-loop-and-double-loop-learning`, `self-improving-system`, `behavior-determining-organization`, `evidence-bearing-on-an-improvement-objective`, `operative-change`, `reflective-system`, `behavioral-authority`, and `learning-inside-a-fixed-decomposition-inherits-its-mistakes`. |
+| `kb/reference/vocabulary-collisions/learning.md` | Vocabulary collision record | Consulted by authors and reviewers via `vocabulary-collision-ledger.md`. | Retire the `agentic-analysis-records.md` `learning`-field exception across all three locations (Senses L12, Why these uses are retained L18, When to reconsider L28); retain historical note for pre-revision retained sets. |
+| `kb/agentic-systems/COLLECTION.md` | `kb/agentic-systems/` contract | Loaded by authors of ordinary authored accounts. | Update L62–64 ("read the Theory account in the shared record contract") to match the updated section / subsection structure. |
+| `kb/agentic-systems/instructions/synthesize-agent-memory-landscape/SKILL.md` | Landscape synthesis skill | Loaded when synthesizing across retained analysis sets. | Add a short cross-method-commit caution (referencing `overview.md` frontmatter `inputs-commit`) for prose `learning` vs. `improved capacity` and omitted generate-and-test / loop assessments in pre-revision sets. |
+| `kb/instructions/scan-agentic-system-transfer/SKILL.md` | Transfer scan skill | Loaded when scanning a retained analysis set for Commonplace transfer. | Add a short cross-method-commit note in step 0 so historical sets are interpreted against their `overview.md` `inputs-commit` method without inferring absence from omitted later assessments. |
+| `tests/commonplace/agentic_analysis/test_classification_acceptance.py` | Acceptance test fixture | Executed by `pytest tests/commonplace/agentic_analysis`. | Update synthesis fixture and assertion (L346–376) from `"Learning is not established as improved capacity"` / `"Learning is not established"` to `"Improved capacity is not established"`, preserving the other independent assertions and v2 values. |
+
+## 2. Files checked — no change needed
+
+### Analysis instructions & plan
+- `kb/agentic-system-analyses/instructions/analyse-agentic-system/SKILL.md` — invocation adapter only; delegates analytical content to `plan.yaml`, `jobs/`, and `types/`.
+- `kb/agentic-system-analyses/instructions/analyse-agentic-system/plan.yaml` — roles, outputs, and `criteria.contracts` delivery are unchanged (`records-contract` already reaches all non-boundary roles).
+- `kb/agentic-system-analyses/instructions/analyse-agentic-system/jobs/verify-reports.md`, `verify-synthesis.md`, `verify-memory-profile.md` — inherit `agentic-analysis-records.md` and member types directly; adding reminders would duplicate contract rules (ADR 117).
+- `kb/agentic-system-analyses/instructions/analyse-agentic-system/jobs/declare-boundary.md`, `reconcile-records.md`, `map-memory-profile.md`, `synthesize-analysis.md`, `follow-worker-rules.md`, `prompt-section.md`, `meta-analyser.md` — govern orthogonal mechanics or inherit member types directly.
+- `kb/agentic-system-analyses/instructions/publish-analysis.md`, `kb/agentic-system-analyses/COLLECTION.md`, `kb/agentic-system-analyses/README.md` — publication and collection rules unaffected.
+
+### Analysis types & schemas
+- `kb/agentic-system-analyses/types/agentic-system-analysis-set.md` and `.schema.yaml` — 4 analyst roles and closed layout unchanged.
+- `kb/agentic-system-analyses/types/agentic-system-boundary.md` and `.schema.yaml` — unchanged.
+- `kb/agentic-system-analyses/types/agentic-system-analysis-overview.md` and `.schema.yaml` — code-written index unchanged.
+- `kb/agentic-system-analyses/types/agentic-system-reconciliation-report.md` and `.schema.yaml` — unchanged.
+- `kb/agentic-system-analyses/types/agentic-system-workflow-report.md` and `.schema.yaml` — unchanged.
+- `kb/agentic-system-analyses/types/agentic-system-verification.md` and `.schema.yaml` — unchanged.
+- `kb/agentic-system-analyses/types/agentic-system-memory-profile.schema.yaml` — `version: 2`, 10 axes unchanged.
+- `kb/agentic-system-analyses/types/agentic-system-{runtime,memory,epistemic}-report.schema.yaml`, `agentic-system-synthesis.schema.yaml` — heading and frontmatter schemas unchanged.
+
+### Code, scripts, and tests
+- `src/commonplace/lib/agentic_analysis/workflow.py`, `rules.py`, `records.py`, `ledger.py`, `checks.py`, `analyses.py`, `publication.py` — no Python check hardcodes the report prose label `learning` or `## Theory account`; `ledger.py` checks controlled `Route function` and `Architectural status` values, which stay unchanged.
+- `src/commonplace/lib/systems_matrix.py`, `scripts/build_systems_matrix.py`, `scripts/render_systems_table.py`, `scripts/memory_landscape_queries/*` — read `memory-profile` v2 axes, unchanged.
+- Other tests under `tests/commonplace/agentic_analysis/*` — `test_instruction_composition.py`, `test_member_types.py`, `test_records.py`, `test_ledger.py`, `test_profile.py`, etc. run as regression checks without expected fixture changes.
+
+### Retained analyses, reference docs, and adjacent skills
+- `kb/agentic-system-analyses/retained/**` (~250 sets) and `retained-archive/**` — frozen historical evidence produced under prior method commits; explicitly kept untouched until compute is available for rerunning.
+- `kb/agentic-systems/methods.md` — stays accurate (delegates evidence and profile classifications to `agentic-analysis-records.md` and `agentic-system-memory-profile.md`).
+- `kb/agentic-systems/instructions/refresh-agent-memory-review-taxonomy.md` (L32) — audits retained sets against v2 memory-profile axes; v2 scope unchanged.
+- `kb/reference/vocabulary-collisions/theory-builder.md` (L21) — remains accurate while `theory-builder conditions 1–4` stays as the scoped label.
+- `kb/reference/proposals/shared-analysis-contract-conformance.md`, `kb/reference/proposals/temporary-amendments-to-published-analyses.md`, and ADRs 100, 104, 147 — link the record contract without depending on the renamed prose label or removed heading.
