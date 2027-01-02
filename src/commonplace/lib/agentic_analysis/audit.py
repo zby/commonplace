@@ -170,6 +170,7 @@ AUDITORS = {
     # File tools may refuse paths outside the working directory; --add-dir allows them.
     "claude-code": Auditor(CLAUDE_CODE_FLAGS, root_flag="add-dir"),
     # Codex has no auditor until a Codex run needs one; `--sandbox read-only` would fit.
+    # Grok has no auditor while native session tracking stays off for the borrowed Claude protocol.
 }
 
 

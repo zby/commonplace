@@ -113,13 +113,19 @@ CODE_OUTPUTS = {"opening": "metadata", "acquire": "source", REPORT_CHECK: "findi
 UNATTENDED = {"claude-code": {"permission-mode": "acceptEdits", "output-format": "stream-json", "verbose": True,
                               "_track_native_session": True},
               "codex": {"sandbox": "workspace-write"},
-              "pi": {"approve": True, "_track_native_session": True}}
+              "pi": {"approve": True, "_track_native_session": True},
+              "grok": {"permission-mode": "bypassPermissions", "sandbox": "workspace"}}
 """Per-harness unattended flags (phase 0); each grants less than full autonomy.
 
 Claude Code `acceptEdits` auto-approves only file changes made through the Edit
 and Write tools. Bash still goes through permission checks, and print mode
 refuses whatever would have prompted. Codex `workspace-write` is an OS sandbox.
 Pi `approve` is project trust (resource loading); Pi has no permission layer.
+Grok headless starts in ask mode, and the native route refuses `acceptEdits`.
+`bypassPermissions` is the documented automation mode; the `workspace` sandbox
+then limits writes to the worktree, Grok state and temp directories. Native
+session tracking stays off while Workjig classifies the Grok stream with the
+Claude parser.
 """
 COMPLETE = "complete"
 PLACEHOLDER = re.compile(r"\{(param:)?([A-Za-z0-9_-]+)\}")

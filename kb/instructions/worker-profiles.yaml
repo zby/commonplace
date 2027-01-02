@@ -51,7 +51,7 @@ model-identifiers:
 # Analysis additionally enforces its unattended settings in code.
 workflows:
   analysis:
-    harnesses: {claude-code: {}, codex: {}, pi: {}}
+    harnesses: {claude-code: {}, codex: {}, pi: {}, grok: {}}
   task:
     default: sonnet
     harnesses:

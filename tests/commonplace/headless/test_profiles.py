@@ -77,9 +77,27 @@ def test_grok_sub_worker_grant_is_read_mode_with_scoped_writes(tmp_path):
     assert {flag.removeprefix("--disallowed-tools=") for flag in argv if flag.startswith("--disallowed-tools=")} == {
         "run_terminal_command", "search_tool", "use_tool"}
     assert f"--allowed-tools=Edit(/{tmp_path / 'outputs'}/answer.md)" not in argv
-    for workflow in ("analysis", "task", "review"):
+    for workflow in ("task", "review"):
         with pytest.raises(ValueError, match=f"no {workflow} grant"):
             resolve_profile(ROSTER.read_bytes(), "grok", workflow)
+
+
+def test_grok_analysis_grant_uses_unattended_automation_settings(tmp_path):
+    from commonplace.lib.agentic_analysis.workflow import unattended_profile
+
+    granted = resolve_profile(ROSTER.read_bytes(), "grok", "analysis")[1]
+    profile = unattended_profile(granted)
+    argv = HARNESSES[profile.harness].worker(profile).command({"prompt": tmp_path / "prompt.txt"})
+    assert profile.harness == "grok" and profile.launch_model == "grok-4.7"
+    assert argv[argv.index("--permission-mode") + 1] == "bypassPermissions"
+    assert argv[argv.index("--sandbox") + 1] == "workspace"
+    assert "--no-memory" in argv and "--no-subagents" in argv and "--disable-web-search" in argv
+    worker = HARNESSES["grok"].worker(profile)
+    assert worker.track_native_session is False
+    overridden = granted
+    overridden.flags["permission-mode"] = "dontAsk"
+    with pytest.raises(ValueError, match="unattended"):
+        unattended_profile(overridden)
 
 
 def test_codex_sub_worker_grants_only_the_workjig_writable_directory(tmp_path):

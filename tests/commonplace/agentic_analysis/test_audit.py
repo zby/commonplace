@@ -278,6 +278,7 @@ def test_capture_precedes_worker_and_reuses_then_invalidates(analysis, monkeypat
 @pytest.mark.parametrize("completed,harness,reason", [
     (False, "pi", "analysis did not complete"), (False, "claude-code", "analysis did not complete"),
     (True, "codex", "no advisory auditor for harness codex"),
+    (True, "grok", "no advisory auditor for harness grok"),
 ])
 def test_scan_saved_even_when_meta_analysis_skipped(analysis, monkeypatch, completed, harness, reason):
     analysis.run.profile.harness = harness
