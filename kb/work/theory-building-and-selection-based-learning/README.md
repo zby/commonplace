@@ -54,7 +54,7 @@ All files were revised on 2026-12-16 to the vocabulary of `5e32186b9`. Where a f
 ## Library changes already made from this workshop
 
 - The definition of [selection-based learning](../../theory/definitions/generate-and-test-learning.md) and its checks gained the horizon and the rule for products.
-- The note now titled [A proposal-selection loop requires possible rejection, not covariance or replication](../../theory/generate-and-test-learning-turns-on-rejection-not-covariance.md) was written, from two new ingests.
+- The note now titled [A proposal-selection loop requires possible rejection, not covariance or replication](../../theory/covariance-or-darwinian-selection-does-not-show-a-test-that-can-reject.md) was written, from two new ingests.
 - The vocabulary table and the collision ledger now separate "learning", the process, from "improvement", the outcome.
 - The definition type spec asks for a search of the words a definition fixes and for a stated relation to overlapping definitions.
 - "Theory builder" was deregistered (2026-12-16): removed from `AGENTS.md` and the unification ledger, added to the [collision ledger](../../reference/vocabulary-collisions/theory-builder.md), reframed in place as the unregistered four-condition framework and checks, updated across the analysis schema, ingest instructions, tags, and theory notes. See [deregistration-change-packet.md](./deregistration-change-packet.md).

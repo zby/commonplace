@@ -37,7 +37,7 @@ The initial judgments can be wrong too. Someone who intuitively excludes all aut
 
 The contrasting cases give an agent a way to test an author's formulation. Can it invent a case that the author has classified two different ways?
 
-In a two-model review, a reviewer found just such a conflict. A draft excluded changes in relative abundance when all variants persist, yet included natural selection without qualification. What if one variant leaves more descendants but neither disappears? The [revised comparison](./generate-and-test-learning-turns-on-rejection-not-covariance.md#natural-selection-plausibly-satisfies-the-definition-for-one-class-of-changes) limits the proposed analogy to establishment and loss of variants. The objection changed the scope of an argument. Whether supplying the definition made the objection more likely is a different question.
+In a two-model review, a reviewer found just such a conflict. A draft excluded changes in relative abundance when all variants persist, yet included natural selection without qualification. What if one variant leaves more descendants but neither disappears? The [revised comparison](./covariance-or-darwinian-selection-does-not-show-a-test-that-can-reject.md#natural-selection-plausibly-satisfies-the-definition-for-one-class-of-changes) limits the proposed analogy to establishment and loss of variants. The objection changed the scope of an argument. Whether supplying the definition made the objection more likely is a different question.
 
 ## What work did the definition make possible?
 
