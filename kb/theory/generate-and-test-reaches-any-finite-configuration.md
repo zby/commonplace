@@ -58,7 +58,7 @@ Relevant Notes:
 - [Can an LLM recognize a useful new concept?](./questions/can-an-llm-recognize-a-useful-new-concept.md) — extends: asks what a model can foresee beyond success on a specified objective
 - [Manifold arguments bound LLMs as generators, not generate and test](./manifold-arguments-bound-llms-as-generators-not-generate-and-test.md) — extends: applies generate-and-test reachability to manifold and interpolation arguments
 - [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: makes the composed generator-and-verifier system the unit whose reach is evaluated
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates search coverage from reject-capable evaluation
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates search coverage from reject-capable evaluation
 - [One case for continued weight updates rests on the recurring cost of using retained experience](./one-case-for-continued-weight-updates-rests-on-the-recurring-cost-of.md) — contrasts: treats the recurring cost of recognizing and applying an existing concept after it is reached
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: separates a generator's search range from the domain an oracle can warrant
 - [Oracle strength spectrum](./oracle-strength-spectrum.md) — grounds: defines oracles and how verification mechanisms vary in strength and cost

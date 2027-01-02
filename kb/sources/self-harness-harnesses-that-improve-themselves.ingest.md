@@ -64,4 +64,4 @@ Finally, the experiment fixes the model, evaluator, objective, DeepAgent archite
 
 ## Recommended Next Action
 
-Add a worked Self-Harness case to [Generate-and-test learning requires search, evaluation, and operative retention](../theory/anatomy-of-the-generate-and-test-learning-loop.md), using it to show computational search/evaluation/retention in one fixed-weight harness while explicitly preserving the distinction between reallocated pathway functions and the human-fixed outer method.
+Add a worked Self-Harness case to [Anatomy of the generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md), using it to show computational search/evaluation/retention in one fixed-weight harness while explicitly preserving the distinction between reallocated pathway functions and the human-fixed outer method.

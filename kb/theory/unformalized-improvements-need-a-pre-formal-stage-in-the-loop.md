@@ -51,7 +51,7 @@ Formalization has separable costs — translating concepts into a model, buildin
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loop and its search-range limit, to which this note adds where candidates outside the admitted language are worked on
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loop and its search-range limit, to which this note adds where candidates outside the admitted language are worked on
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — contrasts: oracle domain bounds which admitted candidates can be warranted; this note bounds which candidates can be worked on at all
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: what follows when the pre-formal stage is fixed at design time in the choice of language
 - [Semantic work can be relocated but not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — mechanism: why translation, in either form, moves the pre-formal decision rather than removing it

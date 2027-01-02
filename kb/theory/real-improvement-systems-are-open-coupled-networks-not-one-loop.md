@@ -71,5 +71,5 @@ Relevant Notes:
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — contrasts: states the converse risk of imposing a sparse partition that omits cross-cutting dependencies
 - [Increasing computational autonomy relocates human effort to the frontier instead of reducing it](./increasing-computational-autonomy-relocates-human-effort.md) — extends: explains why contracting one internal cut set shifts human effort to remaining uncontracted pathways and horizons
 - [Reflective system](./definitions/reflective-system.md) — defined-in: separates reflection and computational closure from cybernetic organizational closure and autopoiesis
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates reject-capable candidate evaluation from Ashby's broader extensional use of selection
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates reject-capable candidate evaluation from Ashby's broader extensional use of selection
 - [Constraining](./definitions/constraining.md) — defined-in: separates semantic narrowing of interpretation space from Ashby's extensional state-set constraint

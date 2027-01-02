@@ -77,7 +77,7 @@ This architecture-neutral choice is consistent with uses of “self-improving”
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — extends: the mechanism whose self-tested cases are the named subtype, where the improvement criterion is implemented as an evaluator, and the three functions that architecture requires
+- [Anatomy of the generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — extends: the mechanism whose self-tested cases are the named subtype, where the improvement criterion is implemented as an evaluator, and the three functions that architecture requires
 - [Reflection buys addressability](../reflection-buys-addressability.md) — extends: what routing a change through a readable self-representation adds
 - [Reflective system](./reflective-system.md) — grounds: the causally connected self-representation, and the intercession capability, that reflective self-improvement routes through
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — extends: owns governance and actor-allocation readings outside membership

@@ -86,6 +86,6 @@ question, what considers it, and what change to the criterion can follow.
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loops these two kinds divide
+- [Anatomy of the generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loops these two kinds divide
 - [Generate-and-test learning](./generate-and-test-learning.md) — defined-in: the kind of learning these two cases divide
 - [Revising an improvement objective is licensed from outside it or is not improvement](../revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: why double-loop revision stops at the working criterion

@@ -162,6 +162,6 @@ Relevant Notes:
 - [The bitter lesson selects production methods, not representational forms](./the-bitter-lesson-selects-production-methods-not-representational.md) — grounds: supplies the sole premise required for the narrow form-only rebuttal
 - [System use is an initial selection environment when theory fit lacks a fixed oracle](./system-use-selects-theory-fit-without-a-fixed-oracle.md) — grounds: supplies the rationale for the first strategy without presenting it as a defense
 - [A hand-crafted bootstrap fits the Bitter Lesson only if learning can outgrow it](./a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md) — grounds: states the conditional compatibility and failure burden
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — mechanism: states what the strategy must progressively construct
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — mechanism: states what the strategy must progressively construct
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: keeps the initial artifact ontology inside the eventual challenge surface
 - [Broad software demands create pressure for agentic factory development](./broad-software-demands-create-pressure-for-agentic-factory-development.md) — extends: states the long-run production-knowledge acquisition burden without registering a domain-extensibility term

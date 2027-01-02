@@ -57,7 +57,7 @@ This mixed system is compatible with the Bitter Lesson because [the lesson selec
 Relevant Notes:
 
 - [Behavior-determining organization](./definitions/behavior-determining-organization.md) — defined-in: identifies retained components by their causal effect on future behavior rather than by whether they are model weights
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — mechanism: states the stronger requirements when a learning architecture exposes rejectable proposals
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — mechanism: states the stronger requirements when a learning architecture exposes rejectable proposals
 - [LLM output deviation requires three-way diagnosis](./llm-output-deviation-requires-three-way-diagnosis.md) — grounds: specification, interpreter, and sampling failures require access to different repair surfaces
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: model-only optimization cannot repair consequential choices excluded from its effective update space
 - [The bitter lesson selects production methods, not representational forms](./the-bitter-lesson-selects-production-methods-not-representational.md) — grounds: computational production makes natural-language and symbolic system components compatible with the lesson

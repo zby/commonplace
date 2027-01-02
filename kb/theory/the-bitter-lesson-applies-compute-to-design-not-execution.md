@@ -70,4 +70,4 @@ Relevant Notes:
 - [Single-loop and double-loop learning](./definitions/single-loop-and-double-loop-learning.md) — defined-in: defines working-criterion revision for a named class of changes inside open-ended design
 - [Revising an improvement objective is licensed from outside it or is not improvement](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: separates internal revision of working checks from externally licensed terminal-objective change
 - [Representational form](./definitions/representational-form.md) — defined-in: defines distributed-parametric versus localized (natural-language and symbolic) forms under their consumption paths
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: names the reject-capable update process that applies compute to localized design
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: names the reject-capable update process that applies compute to localized design

@@ -27,7 +27,7 @@ Every selection step does imply a binary gate on the proposed change—adopt or 
 Relevant Notes:
 
 - [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: the definition that leaves the extent of the comparison open
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — exemplifies: how an LLM makes and tests local comparisons in open-ended work
 - [Necessary preference can guide improvement without a global measure](./necessary-preference-can-guide-improvement-without-a-global-measure.md) — mechanism: one formal comparison across compatible measures without collapsing trade-offs into one score
 - [Reversibility can favor a change by limiting future loss](./reversibility-can-favor-a-change-by-limiting-future-loss.md) — extends: how bounded trials handle candidates whose local comparison stays open

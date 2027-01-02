@@ -44,7 +44,7 @@ Compare the same case with and without a suspect entry. If outcomes vary, repeat
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the learning process whose scaling depends on store debuggability
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the learning process whose scaling depends on store debuggability
 - [The readable-artifact loop is the tractable unit for continual learning](./readable-artifact-loop-is-the-tractable-unit-for-continual-learning.md) — contrasts: validation radius is the forward problem of what an edit might break; credit assignment is the inverse problem of what caused a failure
 - [Revision guided by rationale needs faithfulness, not just legibility](./revision-guided-by-rationale-needs-faithfulness-not-just-legibility.md) — grounds: why traces of loaded prose are weaker than deterministic stack traces
 - [Pre-inspection dependency structure is conjectured to predict where local reading is accurate](./pre-inspection-dependency-structure-predicts-accurate-local-reading.md) — mechanism: conjectured condition under which backward localization stays within one block and its interfaces; implicit prose coupling is its at-risk case in a mixed store

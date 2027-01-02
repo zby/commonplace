@@ -87,7 +87,7 @@ Three readings follow from the table.
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: supplies the three functions these readings diagnose, and the criterion that makes an unconditional trigger not an evaluator
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: supplies the three functions these readings diagnose, and the criterion that makes an unconditional trigger not an evaluator
 - [Self-improving system](./definitions/self-improving-system.md) — grounds: supplies the architecture-neutral causal anatomy and establishes why a direct update does not require a reject-capable gate
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — grounds: the effective-update-space notion that "frozen" names, and why improvement inside a boundary does not test the boundary
 - [Revising an improvement objective is licensed from outside it or is not improvement](./revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: the level argument behind "fixed one level up" — the criterion governing an unfreeze cannot come from inside the function being unfrozen

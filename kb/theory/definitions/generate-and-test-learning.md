@@ -91,7 +91,7 @@ Candidates may come from outside the boundary; the test is the step that must si
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the anatomy of the loop and its boundary cases
+- [Anatomy of the generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the anatomy of the loop and its boundary cases
 - [Generate-and-test learning needs only a local comparison](../generate-and-test-learning-needs-only-a-local-comparison.md) — extends: why evaluation needs only a local comparison among reached candidates, with or without a global value function
 - [Defining improvement for open-ended work](../defining-improvement-for-open-ended-work.md) — grounds: what a claim of improvement requires when no single score settles the choice
 - [Necessary preference can guide improvement without a global measure](../necessary-preference-can-guide-improvement-without-a-global-measure.md) — mechanism: one formal comparison across compatible measures

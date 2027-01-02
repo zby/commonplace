@@ -15,6 +15,6 @@ Reuse avoids repeating candidate generation and evaluation. Why the selected pro
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: testing and retention supply two distinct functions in the selection claim
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: testing and retention supply two distinct functions in the selection claim
 - [Commitment, not derivation, creates new ground truth](./commitment-not-derivation-creates-new-ground-truth.md) — mechanism: accepting one underdetermined candidate commits a choice that its precursor does not determine
 - [LLM recompute cost inverts the store-vs-recompute default](./llm-recompute-cost-inverts-the-store-vs-recompute-default.md) — extends: reusing the selected procedure avoids repeating an expensive generation-and-evaluation step

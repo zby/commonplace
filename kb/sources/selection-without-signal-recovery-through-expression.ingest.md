@@ -61,11 +61,11 @@ Finally, the study tests operator performance, not philosophical commitments in 
 
 ## Recommended Next Action
 
-Update [Generate-and-test learning requires search, evaluation, and operative retention](../theory/anatomy-of-the-generate-and-test-learning-loop.md) with this finite-pool code-generation example under its search-range claim, preserving the frozen-generator and finite-budget scope and explicitly excluding any demonstrated cross-task retention.
+Update [Anatomy of the generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md) with this finite-pool code-generation example under its search-range claim, preserving the frozen-generator and finite-budget scope and explicitly excluding any demonstrated cross-task retention.
 
 ---
 
 Relevant Notes:
 
 - [Original paper](https://arxiv.org/abs/2606.16999) — derived-from: primary source for the reported experiment and its statistical qualifications
-- [Generate-and-test learning requires search, evaluation, and operative retention](../theory/anatomy-of-the-generate-and-test-learning-loop.md) — is-evidence-for: finite-pool coverage constrains selection independently of evaluation strength
+- [Anatomy of the generate-and-test learning loop](../theory/anatomy-of-the-generate-and-test-learning-loop.md) — is-evidence-for: finite-pool coverage constrains selection independently of evaluation strength

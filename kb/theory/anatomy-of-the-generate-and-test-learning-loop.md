@@ -1,22 +1,24 @@
 ---
-description: "Generate-and-test learning — candidates generated, evaluated with possible non-adoption, and accepted changes made operative — requires search, reject-capable evaluation, and operative retention"
+description: "Takes the generate-and-test learning loop apart into search, evaluation and operative retention: what each function does at minimum, how each fails, why none needs reflection, and Ashby's Homeostat as the worked degenerate case"
 type: types/note.md
-traits: [title-as-claim, has-external-sources]
+traits: [has-external-sources]
 tags: [self-improving-systems, improvement-loop, learning-theory]
 ---
 
-# Generate-and-test learning requires search, evaluation, and operative retention
+# Anatomy of the generate-and-test learning loop
+
+> TODO! split this note: give the Homeostat analysis its own claim note, move the reflection-independence point to the reflection cluster, and keep a short anatomy of the three functions here.
 
 <!-- Maintenance: apply the [loop checks](./definitions/generate-and-test-learning-checks.md)
 when revising the mechanism or its boundary. -->
 
-A **generate-and-test learning loop** generates candidate changes, evaluates them with a possibility of rejection and makes accepted changes operative. It is the mechanism of [generate-and-test learning](./definitions/generate-and-test-learning.md). Describing an update as a choice among alternatives does not establish that this loop runs. In a **direct update**, evidence determines the change without a proposal facing rejection. A direct update that is retained and used is the degenerate case of generate-and-test learning: its test is a no-operation. This note describes the unqualified case, in which a test can reject. A [self-improving system](./definitions/self-improving-system.md) needs changes responsive to evidence bearing on an improvement objective, not necessarily a generate-and-test learning loop.
+A **generate-and-test learning loop** generates candidate changes, evaluates them with a possibility of rejection and makes accepted changes operative. It is the mechanism of [generate-and-test learning](./definitions/generate-and-test-learning.md). That definition states what counts as a test, which cases are degenerate and what is not learning. This note takes the loop apart in the unqualified case, where a test can reject. A [self-improving system](./definitions/self-improving-system.md) needs changes responsive to evidence bearing on an improvement objective, not necessarily a generate-and-test learning loop.
 
 A generate-and-test learning loop requires three functions: **search** brings a candidate change into consideration, **evaluation** supplies grounds for accepting or rejecting it, and **operative retention** preserves an accepted change with behavioral authority. Remove any one and the loop does not close — a change nobody proposed, nobody could reject, or nobody will ever act on. Without retention nothing is learned. With retention but without possible rejection, a change the system produced is only the degenerate case.
 
 The loop is therefore narrower than self-modification. A blind, accidental, or unconditional rewrite may change later behavior without applying any criterion; a transient rewrite may fail to preserve the result. Both can count as self-modification, but neither closes a generate-and-test learning loop. Conversely, the three functions can close the loop in a system that is not reflective at all.
 
-A terminology note: the concept descends from Ashby's **adaptation** — his ultrastable system, examined below, is the conceptual ancestor even though it is a degenerate case — but it is named for what the loop does rather than by his word for it. Everyday adaptation is transient compensation, an eye adjusting to the dark, and retains nothing; retention is one of the three requirements. Where this note says *adaptation* or *adaptive*, it means Ashby's phenomenon. The architecture described here is named **generate-and-test learning** throughout.
+A terminology note: the concept descends from Ashby's **adaptation** — his ultrastable system, examined below, is the conceptual ancestor even though it is a degenerate case — but it is named for what the loop does rather than by his word for it. Everyday adaptation is transient compensation, an eye adjusting to the dark, and retains nothing; retention is one of the three requirements. Where this note says *adaptation* or *adaptive*, it means Ashby's phenomenon.
 
 A [reflective system](./definitions/reflective-system.md) supplies one possible causal path into this loop. Through **intercession** — an operation that changes the system through its causally connected self-representation — it can modify a represented aspect of itself. Making that path available does not itself provide search, evaluation, or retention.
 
@@ -26,10 +28,10 @@ Reflective change also need not pass a test. A directly determined update can la
 
 Search brings an unrealized change under consideration. It may include:
 
-- detecting a problem, opportunity, or adaptation signal;
-- selecting the aspect and operation to change;
-- generating one or more candidates;
-- allocating effort and deciding when to stop or escalate.
+- Detecting a problem, an opportunity, or evidence that a change may be needed.
+- Selecting the aspect and operation to change.
+- Generating one or more candidates.
+- Allocating effort and deciding when to stop or escalate.
 
 At minimum, search must produce a candidate from a space in which other possible changes remain unrealized. It need not compare several candidates at once or operate autonomously. A maintainer may choose the problem, a model may draft a candidate, and a script may enumerate alternatives within one declared socio-technical loop. Assigning those functions establishes the loop's boundary; it does not make the loop reflective.
 
@@ -43,11 +45,9 @@ Holding the generator and its inputs fixed, a more accurate verdict cannot add a
 
 ## Evaluation determines which changes may remain operative
 
-Evaluation judges whether a proposed or already applied change makes later work better. A check on a necessary condition, such as syntax, viability or feasibility, counts as a first filter: it refuses candidates that cannot make later work better and shows nothing about the rest. Its result must be able to affect selection, rollback, or continued retention. Evaluation is non-vacuous only if some possible result permits rejection: an unconditional trigger is not an evaluator merely because it precedes a transition, and a conditional trigger whose only effect is to launch the next variation is not one either. The verdict must control an operation distinct from producing the next candidate — select, discard, block, roll back — so that rejecting a change and merely changing again are different events in the mechanism.
+Evaluation judges whether a proposed or already applied change makes later work better. The [definition](./definitions/generate-and-test-learning.md) states what counts: the verdict can reject, a first filter counts, and a trigger does not. One condition carries the analysis below. The verdict must control an operation distinct from producing the next candidate — select, discard, block, roll back — so that rejecting a change and merely changing again are different events in the mechanism.
 
 Ask what the verdict controls. A validator can block a patch. A ranking can rule out one checkpoint even if a replacement must win. Neither multiple measures nor a separate actor or stage is required. A single judgment that an observation is worth recording can decide whether to record it. By contrast, five bug reports may trigger drafting a rule without evaluating the text that gets installed.
-
-The rejection test concerns the proposals the decision is specified to handle. Suppose installation requires compiler approval and the compiler can reject source text with syntax errors. That satisfies the rejection condition even if the current generator guarantees valid syntax. The check cannot filter this generator's output. A history of successful compilations alone does not establish that guarantee. If the interface itself admits only syntactically valid programs, a syntax check alone cannot reject anything in its domain and fails the test.
 
 **Oracle** is shorthand for the component or procedure that supplies the evidence or judgment. It may be a proof system, test, validator, empirical measurement, rubric, model evaluator, human review, or some combination. The [oracle-strength spectrum](./oracle-strength-spectrum.md) grades these mechanisms, while [the boundary of automation is the boundary of verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) explains why constructing an adequate oracle is often harder than generating candidates.
 

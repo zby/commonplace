@@ -37,6 +37,6 @@ Relevant Notes:
 
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — grounds: why actor allocation is reported separately from the pathway's reflectivity
 - [Self-improving system](../definitions/self-improving-system.md) — defined-in: the definition this trace is read against
-- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the search/evaluation/retention grid used here
+- [Anatomy of the generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the search/evaluation/retention grid used here
 - [warranted autonomy is bounded by oracle domain](../warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: why the human gates sit where the oracle runs out
 - [Indexes lower recall when they suppress retrieval that would find more](../indexes-lower-recall-when-they-suppress-retrieval-that-would-find-more.md) — grounds: the improvement objective the loop aims at

@@ -27,7 +27,7 @@ A count would also erase a real difference in stakes even where decompositions d
 Relevant Notes:
 
 - [Methodological and computational closure track different changes](./methodological-and-computational-closure-track-different-changes.md) — grounds: actor allocation, the per-function, non-scalar autonomy profile this note takes as its starting point and finds insufficient for comparison
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the function list that happens to be shared across the systems the grounding note already compares
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the function list that happens to be shared across the systems the grounding note already compares
 - [Self-improving system](./definitions/self-improving-system.md) — grounds: the declared-boundary relativity the allocation profile inherits from membership
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — contrasts: that note bounds how much evaluation autonomy can be trusted; this note is about whether autonomy can be measured or compared at all
 - [False-positive generation is filtered; false-positive acceptance becomes operative](./false-positive-generation-is-filtered-before-retention.md) — grounds: the search/evaluation stakes asymmetry a bare function count would erase

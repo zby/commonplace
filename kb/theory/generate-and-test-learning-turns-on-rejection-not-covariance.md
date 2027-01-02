@@ -110,7 +110,7 @@ Four qualifications apply.
 Relevant Notes:
 
 - [Generate-and-test learning](./definitions/generate-and-test-learning.md) — defined-in: the class of learning whose rejection requirement is compared here with other senses of selection
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: rejection as an operation distinct from producing the next candidate, and the Homeostat as a degenerate case
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: rejection as an operation distinct from producing the next candidate, and the Homeostat as a degenerate case
 - [Generate-and-test learning needs only a local comparison](./generate-and-test-learning-needs-only-a-local-comparison.md) — extends: what the evaluation must compare, where this note says what it may examine
 - [The self-improving-system definition classifies its boundary cases without ad hoc exceptions](./the-self-improving-system-definition-classifies-its-boundary-cases.md) — grounds: the biological-lineage row, whose placement this note narrows to establishment and loss of variants
 - [Gödel machines are a proof-governed case of reflective self-modification](./goedel-machines-are-a-proof-governed-case-of-self-modification.md) — exemplifies: evaluation that examines the candidate before any use

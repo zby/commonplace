@@ -28,7 +28,7 @@ These are distinctions among jobs, not evidence for three independent model facu
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: why a loop with an automatic test still performs generate-and-test learning
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: why a loop with an automatic test still performs generate-and-test learning
 - [Semantic work can be relocated, not eliminated](./semantic-work-can-be-relocated-but-not-eliminated.md) — grounds: why a demand on the loop need not be a demand on its base model
 - [Diagnostic richness constrains outer-loop learning quality](./diagnostic-richness-constrains-outer-loop-learning-quality.md) — grounds: which failure distinctions a proposer can recover from a trace
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — extends: how to compare candidates when no encoded rule settles their trade-off

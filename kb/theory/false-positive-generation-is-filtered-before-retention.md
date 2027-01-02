@@ -66,7 +66,7 @@ False-positive generation is caught by machinery already running in the loop, at
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loop whose functions this claim distinguishes, and the search-range-versus-oracle-strength point it extends
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: the loop whose functions this claim distinguishes, and the search-range-versus-oracle-strength point it extends
 - [Self-improving system](./definitions/self-improving-system.md) — extends: tells the autonomy gradient which function to climb first, and why the other must be bought
 - [The boundary of automation is the boundary of verification](./the-boundary-of-automation-is-the-boundary-of-verification.md) — mechanism: why evaluation is the bounded function and its errors are the permanent ones
 - [Maintenance capacity must match harmful-artifact inflow](./maintenance-capacity-must-match-harmful-artifact-inflow.md) — evidenced-by: the capacity failure that automated search produces when evaluation cannot neutralize the harmful candidates it admits

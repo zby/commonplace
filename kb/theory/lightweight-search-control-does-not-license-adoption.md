@@ -36,7 +36,7 @@ a change operative.
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates bringing a candidate into consideration from accepting it
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — grounds: separates bringing a candidate into consideration from accepting it
 - [Operative change](./definitions/operative-change.md) — defined-in: supplies the horizon-relative behavioral threshold that lightweight search control cannot cross by itself
 - [Backtracking keeps lightweight search control provisional](./backtracking-keeps-lightweight-search-control-provisional.md) — mechanism: explains how restoring an earlier usable state prevents a branch trial from becoming a de facto adoption
 - [A search controller is tested by what it brings to stronger evaluation](./a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) — extends: gives the distributional evaluation appropriate to a controller whose judgments do not claim acceptance authority

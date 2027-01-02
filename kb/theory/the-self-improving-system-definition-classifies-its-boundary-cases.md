@@ -50,5 +50,5 @@ Relevant Notes:
 - [Behavior-determining organization](./definitions/behavior-determining-organization.md) — grounds: the clause doing most of the excluding — work products and episode state fall here
 - [Operative change](./definitions/operative-change.md) — grounds: the horizon-relative persistence-plus-authority clause
 - [Evidence bearing on an improvement objective](./definitions/evidence-bearing-on-an-improvement-objective.md) — grounds: the clause that excludes accident and admits gateless adaptation
-- [Generate-and-test learning requires search, evaluation, and operative retention](./anatomy-of-the-generate-and-test-learning-loop.md) — contrasts: the generating and testing that the answer-refinement case has without retention beyond the episode
+- [Anatomy of the generate-and-test learning loop](./anatomy-of-the-generate-and-test-learning-loop.md) — contrasts: the generating and testing that the answer-refinement case has without retention beyond the episode
 - [A retrieval miss is a local reflective-path failure](./a-retrieval-miss-is-a-local-reflective-path-failure.md) — extends: why the memory-updating case's local weak point is consumption, not capture

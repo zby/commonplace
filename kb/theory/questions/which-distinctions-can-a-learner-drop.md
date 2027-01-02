@@ -45,7 +45,7 @@ The learning question was prompted by Khai Loong Aw’s [*What Would You Encode 
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: reject-capable proposal and evaluation loop that Commonplace runs over external artifacts rather than direct weight steps
+- [Anatomy of the generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — grounds: reject-capable proposal and evaluation loop that Commonplace runs over external artifacts rather than direct weight steps
 - [Addressable theory](../definitions/addressable-theory.md) — defined-in: theory whose assumptions and scope conditions can be inspected and revised individually
 - [Representational form](../definitions/representational-form.md) — defined-in: distinguishes consumer paths with explicit rule units from distributed-parametric combinations
 - [When do we need decomposability?](./when-do-we-need-decomposability.md) — contrasts: asks when bounded agents and inspectors need block-and-interface partitions rather than dense learned approximations

@@ -41,6 +41,6 @@ The evidence does **not** need to appear in a separate evaluator component. In d
 Relevant Notes:
 
 - [Self-improving system](./self-improving-system.md) — defined-in: the definition whose evidence-responsiveness clause this term sharpens
-- [Generate-and-test learning requires search, evaluation, and operative retention](../anatomy-of-the-generate-and-test-learning-loop.md) — extends: the subtype where the evidence is consumed by an explicit evaluator
+- [Anatomy of the generate-and-test learning loop](../anatomy-of-the-generate-and-test-learning-loop.md) — extends: the subtype where the evidence is consumed by an explicit evaluator
 - [Oracle strength spectrum](../oracle-strength-spectrum.md) — extends: grades what different evidence suppliers can establish, where an evaluator exists to consume them
 - [Self-improvement is relative to a declared objective](../self-improvement-is-relative-to-a-declared-objective.md) — extends: why causal shaping needs independent specifiability beside it, and what the objective's declared standing adds to the attribution
