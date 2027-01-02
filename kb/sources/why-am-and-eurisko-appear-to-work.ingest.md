@@ -27,7 +27,20 @@ Lenat and Brown argue that AM's productive discovery of mathematical concepts di
 
 ## Quotes
 
-No source quotes have been retained yet.
+> Other heuristics evaluated those discoveries for utility and 'interestingness', and they were added to AM'S vocabulary of concepts.
+> --- `kb/sources/.snapshots/why-am-and-eurisko-appear-to-work.md` @ `sha256:739e4da38125fd168d758a6d0527aa59bb9dcf286e162b4543a3b0dcf4969804` — §1 Introduction
+
+> But no such deep relationship existed between LISP and Heuretics, and when the basic automatic programming (mutations) operators were applied to viable, useful heuristics, they almost always produced useless (often worse than useless) new heuristic rules.
+> --- `kb/sources/.snapshots/why-am-and-eurisko-appear-to-work.md` @ `sha256:739e4da38125fd168d758a6d0527aa59bb9dcf286e162b4543a3b0dcf4969804` — §3
+
+> Syntactic mutation of such tiny LISP programs led to meaningful, related LISP programs, which in turn were often the characteristic function for some meaningful, related math concept. But taking a two-page program (as many of the AM heuristics were coded) and making a small syntactic mutation is doomed to almost always giving garbage as the result.
+> --- `kb/sources/.snapshots/why-am-and-eurisko-appear-to-work.md` @ `sha256:739e4da38125fd168d758a6d0527aa59bb9dcf286e162b4543a3b0dcf4969804` — §3
+
+> Its task is to learn new heuristics the same way it learns new math concepts. For four years, that effort achieved mediocre results. Gradually, the way we represented heuristics changed, from two opaque lumps of LISP code (a one-page long IF slot and a one-page long T H E N slot) into a new language in which the statement of heuristics is more natural
+> --- `kb/sources/.snapshots/why-am-and-eurisko-appear-to-work.md` @ `sha256:739e4da38125fd168d758a6d0527aa59bb9dcf286e162b4543a3b0dcf4969804` — §4 Better Representations
+
+> By employing this new language of specialized If- and Then-slots, the old property that AM satisfied fortuitously is once again satisfied: the primitive syntactic mutation operators usually now produce meaningful semantic variants of what they operate on.
+> --- `kb/sources/.snapshots/why-am-and-eurisko-appear-to-work.md` @ `sha256:739e4da38125fd168d758a6d0527aa59bb9dcf286e162b4543a3b0dcf4969804` — §4 Better Representations
 
 ## Connections Found
 

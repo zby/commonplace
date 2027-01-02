@@ -86,6 +86,27 @@ Weng calls revising a program’s decision rules directly in response to feedbac
 > If I could formalize how a Heuristic AGI behaves, I could explain why it did something and check whether it followed the rules I gave it, which should make it easier to align.
 > --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:610-610` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
 
+> Come to think of it, how did I get from “I can’t imagine a coding agent writing this” to “code can’t express this”? As far as I can tell, Python hasn’t gotten any more expressive in the last six months.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:486-486` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> ImageNet suggests that as the agents writing the code get smarter, we can start to solve problems I’d thought would be really hard to tackle with heuristics.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:488-488` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> To have Astra write a new program, start a separate session for each letter. 6.3 Astra wrote the initial ImageNet classifier from scratch. Z won the first round and became the starting point for the second. U won the second round and scored 66.0% in the article.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:636-636` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> <th>Experiment</th> <th>Prompt</th> <th>Skill</th>
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:640-642` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8` — column headers of the A.1 "Prompts and skills" table
+
+> <td>6.3 Astra · Round 2</td> <td><a href="https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md">S, T</a></td> <td><a href="https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md">Original</a></td>
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:666-668` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8` — first three cells of the row for round-two sessions S and T
+
+> <td>6.3 Astra · Round 2</td> <td><a href="https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised.md">R, U</a></td> <td><a href="https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised/explore-policy/SKILL.md">Revised</a></td>
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:672-674` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8` — first three cells of the row for round-two sessions R and U
+
+> We can take this a step further and look at prompts, skills, and model weights the same way. Say I want Codex to run the tests after every code change. I can put that rule in the prompt, write it into a skill, or use RL to train it into the model’s weights. I’d expect the same behavior in all three cases.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:511-511` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
 ## Connections Found
 
 Weng’s classifier illustrates [two distinct questions](../theory/the-bitter-lesson-selects-production-methods-not-representational.md). How did the system acquire the rule? What is its [representational form](../theory/definitions/representational-form.md) — what does it state directly and how does the program use it? Weng credits the coding agent with the second check. The selected code explicitly restricts which scores a fitted model can adjust. The account does not say whether that restriction was already in place when the selection rounds began.

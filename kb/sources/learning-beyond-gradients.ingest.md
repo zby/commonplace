@@ -47,6 +47,31 @@ Weng calls the process of using a coding agent to revise software from experienc
 > An HS that only grows and never compresses will keep increasing coupling complexity until it exceeds maintenance capacity.
 > --- `kb/sources/.snapshots/learning-beyond-gradients.md:197-197` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669` — HS = heuristic system; last of Weng's "working hypotheses"
 
+> After more iteration with Codex, I started calling this process <strong>Heuristic Learning (HL)</strong>
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:78-78` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
+
+> Its feedback is consumed by a coding agent, and can come from environment reward, test cases, logs, videos, replays, or human feedback.</li>
+> <li>Its updates do not use backpropagation. The coding agent directly edits policies, state detectors, tests, configuration, or memory.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:82-83` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669` — "Its" = HL; two adjacent items of the defining list
+
+> HL is the learning and update process. The object maintained by HL over time can be called a <strong>Heuristic System (HS)</strong>.</li>
+> <li>An HS is more than an isolated <code>policy.py</code>. It contains at least a programmatic policy, state representation, feedback channels, experiment records, replays or tests, memory, and an update mechanism executed by a coding agent.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:84-85` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
+
+> If HL has ancestors, they are expert systems and rule systems. Before coding agents, their maintenance cost was brutal.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:139-139` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
+
+> The problem was not that heuristics were useless. The problem was that humans could not afford to keep maintaining them.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:146-146` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
+
+> HL can forget too, just in a more engineering-shaped way:</p>
+> <ul>
+> <li>A new rule fixes one failure mode and breaks an old scenario.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:160-162` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669` — first of five listed ways
+
+> So HL does not automatically solve Continual Learning. It turns "avoiding forgetting" into a more engineering-oriented problem.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:168-168` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
+
 ## Connections Found
 
 Breakout illustrates [diagnostic richness](../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md): scores rank controllers, but video and recent steps suggested why accurate returns stopped producing points. Inspecting the failure, revising a rule and testing it in later trials illustrates a mechanism for [learning with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md). The code carries the repair without requiring a model update. The report does not verify identical weights across edits or show continued adaptation after deployment.

@@ -27,7 +27,17 @@ GEPA optimizes prompts in compound AI systems by giving a reflection model the c
 
 ## Quotes
 
-No source quotes have been retained yet.
+> From the execution traces, GEPA extracts the module’s inputs, outputs, and reasoning, and calls the feedback function µf , which returns a numeric score and text feedback including details about the evaluation (like compiler error messages, failed rubrics, etc.). GEPA selects the module (among the |M | modules that the language program contains) to be updated based on a policy (round-robin), and a reflection LM is then shown the (current prompt, language program trajectory, score, feedback) with the task to reflectively attribute successes or failures to prompt
+> --- `kb/sources/.snapshots/gepa-reflective-prompt-evolution.md` @ `sha256:4e3fa73565c29265b5eb7862b1ca736a0cb09bbb554906e46c9947d5a7d80d12` — Section 3, “Reflective Prompt Mutation,” PDF page 5; the sentence continues after a page break in the next quote
+
+> elements and propose revised instructions. The updated module, with the rest of the language program, is evaluated again on the minibatch, and if the score improves, then the new program is added to the candidate pool.
+> --- `kb/sources/.snapshots/gepa-reflective-prompt-evolution.md` @ `sha256:4e3fa73565c29265b5eb7862b1ca736a0cb09bbb554906e46c9947d5a7d80d12` — Section 3, “Reflective Prompt Mutation,” PDF page 6; continuation of the previous quote
+
+> GEPA begins with a candidate pool P containing only the base system, where each candidate is a concrete instantiation of ⟨Π, Θf rozen ⟩Φ . It then enters an optimization loop, repeatedly proposing new candidates until the evaluation budget is exhausted. Candidates are derived from existing ones via reflective mutation or crossover, guided by feedback from rollouts,
+> --- `kb/sources/.snapshots/gepa-reflective-prompt-evolution.md` @ `sha256:4e3fa73565c29265b5eb7862b1ca736a0cb09bbb554906e46c9947d5a7d80d12` — Section 3, “Genetic Optimization Loop,” PDF page 4
+
+> (iii) if it outperforms its parent(s), adds it to P with ancestry records and evaluate on Dpareto , the validation set used for selection.
+> --- `kb/sources/.snapshots/gepa-reflective-prompt-evolution.md` @ `sha256:4e3fa73565c29265b5eb7862b1ca736a0cb09bbb554906e46c9947d5a7d80d12` — Section 3, “Genetic Optimization Loop,” PDF page 5
 
 ## Connections Found
 
