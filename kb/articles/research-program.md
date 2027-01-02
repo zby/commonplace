@@ -39,9 +39,9 @@ source_notes:
 
 **Suppose we never trained another language model. Could AI agents keep getting better at doing research?**
 
-[Commonplace](https://zby.github.io/commonplace/) is both a research program and the wiki and software we use to carry it out. We study how people and agents can organize research that none of them could do alone. The methods we study are the methods we use, so what we discover should make our own research better. Commonplace is meant to work the same way for a team studying another subject: part of the team’s effort goes to improving how it investigates, not only to the subject itself.
+[Commonplace](https://zby.github.io/commonplace/) is both a research program and the wiki and software we use to carry it out. We study how people and agents can organize inquiry that none of them could do alone. Because we use the methods we study, our findings should improve our own work. A team using Commonplace for another subject is meant to work on itself the same way.
 
-<span class="pull-quote">A research team can keep adding findings and still run its hundredth investigation no better than its first. We want each investigation to improve how the next one is run.</span>
+<p class="pull-quote">A research team can keep adding findings and still run its hundredth investigation no better than its first. We want each investigation to improve how the next one is run.</p>
 
 We’re making two bets:
 
@@ -67,7 +67,7 @@ At Commonplace, one person works with AI agents. We already have more investigat
 
 Suppose a new finding calls into question an assumption we’ve relied on in dozens of notes. We could ask agents to review all those arguments in parallel. Each agent can [report an objection without changing the note](../reference/review-architecture.md). Who will decide which objections deserve investigation?
 
-<span class="pull-quote">If a hundred AI agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read.</span>
+<p class="pull-quote">If a hundred AI agents produce a hundred reviews and one person still has to spot the important objection, more computation may just give us more to read.</p>
 
 Agents could try to refute one another’s objections and show us which decisions we’d have to reconsider if an objection held up. They might still share a blind spot. When a mistake comes to light, could they trace why they missed it and [improve on the review methods we gave them](../theory/a-bootstrap-fits-the-bitter-lesson-only-if-learning-outgrows-it.md)? The measure of progress here is [more useful discoveries for the same human attention](../theory/increasing-computational-autonomy-relocates-human-effort.md).
 
@@ -114,7 +114,7 @@ Now return to the booking test. Imagine a new agent reads our note about the sto
 
 Suppose the team takes a perfect booking score as evidence that the director has all the information needed to plan rehearsals. The agent notices that “Yes” and “Yes. Bring one extra stool” both pass. It asks the director what difference the warning would make. “Without it, we’d turn up one stool short.”
 
-<span class="pull-quote">An AI agent that achieves a perfect score on every test may still have something important to discover: what the tests fail to measure.</span>
+<p class="pull-quote">An AI agent that achieves a perfect score on every test may still have something important to discover: what the tests fail to measure.</p>
 
 We designed the test to catch an assistant that lets a warning change the answer. In our story the agent used the same distinction to show that an assistant could pass without ever warning anyone. It found a counterexample to the team’s theory about its own test.
 
@@ -156,7 +156,7 @@ The table compares costs for one method. Our bet concerns what the team discover
 
 Sometimes training will win. Imagine a team finds a short instruction that helps agents distinguish a useful warning from a reason to change a verdict. A model developer uses the discovery to improve training. The team can now try the new model on fresh cases, with and without the instruction.
 
-<span class="pull-quote">If a new model no longer needs a written instruction to avoid a mistake, we can retire the instruction. We should keep the test that told us when to stop.</span>
+<p class="pull-quote">If a new model no longer needs a written instruction to avoid a mistake, we can retire the instruction. We should keep the test that told us when to stop.</p>
 
 Agents directing their own research might revise particular tests too often to justify training on each version. They might also discover a general skill worth training across thousands of investigations. A model that spots a misleading score on its own might beat one that has to find the right advice in a growing library.
 
