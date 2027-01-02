@@ -22,7 +22,7 @@ This [GECCO 2007 paper](https://gpbib.pmacs.upenn.edu/gecco2007/docs/p1636.pdf) 
 
 ## Summary
 
-Even large random Boolean trees often compute functions expressible by short formulas. Looks’s semantic sampler combines simplified fragments to produce roughly equal numbers of distinct formulas at each size without consulting task fitness. In separate sampling trials, nearly every formula computed a different function at six or more input variables (§3.3, Fig. 4). For genetic programming with AND, OR and NOT, Looks compared semantic sampling with ramped half-and-half, a conventional tree initializer that rejected syntactic duplicates. With mean initial tree size approximately matched, semantic sampling led on mean best fitness at generation 10 in every reported parity and multiplexer comparison. By generation 50 the gaps were generally smaller and often inconclusive.
+Moshe Looks studies how the initial choice of Boolean formulas affects search in genetic programming (GP). His semantic sampler builds a collection without calling the task’s fitness function. Below a threshold on the number of possible programs (C), the collection includes all minimal formulas. At larger sizes the sampler aims for at least the sample size (N) divided by the maximum formula size (n) in distinct formulas per size. Those formulas resist the sampler’s simplification rules but need not be shortest. In separate sampling trials, nearly every formula computed a different function at six or more input variables (§3.3, Fig. 4). In separate evolution experiments, Looks compared semantic sampling with ramped half-and-half, a conventional tree initializer that rejected syntactic duplicates. With mean initial tree size approximately matched, semantic sampling led on mean best fitness at generation 10 in every reported parity and multiplexer comparison. By generation 50 the gaps were generally smaller and often inconclusive.
 
 ## Contribution assessment (our opinion)
 
@@ -48,9 +48,18 @@ The practical advance is a way to vary which functions search starts with while 
 > Semantic sampling was conﬁgured (by setting n, the maximum program size) to generate a uniform distribution of program sizes (starting from a single node), such that the average tree size remained within ±2 of the average size for ramped half-and-half on all experiments.
 > --- `kb/sources/.snapshots/looks-on-the-behavioral-diversity-of-random-programs.md` @ `sha256:a944995cf6231908c883114acdfd4c4ce16b673e1c63f34c42b4bb0ac54d515b` — Evolution experiments, size control
 
+> In particular, we will consider the number of unique behaviors as a fraction of the total number of programs sampled (henceforth the behavioral diversity of a sample).
+> --- `kb/sources/.snapshots/looks-on-the-behavioral-diversity-of-random-programs.md` @ `sha256:a944995cf6231908c883114acdfd4c4ce16b673e1c63f34c42b4bb0ac54d515b` — Opening definition of behavioral diversity
+
+> An important property of the scheme is that no calls of the problem-speciﬁc ﬁtness function are required.
+> --- `kb/sources/.snapshots/looks-on-the-behavioral-diversity-of-random-programs.md` @ `sha256:a944995cf6231908c883114acdfd4c4ce16b673e1c63f34c42b4bb0ac54d515b` — Abstract, semantic sampling
+
+> Note that the cache does not store duplicate programs. After Generate(N, n) has been called, the cache will contain all minimal programs up to the largest size where there are less than C programs total. For every larger size up to n, it will contain at least N/n unique, irreducible programs.
+> --- `kb/sources/.snapshots/looks-on-the-behavioral-diversity-of-random-programs.md` @ `sha256:a944995cf6231908c883114acdfd4c4ce16b673e1c63f34c42b4bb0ac54d515b` — Generation procedure, cache contents
+
 ## Connections Found
 
-The initializer makes one [search-controller decision](../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md): which formulas enter the first fitness evaluation. The same selection and crossover rules then act on different starting populations. Counting distinct functions at the start would miss how the ranking by fitness changes as evolution proceeds.
+The initializer makes one [search-controller decision](../theory/a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md): which formulas enter the first fitness evaluation. The same selection and crossover rules then act on different starting populations. Counting distinct functions at the start would miss how much the early fitness advantage shrinks.
 
 ## Learning Claims (our opinion)
 
@@ -65,9 +74,9 @@ A [theory builder](../theory/definitions/theory-builder.md) acts on stated conte
 
 ## Limitations (our opinion)
 
-The diversity plots use uniform random trees as the baseline, not the duplicate-rejecting initializer used in evolution. Heuristic simplification guarantees neither shortest formulas nor unique functions. Matching mean tree size within two nodes leaves the size distribution and subtree composition free to differ. The trials do not isolate diversity as the cause of the early advantage. Only initialization changed, so they also do not test removing behavioral duplicates during evolution.
+The diversity plots use uniform random trees as the baseline, not the duplicate-rejecting initializer used in evolution. Matching mean tree size within two nodes leaves the size distribution and subtree composition free to differ. The trials do not isolate diversity as the cause of the early advantage. Only initialization changed, so they also do not test removing behavioral duplicates during evolution.
 
-As in [learning inside a fixed decomposition](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), the comparison does not test the rules held fixed: tournament selection, 90% crossover and 10% elitism. Equal generation counts need not mean equal elapsed time because simplification adds work. The paper reports success rates and computational effort only as point estimates.
+As in [learning inside a fixed decomposition](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), the comparison does not test the rules held fixed: tournament selection, 90% crossover and 10% elitism. Equal generation counts need not mean equal elapsed time because simplification adds work.
 
 ## Recommended Next Action
 
