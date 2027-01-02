@@ -22,7 +22,15 @@ The most useful evidence came from cases in which *the same earlier work* had di
 
 These contrasts change what we should expect under specific conditions. They do not establish how often checking dominates the cost of improvement, or whether constructing programs scales better than fitting weights. See the [comparison](./comparison.md) for the populations and competing explanations.
 
-**Next:** Look for histories of requested changes, including those declined, abandoned or postponed. Did a learner get better at checking changes, or did it select changes it could already check cheaply? Separate the cost of finding a solution from the cost of showing that it preserves earlier successes.
+## Fifth pass summary
+
+**[Which improvements became worth attempting?](./selection.md)** Checking a design can suggest what to build. The SCION team credits work on a proof with suggesting a stronger protection that developers implemented. In seL4, knowledge from verification shortened one patch, while expected proof costs discouraged another improvement.
+
+Cheaper checks could expand the work a learner attempts, or draw effort away from important changes outside the family it knows how to check. More trials inside that family do not distinguish the two. The [METR recount](./selection.md#appendix-completion-after-submission) shows how a comparison of completion rates can change with the developers represented.
+
+**Next:** Follow a previously stalled request across a change in how a team checks its work. Did the new reasoning make the old solution acceptable, suggest a new one, or leave the request untouched? Track what happened to other demands under the same budget.
+
+**[What to update in the research program and supporting notes](./ledger.md#which-existing-texts-should-change).** Keep the two bets. Ask how retaining a method changes which questions the team pursues and therefore how often it uses that method.
 
 The [renewal investigation](./renewal.md) continues the [scaling inquiry](./scaling-plan.md). The [working argument](./argument.md) and [selection decisions](./decisions.md) record earlier drafts, now superseded by the library notes. See the [integration plan](./plan.md), [thread map](./threads.md) and [ledger](./ledger.md#third-pass-two-opposing-pressures) for review obligations, prior coverage and evidence. Keep raw runs in workflow state.
 

@@ -38,6 +38,24 @@ Wright calls a change large-scale when its parts serve one purpose but cannot pr
 > In the end, we were able to finally remove <code>scoped_ptr</code> by first making it a type alias of <code>std::unique_ptr</code> and then performing the textual substitution between the old alias and the new, before eventually just removing the old <code>scoped_ptr</code> alias.
 > --- `kb/sources/.snapshots/google-large-scale-changes.md` @ `sha256:3c60eeb33f674b217db38f0ff1046439761506b2187a9295332d1382646c339e` — Ch. 22, scoped_ptr case
 
+> As our experience with such changes has increased and the cost of LSCs has dropped, the threshold for approval has as well.
+> --- `kb/sources/.snapshots/google-large-scale-changes.md` @ `sha256:3c60eeb33f674b217db38f0ff1046439761506b2187a9295332d1382646c339e` — Ch. 22, note 13, approval threshold
+
+> one of these header files was named <em>stl_util.h</em> and another was named <em>map-util.h</em> (note the different separators in the file names).
+> --- `kb/sources/.snapshots/google-large-scale-changes.md` @ `sha256:3c60eeb33f674b217db38f0ff1046439761506b2187a9295332d1382646c339e` — Filling Potholes, naming difference
+
+> the maturity of our LSC tooling and process enabled us to do it with just a couple weeks’ worth of background-task effort. Library authors could find and apply this change en masse without having to bother end users of these files, and we were able to quantitatively reduce the number of build failures caused by this specific issue.
+> --- `kb/sources/.snapshots/google-large-scale-changes.md` @ `sha256:3c60eeb33f674b217db38f0ff1046439761506b2187a9295332d1382646c339e` — Filling Potholes, effort and reported result
+
+> As the ability to make changes across our entire codebase has improved, the diversity of changes has also expanded, and we can make some engineering decisions knowing that they aren’t immutable in the future.
+> --- `kb/sources/.snapshots/google-large-scale-changes.md` @ `sha256:3c60eeb33f674b217db38f0ff1046439761506b2187a9295332d1382646c339e` — Filling Potholes: which work becomes possible
+
+> As Google’s LSC tooling improved, it became easier to generate a large number of changes very cheaply, and it became equally easy for a single engineer to impose a burden on a large number of reviewers across the company.
+> --- `kb/sources/.snapshots/google-large-scale-changes.md` @ `sha256:3c60eeb33f674b217db38f0ff1046439761506b2187a9295332d1382646c339e` — Authorization, reviewer burden
+
+> There are obvious technical costs here in terms of compute and storage, but the human costs in time to review a change far outweigh the technical ones.
+> --- `kb/sources/.snapshots/google-large-scale-changes.md` @ `sha256:3c60eeb33f674b217db38f0ff1046439761506b2187a9295332d1382646c339e` — Note 10, cost comparison
+
 ## Connections Found
 
 When a new capability requires replacing a shared KB format, which readers and records must change together to keep existing tasks working throughout the migration? This question addresses the cost of replacement in [the distinction between adoption and costly structural entrenchment](../theory/current-task-fit-alone-does-not-warrant-costly-entrenchment.md).

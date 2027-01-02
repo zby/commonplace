@@ -51,6 +51,27 @@ Compared with the systems surveyed in the paper whose proofs stopped at a model 
 > resulting in extra invariants, most of which would be hard and costly to prove. We therefore accept for now that our interrupt latencies are about an order of magnitude larger than what seems achievable.
 > --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — §6.2, p. 2:51
 
+> In this phase kernel modifications were generally tested in an experimental branch of the kernel source. Committing them to the main-line kernel implies an obligation for reverification, which is only done after discussions with the verification team.
+> --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — Phase four: experimental branch
+
+> We previously reported 224 cycles [Klein et al. 2009b] for a one-way IPC for the (at the time unverified) optimised C fastpath. This figure fluctuated over time. It initially increased to 259 cycles, when the formal verification of the IPC fastpath uncovered a small number of corner-case defects. Fixing these required adding additional argument checking, leading to an increased IPC cost. Further optimisation has reduced the cycle count of the verified fastpath to 227 cycles. Our best unverified performance to date is 188 cycles.
+> --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — §7.1, performance history for inter-process communication
+
+> The gap in performance between verified and unverified is pragmatic—the IPC fastpath is generally a moving target that is dependent on the specific processor generation, and also includes several minor optimisations of varying invasiveness for usually small gains. Thus, the performance of the verified IPC fastpath lags as optimisations mature or become broadly applicable, or as a specific processor is targeted. More generally, there is a diminishing return on re-verification costs.
+> --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — §7.1, conditions for the verified version to lag
+
+> To simplify this process, we take the executable specifications of the fast path and of the relevant path of the general implementation, and show that each can be decomposed into three programs running roughly in parallel.
+> --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — §4.6, the two specifications
+
+> Once each specification is split three ways, we then show three pairwise equivalences. This takes care of most of the reordering steps in a uniform manner.
+> --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — §4.6, fastpath reordering
+
+> The largest performance optimisation that has been included in the verified version of the kernel is the fastpath, described in Section 4.6. The effort was about 5 pm, including updates to the second refinement as well as verification of the executable specification of the fastpath. This verification was conducted by one experienced engineer working part time on this project over 7 months. While that number may appear large, the optimisation in question is substantial and required developing new extensions to the verification framework.
+> --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — §7.2.4, fastpath verification effort
+
+> In one case, knowledge from invariants in the verification reduced an optimisation patch from about 20 source lines to just a single line.
+> --- `kb/sources/.snapshots/comprehensive-formal-verification-of-an-os-microkernel.md` @ `sha256:da5de1edd613c765b697d610efe06c984c2b72f74257d3f134d719067ca3d190` — §7.2.4, effect on patch size
+
 ## Connections Found
 
 The optimized message path illustrates proof reuse through [program refinement](../theory/definitions/program-refinement.md). Once the team showed that the path allowed only behaviors permitted by the old executable specification, it could reuse the proof from that specification to the abstract one (§4.6). But if a specification permits either bit as output, a program can choose the bit based on a secret and still conform (§5.3). The old proof establishes conformance, not confidentiality.

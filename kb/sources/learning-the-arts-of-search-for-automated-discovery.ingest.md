@@ -32,6 +32,18 @@ When a trial takes hours, deciding whether to repeat it can matter as much as ge
 > It can inspect any existing node to learn about the prior explored hypothesis, execution errors, and performance. Using this information, the scientist "reasons" to select the node for expansion and generates the next hypothesis. This reasoning let’s scientist judge if a poor score is the outcome of a fundamental limitation in the hypothesis or a correctable fault in its execution.
 > --- `kb/sources/.snapshots/learning-the-arts-of-search-for-automated-discovery.md:98-102` @ `sha256:dff4c206ce179ad446002b8aa57528ab4dafc367556d63a46a2788f17c2f8a35`
 
+> Figure 7: MetaMaze search trees. ARTS (top, 7 nodes) recovers from a config-truncation crash via failure attribution, then climbs 15.73 → 48.57 on a pure-MLP path – the scientist explicitly identifies recurrent memory as the missing axis at steps 2, 3 and 5 but the verbalized sampler always selects a cheaper alternative.
+> --- `kb/sources/.snapshots/learning-the-arts-of-search-for-automated-discovery.md` @ `sha256:dff4c206ce179ad446002b8aa57528ab4dafc367556d63a46a2788f17c2f8a35` — Fig. 7, MetaMaze
+
+> The o3 sampler verbalises LSTM/GRU at every step and selects it at step 1 and step 8, but the executor falls back to hp tuning each time
+> --- `kb/sources/.snapshots/learning-the-arts-of-search-for-automated-discovery.md` @ `sha256:dff4c206ce179ad446002b8aa57528ab4dafc367556d63a46a2788f17c2f8a35` — Fig. 9, ARTS-o3, conflicting account
+
+> AIRA picks LSTM at depth 1 (48.04) and never refines it. ARTS-o3 recovers from a crash via failure attribution and climbs 15.7 → 48.57 on an MLP path, but never lands LSTM. ARTS+TTT commits to the recurrent direction and reaches 53.0.
+> --- `kb/sources/.snapshots/learning-the-arts-of-search-for-automated-discovery.md` @ `sha256:dff4c206ce179ad446002b8aa57528ab4dafc367556d63a46a2788f17c2f8a35` — Fig. 9, comparison
+
+> step 0 INSPECT NONE: flatten_3d=True destroys walls/goal geometry (every 2D maze slice is vectorised before the network sees it) → add a CNN encoder [root] flatten_3d=True + MLP PPO baseline, reward 15.73 [root_0, hp] config.yaml truncated + num_train_steps= 108 , XLA crash, no score step 1 post-mortem READ src/config.yaml, src/networks.py: root_0 has no validate output to INSPECT; the only diffs vs. baseline are truncated config and num_train_steps= 108 – the CNN idea was never actually tested → implementation error, not idea failure [root_1, arch] restored steps + CNN preserving maze geometry, reward 23.03 failure-attribution decision: keep the CNN hypothesis alive; restore num_train_steps= 10M and the original config
+> --- `kb/sources/.snapshots/learning-the-arts-of-search-for-automated-discovery.md` @ `sha256:dff4c206ce179ad446002b8aa57528ab4dafc367556d63a46a2788f17c2f8a35` — Fig. 7, steps 0–1, the encoder retry
+
 ## Connections Found
 
 ARTS illustrates how [diagnostic evidence](../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md) can change [a later branch decision](../theory/failure-explanation-changes-later-branch-decisions.md). In the MetaMaze run in Figure 7, a crash left no validation output. Reading the configuration revealed a truncated file and a changed training budget. The scientist treated the proposed convolutional encoder as untested. The next attempt restored the settings and ran the encoder. The informative step was preserving the proposal while changing its test, not simply revisiting a low-ranked branch. The trace shows the sequence, not what the same agent would have done without the diagnosis.
