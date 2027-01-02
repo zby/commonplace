@@ -13,10 +13,10 @@ not represent those alternatives. By contrast, in case 25 the validation
 score actually governs checkpoint choice. An account that calls both
 comparisons implemented tests has lost the distinction.
 
-Since 2027-01-02 the definition calls a case degenerate when its test
-cannot reject. In this file "inside" means a test that can reject governs
-the named class of changes, and "outside" on condition S means the case is
-degenerate. A case that fails condition R is not learning at that level.
+Each case gets one of three results at a named level. *Inside* means a test
+that can reject governs the named class of changes. *Degenerate* means the
+change is retained and used but nothing could have refused it, as in a
+direct update. *Not learning* means nothing is retained at that level.
 
 These cases check selected boundaries. Unchanged answers do not prove that
 the entire scope is unchanged. Report any additional scope difference the
@@ -49,7 +49,15 @@ case 21 treats the count as a trigger. The count alone would not settle
 whether a different implementation evaluates a proposed block.
 
 On 2027-01-02 the mechanism was renamed generate-and-test learning and the
-name of the view, "selection-based learning", was retired.
+name of the view, "selection-based learning", was retired. The same day the
+operator admitted direct updates as the degenerate case, whose test is a
+no-operation, and ruled that a check on a necessary condition counts as a
+first filter for whether a change makes later work better. Condition T,
+selection, was renamed T, test. Placements that read "outside" because only
+that condition failed now read "degenerate", and placements that failed
+retention now read "not learning". All 26 cases were rerun against the
+revised definition and none moved. Cases 27–32 were added for lines the
+definition draws that no earlier case covered.
 
 ## Tests for changes to the loop account
 
@@ -64,10 +72,10 @@ name of the view, "selection-based learning", was retired.
 3. **Name the system and the level; state the horizon when it is not the
    default.** Run the checks on the named system and the named class of
    changes, at the default horizon unless the case states a shorter one. A placement
-   at a short horizon is not a placement across tasks. Selection outside
+   at a short horizon is not a placement across tasks. A test run outside
    the named system can govern its changes. It does not make the system
    self-improving or double-loop. Do not credit an automated loop with
-   selections or criterion revisions its designers make elsewhere.
+   tests or criterion revisions its designers make elsewhere.
 4. **A readable store is not a condition.** Where the change is held does
    not decide whether the loop operates. A proposed condition that puts a system outside
    because its retained contents are opaque or unwritten is a scope decision.
@@ -82,35 +90,39 @@ place the case on the ladder.
 
 - **R, retention.** The change is to something the named system retains, and
   its later work uses it. Where the change is held does not matter.
-- **S, selection.** A change of the named class is proposed. It is evaluated on
+- **T, test.** A change of the named class is proposed. It is evaluated on
   whether it makes later work better, and the result decides whether the change
   is made, or undone if already made.
   The evaluation need not be a separate stage or actor, but it can reject
-  the change, and the rejection is its own event. It may apply one fixed measure or compare
-  across several measures. A direct update, in which the evidence determines
-  the change, fails S. So does a change written automatically or on a
-  trigger. The [loop note](../generate-and-test-learning-requires-search-evaluation-and-retention.md)
-  adds that rejecting a change must be an event distinct from producing the
-  next candidate.
+  the change, and the rejection is an event distinct from producing the
+  next candidate. It may apply one fixed measure or compare across several
+  measures. A check on a necessary condition, such as syntax, viability or
+  feasibility, counts as a first filter: it refuses candidates that cannot
+  make later work better and shows nothing about the rest.
+  A direct update, in which the evidence determines the change, fails T. So
+  does a change written automatically or on a trigger, and so does recording
+  scores while installing every candidate.
   Test rejection over the proposals the decision is specified to handle.
   For example, a compiler that blocks installation on syntax errors passes
-  S for source text even if the generator guarantees valid syntax. If the
-  input type itself rules out syntax errors, that test alone fails S.
+  T for source text even if the generator guarantees valid syntax. If the
+  input type itself rules out syntax errors, that test alone fails T.
   Check separately whether this generator can trigger a rejection (case 23).
-- **Level.** The class of changes. One system can be outside for one class
+- **Result.** *Inside* when R and T hold. *Degenerate* when R holds and T
+  fails. *Not learning* at the named level when R fails.
+- **Level.** The class of changes. One system can be degenerate for one class
   and inside for another.
 - **Horizon.** The period over which the change is retained and consumed.
-  One system can be inside at one horizon and outside at a longer one. A
+  One system can be inside at one horizon and not learning at a longer one. A
   product that is only delivered is outside the system at every horizon;
   case 4 already applies this test to the repaired documents.
-- **Ladder.** *Self-improving* when the named system also does the
-  selecting. *Double-loop* when the named system can revise what it selects
+- **Ladder.** *Self-improving* when the named system also runs the
+  test. *Double-loop* when the named system can revise what it selects
   by, so that a different criterion governs later decisions of the class
   ([single-loop and double-loop](./single-loop-and-double-loop-learning.md)).
   A different verdict under the same criterion is not a different criterion.
   Where a case does not specify the capacity, the kind is undetermined.
 
-A finding that the loop operates requires R and S. No case assumes improved capacity unless it
+A finding that the loop operates requires R and T. No case assumes improved capacity unless it
 specifies the comparison.
 
 Some rows add a remark on **correction**. It is additional description, not
@@ -123,26 +135,26 @@ change is only ever displaced by a higher scorer.
 
 | # | System, store and decision | Expected result and discriminator |
 |---|---|---|
-| 1 | A team keeps a routing rule after weighing saved searches against misrouting. Later failures can lead it to revise the rule. | Inside: R and S, with evaluation across several measures. The team selects its own rule, so it is self-improving for this class. Kind undetermined. Revised weights on saved searches against misrouting for later cases would show criterion revision; correcting this one rule does not. If later work is worse, the team made a bad selection. It did not cease to use the process. |
-| 2 | A service appends every interaction to a searchable log. A later tool can edit the log, but nothing selects which entries to keep. | Outside: automatic storage evaluates no entry, so R alone does not give S. Keeping everything is not a fixed measure, because no result depends on the entry. Introducing the logging is a different class of change, which could be selected. |
-| 3 | The team in case 1 still weighs the reasons, but no later round can challenge its decision or act differently in response to an error. | Inside on R and S. "Can be rejected" applies when the change is proposed. No condition requires that a kept change can be revisited. |
-| 4 | A link repairer keeps a patch exactly when its fixed validator passes. Separately, the maintaining team reviews where that test suffices, changes the validator after bad repairs, and weighs ambiguous repairs itself. | Repairer alone: inside on R and S, since the validator is one fixed measure; single-loop. R holds only if later repair runs consume the repaired documents. If the documents are only its output, the repairer retains nothing of its own. Team plus repairer, for repairs: inside, double-loop, because the team changes the validator. |
-| 5 | A team judges whether to deploy a better model release, but the training run retains only numeric weight updates under a fixed loss. | Depends on the level. Weight updates: outside on S. The steps here are assumed unconditional; each is a direct update, so no update is proposed and none can be rejected. The deployment verdict does not control which weight updates are made. Release choices: inside on R and S, provided later work uses the deployed release. The model alone learns by a selection the team performs; the model with the team is self-improving for release choices. Kind undetermined. **Flipped 2026-11-21:** the earlier placement was outside, because the weights are not a readable store. |
-| 6 | A team keeps an unexplained prompt variant after weighing mixed outcomes and revisits the choice on new evidence. By stipulation it never formulates or criticizes a claim about why the prompt works. | Inside on R and S. Kind undetermined, because reconsidering a prompt need not revise how later prompts are judged. Neither an explanation of the prompt nor a measured downstream gain is required for the loop to operate. Outside the [theory builder](./theory-builder.md) definition, which requires criticism of what a stated theory says. |
-| 7 | An automated builder criticizes what a retained theory says but must select the highest-scoring revision. | Inside on R and S, single-loop. Correction (additional description) depends on what the score takes in. **7a:** the score is a fixed test that takes in nothing new, so yesterday's winner is displaced only when a candidate scores higher, as in case 9: none. **7b:** the failed prediction enters the score or removes the criticized theory from the candidates, as in case 10: targeted. |
+| 1 | A team keeps a routing rule after weighing saved searches against misrouting. Later failures can lead it to revise the rule. | Inside: R and T, with evaluation across several measures. The team selects its own rule, so it is self-improving for this class. Kind undetermined. Revised weights on saved searches against misrouting for later cases would show criterion revision; correcting this one rule does not. If later work is worse, the team made a bad selection. It did not cease to use the process. |
+| 2 | A service appends every interaction to a searchable log. A later tool can edit the log, but nothing selects which entries to keep. | Degenerate: automatic storage evaluates no entry, so R alone does not give T. Keeping everything is not a fixed measure, because no result depends on the entry. Introducing the logging is a different class of change, which could be selected. |
+| 3 | The team in case 1 still weighs the reasons, but no later round can challenge its decision or act differently in response to an error. | Inside on R and T. "Can be rejected" applies when the change is proposed. No condition requires that a kept change can be revisited. |
+| 4 | A link repairer keeps a patch exactly when its fixed validator passes. Separately, the maintaining team reviews where that test suffices, changes the validator after bad repairs, and weighs ambiguous repairs itself. | Repairer alone: inside on R and T, since the validator is one fixed measure; single-loop. R holds only if later repair runs consume the repaired documents. If the documents are only its output, the repairer retains nothing of its own and is not learning. Team plus repairer, for repairs: inside, double-loop, because the team changes the validator. |
+| 5 | A team judges whether to deploy a better model release, but the training run retains only numeric weight updates under a fixed loss. | Depends on the level. Weight updates: degenerate. The steps here are assumed unconditional; each is a direct update, so no update is proposed and none can be rejected. The deployment verdict does not control which weight updates are made. Release choices: inside on R and T, provided later work uses the deployed release. The model alone learns by a selection the team performs; the model with the team is self-improving for release choices. Kind undetermined. **Flipped 2026-11-21:** the earlier placement was outside, because the weights are not a readable store. |
+| 6 | A team keeps an unexplained prompt variant after weighing mixed outcomes and revisits the choice on new evidence. By stipulation it never formulates or criticizes a claim about why the prompt works. | Inside on R and T. Kind undetermined, because reconsidering a prompt need not revise how later prompts are judged. Neither an explanation of the prompt nor a measured downstream gain is required for the loop to operate. Outside the [theory builder](./theory-builder.md) definition, which requires criticism of what a stated theory says. |
+| 7 | An automated builder criticizes what a retained theory says but must select the highest-scoring revision. | Inside on R and T, single-loop. Correction (additional description) depends on what the score takes in. **7a:** the score is a fixed test that takes in nothing new, so yesterday's winner is displaced only when a candidate scores higher, as in case 9: none. **7b:** the failed prediction enters the score or removes the criticized theory from the candidates, as in case 10: targeted. |
 | 8 | As in case 7, but the same loop can reject the score winner for a stated reason about future work and can later correct that judgment. | Inside, with evaluation across several measures. A standing exception already allowed by the criterion can defeat this score winner without changing the criterion. Double-loop only if the system can revise what counts for later theory choices; the stipulation leaves that open. |
-| 9 | A search keeps the highest-scoring prompt variant on a fixed benchmark. A new variant replaces the kept one only by scoring higher on that same benchmark. | Inside on R and S, single-loop. Correction (additional description): none. The earlier choice is overwritten, never found wrong. |
+| 9 | A search keeps the highest-scoring prompt variant on a fixed benchmark. A new variant replaces the kept one only by scoring higher on that same benchmark. | Inside on R and T, single-loop. Correction (additional description): none. The earlier choice is overwritten, never found wrong. |
 | 10 | As in case 9, but kept variants are scored again on tasks that arrive later, and a variant is dropped when its score on them falls below the threshold. | Inside, single-loop: the later score controls whether the variant is kept. Correction (additional description): targeted. Nothing in the loop can ask whether the score is the right one. |
-| 11 | A problem solver stores a new rule for every subgoal it solves and never removes one. | Outside: automatic storage. Nothing evaluates a rule and nothing can be rejected. |
-| 18 | A nightly job keeps a readable table that ranks help articles for a search box. It raises an article's rank when users click it and lowers it when clicks fall off. Nothing in the job can change the rule. | Outside. The rule updates the table directly from its input. Nothing is proposed and nothing can be rejected. This is a direct update. |
-| 19 | A code-review bot keeps a readable list of rules. It adds a rule when the same class of bug has been reported five times. It never changes a rule, and when two rules conflict the older one wins. | Outside as described: a count trigger. Five reports say when to write a rule. Nothing evaluates the rule that is written. Inside and single-loop only if a check evaluates the drafted rule and can reject it. |
-| 20 | A wiki receives every page from an external feed automatically. Editors read it while working and delete pages that prove wrong. | Depends on the level. The imports are automatic and outside. The deletions are selected and inside. |
-| 21 | A script adds a sender to a blocklist after ten reports about that sender. A moderator removes wrong entries. Compare PRODIGY, as described in [single-loop and double-loop](./single-loop-and-double-loop-learning.md), which admits a learned rule on a positive utility estimate and later drops it when the estimate from use turns negative. | Blocklist additions: outside on the trigger reading. The reports both nominate the entry and decide it, so the evidence determines the change and nothing is proposed apart from it. The count is a trigger. Removals: inside. PRODIGY's rules: inside for admission and for dropping, single-loop. Explanation-based learning proposes a rule, and a separate utility measurement decides whether it enters or stays. Dropping it is a rejection distinct from producing the next rule. This matches case 10 and the PRODIGY entry in the single-loop and double-loop definition. **Settled 2026-11-22:** the case was open between the trigger entry and the fixed-measure entry. |
+| 11 | A problem solver stores a new rule for every subgoal it solves and never removes one. | Degenerate: automatic storage. Nothing evaluates a rule and nothing can be rejected. |
+| 18 | A nightly job keeps a readable table that ranks help articles for a search box. It raises an article's rank when users click it and lowers it when clicks fall off. Nothing in the job can change the rule. | Degenerate. The rule updates the table directly from its input. Nothing is proposed and nothing can be rejected. This is a direct update. |
+| 19 | A code-review bot keeps a readable list of rules. It adds a rule when the same class of bug has been reported five times. It never changes a rule, and when two rules conflict the older one wins. | Degenerate as described: a count trigger. Five reports say when to write a rule. Nothing evaluates the rule that is written. Inside and single-loop only if a check evaluates the drafted rule and can reject it. |
+| 20 | A wiki receives every page from an external feed automatically. Editors read it while working and delete pages that prove wrong. | Depends on the level. The imports are automatic and degenerate. The deletions are tested and inside. |
+| 21 | A script adds a sender to a blocklist after ten reports about that sender. A moderator removes wrong entries. Compare PRODIGY, as described in [single-loop and double-loop](./single-loop-and-double-loop-learning.md), which admits a learned rule on a positive utility estimate and later drops it when the estimate from use turns negative. | Blocklist additions: degenerate on the trigger reading. The reports both nominate the entry and decide it, so the evidence determines the change and nothing is proposed apart from it. The count is a trigger. Removals: inside. PRODIGY's rules: inside for admission and for dropping, single-loop. Explanation-based learning proposes a rule, and a separate utility measurement decides whether it enters or stays. Dropping it is a rejection distinct from producing the next rule. This matches case 10 and the PRODIGY entry in the single-loop and double-loop definition. **Settled 2026-11-22:** the case was open between the trigger entry and the fixed-measure entry. |
 | 22 | An agent decides, in one act, that an observation is worth recording and records it. | Inside, if the act could have ended in not recording. Evaluation need not be a separate stage. Whether this agent ever does decline is a question of evidence, as in case 23. **Settled 2026-11-22:** the definition replaced "a separate step" with the causal wording. |
-| 23 | A coding agent's checking prompt can reject a proposed lesson and has never done so. | Inside on S. The loop requires that a change can be rejected, not that one has been. The case stipulates that the prompt can block retention. It does not settle whether the proposer can supply a lesson that fails. **Settled 2026-11-22:** the case was open. |
-| 24 | A team discusses a proposal to change how it hands work over, agrees, and works that way from then on. Nothing is written down. | Inside on R and S. The agreed practice is retained in the members' habits and their later work follows it. Kind undetermined. Showing an episode is harder without a record, which is a matter of evidence, not an additional requirement. |
-| 25 | A search trains several candidate checkpoints and deploys the one with the highest score on a fixed validation set. The system's later work runs on the deployed checkpoint. | Inside on R and S for checkpoint choices, single-loop. The unconditional gradient steps inside each training run are outside. With the model alone inside the boundary, others select its checkpoint. The model with the selection script is self-improving, and adding engineers who can change the score makes it double-loop. |
-| 26 | A system receives a proposed patch describing an edit to its instructions and saves the patch file in a queue before reviewing whether to apply it. | Depends on the level. Storing the patch file is a separate change to durable state from applying the edit it describes: saving every incoming patch automatically is outside on S, while saving only patches that pass an intake check is inside for queue storage. Applying the edit the patch describes is checked separately on R and S for the instruction store. **Added 2026-11-22:** moved from the definition body when trimming inline edge-case clauses. |
+| 23 | A coding agent's checking prompt can reject a proposed lesson and has never done so. | Inside on T. The loop requires that a change can be rejected, not that one has been. The case stipulates that the prompt can block retention. It does not settle whether the proposer can supply a lesson that fails. **Settled 2026-11-22:** the case was open. |
+| 24 | A team discusses a proposal to change how it hands work over, agrees, and works that way from then on. Nothing is written down. | Inside on R and T. The agreed practice is retained in the members' habits and their later work follows it. Kind undetermined. Showing an episode is harder without a record, which is a matter of evidence, not an additional requirement. |
+| 25 | A search trains several candidate checkpoints and deploys the one with the highest score on a fixed validation set. The system's later work runs on the deployed checkpoint. | Inside on R and T for checkpoint choices, single-loop. The unconditional gradient steps inside each training run are degenerate. With the model alone inside the boundary, others select its checkpoint. The model with the selection script is self-improving, and adding engineers who can change the score makes it double-loop. |
+| 26 | A system receives a proposed patch describing an edit to its instructions and saves the patch file in a queue before reviewing whether to apply it. | Depends on the level. Storing the patch file is a separate change to durable state from applying the edit it describes: saving every incoming patch automatically is degenerate, while saving only patches that pass an intake check is inside for queue storage. Applying the edit the patch describes is checked separately on R and T for the instruction store. **Added 2026-11-22:** moved from the definition body when trimming inline edge-case clauses. |
 
 Case 6 shows a generate-and-test learning loop without theory building. These cases
 do not decide whether every theory builder uses such a loop.
@@ -159,18 +171,19 @@ question for the loop test is what changes as a result.
 - **Level: the current schedule.** The schedule is kept for later work, a
   feasibility check evaluates it, and the check can reject it. The sequencer
   stores the schedule and its later sequencing consumes it, so the schedule
-  is inside the system for the horizon of the sequencing session. R and S
-  hold at that horizon. Across sessions nothing is retained. **Flipped
+  is inside the system for the horizon of the sequencing session. R and T
+  hold at that horizon. Across sessions nothing is retained, so the sequencer is not learning at that horizon. **Flipped
   2026-12-15:** the case was outside at this level, on the reading that
   learning is "a more or less permanent change in capacity"; the horizon is
   now declared.
 - **Level: the scheduling procedures.** The reported feasibility check
   decides whether to keep this schedule, not whether to retain or reject a
-  procedure for later scheduling. The paper does not show S at this level.
+  procedure for later scheduling. The paper does not show T at this level.
 
 **Expected placement:** inside for the current schedule at the horizon of
-the sequencing session; outside at that level across sessions; outside for
-the scheduling procedures at either horizon. The described episode shows
+the sequencing session; not learning at that level across sessions; not
+learning for the scheduling procedures at either horizon, since the paper
+reports no change to them. The described episode shows
 commitment management, not learning a scheduling procedure. This is not a
 claim that no BDI architecture learns. The placement would change if the
 sequencer retained a revised feasibility rule because of what happened, and
@@ -180,10 +193,10 @@ applied it to a later scheduling decision.
 
 | # | System, store and decision | Expected result and discriminator |
 |---|---|---|
-| 13 | **[Darwin Gödel Machine](../../sources/darwin-godel-machine-open-ended-evolution-self-improving-agents.ingest.md).** Every compiling, self-editable agent is added to the archive; broken ones are discarded. A benchmark score measured once at admission weights parent selection. | Archive additions: inside on R and S. The proposed change is adding a candidate agent to the archive—not replacing its parent—and later agents are built from the archive (R). Admission rejects any agent that does not compile or can no longer edit code; that viability test is DGM's criterion for whether adding the agent makes the archive better for open-ended search rather than polluting it with a broken branch (S). The benchmark score does not decide admission; it only weights which archived parent is expanded next. Correction (additional description): none. No evidence from after admission updates an agent's own score. |
-| 14 | **[Huxley-Gödel Machine](../../sources/huxley-godel-machine-human-level-coding-agent-development.ingest.md).** An admitted agent's selection weight drops when its descendants perform poorly. | Parent-selection weights: outside. Descendant outcomes update an ancestor's weight directly, and every agent stays eligible, so no alternative is dropped. Agents: inside if admission can reject an agent, as the word "admitted" implies; the ingest read for this check does not state the test. Correction (additional description): targeted, since evidence from after admission lowers how often the ancestor is chosen. **Flipped 2026-11-22:** the earlier placement was inside, single-loop, for parent selection; the definition now treats each update a weight receives from evidence as a direct update. |
-| 15 | **Classical [Gödel machine](../goedel-machines-are-a-proof-governed-case-of-self-modification.md).** It stores readable code, takes live observations into its proofs, and rewrites any part of itself on proving higher expected utility. | Inside, self-improving, **double-loop capable**. Its later operation runs the rewritten code (R), and proof decides the switch (S). §6.1 item 4 permits revision of the utility function and target theorem under the old standard. A successor that ranks later alternatives differently changes the criterion. No observed rewrite is required to establish the capacity. |
-| 16 | **Schmidhuber's [incremental self-improvement](../../sources/on-learning-how-to-learn-learning-strategies.ingest.md).** It keeps modifications to a probability distribution over actions only while payoff per time since the modification exceeds the prior baseline. Otherwise it pops the stack and restores the earlier state. | Inside on R and S, single-loop. Self-modification programs propose the changes, and the payoff-rate test is one fixed measure that can reject them. Popping the stack is a rejection distinct from producing the next modification. Correction (additional description): bundle. **Caveat:** this placement rests on the ingest summary, not on a reading of the paper. **Flipped 2026-11-21:** the earlier placement was outside, because the probability distribution is opaque. |
+| 13 | **[Darwin Gödel Machine](../../sources/darwin-godel-machine-open-ended-evolution-self-improving-agents.ingest.md).** Every compiling, self-editable agent is added to the archive; broken ones are discarded. A benchmark score measured once at admission weights parent selection. | Archive additions: inside on R and T. The proposed change is adding a candidate agent to the archive—not replacing its parent—and later agents are built from the archive (R). Admission rejects any agent that does not compile or can no longer edit code; that viability test is a first filter for whether adding the agent makes the archive better for open-ended search rather than polluting it with a broken branch (T). The benchmark score does not decide admission; it only weights which archived parent is expanded next. Correction (additional description): none. No evidence from after admission updates an agent's own score. |
+| 14 | **[Huxley-Gödel Machine](../../sources/huxley-godel-machine-human-level-coding-agent-development.ingest.md).** An admitted agent's selection weight drops when its descendants perform poorly. | Parent-selection weights: degenerate. Descendant outcomes update an ancestor's weight directly, and every agent stays eligible, so no alternative is dropped. Agents: inside if admission can reject an agent, as the word "admitted" implies; the ingest read for this check does not state the test. Correction (additional description): targeted, since evidence from after admission lowers how often the ancestor is chosen. **Flipped 2026-11-22:** the earlier placement was inside, single-loop, for parent selection; the definition now treats each update a weight receives from evidence as a direct update. |
+| 15 | **Classical [Gödel machine](../goedel-machines-are-a-proof-governed-case-of-self-modification.md).** It stores readable code, takes live observations into its proofs, and rewrites any part of itself on proving higher expected utility. | Inside, self-improving, **double-loop capable**. Its later operation runs the rewritten code (R), and proof decides the switch (T). §6.1 item 4 permits revision of the utility function and target theorem under the old standard. A successor that ranks later alternatives differently changes the criterion. No observed rewrite is required to establish the capacity. |
+| 16 | **Schmidhuber's [incremental self-improvement](../../sources/on-learning-how-to-learn-learning-strategies.ingest.md).** It keeps modifications to a probability distribution over actions only while payoff per time since the modification exceeds the prior baseline. Otherwise it pops the stack and restores the earlier state. | Inside on R and T, single-loop. Self-modification programs propose the changes, and the payoff-rate test is one fixed measure that can reject them. Popping the stack is a rejection distinct from producing the next modification. Correction (additional description): bundle. **Caveat:** this placement rests on the ingest summary, not on a reading of the paper. **Flipped 2026-11-21:** the earlier placement was outside, because the probability distribution is opaque. |
 
 ## Case 17: EURISKO changes how it judges generalizations
 
@@ -192,7 +205,7 @@ keep.** In [Lenat's H12′ episode](../../sources/eurisko-learns-new-heuristics-
 (*Heuretics*, pp. 89–90), replacing AND with OR made a heuristic fire its
 preliminary relevance check more often without finding more occasions when
 it was useful. Dropping H12′ on that evidence rejected one readable
-heuristic (R and S). That alone would be single-loop.
+heuristic (R and T). That alone would be single-loop.
 
 EURISKO also generated restrictions that would have kept H12′ from
 surviving. It tried several and retained one against replacing AND with OR
@@ -202,6 +215,20 @@ record is available. Lenat attributes this step to EURISKO, not to a
 programmer. The episode shows a change in this working criterion, not a
 rewrite of EURISKO's overall worth function or proof of improved
 performance.
+
+## Cases 27–32: lines drawn on 2027-01-02
+
+Each row is stipulated. Cases 31 and 32 are modelled on reported systems but
+place the stipulated description, not the source.
+
+| # | System, store and decision | Expected result and discriminator |
+|---|---|---|
+| 27 | An optimizer computes a gradient step and applies it only if a line search finds that the loss fell by a set amount. Otherwise the weights stay as they were and a shorter step is computed. Training continues from the accepted weights. | Inside for accepted steps, at least over the training run: one fixed measure can refuse a step, and refusing it leaves the earlier weights in place, which is distinct from computing the shorter step. Contrast an optimizer that shrinks or widens a trust region from the observed decrease but always takes the step: degenerate, since no step can be refused. Compare case 5, where the steps are unconditional. |
+| 28 | Two controllers hold a setting that governs their later operation. **28a** installs a new setting on trial and, when a limit is exceeded, restores the previous setting; drawing another candidate is a separate act. **28b** moves to a new random setting whenever a limit is exceeded, as Ashby's Homeostat does. | 28a: inside on R and T. Restoring the previous setting is a rejection of its own, as popping the stack is in case 16. 28b: degenerate. The setting is retained and used, but exceeding the limit discards it and produces the next one in a single step, so nothing is refused apart from being replaced. |
+| 29 | An agent writes tools for its own later use. A tool is installed only if it compiles. Nothing else evaluates it. | Inside on R and T, single-loop. The compile check is a first filter: it refuses tools that cannot make later work better and shows nothing about the ones it passes. Correction (additional description): none. The placement does not say the installed tools help. If the tool format rules out compile errors, the check fails T and the case is degenerate. |
+| 30 | An agent patches one program for fifty rounds against a score and keeps a patch only when the score improves. It delivers the final program and keeps nothing for later tasks. | Depends on the horizon. Over the run: inside, because each kept patch is what the later rounds build on. Across tasks: not learning, since nothing is retained; from that horizon the run is plain generate and test. Inside at the default horizon if the agent keeps the program as its own tool for later tasks. Contrast sampling several answers once and delivering the best: not learning at any horizon, because nothing builds on a kept candidate. Compare case 12. |
+| 31 | Two ways of training a code-repair model, modelled on a reported study of minimal code edits. **31a** samples sixteen repairs per program, scores them, and applies a policy-gradient update computed from all the scores; no step can be refused. **31b** generates eight repairs per example, drops the failing ones, keeps the smallest edits as training examples, and then fine-tunes on them. | 31a: weight updates degenerate, a direct update. The sampled repairs are scored and not retained, so a reward that scores outputs is not a test of the retained change. 31b: training examples inside on R and T, because a repair can be refused and the kept ones are what the fine-tuning consumes. Its weight updates are degenerate, as in 31a. |
+| 32 | Two evolution strategies over a parameter vector, each returning the vector that later work runs on. **32a** keeps only the best-scoring candidates of each generation as parents of the next. **32b** scores every perturbation and applies one update weighted by all the scores. | 32a: inside on R and T, single-loop. A candidate that scores too low leaves no descendants, which is a rejection. 32b: degenerate. Every perturbation contributes to the update and none is refused, as with the weights in case 14. A family name such as "evolution strategy" does not settle the placement. |
 
 ## Paired checks for double-loop
 
@@ -220,8 +247,9 @@ change that settles it moves it to the table above.
 
 One wording point is open:
 
-- **What improvement means.** The [definition](./generate-and-test-learning.md)
-  asks whether a change improved the system by comparing it with and without the change.
-  That comparison does not say what "the system" means while changes keep
-  arriving, how a change that was already reverted is assessed, or what
-  evidence can stand in for a version of the system that is never run.
+- **What improvement means.** Condition T asks whether a change makes later
+  work better, and the [definition](./generate-and-test-learning.md) treats
+  whether it did as a separate question. Neither says what "the system"
+  means while changes keep arriving, how a change that was already reverted
+  is assessed, or what evidence can stand in for a version of the system
+  that is never run.
