@@ -5,7 +5,7 @@ type: types/note.md
 
 # Selection-based
 
-Do not write "selection-based learning", "selection-based view", "proposal-selection improvement loop" or "proposal-selection loop". Write [generate-and-test learning](../../theory/definitions/generate-and-test-learning.md) for learning in which candidate changes are generated, a test can reject them, and those that pass are retained. "Loop" is ordinary shorthand for its mechanism. Write "generate and test" without "learning" for the search alone, with no claim about retention. The unqualified term asserts a test that can reject. A direct update is the degenerate case, with a no-operation test: write "direct update" or "degenerate generate-and-test learning" for it. "Selection" stays ordinary English, and sources keep their own usage.
+Do not write "selection-based learning", "selection-based view", "proposal-selection improvement loop" or "proposal-selection loop". Write [generate-and-test learning](../../theory/definitions/generate-and-test-learning.md) for learning in which candidate changes are generated, a test can reject them, and those that pass are retained and affect later work. "Loop" is ordinary shorthand for its mechanism. Write "generate and test" without "learning" for the search alone, with no claim about retention. The unqualified term asserts a test that can reject. A direct update is the degenerate case, with a no-operation test: write "direct update" or "degenerate generate-and-test learning" for it. "Selection" stays ordinary English, and sources keep their own usage.
 
 ## Senses
 

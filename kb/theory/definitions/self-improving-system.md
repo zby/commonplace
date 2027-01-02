@@ -57,7 +57,7 @@ Classify the remaining questions elsewhere:
 
 ## Misuse Cases
 
-- Treating the generate-and-test learning loop as the definition rather than a named subtype, which re-smuggles an architecture into semantics.
+- Treating the generate-and-test learning loop as the definition rather than an overlapping mechanism whose self-tested cases form a named subtype, which re-smuggles an architecture into semantics.
 - Treating stored or retrieved evidence as an operative update without showing that it affects the update determination and results in organizational change.
 - Treating acceptance, installation, or loading as proof that a subsequent operation causally depends on the change.
 - Reporting an autonomy grade without declaring the boundary it was assessed against.
@@ -69,7 +69,7 @@ Classify the remaining questions elsewhere:
 
 Commonplace treats the predicate as frame-indexed. The bearer of the property is a bounded system — a system under a declared boundary — not a substrate simpliciter, so an attribution is elliptical until the boundary is named. The fine-tuning-pipeline case in [the boundary cases](../the-self-improving-system-definition-classifies-its-boundary-cases.md) shows why: the same substrate is being improved under one boundary and self-improving under another.
 
-Self-representation and reject-capable evaluation are not membership conditions. Reflection instead names a structural property whose distinctive benefit is developed in [reflection buys addressability](../reflection-buys-addressability.md), while generate-and-test learning names the narrower update architecture with a rejectable adoption decision.
+Self-representation and reject-capable evaluation are not membership conditions. Reflection instead names a structural property whose distinctive benefit is developed in [reflection buys addressability](../reflection-buys-addressability.md), while generate-and-test learning names an overlapping update architecture with a rejectable adoption decision.
 
 This architecture-neutral choice is consistent with uses of “self-improving” for gateless self-tuning algorithms ([Ailon et al. 2011](../../sources/self-improving-algorithms.ingest.md)) and with self-adaptive-systems literature treating feedback-loop models as engineering reference models rather than definitions ([Weyns](../../sources/weyns-software-engineering-self-adaptive-systems-tour.ingest.md); [Petrovska, Erjiage, and Kugele 2025](../../sources/defining-self-adaptive-systems-systematic-literature-review.ingest.md)). It is Commonplace's explication, not a claimed field consensus.
 
@@ -77,7 +77,7 @@ This architecture-neutral choice is consistent with uses of “self-improving”
 
 Relevant Notes:
 
-- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — extends: the named subtype where the improvement criterion is implemented as an evaluator, and the three functions that architecture requires
+- [Generate-and-test learning requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — extends: the mechanism whose self-tested cases are the named subtype, where the improvement criterion is implemented as an evaluator, and the three functions that architecture requires
 - [Reflection buys addressability](../reflection-buys-addressability.md) — extends: what routing a change through a readable self-representation adds
 - [Reflective system](./reflective-system.md) — grounds: the causally connected self-representation, and the intercession capability, that reflective self-improvement routes through
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — extends: owns governance and actor-allocation readings outside membership
