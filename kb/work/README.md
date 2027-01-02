@@ -6,6 +6,8 @@ Each workshop is a directory exploring a specific workflow end-to-end: from ques
 
 ## Active Workshops
 
+- [Learning by revising executable rules](./weng-formal-symbolic-learning/README.md) — Can agents learn increasingly complex programs while keeping consequential questions about their behaviour affordable to answer?
+
 - [The Commonplace research program](./research-program/README.md) — [Why might the two bets work?](./research-program/why-the-bets-might-work.md) Which ongoing investigations should the article explain?
 
 - [The economics of learning outside the weights](./economics-of-learning-outside-weights/README.md) — When would agents learn faster or at lower cost by revising shared notes and programs than by updating model weights?
