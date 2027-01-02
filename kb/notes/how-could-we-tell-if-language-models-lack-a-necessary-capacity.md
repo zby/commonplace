@@ -46,7 +46,7 @@ Two comparisons tell us different things. Give everyone comparable requests, acc
 
 One case can show that the agents **generated** a worthwhile question without being told to ask it. To assess **selection**, record the alternatives they passed over and the fruitless investigations they pursued across many opportunities. Compare their choices with spending the same budget on questions drawn at random from their lists. To assess **productivity**, compare the resulting benefits to readers against the full cost, including the editor’s time.
 
-Even a strong result concerns the agents working with their tools and records. It doesn’t isolate [the judgment the model itself supplied](../theory/base-llm-competences-for-autonomous-selection-based-learning.md). Recognizing a familiar problem in search histories also tells us little about novel difficulties that readers never report and the wiki never records.
+Even a strong result concerns the agents working with their tools and records. It doesn’t isolate [the judgment the model itself supplied](../theory/base-llm-competences-for-autonomous-generate-and-test-learning.md). Recognizing a familiar problem in search histories also tells us little about novel difficulties that readers never report and the wiki never records.
 
 ---
 

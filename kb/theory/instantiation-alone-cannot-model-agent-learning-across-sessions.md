@@ -23,7 +23,7 @@ The MOP, monkey-patch, and Erlang cases explicitly mark a path from ordinary exe
 
 Agent systems make the update relation concrete. A session may edit a skill, append to a memory store, rewrite a routing rule, or add a validator. Any of these writes can change the [behavior-determining organization](./definitions/behavior-determining-organization.md) that shapes later runs.
 
-Cross-session learning therefore requires an evidence-responsive retained update that changes later capacity. It does not always require a reject-capable selection gate: gradient-, error-, reward-, or viability-driven learning can determine an update directly. Readable artifact changes often follow the narrower [proposal-selection improvement loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md). In that architecture, a session write is only a candidate until evaluation can reject it, and only an accepted change becomes operative for later runs.
+Cross-session learning therefore requires an evidence-responsive retained update that changes later capacity. It does not always require a reject-capable selection gate: gradient-, error-, reward-, or viability-driven learning can determine an update directly. Readable artifact changes often follow the narrower [proposal-selection improvement loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md). In that architecture, a session write is only a candidate until evaluation can reject it, and only an accepted change becomes operative for later runs.
 
 ## Content placement is a revisable policy
 

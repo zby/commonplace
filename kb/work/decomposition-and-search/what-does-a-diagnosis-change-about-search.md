@@ -4,7 +4,7 @@ On 16 December 2026 the operator singled out a distinction that seems clear in e
 
 ## Two learners can select exactly the same repair
 
-Give two investigators the same program, failing examples, tests and budget. Both can read the code. Both propose variants, reject bad changes and keep a replacement for later work. Both therefore qualify as [selection-based learners](../../theory/definitions/selection-based-learning.md) for those changes.
+Give two investigators the same program, failing examples, tests and budget. Both can read the code. Both propose variants, reject bad changes and keep a replacement for later work. Both therefore qualify as [selection-based learners](../../theory/definitions/generate-and-test-learning.md) for those changes.
 
 One varies the program and uses the results to decide which variants to develop. The other tries to explain how the program produced the failure, works out what would have to change under that explanation, and tests a repair. Suppose both end up with the same patch. **What, if anything, did the second way of searching buy?**
 

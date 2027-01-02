@@ -34,7 +34,7 @@ The strongest advance over the single-winner methods discussed is to ask what ex
 
 ## Connections Found
 
-The paper sharpens the distinction in [A proposal-selection loop needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md) between leaving a choice open and assigning equal scores. Keeping both candidates may suffice locally. Certifying both as undominated requires ruling out even a slight advantage of one over the other. That makes the paper a counterpoint to the tournament in [Can pairwise comparison harden soft oracles?](../theory/questions/can-pairwise-comparison-harden-soft-oracles.md): even without preference cycles, forcing a winner can discard a genuinely incomparable alternative. The paper does not test LLM judges.
+The paper sharpens the distinction in [A proposal-selection loop needs only a local comparison](../theory/generate-and-test-learning-needs-only-a-local-comparison.md) between leaving a choice open and assigning equal scores. Keeping both candidates may suffice locally. Certifying both as undominated requires ruling out even a slight advantage of one over the other. That makes the paper a counterpoint to the tournament in [Can pairwise comparison harden soft oracles?](../theory/questions/can-pairwise-comparison-harden-soft-oracles.md): even without preference cycles, forcing a winner can discard a genuinely incomparable alternative. The paper does not test LLM judges.
 
 ## Learning Claims (our opinion)
 

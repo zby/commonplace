@@ -22,7 +22,7 @@ The reviewer can count words on every pass but rarely sees a reader encounter an
 
 ## What can we decide between checks?
 
-One tentative answer starts with [local comparison](../selection-based-learning-needs-only-a-local-comparison.md). We can ask whether to keep this revision rather than its predecessor without ranking every possible note. An [on-balance judgment](../on-balance-judgment-with-an-llm.md) traces the consequences of the alternatives, identifies the difference that decides the choice and says what would defeat that reason.
+One tentative answer starts with [local comparison](../generate-and-test-learning-needs-only-a-local-comparison.md). We can ask whether to keep this revision rather than its predecessor without ranking every possible note. An [on-balance judgment](../on-balance-judgment-with-an-llm.md) traces the consequences of the alternatives, identifies the difference that decides the choice and says what would defeat that reason.
 
 Several mathematical frameworks make different parts of that judgment explicit. Suppose we compare reading time, time spent looking up omitted material and errors in readers’ decisions.
 

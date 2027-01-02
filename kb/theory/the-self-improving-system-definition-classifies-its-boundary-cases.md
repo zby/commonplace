@@ -49,5 +49,5 @@ Relevant Notes:
 - [Behavior-determining organization](./definitions/behavior-determining-organization.md) — grounds: the clause doing most of the excluding — work products and episode state fall here
 - [Operative change](./definitions/operative-change.md) — grounds: the horizon-relative persistence-plus-authority clause
 - [Evidence bearing on an improvement objective](./definitions/evidence-bearing-on-an-improvement-objective.md) — grounds: the clause that excludes accident and admits gateless adaptation
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — contrasts: the mechanism the answer-refinement case has and membership ignores
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — contrasts: the mechanism the answer-refinement case has and membership ignores
 - [A retrieval miss is a local reflective-path failure](./a-retrieval-miss-is-a-local-reflective-path-failure.md) — extends: why the memory-updating case's local weak point is consumption, not capture

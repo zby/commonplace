@@ -15,7 +15,7 @@ If the machine enforces the same permissions on every input, with or without a p
 
 ## Why give memory back?
 
-Imagine a live video service with time to run each frame’s jobs side by side but not in succession. A frame counts as a success only if the service runs every requested job on that frame and gets every result right and on time. After a miss, the service tries changing the image filter’s code and memory reservation. It [keeps a change](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) if replaying the work recovers missed frames without losing earlier successes.
+Imagine a live video service with time to run each frame’s jobs side by side but not in succession. A frame counts as a success only if the service runs every requested job on that frame and gets every result right and on time. After a miss, the service tries changing the image filter’s code and memory reservation. It [keeps a change](./generate-and-test-learning-requires-search-evaluation-and-retention.md) if replaying the work recovers missed frames without losing earlier successes.
 
 The machine supplies two banks of temporary memory, A and B. Each installed version of a routine has one ticket reserving the banks it may use on every run. Before each frame arrives, a dispatcher looks only at the tickets and admits a pair exactly when their reservations don’t overlap. The machine blocks every attempt to read or write an unreserved bank. A job cannot acquire another bank at startup or later, even when it runs alone.
 

@@ -1,6 +1,6 @@
 # Checks for learning through a proposal-selection loop
 
-The [selection-based view](./selection-based-learning.md) asks what favors some alternatives over others. These checks test a stronger claim: a [proposal-selection loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) governs the specified changes. “Inside” and “outside” concern that mechanism, not the applicability of the view or membership in a class of learners.
+The [selection-based view](./generate-and-test-learning.md) asks what favors some alternatives over others. These checks test a stronger claim: a [proposal-selection loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) governs the specified changes. “Inside” and “outside” concern that mechanism, not the applicability of the view or membership in a class of learners.
 
 Apply the checks when revising the mechanism or its boundary. Report affected cases before revising their expected
 placements. Keep case numbers stable and make changes to assumptions
@@ -80,7 +80,7 @@ place the case on the ladder.
   the change, and the rejection is its own event. It may apply one fixed measure or compare
   across several measures. A direct update, in which the evidence determines
   the change, fails S. So does a change written automatically or on a
-  trigger. The [loop note](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md)
+  trigger. The [loop note](../generate-and-test-learning-requires-search-evaluation-and-retention.md)
   adds that rejecting a change must be an event distinct from producing the
   next candidate.
   Test rejection over the proposals the decision is specified to handle.
@@ -211,7 +211,7 @@ change that settles it moves it to the table above.
 
 One wording point is open:
 
-- **What improvement means.** The [view definition](./selection-based-learning.md)
+- **What improvement means.** The [view definition](./generate-and-test-learning.md)
   asks whether a change improved the system by comparing it with and without the change.
   That comparison does not say what "the system" means while changes keep
   arriving, how a change that was already reverted is assessed, or what

@@ -96,7 +96,7 @@ features or human games.
 
 The source's main role in this KB is as a **primary source for an example
 the KB already uses**. The
-[selection-based learning](../theory/definitions/selection-based-learning.md)
+[selection-based learning](../theory/definitions/generate-and-test-learning.md)
 definition, and the lead article that repeats it, say that AlphaZero "dropped
 that step and updated a single network continually, so it no longer selected
 among networks". They support that sentence with a bare arXiv URL. This paper
@@ -107,7 +107,7 @@ The source is therefore evidence for that sentence. It does not corroborate the
 definition as a whole. The AlphaGo Zero half of the example cites a different
 paper, which this ingest does not cover. The same change is a documented
 boundary case for
-[a proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md).
+[a proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md).
 At the network level, a reject-capable evaluation was removed and a direct
 update replaced it. Move choice is still made by search, and the game outcome
 is still the only training signal.
@@ -304,7 +304,7 @@ garbled. Claims that depend on the curves' shapes need the original PDF.
 ## Recommended Next Action
 
 Run cp-skill-ground on the AlphaZero sentence in
-[selection-based learning](../theory/definitions/selection-based-learning.md)
+[selection-based learning](../theory/definitions/generate-and-test-learning.md)
 against this ingest, retaining the continual-update passage, so the sentence
 links this ingest instead of the bare arXiv URL with a context phrase saying
 the source documents the gate's removal but does not test its effect.

@@ -2,7 +2,7 @@
 
 > **Status:** Working model. This note defines the theory-mediated addition used throughout the workshop. Detailed comparisons and controls are in the [experiment design](./experiment-design.md).
 
-A [proposal-selection improvement loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) normally turns evidence into candidate changes, evaluates them, and either retains one candidate or keeps the current system. **Theory-mediated learning** inserts a scoped, criticizable theory between the evidence and at least one stage or decision in that loop. The theory can guide diagnosis, search, candidate choice, evidence acquisition, or outcome interpretation.
+A [proposal-selection improvement loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) normally turns evidence into candidate changes, evaluates them, and either retains one candidate or keeps the current system. **Theory-mediated learning** inserts a scoped, criticizable theory between the evidence and at least one stage or decision in that loop. The theory can guide diagnosis, search, candidate choice, evidence acquisition, or outcome interpretation.
 
 In this workshop, a working theory explains why the system behaves as it does by proposing a mechanism, invariant, or other explanatory relation. The artifact must state its assumptions, scope, and testable consequences. Researchers must record it before the stage or decision it is meant to guide and before they reveal the relevant held-out outcomes. A recommendation or post hoc rationale does not qualify.
 

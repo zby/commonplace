@@ -9,7 +9,7 @@ Do not use "deliberative" as a technical term. Write "learning through a proposa
 
 ## Senses
 
-Retired technical sense: "deliberative learning" named learning through a [proposal-selection loop](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), in which each change to what a system retains for its later work is proposed, evaluated and can be rejected. Agent architectures: a deliberative agent holds an explicit symbolic model of the world and decides by reasoning over it ([Wooldridge and Jennings](../../sources/wooldridge-jennings-intelligent-agents.ingest.md)). Political theory: deliberation by a group that weighs competing arguments ([Fishkin and Mansbridge](../../sources/fishkin-mansbridge-deliberative-democracy-intro.ingest.md)). Everyday: careful or slow.
+Retired technical sense: "deliberative learning" named learning through a [proposal-selection loop](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), in which each change to what a system retains for its later work is proposed, evaluated and can be rejected. Agent architectures: a deliberative agent holds an explicit symbolic model of the world and decides by reasoning over it ([Wooldridge and Jennings](../../sources/wooldridge-jennings-intelligent-agents.ingest.md)). Political theory: deliberation by a group that weighs competing arguments ([Fishkin and Mansbridge](../../sources/fishkin-mansbridge-deliberative-democracy-intro.ingest.md)). Everyday: careful or slow.
 
 ## Why the technical sense was retired
 

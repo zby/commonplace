@@ -91,5 +91,5 @@ At closure this directory should be deleted, as normal for the workshop layer.
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) — existing stored/read-back/activated distinction
 - [Methodology with incomplete coverage and its live theory fallback form a two-layer execution system](../../theory/theory-and-methodology-form-a-two-layer-execution-system.md) — existing ACT-R/Soar proceduralization analogy
 - [Context efficiency is the central design concern in agent systems](../../theory/context-efficiency-is-the-central-design-concern-in-agent-systems.md) — resource boundary against which capacity ideas should be tested
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — target for learning-loop decompositions
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — target for learning-loop decompositions
 - [Axes of artifact analysis](../../theory/axes-of-artifact-analysis.md) — current retained-artifact ontology that cognitive-architecture distinctions may refine

@@ -2,7 +2,7 @@
 
 **Every specified update can be represented as a choice if the rule for choosing may use the update itself. Even agreement on every unrestricted update need not tell us what the learner would do if its preferred change were unavailable.** And a correct prediction under restrictions need not identify how the learner made the choice.
 
-These are three different claims about a [selection-based description](../../theory/definitions/selection-based-learning.md). The first has a general construction. The second needs an additional assumption, which we can sometimes test. The third needs evidence about the mechanism. None requires dividing learners into kinds.
+These are three different claims about a [selection-based description](../../theory/definitions/generate-and-test-learning.md). The first has a general construction. The second needs an additional assumption, which we can sometimes test. The third needs evidence about the mechanism. None requires dividing learners into kinds.
 
 ## What can always be represented?
 
@@ -42,7 +42,7 @@ This is one use of the description: it tells us **which unanswered design questi
 
 Suppose a handbook editor must install one eligible revision. Keep the task, evidence, editor state and relative order of the surviving drafts fixed. A proposed account says the editor uses a fixed strict priority among these drafts, with any tie-breaking already included. If it picks B from A, B and C, removing losing draft C cannot make it pick A: B already outranked A. This predicts a result without assigning numerical values to any handbook.
 
-A possible editor violates the prediction. It installs the middle-length draft when three are eligible and the shorter when two are eligible. With lengths `10, 20, 30` it installs B; remove C and it installs A. Both changes govern later reviews. The editor genuinely compares alternatives, yet no unchanged strict priority over these drafts reproduces both decisions. The comparison depends on the set. This defeats that proposed account, not [local comparison](../../theory/selection-based-learning-needs-only-a-local-comparison.md) generally.
+A possible editor violates the prediction. It installs the middle-length draft when three are eligible and the shorter when two are eligible. With lengths `10, 20, 30` it installs B; remove C and it installs A. Both changes govern later reviews. The editor genuinely compares alternatives, yet no unchanged strict priority over these drafts reproduces both decisions. The comparison depends on the set. This defeats that proposed account, not [local comparison](../../theory/generate-and-test-learning-needs-only-a-local-comparison.md) generally.
 
 Removing the **winner** instead makes a different point. Knowing B beat both A and C says nothing about A versus C. Even a correct fixed-priority assumption alone need not pick the fallback. Record the comparison the intended use needs.
 
@@ -52,7 +52,7 @@ Consider two handbook editors with the same task and three preapproved draft IDs
 
 Now move the boundary. An installer given just the winning ID writes every valid command. Its writes are identical in both arrangements. The installer alone cannot refuse a valid command on grounds of merit. To locate that authority, trace where eligibility and priority enter, what prevents a losing draft from being installed, and whether later reviews actually use the result. A bypass or an unloaded handbook breaks a different link. That is a [decomposition of the running system](../../theory/definitions/system-decomposition.md#grade) to establish, not a consequence of fitting a choice rule.
 
-For a counterexample to universal implementation, specify a system that appends every incoming record to a log and uses the entire log to answer later queries. No other component screens, reverses or overrides a write. The log changes later behavior. The identity construction still works. But on this specification no evaluation can prevent or reverse an addition, so there is no [proposal-selection loop for additions](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md#evaluation-determines-which-changes-may-remain-operative). A mathematical alternative in which a record is omitted supplies no such control.
+For a counterexample to universal implementation, specify a system that appends every incoming record to a log and uses the entire log to answer later queries. No other component screens, reverses or overrides a write. The log changes later behavior. The identity construction still works. But on this specification no evaluation can prevent or reverse an addition, so there is no [proposal-selection loop for additions](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md#evaluation-determines-which-changes-may-remain-operative). A mathematical alternative in which a record is omitted supplies no such control.
 
 ## What to ask of the next description
 

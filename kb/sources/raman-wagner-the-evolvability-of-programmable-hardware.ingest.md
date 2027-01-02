@@ -41,7 +41,7 @@ A designer who must keep a circuit working might still want to prepare it for a 
 
 ## Connections Found
 
-A [proposal-selection loop](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md#open-questions) generates candidates, evaluates them and retains a choice for later use. The study suggests a way to investigate the first step: compare the sets of behaviors that a single edit can produce. Even with [fixed rules for what can change](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), moving to a different implementation can change the set.
+A [proposal-selection loop](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md#open-questions) generates candidates, evaluates them and retains a choice for later use. The study suggests a way to investigate the first step: compare the sets of behaviors that a single edit can produce. Even with [fixed rules for what can change](../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md), moving to a different implementation can change the set.
 
 ## Learning Claims (our opinion)
 
@@ -49,7 +49,7 @@ The authors study adaptation by separating what the walk keeps from what the res
 
 The circuit description specifies the gates and their connections. The simulator uses those choices to compute outputs. Rejecting a change because the outputs differ tests the whole circuit. It supplies no diagnosis of which gate to revise.
 
-Commonplace, a framework for agent-operated knowledge bases, uses [learning](../theory/definitions/selection-based-learning.md) for a retained change that alters later behavior. Here the retained circuit can change which alternatives the search tries next. The rule for choosing steps stays fixed. The walk need not improve the chances of meeting a later requirement.
+Commonplace, a framework for agent-operated knowledge bases, uses [learning](../theory/definitions/generate-and-test-learning.md) for a retained change that alters later behavior. Here the retained circuit can change which alternatives the search tries next. The rule for choosing steps stays fixed. The walk need not improve the chances of meeting a later requirement.
 
 ## Extractable Value
 
@@ -64,4 +64,4 @@ The authors vary array size, not the rules that define one edit. Preserving a Bo
 
 ## Recommended Next Action
 
-Propose the two-version comparison above for the [open question about measuring search range](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md#open-questions).
+Propose the two-version comparison above for the [open question about measuring search range](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md#open-questions).

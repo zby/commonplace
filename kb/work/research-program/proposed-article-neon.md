@@ -13,7 +13,7 @@ source_notes:
   - kb/theory/questions/can-an-llm-recognize-a-useful-new-concept.md
   - kb/theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md
   - kb/theory/reflective-method-revision-does-not-compound-by-construction.md
-  - kb/theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md
+  - kb/theory/generate-and-test-learning-requires-search-evaluation-and-retention.md
   - kb/theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md
   - kb/theory/open-ended-improvement-allocates-search-before-evaluation.md
   - kb/theory/methodological-and-computational-closure-track-different-changes.md
@@ -66,7 +66,7 @@ Return to the studio for a hypothetical illustration. Grant that everyone agrees
 
 ## Who directs the next investigation?
 
-Commonplace currently combines human direction with agent work. Agents can propose candidate rules, evaluate them against a fixed test and keep the winners ([search, evaluation and retention](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md)). Automating that bounded loop still leaves the decisive choices with its designers ([limits of a fixed decomposition](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md)): recognizing when a line of work has missed the point, deciding that a mismatch warrants a new investigation, and choosing which change to put into practice.
+Commonplace currently combines human direction with agent work. Agents can propose candidate rules, evaluate them against a fixed test and keep the winners ([search, evaluation and retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md)). Automating that bounded loop still leaves the decisive choices with its designers ([limits of a fixed decomposition](../../theory/learning-inside-a-fixed-decomposition-inherits-its-mistakes.md)): recognizing when a line of work has missed the point, deciding that a mismatch warrants a new investigation, and choosing which change to put into practice.
 
 Commonplace’s own revision history illustrates the gap between invited criticism and self-directed redirection. In one [recorded episode](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md), model reviewers helped us make 21 local repairs across two drafts about concept formation—tightening promises and qualifying edge cases—before the human operator stepped back to ask what the first draft needed to establish. Separating three tangled questions changed which claims we had to defend at all. The human operator commissioned a pilot. Two agents in fresh sessions of the same model were asked to reconsider both original drafts. Both questioned whether the second draft argued against a conclusion its source actually drew; neither identified the conflict between the two drafts specified in the pilot’s scoring criteria. Two readings establish neither a failure rate nor human indispensability. The agents didn’t select the pair or initiate the review. The record does not show an agent interrupting local repairs on its own.
 

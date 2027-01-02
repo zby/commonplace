@@ -80,7 +80,7 @@ Those are separately testable extensions.
 
 Some retention paths expose proposals, reject candidates, select one, and install it. Others directly update a retained rule, policy, model, or schema in response to evidence. Both can satisfy the minimal path when the causal and later-use relations are established.
 
-The [proposal-selection loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) remains important for architectures that expose rejectable candidates. It should not be imported as the definition of the retention path itself.
+The [proposal-selection loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md) remains important for architectures that expose rejectable candidates. It should not be imported as the definition of the retention path itself.
 
 A deployment process may validate a candidate against regressions and require approval before installation. These safeguards concern which changes to accept, not what counts as learning.
 

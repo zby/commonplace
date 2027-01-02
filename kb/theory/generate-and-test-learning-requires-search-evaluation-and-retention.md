@@ -7,10 +7,10 @@ tags: [self-improving-systems, improvement-loop, learning-theory]
 
 # A proposal-selection improvement loop requires search, evaluation, and operative retention
 
-<!-- Maintenance: apply the [loop checks](./definitions/selection-based-learning-checks.md)
+<!-- Maintenance: apply the [loop checks](./definitions/generate-and-test-learning-checks.md)
 when revising the mechanism or its boundary. -->
 
-A **proposal-selection improvement loop** generates candidate changes, evaluates them with a possibility of rejection and makes accepted changes operative. A [selection-based view of learning](./definitions/selection-based-learning.md) can describe an update in terms of alternatives without establishing that this loop runs. In a **direct update**, evidence determines the change without a proposal facing rejection. A [self-improving system](./definitions/self-improving-system.md) needs changes responsive to evidence bearing on an improvement objective, not necessarily a proposal-selection loop.
+A **proposal-selection improvement loop** generates candidate changes, evaluates them with a possibility of rejection and makes accepted changes operative. A [selection-based view of learning](./definitions/generate-and-test-learning.md) can describe an update in terms of alternatives without establishing that this loop runs. In a **direct update**, evidence determines the change without a proposal facing rejection. A [self-improving system](./definitions/self-improving-system.md) needs changes responsive to evidence bearing on an improvement objective, not necessarily a proposal-selection loop.
 
 A proposal-selection loop requires three functions: **search** brings a candidate change into consideration, **evaluation** supplies grounds for accepting or rejecting it, and **operative retention** preserves an accepted change with behavioral authority. Remove any one and the loop does not close — a change nobody proposed, nobody could reject, or nobody will ever act on.
 

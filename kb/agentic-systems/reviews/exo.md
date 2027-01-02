@@ -96,7 +96,7 @@ Relevant Notes:
 
 - [Exo agent memory system review](../../agent-memory-systems/reviews/exo.md) — contains: the memory, skills, and context-assembly subsystem of this same system, still pinned to the earlier `baa07f67`
 - [A complete theory path does not establish improved capacity](../../theory/a-complete-theory-path-does-not-establish-improved-capacity.md) — rests-on: the operative-path functions Exo partly supplies and the independent evaluation its acceptance gate leaves to the model
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — rests-on: the three stages this loop is read against
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — rests-on: the three stages this loop is read against
 - [Warranted autonomy is bounded by oracle domain](../../theory/warranted-autonomy-is-bounded-by-oracle-domain.md) — rests-on: why build-and-test oracles bound which self-modifications this system can adopt unattended
 - [Reflective system](../../theory/definitions/reflective-system.md) — rests-on: the change-pathway criterion their production-relation vocabulary does not track, and the declared-boundary requirement their harness/executor split satisfies
 - [Measuring autonomy well enough to see it improve is an open problem](../../theory/measuring-autonomy-well-enough-to-see-it-improve-is-an-open-problem.md) — rests-on: why their scalar reading of autonomy is legible where our per-function profile is not

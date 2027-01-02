@@ -6,7 +6,7 @@ A reviewer prefers handbook `B` to `A` because it catches a missed bug without n
 
 Draw an arrow from the incumbent to the preferred alternative. Fix the purpose and evidence throughout. First ask only for a score that **increases along every recorded arrow**. On a finite set such a score exists exactly when there is no directed cycle. A cycle would demand a strict increase back to the starting value. Conversely, in an acyclic graph assign each point the length of the longest directed path ending there. Appending an edge to a longest path shows that the score increases along that edge.
 
-The example has just `A → B`. Many scores respect it. Now require that **a proposed move is preferred if and only if its score increases** on all the considered pairs. To reproduce neither direction being preferred between `A` and `C` we need equal scores. Likewise for `B` and `C`. That contradicts `B` scoring higher than `A`. This is the [local comparison counterexample](../../../theory/selection-based-learning-needs-only-a-local-comparison.md). No cycle was needed.
+The example has just `A → B`. Many scores respect it. Now require that **a proposed move is preferred if and only if its score increases** on all the considered pairs. To reproduce neither direction being preferred between `A` and `C` we need equal scores. Likewise for `B` and `C`. That contradicts `B` scoring higher than `A`. This is the [local comparison counterexample](../../../theory/generate-and-test-learning-needs-only-a-local-comparison.md). No cycle was needed.
 
 An unexamined pair is different from a considered pair left open. If nobody has compared `C`, the record imposes no condition on its score. And if the evidence changes tomorrow, a reversal need not contradict today's judgment.
 

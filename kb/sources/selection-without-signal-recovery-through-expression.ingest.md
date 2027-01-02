@@ -30,7 +30,7 @@ No source quotes have been retained yet.
 
 ## Connections Found
 
-For assessing a Popper-grounded learning paradigm, this source is a limiting case for implementation choices. It supplies bounded evidence for [the separation of search, evaluation, and operative retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md): a selector cannot recover a correct program absent from its admissible pool, and stronger criticism need not widen that pool. The paper measures that boundary under frozen generators and finite sample budgets; it does not exercise the note's retention requirement. M1's positive sharpens the distinction: broadening what the harness accepts can recover existing correct code without improving the model's semantic revision ability. Neither result establishes what happens when a persistent learner changes its generator, tests, or revision procedures across tasks.
+For assessing a Popper-grounded learning paradigm, this source is a limiting case for implementation choices. It supplies bounded evidence for [the separation of search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md): a selector cannot recover a correct program absent from its admissible pool, and stronger criticism need not widen that pool. The paper measures that boundary under frozen generators and finite sample budgets; it does not exercise the note's retention requirement. M1's positive sharpens the distinction: broadening what the harness accepts can recover existing correct code without improving the model's semantic revision ability. Neither result establishes what happens when a persistent learner changes its generator, tests, or revision procedures across tasks.
 
 ## Learning Claims (our opinion)
 
@@ -61,11 +61,11 @@ Finally, the study tests operator performance, not philosophical commitments in 
 
 ## Recommended Next Action
 
-Update [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) with this finite-pool code-generation example under its search-range claim, preserving the frozen-generator and finite-budget scope and explicitly excluding any demonstrated cross-task retention.
+Update [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) with this finite-pool code-generation example under its search-range claim, preserving the frozen-generator and finite-budget scope and explicitly excluding any demonstrated cross-task retention.
 
 ---
 
 Relevant Notes:
 
 - [Original paper](https://arxiv.org/abs/2606.16999) — derived-from: primary source for the reported experiment and its statistical qualifications
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — is-evidence-for: finite-pool coverage constrains selection independently of evaluation strength
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — is-evidence-for: finite-pool coverage constrains selection independently of evaluation strength

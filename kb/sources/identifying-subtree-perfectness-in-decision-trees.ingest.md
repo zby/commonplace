@@ -33,7 +33,7 @@ Knowing when a decision can be reconsidered locally matters when several plans r
 
 ## Connections Found
 
-The paper gives a second use for the three alternatives in [A proposal-selection loop needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md). B beats A, while C is incomparable with both. The note uses this pattern to rule out a single score that reproduces the comparisons. Section 3.2.2 shows what happens if a selector keeps every undominated option: it keeps A and C locally, but B and C overall. Only C survives when the overall choice is restricted to the local menu. The comparison never cycles, yet the sets disagree. This limits what one can infer from local selection without disputing that it suffices to run the loop.
+The paper gives a second use for the three alternatives in [A proposal-selection loop needs only a local comparison](../theory/generate-and-test-learning-needs-only-a-local-comparison.md). B beats A, while C is incomparable with both. The note uses this pattern to rule out a single score that reproduces the comparisons. Section 3.2.2 shows what happens if a selector keeps every undominated option: it keeps A and C locally, but B and C overall. Only C survives when the overall choice is restricted to the local menu. The comparison never cycles, yet the sets disagree. This limits what one can infer from local selection without disputing that it suffices to run the loop.
 
 ## Extractable Value
 
@@ -46,4 +46,4 @@ The theorem treats strategies with identical rewards in every state alike. It ca
 
 ## Recommended Next Action
 
-Add the A–B–C menu example to the scope section of [A proposal-selection loop needs only a local comparison](../theory/selection-based-learning-needs-only-a-local-comparison.md) to distinguish absence of cycles from preservation of the full set of local choices.
+Add the A–B–C menu example to the scope section of [A proposal-selection loop needs only a local comparison](../theory/generate-and-test-learning-needs-only-a-local-comparison.md) to distinguish absence of cycles from preservation of the full set of local choices.

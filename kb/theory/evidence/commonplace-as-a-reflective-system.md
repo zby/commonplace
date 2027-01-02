@@ -13,7 +13,7 @@ one pathway even when reflective coverage is uneven and decisive design
 judgment remains human. Under the declared frame below, its human and
 computational processes inspect and change operative representations of its own
 organization. The observed ADR 026 pathway uses
-[proposal-selection](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md);
+[proposal-selection](../generate-and-test-learning-requires-search-evaluation-and-retention.md);
 this note reports its reflective coverage, improvement dynamics, governance,
 and actor allocation. The case establishes feasibility and one bounded
 combination, not system-wide coverage, computational closure, or improvement

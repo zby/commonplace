@@ -91,7 +91,7 @@ method to settle one while leaving another to judgment.
 
 ## Search is another question
 
-In a [proposal-selection loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md),
+In a [proposal-selection loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md),
 something must find candidates before they can be evaluated and retained.
 A method may govern the form, checking, and authority of a recommendation it
 already has without specifying how that recommendation was found. A claim that

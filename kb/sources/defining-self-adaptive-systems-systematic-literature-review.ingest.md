@@ -32,7 +32,7 @@ The review searches 1,493 papers, selects 314 relevant papers, and finds only ni
 
 ## Connections Found
 
-This source is direct evidence for [a proposal-selection loop requires search, evaluation, and retention](../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md), which already uses this review to caution that loop architecture does not settle category membership. It also reinforces [the curated self-improving-systems head](../tags/self-improving-systems-README.md): the review's missing dimensions (uncertainty, domain versus adaptation goals, context, system state) are precisely reasons to report a multidimensional pathway profile. The review is a limitation/negative-result anchor rather than a replacement definition.
+This source is direct evidence for [a proposal-selection loop requires search, evaluation, and retention](../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md), which already uses this review to caution that loop architecture does not settle category membership. It also reinforces [the curated self-improving-systems head](../tags/self-improving-systems-README.md): the review's missing dimensions (uncertainty, domain versus adaptation goals, context, system state) are precisely reasons to report a multidimensional pathway profile. The review is a limitation/negative-result anchor rather than a replacement definition.
 
 ## Extractable Value
 

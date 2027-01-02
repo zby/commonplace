@@ -7,7 +7,7 @@ tags: [self-improving-systems, learning-theory, improvement-loop]
 # Single-loop and double-loop learning
 
 A system that learns by a
-[proposal-selection improvement loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md)
+[proposal-selection improvement loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md)
 decides each proposed change by a criterion: a single measure, a gate, a
 check, a formula, or a comparison across several measures. For a named class of
 changes, the learner is **single-loop** when it decides those changes under
@@ -15,7 +15,7 @@ a criterion it cannot revise, and **double-loop** when it can revise that
 criterion so that a different criterion governs later decisions of that
 class. In both cases the system makes the selection itself. The distinction
 applies whether its criterion is one measure or several. A
-[selection-based description](./selection-based-learning.md) alone does not
+[selection-based description](./generate-and-test-learning.md) alone does not
 establish who decides.
 
 The distinction matters because a single-loop learner cannot recover from a
@@ -87,6 +87,6 @@ question, what considers it, and what change to the criterion can follow.
 
 Relevant Notes:
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: the loops these two kinds divide
-- [Selection-based learning](./selection-based-learning.md) — defined-in: the view, distinguished from the decision these two cases require
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: the loops these two kinds divide
+- [Selection-based learning](./generate-and-test-learning.md) — defined-in: the view, distinguished from the decision these two cases require
 - [Revising an improvement objective is licensed from outside it or is not improvement](../revising-an-improvement-objective-is-licensed-from-outside-it.md) — grounds: why double-loop revision stops at the working criterion

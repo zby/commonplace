@@ -160,7 +160,7 @@ Without recoverable versions, inputs or comparable runs, the investigator may st
 
 The inquiry separates three questions: what can be varied, what directs the variation, and what decides whether to keep the result. A fourth belongs with them: **what is kept when a candidate is rejected.**
 
-Rejecting a proposed patch leaves open what else enters the store. A diagnosis can itself be proposed, evaluated and rejected under [selection-based learning](../../theory/definitions/selection-based-learning.md). We might keep the patch but reject its supposed explanation, or discard the patch but keep a counterexample it exposed.
+Rejecting a proposed patch leaves open what else enters the store. A diagnosis can itself be proposed, evaluated and rejected under [selection-based learning](../../theory/definitions/generate-and-test-learning.md). We might keep the patch but reject its supposed explanation, or discard the patch but keep a counterexample it exposed.
 
 The library states the condition for such a reason to matter: [a failure explanation becomes search control only when it changes a later branch decision](../../theory/failure-explanation-changes-later-branch-decisions.md). That matches the inquiry's three uses. A reason can guide the current search, be handed to another investigator, or be kept for later problems. Each is a separate achievement.
 

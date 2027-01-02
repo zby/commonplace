@@ -83,7 +83,7 @@ The plugin's natural-language skills, plans, and solutions are representational 
 Relevant Notes:
 
 - [Reflective system](../../theory/definitions/reflective-system.md) - rests-on: supplies the declared-boundary and causally connected self-representation test used to separate project knowledge from harness self-description.
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) - rests-on: supplies the functional decomposition applied to ideation, review, compounding, refresh, and optimization.
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) - rests-on: supplies the functional decomposition applied to ideation, review, compounding, refresh, and optimization.
 - [An omitted loop function and a frozen one need different repairs](../../theory/an-omitted-loop-function-and-a-frozen-one-need-different-repairs.md) - rests-on: distinguishes absent semantic and outcome-feedback functions from evaluator, permission, and deployment machinery held outside the update space.
 - [Compounding is tested in later improvement, not by the accepting metric](../../theory/compounding-is-tested-in-later-improvement-not-by-the-accepting-metric.md) - rests-on: explains why same-episode tests and a growing solution corpus do not establish compounding.
 - [The bitter lesson selects production methods, not representational forms](../../theory/the-bitter-lesson-selects-production-methods-not-representational.md) - rests-on: separates the plugin's Markdown artifacts from the search or hand-design processes that produce them.

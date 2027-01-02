@@ -7,7 +7,7 @@ tags: [self-improving-systems, learning-theory, improvement-loop, evaluation, ro
 
 # A proposal-selection loop needs only a local comparison
 
-People often picture selection as choosing the best state from all possible states, guided by a global value function that assigns every state a number and orders every pair. A [selection-based account](./definitions/selection-based-learning.md) need not assume such a ranking. In a proposal-selection loop with costly search, only a few candidate changes may be reached at a time. Evaluation therefore never has to rank the whole space of possible systems; it needs only to compare the alternatives at hand—typically one proposed change against leaving the system as it is, or a small batch of candidates against each other and the current state.
+People often picture selection as choosing the best state from all possible states, guided by a global value function that assigns every state a number and orders every pair. A [selection-based account](./definitions/generate-and-test-learning.md) need not assume such a ranking. In a proposal-selection loop with costly search, only a few candidate changes may be reached at a time. Evaluation therefore never has to rank the whole space of possible systems; it needs only to compare the alternatives at hand—typically one proposed change against leaving the system as it is, or a small batch of candidates against each other and the current state.
 
 A global value function—a scalar loss, reward, or scoring formula—is a convenient way to supply that comparison whenever one formula captures the work. Giving every candidate a number turns any local comparison into checking which number is higher, which is often the cheapest and cleanest route when an adequate formula exists. A proposal-selection loop works directly with such a function, but it does not require one.
 
@@ -19,15 +19,15 @@ Every selection step does imply a binary gate on the proposed change—adopt or 
 
 - A syntax check can decide whether to admit a candidate for later use. Passing it shows that the candidate meets the admission criterion, not that admitting it improved the system. Choosing between working versions instead calls for a local comparison.
 - A local comparison does not by itself prevent cycles across successive selections: an evaluator that accepts a change and later accepts its reversal on the same evidence will not converge. Consistency across decisions (no cycles, and transitivity where the comparison decides) is a separate requirement on the evaluator.
-- Costly search narrows both what evaluation must compare and what learning can find: [evaluation cannot select a candidate that search never reaches](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md).
+- Costly search narrows both what evaluation must compare and what learning can find: [evaluation cannot select a candidate that search never reaches](./generate-and-test-learning-requires-search-evaluation-and-retention.md).
 - This claim fixes what the loop requires of evaluation. It does not establish that any particular evaluator—such as a fixed-weight language model—can perform reliable local comparisons without a single score.
 
 ---
 
 Relevant Notes:
 
-- [Selection-based learning](./definitions/selection-based-learning.md) — defined-in: the view that leaves the extent of the comparison open
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
+- [Selection-based learning](./definitions/generate-and-test-learning.md) — defined-in: the view that leaves the extent of the comparison open
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — grounds: why search reaches only a limited set of candidates and evaluation decides only among them
 - [On-balance judgment with an LLM](./on-balance-judgment-with-an-llm.md) — exemplifies: how an LLM makes and tests local comparisons in open-ended work
 - [Necessary preference can guide improvement without a global measure](./necessary-preference-can-guide-improvement-without-a-global-measure.md) — mechanism: one formal comparison across compatible measures without collapsing trade-offs into one score
 - [Reversibility can favor a change by limiting future loss](./reversibility-can-favor-a-change-by-limiting-future-loss.md) — extends: how bounded trials handle candidates whose local comparison stays open

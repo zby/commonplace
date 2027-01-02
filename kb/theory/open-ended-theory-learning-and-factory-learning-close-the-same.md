@@ -150,7 +150,7 @@ premises; it does not classify every epistemic process in a complete deployment.
 
 The Gödel machine therefore enters as a contrast case, not a maturity endpoint.
 It closes the [proposal-selection improvement
-loop](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md)
+loop](./generate-and-test-learning-requires-search-evaluation-and-retention.md)
 completely — search, reject-capable evaluation, and operative retention are all
 present in the construction. If its premises are closed to criticism, as
 stipulated in the proof-only comparison case, that process is not a theory
@@ -209,7 +209,7 @@ Relevant Notes:
 - [Holding a program theory means sustaining coherent search under delayed feedback](./program-theory-sustains-search-under-delayed-feedback.md) — grounds: supplies the coherence requirement that forces a held theory into the factory loop
 - [Commitment, not derivation, creates new ground truth](./commitment-not-derivation-creates-new-ground-truth.md) — grounds: why an acquired factory theory is ampliative and revisable rather than recomputable
 - [Gödel machines are a proof-governed case of reflective self-modification](./goedel-machines-are-a-proof-governed-case-of-self-modification.md) — contrasts: develops the licensing axis and supplies the construction this note re-places on the provenance axis
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — contrasts: the loop supplied by the Gödel-machine construction without thereby classifying criticism in a complete deployment
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](./generate-and-test-learning-requires-search-evaluation-and-retention.md) — contrasts: the loop supplied by the Gödel-machine construction without thereby classifying criticism in a complete deployment
 - [Improvements outside the admitted formal language need a pre-formal stage somewhere](./unformalized-improvements-need-a-pre-formal-stage-in-the-loop.md) — mechanism: theory provenance decides whether that stage sits inside the loop or at design time
 - [Open-ended improvement must allocate search before decisive evaluation is available](./open-ended-improvement-allocates-search-before-evaluation.md) — grounds: the prior-allocation condition that a held theory is proposed to meet
 - [Learning inside a fixed decomposition inherits its mistakes](./learning-inside-a-fixed-decomposition-inherits-its-mistakes.md) — extends: what the supplied-provenance end of the second axis costs under empirical licensing

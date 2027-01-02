@@ -240,7 +240,7 @@ Chapter 7 evaluates the model-plus-Harness system, not the model in isolation. I
 
 ### Continual evolution is proposal, selection, retention, and activation
 
-Chapter 9 opens by rejecting the idea that stored experience is already learning. Its strong route is immutable evidence → diagnosis → local candidate → independent checks → release decision → activation/adherence measurement → consolidation and rollback ([continual-evolution loop](https://github.com/bojieli/ai-agent-book/blob/a18a5f764589396d903d8faeaed205489a21bf4b/book-en/chapter9.md#L3-L90), [release and activation](https://github.com/bojieli/ai-agent-book/blob/a18a5f764589396d903d8faeaed205489a21bf4b/book-en/chapter9.md#L271-L317)). This agrees with [proposal-selection requires search, evaluation, and operative retention](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md).
+Chapter 9 opens by rejecting the idea that stored experience is already learning. Its strong route is immutable evidence → diagnosis → local candidate → independent checks → release decision → activation/adherence measurement → consolidation and rollback ([continual-evolution loop](https://github.com/bojieli/ai-agent-book/blob/a18a5f764589396d903d8faeaed205489a21bf4b/book-en/chapter9.md#L3-L90), [release and activation](https://github.com/bojieli/ai-agent-book/blob/a18a5f764589396d903d8faeaed205489a21bf4b/book-en/chapter9.md#L271-L317)). This agrees with [proposal-selection requires search, evaluation, and operative retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md).
 
 ### Change can live in context, instructions, programs, or weights
 
@@ -346,6 +346,6 @@ Relevant Notes:
 - [Open-domain memory retention needs a declared output specification](../../theory/open-domain-memory-retention-needs-a-declared-output-spec.md) — compares-with: states the clearest genuine retention-policy divergence.
 - [Knowledge storage does not imply contextual activation](../../theory/knowledge-storage-does-not-imply-contextual-activation.md) — rests-on: separates retained bytes, later delivery, cued use, and causal benefit across Chapters 3 and 9.
 - [Verification needs a typed target before it needs an oracle](../../theory/verification-needs-a-typed-target-before-it-needs-an-oracle.md) — rests-on: explains why code execution, protocol gates, judges, and statistics license different scopes.
-- [A proposal-selection loop requires search, evaluation, and retention](../../theory/a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — rests-on: locates the strength and stopping point of Chapter 9's candidate loop.
+- [A proposal-selection loop requires search, evaluation, and retention](../../theory/generate-and-test-learning-requires-search-evaluation-and-retention.md) — rests-on: locates the strength and stopping point of Chapter 9's candidate loop.
 - [Agent orchestration occupies a multi-dimensional design space](../../theory/a-comparison-map-for-agent-orchestration.md) — compares-with: expands Chapter 10's context/topology matrix without rejecting its conditional design advice.
 - [Orchestration needs privilege quarantine, not permission scope](../../theory/orchestration-needs-privilege-quarantine-not-permission-scope.md) — rests-on: bounds the book's tool-list, sandbox, and role-level security claims.

@@ -77,7 +77,7 @@ These are cost calculations from an evident decomposition.
 - [Open comparisons and source leads](./open-comparisons-and-source-leads.md) keeps the unsuperseded parts of two deleted drafts. Its table of operations is superseded by the techniques table.
 - [Side questions](./side-questions.md) holds two operator questions that do not block the main one: which decompositions ordinary work should leave behind, and maintaining the producer after bootstrap. The first now has a criterion: something is worth keeping in place if a technique that needs it costs less in total than the alternatives.
 
-Landed and deleted on 16 December 2026: the handoffs and plans behind the [paired definition](../../theory/definitions/system-decomposition.md) and the [selection-based view](../../theory/definitions/selection-based-learning.md), the framework draft with its notation, and the audit of selection-based learning. Git history keeps them; the last commit that contains them all is `865226242`. The audit's unapplied wording fixes went to the [vocabulary workshop](../theory-building-and-selection-based-learning/residual-wording-fixes-from-the-selection-audit.md).
+Landed and deleted on 16 December 2026: the handoffs and plans behind the [paired definition](../../theory/definitions/system-decomposition.md) and the [selection-based view](../../theory/definitions/generate-and-test-learning.md), the framework draft with its notation, and the audit of selection-based learning. Git history keeps them; the last commit that contains them all is `865226242`. The audit's unapplied wording fixes went to the [vocabulary workshop](../theory-building-and-selection-based-learning/residual-wording-fixes-from-the-selection-audit.md).
 
 ## Provisional destinations
 

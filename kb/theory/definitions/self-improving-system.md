@@ -31,7 +31,7 @@ Persistence and availability establish less than this path. A saved episode that
 
 *Responsive to evidence* is defined in [evidence bearing on an improvement objective](./evidence-bearing-on-an-improvement-objective.md). There must be a loss, reward, error, viability bound, test, judgment, or other criterion for the evidence to bear on; otherwise the change is merely caused, not improvement-directed.
 
-The evidence may directly determine an update that is always adopted, or it may evaluate a candidate that can be rejected. A separately represented candidate, evaluator, or acceptance gate is therefore not required by membership. The [proposal-selection improvement loop](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) owns that named subtype and its search, evaluation, oracle, and retention vocabulary.
+The evidence may directly determine an update that is always adopted, or it may evaluate a candidate that can be rejected. A separately represented candidate, evaluator, or acceptance gate is therefore not required by membership. The [proposal-selection improvement loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) owns that named subtype and its search, evaluation, oracle, and retention vocabulary.
 
 Update architecture attaches to a named pathway, target aspect, and granularity, not to a whole system. A gradient step may be direct while a checkpoint-release gate around it uses proposal selection, and one system may compose both kinds of pathway.
 
@@ -77,7 +77,7 @@ This architecture-neutral choice is consistent with uses of “self-improving”
 
 Relevant Notes:
 
-- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../a-proposal-selection-loop-requires-search-evaluation-and-retention.md) — extends: the named subtype where the improvement criterion is implemented as an evaluator, and the three functions that architecture requires
+- [A proposal-selection improvement loop requires search, evaluation, and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md) — extends: the named subtype where the improvement criterion is implemented as an evaluator, and the three functions that architecture requires
 - [Reflection buys addressability](../reflection-buys-addressability.md) — extends: what routing a change through a readable self-representation adds
 - [Reflective system](./reflective-system.md) — grounds: the causally connected self-representation, and the intercession capability, that reflective self-improvement routes through
 - [Methodological and computational closure track different changes](../methodological-and-computational-closure-track-different-changes.md) — extends: owns governance and actor-allocation readings outside membership

@@ -54,7 +54,7 @@ The initializer makes one [search-controller decision](../theory/a-search-contro
 
 ## Learning Claims (our opinion)
 
-Within a run, tournaments favor fitter programs, crossover recombines their subtrees and elitism carries some programs forward unchanged. Retained programs shape the next generation. That is [learning within the run](../theory/definitions/selection-based-learning.md). The experimenter chose the initializer. The early fitness advantage does not show that the population learned a sampling rule or transferred one across runs or problems.
+Within a run, tournaments favor fitter programs, crossover recombines their subtrees and elitism carries some programs forward unchanged. Retained programs shape the next generation. That is [learning within the run](../theory/definitions/generate-and-test-learning.md). The experimenter chose the initializer. The early fitness advantage does not show that the population learned a sampling rule or transferred one across runs or problems.
 
 A [theory builder](../theory/definitions/theory-builder.md) acts on stated content and uses criticism of that content to guide the next round. Here the formulas state explicit mappings that the evaluator executes. Selection repeatedly uses aggregate fitness, not a stated objection to what a particular formula says.
 

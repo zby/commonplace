@@ -15,7 +15,7 @@ Replace the search with one that does return duplicates. **The check can shift f
 
 Imagine a KB agent that builds a reading page for each query. Its search returns an ordered list of article IDs, each appearing once. Several editorial desks get the same list. Each has an independently written program for filling two slots on the page. Its choices depend only on the list and fixed facts about the articles. History looks for articles with archive photographs. Travel looks for articles with maps.
 
-Before calling each desk's program, the agent makes a separate scan of the whole list, keeping only the first occurrence of each ID, in order. To serve more queries, it tries dropping one scan at a time. Suppose each deletion speeds up the page. The agent [keeps a speedup for future queries](./a-proposal-selection-loop-requires-search-evaluation-and-retention.md) only if it can prove that every recommendation stays the same.
+Before calling each desk's program, the agent makes a separate scan of the whole list, keeping only the first occurrence of each ID, in order. To serve more queries, it tries dropping one scan at a time. Suppose each deletion speeds up the page. The agent [keeps a speedup for future queries](./generate-and-test-learning-requires-search-evaluation-and-retention.md) only if it can prove that every recommendation stays the same.
 
 The agent can keep every speedup on the strength of the same proof. Since the search reports each article once, the scan returns exactly the list it received. **Whatever the desk does next, it gets the same input.**
 
