@@ -13,6 +13,11 @@ not represent those alternatives. By contrast, in case 25 the validation
 score actually governs checkpoint choice. An account that calls both
 comparisons implemented tests has lost the distinction.
 
+Since 2027-01-02 the definition calls a case degenerate when its test
+cannot reject. In this file "inside" means a test that can reject governs
+the named class of changes, and "outside" on condition S means the case is
+degenerate. A case that fails condition R is not learning at that level.
+
 These cases check selected boundaries. Unchanged answers do not prove that
 the entire scope is unchanged. Report any additional scope difference the
 proposed change exposes.

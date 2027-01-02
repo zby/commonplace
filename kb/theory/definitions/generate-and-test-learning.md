@@ -1,5 +1,5 @@
 ---
-description: "Definition — generate-and-test learning is learning in which candidate changes are generated, a test can reject them, and accepted changes are retained and affect later work. Unconditional updates are outside"
+description: "Definition — generate-and-test learning is learning in which candidate changes are generated, a test can reject them, and accepted changes are retained and affect later work. A direct update is the degenerate case, with a no-operation test"
 type: types/definition.md
 tags: [self-improving-systems, learning-theory, improvement-loop]
 ---
@@ -21,7 +21,7 @@ mechanism until 2027-01-02. -->
 >
 > **Retain:** What persists, and how does it affect later work?
 
-The term separates learners whose changes face a test, such as an agent that keeps a program patch only if a score improves, from learners whose changes are computed and applied directly.
+The term separates learners whose changes face a test, such as an agent that keeps a program patch only if a score improves, from learners whose changes are computed and applied directly. The second kind is the degenerate case, described below.
 
 Here, a test is an evaluation of a candidate change that judges its suitability for later work and whose verdict governs adoption or continued use. Four points fix what counts:
 
@@ -36,18 +36,23 @@ The mechanism that connects the three functions requires [search, reject-capable
 
 Plain [generate and test](../generate-and-test-reaches-any-finite-configuration.md) names the search alone and makes no claim about retention. A search that keeps its best candidate and builds on it within one run is generate-and-test learning over that run, and not across tasks.
 
-## Exclusions
+## Degenerate cases
 
-- **Direct updates.** Evidence determines the change and no candidate faces rejection. An unconditional gradient step is an example: the optimizer computes the step and always takes it. An analyst can describe that step as a choice among possible displacements of the weights, or describe many update rules in terms of variation, selection and retention. Such a description does not show that any candidate was tested. A gradient step that a line search or a trust region can refuse is inside for the steps it accepts.
-- **Changes written automatically or on a trigger.** A log that stores every interaction tests nothing. Neither does a rule written after a fixed count of reports: the count starts the change and does not judge it.
-- **Switching without a separate rejection.** A device that moves to a new random setting whenever a limit is exceeded, as Ashby's Homeostat does, discards one setting and produces the next in a single step.
-- **Output that is only delivered.** A candidate that is tested, handed over and not kept changes nothing the system retains.
+Each of the three functions can be degenerate. Generation is degenerate when evidence yields one computed candidate. The test is degenerate when it is a no-operation: every candidate is adopted. A degenerate case fits the three questions above, but the unqualified term does not mean it. Written without a qualifier, "generate-and-test learning" asserts a test that can reject. Mark a degenerate case as degenerate, or name it as below.
 
-[AlphaGo Zero](https://www.nature.com/articles/nature24270) is inside. Each newly trained network played the current best one and replaced it only if it won by a set margin. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent without requiring a match to authorize the update.
+- **Direct updates.** Evidence determines the change and the test is a no-operation. An unconditional gradient step is an example: the optimizer computes the step and always takes it. A direct update is degenerate generate-and-test learning. A gradient step that a line search or a trust region can refuse has a test that can reject, so it is not degenerate for the steps it accepts.
+- **Changes written automatically or on a trigger.** A log that stores every interaction has a no-operation test. So does a rule written after a fixed count of reports: the count starts the change and does not judge it.
+- **Switching without a separate rejection.** A device that moves to a new random setting whenever a limit is exceeded, as Ashby's Homeostat does, discards one setting and produces the next in a single step. Rejection is fused with generation.
+
+Describing an update as a choice among alternatives, or in terms of variation, selection and retention, fits degenerate cases too. Such a description is therefore not evidence of a test that can reject.
+
+One case is outside altogether. **Output that is only delivered** is not learning: a candidate that is tested, handed over and not kept changes nothing the system retains.
+
+[AlphaGo Zero](https://www.nature.com/articles/nature24270) had a test that could reject. Each newly trained network played the current best one and replaced it only if it won by a set margin. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent without requiring a match to authorize the update, which is the degenerate case.
 
 ## Relation to neighbouring terms
 
-Generate-and-test learning overlaps [self-improving system](./self-improving-system.md). A deployed model whose checkpoint others pick by validation score is generate-and-test learning without self-improvement. A system that improves only through direct updates is self-improving without generate-and-test learning. A system that runs the test on its own changes is both.
+Generate-and-test learning overlaps [self-improving system](./self-improving-system.md). A deployed model whose checkpoint others pick by validation score is generate-and-test learning without self-improvement. A system that improves only through direct updates is self-improving with only the degenerate case. A system that runs the test on its own changes is both.
 
 It also overlaps [theory builder](./theory-builder.md) on one side: a search that keeps the best-scoring prompt and never states or criticizes why it works is generate-and-test learning without theory building. Whether every theory builder uses generate-and-test learning is [undecided](../../reference/vocabulary-unifications/generate-and-test-learning-and-theory-builder.md).
 
@@ -77,7 +82,8 @@ Candidates may come from outside the boundary; the test is the step that must si
 - Restricting the term to readable stores or to prose.
 - Applying the term to action selection or replanning whose result is only delivered, so that nothing the system retains changes.
 - Citing learning over a short horizon, such as within one task, as evidence of learning across tasks.
-- Inferring generate-and-test learning from a mathematical description of the result as a choice.
+- Inferring a test that can reject from a mathematical description of the result as a choice.
+- Writing the unqualified term for a direct update or another degenerate case.
 - Crediting the learner with a decision made outside its boundary.
 - Omitting the system or the class of changes, or leaving the horizon unstated when it is shorter than the default.
 
