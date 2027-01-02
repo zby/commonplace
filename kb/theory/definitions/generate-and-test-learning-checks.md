@@ -56,7 +56,7 @@ first filter for whether a change makes later work better. Condition S
 (selection) became T (test). Placements that read "outside" because only
 that condition failed now read "degenerate", and placements that failed
 retention now read "not learning". All 26 cases were rerun against the
-revised definition and none moved. Cases 27–32 were added for lines the
+revised definition and none moved. Cases 27–33 were added for lines the
 definition draws that no earlier case covered. Also that day the operator
 decoupled retention from behavior-determining organization: a product the
 system stores and later consumes is retained for that horizon, and whether
@@ -112,7 +112,8 @@ place the case on the ladder.
   input type itself rules out syntax errors, that test alone fails T.
   Check separately whether this generator can trigger a rejection (case 23).
 - **Result.** *Inside* when R and T hold. *Degenerate* when R holds and T
-  fails. *Not learning* at the named level when R fails.
+  fails. *Not learning* at the named level when R fails, or when nothing
+  brought the change under consideration (case 33).
 - **Level.** The class of changes. One system can be degenerate for one class
   and inside for another.
 - **Horizon.** The period over which the change is retained and consumed.
@@ -224,7 +225,7 @@ programmer. The episode shows a change in this working criterion, not a
 rewrite of EURISKO's overall worth function or proof of improved
 performance.
 
-## Cases 27–32: lines drawn on 2027-01-02
+## Cases 27–33: lines drawn on 2027-01-02
 
 Each row is stipulated. Cases 31 and 32 are modelled on reported systems but
 place the stipulated description, not the source.
@@ -237,6 +238,7 @@ place the stipulated description, not the source.
 | 30 | An agent patches one program for fifty rounds against a score and keeps a patch only when the score improves. Each round starts from the best program kept so far. It delivers the final program and keeps nothing for later tasks. | Depends on the horizon. Over the run: inside, because each kept patch is what the later rounds build on. Across tasks: not learning, since nothing is retained; from that horizon the run is plain generate and test. Inside at the default horizon if the agent keeps the program as its own tool for later tasks. Contrast sampling several answers once and delivering the best: not learning at any horizon, because nothing builds on a kept candidate. Compare case 12. |
 | 31 | Two ways of training a code-repair model, modelled on a reported study of minimal code edits. **31a** samples sixteen repairs per program, scores them, and applies a policy-gradient update computed from all the scores; no step can be refused, and the repairs are discarded after scoring. **31b** generates eight repairs per example, drops the failing ones, keeps the smallest edits as training examples, and then fine-tunes on them with unconditional gradient steps. | 31a: weight updates degenerate, a direct update. The sampled repairs are scored and not retained, so a reward that scores outputs is not a test of the retained change. 31b: for the training pipeline, training examples inside on R and T over the training run, because a repair can be refused and the kept ones are what the fine-tuning consumes. Its weight updates are degenerate, as in 31a. |
 | 32 | Two evolution strategies over a parameter vector under a fixed fitness score, each returning the vector that later work runs on. **32a** keeps only the best-scoring candidates of each generation as parents of the next. **32b** scores every perturbation and always applies one update weighted by all the scores. | 32a: inside on R and T, single-loop. A candidate that scores too low leaves no descendants, which is a rejection. 32b: degenerate. The strategy always installs the computed update without testing it, as with the weights in case 14. A family name such as "evolution strategy" does not settle the placement. |
+| 33 | A disk fault flips one value in an agent's stored configuration. The agent keeps running on the altered configuration, and its later work differs. | Not learning. The altered value is retained and used, and no test could refuse it, but nothing generated it as a candidate and it responds to no evidence. Contrast case 18, where the input determines each rank change: degenerate. If the agent later notices the fault and restores the value after a check, that restoration is a separate change, placed on its own. |
 
 ## Paired checks for double-loop
 

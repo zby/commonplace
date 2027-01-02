@@ -50,7 +50,7 @@ A case is degenerate when a change is retained and affects later work but no tes
 
 Describing an update as a choice among alternatives, or in terms of variation, selection and retention, fits degenerate cases too. Such a description is therefore not evidence of a test that can reject.
 
-Two cases are outside altogether. **Output that is only delivered** is not learning: a candidate that is tested, handed over and not kept changes nothing the system retains. **A change that is stored and never used** is not learning either, because it does not affect later work.
+Three cases are outside altogether. **Output that is only delivered** is not learning: a candidate that is tested, handed over and not kept changes nothing the system retains. **A change that is stored and never used** is not learning either, because it does not affect later work. **A blind or accidental change**, such as a corrupted setting that persists and alters later work, is outside too: nothing brought it under consideration as a candidate, and it responds to no evidence. A direct update differs because evidence determines it.
 
 [AlphaGo Zero](https://www.nature.com/articles/nature24270), a Go program trained by playing against itself, had a test that could reject. For replacing the best network, each newly trained network played the current best one and replaced it only if it won by a set margin. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually without requiring a match to authorize the update, which is the degenerate case. A single system can use both direct updates and generate-and-test learning for different classes of changes.
 
