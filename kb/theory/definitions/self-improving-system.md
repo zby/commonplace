@@ -31,7 +31,7 @@ Persistence and availability establish less than this path. A saved episode that
 
 *Responsive to evidence* is defined in [evidence bearing on an improvement objective](./evidence-bearing-on-an-improvement-objective.md). There must be a loss, reward, error, viability bound, test, judgment, or other criterion for the evidence to bear on; otherwise the change is merely caused, not improvement-directed.
 
-The evidence may directly determine an update that is always adopted, or it may evaluate a candidate that can be rejected. A separately represented candidate, evaluator, or acceptance gate is therefore not required by membership. The [generate-and-test learning loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) owns that named subtype and its search, evaluation, oracle, and retention vocabulary.
+The evidence may directly determine an update that is always adopted, or it may evaluate a candidate that can be rejected. A separately represented candidate, evaluator, or acceptance gate is therefore not required by membership. Self-improvement in which the system tests its own candidate changes is the named subtype, and the [generate-and-test learning loop](../generate-and-test-learning-requires-search-evaluation-and-retention.md) owns its search, evaluation, oracle, and retention vocabulary. Generate-and-test learning also covers learners whose test is run from outside their boundary, so the two terms overlap.
 
 Update architecture attaches to a named pathway, target aspect, and granularity, not to a whole system. A gradient step may be direct while a checkpoint-release gate around it uses generate-and-test learning, and one system may compose both kinds of pathway.
 

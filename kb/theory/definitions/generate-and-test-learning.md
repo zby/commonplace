@@ -1,5 +1,5 @@
 ---
-description: "Definition — generate-and-test learning is learning in which candidate changes are generated, a test can reject them, and the changes that pass are retained. A direct update such as a gradient step is outside it"
+description: "Definition — generate-and-test learning is learning in which candidate changes are generated, a test can reject them, and accepted changes are retained and affect later work. Unconditional updates are outside"
 type: types/definition.md
 tags: [self-improving-systems, learning-theory, improvement-loop]
 ---
@@ -13,29 +13,47 @@ Earlier names: "deliberative learning" until 2026-11-22;
 learning" for a view and "proposal-selection improvement loop" for the
 mechanism until 2027-01-02. -->
 
-**Generate-and-test learning** is learning in which candidate changes are generated, a test can reject them, and the changes that pass are retained and affect later work.
+**Generate-and-test learning** is learning in which candidate changes are generated, a test can reject them, and accepted changes are retained and affect later work.
 
 > **Generate:** How does a candidate change come under consideration?
 >
-> **Test:** What evaluation can prevent or reverse its adoption?
+> **Test:** What evaluation of the candidate decides whether it is adopted or kept?
 >
 > **Retain:** What persists, and how does it affect later work?
 
-A test is any evaluation that can reject a candidate: a proof check, a unit test, a score comparison, a match, a reviewer's verdict. It need not establish that the candidate is correct.
+The term separates learners whose changes face a test, such as an agent that keeps a program patch only if a score improves, from learners whose changes are computed and applied directly.
 
-A **generate-and-test learning loop** is the mechanism that connects the three functions. Its requirements are [search, reject-capable evaluation and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md). Establishing that a loop operates requires evidence about how those functions connect. Plain [generate and test](../generate-and-test-reaches-any-finite-configuration.md) names the search alone: candidates are generated and tested, and nothing need be retained.
+Here, a test is an evaluation of a candidate change that judges its suitability for later work and whose verdict governs adoption or continued use. Four points fix what counts:
 
-## Direct updates are outside
+- **It can reject.** The verdict can block the change, discard it, or undo it after trial use. Read "can" over the candidates the test is specified to handle. A compiler that blocks installation on a syntax error counts even if the current generator never produces one. A check that cannot refuse any input it receives does not count, and neither does a warning that cannot block installation.
+- **Rejection is its own event.** Refusing a candidate must do more than produce the next one.
+- **It judges the candidate.** A comparison with the incumbent's score counts, and so does a ranking from which one winner is taken. Recording scores while installing every candidate does not.
+- **It need not establish correctness**, and it need not be a separate stage or actor. A proof check, a unit test, a match and a reviewer's verdict all count.
 
-In a **direct update**, evidence determines the change and no candidate faces rejection. An ordinary gradient step with a fixed positive step size is an example. The optimizer computes the step directly without testing or rejecting even one alternative.
+Name the decision that the test governs. Entry and continued use can be governed differently: a change that enters automatically may still face a test that can remove it.
 
-An analyst can still describe that step as a choice among alternatives. The alternatives are all possible displacements of the weights. The description favors a predicted decrease in loss but penalizes large moves: the chosen displacement minimizes the linear estimate of loss plus the squared length of the displacement divided by twice the step size. A description of this kind is available for many update rules, and the learner need not represent the alternatives itself. It does not show that anything was tested. Describing an update in terms of variation, selection and retention is therefore not evidence of generate-and-test learning.
+The mechanism that connects the three functions requires [search, reject-capable evaluation and operative retention](../generate-and-test-learning-requires-search-evaluation-and-retention.md). Establishing that it operates requires evidence about how those functions connect. "Loop" is ordinary shorthand for this mechanism and adds no condition: one accepted change that later work uses is enough.
 
-[AlphaGo Zero](https://www.nature.com/articles/nature24270) is inside. Each newly trained network played the current best one and replaced it only if it won by a margin of 55%. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent without requiring a match to authorize the update.
+Plain [generate and test](../generate-and-test-reaches-any-finite-configuration.md) names the search alone and makes no claim about retention. A search that keeps its best candidate and builds on it within one run is generate-and-test learning over that run, and not across tasks.
 
-Both examples concern [learning in Simon's sense](../learning-is-not-only-about-generality.md)—changes that alter what a system can do on later occasions, rather than output that is only delivered. The contrast is whether a match result governs replacement. A single system can use both direct updates and a generate-and-test learning loop for different classes of changes.
+## Exclusions
 
-Learning names the process, not a successful outcome. Whether a change improved the system is a separate question, answered by comparing the system with and without it.
+- **Direct updates.** Evidence determines the change and no candidate faces rejection. An unconditional gradient step is an example: the optimizer computes the step and always takes it. An analyst can describe that step as a choice among possible displacements of the weights, or describe many update rules in terms of variation, selection and retention. Such a description does not show that any candidate was tested. A gradient step that a line search or a trust region can refuse is inside for the steps it accepts.
+- **Changes written automatically or on a trigger.** A log that stores every interaction tests nothing. Neither does a rule written after a fixed count of reports: the count starts the change and does not judge it.
+- **Switching without a separate rejection.** A device that moves to a new random setting whenever a limit is exceeded, as Ashby's Homeostat does, discards one setting and produces the next in a single step.
+- **Output that is only delivered.** A candidate that is tested, handed over and not kept changes nothing the system retains.
+
+[AlphaGo Zero](https://www.nature.com/articles/nature24270) is inside. Each newly trained network played the current best one and replaced it only if it won by a set margin. Its successor, [AlphaZero](../../sources/alphazero-chess-shogi-self-play.ingest.md), dropped that evaluation gate and updated a single network continually by gradient descent without requiring a match to authorize the update.
+
+## Relation to neighbouring terms
+
+Generate-and-test learning overlaps [self-improving system](./self-improving-system.md). A deployed model whose checkpoint others pick by validation score is generate-and-test learning without self-improvement. A system that improves only through direct updates is self-improving without generate-and-test learning. A system that runs the test on its own changes is both.
+
+It also overlaps [theory builder](./theory-builder.md) on one side: a search that keeps the best-scoring prompt and never states or criticizes why it works is generate-and-test learning without theory building. Whether every theory builder uses generate-and-test learning is [undecided](../../reference/vocabulary-unifications/generate-and-test-learning-and-theory-builder.md).
+
+Both examples concern [learning in Simon's sense](../learning-is-not-only-about-generality.md)—changes that alter what a system can do on later occasions, rather than output that is only delivered. The contrast is whether a match result governs replacement. A single system can use both direct updates and generate-and-test learning for different classes of changes.
+
+Learning names the process, not a successful outcome. Whether a change improved the system is a [separate question](../defining-improvement-for-open-ended-work.md).
 
 ## System boundary, class of changes and horizon
 
@@ -48,10 +66,10 @@ The boundary decides whether a product of the system's work can be a retained ch
 When a decision does govern retention, the boundary determines whose decision it is. Take a deployed model whose checkpoint is picked by a validation score:
 
 1. **Learning.** Only the deployed model sits inside the boundary; it changes which checkpoint it uses, learning through a test that others perform on it.
-2. **Self-improvement by generate and test.** The selection script sits inside the boundary too; the model and script together form a [self-improving system](./self-improving-system.md).
+2. **Self-improvement by generate-and-test learning.** The selection script sits inside the boundary too; the model and script together form a [self-improving system](./self-improving-system.md).
 3. **Double-loop.** The engineers who can revise the validation score also sit inside; the combined system can change what it selects by and is [double-loop](./single-loop-and-double-loop-learning.md).
 
-Candidates may come from outside the boundary; the test is the step that must sit inside for self-improvement by generate and test.
+Candidates may come from outside the boundary; the test is the step that must sit inside for self-improvement by generate-and-test learning.
 
 ## Misuse Cases
 

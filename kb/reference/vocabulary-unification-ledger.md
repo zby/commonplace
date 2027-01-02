@@ -10,6 +10,7 @@ Consult this table during vocabulary reviews and definition revisions. Pending c
 | Terms | Proposed common account or relation |
 |---|---|
 | <a id="addressability-and-block-and-interface-decomposition"></a><a id="addressability-and-near-decomposability"></a>[Addressability and block-and-interface decomposition](./vocabulary-unifications/addressability-and-block-and-interface-decomposition.md) | Organisation into meaningful parts with manageable interactions may support both targeted revision and local inspection. |
+| [Generate-and-test learning and theory builder](./vocabulary-unifications/generate-and-test-learning-and-theory-builder.md) | Undecided: prompt-score search is generate-and-test learning without theory building; whether every theory builder tests its changes is open. |
 
 ## Maintenance
 

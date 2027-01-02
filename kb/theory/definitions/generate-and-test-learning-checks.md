@@ -67,8 +67,8 @@ name of the view, "selection-based learning", was retired.
    not decide whether the loop operates. A proposed condition that puts a system outside
    because its retained contents are opaque or unwritten is a scope decision.
 5. **A change reports the cases it flips.** Run the proposed wording against
-   the cases below. A change that flips none is a wording change. A change
-   that flips one is a scope decision for the operator.
+   the cases below. Report additional changes of scope even when no numbered verdict
+   flips. A change that flips a case is a scope decision for the operator.
 
 ## How to read a case
 
