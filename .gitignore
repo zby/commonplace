@@ -12,9 +12,9 @@ build/
 # IDEs
 .idea/
 .vscode/
-.obsidian/*
-!.obsidian/snippets/
-!.obsidian/snippets/**
+**/.obsidian/*
+!**/.obsidian/snippets/
+!**/.obsidian/snippets/**
 *.swp
 *.swo
 *~
