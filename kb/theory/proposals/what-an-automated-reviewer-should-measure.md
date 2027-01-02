@@ -1,25 +1,14 @@
 ---
-description: "Automated review with two testable claims: reach and economy indicate reader-relative compression progress, and that progress improves relevant task performance"
-type: articles/types/article.md
-status: draft
-byline: Zbigniew Lukasiak
-source_notes:
-  - kb/theory/information-value-is-observer-relative.md
-  - kb/theory/reverse-compression-is-when-llm-output-expands-without-adding.md
-  - kb/theory/warranted-reader-update-is-the-objective-of-substantive-writing.md
-  - kb/theory/definitions/addressable-theory.md
-  - kb/theory/definitions/theory-builder.md
-  - kb/theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md
-  - kb/theory/first-principles-reasoning-selects-for-explanatory-reach-over.md
-  - kb/theory/the-augmentation-automation-boundary-is-discrimination-not-accuracy.md
+description: "Proposal: assess explanatory reach and economy as evidence of reader-relative compression progress, with predictive-coding and task experiments to test whether that progress improves task performance"
+type: theory/types/theory-proposal.md
+traits: [has-external-sources]
 ---
 
-# What an Automated Reviewer Should Measure
+# What an automated reviewer should measure
 
-*A proposal: assess explanatory reach and economy as evidence of compression progress*
+This [theory proposal](./README.md) proposes assessing *explanatory reach* and *explanatory economy*—relative to a declared reader's prior account—as practical evidence of compression progress for automated review of explanatory articles and theory revisions. Adoption would add *explanatory economy* alongside [explanatory reach](../first-principles-reasoning-selects-for-explanatory-reach-over.md) as a review criterion and commit Commonplace's review framework to the two-stage validation design below (predictive coding to test whether reach-and-economy judgments track compression progress, and task experiments to test whether that progress pays off on relevant tasks).
 
-> **Draft.** This article may change. Comments and counterexamples are welcome
-> on [the repository's GitHub Discussions page](https://github.com/zby/commonplace/discussions).
+**Trigger and cost.** Adoption is justified once at least one validation experiment runs and shows that reach-and-economy assessments discriminate revisions that improve reader task performance. Adopting it beforehand would commit review instructions and gates to maintaining a five-part reconstruction procedure and two-claim evaluation vocabulary before either claim is empirically tested.
 
 Suppose an article explains why a familiar experimental method sometimes
 fails. Before reading it, a reader needs separate exceptions to account for
@@ -49,7 +38,7 @@ important facts without explaining them.
 Jürgen Schmidhuber locates interestingness in an observer's improving ability
 to compress its observations: "The important thing are the improvements of
 the compressor, not its compression performance per se"
-([Driven by Compression Progress](../sources/driven-by-compression-progress.ingest.md),
+([Driven by Compression Progress](../../sources/driven-by-compression-progress.ingest.md),
 verbatim). He compares old and new compressors on the same data.
 
 Applied to the example, compression would mean replacing separate
@@ -59,7 +48,7 @@ The observations are what must be encoded; the reader's account supplies
 structure that can make their encoding shorter. The article provides that
 account.
 
-[Explanatory reach](../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md)
+[Explanatory reach](../first-principles-reasoning-selects-for-explanatory-reach-over.md)
 means that an explanation keeps working beyond the cases that produced it
 because it captures why the pattern works. Its connection to compression
 is reuse: the same structure explains different cases without needing a
@@ -85,7 +74,7 @@ proposal, not a result established by Schmidhuber's theory.
 
 A principle with wide reach may teach an expert nothing while changing how
 a newcomer understands a domain. [Information value is
-observer-relative](../theory/information-value-is-observer-relative.md).
+observer-relative](../information-value-is-observer-relative.md).
 
 The review therefore needs a baseline: what the intended reader already
 knows and can use. An explanation's reach and economy are not the same as
@@ -111,7 +100,7 @@ the proposed change inspectable:
 | Claimed reach | Which further cases it claims to cover |
 
 This reading treats the prior account as an [addressable
-theory](../theory/definitions/addressable-theory.md): its commitments can be
+theory](../definitions/addressable-theory.md): its commitments can be
 inspected and revised separately against cases while useful prior knowledge
 is preserved. The reviewer should cite supporting passages and flag gaps.
 These are not required headings; finding all five parts makes a revision
@@ -135,7 +124,7 @@ with substantial drift. The explanation should constrain the expected
 failures in both. Finding more long experiments that failed would not
 distinguish the proposed mechanism from a correlation.
 
-This is [assessing explanatory reach](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md).
+This is [assessing explanatory reach](../assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md).
 The model can propose contrasting cases, but inventing their outcomes would
 not test the claim. Without evidence, a consequence remains untested.
 
@@ -214,7 +203,7 @@ failures or choose when to recalibrate?
 Keep the model, background, instructions, resource budget, and scoring method
 fixed between the two conditions. Repeat runs to assess variation. If a
 model grades the answers, [check its ability to distinguish better
-answers](../theory/the-augmentation-automation-boundary-is-discrimination-not-accuracy.md).
+answers](../the-augmentation-automation-boundary-is-discrimination-not-accuracy.md).
 
 Article-informed cases can test the applications the explanation suggests.
 An independent task set tests usefulness within a separately chosen scope.
@@ -238,11 +227,11 @@ of both compression progress and its use.
 Report reading and computation costs alongside gain. A longer article may
 make a compact explanation easier to use, or it may add text without useful
 structure—the failure called [reverse
-compression](../theory/reverse-compression-is-when-llm-output-expands-without-adding.md).
+compression](../reverse-compression-is-when-llm-output-expands-without-adding.md).
 Gain per token alone would hide the trade-off between total benefit and cost.
 
 This experiment connects to [Commonplace's research
-program](./research-program.md): that program
+program](../../articles/research-program.md): that program
 asks what inherited explanations and methods add while model weights
 remain fixed. This experiment tests one article's effect, not whether
 criticizing and revising retained theories improves a whole system's
@@ -257,7 +246,7 @@ what would have happened without it.
 ## What the assessment can establish
 
 The broader objective is a [warranted reader
-update](../theory/warranted-reader-update-is-the-objective-of-substantive-writing.md).
+update](../warranted-reader-update-is-the-objective-of-substantive-writing.md).
 Checking consequences contributes to warrant, but a favorable reach
 assessment does not certify all of an article's evidence, reasoning, or
 reporting.
@@ -272,12 +261,12 @@ whether that measurement matters.
 ## Where to go next
 
 [Information value is
-observer-relative](../theory/information-value-is-observer-relative.md)
+observer-relative](../information-value-is-observer-relative.md)
 develops the reader-relative baseline.
-[Explanatory reach](../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md)
-and [how explanatory reach is assessed](../theory/assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) develop the
+[Explanatory reach](../first-principles-reasoning-selects-for-explanatory-reach-over.md)
+and [how explanatory reach is assessed](../assessing-explanatory-reach-requires-form-matched-tests-of-mechanism.md) develop the
 property and its assessment.
-[The Commonplace research program](./research-program.md) explains the
+[The Commonplace research program](../../articles/research-program.md) explains the
 motivation for the retained-artifact comparison, and [what a learning
-system gains by retaining a theory](../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md)
+system gains by retaining a theory](../../notes/what-does-a-learning-system-gain-by-retaining-a-theory.md)
 works through counterfactual tests of retained explanations against bare fixes.
