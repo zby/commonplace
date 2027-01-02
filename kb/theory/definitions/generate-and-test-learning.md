@@ -23,12 +23,13 @@ mechanism until 2027-01-02. -->
 
 The term separates learners whose changes face a test, such as an agent that keeps a program patch only if a score improves, from learners whose changes are computed and applied directly. The second kind is the degenerate case, described below.
 
-Here, a test is an evaluation of a candidate change that judges its suitability for later work and whose verdict governs adoption or continued use. Four points fix what counts:
+Here, a test is an evaluation of a candidate change that judges whether it makes later work better and whose verdict governs adoption or continued use. Five points fix what counts:
 
 - **It can reject.** The verdict can block the change, discard it, or undo it after trial use. Read "can" over the candidates the test is specified to handle. A compiler that blocks installation on a syntax error counts even if the current generator never produces one. A check that cannot refuse any input it receives does not count, and neither does a warning that cannot block installation.
 - **Rejection is its own event.** Refusing a candidate must do more than produce the next one.
 - **It judges the candidate.** A comparison with the incumbent's score counts, and so does a ranking from which one winner is taken. Recording scores while installing every candidate does not.
-- **It need not establish correctness**, and it need not be a separate stage or actor. A proof check, a unit test, a match and a reviewer's verdict all count.
+- **A first filter counts.** A check on a necessary condition, such as syntax, viability or feasibility, answers part of the question: it refuses candidates that cannot make later work better. It does not show that the candidates it passes do.
+- **It need not establish correctness**, and it need not be a separate stage or actor. A proof check, a unit test, a match and a reviewer's verdict all count. The test asks whether the change makes later work better; passing it does not establish that the change did.
 
 Name the decision that the test governs. Entry and continued use can be governed differently: a change that enters automatically may still face a test that can remove it.
 
