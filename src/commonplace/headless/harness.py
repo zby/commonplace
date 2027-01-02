@@ -38,7 +38,7 @@ POINTER = ("Read the complete invocation at `{prompt}` and follow it. "
 
 @dataclass
 class Profile:
-    harness: str                      # claude-code, codex, pi or antigravity
+    harness: str                      # claude-code, codex, pi, antigravity or grok
     launch_model: str                 # the name the harness selects a model by
     effort: str
     flags: dict = field(default_factory=dict)   # extra harness flags, as in mdflow frontmatter
@@ -117,6 +117,10 @@ class Harness:
     None to classify by exit status and the file protocol alone.
     `model_used(launch)` reads the model the harness recorded for a finished
     launch, or None when it recorded none.
+    `native_session` is false when Workjig would bind another harness's session
+    flags from a borrowed protocol, or when the harness has no session support.
+    `answering_model_check` is false when Claude-shaped stream fields are not
+    accepted as answering-model evidence.
     """
     executable: str
     defaults: dict
@@ -124,14 +128,19 @@ class Harness:
     protocol: str | None = None
     model_used: Callable[[LaunchRecord], str | None] | None = None
     variadic_flags: frozenset[str] = VARIADIC_FLAGS
+    native_session: bool = True
+    answering_model_check: bool = True
 
     def worker(self, profile: Profile) -> CommandWorker:
         flags = {**self.defaults, **self.translate(profile), **profile.flags}
         env = {str(k): str(v) for k, v in (flags.get("_env") or {}).items()}
         argv = (self.executable, *subcommands(flags), *build_args(flags, self.variadic_flags), POINTER)
         worker = CodexCommandWorker if profile.harness == "codex" else CommandWorker
+        if flags.get("_track_native_session") and not self.native_session:
+            raise ValueError(f"native session tracking is not supported for {profile.harness}")
         return worker(argv=argv, name=profile.harness, env=env, output_protocol=self.protocol,
-                      track_native_session=flags.get("_track_native_session", False) and self.protocol is not None)
+                      track_native_session=(flags.get("_track_native_session", False)
+                                            and self.protocol is not None and self.native_session))
 
 
 def _claude(profile: Profile) -> dict:
@@ -146,6 +155,10 @@ def _codex(profile: Profile) -> dict:
 def _pi(profile: Profile) -> dict:
     # pi takes the thinking level as a ":<level>" suffix on the model.
     return {"model": f"{profile.launch_model}:{profile.effort}"}
+
+
+def _grok(profile: Profile) -> dict:
+    return {"model": profile.launch_model, "effort": profile.effort}
 
 
 class Antigravity:
@@ -237,6 +250,15 @@ HARNESSES = {
     "pi": Harness("pi", {"print": True, "mode": "json"}, _pi, "pi-json", _pi_model,
                   variadic_flags=VARIADIC_FLAGS - {"tools"}),
     "antigravity": Antigravity(),
+    # Installed Workjig 0.7 has no Grok protocol. streaming-messages-json is
+    # Claude-shaped JSONL, so classify it with claude-stream-json until the
+    # dependency provides grok-messages-json. That reuse is not Claude
+    # answering-model evidence, and native session tracking would bind Claude.
+    "grok": Harness("grok", {
+        "p": True, "output-format": "streaming-messages-json", "no-auto-update": True,
+        "no-memory": True, "no-subagents": True, "disable-web-search": True,
+    }, _grok, "claude-stream-json", _claude_model,
+       native_session=False, answering_model_check=False),
 }
 
 

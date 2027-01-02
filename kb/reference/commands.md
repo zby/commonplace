@@ -40,7 +40,7 @@ Run [connection discovery](../instructions/cp-skill-connect/SKILL.md) for one Ma
 
 The [worker roster](../instructions/worker-profiles.yaml) maps Astra and Sol to Terra on Codex and Pi, and Fable and Opus to Sonnet on Claude Code. Other main profiles keep their own worker. The `main` role always keeps the original profile.
 
-The controller validates the candidate and publishes only the report. JSON identifies the run, main profile when available, selected worker profile and model when reported by the harness. For a delivered answer, `model_check` compares Workjig’s response evidence with the exact IDs in the [worker roster](../instructions/worker-profiles.yaml). Its verdict (`match`, `mismatch` or `unknown`) is advisory. A reported model can accompany `unknown` when the harness supplies only a launch setting or usage summary. Claude discovery uses verbose streaming except for targets under `.snapshots/`. Keep run logs private because they may include tool reads. A nonzero exit means no accepted report from this run.
+The controller validates the candidate and publishes only the report. JSON identifies the run, main profile when available, selected worker profile and model when reported by the harness. For a delivered answer, `model_check` compares Workjig’s response evidence with the exact IDs in the [worker roster](../instructions/worker-profiles.yaml). Its verdict (`match`, `mismatch` or `unknown`) is advisory. A reported model can accompany `unknown` when the harness supplies only a launch setting or usage summary. Claude discovery uses verbose streaming except for targets under `.snapshots/`. Grok discovery always streams tool reads, so connect refuses a `.snapshots/` target for `grok`. While Workjig classifies the Grok stream with the Claude parser, Grok `model_check` is `unknown`. Keep run logs private because they may include tool reads. A nonzero exit means no accepted report from this run.
 
 ### commonplace-note-hash
 
@@ -86,7 +86,7 @@ Run note-editing and revision workflows (`--full`, `--quick`, `--pass`, `--findi
 
 ### commonplace-sub-worker
 
-Analysis, verification, review/revision and tasks use the [same profile names](../instructions/worker-profiles.yaml). Each name selects a harness, model and effort; each workflow grants its own permissions by harness. Use `codex-sol` for `gpt-6.2-sol` on Codex and `pi-sol` for that model on Pi. Analysis reads the roster at its pinned revision.
+Analysis, verification, review/revision and tasks use the [same profile names](../instructions/worker-profiles.yaml). Each name selects a harness, model and effort; each workflow grants its own permissions by harness. Use `codex-sol` for `gpt-6.2-sol` on Codex, `pi-sol` for that model on Pi, and `grok` for `grok-4.7` on Grok Build. The `grok` profile is granted for the `sub-worker` workflow only: `commonplace-sub-worker`, connect discovery, and editorial feedback. A denied Grok write ends the run. Analysis reads the roster at its pinned revision.
 
 Checkout trial: `commonplace-sub-worker run --profile NAME --brief PATH` asks one read-mode worker. The [verify skill](../instructions/verify/SKILL.md) defines when to use it and how to handle the result. Run records may become public. A successful call returns its answer as JSON. If the command detects a checkout change it returns a nonzero status and the affected paths, even if the worker failed, together with any answer the worker gave. It cannot attribute the change and never reverts it.
 

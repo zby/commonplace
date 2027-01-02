@@ -40,6 +40,9 @@ def launch(root, brief, profile, timeout, *, harnesses=HARNESSES, allowed_models
                 forms = ", ".join(f"`{prefix} PATTERN PATH`" for prefix in profile.flags["allowed-commands"])
                 frame += (f" Use native file tools. For shell searches the approved forms are {forms}. "
                           "Include the literal `--` before the pattern, including when searching for backlinks.")
+            if profile.harness == "grok":
+                frame += (" Write only the named answer or problem file. Any other write is denied "
+                          "and ends the run.")
             answer = run.ask("check", frame, ["answer"], inputs={"brief": brief}, allowed_models=allowed_models)
             if "model_check" in answer.record:
                 report["model_check"] = answer.record["model_check"]

@@ -94,6 +94,9 @@ def discover(root, source, profile, timeout=None, *, harnesses=HARNESSES):
     allowed_models = model_identifiers(library / WORKER_PROFILES, profile)
     # Claude's final JSON omits assistant events. Streaming also captures tool
     # reads, so keep compact output when the target is a private snapshot.
+    # Grok has no compact format that Workjig can classify, so refuse the target.
+    if ".snapshots" in relative.parts and profile.harness == "grok":
+        raise ValueError("grok cannot discover a private snapshot without retaining tool reads")
     if profile.harness == "claude-code" and ".snapshots" not in relative.parts:
         profile = replace(
             profile,

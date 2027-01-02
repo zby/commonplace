@@ -174,6 +174,19 @@ def test_harness_commands():
                                       "--tools", tools]
     assert "{prompt}" in worker.argv[-1]
     assert worker.output_protocol == "pi-json"
+    worker = HARNESSES["grok"].worker(Profile("grok", "grok-4.7", "medium", {
+        "tools": "read_file,write", "allowed-tools": "Edit(/tmp/answer.md)",
+        "permission-mode": "dontAsk"}))
+    assert list(worker.argv[:-1]) == [
+        "grok", "-p", "--output-format", "streaming-messages-json", "--no-auto-update",
+        "--no-memory", "--no-subagents", "--disable-web-search",
+        "--model", "grok-4.7", "--effort", "medium", "--tools=read_file", "--tools=write",
+        "--allowed-tools=Edit(/tmp/answer.md)", "--permission-mode", "dontAsk"]
+    assert "{prompt}" in worker.argv[-1]
+    assert worker.output_protocol == "claude-stream-json"
+    assert worker.track_native_session is False
+    with pytest.raises(ValueError, match="native session tracking is not supported for grok"):
+        HARNESSES["grok"].worker(Profile("grok", "grok-4.7", "medium", {"_track_native_session": True}))
 
 
 @pytest.mark.parametrize("model", ["gemini-4-neon", "gemini-4-neon-high"])
@@ -232,6 +245,24 @@ def test_compact_claude_result_preserves_completion_and_model(tmp_path, script):
             assert replay.key == answer.key
             assert replay.record["model_check"]["verdict"] == verdict
         assert launch_count(run.root) == 1
+
+
+def test_grok_answering_model_check_stays_unknown(tmp_path, script):
+    # Borrowed Claude classification can read Grok's Claude-shaped fields.
+    # That is not accepted as answering-model evidence.
+    script.write_text(FAKE + '\nprint(json.dumps({"type": "result", "subtype": "success", '
+                      '"is_error": False, "modelUsage": {"grok-4.7": {}}}))\n')
+    grok = HARNESSES["grok"]
+    harness = Harness(sys.executable, {"_subcommand": [str(script)]}, lambda profile: {},
+                      protocol=grok.protocol, model_used=grok.model_used,
+                      answering_model_check=False)
+    with Run(tmp_path / "run", tmp_path, Profile("grok", "grok-4.7", "medium"),
+             harnesses={"grok": harness}) as run:
+        answer = run.ask("grok", "Write GOOD things.", ["report"], allowed_models={"grok-4.7"})
+        assert answer.record["model"] == "grok-4.7"
+        assert answer.record["model_check"] == {
+            "verdict": "unknown", "allowed_models": ["grok-4.7"],
+            "observed_models": [], "sources": []}
 
 
 def test_ask_records_model_and_second_ask_replays(run):

@@ -309,13 +309,24 @@ class Run:
                         "launches": [launch.launch_dir for launch in result.launches],
                     }
                     if allowed_models is not None and status == "delivered":
-                        check = workjig.check_model(last, protocol=worker.output_protocol, allowed_models=allowed_models)
-                        record["model_check"] = {
-                            "verdict": check.verdict,
-                            "allowed_models": sorted(allowed_models),
-                            "observed_models": sorted(check.observed_models),
-                            "sources": sorted(check.sources),
-                        }
+                        harness = self.harnesses[profile.harness]
+                        if getattr(harness, "answering_model_check", True):
+                            check = workjig.check_model(
+                                last, protocol=worker.output_protocol, allowed_models=allowed_models)
+                            record["model_check"] = {
+                                "verdict": check.verdict,
+                                "allowed_models": sorted(allowed_models),
+                                "observed_models": sorted(check.observed_models),
+                                "sources": sorted(check.sources),
+                            }
+                        else:
+                            # Borrowed Claude classification is not Grok answering-model evidence.
+                            record["model_check"] = {
+                                "verdict": "unknown",
+                                "allowed_models": sorted(allowed_models),
+                                "observed_models": [],
+                                "sources": [],
+                            }
                     if fresh:
                         self.log(event="answered", job=job, key=key, problem=problem is not None)
                     return Answer(key, produced, problem, record, spent + 1)

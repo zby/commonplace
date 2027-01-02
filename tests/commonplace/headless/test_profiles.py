@@ -60,6 +60,28 @@ def test_antigravity_search_grant_is_scoped_to_sub_workers(tmp_path):
     assert "--settings" not in command("review")
 
 
+def test_grok_sub_worker_grant_is_read_mode_with_scoped_writes(tmp_path):
+    profile = resolve_profile(ROSTER.read_bytes(), "grok", "sub-worker")[1]
+    argv = HARNESSES[profile.harness].worker(profile).command({
+        "prompt": tmp_path / "prompt.txt",
+        "output_dir": tmp_path / "outputs",
+        "problem_file": tmp_path / "problem.json",
+    })
+    assert profile.harness == "grok" and profile.launch_model == "grok-4.7"
+    assert "--permission-mode" in argv and argv[argv.index("--permission-mode") + 1] == "dontAsk"
+    assert "--no-subagents" in argv and "--no-memory" in argv and "--disable-web-search" in argv
+    assert {flag.removeprefix("--tools=") for flag in argv if flag.startswith("--tools=")} == {
+        "read_file", "list_dir", "grep", "glob", "write"}
+    assert {flag.removeprefix("--allowed-tools=") for flag in argv if flag.startswith("--allowed-tools=")} == {
+        "Read", "Grep", "Glob", f"Edit({tmp_path / 'outputs'}/answer.md)", f"Edit({tmp_path / 'problem.json'})"}
+    assert {flag.removeprefix("--disallowed-tools=") for flag in argv if flag.startswith("--disallowed-tools=")} == {
+        "run_terminal_command", "search_tool", "use_tool"}
+    assert f"--allowed-tools=Edit(/{tmp_path / 'outputs'}/answer.md)" not in argv
+    for workflow in ("analysis", "task", "review"):
+        with pytest.raises(ValueError, match=f"no {workflow} grant"):
+            resolve_profile(ROSTER.read_bytes(), "grok", workflow)
+
+
 def test_codex_sub_worker_grants_only_the_workjig_writable_directory(tmp_path):
     profile = resolve_profile(ROSTER.read_bytes(), "codex-sol", "sub-worker")[1]
     worker = HARNESSES["codex"].worker(profile)
@@ -83,7 +105,7 @@ def test_codex_sub_worker_grants_only_the_workjig_writable_directory(tmp_path):
     ("pi-astra", "pi-terra"), ("pi-astra-6-3", "pi-terra"), ("pi-sol", "pi-terra"),
     ("pi-terra", "pi-terra"), ("pi-luna-low", "pi-luna-low"),
     ("fable", "sonnet"), ("opus", "sonnet"), ("sonnet", "sonnet"), ("haiku", "haiku"),
-    ("neon-low", "neon-low"),
+    ("neon-low", "neon-low"), ("grok", "grok"),
 ])
 def test_delegation_preserves_main_and_applies_worker_grants(main, simple):
     data = ROSTER.read_bytes()

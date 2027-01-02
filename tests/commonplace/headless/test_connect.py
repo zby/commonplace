@@ -219,6 +219,14 @@ def test_connect_records_advisory_evidence(project, action, private, verdict):
     assert recorded["model_check"] == check
 
 
+def test_connect_refuses_grok_for_a_private_snapshot(project):
+    source = SOURCE.parent / ".snapshots" / SOURCE.name
+    (project / source).parent.mkdir(exist_ok=True)
+    (project / source).write_text("private")
+    with pytest.raises(ValueError, match="private snapshot"):
+        connect.discover(project, source, Profile("grok", "grok-4.7", "medium"))
+
+
 @pytest.mark.parametrize(
     ("args", "main", "worker"),
     [

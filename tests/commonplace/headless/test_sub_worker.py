@@ -25,7 +25,8 @@ def worker(pointer):
         kind = "usage_limit" if action == "limit" else "unable"
         Path(path).write_text(json.dumps({"kind": kind, "message": "blocked"}))
         return int(action == "limit")
-    Path(re.search(r"^- answer.md: (.+)$", frame, re.MULTILINE)[1]).write_text("a finding")
+    answer = "denied write ends the run" if "Any other write is denied" in frame else "a finding"
+    Path(re.search(r"^- answer.md: (.+)$", frame, re.MULTILINE)[1]).write_text(answer)
     return 0
 
 
@@ -53,6 +54,19 @@ def test_guard_and_results(tmp_path, action, status):
         assert report["worker_status"] == ("launch-failed" if action == "edit-fail" else "answered")
     if status == "answered":
         assert (report["answer"], report["model"]) == ("a finding", "fake")
+
+
+def test_grok_frame_warns_that_a_denied_write_ends_the_run(tmp_path):
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    git("-c", "user.name=test", "-c", "user.email=test@example.org", "commit", "--allow-empty", "-qm", "seed")
+    fake = Harness(sys.executable, {"_subcommand": [__file__]}, lambda _: {}, model_used=lambda _: "fake")
+    report = sub_worker.launch(tmp_path, "read", Profile("grok", "grok-4.7", "medium"), 20,
+                               harnesses={"grok": fake})
+    assert report["status"] == "answered", report
+    assert report["answer"] == "denied write ends the run"
 
 
 def test_setup_error_does_not_launch(tmp_path, capsys):

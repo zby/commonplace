@@ -24,6 +24,7 @@ profiles:
   hydrogen-low: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: low}
   hydrogen-medium: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: medium}
   hydrogen-high: {harness: antigravity, launch-model: gemini-4-hydrogen, effort: high}
+  grok: {harness: grok, launch-model: grok-4.7, effort: medium}
 
 # The main role always keeps the original profile. Omitted simple assignments
 # also keep it, including Luna and Haiku. Resolve only once per delegation.
@@ -103,3 +104,17 @@ workflows:
         # End option parsing before the search pattern; do not grant arbitrary rg options.
         allowed-commands: ["rg -n --", "rg -l --"]
       pi: {tools: "read,grep,find,ls,write"}
+      grok:
+        # tools and disallowed-tools take Grok built-in names. allowed-tools takes
+        # Claude-style permission rules. glob is listed because Grok offers it
+        # with the read tools even when the grant omits the name.
+        tools: "read_file,list_dir,grep,glob,write"
+        # Grok allow patterns treat a leading // as literal text, so omit the extra
+        # slash Claude uses. Workjig expands the placeholders to absolute paths.
+        allowed-tools: "Read,Grep,Glob,Edit({output_dir}/answer.md),Edit({problem_file})"
+        # Do not disallow search_replace or Delete: Grok treats those as the edit
+        # bundle and would also remove write, which the worker needs for answer.md.
+        # search_tool and use_tool are MCP dispatch; they stay denied as a second
+        # barrier behind the --tools allowlist.
+        disallowed-tools: "run_terminal_command,search_tool,use_tool"
+        permission-mode: dontAsk
