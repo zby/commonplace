@@ -267,23 +267,34 @@ Retained sets produced before this method commit remain valid and frozen:
 
 ## 4. Execution sequence
 
+After each implementation step below (steps 2, 3, and 4), run an independent
+review with Fable (`fable`) and Astra (`codex-astra-6-3`) via
+`commonplace-sub-worker`, record their findings and dispositions in
+[reviews.md](./reviews.md), and integrate accepted feedback. If the required
+changes are substantial or the consultants disagree on a point, run another
+consultation round before committing; once clean, commit that step before
+moving to the next step.
+
 1. **Plan review (complete):** Fable and Astra reviewed this plan and
    `file-inventory.md`; all findings are dispositioned in [reviews.md](./reviews.md).
 2. **Edit the single-owner contract first:** `agentic-analysis-records.md`
    (within the ~+40 net line budget). Verify every term against `AGENTS.md` and
    `kb/reference/vocabulary-collision-ledger.md`, and verify workers need not
-   follow background links to apply any rule.
+   follow background links to apply any rule. **Consult Fable and Astra and
+   integrate feedback.**
 3. **Update job missions and member types:** `trace-runtime.md`,
    `agentic-system-runtime-report.md`, `analyse-memory.md`,
    `agentic-system-memory-report.md`, `trace-epistemic.md`,
    `agentic-system-epistemic-report.md`, `trace-workflow.md`,
    `agentic-system-synthesis.md`, and `agentic-system-memory-profile.md`.
+   **Consult Fable and Astra and integrate feedback.**
 4. **Update maintainer, collection, consumer, collision, and test files:**
    `maintain-analysis-method.md`, `kb/reference/vocabulary-collisions/learning.md`,
    `kb/agentic-systems/COLLECTION.md`,
    `kb/agentic-systems/instructions/synthesize-agent-memory-landscape/SKILL.md`,
    `kb/instructions/scan-agentic-system-transfer/SKILL.md`, and
    `tests/commonplace/agentic_analysis/test_classification_acceptance.py`.
+   **Consult Fable and Astra and integrate feedback.**
 5. **Validate and test:**
    - Run `commonplace-validate` on every edited Markdown file.
    - Run `uv run pytest tests/commonplace/general tests/commonplace/agentic_analysis`

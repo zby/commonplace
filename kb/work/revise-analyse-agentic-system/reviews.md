@@ -56,3 +56,74 @@ draft that later rounds revise can be generate-and-test learning over the run).
 This workshop does not edit definitions; during execution we will quote
 `generate-and-test-learning.md`'s wording to workers rather than the misuse
 case.
+
+---
+
+## Step 2 — Round 1 reviews of `agentic-analysis-records.md` (2027-01-02)
+
+### Astra (`gpt-6.3-astra`) — 8 findings
+
+Run dir: `kb/workflow-state/data/current/sub-worker/a637b5f8076148cb88a4cdcb41b7f4ff`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | Row 2 forced the declaring analyst (`runtime`) to supply the composite classification and repeated class/decision/horizon/fixed constraints; horizon always required in Row 2 vs. conditional in L314; pathway/aspect/granularity sat only under self-improvement. | **Adopted** — Row 2 keeps source facts only; classification subsection reads records + annotations with composite judgment in applicable member conclusion; moved pathway/aspect/granularity into Update architecture; unified horizon wording. |
+| 2 | Separate refusal alone could pass a random veto without judging candidate; "blind/accidental" blurred scheduled random self-mutation vs. corruption. | **Adopted** — test must evaluate whether candidate can make later work better; distinguished system-generated random change always kept (degenerate) from corruption/accident (outside learning). |
+| 3 | Forced classification omitted unresolved retention/rejectability and known criterion-editing path with unknown deployment effects; several-measures clause risked requiring actual exercise for capacity. | **Adopted** — added `unresolved — reason` to both `update architecture` and `loop classification`; distinguished search miss from unresolved path; phrased several-measures around capacity ("can persist and govern") reserving exercise for observed claims. |
+| 4 | External-selector consequence for self-improvement was implicit. | **Adopted** — stated that an external test can establish generate-and-test learning for the recipient, while attributing self-improvement through it requires the selector inside the boundary and all four links. |
+| 5 | `wired` vs. `observed` vs. `causally supported` for Link 1 needed exact separation. | **Adopted** — `wired` for inspected dependency, `observed` for traced execution, `causally supported` only for a performed contrast isolating the signal. |
+| 6 | `Independent properties` lacked a trigger; independence list duplicated L242; explanatory-reach needed scoping. | **Adopted** — added explicit trigger, removed duplicate sentence, scoped and moved explanatory-reach to `### Theory account`. |
+| 7 | Condition 3 required revision/changed reliance, disqualifying unused critiques; Condition 4 freeze wording assigned freezing to the other system. | **Adopted** — separated attempted refutation + result (including survival, allowing unused critique to pass 3 and fail 4) from uptake under Condition 4 (including changed next test); fixed freeze wording. |
+| 8 | Reflection omitted internal consumer and aspect granularity; autonomy categorically excluded users who judge products even if they also select retained changes. | **Adopted** — added internal consumer and granularity to Reflection; scoped Autonomy exclusion to problem-supplier/product-judge roles by operation. |
+
+### Fable (`claude-fable-5-2`) — 15 findings
+
+Run dir: `kb/workflow-state/data/current/sub-worker/e5ecd87dea8345888b5ad60d6f2f5b05`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | Externally run test was not explicitly classified (risked being misread as degenerate or outside learning). | **Adopted** — added explicit external-test sentence after the four-way list. |
+| 2 | "Blind/accidental change" over-excluded scheduled random self-mutation. | **Adopted** (same as Astra #2). |
+| 3 | `single-loop` ("bounded absence") conflicted with L332 ("fixed constraints as limits, not open-ended evidenced absences"). | **Adopted** — tied `single-loop` to an `ABS-*` record covering all in-boundary origins; clarified fixed constraint is a route limit and does not by itself support `single-loop`. |
+| 4 | Loop/architecture labels lacked explicit field names and risked colliding with `records.py` `_STATUS_FIELD` (`… conclusion status:`) and `ledger.py` `ARCHITECTURAL_STATUSES`. | **Adopted** — named `update architecture:` and `loop classification:` with full value sets and explicit non-collision note. |
+| 5 | Argyris's terminal-objective questioning was listed under `Excludes`, reading as if objective revision disqualified double-loop. | **Adopted** — moved out of `Excludes` into its own "neither requires nor asserts" sentence. |
+| 6 | `### Independent properties` had no applicability trigger. | **Adopted** (same as Astra #6). |
+| 7 | Counts table mixed necessary conditions with examples and omitted the governing-decision clause. | **Adopted** — put necessary conditions in prose before the table and kept left cell for non-disqualifying cases only. |
+| 8 | Redundancy between Row 2, L314, L332, L242, L347, L372. | **Adopted** (same as Astra #1 & #6). |
+| 9 | Horizon parenthetical nested conflicting readings inside the gloss of the default. | **Adopted** — untangled default vs. non-default horizon wording. |
+| 10 | Trigger "Applies to change-admission routes above" was ambiguous between Row 1 and Row 2. | **Adopted** — named Row 2 `Change-admission routes` and pointed the trigger to "routes in the second row above (change-admission routes)". |
+| 11 | Trigger vs. evidence signal was required in Row 2 but defined only in conditional `Self-improvement attribution`. | **Adopted** — moved trigger-vs-signal rule into `### Update architecture and loop classification`. |
+| 12 | Self-improvement fidelity: "later decisions" (not "later inputs"), wrong-objective signal wording, move pathway/aspect/granularity to Update architecture. | **Adopted**. |
+| 13 | "Whole replacement meets this minimum" in Condition 1 was ambiguous. | **Adopted** — "A theory that can only be replaced whole still meets this minimum." |
+| 14 | Explanatory-reach paragraph sat under `Independent properties` without an analyst action. | **Adopted** — moved to end of `### Theory account` with analyst action opening. |
+| 15 | Step 3–4 compatibility clean except finding 4; add `behavioral_authority: learning` to neutrality sentence. | **Adopted** — added `behavioral_authority: learning` to L321. |
+
+**Round 2 trigger:** Required changes were substantial (all 8 Astra + 15 Fable findings integrated, zero disagreements). Running Round 2 consultation on `agentic-analysis-records.md` before committing Step 2.
+
+---
+
+## Step 2 — Round 2 reviews of `agentic-analysis-records.md` (2027-01-02)
+
+### Astra (`gpt-6.3-astra`) — 2 findings
+
+Run dir: `kb/workflow-state/data/current/sub-worker/32cd1a2178ff45c793d0f2d2efcde850`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | `loop classification` eligibility omitted `outside learning` under `inapplicable` and unresolved `update architecture` under `unresolved`, and did not explicitly exempt a cited criteria-class route from its own loop assessment unless independently material. | **Adopted** in `### Update architecture and loop classification`. |
+| 2 | Condition 3 required blame placement even on survival; Condition 4 did not separate refutation (requiring revised/replacement theory next round) from survival (changed reliance or next test). | **Adopted** in `### Theory account` Conditions 3–4. |
+
+### Fable (`claude-fable-5-2`) — 6 findings (2 pre-Step-3 fixes, 4 minor polish; no Round 3 needed)
+
+Run dir: `kb/workflow-state/data/current/sub-worker/a005846e72e343369ab2d6e78c56c688`
+
+| # | Summary | Disposition |
+|---|---|---|
+| 1 | Row 2 trigger ("admitting … changes") risked skipping degenerate routes with no admission step. | **Adopted** — defined Row 2 by installing a retained change, including routes with no admission decision (`unconditional`). |
+| 2 | Unconditional entry with tested withdrawal lacked a stated `update architecture:` value. | **Adopted** — stated `generate-and-test learning` (governed decision: continued use, noting entry is untested), reserving `degenerate` for when no test governs either decision (separate lines if different classes). |
+| 3 | External-test sentence under Self-improvement attribution read as contradictory on the same boundary. | **Adopted** — clarified that attribution needs a separately declared wider boundary containing the selecting process. |
+| 4 | `loop classification` `inapplicable` / `unresolved` omitted `outside learning` and unresolved `update architecture`. | **Adopted** (same as Astra #1). |
+| 5 | Frontmatter `description` phrase `"conditional learning"` parsed ambiguously. | **Adopted** — `"conditional update-architecture and theory assessments"`. |
+| 6 | Theory-builder condition status lines had no stated field form (avoiding `_STATUS_FIELD` / duplicate-label collisions in `records.py`). | **Adopted** — added example form `- condition 3 conclusion status: observed`. |
+
+**Round 2 conclusion:** Both reviewers confirmed zero validator collisions, zero retired names, and zero disagreements. All 8 small Round 2 fixes integrated; ready to commit Step 2 and proceed to Step 3.

@@ -1,6 +1,6 @@
 ---
 type: types/note.md
-description: "Shared record contract for agentic analyses: identity, annotations, supersessions, evidence statuses, record fields and conditional theory assessments"
+description: "Shared record contract for agentic analyses: identity, annotations, supersessions, evidence statuses, record fields and conditional update-architecture and theory assessments"
 ---
 
 # Agentic analysis records
@@ -239,7 +239,7 @@ analyst may narrow or correct an assertion, and reconciliation may retain a
 named conflict; no step erases
 supported positives to make another part's uncertainty disappear. A missing
 fact becomes a problem only when no faithful bounded account is possible or
-required inputs or frozen scope prevent completing the task. Keep learning,
+required inputs or frozen scope prevent completing the task. Keep generate-and-test learning, improved capacity,
 reflection, autonomy and self-improvement, and each theory-builder condition,
 as independent route/property conclusions. A supported contribution coexists
 with independently unestablished properties; never bundle them into a negative.
@@ -294,87 +294,95 @@ not evidence of an absent epistemic phase.
 
 | Applies to | Required content |
 |---|---|
-| Diagnosis, candidate comparison, admission or successor selection | Who proposes, decides and can veto; separate computational and human contributions; any answer oracle (expected answer or reference outcome, provider, use); operating mode and improvement triggers |
-| Routes admitting product, knowledge/instruction, capability or production-machinery changes | Trigger, proposed change, admission, rejection ability, rollback/recovery; guidance that shaped the proposal, what it says and what persists |
-| Routes involving formulated theories | The theory account and separately evidenced properties below |
+| Diagnosis, candidate comparison, admission or successor selection | Who directs search (notices problems, selects targets, proposes candidates), decides and can veto; separate computational and human contributions; any answer oracle (expected answer or reference outcome, provider, use); operating mode and improvement triggers |
+| Change-admission routes (any route installing a retained change to product, knowledge/instruction, capability or production machinery, including one with no admission decision such as a direct update or unconditional/triggered write) | Trigger, evidence signal, proposed change, admission (record `unconditional` when none), rollback/recovery, fixed constraints the route depends on, and guidance that shaped the proposal (what it says and what persists) |
+| Routes involving formulated theories | The theory account below |
 
 Model judgment alone establishes no answer oracle. Operating modes distinguish
 open requests, bounded experiments/curricula and multiple modes; oracle use
 belongs to its mode. Routine logs, counters and unchanged checkpoints need
 no separate revision account unless they change later decisions or recovery.
-Writes governed by one admission mechanism may be grouped.
+Writes governed by one admission mechanism sharing control, governed decision,
+horizon and evidence may be grouped; split where those differ.
 
-## Theory account
+## Learning and update architecture
 
-A theory route states the guidance it applies, derives from, criticizes,
-revises/replaces, and retains or reconstructs. It names what persists:
-formulated theories, criticisms, input/outcome records, parameters or other
-source-native material. A rule set can express a theory without historical
-rationale; classification depends on its content and exposed assumptions,
-scope conditions and parts, not its storage label. Missing rationale does
-not establish absent formulated criticism. Retained rationale names its
-later reader, if any.
+Each subsection below applies only under its stated trigger.
 
-Each [theory-builder](../../theory/definitions/theory-builder.md) condition has
-its own conclusion status and evidence under the schema's label
-`theory-builder conditions 1–4`:
+### Update architecture and loop classification
+
+Applies to routes in the second row above (change-admission routes), using
+those records and annotations, with the composite judgment stated in the
+applicable member conclusion. Update architecture attaches to a named pathway,
+target aspect, granularity and **governed decision** (entry or continued use —
+unconditional entry and tested withdrawal can coexist for one object), not a
+whole system. Name the **system**, source-native **class of changes**, where
+any test sits relative to the claim boundary, and the **horizon** when the
+default (the system's whole future, or until purposeful removal) does not fit
+(the change was lost without being rejected, or is kept for only part of the
+system's work, such as the rest of one run). Separate trigger from signal: a
+timer or count can start an update whose content still depends on evidence.
+Classifications differing only by boundary are stated as such, not as conflicts.
+
+Write `update architecture: <generate-and-test learning | degenerate — name | outside learning — reason | unresolved — reason>` (not a conclusion-status field or ledger architectural status; the supporting route keeps its own conclusion status):
+- **[Generate-and-test learning](../../theory/definitions/generate-and-test-learning.md)**: candidates are generated, a test can reject them, and accepted changes are retained and affect later work.
+- **Degenerate case** (mark as degenerate or name it): a retained change affects later work with no test that can reject it — a direct update (evidence determines the change, no-operation test), a write no test can reject (unconditional log, trigger/count-installed rule, or a random change the system applies to itself and always keeps), or switching without a separate rejection event.
+- **Outside learning**: delivered-only output (not retained), a stored change never used, or a change no process of the system produced as a change (corruption, accident).
+- **Unresolved**: retention, later use or rejectability is unestablished (name the missing link and retain supported facts; an uninspected consumer does not establish "never used").
+
+When entry is unconditional and a test can withdraw the same changes, write `generate-and-test learning`, name continued use as the governed decision and state that entry is untested; write `degenerate` only when no test governs either decision (where entry and removal are different classes of changes, classify each class on its own line). Candidates may originate outside. A reject-capable test run from outside the declared boundary still makes the class generate-and-test learning for the bounded system (given retention and later use), without crediting the bounded system with that decision; it excludes self-improvement by generate-and-test learning and the single-/double-loop labels. `write_agency` (`automatic`/`manual`), `trace_learning` (`yes`/`no`) and `behavioral_authority: learning` in the memory profile have their own write-route or authority meanings and do not settle rejectability, exercised learning or improved capacity.
+
+A test counts when it evaluates whether the candidate can make later work better (including necessary conditions), its verdict governs entry or continued use, it can refuse (block, discard or undo after trial use), and refusal is an event separate from producing the next candidate. Read "can" over the candidates the test is specified to handle, even if the current generator never trips it.
+
+| Non-disqualifying cases (count if conditions above hold) | Does not count |
+|---|---|
+| First filter on a necessary condition (syntax, viability, feasibility); score comparison or ranking choosing a winner; proof check, unit test, match or reviewer verdict (need not establish correctness); one act that both judges and declines; one-candidate generator whose output a test can still refuse. | Check that cannot refuse any permitted input; warning that cannot block installation; moving straight to a new candidate without separate refusal; recording scores while installing every candidate; count/timer trigger starting an install without judging the candidate; describing an update as a choice among alternatives or in variation–selection–retention terms alone. |
+
+**[Single-loop and double-loop](../../theory/definitions/single-loop-and-double-loop-learning.md)** applies only to a class of changes under generate-and-test learning where the **bounded system selects the changes itself**. Identify the selector first, and assess criterion revision only when internally selected generate-and-test learning is established. Write `loop classification: <double-loop | single-loop | no criterion-revision route found within the inspected boundary | unresolved — reason | inapplicable — reason>` (not a conclusion-status field or ledger architectural status):
+- `double-loop`: positive route naming what can bring the working criterion into question, what considers it, what change to the criterion can follow, and evidence that the revision can change later rankings or admissibility for that class (for several measures, show how a revised criterion, including changed weights, can persist and govern later decisions of that class; reserve actual exercise for observed claims). Cite the criteria-class route record rather than declaring a second record; a cited criteria-class route needs no loop assessment of its own unless independently material. Excludes nested loops under a fixed outer criterion, reversing one verdict under the same criterion, a successor ranking nothing differently and external criterion changes. The label neither requires nor asserts revision of the declared objective (Argyris's wider sense); revising the working criterion under a fixed objective suffices.
+- `single-loop`: cite an `ABS-*` record whose searched boundary covers every place a criterion revision for this class could originate inside the declared boundary; distinguish inability to revise from lack of an observed revision.
+- `no criterion-revision route found within the inspected boundary`: for an actual search miss without that `ABS-*` record (recorded as a limit, not `single-loop`).
+- `unresolved — reason`: the class's update architecture or selector control is unresolved, or a known criterion-editing path has unknown deployment effects.
+- `inapplicable — reason`: external selection, a degenerate class or a class outside learning.
+
+A fixed constraint that a found update route depends on (criterion, candidate representation or task decomposition) is recorded as a limit on that route; it is not by itself an evidenced absence and does not by itself support `single-loop`.
+
+### Theory account
+
+Applies to routes involving formulated theories. State the guidance applied, derived from, criticized, revised/replaced, and retained or reconstructed, and what persists (formulated theories, criticisms, input/outcome records, parameters or other source-native material). A rule set can express a theory without historical rationale; classify by content and exposed assumptions, scope conditions and parts, not storage label. Missing rationale does not establish absent formulated criticism; retained rationale names its later reader, if any.
+
+Each [theory-builder](../../theory/definitions/theory-builder.md) condition has its own conclusion status and evidence under `theory-builder conditions 1–4` (write one line per condition, such as `- condition 3 conclusion status: observed`):
 
 | Condition | Evidence required and limits |
 |---|---|
-| 1. Localized content | A theory stated in natural or formal language; its minimum is one whole unit carrying what the theory says. Whole replacement meets this minimum. |
+| 1. Localized content | A theory stated in natural or formal language; minimum is one whole unit carrying what the theory says. A theory that can only be replaced whole still meets this minimum. |
 | 2. Consumption | Decisions depend on what the theory says. Storage, citation and delivery alone do not establish it. |
-| 3. Content-directed criticism | Stated criticism names the challenged claim, result and placement of blame (theory, test, data or auxiliary assumption), and resulting revision or changed reliance. Derivation under an unchanged theory and scores selecting variants do not establish it. A prose contradiction is an interpretation unless codified. A surviving theory can change reliance or test selection without changing text; rejection and replacement count as revision. |
-| 4. Iteration | Criticism's result is kept and shapes a next round, including within one run. Reconstruction from retained criticisms counts; unused critic reports or retained input/outcome records alone do not. A builder ends when another system freezes its product for deployment. |
+| 3. Content-directed criticism | Stated attempted refutation naming the challenged claim, placement of blame (theory, test, data or auxiliary assumption) when a fault is found, and result, including explicit survival with no fault assigned. Derivation under an unchanged theory and scores selecting variants do not establish it. A prose contradiction is an interpretation unless codified. An unused critique can satisfy condition 3 while failing condition 4. |
+| 4. Iteration | Criticism's result is kept and shapes a next round, including within one run: after refutation of the theory, a revised or replacement theory enters the next round; after survival, the retained testing record changes reliance or the next test. Reconstruction from retained criticisms counts; unused critic reports or retained input/outcome records alone do not. A builder that freezes its result ends at that freeze; another system's deployment does not extend it. |
 
-No condition is inferred from another. The report distinguishes absent
-formulation or criticism from inaccessible model processing; opacity alone
-establishes neither presence nor absence. Additional properties are assessed
-separately:
+No condition is inferred from another; assess fixed theories, score-selected variants, unused critiques and inaccessible model processing independently (opacity alone establishes neither presence nor absence). Assess [addressability](../../theory/definitions/addressable-theory.md) (degree to which assumptions, scope conditions and parts are individually inspectable and revisable, with assessment boundary), **persistence** (what persists, later consumer and attained horizon: reasoning episode, rounds of one run, runs on one task, or problems/sessions) and **method criticism (conditions 1–4)** (method texts meet conditions 1–4 and are criticized against records of the system's own operation) separately.
 
-| Property | Required finding |
-|---|---|
-| [Addressability](../../theory/definitions/addressable-theory.md) | Degree to which assumptions, scope conditions and parts are individually inspectable and revisable, and the assessment boundary; finer grades exceed condition 1's minimum |
-| Persistence | What persists, later consumer and attained horizon: reasoning episode, rounds of one run, runs on one task, or problems/sessions |
-| Learning | Under `learning`: improved capacity for future action, assessment boundary, improvement evidence and attribution evidence. Membership, revision, persistence or connected steps alone do not establish it; capacity need not have been exercised. Later capacity traces persistence to that time; later/recurrent use also traces the retained result and consumer. The memory axis `trace_learning` has its own write-route meaning. |
-| [Reflection](../../theory/definitions/reflective-system.md) | Selected aspects within the boundary, their self-representation and both causal directions: aspect changes can update the representation; representation-mediated operations can affect later behavior. Subject matter alone is insufficient; direct machinery modification is unnecessary. |
-| Method criticism (conditions 1–4) | Its method texts meet conditions 1–4 and are criticized against records of its own operation |
-| Computational autonomy | Role-by-role evidence that computation performs every internal operation; users supplying problems and judging products are outside the boundary. Autonomy does not establish reliability. |
+When comparing revisions or checking a claim that a revision was preferred for [explanatory-reach](../../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md), verify that reach is preferred among revisions that fit the evidence without trading fit away. Explanatory-reach means a criticizable account of why a pattern works continues to apply beyond its originating case because the mechanism persists: vary a load-bearing premise and ask what change the explanation predicts; transfer or local success alone does not establish that account.
 
 ### Self-improvement attribution
 
-When attributing or qualifying [self-improvement](../../theory/definitions/self-improving-system.md),
-assess the named pathway independently of learning, reflection and autonomy.
-Self-improvement is operative, evidence-responsive change to the bounded system's
-own [behavior-determining organization](../../theory/definitions/behavior-determining-organization.md),
-not merely improvement of an external work product. An output can enter that
-organization when retained and consumed in later operation; its output label
-alone decides neither inclusion nor exclusion.
+Applies when attributing or qualifying [self-improvement](../../theory/definitions/self-improving-system.md); adds no universal obligation for other routes. Self-improvement is operative, evidence-responsive change to the bounded system's own [behavior-determining organization](../../theory/definitions/behavior-determining-organization.md), not merely improvement of an external work product. An output enters that organization only when retained and consumed to shape later operation on new inputs; its output label alone decides neither inclusion nor exclusion. A draft revised across rounds of one run satisfies retention over that run (and is generate-and-test learning over the run if revisions face a reject-capable test, or degenerate if unconditional) without entering behavior-determining organization, so revising it is not self-improvement. By contrast, a plan or constraint kept within an episode governs later decisions and can belong to behavior-determining organization over that shorter horizon.
 
-Declare the boundary, assessment horizon and improvement objective. The objective
-must be specifiable independently of the change it licenses. For an exercised
-pathway, establish all four causal links within that boundary and horizon:
+Always declare the boundary, assessment horizon and an improvement objective specifiable independently of the change it licenses. A test run from outside the declared boundary supports no self-improvement attribution for that boundary; attribution through that test needs a separately declared wider boundary containing the selecting process (for example model plus selector), with all four links established there. For an exercised pathway, establish all four causal links within that boundary and horizon:
 
-1. Evidence bearing on the objective causally shapes determination of the update.
-2. The result changes the system's own organization, rather than remaining
-   evidence, a proposal or an external product.
-3. The changed organization enters a live behavioral-authority path: consumer,
-   channel and force capable of reaching later behavior.
+1. [Evidence bearing on the objective](../../theory/definitions/evidence-bearing-on-an-improvement-objective.md) causally shapes determination of the update (separating trigger from signal as above). Exclude uninformative triggers alone and idle evidence; a signal diagnostic of a different objective supports attribution only relative to that objective, not the declared one. Holding incumbent and other updater inputs fixed, removing or replacing the evidence must change the update or its distribution: use `wired` for an inspected dependency showing how an objective-diagnostic signal changes content, magnitude or adoption; `observed` for the execution actually traced; and `causally supported` only for a performed contrast isolating the signal, subject to the identification limits above.
+2. The result changes the system's own organization, rather than remaining evidence, a proposal or an external product.
+3. The changed organization enters a live behavioral-authority path: consumer, channel and force capable of reaching later behavior.
 4. Subsequent operation exercises that path and causally depends on the change.
 
-Storage, retrieval, acceptance, installation and loading alone do not close these
-links. Name an unestablished link and the attribution it prevents. A standing but
-dormant pathway supports only a marked dispositional claim, not exercised
-self-improvement over the horizon. Membership establishes improvement-directed
-self-change, not successful improvement; success needs separate outcome evidence.
-Neither reflection, autonomy nor a separate evaluator or rejection gate is a
-membership condition. This test governs self-improvement claims; it adds no
-universal assessment obligation for other routes.
+Storage, retrieval, acceptance, installation and loading alone do not close these links. Name an unestablished link and the attribution it prevents. A standing but dormant pathway supports only a marked dispositional claim, not exercised self-improvement over the horizon. Membership establishes improvement-directed self-change, not successful improvement; success needs separate outcome evidence. Neither reflection, autonomy nor a separate evaluator or rejection gate is a membership condition.
 
-Learning, reflection, autonomy and self-improvement remain independent claims. Revision
-selection prefers
-[explanatory-reach](../../theory/first-principles-reasoning-selects-for-explanatory-reach-over.md)
-among revisions that fit the evidence; it does not trade fit away for reach.
-Explanatory-reach means that a criticizable account of why a pattern works
-continues to apply beyond its originating case because the mechanism persists.
-Vary a load-bearing premise and ask what change the explanation predicts;
-transfer or local success alone does not establish that account.
+### Independent properties
+
+Applies when a finding asserts, denies or qualifies one of these properties, or when a member mission, claim or supported path makes it material, independently of theory or update presence:
+
+| Property | Required finding |
+|---|---|
+| Improved capacity | Under `improved capacity`: improved capacity for future action, assessment boundary, improvement evidence and attribution evidence (including for direct updates). Membership, revision, persistence or connected steps alone do not establish it; capacity need not have been exercised. Later capacity traces persistence to that time; later/recurrent use also traces the retained result and consumer. |
+| [Reflection](../../theory/definitions/reflective-system.md) | Selected aspects within the boundary and their granularity, their self-representation, the internal consumer using it on the named path, and both causal directions (aspect changes can update the representation; representation-mediated operations can affect later behavior). Architectural capacity holds even without an exercised update; subject matter alone is insufficient and direct machinery modification is unnecessary. |
+| Computational autonomy | Role-by-role evidence by operation that computation performs every internal operation; exclude users only in their problem-supplier or product-judge roles and count any internal selection, criticism or revision they perform. Autonomy does not establish reliability. |
