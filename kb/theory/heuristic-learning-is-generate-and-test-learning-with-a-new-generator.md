@@ -28,7 +28,9 @@ A claim of generate-and-test learning has to name a system, a class of changes a
 
 One part of the program is not tested in this way. The ImageNet program holds numbers fitted to data, and that fit is a direct update, the degenerate case in which no test can reject the change. The score judges the program and its fitted numbers together, as the [companion question](./questions/what-does-dispensing-with-neural-networks-purchase.md) sets out.
 
-The other runs are less fully documented. We expect the Atari and Go runs to have the same structure, since each had a score or a win rate, but we have not traced a rejected candidate and a reused winner in them.
+The Go run has the same structure, and there the agent runs the test itself. After each round the player meets three opponents: "With those three numbers and the self-play records, 6.3 edits the code and decides which version to keep." ([Weng, second report](../sources/beating-neural-nets-with-code.ingest.md), verbatim) A version can therefore be refused. The version Weng finally chose is "the version at iteration 300, first seen at 227" ([Weng, second report](../sources/beating-neural-nets-with-code.ingest.md), verbatim). We read that as 73 rounds in which no later version replaced it; the report does not say so outright. The last choice was Weng's: "I picked the version to keep" ([Weng, second report](../sources/beating-neural-nets-with-code.ingest.md), verbatim).
+
+For the Atari runs the support is partial and comes from two places. The prompt for the unattended batch names what is retained, "policy.py: the current best heuristic, simplified where possible", and gives one rule with a test that can reject: "After every new best score, simplify the code and verify that the score does not regress before keeping it." ([Weng, first report](../sources/learning-beyond-gradients.ingest.md), verbatim) That rule covers simplification only. In the separate account of Breakout, "Codex tried deadbands, serve offsets, stuck offsets, brick-balance bias, and lookahead steps. Many directions did nothing." ([Weng, first report](../sources/learning-beyond-gradients.ingest.md), verbatim) That those directions were dropped is our inference. So the Atari runs retain a current best program and test at least its simplifications. The report states no rule that can refuse an ordinary edit.
 
 ## The mechanism has run before
 
@@ -72,7 +74,7 @@ Whether a stronger generator also makes checking affordable is therefore open, a
 
 ## Scope
 
-- The classification is established for the ImageNet search as the second report describes it. For the Atari and Go runs it is a conjecture. We did not inspect the code, prompts or run records.
+- The classification is established for the ImageNet search and the Go run as the second report describes them. For the Atari runs it is supported in part: a current best program is retained and simplifications are tested, but no stated rule refuses an ordinary edit. We did not inspect the code, the full prompts or the run records.
 - "New" is relative to mutation, enumeration and human authors. LILO, FunSearch, the Darwin Gödel Machine and GEPA already use a language model as generator.
 - Eurisko is a partial precedent, because the cited paper does not describe its test.
 - The comparison with earlier systems is by function. Their results carry over to Weng's tasks only where they do not depend on the generator. A new generator can change which tasks the mechanism reaches.

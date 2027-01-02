@@ -72,6 +72,15 @@ Weng calls the process of using a coding agent to revise software from experienc
 > So HL does not automatically solve Continual Learning. It turns "avoiding forgetting" into a more engineering-oriented problem.
 > --- `kb/sources/.snapshots/learning-beyond-gradients.md:168-168` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
 
+> After every new best score, simplify the code and verify that the score does not regress before keeping it.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:417-417` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669` — last stop rule in Weng's "Atari57 batch prompt summary"
+
+> policy.py: the current best heuristic, simplified where possible.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:408-408` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669` — first output file in the same prompt summary
+
+> Codex tried deadbands, serve offsets, stuck offsets, brick-balance bias, and lookahead steps. Many directions did nothing.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:297-297` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669` — Breakout, the move from 839 to 864
+
 ## Connections Found
 
 Breakout illustrates [diagnostic richness](../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md): scores rank controllers, but video and recent steps suggested why accurate returns stopped producing points. Inspecting the failure, revising a rule and testing it in later trials illustrates a mechanism for [learning with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md). The code carries the repair without requiring a model update. The report does not verify identical weights across edits or show continued adaptation after deployment.
