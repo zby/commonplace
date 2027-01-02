@@ -35,6 +35,57 @@ Weng calls revising a program’s decision rules directly in response to feedbac
 > The program uses all 512 scores together to decide whether the pattern looks more like a real Persian cat or a past false alarm. After adjusting the top 25, it picks the top five out of all 1,000 classes.
 > --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:283-283` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
 
+> My guess is that neural networks may just be a stepping stone to AGI. Once we’ve built our first AGI with neural nets, I think we can have it use Heuristic Learning to build a Heuristic AGI that doesn’t rely on neural nets at all.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:79-79` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> I expect the intelligence I get from Codex to grow exponentially and the cost of HL to fall just as fast. Eventually, I think we’ll be able to use HL to write a Heuristic AGI that dispenses with neural nets altogether.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:93-93` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> 6.2 Astra and 6.3 Astra wrote all the code for the experiments below. I used the max setting for both, so you can reproduce these experiments yourself today.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:81-81` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> The policy sees the public observation and the step count. It can keep its own history. It can’t peek inside <code>env</code>, never calls a neural network and doesn’t use a single token at runtime.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:252-252` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> Go was more interesting. When I spent 6.3 Astra’s tokens on picking moves, it won 18.75% of its games against Pachi. When I spent them on improving a Go policy, I ended up with a program that won 75% of its games against Pachi and didn’t need a single token to play.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:489-489` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> In that sense, when today’s LLMs write code, they’re compiling intelligence.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:490-490` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> I reported a model size of 62.2 MiB for the ImageNet classifier and 34.9 MiB for the Go player. Suppose I hardcode one of the classifier’s weights or the score for a particular Go shape. Did I just make the model smaller? What if I turn all the decision trees into if-else statements?
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:500-500` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> So the code is part of the model too. A CNN learns its weights, but I’ve already written some of the rules into the architecture before training even starts. We usually call this kind of heuristic an inductive bias.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:501-501` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> The inference code 6.3 wrote comes to 237 lines of Python.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:261-261` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> Weight sizes count deployed parameter files in MiB, with 1,048,576 bytes per MiB.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:853-853` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> The classifier used no neural networks (NNs) or gradient descent at any point from training through inference.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:77-77` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> With gradient descent, each update changes the weights of a neural network. With HL, the feedback can come from any form of intelligence. Each update changes the policy’s code directly.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:86-86` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> With a different architecture, <a href="https://arxiv.org/abs/1602.07360">SqueezeNet</a> got about the same accuracy as AlexNet with just 1/50 as many parameters.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:514-514` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> What if we dropped the requirement that it be a neural net at all? Suppose we wrote a program from scratch and used HL to keep testing and refactoring it until we found the shortest way to express those rules. In principle, we’d have a minimal representation of intelligence. It might be surprisingly small and run on about as much power as the human brain.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:515-515` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> With no imports or kernel ridge regression, <a href="https://github.com/Trinkle23897/beating-neural-nets/tree/main/cifar100/no-imports#results-without-reference-photos">1.62 MB</a> of code and learned rules got 72.07% top-1 test accuracy, beating <a href="https://arxiv.org/pdf/1910.10699#page=6">ResNet-20</a>’s 69.06%.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:516-516` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> With a Heuristic AGI, in principle I could look at the code that handles the problem, fix the part that’s wrong, and run a regression test. Sometimes that whole iteration might take a few seconds. It could also support continual learning without catastrophic forgetting. I’d change just the behavior I wanted to fix and use tests to check that everything else still worked as before.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:609-609` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
+> If I could formalize how a Heuristic AGI behaves, I could explain why it did something and check whether it followed the rules I gave it, which should make it easier to align.
+> --- `kb/sources/.snapshots/beating-neural-nets-with-code.md:610-610` @ `sha256:d026160e1c4c96dbb0c2704b126e5078c7fcf1aeeac2e1aab8666ef94f89d5e8`
+
 ## Connections Found
 
 Weng’s classifier illustrates [two distinct questions](../theory/the-bitter-lesson-selects-production-methods-not-representational.md). How did the system acquire the rule? What is its [representational form](../theory/definitions/representational-form.md) — what does it state directly and how does the program use it? Weng credits the coding agent with the second check. The selected code explicitly restricts which scores a fitted model can adjust. The account does not say whether that restriction was already in place when the selection rounds began.

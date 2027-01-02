@@ -38,6 +38,15 @@ Weng calls the process of using a coding agent to revise software from experienc
 >     offset *= release_ratio
 > --- `kb/sources/.snapshots/learning-beyond-gradients.md:297-300` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
 
+> Here I define <strong>coupling complexity</strong> as the level of strategy complexity a coding agent can maintain in order to support HL. More concretely, it is how many interdependent states, rules, tests, feedback signals, and historical constraints an update has to account for at the same time.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:187-187` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
+
+> This cannot be measured by lines of code. A 500-line policy with clean module boundaries, good tests, reproducible state, and clear logs may be easy to maintain. An 80-line policy where every line affects every other line, with no logs or replays, may be a time bomb.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:188-188` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669`
+
+> An HS that only grows and never compresses will keep increasing coupling complexity until it exceeds maintenance capacity.
+> --- `kb/sources/.snapshots/learning-beyond-gradients.md:197-197` @ `sha256:5614374b45fce804fbe4bdd479cf0c0a108dba7e687d11a64904406ae61c2669` — HS = heuristic system; last of Weng's "working hypotheses"
+
 ## Connections Found
 
 Breakout illustrates [diagnostic richness](../theory/diagnostic-richness-constrains-outer-loop-learning-quality.md): scores rank controllers, but video and recent steps suggested why accurate returns stopped producing points. Inspecting the failure, revising a rule and testing it in later trials illustrates a mechanism for [learning with fixed model weights](../theory/deployed-systems-can-learn-from-feedback-with-fixed-model-weights.md). The code carries the repair without requiring a model update. The report does not verify identical weights across edits or show continued adaptation after deployment.
