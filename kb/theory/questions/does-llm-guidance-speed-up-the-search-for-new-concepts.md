@@ -12,7 +12,7 @@ A model might suggest looking for buyers who tried again after a charge succeede
 
 ## When does guidance make a practical difference?
 
-[Exhaustive search](../generate-and-verify-reaches-any-finite-configuration.md) eventually tries every finite candidate in the chosen representation if each gets its turn. A deadline makes the order matter. Can a model bring useful candidates forward enough to repay the time spent consulting it and investigating its leads?
+[Exhaustive search](../generate-and-test-reaches-any-finite-configuration.md) eventually tries every finite candidate in the chosen representation if each gets its turn. A deadline makes the order matter. Can a model bring useful candidates forward enough to repay the time spent consulting it and investigating its leads?
 
 The comparison is with what the team would otherwise do, using the same evidence, budget and standard of success. Beating enumeration might still mean losing to a simple rule of thumb. And a shorter average search among solved cases could conceal a shift toward solving only the easy ones. **Which problems get solved in time only with guidance, and which only without it?**
 
@@ -22,7 +22,7 @@ Large-scale open-problem runs raise the same question at higher stakes. In OpenA
 
 ## What does the guide miss?
 
-A familiar idea may be a stepping stone to an unfamiliar one. It can also keep the search circling among [variations the model already favors](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md). When does reserving time for a broader search uncover a line of inquiry the model would have neglected?
+A familiar idea may be a stepping stone to an unfamiliar one. It can also keep the search circling among [variations the model already favors](../manifold-arguments-bound-llms-as-generators-not-generate-and-test.md). When does reserving time for a broader search uncover a line of inquiry the model would have neglected?
 
 A proposal the guide never suggested and one the judge rejected are different losses. [Independent follow-up](../a-search-controller-is-tested-by-what-it-brings-to-stronger-evaluation.md) might reveal that either was worth pursuing, perhaps only after another idea supplied a missing prerequisite. That tells us where to look for missed opportunities, not whether guidance saved time overall.
 

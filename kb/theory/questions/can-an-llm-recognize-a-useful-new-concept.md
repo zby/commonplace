@@ -17,7 +17,7 @@ Suppose a team finds two ways to identify duplicate payments in its records:
 - Look for a second charge after the checkout page reports a timeout.
 - Look for a second payment attempt after the first charge went through but before the buyer received confirmation.
 
-In these records both rules identify exactly the same duplicate payments. A [checker for the stated objective](../generate-and-verify-reaches-any-finite-configuration.md#mathematical-discovery-with-a-known-checker) gives them the same score.
+In these records both rules identify exactly the same duplicate payments. A [checker for the stated objective](../generate-and-test-reaches-any-finite-configuration.md#mathematical-discovery-with-a-known-checker) gives them the same score.
 
 The second rule draws attention to an interval: **an action has taken effect, but the person who requested it doesn't know that yet**. What else can go wrong during that interval?
 

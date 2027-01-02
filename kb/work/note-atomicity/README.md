@@ -24,7 +24,7 @@ remains open independently.
 
 Run the [draft criterion](./atomicity.md) once per owner, with its brief
 and freshly grouped inbound passages. No full revision, separate role worker
-or catalog change. Start with the [manifold reply](../../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md)
+or catalog change. Start with the [manifold reply](../../theory/manifold-arguments-bound-llms-as-generators-not-generate-and-test.md)
 and [tool testing example](../../theory/unit-testing-llm-instructions-requires-mocking-the-tool-boundary.md).
 The first tests whether the reviewer distinguishes a public reply from
 the technical arguments it points to. The second tests whether the reviewer

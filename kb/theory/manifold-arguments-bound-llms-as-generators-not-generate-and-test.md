@@ -1,7 +1,7 @@
 ---
 description: "Manifold arguments against LLM discovery work as a motte-and-bailey: bare-model generation limits are presented under sweeping 'can't discover new science' headlines, while 'new architecture' hedges overlook decades-old generate and verify."
 type: types/note.md
-brief: manifold-arguments-bound-llms-as-generators-not-generate-and-verify.brief.md
+brief: manifold-arguments-bound-llms-as-generators-not-generate-and-test.brief.md
 traits: [title-as-claim, has-external-sources]
 tags: [learning-theory, continual-learning, discovery]
 ---
@@ -10,7 +10,7 @@ tags: [learning-theory, continual-learning, discovery]
 
 *Why LLMs Can't Discover New Science* is the headline of [a16z’s interview with Vishal Misra (snapshot required)](../sources/misra-why-llms-cant-discover-new-science.ingest.md). It leaves one question unanswered: **who proposes the candidate theory?** The LLM might propose it, or a separate search process might propose it and ask the LLM to judge it.
 
-That ambiguity lets the manifold argument function in public discourse as a **motte-and-bailey**. The narrow claim (the motte) concerns the LLM as **generator**: bare next-token sampling stays close to its training distribution. The broader reading of the headline (the bailey) is that no system built around an LLM can produce genuine discoveries without a new paradigm. A limit on what the model proposes does not establish that conclusion. Classical [generate and verify](./generate-and-verify-reaches-any-finite-configuration.md) already separates generation from verification using a decades-old architecture. What survives is not an impossibility proof, but two empirical questions: whether an LLM-assisted verifier can judge distant candidates reliably, and whether LLM guidance makes search fast enough.
+That ambiguity lets the manifold argument function in public discourse as a **motte-and-bailey**. The narrow claim (the motte) concerns the LLM as **generator**: bare next-token sampling stays close to its training distribution. The broader reading of the headline (the bailey) is that no system built around an LLM can produce genuine discoveries without a new paradigm. A limit on what the model proposes does not establish that conclusion. Classical [generate and verify](./generate-and-test-reaches-any-finite-configuration.md) already separates generation from verification using a decades-old architecture. What survives is not an impossibility proof, but two empirical questions: whether an LLM-assisted verifier can judge distant candidates reliably, and whether LLM guidance makes search fast enough.
 
 ## The generator-bound argument
 
@@ -22,7 +22,7 @@ This note grants that picture of bare LLM generation without disputing it.
 
 ## Separating generator from verifier
 
-Inferring that no system built with an LLM can reach a new concept treats the LLM as the system's only candidate generator. In a composed system ([the deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md)), generation and verification are distinct roles, and [generate and verify with a good oracle reaches any finite configuration](./generate-and-verify-reaches-any-finite-configuration.md): exhaustive enumeration covers every finitely encoded theory, rule, or program without staying on any training manifold, provided a good oracle selects valid candidates. Checking a proposed theory against evidence is often easier than originating it — just as a scientist can check a derivation they would not have thought to propose — and whether that asymmetry extends to LLMs on distant concepts is an empirical question, not something a generation bound settles.
+Inferring that no system built with an LLM can reach a new concept treats the LLM as the system's only candidate generator. In a composed system ([the deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md)), generation and verification are distinct roles, and [generate and verify with a good oracle reaches any finite configuration](./generate-and-test-reaches-any-finite-configuration.md): exhaustive enumeration covers every finitely encoded theory, rule, or program without staying on any training manifold, provided a good oracle selects valid candidates. Checking a proposed theory against evidence is often easier than originating it — just as a scientist can check a derivation they would not have thought to propose — and whether that asymmetry extends to LLMs on distant concepts is an empirical question, not something a generation bound settles.
 
 Which compositions escape the manifold bound depends on who generates:
 
@@ -40,7 +40,7 @@ Once generation coverage is separated from verification, two empirical questions
 
 Relevant Notes:
 
-- [Generate and verify with a good oracle reaches any finite configuration](./generate-and-verify-reaches-any-finite-configuration.md) — grounds: supplies the classical generate-and-verify reachability lemma that separates candidate coverage from verification
+- [Generate and verify with a good oracle reaches any finite configuration](./generate-and-test-reaches-any-finite-configuration.md) — grounds: supplies the classical generate-and-verify reachability lemma that separates candidate coverage from verification
 - [The deployed system, not the model alone, is the unit of learning](./the-deployed-system-not-the-model-is-the-unit-of-learning.md) — grounds: sets the composed-system boundary for evaluating behavior, extended here to generation versus verification roles
 - [Warranted autonomy is bounded by oracle domain](./warranted-autonomy-is-bounded-by-oracle-domain.md) — grounds: separates an oracle's domain from a generator's search range
 - [Automated synthesis is missing good oracles](./automated-synthesis-is-missing-good-oracles.md) — grounds: offers the working diagnosis, for natural-language synthesis, that evaluating candidates is harder than generating them

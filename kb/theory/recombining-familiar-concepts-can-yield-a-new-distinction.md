@@ -36,7 +36,7 @@ The participants supplied a design, possibly one they’d seen before. We suppli
 
 ## What could keep a distinction out of reach?
 
-Start with the team’s scoring program. It records only whether a warning was needed and whether it was given. Compare a warning that arrives in time to pack the stool with one that arrives before rehearsal but too late to turn back. Both records say *yes, yes*. No rule over those two answers can tell the cases apart, even if we [try every possible rule](./generate-and-verify-reaches-any-finite-configuration.md).
+Start with the team’s scoring program. It records only whether a warning was needed and whether it was given. Compare a warning that arrives in time to pack the stool with one that arrives before rehearsal but too late to turn back. Both records say *yes, yes*. No rule over those two answers can tell the cases apart, even if we [try every possible rule](./generate-and-test-reaches-any-finite-configuration.md).
 
 But those scores are only part of [the research system](./the-deployed-system-not-the-model-is-the-unit-of-learning.md). The message log and the director can supply the two times. The agents can combine that evidence with what they already know about deadlines.
 

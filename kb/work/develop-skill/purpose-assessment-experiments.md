@@ -6,7 +6,7 @@
 
 The [original revision episode](../../reference/case-studies/who-reconsidered-the-two-concept-formation-notes.md) raised a question: did local repairs accumulate because the assessors mistook the existing presentation for the intended contribution?
 
-Each trial started in a separate worktree with the same [2,094-word draft at 8ad70cff8](https://github.com/zby/commonplace/blob/8ad70cff812bfe05a49932b5c8cdf3aa851e6668/kb/theory/search-with-a-good-oracle-reaches-any-concept-without-gradient-descent.md) and its contemporary references. The later [747-word proof](../../theory/generate-and-verify-reaches-any-finite-configuration.md) was a comparison, never a worker input. Counts include headings but exclude frontmatter and the Relevant Notes footer.
+Each trial started in a separate worktree with the same [2,094-word draft at 8ad70cff8](https://github.com/zby/commonplace/blob/8ad70cff812bfe05a49932b5c8cdf3aa851e6668/kb/theory/search-with-a-good-oracle-reaches-any-concept-without-gradient-descent.md) and its contemporary references. The later [747-word proof](../../theory/generate-and-test-reaches-any-finite-configuration.md) was a comparison, never a worker input. Counts include headings but exclude frontmatter and the Relevant Notes footer.
 
 - **Draft alone:** no purpose or write brief supplied.
 - **Purpose only:** add “Give other notes a short, citable premise establishing conditional reachability, so their arguments can concentrate on oracle availability and search cost.”

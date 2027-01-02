@@ -8,7 +8,7 @@ tags: [learning-theory, discovery, evaluation, llm-reliability]
 
 A model rejects an explanation that runs against everything it has seen before. Is it spotting a mistake or repeating a familiar one? **What evidence would change its verdict, and would it change the right part of that verdict?**
 
-The [generate-and-verify argument](../generate-and-verify-reaches-any-finite-configuration.md) assumes a verifier that never accepts an invalid solution and accepts at least one valid solution per problem in finite time, without an answer key. When no such check is available, how far can we trust a model to weigh incomplete evidence?
+The [generate-and-verify argument](../generate-and-test-reaches-any-finite-configuration.md) assumes a verifier that never accepts an invalid solution and accepts at least one valid solution per problem in finite time, without an answer key. When no such check is available, how far can we trust a model to weigh incomplete evidence?
 
 ## What did the test rule out?
 
@@ -34,7 +34,7 @@ Finding the evidence is a separate search task. Whoever [chooses the test](../op
 
 ## Does unfamiliarity change the standard of evidence?
 
-Both explanations in the example are familiar. Suppose instead that the team suspects a safeguard meant to prevent duplicate payments is itself triggering retries. Would the model take that possibility seriously if the traces pointed to it? What would persuade it to accept [a proposal it would never generate itself](../manifold-arguments-bound-llms-as-generators-not-generate-and-verify.md)?
+Both explanations in the example are familiar. Suppose instead that the team suspects a safeguard meant to prevent duplicate payments is itself triggering retries. Would the model take that possibility seriously if the traces pointed to it? What would persuade it to accept [a proposal it would never generate itself](../manifold-arguments-bound-llms-as-generators-not-generate-and-test.md)?
 
 A high average success rate could hide [whole classes of claims](../warranted-autonomy-is-bounded-by-oracle-domain.md) for which the model rejects every sound formulation it sees. [Repeated judgments can share the same blind spot](../error-correction-works-above-chance-oracles-with-decorrelated-checks.md). But what happens when the judge is too easily convinced?
 
