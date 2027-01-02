@@ -66,7 +66,7 @@ Correct for this. When an objection arrives, give leaving the definition unchang
 
 ## Words A Definition Fixes
 
-A definition fixes more than its own term. Its defining sentence uses a broader word in a particular sense, and later notes read that broader word with the new sense. The definition of selection-based learning is an example. Its term is a compound and collided with nothing. Its defining sentence fixed "learning" as a process, while about forty earlier notes wrote "learns" for an improved outcome. A check of the term alone found nothing, and the conflict surfaced three weeks later.
+A definition fixes more than its own term. Its defining sentence uses a broader word in a particular sense, and later notes read that broader word with the new sense. The definition of generate-and-test learning is an example. Its term is a compound and collided with nothing. Its defining sentence fixed "learning" as a process, while about forty earlier notes wrote "learns" for an improved outcome. A check of the term alone found nothing, and the conflict surfaced three weeks later.
 
 Before adopting a definition, or changing the sense of one that other notes depend on:
 
